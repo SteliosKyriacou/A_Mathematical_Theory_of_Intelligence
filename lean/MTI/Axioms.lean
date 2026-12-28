@@ -109,6 +109,30 @@ open MTI MTI.DTree MTI.Circuit
 #print axioms MTI.mutualInfo_bec
 #print axioms MTI.bec_shannon_lt_R
 #print axioms MTI.noiseless_shannon_eq_R
+-- Coding.lean (rates in an uncooperative world)
+#print axioms MTI.Coding.MStrat.sim_dist
+#print axioms MTI.Coding.MStrat.sim_cost
+#print axioms MTI.Coding.MStrat.sim_WF
+#print axioms MTI.Coding.prodW_update
+#print axioms MTI.Coding.sum_resample
+#print axioms MTI.Coding.lagrangian_converse
+#print axioms MTI.Coding.converse_convexity
+#print axioms MTI.Coding.erasure_converse
+#print axioms MTI.Coding.erasure_repeat_cost
+#print axioms MTI.Coding.erasure_repeat_dist
+#print axioms MTI.Coding.erasure_repeat_tight
+#print axioms MTI.Coding.noiseless_cell_lagrangian
+#print axioms MTI.Coding.expected_budget_counterexample
+#print axioms MTI.Coding.price_split
+#print axioms MTI.Coding.zero_price_iff
+#print axioms MTI.Coding.grv_garbling_strict
+#print axioms MTI.Coding.qary_grv_garbling_strict
+#print axioms MTI.Coding.qaryEntropy_max
+#print axioms MTI.Coding.bsc_risk_step
+#print axioms MTI.Coding.bsc_risk_chord
+#print axioms MTI.Coding.bsc_weight_bound
+#print axioms MTI.Coding.bsc_potential
+#print axioms MTI.Coding.bsc_chord_lower_bound
 -- Circuit.lean
 #print axioms equiv_iff
 #print axioms equiv_iff_denote

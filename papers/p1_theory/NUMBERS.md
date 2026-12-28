@@ -6,17 +6,17 @@ the combined manuscript (`paper/NUMBERS.md`, archived) that P1 still contains, p
 `.venv/bin/python papers/p1_theory/scripts/battleship_example.py` (→ `papers/p1_theory/scripts/out/battleship_example.json`,
 "BE" below) and the synthetic outputs with `bash exp/run_all.sh`.
 
-## Formalization (Sec. 8; supplement S1)
+## Formalization (Sec. 9; supplement S1)
 | number | source |
 |---|---|
 | Lean v4.38.0-rc2 | `lean/MTI/lean-toolchain` |
-| nine Lean files (Theory, Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Alpha, Circuit) | `lean/MTI/MTI.lean` imports (Basic.lean is an empty stub) |
-| 109 audited theorems; 101 for P1 (65 general + 18 `MTI.Battleship.*` + 18 from `Alpha.lean`), 8 `MTI.Circuit.*` (companion P2) | `lean/axioms_output.txt` (`grep -c 'depends on axioms'` = 109; `grep -c Battleship` = 18; `grep 'depends on axioms' \| grep -c Circuit` = 8); the 18 Alpha names are the block after `-- Alpha.lean` in `lean/MTI/Axioms.lean` |
+| ten Lean files (Theory, Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Alpha, Coding, Circuit) | `lean/MTI/MTI.lean` imports (Basic.lean is an empty stub) |
+| 132 audited theorems; 124 for P1 (65 general + 18 `MTI.Battleship.*` + 18 from `Alpha.lean` + 23 `MTI.Coding.*`), 8 `MTI.Circuit.*` (companion P2) | `lean/axioms_output.txt` (`grep -c 'depends on axioms'` = 132; `grep -c Battleship` = 18; `grep -c 'MTI.Coding'` = 23; `grep 'depends on axioms' \| grep -c Circuit` = 8); the 18 Alpha names are the block after `-- Alpha.lean` and the 23 Coding names the block after `-- Coding.lean` in `lean/MTI/Axioms.lean` |
 | axioms propext / Classical.choice / Quot.sound or a subset | `lean/axioms_output.txt`, `lean/REPORT.md` |
-| Lean names and file:line in Table S1 (supplement.pdf) | `lean/REPORT.md`; checked against `lean/MTI/MTI/*.lean` (Alpha rows: `grep -n '^theorem\|^lemma' lean/MTI/MTI/Alpha.lean`) |
+| Lean names and file:line in Table S1 (supplement.pdf) | `lean/REPORT.md`; checked against `lean/MTI/MTI/*.lean` (Alpha rows: `grep -n '^theorem\|^lemma' lean/MTI/MTI/Alpha.lean`; Coding rows (letter K): `grep -nE '^(theorem\|lemma) ' lean/MTI/MTI/Coding.lean`) |
 | counterexample O=∅, B0=1, B1=−1 | `lean/REPORT.md` (T3) |
 
-## Synthetic checks (supplement S2; quoted in Sec. 3, Sec. 4.1 "median channel relevance about 4%" and Sec. 10.3)
+## Synthetic checks (supplement S2; quoted in Sec. 3, Sec. 4.1 "median channel relevance about 4%" and Sec. 11.3)
 | number | source |
 |---|---|
 | 100,000 systems; sizes 1..12; Dirichlet 10^U(−1,1); 20% deterministic | RESULTS §5, `exp/synth.py` |
@@ -44,7 +44,7 @@ the combined manuscript (`paper/NUMBERS.md`, archived) that P1 still contains, p
 | peeking channel R = log2(1+β(N−1)) = 22.3 bits; I ≤ β log2 N = 0.29 bits; d(s1‖s0) = 0.00017 bits; log2(1/s0) = 1.78 | BE game.cert (R_peek_bits, I_peek_upper_bits, fano_kl_bits); *derived* `math.log2(1/0.291676)` = 1.777 |
 
 ## Companion papers
-P1 quotes no results from the companion papers (the Battleship prior marginals in `exp/p3/battleship/out/s0_by_L.json` are an exact enumeration of the published generator, not an empirical result); Sec. 9 ("Why it matters for evaluation") and Sec. 10.2 give only qualitative pointers.
+P1 quotes no results from the companion papers (the Battleship prior marginals in `exp/p3/battleship/out/s0_by_L.json` are an exact enumeration of the published generator, not an empirical result); Sec. 11 ("Implications for evaluating AI agents") and Sec. 11.2 give only qualitative pointers.
 
 ## Value of r bits (Sec. 5; Prop. "exact cases and a gap"; proofs in supplement S4)
 | number | source |
@@ -78,6 +78,38 @@ C_α(BSC_ε) = 1 + log2((1−ε)^α+ε^α)/(α−1).
 | α-control bound: 34,332 random (system, policy, α) instances, largest violation 5e-32 (supp. S3) | script stdout "alpha-control bound on random systems … over 34332 cases"; AF alpha_bound_worst = 4.93e-32 |
 | per-use converse bound (BEC_0.6, σ = 0.5): 0.678, 0.647, 0.617, 0.606, 0.601 at n = 10, 10², 10³, 10⁴, 10⁶ (supp. S3) | AF two_levels.converse_curve (sigma 0.5) |
 | 28 checks, all passing (supp. S3) | script stdout (`grep -c '\[PASS\]'` = 28, "FAILS: none") |
+
+## Rates in an uncooperative world (Sec. 8; proofs in supplement S5; abstract and Sec. 1 qualitative)
+Development notebook: `papers/p4_theory/` (THEORY_P4.md; scripts in `papers/p4_theory/scripts/`, run from that directory with
+`.venv/bin/python`; raw outputs in `papers/p4_theory/results/`, abbreviated R/ below). D* curves are exact lower hulls of a
+depth-capped Lagrangian DP (upper bounds up to the cap); D_π, C by Blahut–Arimoto or closed form.
+
+| number | source |
+|---|---|
+| Battleship cells: q = 0.17 (17 ship tiles in 100); h(q) = 0.658; D*(0.5) = 0.085 vs D_π(0.5) = 0.023; ratio 1/h(q) = 1.52 | R/e3.log last line ("Bernoulli cells q=0.17": H = 0.6577, k=0.5 unc 0.085, coop 0.02295); *derived* `1/0.6577` = 1.520 |
+| drift 1 − h(0.17) = 0.342 bits at k = 1; anatomy 1 = 0.342 + 0 + 0 + 0.658 | R/e4.log "(b) noiseless_shot_q0.17" (drift 0.3423, R(D) 0.6578) |
+| sonar BSC_0.2: C = 0.278, encoder lossless k ≥ 1/C = 3.60 | R/e1.log "p=0.2 C=0.2781 coop lossless needs k>=3.596" |
+| BSC_0.2: D* = 0.350 / D_π(kC) = 0.284 at k = 0.5; 0.200 = 0.200 at k = 1; 0.127 / 0.092 at k = 2; D*(4) = 0.035 (0.0347) vs 0 | R/e1.log p=0.2 rows k=0.50, 1.00, 2.00, 4.00 |
+| D_na(2) = 0.152, D_na(4) = 0.0810 (BSC_0.2) | R/e1.log p=0.2 D_nonadapt at k=2.00, 4.00 |
+| exponents BSC_0.2: adaptive slope 0.8295 vs D(p‖1−p) = 0.8318 (≈0.832); non-adaptive 0.2279 vs Chernoff 0.2231 (≈0.223); factor 3.7 | R/e1.log p=0.2 exponents dict; *derived* `0.8318/0.2231` = 3.73 |
+| garbling ≤ 0.011 bits on computed vertices (BSC_0.2) | R/e4_random_anatomy.json anatomy.BSC0.2_uniform.rows max garble = 0.01063 |
+| pooling: δ_2 = 0.200 ≥ conv δ(2) = 0.152 ≥ D*(2) = 0.127 | R/e7.log check C |
+| exact joint DP, hard budget 2n: V_n/n = 0.200, 0.152, 0.146, 0.141, 0.138, 0.136 (n = 1..6); D*(2) = 0.1273 | R/e2.log bsc0.2 k=2 rows |
+| achievability sim (supp. S5): target D*(1.98) = 0.1287; mean 0.1286, sd 0.0031 at n = 10^4; P(d_n ≤ 0.135) = 0.49, 0.67, 0.98 | R/e5.log ("D*(k-eps)= 0.12872", sim n=100/1000/10000 P_le[0.135] = 0.4875, 0.6675, 0.98) |
+| erasure M = 4, ε = ½, k = 1: D* = 0.375, D_π(1) = 0.189, R_π(0.375) = 0.451, slack 0.549 | *derived*: D* = (3/4)(1 − 1/2); `2 - h(0.375) - 0.375*log2(3)` = 0.451; D_π(1) solves `2 - h(D) - D*log2(3) = 1` → 0.1893 |
+| boards: zero-error expected shots 3.125 (1×10, ship 3, M = 8), 4.375 (4×4, ship 3, M = 16), 6.078 (1×12, ships 2+3, M = 64); log2 M = 3, 4, 6 | R/e3.log headers ("zero-error expected shots=") |
+| boards lossy: 0.315 vs 0.144 (1×10, k = 2); 0.295 vs 0.120 (4×4, k = 3); 0.337 vs 0.210 (1×12, k = 4) | R/e3.log "identify placement" rows |
+| group testing: (3−√5)/2 ≈ 0.382 (Ungar 1960); > 0.95 bits/test below density ½ (Aldridge 2019); 1/0.95 ≈ 1.05 | cited abstracts; *derived* `(3-5**.5)/2` = 0.382, `1/0.95` = 1.053 |
+| goal-dependent exploration, 1×12 strip (ships 2+3), goal "name a ship tile": k = 1.5: 0.047 / 0.125 / 0.377; k = 2: 0.000 / 0.063 / 0.336 (goal-optimal / greedy infomax / log-loss-optimal = sink-optimal) | R/e3.log strip1x12 rows (g2 opt, infomax, g1-policy); R/e7.log check F (optimal-infomax 0.3766, 0.3355) |
+| 4×4 board (ship 3), k = 2: 0.192 / 0.340 / 0.407 | R/e7.log check F (board4x4_ship3 k=2) |
+| per-tile map, strip k = 3: optimal 0.164, greedy infomax 0.193 | R/e3.log strip1x12 k=3 g3 (0.1640, 0.1926) |
+| M-ary GRV (supp. S5): γ₂ = 0.71, 0.32, 0.12 bits for M = 3, q = 0.1, 0.2, 0.3 | R/e7.log check D |
+| curtailed majority p = 0.2: E N = 2.32, 3.63, 4.93, 6.20 (m = 3,5,7,9); min gap D_na − D* on (1,8] = 1.2e−3 | R/e7.log check B |
+| repetition channel Λ(P^(k)): noiseless bit 2,2,2,2; BSC_0.2 1.6, 1.6, 1.79, 1.79 | R/e7.log check G |
+| erasure example M = 2^30, β = 0.01: R = 23.4 bits, C_1 = 0.3 bits, 100 uses | *derived* `math.log2(1+0.01*(2**30-1))` = 23.36; `0.01*30` = 0.3; `1/0.01` |
+| asymmetric binary exponent (supp. S5): slope 0.880 on k ∈ [6,12] vs 0.898 | R/e6.log (slopes '6-12' 0.8797, predicted 0.8978) |
+| 900 strategies, 150 random instances, 0 violations, min slack −1.5e−4 (supp. S5) | R/e4.log line (a); `scripts/e4_random_anatomy.py` (150 trials) |
+| 31 targeted checks, all pass (AI contribution statement; supp. S5) | R/e7.log (`grep -c '^PASS'` = 31; "FAILS: []") |
 
 ## Environment (Reproducibility statement)
 | number | source |

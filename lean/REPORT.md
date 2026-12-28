@@ -1,8 +1,8 @@
 # Lean formalisation report — A Mathematical Theory of Intelligence
 
 **Status (final submission version): `lake build` succeeds; no `sorry`, `admit`, new `axiom` or `native_decide`.
-`Axioms.lean` audits 109 theorems (101 for the paper's results and its Battleship running example — Theory,
-Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Alpha — and 8 for the circuit checker of the
+`Axioms.lean` audits 132 theorems (124 for the paper's results and its Battleship running example — Theory,
+Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Alpha, Coding — and 8 for the circuit checker of the
 companion benchmark);
 every one depends only on `propext`, `Classical.choice`, `Quot.sound` (or a subset).**
 
@@ -39,6 +39,18 @@ attainment by identification on the chosen rows (`kAction_attained`) and Λ of t
 (`mutualInfo_bec`, in nats), I ≤ β bits < log₂(1+β) = R for every prior (`bec_shannon_lt_R`), and I = R = 1 bit
 for the noiseless question (`noiseless_shannon_eq_R`).
 
+**Rates in an uncooperative world** (`Coding.lean`, namespace `MTI.Coding`, paper Sec. "Rates in an Uncooperative
+World"): the every-n converse of the coding theorem in Lagrangian form, n·W ≤ E Σ_j (d_j + λ N_j) for every finite local
+strategy tree, every n and every λ (`lagrangian_converse`), through exact private simulation (`MStrat.sim_dist`,
+`MStrat.sim_cost`, `MStrat.sim_WF`) and product-prior resampling (`prodW_update`, `sum_resample`), with the convexity step
+(`converse_convexity`); the expected-budget counterexample (`expected_budget_counterexample`, `noiseless_cell_lagrangian`);
+the three-term identity of the price and its zero-price equivalence (`price_split`, `zero_price_iff`; algebra only);
+the strict chord (garbling) inequality off the matched point, binary and M-ary (`grv_garbling_strict`,
+`qary_grv_garbling_strict`, `qaryEntropy_max`); the erasure converse and the tightness of repeat-until-revealed
+(`erasure_converse`, `erasure_repeat_cost`, `erasure_repeat_dist`, `erasure_repeat_tight`); and, for a uniform bit seen
+through BSC(p), E d + (½−p) E N ≥ ½ for every finite adaptive strategy (`bsc_risk_step`, `bsc_risk_chord`,
+`bsc_weight_bound`, `bsc_potential`, `bsc_chord_lower_bound`).
+
 NOT machine-checked (same list as the paper, Sec. "Machine-Checked Formalization"): Prop. I ≤ R (known),
 Prop. Fano-type I ≥ d(s‖s₀) (known), Prop. measurable Θ / densities; the statistical (confidence) part of the
 certificate lemma; the randomized extension of the Battleship corollary and its adaptive-order extension (by the
@@ -56,7 +68,11 @@ from the exact prior enumeration), the random-instance checks of
 the synthetic checks; in the α-family section: everything about C_α for finite α (Rényi divergences are not
 defined in Lean), the functional U and the convexity and maximality statements, the order reversal and all its
 numbers, Thm "what singles out R" (iii)–(iv), Thm "α-control bound", Thm "two levels" except the identity
-Λ(P⊗P′) = Λ(P)Λ(P′) used in (a), and the numerical checks of `papers/p1_theory/scripts/alpha_family.py`.
+Λ(P⊗P′) = Λ(P)Λ(P′) used in (a), and the numerical checks of `papers/p1_theory/scripts/alpha_family.py`; in the rates section: Fenchel duality and the
+other properties of D*, achievability and the strong converse, every mutual-information statement (the single-letter
+cooperative bound and the information content of the anatomy; the chain rule over strategy trees is not formalised)
+and the results resting on it, the noisy-probe, universal-menu, adaptivity (ii)–(iii), goal-dependence and one-shot
+propositions, the exponent theorem, and all numbers (scripts in `papers/p4_theory/scripts/`).
 
 Naming: the revelation factor Λ(P) = Σ_o max_θ P(o|θ) is `MTI.revelation` (formerly `leakage`; all
 identifiers were renamed, e.g. `control_le_revelation_log`, `revelation_le_card`, `one_le_revelation`,
@@ -67,15 +83,15 @@ identifiers were renamed, e.g. `control_le_revelation_log`, `revelation_le_card`
 ```bash
 export PATH=$HOME/.local/mamba/root/envs/git/bin:$HOME/.elan/bin:$PATH
 cd lean/MTI
-lake build                      # library MTI: Theory, Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Alpha, Circuit
+lake build                      # library MTI: Theory, Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Alpha, Coding, Circuit
 lake build circuit_eval         # executable
-lake env lean Axioms.lean > ../axioms_output.txt   # #print axioms for 109 theorems
+lake env lean Axioms.lean > ../axioms_output.txt   # #print axioms for 132 theorems
 grep -rnwE 'sorry|admit|axiom|native_decide' MTI/*.lean *.lean   # no output
 ```
 
 Toolchain: Lean `v4.38.0-rc2`, Mathlib `v4.38.0-rc2` (lake cache). Files: `MTI/Theory.lean` (T1–T5b),
 `MTI/Extensions.lean`, `MTI/Adaptive.lean`, `MTI/Guessing.lean`, `MTI/Budget.lean`,
-`MTI/Additions.lean`, `MTI/Battleship.lean`, `MTI/Alpha.lean`, `MTI/Circuit.lean`, `CircuitMain.lean` (executable), `Axioms.lean`.
+`MTI/Additions.lean`, `MTI/Battleship.lean`, `MTI/Alpha.lean`, `MTI/Coding.lean`, `MTI/Circuit.lean`, `CircuitMain.lean` (executable), `Axioms.lean`.
 The Wordle kernel (`Wordle.lean`, `WordleMain.lean`, `check_vectors.sh`) is no longer part of the development
 (it remains in the git history).
 
@@ -477,6 +493,29 @@ table (`shot_strip`, `mem_occupied_strip`) and `norm_num` on the resulting ratio
 'MTI.mutualInfo_bec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.bec_shannon_lt_R' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.noiseless_shannon_eq_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.MStrat.sim_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.MStrat.sim_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.MStrat.sim_WF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.prodW_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.sum_resample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.lagrangian_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.converse_convexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.erasure_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.erasure_repeat_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.erasure_repeat_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.erasure_repeat_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.noiseless_cell_lagrangian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.expected_budget_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.price_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.zero_price_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.grv_garbling_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.qary_grv_garbling_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.qaryEntropy_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.bsc_risk_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.bsc_risk_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.bsc_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.bsc_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Coding.bsc_chord_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Circuit.equiv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Circuit.equiv_iff_denote' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Circuit.evalAll_getD' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -567,6 +606,28 @@ information in nats, with Lean's log 0 = 0 and x/0 = 0 conventions), `bec` (bina
 `Bool → Option Bool`). Deviations: `revelation_isGreatest` uses action set Θ and allows gains S ≥ 0 without
 S ≤ 1 (identification satisfies both); `R_tensor`, `R_garble_le` carry the positivity hypotheses needed for
 `Real.logb`; mutual information is in nats and converted to bits by dividing by `Real.log 2`.
+
+### `Coding.lean` — rates in an uncooperative world (namespace `MTI.Coding`)
+
+| paper | Lean | line |
+|---|---|---|
+| Thm "coding" (a): private simulation reproduces component j's distortion and real-experiment count | `MStrat.sim_dist`, `MStrat.sim_cost`, `MStrat.sim_WF` | Coding.lean:146, 160, 134 |
+| product-prior resampling Σ_θ w(θ) Σ_t π(t) F(θ[j↦t]) = Σ_θ w(θ) F(θ) | `prodW_update`, `sum_resample` | Coding.lean:184, 196 |
+| Thm "coding" (a), every-n converse, Lagrangian form | `lagrangian_converse` | Coding.lean:236 |
+| Thm "coding" (a), convexity step | `converse_convexity` | Coding.lean:272 |
+| Thm "coding" (d): E N = n/2, P(all correct) ≥ ½, every mixture with E N ≤ n/2 has E Σ d ≥ n/4 | `expected_budget_counterexample`, `noiseless_cell_lagrangian` | Coding.lean:491, 437 |
+| Thm "anatomy": kC − R = drift + garble + mismatch; zero iff all vanish (algebra) | `price_split`, `zero_price_iff` | Coding.lean:561, 564 |
+| Prop "matched points are isolated": strict chord inequality, binary and M-ary | `grv_garbling_strict`, `qary_grv_garbling_strict`, `qaryEntropy_max` | Coding.lean:573, 587, 597 |
+| Prop "erasures": converse line and tightness of repeat-until-revealed | `erasure_converse`, `erasure_repeat_cost`, `erasure_repeat_dist`, `erasure_repeat_tight` | Coding.lean:335, 396, 405, 416 |
+| Prop "adaptivity" (i): E d + (½−p) E N ≥ ½ for BSC(p) | `bsc_risk_step`, `bsc_risk_chord`, `bsc_weight_bound`, `bsc_potential`, `bsc_chord_lower_bound` | Coding.lean:629, 647, 656, 702, 758 |
+
+Definitions: `Strat` (single-component trees: `stop` / `probe` / `mix`, the last a private coin), `Strat.cost`,
+`Strat.dist`, `Strat.WF`; `MStrat` (n-component local trees, no coin nodes: randomized strategies are mixtures and all
+statements are linear), `MStrat.mval`, `MStrat.mcount`, `MStrat.sim`; `prodW`, `lagr`, `eras`, `ham`, `rep`, `shootAll`,
+`fill`, `bsc`, `wt`, `Fab`. Deviations: strategies have finite horizon; `lagrangian_converse` takes as hypothesis a lower
+bound W on every single-component Lagrangian value (the identification W = inf, and D*(k) = sup_λ(W_λ − λk), are on
+paper); `converse_convexity` is for an abstract convex antitone D*; mutual information over trees is not defined, so the
+anatomy enters only as the identity `price_split`; entropy inequalities are in nats.
 
 ## Repository
 
