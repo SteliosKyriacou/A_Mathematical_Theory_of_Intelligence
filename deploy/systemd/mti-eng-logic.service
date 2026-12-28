@@ -1,0 +1,15 @@
+# Template of the systemd --user unit used for the experiments. %h = home directory.
+# Assumes the repository is cloned at ~/repos/mti (edit the paths otherwise).
+# Install: cp deploy/systemd/mti-eng-logic.service ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user start mti-eng-logic
+# Portable alternative without systemd: (cd exp/eng/logic && ../../../.venv/bin/python referee.py)
+[Unit]
+Description=MTI eng family DIGITAL LOGIC referee (127.0.0.1:8781)
+
+[Service]
+WorkingDirectory=%h/repos/mti/exp/eng/logic
+ExecStart=%h/repos/mti/.venv/bin/python %h/repos/mti/exp/eng/logic/referee.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

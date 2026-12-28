@@ -29,8 +29,10 @@ def blindValue [Nonempty A] (π : Θ → ℝ) (S : Θ → A → ℝ) : ℝ :=
 def colMax [Nonempty Θ] (P : Θ → O → ℝ) (o : O) : ℝ :=
   univ.sup' univ_nonempty (fun θ => P θ o)
 
-/-- Leakage (multiplicative Bayes capacity) `Λ(P) = Σ_o max_θ P θ o`. -/
-def leakage [Nonempty Θ] (P : Θ → O → ℝ) : ℝ :=
+/-- Revelation factor `Λ(P) = Σ_o max_θ P θ o` (paper: `Λ(P) = 2^{R(P)}`; known in quantitative
+information flow as the multiplicative Bayes capacity / exponential of maximal leakage, and in
+universal coding as the Shtarkov sum). -/
+def revelation [Nonempty Θ] (P : Θ → O → ℝ) : ℝ :=
   ∑ o, colMax P o
 
 lemma le_colMax [Nonempty Θ] (P : Θ → O → ℝ) (θ : Θ) (o : O) : P θ o ≤ colMax P o :=
@@ -40,8 +42,8 @@ lemma colMax_nonneg [Nonempty Θ] {P : Θ → O → ℝ} (hP : ∀ θ o, 0 ≤ P
     0 ≤ colMax P o :=
   (hP (Classical.arbitrary Θ) o).trans (le_colMax P _ o)
 
-lemma leakage_nonneg [Nonempty Θ] {P : Θ → O → ℝ} (hP : ∀ θ o, 0 ≤ P θ o) :
-    0 ≤ leakage P :=
+lemma revelation_nonneg [Nonempty Θ] {P : Θ → O → ℝ} (hP : ∀ θ o, 0 ≤ P θ o) :
+    0 ≤ revelation P :=
   sum_nonneg fun o _ => colMax_nonneg hP o
 
 lemma le_blindValue [Nonempty A] (π : Θ → ℝ) (S : Θ → A → ℝ) (a : A) :
@@ -67,7 +69,7 @@ Only `π ≥ 0`, `S ≥ 0`, `P ≥ 0`, `Q ≥ 0`, `Σ_a Q o a = 1` are needed
 theorem experience_theorem (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ → O → ℝ) (Q : O → A → ℝ)
     (hπ : ∀ θ, 0 ≤ π θ) (hS : ∀ θ a, 0 ≤ S θ a) (hP : ∀ θ o, 0 ≤ P θ o)
     (hQ : ∀ o a, 0 ≤ Q o a) (hQ1 : ∀ o, ∑ a, Q o a = 1) :
-    success π S P Q ≤ leakage P * blindValue π S := by
+    success π S P Q ≤ revelation P * blindValue π S := by
   -- rewrite `s = Σ_o Σ_a Q o a · Σ_θ π θ P θ o S θ a`
   have hs : success π S P Q = ∑ o, ∑ a, Q o a * ∑ θ, π θ * P θ o * S θ a := by
     unfold success
@@ -76,7 +78,7 @@ theorem experience_theorem (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ → 
     refine sum_congr rfl fun o _ => ?_
     rw [sum_comm]
     refine sum_congr rfl fun a _ => sum_congr rfl fun θ _ => by ring
-  rw [hs, leakage, sum_mul]
+  rw [hs, revelation, sum_mul]
   refine sum_le_sum fun o _ => ?_
   have key : ∀ a, ∑ θ, π θ * P θ o * S θ a ≤ colMax P o * blindValue π S := by
     intro a
@@ -95,15 +97,15 @@ theorem experience_theorem (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ → 
     _ = colMax P o * blindValue π S := by rw [← sum_mul, hQ1 o, one_mul]
 
 /-- `Λ(P) ≤ |O|` for a stochastic kernel. -/
-theorem leakage_le_card (P : Θ → O → ℝ) (hP : ∀ θ o, 0 ≤ P θ o)
-    (hP1 : ∀ θ, ∑ o, P θ o = 1) : leakage P ≤ Fintype.card O := by
+theorem revelation_le_card (P : Θ → O → ℝ) (hP : ∀ θ o, 0 ≤ P θ o)
+    (hP1 : ∀ θ, ∑ o, P θ o = 1) : revelation P ≤ Fintype.card O := by
   have h1 : ∀ o, colMax P o ≤ 1 := fun o =>
     sup'_le _ _ fun θ _ => (hP1 θ) ▸ single_le_sum (fun o _ => hP θ o) (mem_univ o)
-  calc leakage P ≤ ∑ _o : O, (1 : ℝ) := sum_le_sum fun o _ => h1 o
+  calc revelation P ≤ ∑ _o : O, (1 : ℝ) := sum_le_sum fun o _ => h1 o
     _ = Fintype.card O := by simp
 
 /-- `1 ≤ Λ(P)` for a stochastic kernel (the remark `1 ≤ Λ` in THEORY.md). -/
-theorem one_le_leakage (P : Θ → O → ℝ) (hP1 : ∀ θ, ∑ o, P θ o = 1) : 1 ≤ leakage P := by
+theorem one_le_revelation (P : Θ → O → ℝ) (hP1 : ∀ θ, ∑ o, P θ o = 1) : 1 ≤ revelation P := by
   rw [← hP1 (Classical.arbitrary Θ)]
   exact sum_le_sum fun o _ => le_colMax P _ o
 
@@ -113,18 +115,18 @@ theorem experience_theorem_card (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ
     (hP1 : ∀ θ, ∑ o, P θ o = 1) (hQ : ∀ o a, 0 ≤ Q o a) (hQ1 : ∀ o, ∑ a, Q o a = 1) :
     success π S P Q ≤ Fintype.card O * blindValue π S :=
   (experience_theorem π S P Q hπ hS hP hQ hQ1).trans
-    (mul_le_mul_of_nonneg_right (leakage_le_card P hP hP1) (blindValue_nonneg hπ hS))
+    (mul_le_mul_of_nonneg_right (revelation_le_card P hP hP1) (blindValue_nonneg hπ hS))
 
 /-- Log form of T1: `log s - log s₀ ≤ log Λ(P)` (natural log; base 2 differs by a factor). -/
-theorem control_le_leakage_log (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ → O → ℝ)
+theorem control_le_revelation_log (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ → O → ℝ)
     (Q : O → A → ℝ) (hπ : ∀ θ, 0 ≤ π θ) (hS : ∀ θ a, 0 ≤ S θ a) (hP : ∀ θ o, 0 ≤ P θ o)
     (hQ : ∀ o a, 0 ≤ Q o a) (hQ1 : ∀ o, ∑ a, Q o a = 1)
     (hs : 0 < success π S P Q) (hs₀ : 0 < blindValue π S) :
-    Real.log (success π S P Q) - Real.log (blindValue π S) ≤ Real.log (leakage P) := by
+    Real.log (success π S P Q) - Real.log (blindValue π S) ≤ Real.log (revelation P) := by
   have h := experience_theorem π S P Q hπ hS hP hQ hQ1
-  have hΛ : 0 < leakage P := by
+  have hΛ : 0 < revelation P := by
     by_contra hc
-    have : leakage P * blindValue π S ≤ 0 :=
+    have : revelation P * blindValue π S ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hc) hs₀.le
     linarith
   rw [sub_le_iff_le_add, ← Real.log_mul hΛ.ne' hs₀.ne']
@@ -159,8 +161,8 @@ theorem tight_blindValue : blindValue (tPrior k) (tGain k) = 1 / (2 : ℝ) ^ k :
   rw [this]
   exact sup'_const _ _
 
-theorem tight_leakage : leakage (tChan k) = (2 : ℝ) ^ k := by
-  unfold leakage
+theorem tight_revelation : revelation (tChan k) = (2 : ℝ) ^ k := by
+  unfold revelation
   have : ∀ o, colMax (tChan k) o = 1 := by
     intro o
     apply le_antisymm
@@ -174,11 +176,11 @@ theorem tight_leakage : leakage (tChan k) = (2 : ℝ) ^ k := by
 theorem tightness :
     success (tPrior k) (tGain k) (tChan k) (tPol k) = 1 ∧
     blindValue (tPrior k) (tGain k) = 1 / (2 : ℝ) ^ k ∧
-    leakage (tChan k) = (2 : ℝ) ^ k ∧
+    revelation (tChan k) = (2 : ℝ) ^ k ∧
     success (tPrior k) (tGain k) (tChan k) (tPol k) =
-      leakage (tChan k) * blindValue (tPrior k) (tGain k) := by
-  refine ⟨tight_success k, tight_blindValue k, tight_leakage k, ?_⟩
-  rw [tight_success, tight_blindValue, tight_leakage]
+      revelation (tChan k) * blindValue (tPrior k) (tGain k) := by
+  refine ⟨tight_success k, tight_blindValue k, tight_revelation k, ?_⟩
+  rw [tight_success, tight_blindValue, tight_revelation]
   field_simp
 
 end T2
@@ -193,13 +195,13 @@ variable {Θ O₁ O₂ O : Type*} [Fintype Θ] [Nonempty Θ] [Fintype O₁] [Fin
 def adaptive2 (P₁ : Θ → O₁ → ℝ) (P₂ : Θ → O₁ → O₂ → ℝ) : Θ → O₁ × O₂ → ℝ :=
   fun θ p => P₁ θ p.1 * P₂ θ p.1 p.2
 
-/-- **T3 (bound form).** If every second-stage channel has leakage `≤ B`, then
+/-- **T3 (bound form).** If every second-stage channel has revelation `≤ B`, then
 `Λ(P₁ ⊗ P₂) ≤ Λ(P₁) · B`. -/
 theorem chain_rule_bound (P₁ : Θ → O₁ → ℝ) (P₂ : Θ → O₁ → O₂ → ℝ)
     (h₁ : ∀ θ o₁, 0 ≤ P₁ θ o₁) (h₂ : ∀ θ o₁ o₂, 0 ≤ P₂ θ o₁ o₂) (B : ℝ)
-    (hB : ∀ o₁, leakage (fun θ o₂ => P₂ θ o₁ o₂) ≤ B) :
-    leakage (adaptive2 P₁ P₂) ≤ leakage P₁ * B := by
-  unfold leakage
+    (hB : ∀ o₁, revelation (fun θ o₂ => P₂ θ o₁ o₂) ≤ B) :
+    revelation (adaptive2 P₁ P₂) ≤ revelation P₁ * B := by
+  unfold revelation
   rw [Fintype.sum_prod_type, sum_mul]
   refine sum_le_sum fun o₁ _ => ?_
   calc ∑ o₂, colMax (adaptive2 P₁ P₂) (o₁, o₂)
@@ -207,16 +209,16 @@ theorem chain_rule_bound (P₁ : Θ → O₁ → ℝ) (P₂ : Θ → O₁ → O�
         refine sum_le_sum fun o₂ _ => sup'_le _ _ fun θ _ => ?_
         exact mul_le_mul (le_colMax P₁ θ o₁) (le_colMax (fun θ o₂ => P₂ θ o₁ o₂) θ o₂)
           (h₂ θ o₁ o₂) (colMax_nonneg h₁ o₁)
-    _ = colMax P₁ o₁ * leakage (fun θ o₂ => P₂ θ o₁ o₂) := by rw [leakage, mul_sum]
+    _ = colMax P₁ o₁ * revelation (fun θ o₂ => P₂ θ o₁ o₂) := by rw [revelation, mul_sum]
     _ ≤ colMax P₁ o₁ * B := mul_le_mul_of_nonneg_left (hB o₁) (colMax_nonneg h₁ o₁)
 
 /-- **T3 (Adaptive chain rule).** `Λ(P) ≤ Λ(P₁) · max_{o₁} Λ(P₂(·,o₁))`. -/
 theorem chain_rule [Nonempty O₁] (P₁ : Θ → O₁ → ℝ) (P₂ : Θ → O₁ → O₂ → ℝ)
     (h₁ : ∀ θ o₁, 0 ≤ P₁ θ o₁) (h₂ : ∀ θ o₁ o₂, 0 ≤ P₂ θ o₁ o₂) :
-    leakage (adaptive2 P₁ P₂) ≤
-      leakage P₁ * univ.sup' univ_nonempty (fun o₁ => leakage (fun θ o₂ => P₂ θ o₁ o₂)) :=
+    revelation (adaptive2 P₁ P₂) ≤
+      revelation P₁ * univ.sup' univ_nonempty (fun o₁ => revelation (fun θ o₂ => P₂ θ o₁ o₂)) :=
   chain_rule_bound P₁ P₂ h₁ h₂ _ fun o₁ =>
-    le_sup' (fun o₁ => leakage (fun θ o₂ => P₂ θ o₁ o₂)) (mem_univ o₁)
+    le_sup' (fun o₁ => revelation (fun θ o₂ => P₂ θ o₁ o₂)) (mem_univ o₁)
 
 /-- `n`-round adaptive interaction: at round `t` the observation in `O` is drawn from
 `step t θ h`, where `h : Fin t → O` is the history of previous observations. -/
@@ -230,10 +232,10 @@ lemma adaptiveKernel_nonneg (step : (t : ℕ) → Θ → (Fin t → O) → O →
   | 0, _, _ => zero_le_one
   | n + 1, θ, h => mul_nonneg (adaptiveKernel_nonneg step hs n θ _) (hs _ _ _ _)
 
-/-- Leakage of the `n+1`-round kernel equals that of the two-stage composition. -/
-lemma leakage_adaptiveKernel_succ (step : (t : ℕ) → Θ → (Fin t → O) → O → ℝ) (n : ℕ) :
-    leakage (adaptiveKernel step (n + 1)) = leakage (adaptive2 (adaptiveKernel step n) (step n)) := by
-  unfold leakage
+/-- Revelation of the `n+1`-round kernel equals that of the two-stage composition. -/
+lemma revelation_adaptiveKernel_succ (step : (t : ℕ) → Θ → (Fin t → O) → O → ℝ) (n : ℕ) :
+    revelation (adaptiveKernel step (n + 1)) = revelation (adaptive2 (adaptiveKernel step n) (step n)) := by
+  unfold revelation
   let e : (Fin n → O) × O ≃ (Fin (n + 1) → O) :=
     (Equiv.prodComm _ _).trans (Fin.snocEquiv fun _ => O)
   rw [← e.sum_comp]
@@ -241,29 +243,29 @@ lemma leakage_adaptiveKernel_succ (step : (t : ℕ) → Θ → (Fin t → O) →
   simp [colMax, adaptive2, adaptiveKernel, e, Fin.snocEquiv_apply, Fin.init_snoc, Fin.snoc_last]
 
 /-- **T3, n rounds (product of per-round bounds).** If at round `t` every conditional
-channel has leakage `≤ B t`, then the `n`-round leakage is `≤ ∏_{t<n} B t`. -/
+channel has revelation `≤ B t`, then the `n`-round revelation is `≤ ∏_{t<n} B t`. -/
 theorem chain_rule_rounds [Nonempty O] (step : (t : ℕ) → Θ → (Fin t → O) → O → ℝ)
     (hs : ∀ t θ h o, 0 ≤ step t θ h o) (B : ℕ → ℝ)
-    (hB : ∀ t (h : Fin t → O), leakage (fun θ o => step t θ h o) ≤ B t) :
-    ∀ n, leakage (adaptiveKernel step n) ≤ ∏ t ∈ range n, B t
+    (hB : ∀ t (h : Fin t → O), revelation (fun θ o => step t θ h o) ≤ B t) :
+    ∀ n, revelation (adaptiveKernel step n) ≤ ∏ t ∈ range n, B t
   | 0 => by
-      simp [leakage, colMax, adaptiveKernel]
+      simp [revelation, colMax, adaptiveKernel]
   | n + 1 => by
-      rw [leakage_adaptiveKernel_succ, prod_range_succ]
-      calc leakage (adaptive2 (adaptiveKernel step n) (step n))
-          ≤ leakage (adaptiveKernel step n) * B n :=
+      rw [revelation_adaptiveKernel_succ, prod_range_succ]
+      calc revelation (adaptive2 (adaptiveKernel step n) (step n))
+          ≤ revelation (adaptiveKernel step n) * B n :=
             chain_rule_bound _ _ (adaptiveKernel_nonneg step hs n) (hs n) _ (hB n)
         _ ≤ (∏ t ∈ range n, B t) * B n := by
             refine mul_le_mul_of_nonneg_right (chain_rule_rounds step hs B hB n) ?_
-            exact (leakage_nonneg (fun θ o => hs n θ (fun _ => Classical.arbitrary O) o)).trans
+            exact (revelation_nonneg (fun θ o => hs n θ (fun _ => Classical.arbitrary O) o)).trans
                 (hB n _)
 
 /-- **T3 corollary (cardinality).** With stochastic per-round channels, `Λ ≤ |O|^n`. -/
-theorem leakage_rounds_le_card_pow [Nonempty O] (step : (t : ℕ) → Θ → (Fin t → O) → O → ℝ)
+theorem revelation_rounds_le_card_pow [Nonempty O] (step : (t : ℕ) → Θ → (Fin t → O) → O → ℝ)
     (hs : ∀ t θ h o, 0 ≤ step t θ h o) (hs1 : ∀ t θ h, ∑ o, step t θ h o = 1) (n : ℕ) :
-    leakage (adaptiveKernel step n) ≤ (Fintype.card O : ℝ) ^ n := by
+    revelation (adaptiveKernel step n) ≤ (Fintype.card O : ℝ) ^ n := by
   have := chain_rule_rounds step hs (fun _ => (Fintype.card O : ℝ))
-    (fun t h => leakage_le_card _ (fun θ o => hs t θ h o) (fun θ => hs1 t θ h)) n
+    (fun t h => revelation_le_card _ (fun θ o => hs t θ h o) (fun θ => hs1 t θ h)) n
   simpa using this
 
 end T3

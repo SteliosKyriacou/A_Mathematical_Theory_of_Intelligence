@@ -1,0 +1,209 @@
+{
+ "notes": "Round-1 revision: one-sided and distribution-free forensic bounds, composition sensitivity,",
+ "wordlebot_all": {
+  "days": 268,
+  "day_mean": 0.0035823565321797634,
+  "bits": 3.0519211214321516,
+  "two_sided95_s1": [
+   0.0026711710599097937,
+   0.005167243112118554
+  ],
+  "two_sided95_bits": [
+   2.628484561589326,
+   3.580406955784541
+  ],
+  "one_sided_percentile_lower95": 0.0027198474840720824,
+  "bits_percentile_lower95": 2.654537947850108,
+  "one_sided_boot_t_lower95": 0.002765856085062009,
+  "bits_boot_t_lower95": 2.678738284620011,
+  "distribution_free": {
+   "bound": 0.0013173365525162852,
+   "c": 0.0014529527693368717,
+   "k": 256,
+   "n": 268,
+   "grid_size": 23,
+   "alpha_per_threshold": 0.002173913043478261
+  },
+  "bits_distribution_free": 1.6086361652134689,
+  "pooled_rate_not_estimand": 0.004311256245150649,
+  "days_above_s0": 268,
+  "median_day": 0.0023005470315296556,
+  "markov_at_median_bits": 1.412989144150109,
+  "max_day": 0.18983764931998548,
+  "null_test_s0": [
+   {
+    "c": 0.0008639308855291577,
+    "k": 268,
+    "n": 268,
+    "p0_max": 0.5,
+    "p_value": 2.1084395886461046e-81
+   },
+   {
+    "c": 0.0017278617710583153,
+    "k": 224,
+    "n": 268,
+    "p0_max": 0.25,
+    "p_value": 2.8867162091874355e-90
+   }
+  ]
+ },
+ "composition": {
+  "normal_mode": {
+   "day_mean": 0.004025188093632919,
+   "bits": 3.220068394206203,
+   "bits_two_sided95": [
+    2.795584234961825,
+    3.7585605190237983
+   ],
+   "bits_percentile_lower95": 2.8202946648680904,
+   "bits_boot_t_lower95": 2.8364137424223514
+  },
+  "hard_mode": {
+   "day_mean": 0.0017663774080497537,
+   "bits": 2.031805818776382,
+   "bits_two_sided95": [
+    1.6875485240091928,
+    2.426993724684151
+   ],
+   "bits_percentile_lower95": 1.7232438482149248,
+   "bits_boot_t_lower95": 1.7686425368520733
+  },
+  "2026_wordlebot_all_vs_uniform2406": {
+   "s1_daymean": 0.0045540315,
+   "bits": 3.4537809111,
+   "bits_ci": [
+    3.297365585,
+    3.622379388
+   ]
+  },
+  "2026_wordlebot_botuser_all_vs_uniform2406": {
+   "s1_daymean": 0.0021742981,
+   "bits": 2.3871863786,
+   "bits_ci": [
+    2.072311442,
+    2.7123901929
+   ]
+  },
+  "2026_wordlebot_normal_vs_uniform2406": {
+   "s1_daymean": 0.0051136806,
+   "bits": 3.6209987086,
+   "bits_ci": [
+    3.4771170874,
+    3.7716586708
+   ]
+  },
+  "2026_wordlebot_hard_vs_uniform2406": {
+   "s1_daymean": 0.0028713582,
+   "bits": 2.7883699397,
+   "bits_ci": [
+    2.5393143737,
+    3.0463516551
+   ]
+  },
+  "spread_2022_normal_minus_hard_bits": 1.188262575429821,
+  "spread_2026_general_minus_botuser_bits": 1.0665945325,
+  "range_bits": [
+   2.031805818776382,
+   3.4537809111
+  ]
+ },
+ "mcm_rounding": {
+  "days": 268,
+  "p1_value_counts": {
+   "0": 206,
+   "1": 49,
+   "2": 8,
+   "3": 1,
+   "5": 2,
+   "6": 2
+  },
+  "s1_point_renormalized": 0.0033569621229023695,
+  "bits_point": 2.9581684524723606,
+  "s1_interval": [
+   0.002202410320048686,
+   0.008364735872899254
+  ],
+  "bits_interval": [
+   2.3500954687242217,
+   4.275332179550157
+  ],
+  "s2_point": 0.06074319808573285,
+  "s2_interval": [
+   0.05083996778760853,
+   0.07075874558572662
+  ],
+  "s2_share_of_ceiling_interval": [
+   0.7846301695220915,
+   1.0920433068730473
+  ],
+  "mcm_integer_mean_s1": 0.003358208955223881,
+  "wordlebot_rounded_mean_s1": 0.001455223880597015,
+  "matched_diff_mean": 0.0019029850746268657,
+  "matched_diff_two_sided95": [
+   0.0005597014925373132,
+   0.0029850746268656717
+  ],
+  "matched_ratio": 2.307692307692308,
+  "matched_ratio_two_sided95": [
+   1.1847683066361552,
+   5.866874999999998
+  ],
+  "days_mcm_ge1pct": 62,
+  "days_wb_rounded_ge1pct": 18,
+  "days_wb_gt_0p5pct": 18,
+  "multiplier_k_reproducing_mcm_mean": 1.55,
+  "multiplier_k_two_sided95": [
+   1.1,
+   1.91
+  ],
+  "sign_test_days_mcm_gt_wbround": {
+   "gt": 56,
+   "lt": 4,
+   "p_two_sided": 9.084503982403902e-13
+  }
+ },
+ "s2_net": {
+  "s2": 0.04888008662265216,
+  "eps": 0.0031517525375955703,
+  "s2_minus_eps": 0.04572833408505659,
+  "share_raw": 0.7543826702095983,
+  "share_net": 0.7057406227127067
+ },
+ "kaggle_post_launch": {
+  "kaggle_all": {
+   "days": 223,
+   "day_mean": 0.00849003489513938,
+   "bits_day_mean": 4.296782676938864,
+   "day_mean_two_sided95": [
+    0.006799575287212282,
+    0.010633062806063763
+   ],
+   "bits_day_mean_two_sided95": [
+    3.9764568295296145,
+    4.621497506941386
+   ],
+   "pooled": 0.009405249977800309,
+   "bits_pooled": 4.444478482469509
+  },
+  "kaggle_reg70_screened": {
+   "days": 223,
+   "day_mean": 0.0010187732496014063,
+   "bits_day_mean": 1.2378451771992036,
+   "day_mean_two_sided95": [
+    0.0007704745887606605,
+    0.001333080522234575
+   ],
+   "bits_day_mean_two_sided95": [
+    0.834831474191514,
+    1.6257761198388387
+   ],
+   "pooled": 0.0009220839096357768,
+   "bits_pooled": 1.0939821404753247,
+   "pooled_user_cluster_two_sided95": [
+    0.000792822000562841,
+    0.0010584278506005872
+   ],
+   "users": 1470
+  }
+ }
+}

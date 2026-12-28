@@ -37,9 +37,9 @@
 \newtheorem{openproblem}{Open Problem}
 
 % ---- Build variants -------------------------------------------------------
-% main.tex            -> main.pdf            : PRIMARY version, seven authors (human + six Claude agents)
-% main_submission.tex -> main_submission.pdf : venue-policy variant, sole human author + AI contribution
-%                                              statement (defines \submissionbuild before \input{main})
+% main.tex            -> main.pdf            : author list chosen by the human author (human + six Claude agents)
+% main_submission.tex -> main_submission.pdf : venue-policy version for submission: sole human author + AI
+%                                              contribution statement (defines \submissionbuild before \input{main})
 \newif\ifsubmission
 \submissionfalse
 \ifdefined\submissionbuild \submissiontrue \fi
@@ -68,7 +68,7 @@
        \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark\\
        \addr orchestrating agent & \addr formal-proof agent & \addr experiments agent\\[5pt]
        \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark\\
-       \addr unbiased-data and contamination agents & \addr manuscript agent & \addr engineering-tasks agents
+       \addr human-data and contamination agents & \addr manuscript agent & \addr engineering-tasks agents
        \end{tabular}}
 \fi
 
@@ -83,24 +83,26 @@
 \fi
 
 \begin{abstract}%
-We propose that the fundamental problem of intelligence is that of producing, exactly or approximately, a future selected by the agent, through a world it does not fully know. Following Shannon's treatment of communication, we set aside the meaning of goals: a goal is an arbitrary gain function $S:\Theta\times A\to[0,1]$, and all results hold uniformly over goals. Intelligence is then the conversion of information about the world into control over the world. We measure control as $\Gamma=\log_2(s/s_0)$ bits, the gain in success probability over the best blind action, and information as the revealable information $R=\log_2\sum_o\max_\theta P(o\mid\theta)$ of the agent's experience channel. The experience theorem states that no agent can gain more control than its experience can reveal about the world: $\Gamma\le R$ for every prior, goal and policy. There is no control without information, and innate design, learning and instruction are paid for in the same currency. We prove that the bound is tight, that revealable information adds up across rounds of adaptive interaction, that the world, viewed as a channel from actions to outcomes, admits at most $2^{C_\infty}$ reliably reachable futures, and that the price of not knowing the world is its description length under the prior. Mathematically, the experience theorem coincides with a known capacity bound of quantitative information flow; our contribution is the reinterpretation (the agent is the adversary, the world is the secret), an operational measure of intelligence, a machine-checked Lean~4 formalization of all theorems, and an empirical study. In Wordle, every quantity is exactly computable. On 268 days of 2022, NYT WordleBot data covering all tracked plays, failures included, certify $3.05$ bits ($95\%$ CI $2.63$--$3.58$) of information from outside the game in first-try wins, and humans reach $75\%$ of the exact ceiling after one round of feedback; self-reported results shared on social media overstate both, and occasional posters even break the ceiling. LLM agents played 140 refereed games. A priming ablation shows that the uniform choice of opener in a first wave was caused by an example on the rules page. Three contamination defenses (puzzles published after the model's training cutoff, a language-free code-breaking variant with random secrets, and a memorization probe that finds partial date-cued recall of 2022 answers but none of the recent ones) show play close to a Bayes-greedy solver that does not depend on memorized answers; the same probe certifies, with 95\% confidence, at least 7.29 bits of memorized information about the 2022 answers. Finally, we built four families of hidden-world engineering design tasks (logic synthesis, feedback control, hydraulic networks and airfoils), generated after the model's training cutoff, with quantized experiments and designs graded on the true hidden world. A reasoning-only LLM agent solved 40 of 80 tasks; the same model with a private code scratchpad solved 73 of 80, matching Bayes-optimal reference agents. With the information held fixed, the gap is computation, which the theory does not price, and we state the pricing of computation as an open problem.
+We study one question: how much can an agent's experience of an unknown world raise its probability of achieving a goal? A goal is an arbitrary gain function $S:\Theta\times A\to[0,1]$; control is $\Gamma=\log_2(s/s_0)$, the log-ratio of the agent's success to the best blind success under a reference prior; and the revealable information of the experience channel is $R=\log_2\sum_o\max_\theta P(o\mid\theta)$, known as maximal leakage in quantitative information flow and as the logarithm of the Shtarkov sum in universal coding. The known bound $\Gamma\le R$, for every prior, goal and policy, says that there is no control without information. Our scope is narrow: single decision problems over finite or standard Borel world spaces, with information, not computation, priced. We collect, extend and formally verify (in Lean~4) the results needed to use this bound as a certified ceiling for evaluating agents: adaptive and variable-length composition, goal-relative attainable control, a joint input--output limit and a certificate of outside information. In Wordle every quantity is exactly computable. In NYT WordleBot's outcome-inclusive sample of plays, first-try wins certify about 3 worst-case (maximal-leakage) bits of out-of-game information (one-sided 95\% lower bound 1.6 bits, distribution-free), carried by about 0.3\% of plays. In a pilot study of one LLM (\texttt{claude-opus-5-5}), 140 refereed games showed no detectable difference from an exact Bayes-greedy solver on a language-free game with random secrets. On four families of hidden-world engineering design tasks with mathematical ceilings, the model solved 40 of 80 tasks by reasoning alone and 73 of 80 with a private code scratchpad (better in all eight matched instance pairs), a gain due to computation, whose pricing we state as an open problem.
 \end{abstract}
 
 \begin{keywords}
-  information theory, intelligence, control, revealable information, gain functions, Bayesian prediction, experimental design, formal verification, Lean, Wordle, contamination
+  quantitative information flow, maximal leakage, value of information, Shtarkov sum, agent evaluation, contamination, Bayesian experimental design, formal verification, Lean, Wordle
 \end{keywords}
 
-\input{sec_contrib}
 \input{sec_intro}
+\input{sec_related}
 \input{sec_model}
 \input{sec_theorems}
 \input{sec_formal}
 \input{sec_experiments}
 \input{sec_engineering}
-\input{sec_related}
 \input{sec_discussion}
 
-\acks{The Wordle games analysed in Section~\ref{sec:ai} were played by 18 fresh Claude instances (8 in the first wave, 10 in the second), two further fresh instances answered the memorization probe, and 16 fresh instances played the engineering tasks of Section~\ref{sec:eng} (two per condition and family), 36 instances in total. These instances were experimental subjects: they were blind to the study, its hypotheses, this paper and the repository, and they are not authors. The manuscript underwent three rounds of internal review by independent AI reviewer instances. No external funding was received. The human author declares no competing interests beyond his affiliation with Saisho.ai.}
+\input{sec_ethics}
+\input{sec_contrib}
+
+\acks{The Wordle games analysed in Section~\ref{sec:ai} were played by 18 fresh Claude instances (8 in the first wave, 10 in the second), two further fresh instances answered the memorization probe, and 16 fresh instances played the engineering tasks of Section~\ref{sec:eng} (two per condition and family), 36 instances in total. These instances were experimental subjects: they were blind to the study, its hypotheses, this paper and the repository, and they are not authors. No external funding was received. \emph{Competing interests:} the human author is affiliated with Saisho.ai, which develops AI models for drug-development decision support; no Saisho.ai product is evaluated in this paper, and the author declares no other competing interests.}
 
 \input{sec_repro}
 

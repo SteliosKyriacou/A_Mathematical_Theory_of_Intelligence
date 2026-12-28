@@ -7,8 +7,18 @@ __pycache__/
 install_*.log
 .v0_backup/
 
-# hidden task answers (kept local; regenerable from seeded generators) — never publish answer keys
-**/secrets/
+# Answer keys of the task sets used in the paper are PUBLISHED (round-1 revision): exp/eng/*/secrets/tasks.json and
+# exp/v2/secrets/games2.json are tracked. These sets are therefore public and no longer usable as fresh tests;
+# for future evaluations draw a private seed and publish only its SHA-256 commitment (exp/eng/commit_seed.py).
+# Raw third-party snapshots used to build games2.json (NYT answer pages, beebom) are not redistributed:
+exp/v2/secrets/raw/
+# private seeds for future task sets (only the commitment is published)
+**/private_seed*
+
+# Raw NYT WordleBot / puzzle JSON is not redistributed (NYT terms of service; see exp/v2/DATA_ETHICS.md).
+# Only the SHA-256 manifest is tracked; derived per-day aggregates live in exp/v2/data/wordlebot_daily.csv.
+exp/v2/data/raw_wordlebot/*
+!exp/v2/data/raw_wordlebot/SHA256SUMS
 
 # large / regenerable data (see exp/data/SOURCES.md, exp/v2/RESULTS_v2.md for sources & sha256)
 exp/data/fb_vectors.txt

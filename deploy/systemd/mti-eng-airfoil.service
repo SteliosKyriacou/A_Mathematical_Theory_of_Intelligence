@@ -1,0 +1,16 @@
+# Template of the systemd --user unit used for the experiments. %h = home directory.
+# Assumes the repository is cloned at ~/repos/mti (edit the paths otherwise).
+# Install: cp deploy/systemd/mti-eng-airfoil.service ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user start mti-eng-airfoil
+# Portable alternative without systemd: (cd exp/eng/airfoil && ../../../.venv/bin/python referee.py)
+[Unit]
+Description=MTI eng family AIRFOIL referee (127.0.0.1:8784)
+
+[Service]
+WorkingDirectory=%h/repos/mti/exp/eng/airfoil
+Environment=OMP_NUM_THREADS=1
+ExecStart=%h/repos/mti/.venv/bin/python %h/repos/mti/exp/eng/airfoil/referee.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

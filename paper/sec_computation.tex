@@ -1,0 +1,30 @@
+\section{Pricing Computation: an Open Problem}
+\label{sec:computation}
+
+The experience theorem prices information but not computation: the attainable control $\Gamma^*$ is reached by the Bayes policy, which may be infeasible to compute. Because computational cost depends on the goal, a resource-bounded theory must fix the goal.
+
+\begin{definition}[Resource-bounded attainable control]\label{def:bounded}
+Fix $\pi$, $S$ and $P$ with $s_0>0$. Let $\mathcal Q_T$ be the policies computed by Boolean circuits of size at most $T$ that read an encoding of $o$, $s^*_T=\max_{Q\in\mathcal Q_T}s(P,Q)$, and $\Gamma^*_T=\log(s^*_T/s_0)$. The \emph{price of computation} is $\Delta_T(S,P)=\Gamma^*-\Gamma^*_T=\log(s^*/s^*_T)\ge0$.
+\end{definition}
+
+A circuit that outputs a fixed best blind action has size $O(\log|A|)$, so $0\le\Gamma^*_T\le\Gamma^*\le R(P)$ once $T$ exceeds that size, and $\Gamma^*_T$ is nondecreasing in $T$. A lookup table of the Bayes policy has size $O(|O|\log|A|)$, so $\Delta_T=0$ for large $T$ on any single instance. Statements are therefore asymptotic, for families $(\Theta_n,\pi_n,A_n,S_n,P_n)$ with samplable priors, efficiently computable channels and gains, and polynomial $T(n)$.
+
+\begin{remark}[Why the goal must be fixed]\label{rem:echo}
+The goal-uniform quantity $\sup_{\pi,S}\Gamma^*_T(S,P)$ equals $R(P)$ once $T$ allows copying $o$. Take $A=O$, the identity policy, $\pi$ uniform and $S(\theta,a)=\ind{\theta=\hat\theta(a)}$ with $\hat\theta(a)$ maximizing $P(a\mid\theta)$: the goal \emph{contains the decoder}, and $s/s_0=\Lambda(P)$. Samplable priors and efficient gains do not help: with $o=f(\theta)$ for a one-way permutation and $S(\theta,a)=\ind{a=f(\theta)}$, echoing attains $\Lambda=2^n$.
+\end{remark}
+
+For identification under a uniform prior the quantities are known entropies: $\Gamma^*=\log|\Theta|-\tilde H_\infty(\theta\mid O)=R(P)$, with $\tilde H_\infty$ the average min-entropy \citep{dodis2008fuzzy}, and $\Gamma^*_T=\log|\Theta|-H^{\mathrm{unp}}_T(\theta\mid O)$, where $H^{\mathrm{unp}}_T(\theta\mid O)=-\log\max_{C\in\mathcal Q_T}\Pr[C(O)=\theta]$ is the (unsmoothed) unpredictability entropy of \citet{hsiao2007conditional}. So $\Delta_T=H^{\mathrm{unp}}_T-\tilde H_\infty$. The examples below assume one-way permutations exist, and take agents to be non-uniform polynomial-size circuits.
+
+\begin{example}[Hard-core goal: all of $\Gamma^*$, but one bit]\label{ex:owf}
+Let $\theta=(x,r)$ be uniform on $\{0,1\}^{2n}$, $o=(f(x),r)$ for a one-way permutation $f$, and $S(\theta,a)=\ind{a=\langle x,r\rangle\bmod2}$ \citep{goldreich1989hardcore}. The channel is injective, so $R=2n$. Since $s_0=\frac12+2^{-n-1}$ and an unbounded agent always wins, $\Gamma^*=1-O(2^{-n})$. Every polynomial-size circuit family has $s\le\frac12+\mathrm{negl}(n)$, so $\Delta_T\to1$ bit. Computation costs all of the attainable control, but that is about one bit: the other $2n-1$ bits of $R$ were never relevant to this goal.
+\end{example}
+
+\begin{example}[Inversion goal: a price proportional to $R$]\label{ex:invert}
+Let $\theta=x$ be uniform on $\{0,1\}^n$, $o=f(x)$, and $S(\theta,a)=\ind{a=x}$. Then $R=\Gamma^*=n$, and one-wayness gives $\Delta_T=\log(1/s^*_T)=\omega(\log n)$. If $f$ is exponentially hard ($s^*_T\le2^{-cn}$ for all polynomial $T$), then $\Delta_T\ge c\,R(P)$.
+\end{example}
+
+\begin{openproblem}[Resource-bounded attainable control]\label{op:computation}
+For such families and polynomial $T$: (i) characterize $\Delta_T(S,P)$ for general gain functions by computational-entropy notions of $(\theta,O)$, as above for identification, ideally through a computational analogue of $g$-vulnerability that is monotone under efficient post-processing and satisfies an adaptive chain rule with polynomial loss in $T$; (ii) find natural goal classes $\mathcal S$ that exclude goals containing the decoder (for example, goals of fixed circuit size as $T$ grows) for which $\sup_{S\in\mathcal S}\Gamma^*_T$ is a nontrivial functional of $P$ with a chain rule. Usable information \citep{xu2020usable} is the closest existing notion, but it is average-case, uses log-loss and has no chain rule. (iii) Find designs that estimate $\Delta_T$ for real agents.
+\end{openproblem}
+
+\paragraph{Empirical evidence.} In the engineering tasks (Section~\ref{sec:eng}) both conditions had the same tasks, model, experiment budget and alphabets, hence the same $\Gamma^*_K$; the reasoning-only agent solved 40 of 80 tasks and the scratchpad agent 73. Because each agent chose its own experiments, the gap is attributable to computation only under the premise that choosing experiments well is itself computation. It is evidence that $\Delta$ is large for this model without tools, not a measurement of $\Delta_T$. In fully specified design problems $\Gamma^*=0$, and all difficulty is computation.

@@ -1,20 +1,43 @@
 # Lean formalisation report — A Mathematical Theory of Intelligence
 
-**Status: all theorems T1, T1b, T2, T3 (two-stage + n-round), T4, T5 (+ log forms), T5b and the Wordle kernel properties (a)–(e) are machine-checked. No `sorry`, no `admit`, no new `axiom`, no `native_decide`. Every listed theorem depends only on `propext`, `Classical.choice`, `Quot.sound`.**
+**Status (round-1 revision): `lake build` succeeds; no `sorry`, `admit`, new `axiom` or `native_decide`.
+`Axioms.lean` audits 67 theorems (all of Theory, Extensions, Adaptive, Guessing, Wordle and the circuit
+checker); every one depends only on `propext`, `Classical.choice`, `Quot.sound` (or a subset).**
+
+Machine-checked paper results: T1 (+ deterministic-policy and log forms), Cor. T1b (incl. Λ ≤ |Θ| and
+Λ = |f(Θ)| for deterministic channels), Thm "attainable control" (s ≤ s* ≤ Λ s₀, s₀ ≤ s*, Bayes policy attains s*),
+T2, Prop. "identification attains revealable information" (`ml_attains`), T3 (two-stage, n-round),
+Thm "variable-length adaptive chain rule" (decision trees), Lemma "private randomness" (coin-dependent
+experiments), Lemma "certificate" (deterministic part), Thm "sequential experience theorem", Cor. "Wordle
+ceiling" for deterministic strategies (243^t/M and guess-2 n(g)/M forms, with the verified kernel), T4,
+Thm "input–output", T5, T5b, Thm "Shtarkov identity", Prop. "consistent agents convert perfectly", the
+Wordle kernel properties and the equivalence of the imperative two-pass algorithm with the closed form,
+and the circuit checker.
+
+NOT machine-checked: Prop. I ≤ R (known), Prop. Fano-type I ≥ d(s‖s₀), Prop. measurable Θ, the statistical
+(confidence) part of the certificate lemma, the randomized extension of the Wordle corollary (an average of
+deterministic ceilings), the numeric value n(trace) = 150 (Python), the cryptographic examples of the
+pricing-computation section.
+
+Naming: the revelation factor Λ(P) = Σ_o max_θ P(o|θ) is `MTI.revelation` (formerly `leakage`; all
+identifiers were renamed, e.g. `control_le_revelation_log`, `revelation_le_card`, `one_le_revelation`,
+`revelation_rounds_le_card_pow`).
 
 ## Build / check
 
 ```bash
 export PATH=$HOME/.local/mamba/root/envs/git/bin:$HOME/.elan/bin:$PATH
-cd /home/stelios/repos/mti/lean/MTI
-lake build                      # library MTI (Theory.lean, Wordle.lean) — succeeds
-lake build wordle_fb            # executable
-lake env lean Axioms.lean       # #print axioms for every main theorem
-../check_vectors.sh             # differential test vs exp/data/fb_vectors.txt
-grep -rnwE 'sorry|admit|axiom|native_decide' MTI/*.lean WordleMain.lean   # no output
+cd lean/MTI
+lake build                      # library MTI: Theory, Extensions, Adaptive, Guessing, Wordle, Circuit
+lake build wordle_fb circuit_eval   # executables
+lake env lean Axioms.lean > ../axioms_output.txt   # #print axioms for 67 theorems
+../check_vectors.sh             # differential test vs exp/data/fb_vectors.txt -> vectors=5459241 mismatches=0
+grep -rnwE 'sorry|admit|axiom|native_decide' MTI/*.lean *.lean   # no output
 ```
 
-Toolchain: Lean `v4.38.0-rc2`, Mathlib `v4.38.0-rc2` (lake cache). Files: `lean/MTI/MTI/Theory.lean`, `lean/MTI/MTI/Wordle.lean`, `lean/MTI/WordleMain.lean` (exe), `lean/MTI/Axioms.lean`, `lean/check_vectors.sh`.
+Toolchain: Lean `v4.38.0-rc2`, Mathlib `v4.38.0-rc2` (lake cache). Files: `MTI/Theory.lean` (T1–T5b),
+`MTI/Extensions.lean`, `MTI/Adaptive.lean`, `MTI/Guessing.lean`, `MTI/Wordle.lean`, `MTI/Circuit.lean`,
+`WordleMain.lean`, `CircuitMain.lean` (executables), `Axioms.lean`; `lean/check_vectors.sh`.
 
 ## Definitions (Theory.lean)
 
@@ -26,7 +49,7 @@ def success (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ → O → ℝ) (Q :
 def blindValue [Nonempty A] (π : Θ → ℝ) (S : Θ → A → ℝ) : ℝ :=
   univ.sup' univ_nonempty (fun a => ∑ θ, π θ * S θ a)     -- s₀, line 25
 def colMax [Nonempty Θ] (P : Θ → O → ℝ) (o : O) : ℝ := univ.sup' univ_nonempty (fun θ => P θ o)
-def leakage [Nonempty Θ] (P : Θ → O → ℝ) : ℝ := ∑ o, colMax P o     -- Λ, line 33
+def revelation [Nonempty Θ] (P : Θ → O → ℝ) : ℝ := ∑ o, colMax P o     -- Λ, line 33
 ```
 
 Section variables: `{Θ A O : Type*} [Fintype Θ] [Fintype A] [Fintype O] [Nonempty Θ] [Nonempty A]` (nonemptiness is needed for the max).
@@ -35,45 +58,45 @@ Section variables: `{Θ A O : Type*} [Fintype Θ] [Fintype A] [Fintype O] [Nonem
 
 ### T1 — Experience theorem: s ≤ Λ(P)·s₀
 
-Status: PROVED (hypotheses weakened: only π≥0, S≥0, P≥0, Q≥0, Σ_a Q o a = 1 are assumed; Σπ=1, Σ_o P=1 and S≤1 are not needed). Log corollary Γ ≤ L given in natural log (`control_le_leakage_log`, requires s>0, s₀>0).
+Status: PROVED (hypotheses weakened: only π≥0, S≥0, P≥0, Q≥0, Σ_a Q o a = 1 are assumed; Σπ=1, Σ_o P=1 and S≤1 are not needed). Log corollary Γ ≤ L given in natural log (`control_le_revelation_log`, requires s>0, s₀>0).
 
-`MTI.experience_theorem` — `lean/MTI/MTI/Theory.lean:67`
+`MTI.experience_theorem` — `lean/MTI/MTI/Theory.lean:69`
 
 ```lean
 theorem experience_theorem (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ → O → ℝ) (Q : O → A → ℝ)
     (hπ : ∀ θ, 0 ≤ π θ) (hS : ∀ θ a, 0 ≤ S θ a) (hP : ∀ θ o, 0 ≤ P θ o)
     (hQ : ∀ o a, 0 ≤ Q o a) (hQ1 : ∀ o, ∑ a, Q o a = 1) :
-    success π S P Q ≤ leakage P * blindValue π S
+    success π S P Q ≤ revelation P * blindValue π S
 ```
 
-`MTI.control_le_leakage_log` — `lean/MTI/MTI/Theory.lean:119`
+`MTI.control_le_revelation_log` — `lean/MTI/MTI/Theory.lean:121`
 
 ```lean
-theorem control_le_leakage_log (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ → O → ℝ)
+theorem control_le_revelation_log (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ → O → ℝ)
     (Q : O → A → ℝ) (hπ : ∀ θ, 0 ≤ π θ) (hS : ∀ θ a, 0 ≤ S θ a) (hP : ∀ θ o, 0 ≤ P θ o)
     (hQ : ∀ o a, 0 ≤ Q o a) (hQ1 : ∀ o, ∑ a, Q o a = 1)
     (hs : 0 < success π S P Q) (hs₀ : 0 < blindValue π S) :
-    Real.log (success π S P Q) - Real.log (blindValue π S) ≤ Real.log (leakage P)
+    Real.log (success π S P Q) - Real.log (blindValue π S) ≤ Real.log (revelation P)
 ```
 
 ### T1b — Cardinality form: s ≤ |O|·s₀ (and 1 ≤ Λ ≤ |O|)
 
 Status: PROVED. Here P is assumed stochastic (needed for P θ o ≤ 1).
 
-`MTI.leakage_le_card` — `lean/MTI/MTI/Theory.lean:98`
+`MTI.revelation_le_card` — `lean/MTI/MTI/Theory.lean:100`
 
 ```lean
-theorem leakage_le_card (P : Θ → O → ℝ) (hP : ∀ θ o, 0 ≤ P θ o)
-    (hP1 : ∀ θ, ∑ o, P θ o = 1) : leakage P ≤ Fintype.card O
+theorem revelation_le_card (P : Θ → O → ℝ) (hP : ∀ θ o, 0 ≤ P θ o)
+    (hP1 : ∀ θ, ∑ o, P θ o = 1) : revelation P ≤ Fintype.card O
 ```
 
-`MTI.one_le_leakage` — `lean/MTI/MTI/Theory.lean:106`
+`MTI.one_le_revelation` — `lean/MTI/MTI/Theory.lean:108`
 
 ```lean
-theorem one_le_leakage (P : Θ → O → ℝ) (hP1 : ∀ θ, ∑ o, P θ o = 1) : 1 ≤ leakage P
+theorem one_le_revelation (P : Θ → O → ℝ) (hP1 : ∀ θ, ∑ o, P θ o = 1) : 1 ≤ revelation P
 ```
 
-`MTI.experience_theorem_card` — `lean/MTI/MTI/Theory.lean:111`
+`MTI.experience_theorem_card` — `lean/MTI/MTI/Theory.lean:113`
 
 ```lean
 theorem experience_theorem_card (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ → O → ℝ)
@@ -84,63 +107,63 @@ theorem experience_theorem_card (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ
 
 ### T2 — Tightness
 
-Status: PROVED for every k. Instance: `tPrior k θ = 1/2^k`, `tGain k θ a = [a=θ]`, `tChan k θ o = [o=θ]`, `tPol k o a = [a=o]` on `Fin (2^k)` (Theory.lean:142-145). Gives s = 1, s₀ = 1/2^k, Λ = 2^k and s = Λ·s₀.
+Status: PROVED for every k. Instance: `tPrior k θ = 1/2^k`, `tGain k θ a = [a=θ]`, `tChan k θ o = [o=θ]`, `tPol k o a = [a=o]` on `Fin (2^k)` (Theory.lean:144-147). Gives s = 1, s₀ = 1/2^k, Λ = 2^k and s = Λ·s₀.
 
-`MTI.tightness` — `lean/MTI/MTI/Theory.lean:174`
+`MTI.tightness` — `lean/MTI/MTI/Theory.lean:176`
 
 ```lean
 theorem tightness :
     success (tPrior k) (tGain k) (tChan k) (tPol k) = 1 ∧
     blindValue (tPrior k) (tGain k) = 1 / (2 : ℝ) ^ k ∧
-    leakage (tChan k) = (2 : ℝ) ^ k ∧
+    revelation (tChan k) = (2 : ℝ) ^ k ∧
     success (tPrior k) (tGain k) (tChan k) (tPol k) =
-      leakage (tChan k) * blindValue (tPrior k) (tGain k)
+      revelation (tChan k) * blindValue (tPrior k) (tGain k)
 ```
 
 ### T3 — Adaptive chain rule
 
-Status: PROVED. Two-stage kernel `adaptive2 P₁ P₂ θ (o₁,o₂) = P₁ θ o₁ * P₂ θ o₁ o₂`. n-round form: `adaptiveKernel step n θ h` is defined recursively (round t channel `step t θ h` depends on the history `h : Fin t → O`); proved Λ ≤ ∏_{t<n} B_t for any per-round bounds B_t on the conditional leakages, hence Λ ≤ |O|^n for stochastic rounds. Extra hypothesis `[Nonempty O]` in the n-round versions: without it the product form is false (O = ∅, B 0 = 1, B 1 = −1: hB is vacuous at t=1 since there are no histories, Λ(K₂)=0 > −1). The |O|^n corollary would also hold for O = ∅, but it is stated with `[Nonempty O]` too (harmless: a round with no possible observation is meaningless). Wordle corollary (243^t/2315) is not separately formalised; it is T1 + `leakage_rounds_le_card_pow` with |O| = 243.
+Status: PROVED. Two-stage kernel `adaptive2 P₁ P₂ θ (o₁,o₂) = P₁ θ o₁ * P₂ θ o₁ o₂`. n-round form: `adaptiveKernel step n θ h` is defined recursively (round t channel `step t θ h` depends on the history `h : Fin t → O`); proved Λ ≤ ∏_{t<n} B_t for any per-round bounds B_t on the conditional revelations, hence Λ ≤ |O|^n for stochastic rounds. Extra hypothesis `[Nonempty O]` in the n-round versions: without it the product form is false (O = ∅, B 0 = 1, B 1 = −1: hB is vacuous at t=1 since there are no histories, Λ(K₂)=0 > −1). The |O|^n corollary would also hold for O = ∅, but it is stated with `[Nonempty O]` too (harmless: a round with no possible observation is meaningless). The Wordle corollary is formalised in Guessing.lean (`Wordle.wordle_ceiling`, below). Variable-length strategies: Adaptive.lean.
 
-`MTI.chain_rule_bound` — `lean/MTI/MTI/Theory.lean:198`
+`MTI.chain_rule_bound` — `lean/MTI/MTI/Theory.lean:200`
 
 ```lean
 theorem chain_rule_bound (P₁ : Θ → O₁ → ℝ) (P₂ : Θ → O₁ → O₂ → ℝ)
     (h₁ : ∀ θ o₁, 0 ≤ P₁ θ o₁) (h₂ : ∀ θ o₁ o₂, 0 ≤ P₂ θ o₁ o₂) (B : ℝ)
-    (hB : ∀ o₁, leakage (fun θ o₂ => P₂ θ o₁ o₂) ≤ B) :
-    leakage (adaptive2 P₁ P₂) ≤ leakage P₁ * B
+    (hB : ∀ o₁, revelation (fun θ o₂ => P₂ θ o₁ o₂) ≤ B) :
+    revelation (adaptive2 P₁ P₂) ≤ revelation P₁ * B
 ```
 
-`MTI.chain_rule` — `lean/MTI/MTI/Theory.lean:214`
+`MTI.chain_rule` — `lean/MTI/MTI/Theory.lean:216`
 
 ```lean
 theorem chain_rule [Nonempty O₁] (P₁ : Θ → O₁ → ℝ) (P₂ : Θ → O₁ → O₂ → ℝ)
     (h₁ : ∀ θ o₁, 0 ≤ P₁ θ o₁) (h₂ : ∀ θ o₁ o₂, 0 ≤ P₂ θ o₁ o₂) :
-    leakage (adaptive2 P₁ P₂) ≤
-      leakage P₁ * univ.sup' univ_nonempty (fun o₁ => leakage (fun θ o₂ => P₂ θ o₁ o₂))
+    revelation (adaptive2 P₁ P₂) ≤
+      revelation P₁ * univ.sup' univ_nonempty (fun o₁ => revelation (fun θ o₂ => P₂ θ o₁ o₂))
 ```
 
-`MTI.chain_rule_rounds` — `lean/MTI/MTI/Theory.lean:245`
+`MTI.chain_rule_rounds` — `lean/MTI/MTI/Theory.lean:247`
 
 ```lean
 theorem chain_rule_rounds [Nonempty O] (step : (t : ℕ) → Θ → (Fin t → O) → O → ℝ)
     (hs : ∀ t θ h o, 0 ≤ step t θ h o) (B : ℕ → ℝ)
-    (hB : ∀ t (h : Fin t → O), leakage (fun θ o => step t θ h o) ≤ B t) :
-    ∀ n, leakage (adaptiveKernel step n) ≤ ∏ t ∈ range n, B t
+    (hB : ∀ t (h : Fin t → O), revelation (fun θ o => step t θ h o) ≤ B t) :
+    ∀ n, revelation (adaptiveKernel step n) ≤ ∏ t ∈ range n, B t
 ```
 
-`MTI.leakage_rounds_le_card_pow` — `lean/MTI/MTI/Theory.lean:262`
+`MTI.revelation_rounds_le_card_pow` — `lean/MTI/MTI/Theory.lean:264`
 
 ```lean
-theorem leakage_rounds_le_card_pow [Nonempty O] (step : (t : ℕ) → Θ → (Fin t → O) → O → ℝ)
+theorem revelation_rounds_le_card_pow [Nonempty O] (step : (t : ℕ) → Θ → (Fin t → O) → O → ℝ)
     (hs : ∀ t θ h o, 0 ≤ step t θ h o) (hs1 : ∀ t θ h, ∑ o, step t θ h o = 1) (n : ℕ) :
-    leakage (adaptiveKernel step n) ≤ (Fintype.card O : ℝ) ^ n
+    revelation (adaptiveKernel step n) ≤ (Fintype.card O : ℝ) ^ n
 ```
 
 ### T4 — Control converse
 
-Status: PROVED. `rowMax W y = max_a W a y` (Theory.lean:278). Normalised version uses 1/|G|; for G = ∅ both sides are 0 (Lean division by 0), so no M ≥ 1 hypothesis is needed.
+Status: PROVED. `rowMax W y = max_a W a y` (Theory.lean:280). Normalised version uses 1/|G|; for G = ∅ both sides are 0 only because Lean defines x/0 = 0 — an artefact, not a strengthening (the paper assumes M ≥ 1).
 
-`MTI.control_converse` — `lean/MTI/MTI/Theory.lean:282`
+`MTI.control_converse` — `lean/MTI/MTI/Theory.lean:284`
 
 ```lean
 theorem control_converse (W : A → Y → ℝ) (Q : Y → A → ℝ) (G : Finset Y)
@@ -148,7 +171,7 @@ theorem control_converse (W : A → Y → ℝ) (Q : Y → A → ℝ) (G : Finset
     ∑ g ∈ G, ∑ a, Q g a * W a g ≤ ∑ y, rowMax W y
 ```
 
-`MTI.control_converse_avg` — `lean/MTI/MTI/Theory.lean:298`
+`MTI.control_converse_avg` — `lean/MTI/MTI/Theory.lean:300`
 
 ```lean
 theorem control_converse_avg (W : A → Y → ℝ) (Q : Y → A → ℝ) (G : Finset Y)
@@ -160,14 +183,14 @@ theorem control_converse_avg (W : A → Y → ℝ) (Q : Y → A → ℝ) (G : Fi
 
 Status: PROVED. `mixture π P x = Σ_θ π θ * P θ x`. Log forms in natural log and in bits (`Real.logb 2`). Sequences are any type X (no finiteness needed).
 
-`MTI.mixture_dominance` — `lean/MTI/MTI/Theory.lean:316`
+`MTI.mixture_dominance` — `lean/MTI/MTI/Theory.lean:318`
 
 ```lean
 theorem mixture_dominance (π : Θ → ℝ) (P : Θ → X → ℝ) (hπ : ∀ θ, 0 ≤ π θ)
     (hP : ∀ θ x, 0 ≤ P θ x) (θ : Θ) (x : X) : π θ * P θ x ≤ mixture π P x
 ```
 
-`MTI.mixture_regret` — `lean/MTI/MTI/Theory.lean:321`
+`MTI.mixture_regret` — `lean/MTI/MTI/Theory.lean:323`
 
 ```lean
 theorem mixture_regret (π : Θ → ℝ) (P : Θ → X → ℝ) (hπ : ∀ θ, 0 ≤ π θ)
@@ -175,7 +198,7 @@ theorem mixture_regret (π : Θ → ℝ) (P : Θ → X → ℝ) (hπ : ∀ θ, 0
     -Real.log (mixture π P x) ≤ -Real.log (P θ x) + Real.log (1 / π θ)
 ```
 
-`MTI.mixture_regret_bits` — `lean/MTI/MTI/Theory.lean:332`
+`MTI.mixture_regret_bits` — `lean/MTI/MTI/Theory.lean:334`
 
 ```lean
 theorem mixture_regret_bits (π : Θ → ℝ) (P : Θ → X → ℝ) (hπ : ∀ θ, 0 ≤ π θ)
@@ -187,7 +210,7 @@ theorem mixture_regret_bits (π : Θ → ℝ) (P : Θ → X → ℝ) (hπ : ∀ 
 
 Status: PROVED. Requires M ≥ 1 (`0 < M`; for M = 0 the ∃ is false). Regret form additionally assumes q(x i) > 0 for all i (otherwise −log q = 0 under Lean's `Real.log 0 = 0` convention; the regret is +∞ informally).
 
-`MTI.learning_converse` — `lean/MTI/MTI/Theory.lean:343`
+`MTI.learning_converse` — `lean/MTI/MTI/Theory.lean:345`
 
 ```lean
 theorem learning_converse [Fintype X] (q : X → ℝ) (hq : ∀ x, 0 ≤ q x) (hq1 : ∑ x, q x ≤ 1)
@@ -195,13 +218,73 @@ theorem learning_converse [Fintype X] (q : X → ℝ) (hq : ∀ x, 0 ≤ q x) (h
     ∃ i, q (x i) ≤ 1 / M
 ```
 
-`MTI.learning_converse_log` — `lean/MTI/MTI/Theory.lean:361`
+`MTI.learning_converse_log` — `lean/MTI/MTI/Theory.lean:363`
 
 ```lean
 theorem learning_converse_log [Fintype X] (q : X → ℝ) (hq : ∀ x, 0 ≤ q x)
     (hq1 : ∑ x, q x ≤ 1) {M : ℕ} (hM : 0 < M) (x : Fin M → X) (hx : Function.Injective x)
     (hpos : ∀ i, 0 < q (x i)) : ∃ i, Real.log M ≤ -Real.log (q (x i))
 ```
+
+## Extensions (Extensions.lean) — round-1 revision
+
+| paper | Lean | file:line | hypotheses / notes |
+|---|---|---|---|
+| T1, deterministic policy | `experience_theorem_det` | Extensions.lean:47 | π,S,P ≥ 0 |
+| Def. Bayes value s* | `bayesValue` | Extensions.lean:57 | Σ_o max_a Σ_θ π P S |
+| Thm attainable: s ≤ s* | `success_le_bayesValue` | Extensions.lean:61 | Q ≥ 0, Σ_a Q = 1 (no sign condition on π,S,P needed) |
+| s* attained by deterministic Bayes policy | `bayesValue_attained` | Extensions.lean:73 | — |
+| s₀ ≤ s* | `blindValue_le_bayesValue` | Extensions.lean:84 | Σ_o P θ o = 1 only |
+| s* ≤ Λ s₀ | `bayesValue_le_revelation_mul` | Extensions.lean:95 | π,S,P ≥ 0 |
+| chain s ≤ s* ≤ Λ s₀ | `success_le_bayesValue_le` | Extensions.lean:104 | |
+| Prop. identification attains R | `ml_attains` | Extensions.lean:131 | uniform prior `unifPrior`, `idGain`, A = Θ; P ≥ 0 |
+| Λ ≤ |Θ| | `revelation_le_card_worlds` | Extensions.lean:152 | P ≥ 0, Σ_o P = 1 |
+| Λ ≤ |support| | `revelation_le_support`, `revelation_le_supportCard` | Extensions.lean:162, 176 | 0 ≤ P ≤ 1 |
+| Λ of deterministic channel = #image | `revelation_det` | Extensions.lean:184 | |
+| Shtarkov/NML | `nml_sum`, `nml_regret`, `shtarkov_lower` | Extensions.lean:214, 219, 225 | `shtarkov_lower` needs `[Nonempty O]`, P ≥ 0, Σq ≤ 1 (q may be negative somewhere: still true) |
+| Lemma private randomness | `revelation_coinMix`, `revelation_coinMix_le`, `revelation_indep_coin`, `randomized_experience_theorem` | Extensions.lean:251, 265, 277, 284 | coin law ν ≥ 0, Σν = 1; coin-dependent channels `P r : Θ → Ω r → ℝ` (dependent observation types) |
+| Thm input–output | `input_output` | Extensions.lean:311 | Σ_{g∈G} success(g) ≤ Λ(P)·Σ_y max_a W̄_π(y|a); `avgWorld` = W̄_π |
+| Lemma certificate | `certificate` | Extensions.lean:361 | contrapositive form: success > Λ(P)·B·s₀ ⇒ ∃ o, Λ(P'(·|·,o)) > B |
+
+## Decision trees (Adaptive.lean)
+
+`DTree Θ O` is an inductive type (`leaf | node (P : Θ → O → ℝ) (next : O → DTree Θ O)`); `Leaves T` is the
+finite type of complete transcripts (`PUnit` at a leaf, `Σ o, Leaves (next o)` at a node) with a recursive
+`Fintype` instance; `pathProb T : Θ → Leaves T → ℝ` is the product of node probabilities — the strategy's
+experience channel. `pathBound c T` = max over root-to-leaf paths of ∏ c(P_v); `depth T` = max number of
+experiments on a path. Variable alphabets: all nodes share an ambient finite `O`; a node whose experiment
+has |O_q| outcomes puts zero mass elsewhere, and `supportCard P` counts its possible outcomes.
+
+| paper | Lean | file:line |
+|---|---|---|
+| Thm tree: Λ ≤ max_paths ∏ c_v | `revelation_tree_le` | Adaptive.lean:89 |
+| … with c_v = |O_v| | `revelation_tree_le_paths` | Adaptive.lean:124 |
+| … ≤ m^K | `revelation_tree_le_pow` | Adaptive.lean:148 |
+| T1 for trees | `tree_experience_theorem` | Adaptive.lean:159 |
+| Thm sequential (open-loop baseline) | `sequential_experience_theorem` | Adaptive.lean:175 |
+
+`sequential_experience_theorem` is T1 (`experience_theorem_det`) instantiated with action set `Fin n → A`
+and a tree channel; its content is the reduction, not a new inequality.
+
+## Guessing games and the Wordle ceiling (Guessing.lean)
+
+Deterministic strategy `guess : (t : ℕ) → (Fin t → Pat) → G`, feedback `fb : G → Θ → Pat`, injective naming
+`w : Θ → G` (G arbitrary, e.g. `Word 5 = Fin 5 → Char`). `hist t θ` is defined by well-founded recursion.
+
+| paper | Lean | file:line |
+|---|---|---|
+| strategy kernel = paper's `adaptiveKernel` is deterministic | `hist_kernel`, `revelation_hist` | Guessing.lean:55, 76 |
+| padding convention | `solvedWithin_iff` | Guessing.lean:101 |
+| ceiling #histories/|Θ| (T1 + chain rule instantiated) | `guessing_ceiling_image` | Guessing.lean:137 |
+| ceiling |Pat|^t/|Θ| | `guessing_ceiling` | Guessing.lean:170 |
+| guess-2 ceiling n(g)/|Θ| | `guessing_ceiling_two` | Guessing.lean:182 |
+| Prop. consistent agents attain | `consistent_attains` | Guessing.lean:203 |
+| Wordle: ≤ 243^t/M | `Wordle.wordle_ceiling` | Guessing.lean:239 |
+| Wordle guess 2: ≤ n(g)/M | `Wordle.wordle_ceiling_two` | Guessing.lean:254 |
+
+The proof of `guessing_ceiling_image` applies `experience_theorem_det` with uniform prior, action set
+`Option Θ` (the answer named by the padded guess, `none` for non-answers), identification gain and the
+deterministic channel `adaptiveKernel (stepK fb guess) t`; s₀ ≤ 1/|Θ| and Λ = #image(hist t) ≤ |Pat|^t.
 
 ## Wordle kernel (Wordle.lean)
 
@@ -253,16 +336,29 @@ theorem nongray_count (g a : Word n) (c : Char) :
     #(univ.filter fun i => feedback g a i ≠ .gray ∧ g i = c) = min (count g c) (count a c)
 ```
 
+### two-pass algorithm = closed form
+
+`MTI.Wordle.twoPass_eq_feedback` — `lean/MTI/MTI/Wordle.lean:308`
+
+```lean
+theorem twoPass_eq_feedback (g a : Word n) : twoPass g a = feedback g a
+```
+
+`twoPass` = fold of `pass2Step` (mutable count map via `Function.update`, colours written left to right)
+started from `pass1` (fold counting non-green answer letters). This pins down left-to-right allocation of
+duplicate-letter yellows, which (a)–(c) alone do not (a right-to-left variant also satisfies (a)–(c)).
+(d) and (e) below are generic facts about candidate filtering that hold for any feedback function.
+
 ### (d) soundness of candidate filtering
 
-`MTI.Wordle.answer_consistent` — `lean/MTI/MTI/Wordle.lean:171`
+`MTI.Wordle.answer_consistent` — `lean/MTI/MTI/Wordle.lean:329`
 
 ```lean
 theorem answer_consistent (ans : Word n) (guesses : List (Word n)) :
     consistent ans (history ans guesses)
 ```
 
-`MTI.Wordle.consistent_history_iff` — `lean/MTI/MTI/Wordle.lean:179`
+`MTI.Wordle.consistent_history_iff` — `lean/MTI/MTI/Wordle.lean:337`
 
 ```lean
 theorem consistent_history_iff (a b : Word n) (guesses : List (Word n)) :
@@ -271,7 +367,7 @@ theorem consistent_history_iff (a b : Word n) (guesses : List (Word n)) :
 
 ### (e) indistinguishability
 
-`MTI.Wordle.indistinguishable` — `lean/MTI/MTI/Wordle.lean:190`
+`MTI.Wordle.indistinguishable` — `lean/MTI/MTI/Wordle.lean:348`
 
 ```lean
 theorem indistinguishable (a b : Word n) (guesses : List (Word n))
@@ -297,15 +393,15 @@ vectors=5459241 mismatches=0
 
 ```
 'MTI.experience_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MTI.leakage_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MTI.one_le_leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.one_le_revelation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.experience_theorem_card' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MTI.control_le_leakage_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.control_le_revelation_log' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.tightness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.chain_rule_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.chain_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.chain_rule_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MTI.leakage_rounds_le_card_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_rounds_le_card_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.control_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.control_converse_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.mixture_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -313,19 +409,66 @@ vectors=5459241 mismatches=0
 'MTI.mixture_regret_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.learning_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.learning_converse_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.experience_theorem_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.success_le_bayesValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.bayesValue_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.blindValue_le_bayesValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.bayesValue_le_revelation_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.success_le_bayesValue_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.ml_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_le_card_worlds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_le_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_le_supportCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.nml_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.nml_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.shtarkov_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_coinMix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_coinMix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_indep_coin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.randomized_experience_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.input_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.DTree.revelation_tree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.DTree.revelation_tree_le_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.DTree.revelation_tree_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.DTree.tree_experience_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.DTree.sequential_experience_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.hist_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_hist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.solvedWithin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.guessing_ceiling_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.guessing_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.guessing_ceiling_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.consistent_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Wordle.wordle_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Wordle.wordle_ceiling_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Wordle.feedback_self' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Wordle.feedback_green_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Wordle.card_rank_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Wordle.nongray_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Wordle.twoPass_eq_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Wordle.answer_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Wordle.consistent_history_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Wordle.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Circuit.equiv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Circuit.equiv_iff_denote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Circuit.evalAll_getD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Circuit.output_eq_denote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Circuit.length_allAssign' depends on axioms: [propext, Quot.sound]
+'MTI.Circuit.truthTable_length' depends on axioms: [propext, Classical.choice]
+'MTI.Circuit.truthTable_eq_denote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Circuit.rowInp_eq_toInp' depends on axioms: [propext, Classical.choice]
 ```
 
-## Deviations from THEORY.md
+## Deviations from the paper's informal statements
 
-1. **Weaker hypotheses (stronger theorems)** — T1 does not need Σπ = 1, Σ_o P θ o = 1, or S ≤ 1; T4 does not need |G| ≥ 1; T5 does not need Σπ = 1 or π > 0 for the multiplicative form.
-2. **T3 n-round** — stated with the general per-round bound `B t` (product form, `∏_{t<n} B t`) and an added `[Nonempty O]`; without `Nonempty O` the product form is false (counterexample above). Log form 'L ≤ Σ_t max L_t' is the log of the proved product form; not stated with logs in Lean.
-3. **Logs** — natural log (`Real.log`) for T1/T5b log corollaries; T5 also in bits (`Real.logb 2`). Log statements carry positivity hypotheses (s>0, s₀>0; π θ>0, P θ x>0; q(x i)>0) because Lean's `Real.log 0 = 0`.
-4. **T5b** needs M ≥ 1 (stated as `0 < M`); q is over a `Fintype X` of sequences.
-5. No statement in THEORY.md was found to be false as written; the Wordle corollary `243^t/2315` is not separately formalised (it follows from T1 + `leakage_rounds_le_card_pow`).
+1. **Weaker hypotheses (stronger theorems)** — T1 does not need Σπ = 1, Σ_o P θ o = 1, or S ≤ 1. T5 (multiplicative) needs π ≥ 0 but not π > 0. `success_le_bayesValue` needs no sign conditions on π, S, P.
+2. **T4** — `control_converse_avg` divides by |G|; for G = ∅ it reads 0 ≤ 0 only because Lean defines x/0 = 0. This is NOT a strengthening; the paper assumes M ≥ 1.
+3. **T3 n-round** — general per-round bounds `B t`, product form, with `[Nonempty O]`; without it the product form is false (O = ∅, B 0 = 1, B 1 = −1: hB vacuous at t = 1, Λ = 0 > −1). Trees also assume `[Nonempty O]` (needed for `sup'`).
+4. **Logs** — natural log for T1/T5b log corollaries; T5 also in bits. Positivity hypotheses because `Real.log 0 = 0`. Attainable control, Shtarkov and input–output are stated multiplicatively.
+5. **T5b** needs M ≥ 1; `shtarkov_lower` needs a nonempty alphabet.
+6. **Wordle ceiling** — deterministic strategies defined on all histories; randomized agents are averages (paper). Answers indexed by `Fin M` with injective naming into `Word 5`; n(trace) = 150 is computed in Python.
+7. **Certificate lemma** — only the deterministic inequality; the confidence statement (Clopper–Pearson under i.i.d. sampling) is informal.
+
+No statement of the paper was found to be false as written.

@@ -1,7 +1,7 @@
 \section{The Agent--World System}
 \label{sec:model}
 
-All sets are finite and nonempty. Logarithms are to base 2 unless stated otherwise, so that information and control are measured in bits.
+Unless stated otherwise all sets are finite and nonempty; Proposition~\ref{prop:general-theta} extends the main bound to arbitrary measurable world sets. Logarithms are to base 2, so that information and control are measured in bits.
 
 \begin{definition}[Agent--world system]\label{def:system}
 An \emph{agent--world system} consists of
@@ -18,7 +18,8 @@ The \emph{success} of the agent is
 \end{equation}
 \end{definition}
 
-The gain function is the only place where the goal enters, and it enters only through numbers. Identification of the world (``guess the secret word'') is $S(\theta,a)=\ind{a=\theta}$. Reaching a set of target outcomes through a stochastic world is $S(\theta,a)=\sum_{y\in g}W_\theta(y\mid a)$, as in Figure~\ref{fig:diagram}. Prediction, classification, navigation, persuasion and so on are all of this form. Nothing below depends on which goal is chosen.
+The prior $\pi$ is the \emph{reference prior} of the analyst. All information accounting below is relative to it (Section~\ref{sec:nature-nurture}).
+The gain function is the only place where the goal enters, and it enters only through numbers. Identification of the world (``guess the secret word'') is $S(\theta,a)=\ind{a=\theta}$. Reaching a set of target outcomes through a stochastic world is $S(\theta,a)=\sum_{y\in g}W_\theta(y\mid a)$, as in Figure~\ref{fig:diagram}. Goals that depend on a whole sequence of actions are covered by Theorem~\ref{thm:sequential}. Worlds that respond to actions fit the model only if $\theta$ is the full response function (initial state and all noise), which makes $\Theta$, and possibly $R$, very large.
 
 \begin{definition}[Blind value, revealable information, control]\label{def:quantities}
 The \emph{blind value} is the best success achievable without experience,
@@ -29,48 +30,56 @@ The \emph{revealable information} of the experience channel, the most that exper
 \begin{equation}\label{eq:revealable}
   R(P)=\log\Lambda(P)\ \text{bits},\qquad \Lambda(P)=2^{R(P)}=\sum_{o\in O}\max_{\theta\in\Theta}P(o\mid\theta),
 \end{equation}
-and we call $\Lambda(P)$ the \emph{revelation factor}.
-When $s,s_0>0$, the \emph{control} achieved by the agent is
+and we call $\Lambda(P)$ the \emph{revelation factor}. $R$ is a worst-case quantity, and we call its units \emph{worst-case} (or \emph{maximal}) bits when they must be distinguished from Shannon bits (Proposition~\ref{prop:mi}).
+When $s_0>0$, the \emph{control} achieved by the agent is
 \begin{equation}\label{eq:control}
   \Gamma=\log\frac{s(P,Q)}{s_0}\ \text{bits},
 \end{equation}
-and, when $R(P)>0$, its \emph{conversion efficiency} is $\eta=\Gamma/R(P)$.
+with the convention $\Gamma=-\infty$ when $s=0$. (If $s_0=0$, then $s=0$ for every agent by Theorem~\ref{thm:experience}; such goals are excluded.)
 \end{definition}
 
 Several remarks fix the interpretation.
 
-\emph{The blind value is a fair baseline.} A randomized blind policy cannot beat $s_0$, because its success is an average of the values of individual actions. Likewise, a channel whose output does not depend on $\theta$ yields success at most $s_0$. Control therefore measures exactly what experience adds.
+\emph{The blind value is a fair baseline.} A randomized blind policy cannot beat $s_0$, because its success is an average of the values of individual actions. Likewise, a channel whose output does not depend on $\theta$ yields success at most $s_0$. Control therefore measures what experience adds. The baseline knows $\pi$ and has unbounded computation; an agent that cannot optimize over $\pi$ may improve on its \emph{own} blind performance by computation alone, which the theory does not count as control.
 
-\emph{Revealable information depends on neither the prior nor the goal.} $\Lambda(P)$ is a property of the channel alone. For a stochastic channel $1\le\Lambda(P)\le|O|$: the lower bound holds because $\sum_o\max_\theta P(o\mid\theta)\ge\sum_oP(o\mid\theta')=1$ for any $\theta'$, and the upper bound because each column maximum is at most 1. A channel that ignores $\theta$ has $\Lambda=1$ and $R=0$. For a deterministic channel, $\Lambda(P)$ is the number of distinct observations that can occur, so $R(P)$ is the logarithm of the number of distinguishable classes of worlds. $R$ coincides with what the quantitative-information-flow literature calls the maximal leakage \citep{issa2020operational} or multiplicative Bayes capacity \citep{alvim2020qif}. We avoid that name because of its security connotation: here the `secret' is the world, and revealing it is the point. $R$ is also the Sibson mutual information of order $\infty$ maximized over priors, that is, the Rényi capacity of order $\infty$ \citep{sibson1969,csiszar1995}.
+\emph{Revealable information depends on the prior only through its support, and not on the goal.} Definition~\eqref{eq:revealable} takes the maximum over all of $\Theta$; taking it over the support of $\pi$ gives a value that is no larger and for which every result below remains valid. For a stochastic channel $1\le\Lambda(P)\le\min(|O|,|\Theta|)$. For a deterministic channel, $\Lambda(P)$ is the number of distinct observations that can occur, so $R(P)$ is the logarithm of the number of distinguishable classes of worlds. In quantitative information flow, $R$ is the maximal leakage \citep{issa2020operational}, or multiplicative Bayes capacity \citep{alvim2020qif}. In universal coding, $\Lambda$ is the Shtarkov sum of the model class $\{P(\cdot\mid\theta)\}_\theta$ (Theorem~\ref{thm:shtarkov}). For every prior with full support, $R$ equals Sibson's mutual information of order $\infty$, and it is the Rényi capacity of order $\infty$. The maximized Sibson and Arimoto informations coincide at every order \citep{sibson1969,csiszar1995}.
 
-\emph{Control is relative.} $\Gamma$ compares the agent with the best blind agent facing the same goal and prior. An easy goal (large $s_0$) leaves little room for control, and $\Gamma\le\log(1/s_0)$ always, since $s\le1$. Control can be negative: an agent that misuses its experience can do worse than the blind optimum.
+\emph{Control is relative} to the best blind agent with the same goal and prior. Because $S\le1$, $\Gamma\le\log(1/s_0)$, and control is negative for an agent that does worse than the blind optimum.
 
-\emph{Experience is anything that depends on the world.} The theory does not distinguish observations made during a task, data seen during training, instructions received from a teacher, and structure placed in the agent by design or evolution. Each is a channel from $\theta$ to something the policy can condition on. This is the sense in which the theory unifies nature and nurture (Section~\ref{sec:nature-nurture}).
+\emph{Experience is anything that depends on the world}: observations during a task, training data, instruction and designed structure are, relative to the reference prior, all channels from $\theta$ (Section~\ref{sec:nature-nurture}).
 
-\subsection{Acquisition and conversion}
+\subsection{Attainable control, efficiency, acquisition and conversion}
 \label{sec:measure}
 
-An agent may fall short of the bound in two ways. It may gather experience that can reveal little about the world (poor \emph{acquisition}), or it may fail to turn what its experience reveals into success (poor \emph{conversion}). We make this precise with the \emph{conversion ratio}
-\begin{equation}\label{eq:rho}
-  \rho=\frac{s}{\Lambda(P)\,s_0}\in[0,1],\qquad\text{so that}\qquad \Gamma=R(P)+\log\rho .
+Revealable information bounds control for \emph{every} goal, so for a particular goal it can be far from attainable. The goal-specific benchmark is the best success any policy can reach with the same channel.
+
+\begin{definition}[Attainable control and efficiencies]\label{def:attainable}
+The \emph{Bayes value} of goal $S$ under channel $P$ is
+\[
+s^*(S,P)=\max_Qs(P,Q)=\sum_o\max_a\sum_\theta\pi(\theta)P(o\mid\theta)S(\theta,a),
+\]
+attained by the deterministic Bayes policy (Theorem~\ref{thm:attainable}). The \emph{attainable control} is $\Gamma^*(S,P)=\log\big(s^*(S,P)/s_0\big)$. When $\Gamma^*>0$, the \emph{agent efficiency} is $\varepsilon=\Gamma/\Gamma^*\in(-\infty,1]$, and when $R(P)>0$ the \emph{channel relevance} is $\kappa=\Gamma^*/R(P)\in[0,1]$.
+\end{definition}
+
+By Theorem~\ref{thm:attainable}, $\Gamma\le\Gamma^*\le R(P)$, and $\Gamma^*\ge0$ for a stochastic channel. Agent efficiency measures the agent against what its experience makes attainable for its goal; channel relevance measures how much of what the experience can reveal matters for the goal. Their product $\Gamma/R=\varepsilon\kappa$ is the \emph{ceiling ratio}, which an earlier version of this paper called conversion efficiency $\eta$. It mixes the two (an optimal agent has a small ceiling ratio when the channel reveals much that the goal does not need), so we report it only as a ratio to the goal-uniform ceiling, not as a measure of the agent. $\Gamma^*$ is computable whenever the posterior is: exactly in Wordle and in the finite-prior engineering families, approximately in the others.
+
+\paragraph{Interactive tasks.} When the agent chooses its own experiments under a budget, for example which word to guess in Wordle, the channel itself depends on the agent. Let $\tau$ be the agent's experiment strategy (a decision tree, possibly randomized; Theorem~\ref{thm:tree}) and $P_\tau$ the channel it induces. Let $s^*_K$ be the largest success over all strategies with at most $K$ experiments followed by any action, and $\Gamma^*_K=\log(s^*_K/s_0)$ the \emph{budget-$K$ attainable control}. Then $\Gamma\le\Gamma^*(S,P_\tau)\le\Gamma^*_K$, and
+\begin{equation}\label{eq:decomp}
+\Gamma=\Gamma^*_K-\underbrace{\big(\Gamma^*_K-\Gamma^*(S,P_\tau)\big)}_{\text{acquisition loss}\ \ge0}-\underbrace{\big(\Gamma^*(S,P_\tau)-\Gamma\big)}_{\text{conversion loss}\ \ge0},
 \end{equation}
-The identity in \eqref{eq:rho} is immediate from the definitions, and $\rho\le1$ is Theorem~\ref{thm:experience}. Control is revealable information acquired minus a conversion loss $-\log\rho\ge0$. In interactive tasks, where the agent chooses its experiments (for example, which word to guess in Wordle), $\Lambda(P)$ itself depends on the agent's behaviour. Acquisition and conversion are then both attributes of the agent, and they can trade off against each other: an action may be good for learning and useless for winning, or the reverse. Section~\ref{sec:wordle} shows this tradeoff explicitly.
+or multiplicatively $\varepsilon_K=\Gamma/\Gamma^*_K=\alpha\,c$, with \emph{acquisition efficiency} $\alpha=\Gamma^*(S,P_\tau)/\Gamma^*_K\in[0,1]$ and \emph{conversion efficiency} $c=\Gamma/\Gamma^*(S,P_\tau)\in(-\infty,1]$. Over tasks drawn from the prior, the mean posterior-expected success of the Bayes action given the agent's own observations is an unbiased estimate of $s^*(S,P_\tau)$.
 
-Revealable information is a worst-case quantity. The average-case analogue is Shannon's mutual information, which never exceeds it.
+The \emph{ceiling ratio} of the agent's own channel, $\rho=s/(\Lambda(P_\tau)s_0)\in[0,1]$, satisfies $\Gamma=R(P_\tau)+\log\rho$ by Theorem~\ref{thm:experience}. In general $\rho\le s/s^*(S,P_\tau)$. For identification under a uniform prior, which includes Wordle with the padding convention of Definition~\ref{def:padding}, $s^*(S,P_\tau)=\Lambda(P_\tau)s_0$ (Proposition~\ref{prop:tight-any}). There $\rho$ \emph{is} the conversion efficiency in ratio form, and $R(P_\tau)=\Gamma^*(S,P_\tau)$. The expected Shannon information gain of a guess, used for Wordle in Section~\ref{sec:wordle}, is a different, average-case quantity. It is not the acquisition term of \eqref{eq:decomp}.
 
-\begin{proposition}\label{prop:mi}
+\subsection{Worst-case and Shannon bits}
+
+Revealable information is a worst-case quantity. The average-case analogue is Shannon's mutual information $I(\theta;O)$ under $\pi$, which never exceeds it. This fact is known \citep{issa2020operational,verdu2015alpha}: it is the monotonicity in $\alpha$ of Sibson's $\alpha$-mutual information. 
+\begin{proposition}[Known]\label{prop:mi}
 For every prior $\pi$ and channel $P$, $I(\theta;O)\le R(P)$.
 \end{proposition}
-\begin{proof}
-Let $p(o)=\sum_\theta\pi(\theta)P(o\mid\theta)$. By Jensen's inequality,
-\[
-\begin{aligned}
-I(\theta;O)&=\E\log\frac{P(O\mid\theta)}{p(O)}\le\log\E\frac{P(O\mid\theta)}{p(O)}\\
-&=\log\sum_o\frac{\sum_\theta\pi(\theta)P(o\mid\theta)^2}{p(o)}
-\le\log\sum_o\max_\theta P(o\mid\theta),
-\end{aligned}
-\]
-where the last step uses $\sum_\theta\pi(\theta)P(o\mid\theta)^2\le\max_\theta P(o\mid\theta)\,p(o)$.
-\end{proof}
+Success above the blind value also forces a minimum of Shannon information. This is the average-case counterpart of Theorem~\ref{thm:experience}, of the Fano type \citep{chen2016bayes}.
 
-For a deterministic channel and a uniform prior over $M$ worlds, $I(\theta;O)=\E\log(M/|C(O)|)$, where $C(o)$ is the set of worlds consistent with $o$. We call this average the \emph{information acquired}, $I$. The gap between $I$ and $R$ can be large. A channel that reveals $\theta$ completely with probability $\varepsilon$ and otherwise reveals nothing has $R=\log(1+\varepsilon(M-1))$ but $I=\varepsilon\log M$. This difference matters in the forensic application (Section~\ref{sec:humans}).
+\begin{proposition}\label{prop:fano}
+If an agent with experience $O$ attains success $s\ge s_0$, then $I(\theta;O)\ge d(s\,\|\,s_0)$, where $d(p\|q)=p\log\frac pq+(1-p)\log\frac{1-p}{1-q}$ is the binary relative entropy. (Proofs of Propositions~\ref{prop:mi} and~\ref{prop:fano}: Appendix~\ref{app:proofs}.)
+\end{proposition}
+So $d(s\|s_0)\le I(\theta;O)\le R(P)$, and the two ends can be far apart. For a deterministic channel and a uniform prior over $M$ worlds, $I(\theta;O)=\E\log(M/|C(O)|)$, where $C(o)$ is the set of worlds consistent with $o$. A channel that reveals $\theta$ completely with probability $\varepsilon$ and otherwise reveals nothing has $R=\log(1+\varepsilon(M-1))$ but $I=\varepsilon\log M$. For $M=2315$ and $\varepsilon=0.003$ this gives $R=2.99$ worst-case bits and $I=0.034$ Shannon bits. The distinction matters in the forensic application (Lemma~\ref{lem:certificate}, Section~\ref{sec:humans}).

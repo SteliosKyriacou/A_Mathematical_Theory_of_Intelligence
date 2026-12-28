@@ -1,0 +1,15 @@
+# Template of the systemd --user unit used for the experiments. %h = home directory.
+# Assumes the repository is cloned at ~/repos/mti (edit the paths otherwise).
+# Install: cp deploy/systemd/mti-referee2.service ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user start mti-referee2
+# Portable alternative without systemd: (cd exp/v2 && ../../.venv/bin/python referee2.py)
+[Unit]
+Description=MTI referee 2: sets R/O/M (127.0.0.1:8778)
+
+[Service]
+WorkingDirectory=%h/repos/mti/exp/v2
+ExecStart=%h/repos/mti/.venv/bin/python %h/repos/mti/exp/v2/referee2.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

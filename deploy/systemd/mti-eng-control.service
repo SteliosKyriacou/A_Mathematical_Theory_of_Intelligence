@@ -1,0 +1,16 @@
+# Template of the systemd --user unit used for the experiments. %h = home directory.
+# Assumes the repository is cloned at ~/repos/mti (edit the paths otherwise).
+# Install: cp deploy/systemd/mti-eng-control.service ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user start mti-eng-control
+# Portable alternative without systemd: (cd exp/eng/control && ../../../.venv/bin/python referee.py)
+[Unit]
+Description=MTI eng family 'control' referee (127.0.0.1:8782)
+
+[Service]
+WorkingDirectory=%h/repos/mti/exp/eng/control
+Environment=NUMBA_NUM_THREADS=2
+ExecStart=%h/repos/mti/.venv/bin/python %h/repos/mti/exp/eng/control/referee.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

@@ -1,23 +1,4 @@
 \section*{Reproducibility Statement}
 \label{sec:repro}
 
-All code, data, proofs and outputs are in one repository. \file{THEORY.md} states the definitions and theorems. \file{lean/MTI/MTI/Theory.lean} and \file{Wordle.lean} contain the Lean proofs and the verified feedback kernel; \file{lean/MTI/Axioms.lean} and \file{lean/check\_vectors.sh} audit axioms and test the kernel; \file{lean/REPORT.md} documents deviations. \file{exp/} holds the first-wave pipeline (data cleaning, reference agents, human analysis, synthetic checks, referee and AI-game analyses; summary in \file{exp/RESULTS.md}), and \file{exp/v2/} the second wave (NYT WordleBot and Kaggle pipelines, summarized in \file{exp/v2/RESULTS\_v2.md}; second referee, secrets, reference agents and analysis of sets O, R and M, documented in \file{exp/v2/REFEREE2.md}; memorization probe in \file{exp/v2/out/memorization\_probe.md}). \file{exp/eng/} holds the four engineering task families (specification \file{exp/eng/ENG\_SPEC.md}; per family a README with the verbatim rules, generator, referee, blind-value computation, reference agents, analysis and \file{run\_all.sh}); \file{lean/MTI/MTI/Circuit.lean} is the verified circuit checker, tested by \file{exp/eng/logic/difftest.py}. \file{paper/NUMBERS.md} maps every number in this paper to its source file.
-\begin{Verbatim}[fontsize=\footnotesize]
-# Lean 4 proofs (toolchain leanprover/lean4:v4.38.0-rc2, Mathlib via lake cache)
-cd lean/MTI && lake build && lake build wordle_fb
-lake env lean Axioms.lean          # #print axioms for all 24 main theorems
-../check_vectors.sh                # 5,459,241 vectors, expect mismatches=0
-# First wave (~2 min on 16 cores; seeds fixed; --download re-fetches raw data); referee on :8777
-bash exp/run_all.sh && .venv/bin/python exp/analyze_ai.py && .venv/bin/python exp/analyze_ai_pooled.py
-# Second wave: human baselines and AI games (referee on :8778)
-bash exp/v2/run_v2.sh && .venv/bin/python exp/v2/fig_gamma_v2.py
-cd exp/v2 && ../../.venv/bin/python ref_agents2.py M R && ../../.venv/bin/python analyze_ai2.py
-# Engineering tasks: per-family pipelines, AI-player analyses, cross-family summary
-for f in logic control fluids airfoil; do (cd exp/eng/$f && bash run_all.sh); done
-for f in logic control fluids airfoil; do (cd exp/eng/$f && ../../../.venv/bin/python analyze.py); done
-.venv/bin/python exp/eng/fluids/player_conversion.py && .venv/bin/python exp/eng/summary_fig.py
-cd lean/MTI && lake build circuit_eval && cd ../.. && .venv/bin/python exp/eng/logic/difftest.py
-# Paper: primary version (seven authors) and venue-policy variant
-cd paper && ../tectonic main.tex && ../tectonic main_submission.tex
-\end{Verbatim}
-Raw data files are pinned by SHA-256 (\file{exp/data/SOURCES.sha256}, \file{exp/v2/data/raw\_wordlebot/SHA256SUMS}). The official COMAP archive is behind a member login, so the MCM data were taken from two public mirrors that agree cell for cell except for two hand-fixed misspellings in one of them. The engineering referees log every request (\file{exp/eng/*/data/}); the hidden task parameters are kept out of the public repository (\file{secrets/}) and are regenerable from the seeded generators. The LLM agents' games are logged request by request (\file{exp/data/ai\_games.jsonl}, \file{exp/v2/data/ai\_games2.jsonl}), and the analyses recompute every feedback string from the logged guesses and check it against the referee's response.
+All code, proofs, derived data and outputs are in one public repository, whose \file{README.md} gives the complete sequence of commands (Lean build and axiom audit, the two Wordle waves, the four engineering families, the paper). The Python environment is pinned (\file{requirements.txt}, CPython 3.11.18); the Lean toolchain is \texttt{leanprover/lean4:v4.38.0-rc2} with Mathlib from the Lake cache; the XFOIL build is scripted with the source hash (\file{exp/eng/airfoil/build\_xfoil.sh}); and templates of the referee services are in \file{deploy/systemd/}. All seeds are fixed. \file{paper/NUMBERS.md} maps every number in this paper to the script and output file that produce it. Raw third-party data are pinned by SHA-256; the Kaggle tweets (803\,MB) must be downloaded, and the raw NYT files are not redistributed (Ethics and Data Statement). The answer keys of all task sets used here are deposited, because they are regenerable from the published seeded generators; these sets are therefore public, and \file{exp/eng/commit\_seed.py} implements the commit--reveal protocol (private seed, published SHA-256 commitment) recommended for future fresh tests. Referee logs record every request, the analyses recompute every Wordle feedback string from the logged guesses, the LLM subjects' prompts and transcripts are deposited with an audit (\file{exp/transcripts/}), and the statistics added in revision are computed by \file{exp/v2/forensics\_r1.py}, \file{exp/analyze\_r1\_llm.py} and \file{exp/eng/analyze\_r1.py}.

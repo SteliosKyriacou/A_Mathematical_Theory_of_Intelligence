@@ -1,7 +1,7 @@
 #!/bin/sh
 # reference agents (resumable; results appended to out/ref_runs.jsonl)
 cd "$(dirname "$0")"
-PY=/home/stelios/repos/mti/.venv/bin/python
+PY=${PY:-../../../.venv/bin/python}   # repo-relative venv (override with PY=...)
 export NUMBA_NUM_THREADS=${NUMBA_NUM_THREADS:-3}
 NP=${NP:-4}
 for S in official calib; do

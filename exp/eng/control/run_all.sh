@@ -6,9 +6,9 @@
 #   4. reference agents (blind, classical, posterior agents; budget curve) -> out/ref_runs.jsonl
 #   5. analysis (reference + AI players from data/referee_log.jsonl; test* excluded) -> out/analysis.{json,md}, paper/figs/eng_control_*
 # The referee itself runs as systemd --user unit mti-eng-control (127.0.0.1:8782):
-#   systemctl --user enable --now mti-eng-control ; python test_referee_client.py test_smoke
+#   (template: deploy/systemd/mti-eng-control.service) systemctl --user enable --now mti-eng-control ; python test_referee_client.py test_smoke
 cd "$(dirname "$0")"
-PY=/home/stelios/repos/mti/.venv/bin/python
+PY=${PY:-../../../.venv/bin/python}   # repo-relative venv (override with PY=...)
 set -e
 [ -f secrets/tasks.json ] || $PY make_tasks.py
 $PY prior_sample.py 24 500

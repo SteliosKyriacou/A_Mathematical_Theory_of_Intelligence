@@ -235,4 +235,14 @@ def truthTable (n : ℕ) (c : Netlist) : List Bool :=
 theorem truthTable_length (n : ℕ) (c : Netlist) : (truthTable n c).length = 2 ^ n := by
   simp [truthTable]
 
+/-- The executable's truth table is the denotational semantics row by row. -/
+theorem truthTable_eq_denote (n : ℕ) (c : Netlist) :
+    truthTable n c = (List.range (2 ^ n)).map fun r => denote (rowInp r) n c.gates c.out := by
+  simp [truthTable, output_eq_denote]
+
+/-- Row `r` agrees with the assignment `x i = bit i of r` on every input `i < n`. -/
+theorem rowInp_eq_toInp (n r i : ℕ) (hi : i < n) :
+    rowInp r i = toInp (fun j : Fin n => r.testBit j) i := by
+  simp [rowInp, toInp, hi]
+
 end MTI.Circuit

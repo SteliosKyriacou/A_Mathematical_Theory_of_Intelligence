@@ -65,6 +65,9 @@ hist = []
 for f in sorted(glob.glob(str(DATA / "raw_wordlebot" / "puzzle" / "*.json"))):
     p = json.load(open(f))
     hist.append((pd.Timestamp(p["print_date"]), p["solution"]))
+if not hist:  # raw NYT JSON is not redistributed (see exp/v2/DATA_ETHICS.md): use the derived daily table
+    _d = pd.read_csv(DATA / "wordlebot_daily.csv", usecols=["date", "answer"], parse_dates=["date"])
+    hist = list(zip(_d["date"], _d["answer"]))
 hist = pd.DataFrame(hist, columns=["date", "answer"]).set_index("date").sort_index()
 RES["answer_history"] = {"days": len(hist), "first": str(hist.index.min().date()), "last": str(hist.index.max().date()),
                          "distinct_answers": int(hist.answer.nunique())}
