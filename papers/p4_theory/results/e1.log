@@ -1,0 +1,45 @@
+p=0.05  C=0.7136  coop lossless needs k>=1.401
+  k= 0.25  D*_adapt=0.38750  D_nonadapt=0.38750  D_coop=0.25662
+  k= 0.50  D*_adapt=0.27500  D_nonadapt=0.27500  D_coop=0.16375
+  k= 0.75  D*_adapt=0.16250  D_nonadapt=0.16250  D_coop=0.09868
+  k= 1.00  D*_adapt=0.05000  D_nonadapt=0.05000  D_coop=0.05000
+  k= 1.25  D*_adapt=0.04024  D_nonadapt=0.04466  D_coop=0.01428
+  k= 1.50  D*_adapt=0.03048  D_nonadapt=0.03931  D_coop=0.00000
+  k= 2.00  D*_adapt=0.01096  D_nonadapt=0.02863  D_coop=0.00000
+  k= 3.00  D*_adapt=0.00092  D_nonadapt=0.00725  D_coop=0.00000
+  k= 4.00  D*_adapt=0.00006  D_nonadapt=0.00420  D_coop=0.00000
+  k= 6.00  D*_adapt=0.00000  D_nonadapt=0.00068  D_coop=0.00000
+  k= 8.00  D*_adapt=0.00000  D_nonadapt=0.00011  D_coop=0.00000
+  k=12.00  D*_adapt=0.00000  D_nonadapt=0.00000  D_coop=0.00000
+  k=16.00  D*_adapt=0.00000  D_nonadapt=0.00000  D_coop=0.00000
+  exponents (nats/experiment): {'adaptive_slope_nats': 2.7866, 'slope_window': (4, 8), 'nonadaptive_slope_nats': 0.8208, 'KL_p_1mp': 2.65, 'chernoff_info': 0.8304, 'C_bits': 0.7136, 'k_coop_lossless': 1.4013}
+p=0.1  C=0.5310  coop lossless needs k>=1.883
+  k= 0.25  D*_adapt=0.40000  D_nonadapt=0.40000  D_coop=0.28886
+  k= 0.50  D*_adapt=0.30000  D_nonadapt=0.30000  D_coop=0.20638
+  k= 0.75  D*_adapt=0.20000  D_nonadapt=0.20000  D_coop=0.14679
+  k= 1.00  D*_adapt=0.10000  D_nonadapt=0.10000  D_coop=0.10000
+  k= 1.25  D*_adapt=0.08475  D_nonadapt=0.09100  D_coop=0.06223
+  k= 1.50  D*_adapt=0.06949  D_nonadapt=0.08200  D_coop=0.03183
+  k= 2.00  D*_adapt=0.03898  D_nonadapt=0.06400  D_coop=0.00000
+  k= 3.00  D*_adapt=0.00753  D_nonadapt=0.02800  D_coop=0.00000
+  k= 4.00  D*_adapt=0.00112  D_nonadapt=0.01828  D_coop=0.00000
+  k= 6.00  D*_adapt=0.00004  D_nonadapt=0.00564  D_coop=0.00000
+  k= 8.00  D*_adapt=0.00000  D_nonadapt=0.00181  D_coop=0.00000
+  k=12.00  D*_adapt=0.00000  D_nonadapt=0.00020  D_coop=0.00000
+  k=16.00  D*_adapt=0.00000  D_nonadapt=0.00002  D_coop=0.00000
+  exponents (nats/experiment): {'adaptive_slope_nats': 1.7509, 'slope_window': (6, 12), 'nonadaptive_slope_nats': 0.5074, 'KL_p_1mp': 1.7578, 'chernoff_info': 0.5108, 'C_bits': 0.531, 'k_coop_lossless': 1.8832}
+p=0.2  C=0.2781  coop lossless needs k>=3.596
+  k= 0.25  D*_adapt=0.42500  D_nonadapt=0.42500  D_coop=0.34604
+  k= 0.50  D*_adapt=0.35000  D_nonadapt=0.35000  D_coop=0.28409
+  k= 0.75  D*_adapt=0.27500  D_nonadapt=0.27500  D_coop=0.23785
+  k= 1.00  D*_adapt=0.20000  D_nonadapt=0.20000  D_coop=0.20000
+  k= 1.25  D*_adapt=0.18182  D_nonadapt=0.18800  D_coop=0.16770
+  k= 1.50  D*_adapt=0.16364  D_nonadapt=0.17600  D_coop=0.13949
+  k= 2.00  D*_adapt=0.12727  D_nonadapt=0.15200  D_coop=0.09223
+  k= 3.00  D*_adapt=0.05748  D_nonadapt=0.10400  D_coop=0.02446
+  k= 4.00  D*_adapt=0.03468  D_nonadapt=0.08096  D_coop=0.00000
+  k= 6.00  D*_adapt=0.00789  D_nonadapt=0.04563  D_coop=0.00000
+  k= 8.00  D*_adapt=0.00152  D_nonadapt=0.02646  D_coop=0.00000
+  k=12.00  D*_adapt=0.00005  D_nonadapt=0.00933  D_coop=0.00000
+  k=16.00  D*_adapt=0.00000  D_nonadapt=0.00341  D_coop=0.00000
+  exponents (nats/experiment): {'adaptive_slope_nats': 0.8295, 'slope_window': (10, 20), 'nonadaptive_slope_nats': 0.2279, 'KL_p_1mp': 0.8318, 'chernoff_info': 0.2231, 'C_bits': 0.2781, 'k_coop_lossless': 3.5962}

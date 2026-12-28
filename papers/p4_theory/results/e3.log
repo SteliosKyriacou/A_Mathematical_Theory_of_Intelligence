@@ -1,0 +1,46 @@
+== strip1x10_ship3: M=8 placements, log2 M=3.000, zero-error expected shots=3.1250
+  k= 0.5: identify placement  uncoop D*=0.7350   coop D_pi(k)=0.5356
+  k=   1: identify placement  uncoop D*=0.5950   coop D_pi(k)=0.3730
+  k=   2: identify placement  uncoop D*=0.3150   coop D_pi(k)=0.1442
+  k=   3: identify placement  uncoop D*=0.0350   coop D_pi(k)=0.0000
+  k=   4: identify placement  uncoop D*=0.0000   coop D_pi(k)=0.0000
+  k=   5: identify placement  uncoop D*=0.0000   coop D_pi(k)=0.0000
+  k=   6: identify placement  uncoop D*=0.0000   coop D_pi(k)=0.0000
+  k=   8: identify placement  uncoop D*=0.0000   coop D_pi(k)=0.0000
+  k= 0.5: g2 opt=0.4327 g1-policy=0.5250 infomax=0.4375 | g3 opt=0.2462 infomax=0.2500
+  k=   1: g2 opt=0.2404 g1-policy=0.4250 infomax=0.2500 | g3 opt=0.1923 infomax=0.2000
+  k= 1.5: g2 opt=0.0481 g1-policy=0.3250 infomax=0.1250 | g3 opt=0.1385 infomax=0.1500
+  k=   2: g2 opt=0.0000 g1-policy=0.2250 infomax=0.0000 | g3 opt=0.0900 infomax=0.1000
+  k=   3: g2 opt=0.0000 g1-policy=0.0250 infomax=0.0000 | g3 opt=0.0100 infomax=0.0111
+  k=   4: g2 opt=0.0000 g1-policy=0.0000 infomax=0.0000 | g3 opt=0.0000 infomax=0.0000
+== board4x4_ship3: M=16 placements, log2 M=4.000, zero-error expected shots=4.3750
+  k= 0.5: identify placement  uncoop D*=0.8304   coop D_pi(k)=0.6589
+  k=   1: identify placement  uncoop D*=0.7232   coop D_pi(k)=0.5120
+  k=   2: identify placement  uncoop D*=0.5089   coop D_pi(k)=0.2897
+  k=   3: identify placement  uncoop D*=0.2946   coop D_pi(k)=0.1203
+  k=   4: identify placement  uncoop D*=0.0804   coop D_pi(k)=0.0000
+  k=   5: identify placement  uncoop D*=0.0000   coop D_pi(k)=0.0000
+  k=   6: identify placement  uncoop D*=0.0000   coop D_pi(k)=0.0000
+  k=   8: identify placement  uncoop D*=0.0000   coop D_pi(k)=0.0000
+  k= 0.5: g2 opt=0.6105 g1-policy=0.6643 infomax=0.6250 | g3 opt=0.1661 infomax=0.1661
+  k=   1: g2 opt=0.4709 g1-policy=0.5786 infomax=0.5000 | g3 opt=0.1446 infomax=0.1446
+  k= 1.5: g2 opt=0.3314 g1-policy=0.4929 infomax=0.4200 | g3 opt=0.1232 infomax=0.1232
+  k=   2: g2 opt=0.1919 g1-policy=0.4071 infomax=0.3400 | g3 opt=0.1018 infomax=0.1018
+  k=   3: g2 opt=0.0000 g1-policy=0.2357 infomax=0.1800 | g3 opt=0.0589 infomax=0.0589
+  k=   4: g2 opt=0.0000 g1-policy=0.0643 infomax=0.0200 | g3 opt=0.0161 infomax=0.0161
+== strip1x12_ships2+3: M=64 placements, log2 M=6.000, zero-error expected shots=6.0781
+  k= 0.5: identify placement  uncoop D*=0.9034   coop D_pi(k)=0.7991
+  k=   1: identify placement  uncoop D*=0.8224   coop D_pi(k)=0.6864
+  k=   2: identify placement  uncoop D*=0.6605   coop D_pi(k)=0.5019
+  k=   3: identify placement  uncoop D*=0.4985   coop D_pi(k)=0.3462
+  k=   4: identify placement  uncoop D*=0.3366   coop D_pi(k)=0.2104
+  k=   5: identify placement  uncoop D*=0.1746   coop D_pi(k)=0.0928
+  k=   6: identify placement  uncoop D*=0.0127   coop D_pi(k)=0.0000
+  k=   8: identify placement  uncoop D*=0.0000   coop D_pi(k)=0.0000
+  k= 0.5: g2 opt=0.3438 g1-policy=0.4589 infomax=0.3438 | g3 opt=0.3672 infomax=0.3672
+  k=   1: g2 opt=0.1875 g1-policy=0.4177 infomax=0.1875 | g3 opt=0.3177 infomax=0.3177
+  k= 1.5: g2 opt=0.0469 g1-policy=0.3766 infomax=0.1250 | g3 opt=0.2725 infomax=0.2858
+  k=   2: g2 opt=0.0000 g1-policy=0.3355 infomax=0.0625 | g3 opt=0.2305 infomax=0.2539
+  k=   3: g2 opt=0.0000 g1-policy=0.2532 infomax=0.0312 | g3 opt=0.1640 infomax=0.1926
+  k=   4: g2 opt=0.0000 g1-policy=0.1710 infomax=0.0000 | g3 opt=0.1016 infomax=0.1313
+Bernoulli cells q=0.17: {'q': 0.17, 'H': 0.6577047787442195, 'rows': [{'k': 0.25, 'unc': 0.1275, 'coop': 0.08157504197431234}, {'k': 0.5, 'unc': 0.085, 'coop': 0.0229512462880474}, {'k': 0.658, 'unc': 0.05814, 'coop': 0}, {'k': 0.75, 'unc': 0.0425, 'coop': 0}, {'k': 1.0, 'unc': 0.0, 'coop': 0}]}

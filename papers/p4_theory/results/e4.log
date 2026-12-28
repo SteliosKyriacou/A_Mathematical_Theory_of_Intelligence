@@ -1,0 +1,29 @@
+(a) strategies tested=900 violations(>2e-3)=0 min gap=-1.54e-04 near-equalities(N>0)=15
+(b) BSC0.2_uniform: C=0.2781
+   EN=0.000 ED=0.5000 | kC=0.0000 = drift 0.0000 + garble 0.0000 + rd 0.0000 + R(D) 0.0000
+   EN=1.000 ED=0.2000 | kC=0.2781 = drift 0.0000 + garble 0.0000 + rd -0.0002 + R(D) 0.2783
+   EN=2.939 ED=0.0590 | kC=0.8173 = drift 0.1405 + garble 0.0002 + rd -0.0004 + R(D) 0.6770
+   EN=3.929 ED=0.0365 | kC=1.0924 = drift 0.3076 + garble 0.0106 + rd -0.0003 + R(D) 0.7745
+   EN=4.403 ED=0.0257 | kC=1.2242 = drift 0.3878 + garble 0.0089 + rd -0.0003 + R(D) 0.8278
+   EN=4.628 ED=0.0207 | kC=1.2870 = drift 0.4262 + garble 0.0062 + rd -0.0001 + R(D) 0.8548
+   EN=4.734 ED=0.0185 | kC=1.3165 = drift 0.4444 + garble 0.0048 + rd -0.0002 + R(D) 0.8675
+   EN=4.782 ED=0.0176 | kC=1.3297 = drift 0.4529 + garble 0.0048 + rd -0.0002 + R(D) 0.8723
+/home/stelios/repos/mti/papers/p4_theory/scripts/p4lib.py:195: RuntimeWarning: divide by zero encountered in log2
+  D = np.nansum(np.where(P > 0, P * np.log2(P / q), 0.0), axis=1)
+/home/stelios/repos/mti/papers/p4_theory/scripts/p4lib.py:195: RuntimeWarning: invalid value encountered in multiply
+  D = np.nansum(np.where(P > 0, P * np.log2(P / q), 0.0), axis=1)
+(b) noiseless_shot_q0.17: C=1.0000
+   EN=0.000 ED=0.1700 | kC=0.0000 = drift 0.0000 + garble 0.0000 + rd 0.0000 + R(D) 0.0000
+   EN=1.000 ED=0.0000 | kC=1.0000 = drift 0.3423 + garble 0.0000 + rd -0.0000 + R(D) 0.6578
+(b) erasure0.5_M4: C=1.0000
+   EN=0.000 ED=0.7500 | kC=0.0000 = drift 0.0000 + garble 0.0000 + rd 0.0000 + R(D) 0.0000
+   EN=2.000 ED=0.0000 | kC=1.9999 = drift 0.0000 + garble 0.0006 + rd -0.0002 + R(D) 1.9995
+(b) ternary_symmetric_uniform: C=0.6630
+   EN=0.000 ED=0.6667 | kC=0.0000 = drift 0.0000 + garble 0.0000 + rd 0.0000 + R(D) 0.0000
+   EN=1.000 ED=0.2000 | kC=0.6630 = drift 0.0000 + garble 0.0000 + rd -0.0003 + R(D) 0.6633
+   EN=2.455 ED=0.0591 | kC=1.6275 = drift 0.3850 + garble 0.0408 + rd -0.0004 + R(D) 1.2022
+   EN=2.849 ED=0.0348 | kC=1.8889 = drift 0.5383 + garble 0.0182 + rd -0.0002 + R(D) 1.3326
+   EN=2.904 ED=0.0316 | kC=1.9255 = drift 0.5618 + garble 0.0128 + rd -0.0003 + R(D) 1.3512
+   EN=2.943 ED=0.0296 | kC=1.9510 = drift 0.5776 + garble 0.0105 + rd -0.0002 + R(D) 1.3631
+   EN=3.838 ED=0.0153 | kC=2.5449 = drift 1.0675 + garble 0.0218 + rd -0.0001 + R(D) 1.4558
+   EN=3.918 ED=0.0144 | kC=2.5978 = drift 1.1123 + garble 0.0238 + rd -0.0004 + R(D) 1.4621
