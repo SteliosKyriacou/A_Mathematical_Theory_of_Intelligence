@@ -1,3 +1,6 @@
 - 2026-12-28: P1 title stays "A Mathematical Theory of Intelligence"; P1 will be rewritten in stages (incl. the coding theorem) to earn it.
 - 2026-12-28: Affiliation under the author's name: https://stylianoskyriacou.ai/ (Palo Alto, CA, USA), replacing Saisho.ai.
 - 2026-12-28: Battleship replaces Wordle as P1's running example.
+- 2026-12-28: No Wordle anywhere in the series (P1, P3, Lean); replace with Battleship plus another game of similar quality with clean human data.
+- 2026-12-28: Compare several Anthropic models, not only claude-opus-5-5.
+- 2026-12-28: No second human-data game: Battleship (P3) and the P2 engineering tasks are the empirical program for now. Multi-model comparison trimmed to 5 configurations (Haiku 4.5, Haiku 5.5, Sonnet 5.6, Opus 5.6, Opus 5.5 low reasoning).
