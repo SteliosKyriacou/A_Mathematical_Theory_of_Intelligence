@@ -1,0 +1,8 @@
+cells q=0.17 k=0.25: price 0.143 = drift 0.086 + garbling 0.049 + mismatch 0.009  (D=0.1275)
+cells q=0.17 k=0.50: price 0.262 = drift 0.171 + garbling 0.079 + mismatch 0.011  (D=0.0850)
+cells q=0.17 k=0.75: price 0.346 = drift 0.257 + garbling 0.081 + mismatch 0.009  (D=0.0425)
+cells q=0.17 k=1.00: price 0.342 = drift 0.342 + garbling 0.000 + mismatch 0.000  (D=0.0000)
+1x12 strip ships 2+3: 72 labelled placements, 64 occupancy patterns; zero-error expected shots 6.0781 (uniform on patterns), 6.0417 (generator prior)
+PASS k=0.5 anatomy sums to price
+PASS k=1 all drift
+PASS 64 patterns / 72 placements

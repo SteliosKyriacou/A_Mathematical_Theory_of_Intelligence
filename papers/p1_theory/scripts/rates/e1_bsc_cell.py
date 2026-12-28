@@ -36,4 +36,4 @@ for p in [0.05, 0.1, 0.2]:
     for r in rows:
         print("  k={k:5.2f}  D*_adapt={D_adaptive:.5f}  D_nonadapt={D_nonadaptive:.5f}  D_coop={D_coop:.5f}".format(**r))
     print("  exponents (nats/experiment):", {k: (round(v, 4) if isinstance(v, float) else v) for k, v in ex.items()})
-json.dump(out, open("../results/e1_bsc.json", "w"), indent=1)
+json.dump(out, open("results/e1_bsc.json", "w"), indent=1)

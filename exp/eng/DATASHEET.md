@@ -8,7 +8,7 @@ outputs and the transcripts of the 16 pilot subjects.
 * **Purpose.** Evaluate how agents turn a small budget of chosen experiments on a hidden but precisely modelled
   system into a design that meets a specification, with quantities (blind value s0, worst-case information R_max,
   attainable control, acquisition/conversion split) computable from the rules.
-* **Creators.** Stylianos Kyriacou (https://stylianoskyriacou.ai/) with Claude (Anthropic) agents acting under his direction (see the
+* **Creators.** Stylianos Kyriacou (https://stylianoskyriacou.ai/) with Claude (Anthropic) agents acting under their direction (see the
   paper's contribution table). No external funding.
 
 ## Composition
@@ -61,6 +61,6 @@ outputs and the transcripts of the 16 pilot subjects.
   27 December 2026 (force-push); old commit hashes may persist in hosting caches.
 
 ## Maintenance
-* Maintainer: the author (issues on the repository). Versions are tagged; rules versions are reported by
+* Maintainer: the author(s) (issues on the repository). Versions are tagged; rules versions are reported by
   `/health` (`rules_version`, `rules_sha256`). Errata and corrections are recorded in the paper's response
   letters (`reviews/`) and in the family READMEs.

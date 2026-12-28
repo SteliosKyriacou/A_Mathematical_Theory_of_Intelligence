@@ -131,7 +131,7 @@ def figure(res):
     # airfoil
     ax = axes[3]
     A = res["airfoil"]["uniform"]["ladder"]
-    ax.plot([e["K"] for e in A], [e["s_star_hi"] for e in A], "k-", lw=2, alpha=0.3, label="attainable $s^*_K$ (exact/bracket)")
+    ax.plot([e["K"] for e in A], [e["s_star_hi"] for e in A], "k-", lw=2, alpha=0.3, label="attainable $s^*_K$ (exact)")
     ax.plot([e["K"] for e in A], [e["decision_greedy"] for e in A], "o-", color="tab:green", ms=3, label="decision-greedy")
     ax.plot([e["K"] for e in A], [e["info_greedy"] for e in A], "s-", color="tab:olive", ms=3, label="info-greedy")
     ax.plot([e["K"] for e in A], [e["ceiling"] for e in A], "k--", lw=1)

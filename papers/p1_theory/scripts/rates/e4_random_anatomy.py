@@ -120,4 +120,4 @@ if __name__ == "__main__":
         for a in rows:
             print("   EN={EN:.3f} ED={ED:.4f} | kC={kC:.4f} = drift {drift:.4f} + garble {garble:.4f} + rd {rd_subopt:.4f} + R(D) {R_D:.4f}".format(**a))
         sys.stdout.flush()
-    json.dump(res, open("../results/e4_random_anatomy.json", "w"), indent=1)
+    json.dump(res, open("results/e4_random_anatomy.json", "w"), indent=1)

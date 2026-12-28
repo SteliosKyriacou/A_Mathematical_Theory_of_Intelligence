@@ -121,4 +121,4 @@ if __name__ == "__main__":
         ex[n] = row
         print("n", n, {k: round(v, 4) for k, v in row.items()}); sys.stdout.flush()
     res["excess_bsc0.2_k2"] = dict(Dstar=Dstar2, table=ex)
-    json.dump(res, open("../results/e2_exact_n.json", "w"), indent=1, default=str)
+    json.dump(res, open("results/e2_exact_n.json", "w"), indent=1, default=str)

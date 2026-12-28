@@ -24,4 +24,4 @@ for pi0 in [0.5]:
     out[pi0] = dict(D0=D0, D1=D1, predicted=pred, slopes=sl, nonadaptive=sl_na, chernoff=chern,
                     min_D=min(D0, D1), max_D=max(D0, D1))
     print(pi0, out[pi0])
-json.dump(out, open("../results/e6_exponent.json", "w"), indent=1)
+json.dump(out, open("results/e6_exponent.json", "w"), indent=1)

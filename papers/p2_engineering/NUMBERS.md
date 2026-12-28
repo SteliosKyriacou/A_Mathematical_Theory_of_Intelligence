@@ -126,8 +126,23 @@ Recompute: `exp/eng/analyze_r2.py`, `exp/eng/airfoil/feedback_r2.py`, `exp/eng/l
 | B vs reference "no detectable difference": CIs exclude a B deficit larger than 11–13 pp (lower limits −0.110, −0.126, −0.130) | §6.2 | `r2_analysis.json` (`B_vs_reference`) |
 | noisy tier Wilson 95%: ε=0.05 K=16/24/32 0.60–0.69, 0.84–0.90, 0.95–0.98; ε=0.1 0.38–0.46, 0.62–0.70, 0.80–0.87 | §7 | `exp/eng/logic/out/ladder.json` (`noisy.rows[*].s_ci95`) |
 | noisy referee check: ε=0.1 rules state 0.8480 bits/answer; K=32 token 32 queries then 409; K=40 refused (cap 32); state rebuilt after restart | §7, §8 | `exp/eng/test_noisy_logic.py` (run on test port 8795 from a scratch clone: ALL NOISY-TIER TESTS PASSED) |
-| airfoil decision-greedy vs s*: K=1 0.658 vs 0.668 (0.010, 0.02 bits); K=2 0.780 = lower end of [0.780, 0.794]; optimal K≥3 | §7 | `ladder_summary.json` (`airfoil.uniform.ladder`) |
+| airfoil decision-greedy vs s*: K=1 0.658 vs 0.668 (0.010, 0.02 bits); K=2 0.780 vs exact s*_2 0.794 (0.014, log2(0.794/0.780) = 0.03 bits); optimal K≥3; candidate pool = 48 highest-entropy experiments per step | §7 | `ladder_summary.json` (`airfoil.uniform.ladder`); pool: `exp/eng/airfoil/world.py` (`greedy_chooser`, `topn=48`) |
 | hydraulics ladder exact-design fraction 0 (K≤2), 0.5 (K=3), 0.95 (K=4), 1 (K≥5) | Table `tab:ladders` caption | `ladder_summary.json` (`fluids.ladder_official[*].exact_fraction`) |
+
+## Round-4 final (exact values from the companion paper's computation on P2's tasks)
+Source: `exp/eng/predictions/` (P1 §Predictions; `run_airfoil.py`, `run_logic.py`, `report.py` → `results.json`, `out/airfoil.json`, `out/logic.json`; summary `RESULTS.md`). Values below re-read from `results.json`, not from RESULTS.md.
+
+| number | where | source |
+|---|---|---|
+| airfoil exact s*_2 = 0.7938 (uniform prior; = full-information value on every task, `opt_better_tasks` 20) → Γ*_2 = log2(0.794/0.0916) = 3.12 bits; exhaustive over all 3920 first and second experiments | §7 text, Table `tab:ladders` (K=2 row) + caption, Fig. `fig:ladders` legend "exact", Limitations, intro | `results.json` (`airfoil.uniform.opt2` = 0.79378, `V_nominal[1]` = 0.79378); per task `out/airfoil.json` (`records[*].opt2`) |
+| airfoil exact s*_1 = 0.668 (unchanged; agrees with P2's ladder) | §7 | `results.json` (`airfoil.uniform.opt1` = 0.66756) |
+| conditioned airfoil (official specs, feasibility-conditioned prior): s*_1 = 0.842, s*_2 = 1 | §7 conditioned tier | `results.json` (`airfoil.conditioned.opt1` = 0.84179, `opt2` = 1.0000) |
+| logic exact: s*_K = 2^K s0 for K ≤ 3; goal-V lookahead attains V(16) = 0.02236 at K=4 (upper bound for any 4 queries) → Γ*_4 = log2(0.022363/0.001399) = 3.998 bits (P1's unpooled s0 = 0.001399) | §7, Table caption, tiers, intro, Limitations | `results.json` (`logic.curves.goalV[4]` = 0.022363, `logic.V_2K[4]` = 0.022363, `logic.sep[0..2].opt`) |
+| logic V(2^K) upper bound: 0.0447 (K=5), 0.1433 (K=7), 0.3474 (K=9); ceiling min(1,2^K s0) 0.045/0.179/0.716 | Table `tab:ladders` caption, §7 | `results.json` (`logic.V_2K`) |
+| logic K=9: reference s_G 0.317 within log2(0.347/0.317) = 0.13 bits of V(512); Γ*_9 ∈ [7.83, 7.96] bits (log2(0.317/0.001397), log2(0.3474/0.001397)) | §7 | derived: `ladder_summary.json` + `results.json` |
+| deterministic (lowest-row) info-max at K=4: 0.01899, log2(0.02236/0.01899) = 0.24 bits below V(16); P2 greedy breaks ties uniformly at random (0.02197) | §4.5, Table caption, §7, Limitations | `results.json` (`logic.curves.info[4]`); tie rules: `exp/eng/logic/agents.py` l.94–95, `logic/ladder.py` l.66 (random); `predictions/run_logic.py` l.2, 96 (argmax = lowest row) |
+| logic 20 official tasks slightly easier for the reference: p̄_ref 0.961 (Table `tab:decomp`) vs prior 0.9448 posterior-expected → "0.94" (Table `tab:ladders`, K=16; realized 948/1000) | App. B | `r2_analysis.json` (decomposition), `logic/out/calibration.json` (`successes` 948) |
+| airfoil conversion: B 0.14 bits vs 0.00 (logic, hydraulics B); A 0.44 vs hydraulics A 0.42 | §6.3 | Table `tab:decomp` (`r2_analysis.json`) |
 
 ## From the literature (not computed by the repo)
 - PID tuning rules (Ziegler–Nichols 1942; Tyreus–Luyben PID settings as tabulated in Luyben & Luyben 1997; SIMC, Skogestad 2003): citations only.

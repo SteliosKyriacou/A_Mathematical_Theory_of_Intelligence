@@ -169,4 +169,4 @@ if __name__ == "__main__":
     res["bernoulli_cells"] = dict(q=q, H=h2(q),
         rows=[dict(k=k, unc=q * max(0, 1 - k), coop=(lambda v: 0 if v <= 0 else __import__('p4lib').h2inv(v))(h2(q) - k)) for k in [0.25, 0.5, 0.658, 0.75, 1.0]])
     print("Bernoulli cells q=0.17:", res["bernoulli_cells"])
-    json.dump(res, open("../results/e3_battleship.json", "w"), indent=1)
+    json.dump(res, open("results/e3_battleship.json", "w"), indent=1)

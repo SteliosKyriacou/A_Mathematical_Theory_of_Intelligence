@@ -1,4 +1,4 @@
-"""Core numerics for P4 (uncooperative-world coding theorem).
+"""Core numerics for the rates section of P1 (Section "Rates in an Uncooperative World"; supplement S5).
 
 Single component: theta ~ pi on finite Theta; menu of experiments e with channel
 P[e][theta, y]; distortion d[theta, a].  A sequential (adaptive) strategy picks

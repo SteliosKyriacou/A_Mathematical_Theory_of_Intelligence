@@ -1,4 +1,4 @@
-"""E7: numerical checks for the adversarial-review repairs of THEORY_P4.md.
+"""E7: targeted numerical checks for the rates section of P1 (supplement S5; development notes in papers/p4_theory/THEORY_P4.md).
 
   A  BSC(p), uniform bit: potential U(s) = 1/2 - (1/2-p)|s| lies below the stopping risk
      b_s = r^|s|/(1+r^|s|) on the integer lattice (=> D*(k) = chord on [0,1], Prop 5(i)).
@@ -12,7 +12,7 @@
   G  Prop 7(a) correction: the one-shot ceiling Lambda^k is not attained by local
      repetition for k > 1 (noiseless cell, BSC).
   H  C1 via Chernoff duality: W_lam / (lam ln(1/lam)) -> sum_theta pi/D_theta (asymmetric binary).
-Writes ../results/e7_adversarial.json; prints PASS/FAIL lines.
+Writes results/e7_adversarial.json; prints PASS/FAIL lines.
 """
 import json, math, itertools
 import numpy as np
@@ -211,5 +211,5 @@ print("   H: A = sum pi/D =", round(A, 4), " W/(lam ln 1/lam), EN/ln(1/lam):",
       [(l, round(a, 4), round(b, 4)) for l, a, b in ratios])
 check("H ratios approach A (within 25% at lam=1e-6)", abs(ratios[-1][2] - A) / A < 0.25)
 
-json.dump(out, open("../results/e7_adversarial.json", "w"), indent=1, default=str)
+json.dump(out, open("results/e7_adversarial.json", "w"), indent=1, default=str)
 print("FAILS:", fails)

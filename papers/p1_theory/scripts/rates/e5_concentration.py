@@ -82,4 +82,4 @@ for n in [100, 1000, 10000]:
                   P_le={D: float((dists <= D).mean()) for D in [0.11, 0.12, 0.125, 0.135, 0.15]})
     print("sim n=%d" % n, sim[n]); sys.stdout.flush()
 res["sim_k2"] = dict(Dstar=hull_eval(hull, k), Dstar_k_minus_eps=w * y1 + (1 - w) * y2, sims=sim)
-json.dump(res, open("../results/e5_concentration.json", "w"), indent=1, default=float)
+json.dump(res, open("results/e5_concentration.json", "w"), indent=1, default=float)

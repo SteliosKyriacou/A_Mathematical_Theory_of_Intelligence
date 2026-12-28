@@ -192,7 +192,7 @@ def figures(res, s0):
                     label=LABELS.get(a, a))
     ax.axhline(s0, color="k", ls=":", label=f"s0 = {s0:.3f}")
     ks = list(range(0, 11))
-    ax.plot(ks, [min(1, s0 * PL.O_SIZE["freq"] ** k) for k in ks], "k--", lw=0.8, label="ceiling min(1, 2988^K s0) (Thm 3.1-3.2)")
+    ax.plot(ks, [min(1, s0 * PL.O_SIZE["freq"] ** k) for k in ks], "k--", lw=0.8, label="ceiling min(1, 2988^K s0) (Thms 3-4)")
     ax.set_xlabel("experiments K"); ax.set_ylabel("success rate s"); ax.set_ylim(0, 1.05)
     ax.set_title("Control family: success vs experiment budget")
     ax.legend(fontsize=7)
