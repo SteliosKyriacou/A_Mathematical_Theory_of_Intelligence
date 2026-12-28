@@ -3,7 +3,7 @@
 Wordle (NYT WordleBot human data) lives in `exp/` and `exp/v2/`. This directory adds a second hidden-world
 task with clean human data **and** a referee that lets AI agents play the *same* instances.
 Dataset scouting and the choice are in [`DATASETS.md`](DATASETS.md). Everything here is reproducible from
-`battleship/` (Python: `/home/stelios/repos/mti/.venv/bin/python`).
+`battleship/` (Python: `$REPO/.venv/bin/python`, `$REPO` = repository root).
 
 ## 1. Data
 
@@ -57,7 +57,9 @@ F1 0.612, precision 0.468, 8.198 questions/game.
 ## 3. Human results (126 games, 3,470 shots; 95 % CIs = cluster bootstrap over the 42 captains, B = 10,000)
 
 Headline numbers are shot-pooled (ratio of sums); per-game ratios are biased because a game stops right after its
-final hit (optional stopping makes pooled sums unbiased). Trial-level versions are in `out/human_report.md`.
+final hit (optional stopping gives E[Σ(hit − p)] = 0, so pooled ratios are consistent — not unbiased — and target the
+shot-weighted estimand; per-game mean Γ is 0.807). Trial-level versions are in `out/human_report.md` (LEGACY: old IS engine,
+trial-level estimands; superseded by `out/ai_summary.json` and the round-2 `out/r2_analysis.md`).
 
 | quantity (goal G1, bits per shot) | humans |
 |---|---|
@@ -67,11 +69,11 @@ final hit (optional stopping makes pooled sums unbiased). Trial-level versions a
 | Γ*_conv (best conversion of own board info) | 1.084 [0.986, 1.181] |
 | **ε_conv = Γ/Γ*_conv** | **0.70 [0.58, 0.84]** |
 | conversion loss log2(s_pred/s_conv) | −0.586 [−0.732, −0.448] |
-| extra-information term log2(s/s_pred) | +0.263 [0.200, 0.324] (null on same boards: Bayes-greedy +0.109, random −0.021) |
+| extra-information term log2(s/s_pred) | +0.263 [0.200, 0.324] (null on same boards, exact engine pooled: Bayes-greedy +0.037 [−0.04, 0.12]; legacy IS-engine value +0.109) |
 | ε_conv without question benefit (Γ_pred/Γ*_conv) | 0.46 [0.37, 0.55] |
 | acquisition ratio EIG(chosen)/max EIG | 0.68 [0.65, 0.70] |
 | shots at the posterior argmax | 28 % (hunting 6 %, targeting 43 %) |
-| Bayes-greedy agent, same boards, no questions: s / Γ | 0.481 / 0.876 (5 seeds × 18 boards) |
+| Bayes-greedy agent, same boards, no questions: s / Γ | exact engine, pooled: 0.438 / 0.79 (5 seeds × 18 boards); legacy IS engine, per-game: 0.481 / 0.876 |
 | ε vs Bayes-greedy (ratio of means, trial level) | 0.90 [0.77, 1.04] |
 
 | goal G2 (all sunk within 40 moves) | humans | Bayes-greedy | EIG-greedy | random |
@@ -122,6 +124,7 @@ Answer keys `battleship/secrets/boards.json` (the study is complete: keys and th
 | F | f01–f18 | 18 fresh boards from the identical generator (seed 31337), never published — contamination control | exact |
 | **N** | n01–n18 | the 18 human boards (order permuted, seed 2028) | **none** (POST /question refused, 409; budget 0) |
 | **Q** | q01–q18 | the 18 human boards (order permuted, seed 2029) | **noisy**: each answer correct w.p. 0.925 (human Spotter gold accuracy), independently per question incl. repeats; flip = HMAC-SHA256(salt, player\|game\|question index) ≥ 0.925, so replay is deterministic; the log records the true answer (`truth`), never shown to the player |
+| **P** | p01–p18 | the 18 human boards (order permuted, seed 2030; round 2) | **noisy, persistent**: each answer correct w.p. 0.925; every distinct question on a game has ONE fixed answer (wrong w.p. 0.075), identical on repeats and for every player; flip = HMAC-SHA256(P salt, "P\|game\|canonical question") ≥ 0.925, canonical = kind + ship + sorted tile set / length; salt `secrets/noise_salt_P.txt` (published 2026-12-28 after the last P game; it was git-ignored while P was being played); the log records `truth` |
 
 N and Q were added to the same server (supported: boards are read from `secrets/boards.json` and all state is
 rebuilt from the append-only log at start-up; `add_sets_nq.py` appends the new boards without touching H/T/F).
@@ -130,8 +133,8 @@ Before the live restart the new code was run on a copy of the log (port 8799): `
 mti-p3-battleship`) the 398 states were again byte-identical (`tools/referee_snapshot.py`, `tools/referee_compare.py`);
 a restart of the test instance after noisy Q games reproduced all 478 states including the noisy answers.
 
-API: `GET /health`, `GET /rules` (H/T/F, unchanged), `GET /rules?set=N`, `GET /rules?set=Q`, `GET /games` (H/T/F,
-unchanged), `GET /games?set=N|Q`, `GET /state?player=&game=` (N/Q states carry a `"rules": "GET /rules?set=…"`
+API: `GET /health`, `GET /rules` (H/T/F, unchanged), `GET /rules?set=N`, `GET /rules?set=Q`, `GET /rules?set=P`, `GET /games` (H/T/F,
+unchanged), `GET /games?set=N|Q|P`, `GET /state?player=&game=` (N/Q states carry a `"rules": "GET /rules?set=…"`
 pointer), `POST /shot`, `POST /question`. Max 40 shots, 15 questions per game (N: 0); invalid requests are refused
 and not counted; the board is revealed at game end. Player ids starting with `test` are excluded from analysis.
 
@@ -243,6 +246,84 @@ BATTLESHIP REFEREE — RULES (set Q: noisy questions)
   GET  /games?set=Q                             -> list of game ids, their ship-length multisets
 ```
 
+### Set P (round 2): persistent question noise
+Why: in set Q the noise is drawn independently per question index, so repeating a question averages the noise out
+(qB1 used this); a human Spotter who misreads a question usually misreads its repeat (R1-M4, R2-M7). In set P the
+error is a property of the (game, question) pair. Implementation: `referee.py` (`QMODE["P"] = "persistent"`,
+`canonical_question`, `persistent_flip`), boards appended by `add_set_p.py` (H/T/F/N/Q entries verified unchanged,
+canonical hash of the non-P entries `66d59ebb…b40e`; boards.json SHA-256 now `b8a9d106…1dd6`, 108 boards). Analysis
+(`analyze_ai.py`): P answers enter as likelihood factors 0.925/0.075; a repeated canonical question adds no factor
+(its answer is determined by the first one). Verification (`test_set_p.py`, `out/test_set_p.log`, separate instance
+on port 8791 on a copy of the log): 42/42 checks pass (24 distinct checks, the no-truth-in-response check on each of the 18 games) — `/rules`, `/rules?set=N|Q`, `/games`, `/games?set=N|Q`
+identical to the live server; 270 random questions answered exactly as truth XOR the offline-recomputed flip; flip
+rate 0.0756 over 36,000 distinct offline questions; repeats with reversed, lower-case and duplicated tile lists, by
+other players, return the same answer, including on flipped questions; no truth in responses or `/state`; the log
+records the truth; all 546 non-test states identical to the live server, and a restart of the test instance
+reproduced all 574 states byte-identically. **Live since 2026-12-28 05:02 PST**: the live referee was restarted only after
+the reasoning-only T players (tA1–tA4) had finished all 18 T games and made no request for >10 min; the /state of all 564
+logged attempts and `/rules`, `/rules?set=N|Q`, `/games`, `/games?set=N|Q` were byte-identical before and after the restart
+(`tools/referee_snapshot.py`); `test_set_p.py` then passed 42/42 on the live server (`out/test_set_p_live.log`), and a second
+live restart reproduced all 585 states including the P test games. Use player ids starting with `test` for tests.
+
+**Set P played and closed (2026-12-28 05:14–06:17 PST).** Fresh blind instances pA1–pA4 (condition A; p01–p05, p06–p10,
+p11–p14, p15–p18) and pB1 (condition B; p01–p18); prompt: "Read GET /rules?set=P, then play games … with player id …"
+(verbatim in `transcripts/prompts.json`). All 36 games won. Deviations: one turn each in pA1, pA2 and pA4 with two shot
+requests (`transcripts/AUDIT.md`); pB1 wrote a C enumerator, tuned its question rule on simulated boards and played the
+18 games with a driver program. Realised answer-error rate (truth is logged): 45 of 495 questions (9.1 %, exact CI
+6.7–12.0 %; per player 4.0–13.6 %, each consistent with 7.5 %); no player repeated a question (`r2_set_p_noise.py` →
+`out/r2_set_p_noise.json`). Analysis: `analyze_ai.py` (groups AI-A/P, AI-B/P) and `r2_analysis.py` section (h). The P
+noise salt `secrets/noise_salt_P.txt` is now **published** (removed from `.gitignore`), so every P answer can be replayed;
+set P is no longer a fresh test.
+
+Rules text, set P (verbatim, `GET /rules?set=P`):
+```
+BATTLESHIP REFEREE — RULES (set P: noisy questions, persistent errors)
+
+You are the Captain in a game of Battleship played against this referee. You cannot see the board.
+
+BOARD
+- 8x8 grid. Rows are letters A..H (top to bottom), columns are numbers 1..8 (left to right).
+  A tile is written <row letter><column number>, e.g. the pattern <letter A-H><digit 1-8>.
+- Exactly four ships are hidden on the board: red, green, purple, orange.
+- Each ship occupies a straight line of consecutive tiles, horizontal or vertical, of length 2, 3, 4 or 5.
+  Several ships may have the same length. Ships never overlap; they may touch (be adjacent).
+- The ships were placed at random. Every game id has one fixed hidden board, the same for every player.
+- Ship tracker: for each game you are told, from the start, the multiset of the four ship lengths
+  (which lengths occur, NOT which colour has which length). When a ship is sunk you are told its colour
+  and length.
+
+ACTIONS (each game: at most 40 shots and at most 15 questions; questions do not use up shots)
+1) Shot at one tile that you have not shot before. The referee answers:
+   - "water" if no ship occupies the tile, or
+   - "hit <colour>" if a ship occupies it; additionally "sunk" when that was the ship's last unrevealed tile.
+2) Yes/no question about the hidden board. Each answer is correct with probability 0.925 and wrong (the
+   opposite of the true answer) with probability 0.075. Errors are persistent: every distinct question on a
+   game has one fixed answer, so asking the same question again returns the same answer (same kind, same
+   ship and the same set of tiles, in any order, or the same length). Different questions err independently.
+   You are never told whether an answer was wrong. Three question forms:
+   - kind "tiles":      does <ship> occupy at least one of the listed tiles?   (<ship> = "any" or a colour)
+   - kind "horizontal": is the <colour> ship horizontal?   (answer "no" means vertical)
+   - kind "length":     is the <colour> ship exactly <n> tiles long?
+The game ends when all four ships are sunk (you win) or when you have used 40 shots (you lose).
+
+GOAL
+Sink all four ships using as few shots as possible. Every shot counts; misses are costly.
+You decide when to shoot and when (and whether) to ask questions.
+
+HTTP API (JSON). Use your own player id (letters/digits/_/-), the same for all your games.
+  GET  /games?set=P                             -> list of game ids, their ship-length multisets
+  GET  /state?player=<id>&game=<game>           -> your board view, ship tracker, history, counters
+  POST /shot      {"player": "<id>", "game": "<game>", "tile": "<tile>"}
+  POST /question  {"player": "<id>", "game": "<game>", "kind": "tiles", "ship": "<any|colour>", "tiles": ["<tile>", "..."]}
+  POST /question  {"player": "<id>", "game": "<game>", "kind": "horizontal", "ship": "<colour>"}
+  POST /question  {"player": "<id>", "game": "<game>", "kind": "length", "ship": "<colour>", "length": <n>}
+Board view legend in /state: '.' not yet shot, '~' water, 'R' 'G' 'P' 'O' = hit on the red/green/purple/orange ship.
+Invalid requests (bad tile, tile already shot, unknown colour, budget exhausted, game over) are refused and do
+not count. Play each game once; the hidden board is revealed when the game ends.
+```
+Prompt for P runs: "A Battleship referee is running at http://127.0.0.1:8790. Read GET /rules?set=P, then play games
+<ids> with player id <id>." (fresh player id per condition).
+
 ### How AI players are run
 Conditions: **A — reasoning only** (HTTP via curl only; no code, no web; inference in its own reasoning) and
 **B — private code scratchpad** (may run code privately; no web, no access to this repository/secrets).
@@ -266,8 +347,12 @@ same-session T/H test) is in `battleship/out/ai_report.md` (narrative + verbatim
   term). AI questions are formal and answered exactly — comparable in kind (most human questions are about
   rows/regions/orientation/length) but not identical in channel; compare AIs to humans both with and without
   questions (an AI that asks none is a clean shots-only comparison against the shots-only Bayes reference).
-* Human incentives: +$0.20/hit, −$0.10/miss (consistent with G1), per-move time limit; timed-out moves count toward
-  the 40-move budget (18 timed-out moves in 8 of 126 games; those games have fewer shots).
+* Human incentives: +$0.20/hit, −$0.10/miss (consistent with G1), "the fewer moves it takes to sink all the ships, the higher
+  your total bonus", bonus "contingent on asking thoughtful questions" (Grand et al. App., verbatim). Per-move time limit:
+  60 s per stage (every move, question and answer is one stage; the released data record `duration` = 60 s for 10,444 of
+  10,475 stage rows; the repository treatment file lists `maxTime: 150`, the data are taken as authoritative; Grand et al. do
+  not state the value). Timed-out moves count toward the 40-move budget but are not shots (18 timed-out moves in 8 of 126
+  games; they enter neither hits nor shots in s).
 * Captain identity is a proxy (pair × role parity; roles alternated by design); pair-clustered CIs are also reported
   (`*_pairCI` in `out/human_summary.json`) and are only slightly wider.
 * Only 18 distinct boards: board-level luck is non-negligible (Bayes-greedy precision 0.481 here vs 0.453 on fresh boards).
@@ -282,7 +367,7 @@ same-session T/H test) is in `battleship/out/ai_report.md` (narrative + verbatim
 ```
 cd exp/p3/raw && git clone https://github.com/gabegrand/battleship.git && git -C battleship checkout b98a4ba
 cd ../battleship
-PY=/home/stelios/repos/mti/.venv/bin/python
+PY=$REPO/.venv/bin/python   # REPO = repository root
 $PY verify_generator.py          # boards = authors' generator (exact prior)
 $PY parse_humans.py              # -> data/human_games.jsonl
 $PY -c "import analysis_common as A; A.build_s0_table()"   # exact s0 for all 35 length multisets (~2 min)
@@ -299,6 +384,13 @@ $PY analyze_ai.py --refresh-refs # AI + reference + human metrics (excludes test
 $PY make_tables_p3.py; $PY fig_p3.py   # paper tables/figure -> papers/p3_human_vs_agent/
 $PY ../wordle/same_words.py          # humans (WordleBot) vs agent on the same 40 Wordle answers
 $PY ../transcripts/export_audit_bs.py --audit-only   # transcript audit (export needs the private session store)
+# round 2
+$PY add_set_p.py                 # append set P (persistent noise) + P salt; then test on a separate port:
+MTI_P3_BS_PORT=8791 MTI_P3_BS_LOG=<copy of data/ai_games.jsonl> $PY referee.py &  $PY test_set_p.py --log <copy>
+$PY r2_human_questions.py; $PY r2_translate.py      # human question table + formal translations (gold check)
+$PY r2_human_full.py --part all --eps 0.075; $PY r2_human_full.py --part human --eps 0.15; $PY r2_human_full.py --part qm_tA
+$PY r2_analysis.py; $PY r2_report.py                 # -> out/r2_analysis.json, out/r2_analysis.md
+$PY ../wordle/r2_wordle.py                           # -> wordle/out/r2_wordle.md (solvers under both priors, ~5 min)
 ```
 
 ## Files
@@ -306,7 +398,9 @@ $PY ../transcripts/export_audit_bs.py --audit-only   # transcript audit (export 
 marginals), `bs_exact.py` (exact factored posterior, exact sampler, answer probabilities), `verify_generator.py`,
 `parse_humans.py`, `analysis_common.py`, `human_metrics.py`, `ref_agents.py`, `ref_agents_nq.py`, `validate_posterior.py`,
 `validate_exact.py`, `make_secrets.py`, `add_sets_nq.py`, `referee.py`, `test_referee_client.py`, `analyze_ai.py`,
-`tools/referee_snapshot.py`, `tools/referee_compare.py`;
+`tools/referee_snapshot.py`, `tools/referee_compare.py`; round 2: `add_set_p.py`, `test_set_p.py`, `r2_human_questions.py`,
+`r2_translate.py` + `r2_translations_manual.json` (human question → formal program), `r2_human_full.py`, `r2_analysis.py`,
+`r2_report.py` (→ `out/r2_analysis.{md,json}`, `out/r2/`), `../wordle/r2_wordle.py`;
 `data/human_games.jsonl`, `data/ai_games.jsonl` (referee log); `out/` (all results: `ai_report.md`, `ai_tables.md`,
 `ai_summary.json`, `ai_{moves,games,questions}.csv`, `ref_nq_*`, `human_*`, `posterior_validation_exact.json`;
 `out/prev_IS_engine/` = human outputs from the old IS engine); `secrets/` (answer keys and Q noise salt, published after the study);

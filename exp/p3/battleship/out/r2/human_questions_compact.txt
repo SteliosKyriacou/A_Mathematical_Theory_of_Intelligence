@@ -1,0 +1,1033 @@
+0|is there a ship longer than 3 tiles|yes|yes||last -
+1|Is green ship horizantal?|no|None|G:D3|last D3x
+2|Is green ship fully sunk|no|no|G:C3,D3,E3|last F3~
+3|is there a ship at most 1 tile away from E7|yes|yes|G:B3,C3,D3,E3(S)|last E7~
+4|Is there a ship below F3|yes|yes|G:B3,C3,D3,E3(S)|last C5~
+5|Is there a horizantal ship on G or H|yes|yes|G:B3,C3,D3,E3(S)|last C5~
+6|Is the a horizantal dhip after G5 OR H5|no|no|G:B3,C3,D3,E3(S)|last C5~
+7|Is there now 2 ships that are fully sunk|no|no|R:G1,G2,G3,G4 G:B3,C3,D3,E3(S)|last G1x
+8|Is there a ship above all h=water that I have hit meaing above C5|(captain timed out)|None|R:G1,G2,G3,G4,G5(S) G:B3,C3,D3,E3(S)|last G5x
+9|Is there a ship to the left of green|yes|yes|R:G1,G2,G3,G4,G5(S) G:B3,C3,D3,E3(S)|last B7~
+10|Is the final ship below G|no|no|R:G1,G2,G3,G4,G5(S) G:B3,C3,D3,E3(S) P:C2,D2(S)|last C2x
+11|Is it above c|no|no|R:G1,G2,G3,G4,G5(S) G:B3,C3,D3,E3(S) P:C2,D2(S)|last C2x
+12|Is it below e|no|no|R:G1,G2,G3,G4,G5(S) G:B3,C3,D3,E3(S) P:C2,D2(S)|last F5~
+13|Are there any ships within E-H?|(captain timed out)|yes||last -
+14|Are there any ships in quadrant A (1-8)?|(answer timed out)|yes||last C3~
+15|Are there any ships between G 1-4?|(answer timed out)|yes|O:E2,E3|last E2x
+16|is there a ship between E1 to E8|yes|yes||last -
+17|are there several ships from A1 to H1|yes|no|G:E3|last E4~
+18|are there orange ships between B1 to B8|no|no|R:G3,G4 G:C3,D3,E3|last H7~
+19|are there purple ships from H1 to H8|no|no|R:G3,G4 G:C3,D3,E3|last H7~
+20|Is there a ship after d5 and before column 5?|yes|no||last -
+21|Is it after F?|yes|yes||last F3~
+22|Is it on row G?|no|no||last H2~
+23|Is it between columns 1 and 3 but below row E?|no|no||last H3~
+24|Is therer one on row C|yes|yes|P:H5,H6,H7,H8(S)|last H4~
+25|Is there one on row d?|yes|yes|R:A1,B1,C1,D1(S) P:H5,H6,H7,H8(S)|last E1~
+26|Is it in column 8 above G?|no|no|R:A1,B1,C1,D1(S) G:B5,C5,D5,E5,F5(S) P:H5,H6,H7,H8(S)|last B7~
+27|IS it in column 2?|yes|None|R:A1,B1,C1,D1(S) G:B5,C5,D5,E5,F5(S) P:H5,H6,H7,H8(S)|last B7~
+28|Are there any ships between D1-8?|(answer timed out)|no||last -
+29|A1 to H1?|no|no||last G5~
+30|are there ships from A8 to H8?|yes|no||last G5~
+31|Is the orange ship horizontal?|yes|yes||last -
+32|Are there any parts of a ship in the rows A-C and columns 1-3|yes|yes||last D3~
+33|Is the red ship horizontal?|yes|yes|R:C1|last C1x
+34|Are there any parts of a ship in rows E-G and columns 1-3|yes|yes|R:C1,C2,C3,C4,C5(S)|last C5x
+35|Is the orange ship horizontal?|yes|yes|R:C1,C2,C3,C4,C5(S) O:G1|last G1x
+36|Are there any parts of a ship in row H|no|no|R:C1,C2,C3,C4,C5(S) O:G1,G2,G3(S)|last G3x
+37|Are there any parts of a ship in rows A-C and columns 6-8|yes|yes|R:C1,C2,C3,C4,C5(S) O:G1,G2,G3(S)|last G3x
+38|Is the green ship horizontal?|yes|yes|R:C1,C2,C3,C4,C5(S) G:A6 O:G1,G2,G3(S)|last A6x
+39|Does E7 have a part of a ship?|no|no|R:C1,C2,C3,C4,C5(S) G:A5,A6(S) O:G1,G2,G3(S)|last A4~
+40|Is there part of an yet to be discovered ship in column 5|yes|yes|R:C1,C2,C3,C4,C5(S) G:A5,A6(S) O:G1,G2,G3(S)|last A4~
+41|are there any parts of the ship in rowD|yes|yes||last -
+42|Is the ship in row D horizontal?|no|no||last -
+43|Are their any ship parts in row H?|no|no|P:B7,C7,D7,E7(S)|last E7x
+44|Are there any ship parts in row G?|yes|yes|P:B7,C7,D7,E7(S)|last E7x
+45|Is the ship in row G horizontal?|yes|yes|P:B7,C7,D7,E7(S)|last E7x
+46|Are there any ship parts in row F?|no|no|R:G3,G4(S) P:B7,C7,D7,E7(S)|last G4x
+47|Are there any ship parts in row E?|yes|yes|R:G3,G4(S) P:B7,C7,D7,E7(S)|last G4x
+48|Is the ship horizontal?|yes|yes|R:G3,G4(S) P:B7,C7,D7,E7(S)|last G4x
+49|are there any ship parts in column 8?|no|no|R:G3,G4(S) P:B7,C7,D7,E7(S) O:E2,E3,E4,E5(S)|last E5x
+50|Is there a ship part in row B?|yes|yes|R:G3,G4(S) P:B7,C7,D7,E7(S) O:E2,E3,E4,E5(S)|last E5x
+51|Is the ship horizontal?|no|no|R:G3,G4(S) P:B7,C7,D7,E7(S) O:E2,E3,E4,E5(S)|last E5x
+52|Is there 2 ships that are touching each other|no|no||last -
+53|Is it in column 3|no|no||last -
+54|Is the a ship above e but before 4|no|no||last B2~
+55|Is there a ship on or below f|yes|yes||last G4~
+56|Is there one is c|yes|yes|O:G8,H8(S)|last G8x
+57|Is it after 4|yes|yes|O:G8,H8(S)|last G8x
+58|Is one on or below e|yes|yes|R:B7,C7,D7(S) O:G8,H8(S)|last E2~
+59|is it afte r4|no|no|R:B7,C7,D7(S) O:G8,H8(S)|last E2~
+60|split the board in 4 with quadrants 1-4 is it in 1 or 2|yes|yes|R:B7,C7,D7(S) P:E1,F1(S) O:G8,H8(S)|last B4~
+61|is it in 1|yes|yes|R:B7,C7,D7(S) P:E1,F1(S) O:G8,H8(S)|last B4~
+62|is it vertical|no|no|R:B7,C7,D7(S) P:E1,F1(S) O:G8,H8(S)|last B4~
+63|is it on c|no|no|R:B7,C7,D7(S) P:E1,F1(S) O:G8,H8(S)|last B4~
+64|A?|yes|yes|R:B7,C7,D7(S) P:E1,F1(S) O:G8,H8(S)|last B4~
+65|Are there any parts of a ship in Row B?|yes|yes||last -
+66|Is it horizontal?|yes|yes||last -
+67|Are there any non-discovered parts of a boat in column 3?|yes|yes|G:B2,B3,B4(S)|last F6~
+68|Is it horizontal?|yes|yes|G:B2,B3,B4(S)|last F6~
+69|Are there any parts of a boat in row H?|no|no|G:B2,B3,B4(S) P:D3,D4(S)|last C7~
+70|Is there any part of a boat in column 6?|yes|yes|G:B2,B3,B4(S) P:D3,D4(S)|last C7~
+71|Is it vertical?|no|no|G:B2,B3,B4(S) P:D3,D4(S)|last C7~
+72|are there any parts of a boat in column 1?|no|no|G:B2,B3,B4(S) P:D3,D4(S) O:E5,E6,E7(S)|last E7x
+73|is there any part of a boat in row F?|no|no|G:B2,B3,B4(S) P:D3,D4(S) O:E5,E6,E7(S)|last E7x
+74|Row g?|no|no|G:B2,B3,B4(S) P:D3,D4(S) O:E5,E6,E7(S)|last E7x
+75|any parts of an undiscovered boat in Row e?|yes|None|G:B2,B3,B4(S) P:D3,D4(S) O:E5,E6,E7(S)|last E7x
+76|Is it horizontal?|yes|yes|G:B2,B3,B4(S) P:D3,D4(S) O:E5,E6,E7(S)|last E7x
+77|Is the green ship vertical?|no|no|G:E5|last E5x
+78|Is there a ship located above the green ship?|yes|yes|G:E5,E6,E7|last E6x
+79|is it on or before c6 or d6?|yes|yes|G:E5,E6,E7,E8(S)|last A6~
+80|you lied.... Is it on row b?|yes|None|G:E5,E6,E7,E8(S)|last C3~
+81|Is it on row f?|no|None|R:B2,B3,B4(S) G:E5,E6,E7,E8(S) P:H2,H3,H4,H5,H6(S)|last H6x
+82|Is it on row A?|yes|None|R:B2,B3,B4(S) G:E5,E6,E7,E8(S) P:H2,H3,H4,H5,H6(S)|last H6x
+83|Are there any ship parts in Row D?|yes|yes||last -
+84|Is it horizontal?|no|no||last -
+85|Are there any ship parts in column 8?|yes|yes|R:A1,B1,C1,D1(S) G:B5,C5,D5,E5,F5(S) O:A2,A3,A4,A5,A6(S)|last D1x
+86|Is it vertical?|no|no|R:A1,B1,C1,D1(S) G:B5,C5,D5,E5,F5(S) O:A2,A3,A4,A5,A6(S)|last D1x
+87|Are there any parts of a boat in the square A-C and 1-3|yes|yes||last -
+88|Is the red boat horizontal?|no|no|R:D2 P:A3,A4,A5(S)|last D2x
+89|are there ship parts in column 8?|yes|yes|R:C2,D2,E2(S) P:A3,A4,A5(S)|last C2x
+90|is it vertical or horizontal?|yes|None|R:C2,D2,E2(S) P:A3,A4,A5(S)|last C2x
+91|Fair lol - is it vertical?|no|no|R:C2,D2,E2(S) P:A3,A4,A5(S)|last C2x
+92|Is there parts of the boat in column 8 in rows d, e, or f?|yes|yes|R:C2,D2,E2(S) P:A3,A4,A5(S)|last C2x
+93|are there any ship parts in row g?|yes|yes|R:C2,D2,E2(S) P:A3,A4,A5(S) O:D4,D5,D6,D7,D8(S)|last D4x
+94|Is it horizontal?|no|no|R:C2,D2,E2(S) P:A3,A4,A5(S) O:D4,D5,D6,D7,D8(S)|last D4x
+95|Are there any ship parts in rows a, b or c?|yes|yes||last -
+96|Are they horizontal?|yes|yes||last -
+97|Are there any undiscovered ship parts in row A?|no|no|O:A3,B3(S)|last C5~
+98|Any undiscovered in Row B?|no|no|O:A3,B3(S)|last C5~
+99|Any ship parts in column 8?|no|no|P:C1,C2(S) O:A3,B3(S)|last C2x
+100|Any parts in column 7?|yes|yes|P:C1,C2(S) O:A3,B3(S)|last C2x
+101|Any ship parts in row H?|no|no|P:C1,C2(S) O:A3,B3(S)|last C2x
+102|Any parts in row E?|no|no|R:F6,F7(S) P:C1,C2(S) O:A3,B3(S)|last F6x
+103|Any parts in Row D?|no|no|R:F6,F7(S) P:C1,C2(S) O:A3,B3(S)|last F6x
+104|Any parts in RowG?|yes|yes|R:F6,F7(S) P:C1,C2(S) O:A3,B3(S)|last F6x
+105|Is it vertical?|no|no|R:F6,F7(S) P:C1,C2(S) O:A3,B3(S)|last F6x
+106|Nobody lied A2 IS on or before c6 or d6?"|yes|None||last -
+107|Is the longest ship vertical|no|no||last -
+108|Is on row 246 or 8|yes|yes||last -
+109|is it on c|no|no||last -
+110|is it above c but before or on 5|yes|yes||last -
+111|So there is a ship on a or b but before 5|yes|yes||last -
+112|is orange vertical|no|no|O:A2|last A2x
+113|is  ther a ship on or above d|yes|yes|O:A2,A3,A4,A5(S)|last A5x
+114|is it Directly below orange|no|no|O:A2,A3,A4,A5(S)|last A5x
+115|is ther a ship above e but after 5|yes|yes|O:A2,A3,A4,A5(S)|last D8~
+116|is there one below e but after 5 if it is on e or 5 then say no|no|no|G:B8,C8(S) O:A2,A3,A4,A5(S)|last B8x
+117|Is on on e or c|no|no|G:B8,C8(S) O:A2,A3,A4,A5(S)|last E4~
+118|is one on f before 5|no|no|G:B8,C8(S) O:A2,A3,A4,A5(S)|last D1~
+119|is one on f after 5 or on g|no|no|G:B8,C8(S) O:A2,A3,A4,A5(S)|last D1~
+120|it is on h|yes|yes|G:B8,C8(S) O:A2,A3,A4,A5(S)|last D1~
+121|any ship touching that miss?|no|no||last F4~
+122|does c row have a ship?|no|no||last F4~
+123|is ship vertical?|yes|no|G:E6|last E6x
+124|is orange ship horizontal?|yes|yes|G:E6,E7(S) O:D6|last E7x
+125|are other ships touching green or orange?|no|no|G:E6,E7(S) O:D5,D6,D7(S)|last D7x
+126|are any ships in corner?|yes|no|G:E6,E7(S) O:D5,D6,D7(S)|last B3~
+127|a1 corner?|no|no|G:E6,E7(S) O:D5,D6,D7(S)|last B3~
+128|a8?|yes|no|G:E6,E7(S) O:D5,D6,D7(S)|last B3~
+129|how about h8?|no|no|G:E6,E7(S) P:A7 O:D5,D6,D7(S)|last A7x
+130|is last ship far away from other ships?|no|no|G:E6,E7(S) P:A5,A6,A7(S) O:D5,D6,D7(S)|last A5x
+131|is it close to green?|no|no|G:E6,E7(S) P:A5,A6,A7(S) O:D5,D6,D7(S)|last A5x
+132|is it close to purple?|no|None|G:E6,E7(S) P:A5,A6,A7(S) O:D5,D6,D7(S)|last A5x
+133|close to orange?|yes|yes|G:E6,E7(S) P:A5,A6,A7(S) O:D5,D6,D7(S)|last A5x
+134|vertical?|no|no|R:D3 G:E6,E7(S) P:A5,A6,A7(S) O:D5,D6,D7(S)|last D3x
+135|This goign to be crazy tough....  Is there a ship on evens?|yes|yes||last -
+136|Is orange vertical?|no|yes|O:D4|last D4x
+137|Is there a ship before E and after 4?|yes|yes|O:C4,D4,E4(S)|last E4x
+138|are any ships directly below the orange and green ships meaning any part of them directly under?|no|no|G:B5,C5,D5(S) O:C4,D4,E4(S)|last C5x
+139|Are there any ships directly to the left of the two known ships|yes|yes|G:B5,C5,D5(S) O:C4,D4,E4(S)|last C5x
+140|Is the last ship directly to the right of the purple ship?|no|no|G:B5,C5,D5(S) P:E3,F3,G3(S) O:C4,D4,E4(S)|last G3x
+141|So it is horizontal on h then?|no|no|G:B5,C5,D5(S) P:E3,F3,G3(S) O:C4,D4,E4(S)|last G3x
+142|Is it directly to the right of the yellow ship?|no|no|G:B5,C5,D5(S) P:E3,F3,G3(S) O:C4,D4,E4(S)|last G3x
+143|Is it on row E?|no|no|G:B5,C5,D5(S) P:E3,F3,G3(S) O:C4,D4,E4(S)|last A3~
+144|Is it on row G?|yes|yes|G:B5,C5,D5(S) P:E3,F3,G3(S) O:C4,D4,E4(S)|last A3~
+145|Is it horizontal?|no|no|G:B5,C5,D5(S) P:E3,F3,G3(S) O:C4,D4,E4(S)|last A3~
+146|Is it on column 8?|no|no|G:B5,C5,D5(S) P:E3,F3,G3(S) O:C4,D4,E4(S)|last A3~
+147|Is it on column 6?|no|no|G:B5,C5,D5(S) P:E3,F3,G3(S) O:C4,D4,E4(S)|last A3~
+148|IS it on column 5?|no|no|G:B5,C5,D5(S) P:E3,F3,G3(S) O:C4,D4,E4(S)|last A3~
+149|Yo uare clearly sabotaging this. Saying it is on row g that is impossible. Is it on row H?|no|yes|G:B5,C5,D5(S) P:E3,F3,G3(S) O:C4,D4,E4(S)|last G4~
+150|Any ships in A or B row?|(answer timed out)|yes||last -
+151|Any ships in C or D row?|(captain timed out)|yes||last -
+152|Answers keep getting timed out is there a ship in A or B row?|yes|yes||last G6~
+153|Is orange verticle?|yes|no|O:A6|last A6x
+154|Is there a ship in G or H row?|yes|yes|G:B6,C6,D6,E6 O:A6,A8|last A8x
+155|Is red verticle?|no|no|R:H5 G:B6,C6,D6,E6 O:A6,A8|last H5x
+156|Does A B C or D Hold a ship?|yes|yes|R:H5,H6(S) G:B6,C6,D6,E6 O:A6,A8|last H6x
+157|Is the ship verticle?|yes|yes|R:H5,H6(S) G:B6,C6,D6,E6 O:A6,A8|last C2~
+158|Is the ship more in D E and F and G?|yes|yes|R:H5,H6(S) G:B6,C6,D6,E6 O:A6,A8|last C7~
+159|Is it to the left of E3?|no|no|R:H5,H6(S) G:B6,C6,D6,E6 O:A6,A8|last C7~
+160|Is it to the left of green E6?|yes|yes|R:H5,H6(S) G:B6,C6,D6,E6 O:A6,A8|last C7~
+161|is the green ship vertical?|(captain timed out)|no||last -
+162|is the orange ship vertical?|no|no||last -
+163|is the purple ship horizontal?|yes|yes||last -
+164|is the green ship in the upper half?|no|no||last -
+165|is the green ship on the left half?|yes|no||last -
+166|does th green ship touch the center of its quadrant?|no|no||last -
+167|is the greaan ship along an edge?|no|no||last -
+168|does the green ship have three spots?|no|no||last -
+169|do any ships touch the center four squares?|no|yes||last -
+170|do any ships touch the edges?|no|yes||last -
+171|do any ships touch eachother?|yes|yes||last -
+172|are there more than two ships that touch eachother?|no|no||last -
+173|is there another ship touching the purple ship?|no|no||last -
+174|are there ships in the top half?|yes|yes||last -
+175|is the red ship vertical?|no|no||last -
+176|good job. anything in the center?|no|no||last -
+177|anything in f g h?|yes|yes||last -
+178|anything in f g h, 1 2 3?|yes|yes||last C6~
+179|anything a b, 7 8?|yes|yes|P:E1,F1(S)|last F1x
+180|red vertical?|yes|yes|R:B7 P:E1,F1(S)|last B7x
+181|anything else 7 8?|yes|yes|R:B7,C7,D7(S) P:E1,F1(S)|last D7x
+182|touching red?|no|no|R:B7,C7,D7(S) P:E1,F1(S)|last D7x
+183|vertical?|yes|yes|R:B7,C7,D7(S) P:E1,F1(S) O:G8|last G8x
+184|last ship in upper left quarter?|no|yes|R:B7,C7,D7(S) P:E1,F1(S) O:G8,H8(S)|last H8x
+185|is it touching any other ship?|no|no|R:B7,C7,D7(S) P:E1,F1(S) O:G8,H8(S)|last E5~
+186|would you say its by the edge?|yes|yes|R:B7,C7,D7(S) P:E1,F1(S) O:G8,H8(S)|last E5~
+187|is it on a or h?|yes|yes|R:B7,C7,D7(S) P:E1,F1(S) O:G8,H8(S)|last E5~
+188|is it on left half?|no|None|R:B7,C7,D7(S) P:E1,F1(S) O:G8,H8(S)|last E5~
+189|vertical?|no|no|R:B7,C7,D7(S) G:A4 P:E1,F1(S) O:G8,H8(S)|last A4x
+190|Is the red ship on row G|no|no||last -
+191|Is the green ship verticle|no|no||last -
+192|Is the purple ship on row 5|no|no||last -
+193|Is any colored ship within the nine block center|yes|yes||last -
+194|is there a ship touching row A|yes|None||last -
+195|are there any ships in the 16 square center?|no|yes||last -
+196|are there ships around the edges?|yes|yes||last -
+197|are there ships along the edges other than the one in row A|yes|no||last -
+198|are there any ships in the corners?|no|no||last -
+199|are there any half of the grid with no ships, top bottom left or right half?|no|no||last -
+200|are there two ships in the top half at least?|no|yes||last -
+201|are there any ships in rows 4 and or 5?|yes|yes||last -
+202|are any ships touching eachother?|no|no||last -
+203|is the purple ship vertical?|yes|yes||last -
+204|is the orange ship vertical?|no|no||last -
+205|is the green ship vertical?|yes|yes||last -
+206|lol that one was hard I was screaming at the screen gj bro. Is there a ship in quad A-C, 1-3?|yes|yes||last -
+207|Is there a ship D-F, 1-3?|yes|yes||last C3~
+208|Is there a ship F-H, 6-8?|no|no||last F3~
+209|Are there ships A-C, 6-8?|no|no||last F3~
+210|Any ships in whole column of 6?|yes|yes||last F3~
+211|Orange vert?|no|no|O:E6|last E6x
+212|Are there any ships touching the sides?|no|no|O:E5,E6,E7(S)|last E7x
+213|Do I keep going to the right of green B2?|yes|yes|G:B2 O:E5,E6,E7(S)|last B2x
+214|Are there ships in G or H at all?|no|no|G:B2,B3,B4(S) O:E5,E6,E7(S)|last B4x
+215|Is the last ship in ABCD 5678?|no|no|R:E2,E3(S) G:B2,B3,B4(S) O:E5,E6,E7(S)|last E3x
+216|Is it touching orange?|no|no|R:E2,E3(S) G:B2,B3,B4(S) O:E5,E6,E7(S)|last E3x
+217|Is it touching any of the other ships?|yes|yes|R:E2,E3(S) G:B2,B3,B4(S) O:E5,E6,E7(S)|last E3x
+218|Are there any ships within rows 3,4,5,6|yes|yes||last -
+219|are there any ships along the edges?|yes|yes||last -
+220|are there any ships in the 16 square center?|yes|yes||last -
+221|are there more than one ships along the edges?|no|no||last -
+222|are there more than one ship touching the center 16 squares?|yes|yes||last -
+223|is the green ship horizonta?|yes|yes||last -
+224|is the purple ship horizonta;l|no|no||last -
+225|is the orange ship horizontal?|yes|yes||last -
+226|is there more than on ship in the top half?|no|no||last -
+227|is there more than one ship on the left half?|yes|yes||last -
+228|nice! good job. uhhhh anything touching a side?|yes|yes||last -
+229|anything in the center?|yes|yes||last -
+230|vertical?|yes|yes|G:E5|last E5x
+231|anything touching green?|yes|yes|G:B5,C5,D5,E5,F5(S)|last B5x
+232|row 6?|yes|yes|G:B5,C5,D5,E5,F5(S)|last B5x
+233|a-d?|yes|yes|G:B5,C5,D5,E5,F5(S)|last B5x
+234|anything touching orange?|yes|yes|G:B5,C5,D5,E5,F5(S) O:A2,A3,A4,A5,A6(S)|last A2x
+235|g-h?|yes|yes|R:A1,B1,C1,D1(S) G:B5,C5,D5,E5,F5(S) O:A2,A3,A4,A5,A6(S)|last A1x
+236|1-4?|no|no|R:A1,B1,C1,D1(S) G:B5,C5,D5,E5,F5(S) O:A2,A3,A4,A5,A6(S)|last A1x
+237|touching edge?|yes|yes|R:A1,B1,C1,D1(S) G:B5,C5,D5,E5,F5(S) O:A2,A3,A4,A5,A6(S)|last A1x
+238|vertical?|no|no|R:A1,B1,C1,D1(S) G:B5,C5,D5,E5,F5(S) P:H7 O:A2,A3,A4,A5,A6(S)|last H7x
+239|We killin it bro lets do this! LETS DO THIS! lol. Alright A - C , 1 - 4?|yes|yes||last -
+240|F - H, 1 - 4?|yes|yes||last B2~
+241|Verticle?|no|no|R:G4|last G4x
+242|Are there any ships left in H?|no|no|R:G1,G2,G3,G4,G5(S)|last G1x
+243|Any ships in F?|no|no|R:G1,G2,G3,G4,G5(S)|last G1x
+244|Any ships in E 5 - 8?|no|no|R:G1,G2,G3,G4,G5(S)|last G1x
+245|Any ships in columns 1?|no|no|R:G1,G2,G3,G4,G5(S)|last G1x
+246|Any ships touching sides?|yes|yes|R:G1,G2,G3,G4,G5(S)|last G1x
+247|Is there a ship in C?|yes|yes|R:G1,G2,G3,G4,G5(S)|last A8~
+248|Is orange vert?|yes|yes|R:G1,G2,G3,G4,G5(S) O:C8|last C8x
+249|Are there any ships in B?|yes|yes|R:G1,G2,G3,G4,G5(S) O:C8,D8(S)|last D8x
+250|Is Green Vert?|yes|yes|R:G1,G2,G3,G4,G5(S) G:B3 O:C8,D8(S)|last B3x
+251|Is last ship anywhere to the right of green in 4 - 8?|no|no|R:G1,G2,G3,G4,G5(S) G:B3,C3,D3,E3(S) O:C8,D8(S)|last E3x
+252|is there another ship on E|no|yes|O:C4,D4,E4(S)|last E2~
+253|Is there another ship on F|yes|yes|O:C4,D4,E4(S)|last E2~
+254|Is there another ship on C|yes|yes|R:F2,G2,H2(S) P:F3,G3 O:C4,D4,E4(S)|last F7~
+255|Is that ship horozontal or Vertical|no|None|R:F2,G2,H2(S) P:F3,G3 O:C4,D4,E4(S)|last F7~
+256|Is it horozontal|no|no|R:F2,G2,H2(S) P:F3,G3 O:C4,D4,E4(S)|last F7~
+257|Is it in row 1|no|no|R:F2,G2,H2(S) P:F3,G3 O:C4,D4,E4(S)|last F7~
+258|Is it in row 3|no|no|R:F2,G2,H2(S) P:F3,G3 O:C4,D4,E4(S)|last F7~
+259|row 5|yes|yes|R:F2,G2,H2(S) P:F3,G3 O:C4,D4,E4(S)|last F7~
+260|Is there a ship in row B|no|None|R:F2,G2,H2(S) G:B5,C5,D5(S) P:F3,G3 O:C4,D4,E4(S)|last D5x
+261|Is there a ship in row A|no|no|R:F2,G2,H2(S) G:B5,C5,D5(S) P:F3,G3 O:C4,D4,E4(S)|last D5x
+262|Is there a ship in row G|no|no|R:F2,G2,H2(S) G:B5,C5,D5(S) P:F3,G3 O:C4,D4,E4(S)|last D5x
+263|Is there a ship in row H|no|no|R:F2,G2,H2(S) G:B5,C5,D5(S) P:F3,G3 O:C4,D4,E4(S)|last D5x
+264|Is there a ship in row D|no|no|R:F2,G2,H2(S) G:B5,C5,D5(S) P:F3,G3 O:C4,D4,E4(S)|last C1~
+265|I asked all rows|no|None|R:F2,G2,H2(S) G:B5,C5,D5(S) P:F3,G3 O:C4,D4,E4(S)|last C1~
+266|I did|yes|None|R:F2,G2,H2(S) G:B5,C5,D5(S) P:F3,G3 O:C4,D4,E4(S)|last C1~
+267|Any ships in row D?|yes|yes||last -
+268|Any in row F?|no|no|P:B7,C7,D7|last B7x
+269|Any in row G?|yes|yes|P:B7,C7,D7|last B7x
+270|Any in column 1?|no|no|R:G3,G4(S) P:B7,C7,D7,E7(S)|last E7x
+271|Any in column 2?|yes|yes|R:G3,G4(S) P:B7,C7,D7,E7(S)|last E7x
+272|Is it vertical?|no|no|R:G3,G4(S) P:B7,C7,D7,E7(S)|last E7x
+273|Is the last ship on the top half of the map (A-D)?|yes|yes|R:G3,G4(S) P:B7,C7,D7,E7(S) O:E2,E3,E4,E5(S)|last E5x
+274|are there ships in row A|no|no||last -
+275|Ships in Row B|yes|yes||last -
+276|H?|no|no||last -
+277|1-4?|yes|yes||last -
+278|Row C?|yes|yes|R:B1,B2,B3,B4(S)|last B4x
+279|2-5?|yes|yes|R:B1,B2,B3,B4(S)|last B4x
+280|Row D?|no|no|R:B1,B2,B3,B4(S) O:B5,C5,D5(S)|last B5x
+281|Row F|yes|yes|R:B1,B2,B3,B4(S) O:B5,C5,D5(S)|last B5x
+282|1-5?|yes|yes|R:B1,B2,B3,B4(S) O:B5,C5,D5(S)|last B5x
+283|Row G|no|no|R:B1,B2,B3,B4(S) G:E3,F3(S) O:B5,C5,D5(S)|last G8~
+284|H1-5?|no|no|R:B1,B2,B3,B4(S) G:E3,F3(S) O:B5,C5,D5(S)|last G8~
+285|Any ships in row A?|no|no||last -
+286|Row B?|yes|yes||last -
+287|Horizontal?|yes|yes||last -
+288|Any more ships in row B?|no|no|G:B2,B3,B4(S)|last B4x
+289|Row C?|no|no|G:B2,B3,B4(S)|last B4x
+290|Row D?|no|yes|G:B2,B3,B4(S)|last B4x
+291|Row E?|yes|yes|G:B2,B3,B4(S)|last B4x
+292|Horizontal?|yes|yes|G:B2,B3,B4(S)|last B4x
+293|Any more ships in row E?|yes|yes|R:E2,E3(S) G:B2,B3,B4(S)|last E3x
+294|Row F?|no|no|R:E2,E3(S) G:B2,B3,B4(S) O:E5,E6,E7(S)|last E7x
+295|Row G?|no|no|R:E2,E3(S) G:B2,B3,B4(S) O:E5,E6,E7(S)|last E7x
+296|Column 1-4?|yes|yes|R:E2,E3(S) G:B2,B3,B4(S) O:E5,E6,E7(S)|last E7x
+297|H3?|no|no|R:E2,E3(S) G:B2,B3,B4(S) O:E5,E6,E7(S)|last E7x
+298|Nothing in Row G?|no|no|R:E2,E3(S) G:B2,B3,B4(S) O:E5,E6,E7(S)|last H8~
+299|any in Row a|yes|yes||last -
+300|1-5?|yes|yes||last -
+301|6-8?|yes|yes||last -
+302|Any in row B|yes|yes|P:A4,A5,A6(S)|last A3~
+303|1-5|yes|yes|P:A4,A5,A6(S)|last A3~
+304|6-8?|no|no|P:A4,A5,A6(S)|last A3~
+305|are there any other ships in this row|no|no|R:B4,C4,D4(S) P:A4,A5,A6(S)|last D4x
+306|re there any other ships in row C|no|no|R:B4,C4,D4(S) P:A4,A5,A6(S)|last D4x
+307|any others in row D|no|no|R:B4,C4,D4(S) P:A4,A5,A6(S)|last D4x
+308|Any in row e|yes|yes|R:B4,C4,D4(S) P:A4,A5,A6(S)|last D4x
+309|1-5?|yes|yes|R:B4,C4,D4(S) P:A4,A5,A6(S)|last D4x
+310|6-8?|no|no|R:B4,C4,D4(S) P:A4,A5,A6(S)|last D4x
+311|any others in row E|yes|yes|R:B4,C4,D4(S) P:A4,A5,A6(S) O:E3,F3,G3(S)|last G3x
+312|Any ships in row A?|yes|yes||last -
+313|Horizontal?|yes|yes||last -
+314|Any more ships in row A?|no|no|O:A1,A2,A3,A4(S)|last A1x
+315|Row B?|yes|yes|O:A1,A2,A3,A4(S)|last A1x
+316|Horizontal?|yes|no|O:A1,A2,A3,A4(S)|last A1x
+317|Any ships in row C?|yes|yes|R:B4,C4,D4(S) O:A1,A2,A3,A4(S)|last B7~
+318|Horizontal?|no|no|R:B4,C4,D4(S) O:A1,A2,A3,A4(S)|last B7~
+319|C 1-3?|no|no|R:B4,C4,D4(S) O:A1,A2,A3,A4(S)|last B7~
+320|Any ships in row F?|yes|yes|R:B4,C4,D4(S) G:B8,C8(S) O:A1,A2,A3,A4(S)|last G4~
+321|Any ships in column 8?|no|no|R:B4,C4,D4(S) G:B8,C8(S) O:A1,A2,A3,A4(S)|last F5~
+322|7?|yes|None|R:B4,C4,D4(S) G:B8,C8(S) O:A1,A2,A3,A4(S)|last F5~
+323|are one of the ships in a corner spot?|no|no||last -
+324|Is there a ship in the center of the board? D4/5 or E4/5|yes|yes||last -
+325|Is the orange ship horizontal|no|no|O:D5|last D5x
+326|Is there a ship between F and G?|yes|yes|O:C5,D5|last C5x
+327|Is there a ship between 2 and 4 above the green ship|yes|yes|G:G2,G3,G4,G5,G6(S) O:A5,B5,C5,D5(S)|last G2x
+328|is the purple ship vertical|yes|yes|R:E1,E2,E3,E4(S) G:G2,G3,G4,G5,G6(S) O:A5,B5,C5,D5(S)|last B7~
+329|is the purple ship surrounded by water|no|no|R:E1,E2,E3,E4(S) G:G2,G3,G4,G5,G6(S) O:A5,B5,C5,D5(S)|last B3~
+330|Is there A ship in row a?|yes|yes||last -
+331|Is the Purple Ship Vertical?|no|no|P:A5|last A5x
+332|I there a ship in row B?|no|no|P:A3,A4,A5(S)|last A3x
+333|Row C?|yes|yes|P:A3,A4,A5(S)|last A3x
+334|Is there a ship in row H?|yes|yes|R:C2,D2,E2(S) P:A3,A4,A5(S)|last E2x
+335|Is it under the red or purple columns?|no|no|R:C2,D2,E2(S) P:A3,A4,A5(S)|last E2x
+336|row G?|no|no|R:C2,D2,E2(S) G:E6,F6,G6,H6(S) P:A3,A4,A5(S)|last E6x
+337|Row F?|no|no|R:C2,D2,E2(S) G:E6,F6,G6,H6(S) P:A3,A4,A5(S)|last E6x
+338|Row E?|no|no|R:C2,D2,E2(S) G:E6,F6,G6,H6(S) P:A3,A4,A5(S)|last E6x
+339|Row D?|yes|yes|R:C2,D2,E2(S) G:E6,F6,G6,H6(S) P:A3,A4,A5(S)|last E6x
+340|Is there a ship in the outer rows and columns?|yes|yes||last -
+341|Is there one in H row?|yes|yes||last -
+342|Is there a ship in the red columns?|yes|yes|R:H5,H6(S)|last H5x
+343|is the green horizontal|no|no|R:H5,H6(S) G:E6|last E6x
+344|is the purple ship in the green rows|yes|yes|R:H5,H6(S) G:B6,C6,D6,E6,F6(S) O:A5,A6,A7,A8(S)|last A8x
+345|B or C|yes|yes|R:H5,H6(S) G:B6,C6,D6,E6,F6(S) O:A5,A6,A7,A8(S)|last A8x
+346|Row A?|no|no||last -
+347|Row B?|yes|yes||last -
+348|Past Column 5 and row B?|no|no||last -
+349|Row C?|yes|yes|R:B1,B2,B3,B4(S)|last B1x
+350|Row C And column >= 5?|yes|yes|R:B1,B2,B3,B4(S)|last B1x
+351|Vertical?|yes|yes|R:B1,B2,B3,B4(S) O:C5|last C5x
+352|Any more on Row c or d?|no|no|R:B1,B2,B3,B4(S) O:B5,C5,D5(S)|last B5x
+353|Row H?|no|no|R:B1,B2,B3,B4(S) O:B5,C5,D5(S)|last B5x
+354|Row G?|no|no|R:B1,B2,B3,B4(S) O:B5,C5,D5(S)|last B5x
+355|Row F|yes|yes|R:B1,B2,B3,B4(S) O:B5,C5,D5(S)|last B5x
+356|is the column >=5?|no|no|R:B1,B2,B3,B4(S) O:B5,C5,D5(S)|last B5x
+357|row e?|yes|yes|R:B1,B2,B3,B4(S) G:E3,F3(S) O:B5,C5,D5(S)|last E1~
+358|in 6 7 or 8?|yes|yes|R:B1,B2,B3,B4(S) G:E3,F3(S) O:B5,C5,D5(S)|last E1~
+359|is there a ship in A?|yes|yes||last -
+360|above 4?|no|no||last -
+361|is there a ship under the orange columns|yes|yes|O:A1,A2,A3,A4(S)|last A4x
+362|between B and D?|yes|yes|O:A1,A2,A3,A4(S)|last A4x
+363|is there still a ship under the orange columns?|no|no|R:B4,C4,D4(S) O:A1,A2,A3,A4(S)|last B4x
+364|is there a ship in the red rows|yes|yes|R:B4,C4,D4(S) O:A1,A2,A3,A4(S)|last B4x
+365|Row A?|yes|yes||last -
+366|>=5?|yes|yes||last -
+367|Vertical?|no|no|P:A7|last A7x
+368|Any below the purple ships?|yes|yes|P:A5,A6,A7(S)|last A5x
+369|and Below row e?|no|no|P:A5,A6,A7(S)|last A5x
+370|Horizontal?|yes|yes|P:A5,A6,A7(S) O:D5|last D5x
+371|Any more in those rows?|yes|yes|P:A5,A6,A7(S) O:D5,D6,D7(S)|last D7x
+372|Is it in row e or lower?|yes|yes|R:D2,D3(S) P:A5,A6,A7(S) O:D5,D6,D7(S)|last D3x
+373|row g or h?|no|no|R:D2,D3(S) P:A5,A6,A7(S) O:D5,D6,D7(S)|last D3x
+374|e?|yes|yes|R:D2,D3(S) P:A5,A6,A7(S) O:D5,D6,D7(S)|last D3x
+375|below any of the red or orange columns?|yes|yes|R:D2,D3(S) P:A5,A6,A7(S) O:D5,D6,D7(S)|last D3x
+376|Is the longest ship vertical?|no|no||last -
+377|Is there a ship in Row D?|yes|yes||last E5~
+378|Is there a ship in Row F?|no|None||last D4~
+379|Is there a ship in Row C?|yes|yes||last D4~
+380|Is the green ship longer than 2 squares?|yes|yes|G:C3|last C3x
+381|Is the other 2 square ship located in the top half? (A-D)|yes|yes|G:C3,D3 P:C2,D2(S)|last D3x
+382|Is the longest ship in G?|yes|yes|G:B3,C3,D3,E3(S) P:C2,D2(S)|last F4~
+383|Are there more red squares left (yes) or right (no) of the red squares I've found?|yes|yes|R:G4,G5 G:B3,C3,D3,E3(S) P:C2,D2(S)|last G5x
+384|Is at least one square of the orange ship in 5-8?|yes|yes|R:G1,G2,G3,G4,G5(S) G:B3,C3,D3,E3(S) P:C2,D2(S)|last G1x
+385|Is the orange ship vertical?|yes|yes|R:G1,G2,G3,G4,G5(S) G:B3,C3,D3,E3(S) P:C2,D2(S)|last G1x
+386|Is the top square of the orange ship in A?|no|no|R:G1,G2,G3,G4,G5(S) G:B3,C3,D3,E3(S) P:C2,D2(S)|last G1x
+387|Is the bottom square in D?|yes|yes|R:G1,G2,G3,G4,G5(S) G:B3,C3,D3,E3(S) P:C2,D2(S)|last G1x
+388|Is the orange ship in column 7?|no|no|R:G1,G2,G3,G4,G5(S) G:B3,C3,D3,E3(S) P:C2,D2(S)|last G1x
+389|Column 8?|yes|yes|R:G1,G2,G3,G4,G5(S) G:B3,C3,D3,E3(S) P:C2,D2(S)|last G1x
+390|Since the questions don't cost anything confirming the final tile is C8|yes|yes|R:G1,G2,G3,G4,G5(S) G:B3,C3,D3,E3(S) P:C2,D2(S) O:D8|last D8x
+391|Is the longest ship horizontal?|yes|yes|R:B4,C4,D4(S)|last B4x
+392|Is there any ships in row A?|yes|yes|R:B4,C4,D4(S)|last D1~
+393|Is there any ships in row H?|no|None|R:B4,C4,D4(S) O:A1,A2,A3,A4(S)|last A4x
+394|Is there any ships in row E?|yes|yes|R:B4,C4,D4(S) O:A1,A2,A3,A4(S)|last F1~
+395|Is the purple ship more then 2 squares?|yes|yes|R:B4,C4,D4(S) P:D7,E7 O:A1,A2,A3,A4(S)|last D7x
+396|Is there any more ships in row G?|no|no|R:B4,C4,D4(S) P:D7,E7,F7,G7(S) O:A1,A2,A3,A4(S)|last D5~
+397|Is there any more ships in row F?|no|no|R:B4,C4,D4(S) P:D7,E7,F7,G7(S) O:A1,A2,A3,A4(S)|last D2~
+398|Is there any more ships in Row A?|no|no|R:B4,C4,D4(S) P:D7,E7,F7,G7(S) O:A1,A2,A3,A4(S)|last B5~
+399|Is there any more ships in row C?|yes|yes|R:B4,C4,D4(S) P:D7,E7,F7,G7(S) O:A1,A2,A3,A4(S)|last B5~
+400|Are there more colored squares in the top half (yes) or bottom half (no)?|yes|yes||last -
+401|Are there more in the top left (A1 to D4) (yes) or in the top right (A5 to D8) (no)?|(captain timed out)|None||last -
+402|Is the red ship vertical?|yes|yes|R:C2 P:A3,A4,A5(S)|last C2x
+403|is the 4 square ship vertical?|yes|yes|R:C2,D2,E2(S) P:A3,A4,A5(S)|last F2~
+404|Is the 5 square ship vertical?|yes|no|R:C2,D2,E2(S) P:A3,A4,A5(S)|last F2~
+405|Is either in column 1-4?|yes|yes|R:C2,D2,E2(S) P:A3,A4,A5(S)|last F2~
+406|Is there a ship in column 6?|yes|yes|R:C2,D2,E2(S) P:A3,A4,A5(S)|last D1~
+407|In column 7?|yes|yes|R:C2,D2,E2(S) P:A3,A4,A5(S)|last D1~
+408|Is the top square of the ship in column 6 at C6 or higher?|no|no|R:C2,D2,E2(S) P:A3,A4,A5(S)|last D1~
+409|Is the last square D3?|no|no|R:C2,D2,E2(S) G:E6,F6,G6,H6(S) P:A3,A4,A5(S) O:D4,D5,D6,D7|last D7x
+410|Is there any ship in row A?|yes|yes||last C6~
+411|Is the 3 square ship on the bottom half?|no|no|G:A4,A5(S)|last A5x
+412|Is there any ships in row F?|yes|yes|R:B7,C7,D7(S) G:A4,A5(S)|last D7x
+413|Is there any ships in row h?|yes|yes|R:B7,C7,D7(S) G:A4,A5(S) P:E1,F1(S)|last D5~
+414|Is at least one of the 4-square ships vertical?|no|no||last -
+415|Is at least one of the 4-square ships in the top half?|yes|yes||last -
+416|Is it in A-B (yes) or C-D (no)?|yes|yes||last -
+417|Is it in A?|yes|yes||last -
+418|Is the other 4-square ship in the bottom half?|yes|yes|O:A2,A3,A4,A5(S)|last A2x
+419|Is it in E-F (yes) or G-H (no)?|no|no|O:A2,A3,A4,A5(S)|last A2x
+420|Is it in G?|(captain timed out)|no|O:A2,A3,A4,A5(S)|last A2x
+421|Are either of the remaining ships vertical?|yes|yes|P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last H2x
+422|Is the vertical one in columns 1-4?|no|no|P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last H2x
+423|Is it in 5-6 (yes) or 7-8 (no)?|no|None|P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last H2x
+424|Is it in 7?|no|no|P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last H2x
+425|Is the final ship horizontal?|no|no|G:B8,C8(S) P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last B8x
+426|Is it in columns 1-4?|no|no|G:B8,C8(S) P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last B8x
+427|Is it in columns 5-6 (yes) or column 7 (no)|yes|yes|G:B8,C8(S) P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last B8x
+428|Is in in column 5?|yes|yes|G:B8,C8(S) P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last B8x
+429|Is the last ship on the top half?|yes|yes|R:E1,E2,E3(S) P:E4,F4,G4(S) O:F2,F3(S)|last F2x
+430|Is there any ships in Row B?|yes|None|R:E1,E2,E3(S) P:E4,F4,G4(S) O:F2,F3(S)|last A7~
+431|Is there a ship at D2|no|no||last -
+432|Is there a ship at C4?|no|no||last -
+433|Is there a ship at E5?|no|no||last -
+434|Is there a ship at B1?|no|no||last -
+435|Are there any ships in the upper right quadrant|no|no||last -
+436|Are there any ships in the bottom right quadrant|no|yes||last -
+437|Is the ship at G2 horizontal or diagonal?|yes|None|G:G2|last G2x
+438|Are there any ships in the first column?|yes|yes|G:G2,G3,G4(S) P:C2|last C2x
+439|Are there more ships in the first column?|no|no|G:G2,G3,G4(S) P:C1,C2(S)|last C1x
+440|Is the ship at A3 horizontal?|no|no|G:G2,G3,G4(S) P:C1,C2(S) O:A3|last A3x
+441|is the last ship also on the left|no|no|G:G2,G3,G4(S) P:C1,C2(S) O:A3,B3(S)|last D3~
+442|Is any part on an odd number column|yes|yes|G:G2,G3,G4(S) P:C1,C2(S) O:A3,B3(S)|last D3~
+443|Is it in the bottom half?|yes|yes|G:G2,G3,G4(S) P:C1,C2(S) O:A3,B3(S)|last B7~
+444|is there any ship in the bottom left?|no|None||last -
+445|is there any ship in the bottom right?|yes|yes||last -
+446|is there any part of a ship in the 8 column down|yes|yes||last -
+447|is there any ship in the top right?|yes|None||last -
+448|is there a ship in the G column across|(answer timed out)|yes||last H8~
+449|is there any ship in the B column across|no|no|G:E6,F6,G6,H6(S) O:D4,D5,D6,D7,D8(S)|last A7~
+450|what about C|yes|yes|G:E6,F6,G6,H6(S) O:D4,D5,D6,D7,D8(S)|last A7~
+451|is it on the left side of the C column|yes|yes|G:E6,F6,G6,H6(S) O:D4,D5,D6,D7,D8(S)|last A7~
+452|is the last ship in the upper left|yes|yes|R:C2,D2,E2(S) G:E6,F6,G6,H6(S) O:D4,D5,D6,D7,D8(S)|last E2x
+453|is A1 a ship|no|no|R:C2,D2,E2(S) G:E6,F6,G6,H6(S) O:D4,D5,D6,D7,D8(S)|last E2x
+454|what about A2|no|no|R:C2,D2,E2(S) G:E6,F6,G6,H6(S) O:D4,D5,D6,D7,D8(S)|last E2x
+455|A3?|yes|yes|R:C2,D2,E2(S) G:E6,F6,G6,H6(S) O:D4,D5,D6,D7,D8(S)|last E2x
+456|Is there a ship in the top half of the screen|yes|yes||last -
+457|is it on the left top half?|yes|yes||last -
+458|is there any ship in the bottom right|yes|yes|O:A2,A3,A4|last A4x
+459|Are there any ships in D or E across?|no|no|R:F5,G5(S) P:H2,H3,H4,H5(S) O:A2,A3,A4|last F5x
+460|Is there any ships in the top right|yes|yes|R:F5,G5(S) P:H2,H3,H4,H5(S) O:A2,A3,A4|last B6~
+461|Are there any ships in column 7 down|yes|no|R:F5,G5(S) P:H2,H3,H4,H5(S) O:A2,A3,A4|last B6~
+462|is there any ship in column 1 down|no|no|R:F5,G5(S) P:H2,H3,H4,H5(S) O:A2,A3,A4|last H7~
+463|Is there any ship on row D|no|no|R:F5,G5(S) P:H2,H3,H4,H5(S) O:A2,A3,A4|last F3~
+464|is there any ship on column 8 across|yes|yes|R:F5,G5(S) P:H2,H3,H4,H5(S) O:A2,A3,A4|last E5~
+465|is there a ship in the top left|(captain timed out)|None||last -
+466|is there a ship in the top left?|no|None||last -
+467|Is there a ship in the top right?|no|yes||last -
+468|is there a ship on column E across?|yes|yes||last -
+469|is there another ship in the bottom left side?|yes|yes|P:E3,F3,G3(S) O:C4,D4,E4(S)|last C4x
+470|is there another ship on line G across|(answer timed out)|no|R:F2,G2,H2(S) P:E3,F3,G3(S) O:C4,D4,E4(S)|last H2x
+471|is there a ship on the bottom right side?|no|no|R:F2,G2,H2(S) P:E3,F3,G3(S) O:C4,D4,E4(S)|last F8~
+472|is there a ship on line D or C across?|yes|yes|R:F2,G2,H2(S) P:E3,F3,G3(S) O:C4,D4,E4(S)|last F8~
+473|is there a ship in the top half|yes|yes||last -
+474|is the longest ship in the top half|no|no||last -
+475|is there a ship on the right side|yes|yes|P:H2,H3,H4,H5|last H5x
+476|is there a ship in the bottom right|yes|yes|P:H2,H3,H4,H5|last D7~
+477|is there a ship on column 1 down|no|no|G:E5,E6,E7,E8(S) P:H2,H3,H4,H5,H6(S)|last H6x
+478|is there a ship on an even numbered column|yes|yes|G:E5,E6,E7,E8(S) P:H2,H3,H4,H5,H6(S)|last H6x
+479|is it on the top half of the screen?|yes|yes|G:E5,E6,E7,E8(S) P:H2,H3,H4,H5,H6(S)|last H6x
+480|is it in rows a or c?|yes|yes|G:E5,E6,E7,E8(S) P:H2,H3,H4,H5,H6(S)|last H6x
+481|is there a ship on the top left of the screen?|(captain timed out)|None||last -
+482|is there a ship on the top right?|(captain timed out)|yes||last -
+483|is there a ship on the top half of the screen?|yes|yes|R:B7,C7,D7(S) O:G8,H8(S)|last B7x
+484|Is there one on column A across?|yes|yes|R:B7,C7,D7(S) O:G8,H8(S)|last B7x
+485|is it on the right side?|(captain timed out)|no|R:B7,C7,D7(S) O:G8,H8(S)|last B7x
+486|Are there ships in the upper left quadrant?|yes|yes||last -
+487|Am I far or close to a ship based on the last move??|yes|None||last B2~
+488|Is A4 going to hit a ship?|yes|yes||last D1~
+489|Is the ship Horizontal (yes) or Vertical (no)?|yes|yes|P:A4|last A4x
+490|Is there a ship that lands in row G?|yes|yes|P:A3,A4,A5(S)|last A5x
+491|Is the ship horizontal?|no|no|G:G6 P:A3,A4,A5(S)|last G6x
+492|Should I hit in row H (yes) or row E (No)|yes|None|G:F6,G6 P:A3,A4,A5(S)|last F6x
+493|Is there any ships in the lower Left area still?|no|None|G:E6,F6,G6,H6(S) P:A3,A4,A5(S)|last F3~
+494|Is there a ship in row D?|yes|yes|G:E6,F6,G6,H6(S) P:A3,A4,A5(S)|last E4~
+495|Is the ship vertical?|no|no|G:E6,F6,G6,H6(S) P:A3,A4,A5(S) O:D4|last D4x
+496|Is the last ship vertical on the board?|yes|yes|G:E6,F6,G6,H6(S) P:A3,A4,A5(S) O:D4,D5,D6,D7,D8(S)|last D8x
+497|Is it to the right (yes) or the left (no) of the green ship?|yes|no|G:E6,F6,G6,H6(S) P:A3,A4,A5(S) O:D4,D5,D6,D7,D8(S)|last D8x
+498|should I hit in row F (yes) or row D (No)|no|no|R:E2 G:E6,F6,G6,H6(S) P:A3,A4,A5(S) O:D4,D5,D6,D7,D8(S)|last E2x
+499|Is there a ship in the top right|no|yes|O:D5|last D5x
+500|bottom left?|no|None|O:D5|last D5x
+501|top left|yes|yes|O:D5|last D5x
+502|is the top left ship horizontal|yes|yes|R:B2 O:D5|last E5~
+503|is there a ship in row H|no|no|R:B1,B2,B3,B4(S) O:B5,C5,D5(S)|last B5x
+504|is there a ship under number 8|no|no|R:B1,B2,B3,B4(S) O:B5,C5,D5(S)|last B5x
+505|is there a ship under number 1|no|no|R:B1,B2,B3,B4(S) O:B5,C5,D5(S)|last B5x
+506|is this ship horizontal|no|no|R:B1,B2,B3,B4(S) G:F3 O:B5,C5,D5(S)|last F3x
+507|is there a ship in row G|no|no|R:B1,B2,B3,B4(S) G:E3,F3(S) O:B5,C5,D5(S)|last E3x
+508|is this ship touching another ship|no|no|R:B1,B2,B3,B4(S) G:E3,F3(S) O:B5,C5,D5(S)|last C7~
+509|row E?|yes|yes|R:B1,B2,B3,B4(S) G:E3,F3(S) O:B5,C5,D5(S)|last C7~
+510|are there ships in the upper left?|yes|yes||last C3~
+511|Row A?|yes|None||last B1~
+512|are there any ships touching the orange ship?|no|no|O:A2,A3,A4,A5(S)|last A5x
+513|are there any ships in the lower left? Row F and down?|yes|yes|O:A2,A3,A4,A5(S)|last E2~
+514|is the purple ship horizontal?|yes|yes|P:H3 O:A2,A3,A4,A5(S)|last H3x
+515|are there any ships under 6?|no|no|P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last H5x
+516|are there ships in the lower right?|no|None|P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last D5~
+517|any ships under 8?|yes|yes|P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last C7~
+518|is the last ship horizontal?|no|no|G:B8,C8(S) P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last E7~
+519|is it to the left?|no|None|G:B8,C8(S) P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last E7~
+520|is it below 5-8|yes|yes|G:B8,C8(S) P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last G7~
+521|is it below 5?|no|yes|G:B8,C8(S) P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last A7~
+522|boat in the upper right?|no|yes||last -
+523|upper left?|yes|yes||last -
+524|Row B|yes|yes||last A1~
+525|B4?|no|no||last B5~
+526|B6?|yes|yes||last B5~
+527|Horizontal?|no|no|G:B6|last B6x
+528|Are you still saying there is one in the upper left as well?|no|None|G:B6,C6,D6,E6,F6(S) O:A5,A6,A7,A8(S)|last A8x
+529|how about lower left?|no|None|G:B6,C6,D6,E6,F6(S) O:A5,A6,A7,A8(S)|last A8x
+530|Anything in row 7 or 8?|no|no|G:B6,C6,D6,E6,F6(S) O:A5,A6,A7,A8(S)|last A8x
+531|anthing in row 2 or 3|no|no|G:B6,C6,D6,E6,F6(S) O:A5,A6,A7,A8(S)|last A8x
+532|F or E ?|yes|yes|G:B6,C6,D6,E6,F6(S) O:A5,A6,A7,A8(S)|last A8x
+533|up?|yes|yes|G:B6,C6,D6,E6,F6(S) P:E4 O:A5,A6,A7,A8(S)|last E4x
+534|Row G?|no|no|G:B6,C6,D6,E6,F6(S) P:C4,D4,E4,F4(S) O:A5,A6,A7,A8(S)|last F4x
+535|H?|yes|None|G:B6,C6,D6,E6,F6(S) P:C4,D4,E4,F4(S) O:A5,A6,A7,A8(S)|last F4x
+536|Between numbers 5-8|yes|yes|G:B6,C6,D6,E6,F6(S) P:C4,D4,E4,F4(S) O:A5,A6,A7,A8(S)|last F4x
+537|are there ships in the lower left?|no|no||last -
+538|lower rigth?|yes|yes||last -
+539|horizontal?|yes|yes|P:H8|last H8x
+540|upper left?|yes|yes|P:H5,H6,H7,H8(S)|last H5x
+541|horizontal?|no|no|R:B1 P:H5,H6,H7,H8(S)|last B1x
+542|are there any ships in row 4-5|yes|yes|R:A1,B1,C1 P:H5,H6,H7,H8(S)|last A1x
+543|horizontal?|no|no|R:A1,B1,C1 G:C5 P:H5,H6,H7,H8(S)|last C5x
+544|is the last ship vertical?|no|no|R:A1,B1,C1 G:B5,C5,D5,E5,F5(S) P:H5,H6,H7,H8(S)|last D3~
+545|Any ships in the upper left?|yes|yes||last -
+546|Horizontal?|yes|yes|R:B2|last B2x
+547|Lower Right?|no|yes|R:B2,B3,B4(S)|last B1~
+548|lower left?|yes|yes|R:B2,B3,B4(S)|last B1~
+549|Horizontal?|yes|yes|R:B2,B3,B4(S) P:H2|last H2x
+550|Any in row 4 or 5?|yes|yes|R:B2,B3,B4(S) P:H2,H3,H4,H5,H6(S)|last H6x
+551|in row E-F?|yes|yes|R:B2,B3,B4(S) P:H2,H3,H4,H5,H6(S)|last H6x
+552|up?|no|no|R:B2,B3,B4(S) G:E5 P:H2,H3,H4,H5,H6(S)|last E5x
+553|Row G?|no|no|R:B2,B3,B4(S) G:E5 P:H2,H3,H4,H5,H6(S)|last E5x
+554|in in rows a-c?|yes|yes|R:B2,B3,B4(S) G:E5,E6,E7,E8(S) P:H2,H3,H4,H5,H6(S)|last E8x
+555|Between numbers 5-8|no|no|R:B2,B3,B4(S) G:E5,E6,E7,E8(S) P:H2,H3,H4,H5,H6(S)|last E8x
+556|row c?|no|no|R:B2,B3,B4(S) G:E5,E6,E7,E8(S) P:H2,H3,H4,H5,H6(S)|last E8x
+557|Is the red ship horizontal?|yes|yes||last -
+558|Is the green ship vertical?|no|no|R:D3 G:E7|last E7x
+559|Is the purple shop horizontal|yes|yes|R:D3 G:E6,E7(S)|last G4~
+560|Is the purple ship on H line?|no|no|R:D3 G:E6,E7(S)|last C6~
+561|Is the purple ship on f or b?|no|no|R:D3 G:E6,E7(S)|last A3~
+562|Are there any ships on line D?|yes|yes||last -
+563|Is the ship on D4?|yes|yes||last D5~
+564|Is the ship have additional spaces up from where I just fired?|yes|yes|R:D4|last D4x
+565|Is the purple ship horizontal?|no|no|R:B4,C4,D4(S) P:G7|last G7x
+566|Is there a horizontal ship in row H?|no|no|R:B4,C4,D4(S) P:E7,F7,G7|last F2~
+567|Is there a horizontal ship in row A?|yes|yes|R:B4,C4,D4(S) P:E7,F7,G7|last F2~
+568|Is the green ship vertical?|yes|yes|R:B4,C4,D4(S) P:E7,F7,G7 O:A3,A4|last A3x
+569|Is it in lines G or H?|no|no|R:B4,C4,D4(S) P:E7,F7,G7 O:A3,A4|last A3x
+570|Is it in lines B or C?|yes|yes|R:B4,C4,D4(S) P:E7,F7,G7 O:A3,A4|last A3x
+571|Is it near B7?|yes|yes|R:B4,C4,D4(S) P:E7,F7,G7 O:A3,A4|last B6~
+572|Is the red ship horizontal?|no|no||last -
+573|Is the purple ship in G or C?|no|no||last F4~
+574|Is any part of it in E or F?|no|no||last F4~
+575|Is any part of it in B the D|no|no||last F4~
+576|Is the red ship in g or h?|yes|yes||last F4~
+577|Is the green ship in E?|no|no|R:F5,G5(S) P:H2,H3,H4,H5(S)|last F5x
+578|Is the Green ship anywhere near the red or purple?|no|no|R:F5,G5(S) P:H2,H3,H4,H5(S)|last F5x
+579|Is the green ship horizontal?|no|no|R:F5,G5(S) P:H2,H3,H4,H5(S)|last F5x
+580|Is the orange ship horizontal?|yes|yes|R:F5,G5(S) P:H2,H3,H4,H5(S)|last C4~
+581|Is it in c or d?|no|no|R:F5,G5(S) P:H2,H3,H4,H5(S)|last C4~
+582|Is it in e or f?|no|no|R:F5,G5(S) P:H2,H3,H4,H5(S)|last C4~
+583|Is it in a?|yes|yes|R:F5,G5(S) P:H2,H3,H4,H5(S)|last C4~
+584|Is the green ship in b or c|yes|yes|R:F5,G5(S) P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last A5x
+585|Is it in the numbers 4,5,6, or 7?|no|no|R:F5,G5(S) P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last A5x
+586|Is there a horizontal ship in rows D or E?|yes|yes||last -
+587|Is the horizontal ship in row D?|no|no||last -
+588|Is there a horizontal ship in row G or H?|yes|yes|G:E5,E6,E7,E8(S)|last E5x
+589|Is there a horizontal ship in row G?|no|no|G:E5,E6,E7,E8(S)|last E5x
+590|Are there any vertical ships in rows F, G, or H?|yes|no|G:E5,E6,E7,E8(S) P:H2,H3,H4,H5,H6(S)|last H6x
+591|Is the vertical ship in those rows in columns 6, 7 or 8?|no|None|G:E5,E6,E7,E8(S) P:H2,H3,H4,H5,H6(S)|last H6x
+592|Is the vertical ship in those rows in columns 1 or 2?|no|None|G:E5,E6,E7,E8(S) P:H2,H3,H4,H5,H6(S)|last H6x
+593|The vertical ship is not in columns 7 or 8? Near the purple ship?|no|None|G:E5,E6,E7,E8(S) P:H2,H3,H4,H5,H6(S)|last F5~
+594|Is the red ship vertical?|no|no|R:B4 G:E5,E6,E7,E8(S) P:H2,H3,H4,H5,H6(S)|last C4~
+595|Is the orange ship in rows A, B or C?|yes|yes|R:B2,B3,B4(S) G:E5,E6,E7,E8(S) P:H2,H3,H4,H5,H6(S)|last B2x
+596|Does the orange ship start at A5?|no|no|R:B2,B3,B4(S) G:E5,E6,E7,E8(S) P:H2,H3,H4,H5,H6(S)|last B2x
+597|Is the orange ship horizontal?|yes|yes|R:B2,B3,B4(S) G:E5,E6,E7,E8(S) P:H2,H3,H4,H5,H6(S)|last C2~
+598|Does the orange ship touch A6?|(captain timed out)|no|R:B2,B3,B4(S) G:E5,E6,E7,E8(S) P:H2,H3,H4,H5,H6(S)|last C2~
+599|Are there any horizontal ships in rows G or H|yes|yes||last E3~
+600|Is there any horizontal ships in E F or G?|no|no|R:H5,H6(S)|last H6x
+601|Are there any verticle ships in E f or G?|yes|yes|R:H5,H6(S)|last H6x
+602|Is the orange ship horizontal?|yes|yes|R:H5,H6(S) G:B6,C6,D6,E6,F6(S) P:C4,E4,F4|last D1~
+603|Are there any horizontal ships in C or D?|no|no||last -
+604|Are there any horizontal ships in E or F?|no|no||last -
+605|Are there any horizontal ships in A or H?|yes|yes||last -
+606|Is there a horizontal ship in A?|yes|yes||last -
+607|Are there any horizontal ships in G or H?|yes|yes|R:B1,C1,D1 O:A2,A3,A5,A6|last D1x
+608|Is the horizontal ship in H?|yes|yes|R:B1,C1,D1 O:A2,A3,A5,A6|last D1x
+609|Is the red ship vertical?|no|no||last -
+610|Is the orange ship horizontal?|yes|yes|O:F3|last F3x
+611|Is the red ship to the right of the purple ship?|no|no|P:E4,F4,G4(S) O:F2,F3(S)|last G4x
+612|How many squares is the green ship?|yes|None|G:B5 P:E4,F4,G4(S) O:F2,F3(S)|last B5x
+613|where is the ship cord?|yes|None||last -
+614|where?|yes|None||last -
+615|where are the ships?|yes|None||last -
+616|??|no|None||last B3~
+617|Is the red ship horizontal?|yes|yes|R:E4|last E4x
+618|Are there any ships close to the red ship?|yes|None|R:E1,E2,E3,E4(S)|last E1x
+619|Is the orange ship vertical?|yes|yes|R:E1,E2,E3,E4(S) O:D5|last D5x
+620|Are there any ships close to the orange ship?|yes|yes|R:E1,E2,E3,E4(S) O:A5,B5,C5,D5(S)|last A5x
+621|Is the purple shit 2 tiles?|yes|yes|R:E1,E2,E3,E4(S) P:B6 O:A5,B5,C5,D5(S)|last B6x
+622|Is the green ship close by the other ships?|no|no|R:E1,E2,E3,E4(S) P:B6,C6(S) O:A5,B5,C5,D5(S)|last C6x
+623|any ships?|yes|None||last -
+624|is any ships on A|yes|yes||last -
+625|is any ships on B|no|no||last -
+626|is any on C|yes|yes||last -
+627|is any on d?|yes|yes||last -
+628|Are there any ships on A?|yes|yes||last -
+629|Answer yes if on 1-4 and no if on 5-8|yes|None||last -
+630|Are there any ships on E?|yes|yes|R:B4,C4,D4(S) P:A4,A5,A6(S)|last A7~
+631|Is the orange ship horizontal?|no|no|R:B4,C4,D4(S) P:A4,A5,A6(S) O:E3|last E3x
+632|Is it only 2 tiles?|no|no|R:B4,C4,D4(S) P:A4,A5,A6(S) O:E3,F3|last F3x
+633|Is the last ship on H?|no|no|R:B4,C4,D4(S) P:A4,A5,A6(S) O:E3,F3,G3(S)|last G3x
+634|Is it on rows 6, 7, or 8?|no|no|R:B4,C4,D4(S) P:A4,A5,A6(S) O:E3,F3,G3(S)|last G3x
+635|How about 1, 2, or 3?|no|no|R:B4,C4,D4(S) P:A4,A5,A6(S) O:E3,F3,G3(S)|last G3x
+636|??|no|None||last -
+637|??|no|None|R:B4 G:E3,F3(S) O:B5,C5,D5(S)|last G5~
+638|Are there any ships in the third column?|(captain timed out)|yes||last -
+639|Are there any ships in the column labeled '8'?|no|yes||last -
+640|Are there any ships in the row labeled "H"?|no|yes||last -
+641|Are there any ships in the column labeled '1'?|yes|no||last -
+642|Is there a numbered column, besides '8', that does not have any ships in it?|yes|yes||last -
+643|Do columns 5, 6 and 7 all have ships?|no|no||last -
+644|Does column 7 have ships?|no|no||last -
+645|Does column 6 have any ships?|yes|no||last -
+646|Do any other numbered rows, besides H, not contain any ships?|yes|yes||last -
+647|Do rows E, F and G all have ships?|no|no||last -
+648|Does row G have any ships?|yes|yes||last -
+649|Does row F have any ships?|no|yes||last -
+650|Do any other rows, besides F and H, not have any ships?|yes|yes||last -
+651|Are there any ships in row A?|yes|yes||last -
+652|Are there any ships in row B?|yes|yes||last -
+653|are there any ships or part of any ships in Row A?|no|yes||last -
+654|Do any other lettered rows, besides A, have no ships or part of any ship?|no|yes||last -
+655|Does every numbered column have a ship or part of a ship?|yes|yes||last B2~
+656|Do any ships border another?|yes|yes||last B2~
+657|Is there more than one ship in column 1?|yes|yes||last B2~
+658|Does that ship, the red one, border any other ships?|yes|yes|R:C1,C2,C3,C4,C5(S)|last C5x
+659|Is the bordering ship below it?|yes|yes|R:C1,C2,C3,C4,C5(S)|last C5x
+660|Do any of the remaining two ships border the two destroyed ships?|no|no|R:C1,C2,C3,C4,C5(S) P:D4,D5,D6,D7,D8(S)|last D8x
+661|Would G7 be a hit or border a ship?|no|no|R:C1,C2,C3,C4,C5(S) P:D4,D5,D6,D7,D8(S)|last D8x
+662|Are either of the remaining ships in numbered columns 1, 2 or 3?|yes|yes|R:C1,C2,C3,C4,C5(S) P:D4,D5,D6,D7,D8(S)|last D8x
+663|Are either of the remaining ships in columns 4 and 5?|no|yes|R:C1,C2,C3,C4,C5(S) P:D4,D5,D6,D7,D8(S)|last D8x
+664|Is any part of the remaining ship in row H?|yes|no|R:C1,C2,C3,C4,C5(S) P:D4,D5,D6,D7,D8(S) O:G1,G2,G3(S)|last H5~
+665|Would H1 be a hit?|yes|no|R:C1,C2,C3,C4,C5(S) P:D4,D5,D6,D7,D8(S) O:G1,G2,G3(S)|last H5~
+666|Is the rest of the green ship on B5?|no|no|R:C1,C2,C3,C4,C5(S) G:A5 P:D4,D5,D6,D7,D8(S) O:G1,G2,G3(S)|last A5x
+667|Is the rest of the green ship on A4?|no|no|R:C1,C2,C3,C4,C5(S) G:A5 P:D4,D5,D6,D7,D8(S) O:G1,G2,G3(S)|last A5x
+668|Are there any ships or part of any ships in row A?|yes|yes||last -
+669|Does every lettered row have any ships or part of any ships?|no|no||last -
+670|Are there any ships are part of any ships in row H?|no|no||last -
+671|Do the three rows E, F and G all have ships or parts of ships?|(captain timed out)|yes||last -
+672|Is the green ship horizontal?|yes|yes||last -
+673|Does B4 have a ship?|no|no||last B4~
+674|Is the green ship vertical?|(no question asked)|no||last D4~
+675|Does G7 has a ship?|no|no||last G6~
+676|Does A1 have ship?|no|no|P:E4|last E4x
+677|Does A2 have ship?|no|no|G:C6,D6 P:E4|last D6x
+678|Which ship s the largest ?|no|None|G:C6,D6 P:D4,E4|last D4x
+679|Is t5here a ship in D1|no|no|G:C6,D6 P:D4,E4,F4|last F4x
+680|C5 any ship?|no|no|G:C6,D6 P:D4,E4,F4|last F4x
+681|D4 any ship?|yes|yes|G:C6,D6 P:D4,E4,F4|last F4x
+682|H4 got ship?|no|no|G:C6,D6 P:D4,E4,F4|last F4x
+683|C5 any ship?|no|no|G:C6,D6 P:D4,E4,F4|last F4x
+684|Ship G5?|no|no|G:C6,D6 P:D4,E4,F4|last F4x
+685|H6 any ship?|yes|yes|G:C6,D6 P:D4,E4,F4|last F4x
+686|Got any startegy for the game ?|no|None|G:C6,D6 P:D4,E4,F4|last F4x
+687|G8 any ship?|no|no|G:C6,D6 P:D4,E4,F4|last F4x
+688|D5 any ship?|no|no|G:C6,D6,F6 P:D4,E4,F4|last F5~
+689|How many ships arethere >|yes|None|G:C6,D6,F6 P:D4,E4,F4|last F5~
+690|H5 any ship?|yes|yes|G:C6,D6,F6 P:D4,E4,F4|last F5~
+691|are there any ships in columns 1 or 2|no|no||last -
+692|is the green boat horizontal|yes|no|O:F3|last F3x
+693|are there any boats in columns 6 or 7|yes|yes|G:E4 O:E3,F3,G3(S)|last G3x
+694|is there a boat in the bottom right corner|no|no|G:E4 O:E3,F3,G3(S)|last C5~
+695|is there a boat in the top left corner|no|no|G:E4 O:E3,F3,G3(S)|last C5~
+696|is there a third boat in the bottom left quadrant?|yes|no|G:E4 O:E3,F3,G3(S)|last C5~
+697|is there a boat in row h?|no|no|G:E4 O:E3,F3,G3(S)|last G2~
+698|is there another boat in row g|yes|no|G:E4 O:E3,F3,G3(S)|last G2~
+699|is there a boat in the top right quadrant?|no|yes|G:E4 O:E3,F3,G3(S)|last G5~
+700|Is the purple ship vertical?|yes|yes|P:B6|last B7~
+701|Is the orange ship horizontal?|yes|None|P:B6,C6(S) O:B5|last B5x
+702|Is there a ship in line 1?|yes|None|P:B6,C6(S) O:A5,B5,C5,D5(S)|last F6~
+703|Is there a red ship in row G?|yes|None|R:E1,E2,E3,E4(S) P:B6,C6(S) O:A5,B5,C5,D5(S)|last F2~
+704|Is the green ship horizontal on the right?|yes|yes|R:E1,E2,E3,E4(S) G:G5 P:B6,C6(S) O:A5,B5,C5,D5(S)|last G5x
+705|any ship line one ?|yes|yes||last B3~
+706|B7 any ship?|no|yes|R:E1,E2,E3(S) G:B5,B6,B7(S) P:E4,F4,G4(S)|last D3~
+707|Any red ship?|no|None|R:E1,E2,E3(S) G:B5,B6,B7(S) P:E4,F4,G4(S)|last D1~
+708|Any on line one both horizontal and vertical?|yes|no||last -
+709|Any orange ship on the right?|yes|yes|O:E5|last E5x
+710|any ship beneath the orange ones?|no|no|O:E5,E6,E7(S)|last E8~
+711|any on the line d above ?|yes|yes|O:E5,E6,E7(S)|last E8~
+712|Are the remaining ship beneath the red ones?|yes|no|R:E2,E3(S) P:D3,D4(S) O:E5,E6,E7(S)|last F3~
+713|Is the green ship vertical?|yes|no|R:E2,E3(S) G:B3 P:D3,D4(S) O:E5,E6,E7(S)|last B3x
+714|Are there any ships in the top left quadrant|yes|yes||last -
+715|are there any ships in the top right quadrant?|no|yes||last -
+716|are there any ships in the bottom left quadrant?|yes|yes||last C2~
+717|are there any ships in the bottom right quadrant?|no|yes||last C2~
+718|are all the ships on the board to the left of column 5?|yes|no||last C2~
+719|is G4 a hit?|no|no|P:D4,E4,F4|last D4x
+720|is there a horizontal ship in row d?|yes|no|P:C4,D4,E4,F4(S)|last C4x
+721|is g6 a hit?|no|no|G:F6 P:C4,D4,E4,F4(S)|last F6x
+722|is the 5 square ship vertical?|no|yes|G:C6,D6,F6 P:C4,D4,E4,F4(S)|last C6x
+723|is the biggest ship in row a?|yes|no|G:C6,D6,F6 P:C4,D4,E4,F4(S)|last C6x
+724|is a4 a hit?|yes|no|G:C6,D6,F6 P:C4,D4,E4,F4(S)|last C6x
+725|is h7 a hit?|no|no|R:H6 G:B6,C6,D6,F6 P:C4,D4,E4,F4(S) O:A5,A6,A7,A8(S)|last H6x
+726|are there any ships in the top left quadrant|yes|yes||last -
+727|are there any ships in the top right quadrant?|no|yes||last -
+728|are there any ships in the bottom left quadrant?|yes|yes||last -
+729|are there any ships in the bottom right quadrant?|no|None||last -
+730|are you lying this time?|no|None||last -
+731|is there a ship in row b?|yes|yes||last -
+732|is the green ship vertical?|yes|yes||last B2~
+733|is e3 a hit?|yes|yes|G:C3,D3|last D3x
+734|is the biggest ship horizontal?|yes|yes|G:C3,D3,E3|last E3x
+735|is the biggest ship in row g?|yes|yes|G:C3,D3,E3|last E3x
+736|is g2 a hit?|yes|yes|R:G3,G4,G5 G:C3,D3,E3|last G3x
+737|is g1 a hit?|yes|yes|R:G2,G3,G4,G5 G:C3,D3,E3|last G2x
+738|is c7 a hit?|yes|no|R:G1,G2,G3,G4,G5(S) G:C3,D3,E3|last G1x
+739|is there a ship in row f?|no|no|R:G1,G2,G3,G4,G5(S) G:C3,D3,E3|last B5~
+740|is there a ship in row a?|no|no|R:G1,G2,G3,G4,G5(S) G:C3,D3,E3|last B5~
+741|Where are the ship?|no|None||last -
+742|is the ship purple?|yes|None|G:B3 P:C2,D2(S)|last D2x
+743|Next move|yes|None|G:B3 P:C2,D2(S)|last F2~
+744|Is green okay?|no|None|G:B3,C3,D3,E3(S) P:C2,D2(S)|last D1~
+745|Is red right?|yes|None|R:G5 G:B3,C3,D3,E3(S) P:C2,D2(S)|last G6~
+746|Are any ships on the edges?|yes|yes||last -
+747|Have I hit anything?|yes|no||last F2~
+748|Is purple to the left?|yes|no|R:C4,D4 G:E4,F4(S) P:A4|last G4~
+749|Is the last ship in the bottom half?|yes|yes|R:C4,D4 G:E4,F4(S) P:A4,A5|last F1~
+750|is ship at the edge?|yes|yes|R:C1,C2,C3,C4,C5(S)|last E1~
+751|What of green?|yes|None|R:C1,C2,C3,C4,C5(S) P:D4,D5,D6,D7,D8(S) O:G1,G2,G3(S)|last B6~
+752|Are there ships near the middle?|yes|yes||last -
+753|Should I move left to find the red ship?|yes|no|R:C4|last C5~
+754|Is orange to the right?|no|no|R:B4,C4,D4(S) O:A4|last A4x
+755|Is there any ships on column 8 down?|yes|yes|R:B4,C4,D4(S) O:A1,A2,A3,A4(S)|last A1x
+756|Is the 2 block ship still in the 8 column?|yes|yes|R:B4,C4,D4(S) O:A1,A2,A3,A4(S)|last A8~
+757|Should I try the bottom half of the board?|no|None|R:B4,C4,D4(S) O:A1,A2,A3,A4(S)|last A8~
+758|Is the last ship close to red and orange?|no|no|R:B4,C4,D4(S) G:B8,C8(S) O:A1,A2,A3,A4(S)|last C8x
+759|Should I go up?|yes|None|R:B4,C4,D4(S) G:B8,C8(S) P:E7 O:A1,A2,A3,A4(S)|last E7x
+760|Should i Start from the middle?|yes|yes||last -
+761|is the green close to orange and purple?|no|no|P:B6,C6(S) O:A5,B5,C5,D5(S)|last A5x
+762|At the bottom?|yes|yes|P:B6,C6(S) O:A5,B5,C5,D5(S)|last F1~
+763|Is red close to green?|no|yes|G:G2,G3,G4,G5,G6(S) P:B6,C6(S) O:A5,B5,C5,D5(S)|last G6x
+764|Are there any ships near the middle?|yes|yes||last -
+765|Are there any ships in column D across?|no|no||last D3~
+766|Are there any ships in column B across?|yes|yes||last D3~
+767|Is there any on the bottom (H) ?|no|no|G:B5,B6,B7(S)|last B5x
+768|Should I keep moving vertically to get red?|no|no|R:E1 G:B5,B6,B7(S)|last E1x
+769|Are any ships at the top?|no|no|R:E1,E2,E3(S) G:B5,B6,B7(S)|last D5~
+770|is the red ship vertical|no|no||last -
+771|is the green ship horizontal|no|None|G:F3|last F3x
+772|is the orange ship vertical|yes|yes|R:B1,B2,B3,B4(S) G:E3,F3(S) O:D5|last D5x
+773|is the orange ship horizontal|no|no|O:C5|last C5x
+774|are any touching the corners?|no|no|P:B6,C6(S) O:A5,B5,C5,D5(S)|last H7~
+775|Are there some on the right side?|no|yes|P:B6,C6(S) O:A5,B5,C5,D5(S)|last H5~
+776|are there ships in row h|(captain timed out)|no||last C3~
+777|is the purple ship vertical|no|no|R:F7 G:G2,G3,G4(S) P:C2|last C2x
+778|are there any ships in the left upper quadrant?|no|yes||last -
+779|are any ships touching the purple ship|no|no|P:B7,C7,D7,E7(S)|last E7x
+780|are any tiles touching the bottom right edges|no|no|P:B7,C7,D7,E7(S)|last G5~
+781|is the orange ship vertical|no|no|P:B7,C7,D7,E7(S) O:E2|last E2x
+782|any ships touching row G|no|no||last -
+783|any ships touching row D|yes|yes||last -
+784|any ships touching column 8|yes|yes|R:A1,B1,C1,D1(S)|last A1x
+785|any ships touching column 5|yes|yes|R:A1,B1,C1,D1(S) P:H5,H6,H7,H8(S)|last F4~
+786|are there any tiles in the center area|no|no||last -
+787|any tiles touches the left edge|yes|yes||last -
+788|are there any tiles in the top right corner|no|no|P:E1,F1(S) O:G8,H8(S)|last H8x
+789|are there any tiles touching the blue tiles already selected?|yes|yes|R:B7,D7 P:E1,F1(S) O:G8,H8(S)|last A6~
+790|Is ship on the left side|no|no|R:B7,D7 P:E1,F1(S) O:G8,H8(S)|last A7~
+791|am i close?|yes|yes|G:D5|last D5x
+792|horizontal or vertical on last ship hit|yes|None|G:D5|last D5x
+793|should I go left?|yes|yes|G:D5|last D6~
+794|up = yes ans down = no, whats the best move?|no|no|G:D5 O:D4|last D3~
+795|yes or no?|yes|yes|G:D5 O:D4,E4|last E4x
+796|again?|yes|no|G:D5 O:C4,D4,E4(S)|last C4x
+797|yes = left side , no = right side, whats next best move?|yes|yes|G:D5 O:C4,D4,E4(S)|last F4~
+798|down is yes, no is up, next move?|yes|yes|R:F2 G:D5 O:C4,D4,E4(S)|last F2x
+799|keep going same direction?|yes|yes|R:F2,G2 G:D5 O:C4,D4,E4(S)|last G2x
+800|row 6 is yes, row 8 is no, next best move?|yes|yes|R:F2,G2,H2(S) G:D5 O:C4,D4,E4(S)|last H2x
+801|are all remaining ships horizontal?|no|no|R:F2,G2,H2(S) G:D5 O:C4,D4,E4(S)|last B6~
+802|the letter a - d is yes, e-h is no, what's the best area to hit?|no|no|R:F2,G2,H2(S) G:D5 O:C4,D4,E4(S)|last B6~
+803|is the red ship vertical?|no|no|R:B2|last B2x
+804|should I keep clicking right for red?|no|no|R:B2,B3,B4|last B4x
+805|is yellow horizontal?|no|no|R:B1,B2,B3,B4(S) O:C5|last C5x
+806|Up for yellow?|yes|yes|R:B1,B2,B3,B4(S) O:C5|last C5x
+807|Should I click top half of the board?|no|no|R:B1,B2,B3,B4(S) O:B5,C5,D5(S)|last D5x
+808|Click left?|yes|yes|R:B1,B2,B3,B4(S) P:E7 O:B5,C5,D5(S)|last E7x
+809|left side of board?|yes|yes|R:B1,B2,B3,B4(S) P:E6,E7(S) O:B5,C5,D5(S)|last E6x
+810|is green horizontal?|no|no|R:B1,B2,B3,B4(S) G:E3 P:E6,E7(S) O:B5,C5,D5(S)|last E3x
+811|Click up?|no|no|R:B1,B2,B3,B4(S) G:E3 P:E6,E7(S) O:B5,C5,D5(S)|last E3x
+812|Is there a ship in row B?|yes|yes||last -
+813|Even # = Yes. Odd # = No|no|no||last -
+814|1 & 3 = yes 5&7 = no|no|no||last -
+815|Which has more ships? E-H = Yes, A-D = NO|yes|yes|G:B5,C5,D5(S)|last D5x
+816|Choose whicher has more ships. Even = Yes Odd =No|no|yes|G:B5,C5,D5(S)|last D5x
+817|Is choosing F3 a hit?|yes|yes|G:B5,C5,D5(S)|last D5x
+818|Horizontal = Yes, Vertical = NO|no|no|G:B5,C5,D5(S) P:F3|last F3x
+819|Any ships from on G + Odd#?|no|no|G:B5,C5,D5(S) P:E3,F3,G3(S)|last F7~
+820|Are any ships touching the border of the map?|yes|yes|G:B5,C5,D5(S) P:E3,F3,G3(S)|last F7~
+821|Up/left border = YES, Down/Right = NO|no|no|G:B5,C5,D5(S) P:E3,F3,G3(S)|last F7~
+822|Any ship on any Letter Border on the right?|no|no|G:B5,C5,D5(S) P:E3,F3,G3(S)|last H5~
+823|Last ship A-D?|yes|yes|R:F2,G2,H2(S) G:B5,C5,D5(S) P:E3,F3,G3(S)|last F2x
+824|1-4?|yes|yes|R:F2,G2,H2(S) G:B5,C5,D5(S) P:E3,F3,G3(S)|last F2x
+825|Up + Down = YES, UP ONLY= NO|yes|yes|R:F2,G2,H2(S) G:B5,C5,D5(S) P:E3,F3,G3(S) O:C4|last C4x
+826|1-4 = yes, 5-8 = no|no|no||last -
+827|horizontal?|yes|yes|G:A5|last A5x
+828|they bunched together?|no|no|R:B7,C7,D7(S) G:A4,A5(S)|last B7x
+829|one in the bottom left corner?|no|no|R:B7,C7,D7(S) G:A4,A5(S)|last B7x
+830|I feel like that the bottom left lol, down and to the right?|yes|yes|R:B7,C7,D7(S) G:A4,A5(S) P:E1,F1(S)|last F1x
+831|vertical?|no|no|O:D5|last D5x
+832|right?|yes|yes|O:D5|last D5x
+833|keep right?|yes|yes|O:D5,D6,D7|last D7x
+834|bottom left quadrant?|no|None|O:D4,D5,D6,D7,D8(S)|last D4x
+835|bottom right?|yes|yes|O:D4,D5,D6,D7,D8(S)|last D4x
+836|is it in 7 or 8?|no|no|O:D4,D5,D6,D7,D8(S)|last D4x
+837|up?|yes|yes|G:G6 O:D4,D5,D6,D7,D8(S)|last G6x
+838|any more in bottom right?|no|no|G:E6,F6,G6,H6(S) O:D4,D5,D6,D7,D8(S)|last H6x
+839|top left quadrant?|yes|yes|G:E6,F6,G6,H6(S) O:D4,D5,D6,D7,D8(S)|last H6x
+840|is it in 1 or 2?|yes|yes|G:E6,F6,G6,H6(S) O:D4,D5,D6,D7,D8(S)|last H6x
+841|in c or d?|yes|yes|G:E6,F6,G6,H6(S) O:D4,D5,D6,D7,D8(S)|last H6x
+842|vertical?|yes|yes|R:D2 G:E6,F6,G6,H6(S) O:D4,D5,D6,D7,D8(S)|last D2x
+843|down?|yes|yes|R:D2 G:E6,F6,G6,H6(S) O:D4,D5,D6,D7,D8(S)|last D2x
+844|upper right quadrant?|no|None|R:C2,D2,E2(S) G:E6,F6,G6,H6(S) O:D4,D5,D6,D7,D8(S)|last C2x
+845|upper left still?|yes|yes|R:C2,D2,E2(S) G:E6,F6,G6,H6(S) O:D4,D5,D6,D7,D8(S)|last C2x
+846|anything on rows 1&2 hit yes, no for 3,4|no|no||last -
+847|both 3, and 4?|yes|yes||last -
+848|e4 yes, b4 no|yes|yes|R:C4,D4|last D4x
+849|horizontal?|yes|None|R:B4,C4,D4(S) G:E4|last B4x
+850|5,6 yes, 7,8 no|yes|yes|R:B4,C4,D4(S) G:E4,F4(S) O:E3,F3,G3(S)|last G3x
+851|upper yes, lower no|yes|yes|R:B4,C4,D4(S) G:E4,F4(S) O:E3,F3,G3(S)|last G3x
+852|left?|yes|yes|R:B4,C4,D4(S) G:E4,F4(S) P:A5,A6 O:E3,F3,G3(S)|last A6x
+853|im goated|yes|None|R:B4,C4,D4(S) G:E4,F4(S) P:A5,A6 O:E3,F3,G3(S)|last A7~
+854|Any ships on A-D?|yes|yes||last -
+855|1-4= yes 5-8= no|yes|yes||last -
+856|B2 hit?|no|no||last -
+857|Ab=yes cd=no|yes|yes||last -
+858|Vertical yes horizontal no|no|no||last -
+859|Any other ships touching the borders?|yes|yes|O:A2,A3,A4,A5(S)|last A5x
+860|Top/bottom yes left/right no|yes|yes|O:A2,A3,A4,A5(S)|last A5x
+861|Left yes right no|yes|yes|O:A2,A3,A4,A5(S)|last A5x
+862|A-d yes e-h no|no|no|O:A2,A3,A4,A5(S)|last A5x
+863|Odd yes even no|yes|yes|O:A2,A3,A4,A5(S)|last E1~
+864|Any ships on 6-8?|yes|yes|P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last H2x
+865|Top half yes bottom half no|yes|yes|P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last H2x
+866|Ab yes cd no|yes|yes|P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last H2x
+867|Is the last ship on top yes or bottom no|no|None|G:B8,C8(S) P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last C8x
+868|Odd number yes odd no|yes|yes|G:B8,C8(S) P:H2,H3,H4,H5(S) O:A2,A3,A4,A5(S)|last C8x
+869|nice job. more ships in upper?|yes|yes||last -
+870|most in 1-4?|no|None||last -
+871|in either 5 or 6?|yes|yes||last -
+872|vertical?|no|no|P:D5|last D5x
+873|right?|yes|yes|P:D5|last D5x
+874|any more in upper right?|yes|yes|P:D4,D5,D6,D7,D8(S)|last D4x
+875|7 or 8?|no|no|P:D4,D5,D6,D7,D8(S)|last D4x
+876|bottom left?|yes|yes|G:A5,A6(S) P:D4,D5,D6,D7,D8(S)|last A7~
+877|1 or 2?|yes|yes|G:A5,A6(S) P:D4,D5,D6,D7,D8(S)|last A7~
+878|bottom right?|no|no|G:A5,A6(S) P:D4,D5,D6,D7,D8(S) O:G1,G2,G3(S)|last G1x
+879|top left?|yes|yes|G:A5,A6(S) P:D4,D5,D6,D7,D8(S) O:G1,G2,G3(S)|last G1x
+880|1 or 2?|yes|yes|G:A5,A6(S) P:D4,D5,D6,D7,D8(S) O:G1,G2,G3(S)|last G1x
+881|vertical?|no|no|G:A5,A6(S) P:D4,D5,D6,D7,D8(S) O:G1,G2,G3(S)|last G1x
+882|A or B?|no|no|G:A5,A6(S) P:D4,D5,D6,D7,D8(S) O:G1,G2,G3(S)|last G1x
+883|C?|yes|yes|G:A5,A6(S) P:D4,D5,D6,D7,D8(S) O:G1,G2,G3(S)|last G1x
+884|Are any ships in the middle? I.e ships not touching the outer 2 layers. (Border 1 and 2)|yes|yes||last -
+885|For the middle ship. Even = Yes Odd = NO|yes|yes||last -
+886|Is it horizontal?|yes|yes|R:F6|last F6x
+887|Any ships on the top half?|yes|yes|R:F6,F7(S)|last B2~
+888|Any ships on the border?|yes|yes|R:F6,F7(S)|last B2~
+889|Is the top half ship on the border?|yes|yes|R:F6,F7(S)|last B2~
+890|1-4 = YES, 5-8 = NO|yes|yes|R:F6,F7(S)|last B2~
+891|FOCUS ON WHAT? TOP = YES BOTTOM= NO|no|no|R:F6,F7(S) O:A3,B3(S)|last B3x
+892|Is the ship on row G?|yes|yes|R:F6,F7(S) O:A3,B3(S)|last B3x
+893|Does it touch the red ship?|no|no|R:F6,F7(S) O:A3,B3(S)|last B3x
+894|Top half = YES Bottom half = NO|yes|None|R:F6,F7(S) G:G2,G3,G4(S) O:A3,B3(S)|last G2x
+895|1-4 yes, 5-8 no|yes|yes|R:F6,F7(S) G:G2,G3,G4(S) O:A3,B3(S)|last G2x
+896|touching orange?|no|no|R:F6,F7(S) G:G2,G3,G4(S) O:A3,B3(S)|last G2x
+897|: Are any ships in the middle? I.e ships not touching the outer 2 layers?|no|no||last -
+898|Any ships touching the border?|yes|yes||last -
+899|What to focus on ? Top yes bottom no|no|no||last -
+900|1-4 yes 5-8 no|yes|yes||last -
+901|Is it in the h row yes or on 1 no|no|no||last -
+902|Vertical yes horizontal no|yes|yes|P:F1|last F1x
+903|Any other ship in the border?|yes|yes|P:E1,F1(S)|last E1x
+904|1-4 YES 5-8 NO|no|no|P:E1,F1(S)|last E1x
+905|A-D yes E-H no|no|no|P:E1,F1(S)|last E1x
+906|Any ships in the G ?|yes|yes|P:E1,F1(S)|last E8~
+907|Are any of the last 2 ships touching the ones we found?|no|no|P:E1,F1(S) O:G8,H8(S)|last H8x
+908|Any ships on the squares a-d and 1-4|no|yes|P:E1,F1(S) O:G8,H8(S)|last H8x
+909|Any ships on a-d 5-8?|yes|yes|P:E1,F1(S) O:G8,H8(S)|last H8x
+910|Is it on the borders?|no|None|P:E1,F1(S) O:G8,H8(S)|last H8x
+911|Is the last ship on top yes bottom no|yes|yes|R:B7,C7,D7(S) P:E1,F1(S) O:G8,H8(S)|last D7x
+912|Any ships touching middle?|yes|None||last -
+913|Top middle?|yes|yes||last -
+914|3-4 yes, 5-6 no|yes|yes||last -
+915|Focus on outer 2 layers = Yes. Focus more on middle again = no|no|no|G:A4,B4,C4(S)|last A4x
+916|THIS IF FOR MIDDLE: Bottom left = YES, Bottom RIGHT = NO|yes|yes|G:A4,B4,C4(S)|last A4x
+917|Row E?|yes|yes|G:A4,B4,C4(S)|last A4x
+918|Vertical?|no|no|G:A4,B4,C4(S) O:E3|last E3x
+919|Any more BORDER ships?|no|no|G:A4,B4,C4(S) O:E2,E3,E4,E5(S)|last E5x
+920|Focus Top half = YES. Focus bottom half =NO|yes|yes|G:A4,B4,C4(S) O:E2,E3,E4,E5(S)|last E5x
+921|ROW C?|yes|yes|G:A4,B4,C4(S) O:E2,E3,E4,E5(S)|last E5x
+922|UP = YES   DOWN =NO|no|no|G:A4,B4,C4(S) P:C7 O:E2,E3,E4,E5(S)|last C7x
+923|FOCUS TOP?|no|no|G:A4,B4,C4(S) P:B7,C7,D7,E7(S) O:E2,E3,E4,E5(S)|last B7x
+924|ROW G?|yes|yes|G:A4,B4,C4(S) P:B7,C7,D7,E7(S) O:E2,E3,E4,E5(S)|last B7x
+925|UNDER ORANGE SHIP = YES UNDER/NEAR PURPLE SHIP = NO|no|yes|G:A4,B4,C4(S) P:B7,C7,D7,E7(S) O:E2,E3,E4,E5(S)|last B7x
+926|6 = YES 7= NO|(captain timed out)|None|G:A4,B4,C4(S) P:B7,C7,D7,E7(S) O:E2,E3,E4,E5(S)|last B7x
+927|: Are any ships in the middle?|yes|yes||last -
+928|Vertical?|no|no|O:D4|last D4x
+929|Fucus on center again yes fucus on outer 2 layers no|yes|None|O:D4,D5,D6,D7,D8(S)|last D8x
+930|The ships touching|yes|yes|O:D4,D5,D6,D7,D8(S)|last D8x
+931|Top of ship yes bottom no|no|no|O:D4,D5,D6,D7,D8(S)|last E5~
+932|Focus on top yes focus on bottom no|yes|yes|G:E6,F6,G6,H6(S) O:D4,D5,D6,D7,D8(S)|last H6x
+933|1-4 yes 5-8 no|yes|yes|G:E6,F6,G6,H6(S) O:D4,D5,D6,D7,D8(S)|last H6x
+934|Touching the borders|yes|yes|G:E6,F6,G6,H6(S) O:D4,D5,D6,D7,D8(S)|last H6x
+935|Row A?|yes|yes|G:E6,F6,G6,H6(S) O:D4,D5,D6,D7,D8(S)|last H6x
+936|Vertical?|no|no|G:E6,F6,G6,H6(S) P:A3 O:D4,D5,D6,D7,D8(S)|last A3x
+937|Focus on top yes focus on bottom no|yes|yes|G:E6,F6,G6,H6(S) P:A3,A4,A5(S) O:D4,D5,D6,D7,D8(S)|last A5x
+938|Vertical ?|yes|yes|G:E6,F6,G6,H6(S) P:A3,A4,A5(S) O:D4,D5,D6,D7,D8(S)|last A5x
+939|Is the row even?|yes|yes|G:E6,F6,G6,H6(S) P:A3,A4,A5(S) O:D4,D5,D6,D7,D8(S)|last A5x
+940|6?|no|no|G:E6,F6,G6,H6(S) P:A3,A4,A5(S) O:D4,D5,D6,D7,D8(S)|last A5x
+941|is there a ship at 5E?|no|no||last -
+942|is there a ship at 2B|no|no||last -
+943|are there ships in line F|no|no||last -
+944|are there ships in column A|no|no||last -
+945|are there ships in any even numbered columns|yes|yes||last -
+946|is there a ship in column 4|yes|yes||last -
+947|is it on line C|yes|no||last -
+948|was your last answer wong?|yes|yes||last C4~
+949|is there a ship in column 4|yes|yes||last E4~
+950|is it vertical|no|no||last E4~
+951|is it in 4G|yes|yes||last E4~
+952|are any other ships horixontal|no|no|R:G1,G2,G3,G4,G5(S)|last G1x
+953|are there any more ships in even numbered columns|yes|None|R:G1,G2,G3,G4,G5(S)|last G1x
+954|is the last ship in column 7|no|no|R:G1,G2,G3,G4,G5(S) P:C2,D2(S) O:C8,D8(S)|last D5~
+955|is it in column 1|no|no|R:G1,G2,G3,G4,G5(S) P:C2,D2(S) O:C8,D8(S)|last D5~
+956|is there a ship in column 1 or column 8?|yes|yes||last -
+957|Is there a ship in row A or H?|no|no||last -
+958|is the ship in column 1 or 8 vertical?|no|no||last -
+959|Is there a horizontal ship in rows B or C?|yes|yes||last -
+960|does the ship start in column 1?|yes|no||last -
+961|Is there a ship in the top left quadrant?|no|no||last C1~
+962|is there a ship in row c??|no|no||last C8~
+963|row b?|yes|yes||last C8~
+964|is there any other ships column 8?|no|no|G:B5,B6,B7(S)|last B5x
+965|Row G? or B?|yes|yes|G:B5,B6,B7(S)|last B5x
+966|is there a ship in G1 or G3?|no|no|G:B5,B6,B7(S)|last B5x
+967|Is there a ship in E1 E2 F1 or F2?|yes|yes|G:B5,B6,B7(S)|last B5x
+968|is there more ships in the lower left quadrant?|yes|yes|R:E1,E2,E3(S) G:B5,B6,B7(S)|last E3x
+969|is there a ship in row g in the lower right quadrant?|yes|no|R:E1,E2,E3(S) G:B5,B6,B7(S) O:F2,F3(S)|last F3x
+970|is it in an even column? Is it also vertical?|yes|None|R:E1,E2,E3(S) G:B5,B6,B7(S) O:F2,F3(S)|last F3x
+971|are there ships in all 4 quadrants? (sorry i made a mistake before)|yes|yes||last -
+972|are all ships horizontal?|no|no||last -
+973|are all ships vertical?|no|no||last -
+974|are any ships touching/alongside each other|yes|yes||last -
+975|is there a ship at B2|no|no||last -
+976|are there ships in even and odd columns|yes|yes||last -
+977|are there ships in A or B|yes|yes||last -
+978|C or D?|yes|yes||last -
+979|E or F|yes|yes||last -
+980|is there a ship at C3|no|no||last -
+981|are there ships in G or H|yes|yes||last -
+982|are there other ships in the upper or lower right quadrants?|yes|yes|G:B6,C6,D6,E6,F6(S)|last B6x
+983|are they in column 8|yes|yes|G:B6,C6,D6,E6,F6(S)|last B6x
+984|is the purple ship vertical|yes|yes|G:B6,C6,D6,E6,F6(S) P:C4 O:A5,A6,A7,A8(S)|last C4x
+985|does the remaining ship touch one of the other ships?|no|no|G:B6,C6,D6,E6,F6(S) P:C4,D4,E4,F4(S) O:A5,A6,A7,A8(S)|last F4x
+986|Is there a ship in the center 4 tiles, D4 through E5?|yes|yes||last -
+987|Is this ship horizontal?|yes|yes|P:D5|last D5x
+988|do any ships lie completely on the edge? either horizontal along the bottom/top on the left/right|yes|None|P:D4,D5,D6,D7,D8(S)|last D8x
+989|Ran out of space lol, is there a vertical ship in column 1 or 8?|no|no|P:D4,D5,D6,D7,D8(S)|last D8x
+990|is there a horizontal ship in row H?|no|no|P:D4,D5,D6,D7,D8(S)|last D8x
+991|is there a horizontal ship in row a?|yes|yes|P:D4,D5,D6,D7,D8(S)|last D8x
+992|trigger happy lol, is there a ship in F6, F7, G6, or G7?|no|no|G:A5,A6(S) P:D4,D5,D6,D7,D8(S)|last F2~
+993|Is there any horizontal ships left?|yes|yes|G:A5,A6(S) P:D4,D5,D6,D7,D8(S)|last F2~
+994|is it in either row c or e?|yes|yes|G:A5,A6(S) P:D4,D5,D6,D7,D8(S)|last F2~
+995|Does it touch E4 or C4?|yes|yes|G:A5,A6(S) P:D4,D5,D6,D7,D8(S)|last F2~
+996|does the remaining ship touch another ship?|no|no|R:C1,C2,C3,C4,C5(S) G:A5,A6(S) P:D4,D5,D6,D7,D8(S)|last C1x
+997|does it touch row h?|yes|no|R:C1,C2,C3,C4,C5(S) G:A5,A6(S) P:D4,D5,D6,D7,D8(S)|last C1x
+998|is it in the lower right quadrant?|no|no|R:C1,C2,C3,C4,C5(S) G:A5,A6(S) P:D4,D5,D6,D7,D8(S)|last C1x
+999|is it in column 1?|yes|yes|R:C1,C2,C3,C4,C5(S) G:A5,A6(S) P:D4,D5,D6,D7,D8(S)|last C1x
+1000|are all the ships same orientation (all horizontal or all vertical)?|no|no||last -
+1001|are there ships in all 4 quadrants?|yes|yes||last -
+1002|are there ships in any of the four center squares D4 D5 E4 E5|yes|yes||last -
+1003|E5?|no|no||last -
+1004|D5?|yes|None||last -
+1005|is this ship horizontal|no|no|O:D5|last D5x
+1006|are there other ships in this upper right quadrant?|no|no|O:B5,C5,D5(S)|last B5x
+1007|do any other ships touch this one?|yes|yes|O:B5,C5,D5(S)|last B5x
+1008|C4?|no|no|O:B5,C5,D5(S)|last B5x
+1009|is this ship vertical|no|no|R:B4 O:B5,C5,D5(S)|last B4x
+1010|is there a ship in row F|yes|yes|R:B1,B2,B3,B4(S) O:B5,C5,D5(S)|last B1x
+1011|does it touch either right side or left side|no|no|R:B1,B2,B3,B4(S) O:B5,C5,D5(S)|last B1x
+1012|is the last ship in row H|no|no|R:B1,B2,B3,B4(S) G:E3,F3(S) O:B5,C5,D5(S)|last E3x
+1013|does the last ship touch the green ship|no|no|R:B1,B2,B3,B4(S) G:E3,F3(S) O:B5,C5,D5(S)|last E3x
+1014|is it in row E|yes|yes|R:B1,B2,B3,B4(S) G:E3,F3(S) O:B5,C5,D5(S)|last G5~
+1015|Is there a ship in the center? D4, D5, E4, E5?|yes|yes||last -
+1016|Is it in E5/D4?|no|no||last -
+1017|is this ship vertical?|no|no|R:E4|last E4x
+1018|is there a ship in B6, B7, C6, C7?|yes|yes|R:E1,E2,E3,E4(S)|last E1x
+1019|does this ship touch the red ship?|no|no|R:E1,E2,E3,E4(S) P:B6,C6(S) O:C5,D5|last D5x
+1020|is the last ship horizontal?|yes|yes|R:E1,E2,E3,E4(S) P:B6,C6(S) O:A5,B5,C5,D5(S)|last A5x
+1021|is it in row g?|yes|yes|R:E1,E2,E3,E4(S) P:B6,C6(S) O:A5,B5,C5,D5(S)|last A5x
+1022|Does it start in either G 8 or G1?|no|no|R:E1,E2,E3,E4(S) P:B6,C6(S) O:A5,B5,C5,D5(S)|last A5x
+1023|g2?|yes|yes|R:E1,E2,E3,E4(S) P:B6,C6(S) O:A5,B5,C5,D5(S)|last A5x
+1024|Is the green ship vertical?|yes|yes|G:C8|last C8x
+1025|Is the orange ship horizontal?|yes|yes|O:E5|last E5x
+1026|Is the green ship vertical?|yes|yes|G:A4 O:E2,E3,E4,E5(S)|last A4x
+1027|Is the green ship horizontal?|no|no|G:E5|last E5x
+1028|Is there a piece of the red ship in letter C?|yes|yes|G:B5,C5,D5,E5,F5(S) P:H5,H6,H7,H8(S) O:A2,A3,A4,A5,A6(S)|last B5x
+1029|Is the orange ship horizontal?|yes|yes|O:D5|last D5x
+1030|Is the red ship vertical?|no|no|R:D3 G:E6,E7(S) P:A5,A6,A7(S) O:D5,D6,D7(S)|last D3x
+1031|Is the purple ship horizontal?|yes|yes|P:C2|last C2x
+1032|Is the red ship vertical?|no|no|R:F6 P:C1,C2(S) O:A3,B3(S)|last F6x

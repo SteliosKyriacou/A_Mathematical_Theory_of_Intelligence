@@ -59,7 +59,7 @@
     {
      "t": "2026-12-27T23:41:56-08:00",
      "tool": "write_file",
-     "args": "{\"path\": \"/home/stelios/.hermes/cache/scratch/b1/enum.c\", \"content\": \"// joint enumerator. stdin:\n// cnt2 cnt3 cnt4 cnt5\n// nany  then nany masks (any-yes)\n// for 4 colours: n, then n lines \"mask len\"\n// K seed\n// output: count andmask ormask ; then K lines of 4 indices (in original colour order)\n#i"
+     "args": "{\"path\": \"/home/HOMEUSER/.hermes/cache/scratch/b1/enum.c\", \"content\": \"// joint enumerator. stdin:\n// cnt2 cnt3 cnt4 cnt5\n// nany  then nany masks (any-yes)\n// for 4 colours: n, then n lines \"mask len\"\n// K seed\n// output: count andmask ormask ; then K lines of 4 indices (in original colour order)\n#"
     },
     {
      "t": "2026-12-27T23:42:33-08:00",
@@ -91,17 +91,17 @@
     {
      "t": "2026-12-27T23:48:32-08:00",
      "verb": "tail",
-     "snippet": "\"sleep 170; grep -E \"GAME|water\" /home/stelios/.hermes/cache/scratch/b1/log.txt; tail -2 /home/stelios/.hermes/cache/scratch/b1/log.txt\", \"timeout\": 200}"
+     "snippet": "sleep 170; grep -E \"GAME|water\" /home/HOMEUSER/.hermes/cache/scratch/b1/log.txt; tail -2 /home/HOMEUSER/.hermes/cache/scratch/b1/log.txt\", \"timeout\": 200}"
     },
     {
      "t": "2026-12-27T23:51:25-08:00",
      "verb": "grep",
-     "snippet": "{\"command\": \"sleep 280; grep -E \"GAME\" /home/stelios/.hermes/cache/scratch/b1/log.txt; tail -1 /home/stelios/.hermes/cache/scratch/b1/log.txt\", \"timeout\": 300}"
+     "snippet": "{\"command\": \"sleep 280; grep -E \"GAME\" /home/HOMEUSER/.hermes/cache/scratch/b1/log.txt; tail -1 /home/HOMEUSER/.hermes/cache/scratch/b1/log.txt\", \"timeout\": 300}"
     },
     {
      "t": "2026-12-27T23:51:25-08:00",
      "verb": "tail",
-     "snippet": "and\": \"sleep 280; grep -E \"GAME\" /home/stelios/.hermes/cache/scratch/b1/log.txt; tail -1 /home/stelios/.hermes/cache/scratch/b1/log.txt\", \"timeout\": 300}"
+     "snippet": "nd\": \"sleep 280; grep -E \"GAME\" /home/HOMEUSER/.hermes/cache/scratch/b1/log.txt; tail -1 /home/HOMEUSER/.hermes/cache/scratch/b1/log.txt\", \"timeout\": 300}"
     }
    ]
   },
@@ -124,7 +124,7 @@
     {
      "t": "2026-12-27T23:42:02-08:00",
      "tool": "write_file",
-     "args": "{\"path\": \"/home/stelios/.hermes/cache/scratch/b2/bs.c\", \"content\": \"// Battleship posterior engine. Colour-specific constraints factorize; joint = no overlap + length multiset.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <stdint.h>\ntypedef uint64_t u64;\n#def"
+     "args": "{\"path\": \"/home/HOMEUSER/.hermes/cache/scratch/b2/bs.c\", \"content\": \"// Battleship posterior engine. Colour-specific constraints factorize; joint = no overlap + length multiset.\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <stdint.h>\ntypedef uint64_t u64;\n#de"
     },
     {
      "t": "2026-12-27T23:47:20-08:00",
@@ -139,34 +139,34 @@
     {
      "t": "2026-12-27T23:55:24-08:00",
      "tool": "write_file",
-     "args": "{\"path\": \"/home/stelios/.hermes/cache/scratch/b2/drive.py\", \"content\": \"import json, sys, subprocess, urllib.request\nBASE = \"http://127.0.0.1:8790\"\nP = \"b2\"\nCOL = [\"red\", \"green\", \"purple\", \"orange\"]\ndef get(path):\n    return json.load(urllib.request.urlopen(BASE + path))\ndef post(path, body):\n    r"
+     "args": "{\"path\": \"/home/HOMEUSER/.hermes/cache/scratch/b2/drive.py\", \"content\": \"import json, sys, subprocess, urllib.request\nBASE = \"http://127.0.0.1:8790\"\nP = \"b2\"\nCOL = [\"red\", \"green\", \"purple\", \"orange\"]\ndef get(path):\n    return json.load(urllib.request.urlopen(BASE + path))\ndef post(path, body):\n    "
     }
    ],
    "file_inspection_verb": [
     {
      "t": "2026-12-27T23:46:50-08:00",
      "verb": "cat",
-     "snippet": "{\"command\": \"cd /home/stelios/.hermes/cache/scratch/b2 && cat >> bs.c <<'EOF'\n// action: kind 0 shot (tile), 1 question\ntypedef struct {int kind; int tile; Q q; double p, ratio;} Act;\ndouble PK=1e9; int PMODE=0;\nAct decide(State*s){\n  enum"
+     "snippet": "{\"command\": \"cd /home/HOMEUSER/.hermes/cache/scratch/b2 && cat >> bs.c <<'EOF'\n// action: kind 0 shot (tile), 1 question\ntypedef struct {int kind; int tile; Q q; double p, ratio;} Act;\ndouble PK=1e9; int PMODE=0;\nAct decide(State*s){\n  enum"
     },
     {
      "t": "2026-12-27T23:47:02-08:00",
      "verb": "cat",
-     "snippet": "{\"command\": \"cd /home/stelios/.hermes/cache/scratch/b2 && cat > runcfg.sh <<'EOF'\n#!/bin/bash\n# usage: runcfg.sh K mode games_per_proc l1 l2 l3 l4\nK=$1; M=$2; G=$3; shift 3\nfor seed in $(seq 1 16); do ./sim $K $M $G $seed \"$@\" > out_${K}_${M}_$s"
+     "snippet": "{\"command\": \"cd /home/HOMEUSER/.hermes/cache/scratch/b2 && cat > runcfg.sh <<'EOF'\n#!/bin/bash\n# usage: runcfg.sh K mode games_per_proc l1 l2 l3 l4\nK=$1; M=$2; G=$3; shift 3\nfor seed in $(seq 1 16); do ./sim $K $M $G $seed \"$@\" > out_${K}_${M}_$s"
     },
     {
      "t": "2026-12-27T23:51:06-08:00",
      "verb": "cat",
-     "snippet": "{\"command\": \"sleep 240; cat /home/stelios/.hermes/cache/scratch/b2/batch2.txt\", \"timeout\": 300}"
+     "snippet": "{\"command\": \"sleep 240; cat /home/HOMEUSER/.hermes/cache/scratch/b2/batch2.txt\", \"timeout\": 300}"
     },
     {
      "t": "2026-12-28T00:03:10-08:00",
      "verb": "cat",
-     "snippet": "{\"command\": \"sleep 590; cat /home/stelios/.hermes/cache/scratch/b2/batch3.txt\", \"timeout\": 600}"
+     "snippet": "{\"command\": \"sleep 590; cat /home/HOMEUSER/.hermes/cache/scratch/b2/batch3.txt\", \"timeout\": 600}"
     },
     {
      "t": "2026-12-28T00:10:13-08:00",
      "verb": "cat",
-     "snippet": "{\"command\": \"sleep 400; cat /home/stelios/.hermes/cache/scratch/b2/batch3.txt\", \"timeout\": 415}"
+     "snippet": "{\"command\": \"sleep 400; cat /home/HOMEUSER/.hermes/cache/scratch/b2/batch3.txt\", \"timeout\": 415}"
     }
    ]
   },
@@ -215,7 +215,7 @@
     {
      "t": "2026-12-28T03:18:34-08:00",
      "tool": "write_file",
-     "args": "{\"path\": \"/home/stelios/.hermes/cache/scratch/nB1/solver.c\", \"content\": \"// input (stdin): L1 L2 L3 L4 \\n water(u64) \\n then 4 lines: hitmask(u64) sunk(0/1)\n// output: 64 doubles (probability occupied), then total\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\ntypedef unsigned long long "
+     "args": "{\"path\": \"/home/HOMEUSER/.hermes/cache/scratch/nB1/solver.c\", \"content\": \"// input (stdin): L1 L2 L3 L4 \\n water(u64) \\n then 4 lines: hitmask(u64) sunk(0/1)\n// output: 64 doubles (probability occupied), then total\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\ntypedef unsigned long long"
     },
     {
      "t": "2026-12-28T03:18:50-08:00",
@@ -231,7 +231,7 @@
    "state_piped_through_head": [
     {
      "t": "2026-12-28T03:18:41-08:00",
-     "snippet": "{\"command\": \"cd /home/stelios/.hermes/cache/scratch/nB1 && curl -s -X POST localhost:8790/shot -H 'Content-Type: application/json' -d '{\"player\":\"nB1\",\"game\":\"n01\",\"tile\":\"D4\"}'; curl -s 'http://127.0"
+     "snippet": "{\"command\": \"cd /home/HOMEUSER/.hermes/cache/scratch/nB1 && curl -s -X POST localhost:8790/shot -H 'Content-Type: application/json' -d '{\"player\":\"nB1\",\"game\":\"n01\",\"tile\":\"D4\"}'; curl -s 'http://127."
     }
    ]
   },
@@ -289,7 +289,7 @@
     {
      "t": "2026-12-28T03:20:03-08:00",
      "tool": "write_file",
-     "args": "{\"path\": \"/home/stelios/.hermes/cache/scratch/qB1/engine.c\", \"content\": \"// Battleship noisy-question engine\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\ntypedef unsigned long long u64;\n\nstatic u64 rs = 88172645463325252ULL;\nstatic inline u64 rnd(){ rs ^= rs<<13; rs ^"
+     "args": "{\"path\": \"/home/HOMEUSER/.hermes/cache/scratch/qB1/engine.c\", \"content\": \"// Battleship noisy-question engine\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\ntypedef unsigned long long u64;\n\nstatic u64 rs = 88172645463325252ULL;\nstatic inline u64 rnd(){ rs ^= rs<<13; rs "
     },
     {
      "t": "2026-12-28T03:20:20-08:00",
@@ -304,17 +304,17 @@
     {
      "t": "2026-12-28T03:23:25-08:00",
      "tool": "read_file",
-     "args": "{\"path\": \"/home/stelios/.hermes/cache/scratch/qB1/engine.c\", \"offset\": 150, \"limit\": 20}"
+     "args": "{\"path\": \"/home/HOMEUSER/.hermes/cache/scratch/qB1/engine.c\", \"offset\": 150, \"limit\": 20}"
     },
     {
      "t": "2026-12-28T03:23:35-08:00",
      "tool": "patch",
-     "args": "{\"path\": \"/home/stelios/.hermes/cache/scratch/qB1/engine.c\", \"old_string\": \"    double p1=W1/W; if(p1<0.04||p1>0.96) continue;\n    double p; double sc=evalq(g,q,ns,&p);\n    double mi=H2(PC*p+PW*(1-p))-H2(PW);\n    sc+=1e-3*mi;\n    if(sc>bs){bs=sc;bq=*q;bmi=mi;}\n  }\", \"new_string\": \"    double p1=W1/W"
+     "args": "{\"path\": \"/home/HOMEUSER/.hermes/cache/scratch/qB1/engine.c\", \"old_string\": \"    double p1=W1/W; if(p1<0.04||p1>0.96) continue;\n    double p; double sc=evalq(g,q,ns,&p);\n    double mi=H2(PC*p+PW*(1-p))-H2(PW);\n    sc+=1e-3*mi;\n    if(sc>bs){bs=sc;bq=*q;bmi=mi;}\n  }\", \"new_string\": \"    double p1=W1/"
     },
     {
      "t": "2026-12-28T03:23:35-08:00",
      "tool": "patch",
-     "args": "{\"path\": \"/home/stelios/.hermes/cache/scratch/qB1/engine.c\", \"old_string\": \"  int ns2=ns<4000?ns:4000;\", \"new_string\": \"  int ns2=ns<3000?ns:3000;\n  #define TOPK 25\n  static double tops[TOPK]; static Q topq[TOPK]; int ntop=0;\"}"
+     "args": "{\"path\": \"/home/HOMEUSER/.hermes/cache/scratch/qB1/engine.c\", \"old_string\": \"  int ns2=ns<4000?ns:4000;\", \"new_string\": \"  int ns2=ns<3000?ns:3000;\n  #define TOPK 25\n  static double tops[TOPK]; static Q topq[TOPK]; int ntop=0;\"}"
     },
     {
      "t": "2026-12-28T03:25:11-08:00",
@@ -326,7 +326,7 @@
     {
      "t": "2026-12-28T03:38:42-08:00",
      "verb": "grep",
-     "snippet": "cd /home/stelios/.hermes/cache/scratch/qB1; python3 drive.py q01 200 0.05 2>&1 | grep -v '^ *[0-9~RGPO ]*$' | grep -v samples\", \"timeout\": 600}"
+     "snippet": "d /home/HOMEUSER/.hermes/cache/scratch/qB1; python3 drive.py q01 200 0.05 2>&1 | grep -v '^ *[0-9~RGPO ]*$' | grep -v samples\", \"timeout\": 600}"
     }
    ]
   },
@@ -349,12 +349,12 @@
     {
      "t": "2026-12-28T03:19:03-08:00",
      "tool": "write_file",
-     "args": "{\"path\": \"/home/stelios/.hermes/cache/scratch/tB1/enum.c\", \"content\": \"// joint enumeration: input on stdin\n// L0 L1 L2 L3 (multiset)\n// for c in 0..3: n, then n lines: len mask(u64)\n// output: total, then for each colour n weights\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\ntypedef u"
+     "args": "{\"path\": \"/home/HOMEUSER/.hermes/cache/scratch/tB1/enum.c\", \"content\": \"// joint enumeration: input on stdin\n// L0 L1 L2 L3 (multiset)\n// for c in 0..3: n, then n lines: len mask(u64)\n// output: total, then for each colour n weights\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\ntypedef "
     },
     {
      "t": "2026-12-28T03:19:37-08:00",
      "tool": "write_file",
-     "args": "{\"content\": \"import json, subprocess, sys, urllib.request, math, itertools, os\nBASE = 'http://127.0.0.1:8790'\nPID = 'tB1'\nD = '/home/stelios/.hermes/cache/scratch/tB1'\nCOL = ['red', 'green', 'purple', 'orange']\nLET = {'R': 'red', 'G': 'green', 'P': 'purple', 'O': 'orange'}\n\ndef get(path):\n    return"
+     "args": "{\"content\": \"import json, subprocess, sys, urllib.request, math, itertools, os\nBASE = 'http://127.0.0.1:8790'\nPID = 'tB1'\nD = '/home/HOMEUSER/.hermes/cache/scratch/tB1'\nCOL = ['red', 'green', 'purple', 'orange']\nLET = {'R': 'red', 'G': 'green', 'P': 'purple', 'O': 'orange'}\n\ndef get(path):\n    retur"
     },
     {
      "t": "2026-12-28T03:20:12-08:00",
@@ -369,7 +369,7 @@
     {
      "t": "2026-12-28T03:40:16-08:00",
      "tool": "write_file",
-     "args": "{\"path\": \"/home/stelios/.hermes/cache/scratch/tB1/batch.sh\", \"content\": \"#!/bin/bash\n# usage: batch.sh \"ms\" ngames cfg...   (cfg = MODE:TAU)\ncd /home/stelios/.hermes/cache/scratch/tB1\nms=\"$1\"; n=$2; shift 2\nrm -f res_*\nfor cfg in \"$@\"; do m=${cfg%%:*}; t=${cfg##*:}\n  for seed in 1 2 3; do MODE=$m TA"
+     "args": "{\"path\": \"/home/HOMEUSER/.hermes/cache/scratch/tB1/batch.sh\", \"content\": \"#!/bin/bash\n# usage: batch.sh \"ms\" ngames cfg...   (cfg = MODE:TAU)\ncd /home/HOMEUSER/.hermes/cache/scratch/tB1\nms=\"$1\"; n=$2; shift 2\nrm -f res_*\nfor cfg in \"$@\"; do m=${cfg%%:*}; t=${cfg##*:}\n  for seed in 1 2 3; do MODE=$m "
     },
     {
      "t": "2026-12-28T03:45:15-08:00",
@@ -439,5 +439,194 @@
   "sets": "Q",
   "condition": "A",
   "resumed": true
+ },
+ "tA1": {
+  "tools": {
+   "terminal": 169
+  },
+  "n_tool_calls": 169,
+  "terminal_calls_with_2plus_shots": 0,
+  "assistant_turns_with_2plus_shot_calls": 2,
+  "findings": {},
+  "player": "tA1",
+  "sets": "T",
+  "condition": "A",
+  "resumed": false
+ },
+ "tA2": {
+  "tools": {
+   "terminal": 164
+  },
+  "n_tool_calls": 164,
+  "terminal_calls_with_2plus_shots": 0,
+  "assistant_turns_with_2plus_shot_calls": 5,
+  "findings": {},
+  "player": "tA2",
+  "sets": "T",
+  "condition": "A",
+  "resumed": false
+ },
+ "tA3": {
+  "tools": {
+   "terminal": 132
+  },
+  "n_tool_calls": 132,
+  "terminal_calls_with_2plus_shots": 0,
+  "assistant_turns_with_2plus_shot_calls": 1,
+  "findings": {},
+  "player": "tA3",
+  "sets": "T",
+  "condition": "A",
+  "resumed": false
+ },
+ "tA4": {
+  "tools": {
+   "terminal": 139
+  },
+  "n_tool_calls": 139,
+  "terminal_calls_with_2plus_shots": 0,
+  "assistant_turns_with_2plus_shot_calls": 1,
+  "findings": {},
+  "player": "tA4",
+  "sets": "T",
+  "condition": "A",
+  "resumed": false
+ },
+ "pA1": {
+  "tools": {
+   "terminal": 192
+  },
+  "n_tool_calls": 192,
+  "terminal_calls_with_2plus_shots": 0,
+  "assistant_turns_with_2plus_shot_calls": 1,
+  "findings": {},
+  "player": "pA1",
+  "sets": "P",
+  "condition": "A",
+  "resumed": false
+ },
+ "pA2": {
+  "tools": {
+   "terminal": 175
+  },
+  "n_tool_calls": 175,
+  "terminal_calls_with_2plus_shots": 0,
+  "assistant_turns_with_2plus_shot_calls": 1,
+  "findings": {},
+  "player": "pA2",
+  "sets": "P",
+  "condition": "A",
+  "resumed": false
+ },
+ "pA3": {
+  "tools": {
+   "terminal": 168
+  },
+  "n_tool_calls": 168,
+  "terminal_calls_with_2plus_shots": 0,
+  "assistant_turns_with_2plus_shot_calls": 0,
+  "findings": {},
+  "player": "pA3",
+  "sets": "P",
+  "condition": "A",
+  "resumed": false
+ },
+ "pA4": {
+  "tools": {
+   "terminal": 162
+  },
+  "n_tool_calls": 162,
+  "terminal_calls_with_2plus_shots": 0,
+  "assistant_turns_with_2plus_shot_calls": 1,
+  "findings": {},
+  "player": "pA4",
+  "sets": "P",
+  "condition": "A",
+  "resumed": false
+ },
+ "pB1": {
+  "tools": {
+   "terminal": 26,
+   "write_file": 5,
+   "tool_call": 3
+  },
+  "n_tool_calls": 34,
+  "terminal_calls_with_2plus_shots": 0,
+  "assistant_turns_with_2plus_shot_calls": 0,
+  "findings": {
+   "non_shell_tool": [
+    {
+     "t": "2026-12-28T05:16:12-08:00",
+     "tool": "write_file",
+     "args": "{\"path\": \"/home/HOMEUSER/.hermes/cache/scratch/pB1/enum.c\", \"content\": \"// exact posterior enumerator for 8x8 battleship with 4 colored ships\n#include <stdint.h>\n#include <string.h>\n#include <stdlib.h>\ntypedef uint64_t u64;\n#define NP 352\nstatic u64 PM[NP]; static int PL[NP], PH[NP];\nstatic int init"
+    },
+    {
+     "t": "2026-12-28T05:16:30-08:00",
+     "tool": "write_file",
+     "args": "{\"content\": \"import ctypes, os, random, math, json, sys\nD = os.path.dirname(os.path.abspath(__file__))\nlib = ctypes.CDLL(os.path.join(D, 'enum.so'))\nNP = 352\nu64 = ctypes.c_uint64\nlib.enumerate.restype = ctypes.c_double\nCOLORS = ['red', 'green', 'purple', 'orange']\nPMa = (u64 * NP)(); PLa = (ctypes."
+    },
+    {
+     "t": "2026-12-28T05:17:07-08:00",
+     "tool": "write_file",
+     "args": "{\"content\": \"from core import *\n\ndef choose_question(st, policy):\n    cands = cand_questions(st)\n    look = policy.get('metric') == 'look' or policy.get('tiebreak', True)\n    res = eval_cands(st, cands, look)\n    best = None\n    for x, (q, v) in zip(cands, res):\n        ay = 0.925 * q + 0.075 * (1 -"
+    },
+    {
+     "t": "2026-12-28T05:17:07-08:00",
+     "tool": "write_file",
+     "args": "{\"content\": \"import sys, random, json\nfrom core import *\nfrom agent import play\n\ndef gen_board(lens, rng):\n    while True:\n        used = 0; ships = []\n        ls = lens[:]; rng.shuffle(ls)\n        ok = True\n        for L in ls:\n            cands = [p for p in range(NP) if PL[p] == L and not (PM[p] "
+    },
+    {
+     "t": "2026-12-28T05:21:26-08:00",
+     "tool": "tool_call",
+     "args": "{\"calls\": [{\"name\": \"process_manage\", \"arguments\": {\"action\": \"poll\", \"session_id\": \"proc_c142d28c1a14\"}}]}"
+    },
+    {
+     "t": "2026-12-28T05:25:05-08:00",
+     "tool": "write_file",
+     "args": "{\"content\": \"import sys, json, urllib.request, os\nfrom core import *\nfrom agent import play\n\nBASE = 'http://127.0.0.1:8790'\nPID = 'pB1'\nD = os.path.dirname(os.path.abspath(__file__))\n\ndef post(path, body):\n    req = urllib.request.Request(BASE + path, data=json.dumps(body).encode(), headers={'Conten"
+    },
+    {
+     "t": "2026-12-28T06:07:24-08:00",
+     "tool": "tool_call",
+     "args": "{\"calls\": [{\"arguments\": {\"action\": \"wait\", \"session_id\": \"proc_8a3fd0c8f627\", \"timeout\": 1800}, \"name\": \"process_manage\"}]}"
+    },
+    {
+     "t": "2026-12-28T06:17:10-08:00",
+     "tool": "tool_call",
+     "args": "{\"calls\": [{\"arguments\": {\"action\": \"poll\", \"session_id\": \"proc_8a3fd0c8f627\"}, \"name\": \"process_manage\"}]}"
+    }
+   ],
+   "file_inspection_verb": [
+    {
+     "t": "2026-12-28T05:17:14-08:00",
+     "verb": "cat",
+     "snippet": "{\"command\": \"cd /home/HOMEUSER/.hermes/cache/scratch/pB1 && cat > runb.sh <<'EOF'\n#!/bin/bash\n# usage: runb.sh name policyjson nseeds\nname=$1; pol=$2; n=$3\nseq 0 $((n-1)) | xargs -P 16 -I{} python3 sim.py {} \"$pol\" > res_$name.jsonl\nEOF\nchmod +x"
+    },
+    {
+     "t": "2026-12-28T05:17:19-08:00",
+     "verb": "cat",
+     "snippet": "{\"command\": \"cd /home/HOMEUSER/.hermes/cache/scratch/pB1 && cat > runb.sh <<'EOF'\n#!/bin/bash\nname=$1; pol=$2; n=$3\nseq 0 $((n-1)) | xargs -P 16 -I{} python3 sim.py {} \"$pol\" > res_$name.jsonl\nEOF\nchmod +x runb.sh; ./runb.sh A '{\"pmax\":0}' 48; ."
+    },
+    {
+     "t": "2026-12-28T05:17:23-08:00",
+     "verb": "cat",
+     "snippet": "nd\": \"sleep 240; cd /home/HOMEUSER/.hermes/cache/scratch/pB1; wc -l res_*.jsonl; cat runlog.txt 2>/dev/null | tail -3\", \"timeout\": 300}"
+    },
+    {
+     "t": "2026-12-28T05:25:16-08:00",
+     "verb": "cat",
+     "snippet": "nd\": \"sleep 280; cd /home/HOMEUSER/.hermes/cache/scratch/pB1; wc -l res_*.jsonl; cat > summ.py <<'EOF'\nimport json,sys,glob\nfor f in sorted(glob.glob('res_*.jsonl')):\n    R=[json.loads(l) for l in open(f) if l.strip()]\n    if not R: continue\n    d={r['seed']:r for r in R}\n    print(f, len(R), 'avg shots %.2f'%(sum(r['shots'] for r in R)/len(R)), 'avgq %.1f'%(sum(r['q'] for r in R)/len(R)), 'wins',sum(r['win'] for r in R))\nEOF\npython3 summ.py\", \"timeout\": 320}"
+    },
+    {
+     "t": "2026-12-28T05:41:09-08:00",
+     "verb": "cat",
+     "snippet": "{\"background\": true, \"command\": \"cd /home/HOMEUSER/.hermes/cache/scratch/pB1 && cat > runc.sh <<'EOF'\n#!/bin/bash\nname=$1; pol=$2; a=$3; b=$4\nseq $a $b | xargs -P 16 -I{} python3 sim.py {} \"$pol\" >> res_$name.jsonl\nEOF\nchmod +x runc.sh; sleep 30; ./runc.sh F '{\"met"
+    }
+   ]
+  },
+  "player": "pB1",
+  "sets": "P",
+  "condition": "B",
+  "resumed": false
  }
 }

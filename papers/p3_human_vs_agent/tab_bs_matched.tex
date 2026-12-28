@@ -2,20 +2,23 @@
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llcccccc}
+\begin{tabular}{llccccc}
 \toprule
-channel & agent & $\Gamma$ agent & $\Gamma$ humans & difference [CI] & ratio [CI] & agent $\Gamma$ $-$ human $\Gsh$ [CI] & mean per board $\log(s/s_{\mathrm{hum}})$ [CI]\\
+channel (agent) & agent & $\Gamma$ agent & $-$ humans with questions [95\% CI] & 90\% CI & within $\pm0.2$ (TOST) & $-$ human shots-only proxy $\Gsh$ [95\% CI]\\
 \midrule
-shots only (N) & AI-A (nA1, nA2) & 0.74 & 0.76 & -0.02 [-0.17, 0.13] & 0.98 [0.79, 1.18] & 0.24 [0.10, 0.40] & 0.00 [-0.16, 0.16]\\
- & AI-B (nB1) & 0.78 & 0.76 & 0.02 [-0.09, 0.14] & 1.03 [0.89, 1.19] & 0.29 [0.20, 0.38] & 0.02 [-0.10, 0.14]\\
-noisy questions (Q) & AI-A (qA1, qA2) & 1.09 & 0.76 & 0.33 [0.12, 0.54] & 1.43 [1.15, 1.75] & 0.59 [0.40, 0.80] & 0.37 [0.14, 0.58]\\
- & AI-B (qB1) & 1.23 & 0.76 & 0.47 [0.25, 0.70] & 1.61 [1.32, 1.96] & 0.73 [0.53, 0.96] & 0.54 [0.31, 0.77]\\
-exact questions (H) & AI-A (a1--a3) & 1.50 & 0.76 & 0.74 [0.61, 0.88] & 1.97 [1.76, 2.21] & 1.00 [0.86, 1.16] & 0.78 [0.64, 0.92]\\
- & AI-B (b1) & 1.69 & 0.76 & 0.93 [0.81, 1.07] & 2.22 [2.02, 2.48] & 1.19 [1.05, 1.36] & 1.00 [0.86, 1.14]\\
- & AI-B (tB1) & 1.40 & 0.76 & 0.64 [0.54, 0.74] & 1.84 [1.67, 2.03] & 0.90 [0.78, 1.03] & 0.66 [0.56, 0.77]\\
-exact questions (T) & AI-B (tB1) & 1.47 & 0.76 & 0.71 [0.63, 0.81] & 1.93 [1.79, 2.11] & 0.97 [0.86, 1.10] & 0.74 [0.65, 0.84]\\
+agent without questions (N) & AI-A (nA1, nA2) & 0.74 & -0.02 [-0.20, 0.17] & [-0.17, 0.14] & yes & 0.24 [0.08, 0.42]\\
+ & AI-B (nB1)$^{\ddagger}$ & 0.78 & 0.02 [-0.14, 0.19] & [-0.12, 0.16] & yes & 0.29 [0.16, 0.42]\\
+noisy questions, independent errors (Q) & AI-A (qA1, qA2) & 1.09 & 0.33 [0.09, 0.57] & [0.13, 0.53] & no & 0.59 [0.38, 0.81]\\
+ & AI-B (qB1)$^{\ddagger}$ & 1.23 & 0.47 [0.22, 0.73] & [0.26, 0.68] & no & 0.73 [0.51, 0.97]\\
+noisy questions, persistent errors (P) & AI-A (pA1--pA4) & 1.08 & 0.32 [0.09, 0.54] & [0.13, 0.51] & no & 0.58 [0.38, 0.79]\\
+ & AI-B (pB1)$^{\ddagger}$ & 1.27 & 0.50 [0.32, 0.70] & [0.35, 0.66] & no & 0.77 [0.59, 0.96]\\
+exact questions (H) & AI-A (a1--a3) & 1.50 & 0.74 [0.57, 0.92] & [0.59, 0.89] & no & 1.00 [0.83, 1.19]\\
+ & AI-B (b1)$^{\ddagger}$ & 1.69 & 0.93 [0.76, 1.12] & [0.79, 1.09] & no & 1.19 [1.03, 1.39]\\
+ & AI-B (tB1)$^{\ddagger}$ & 1.40 & 0.64 [0.48, 0.80] & [0.50, 0.77] & no & 0.90 [0.75, 1.06]\\
+exact questions (T) & AI-A (tA1--tA4) & 1.44 & 0.68 [0.52, 0.84] & [0.54, 0.82] & no & 0.94 [0.80, 1.09]\\
+ & AI-B (tB1)$^{\ddagger}$ & 1.47 & 0.71 [0.56, 0.86] & [0.59, 0.84] & no & 0.97 [0.83, 1.12]\\
 \bottomrule
 \end{tabular}}
-\caption{Humans and the agent on the same 18 boards, both resampled by board ($B=10{,}000$). Humans always had free-text questions to a partner who was right 92.5\% of the time; ``human $\Gsh$'' is their control predicted from shot information alone (0.50 bits per shot), a proxy for shots-only play whose shots were nevertheless steered by answers. Source: \file{exp/p3/battleship/out/ai\_summary.json}.}
+\caption{The agent against the humans on the same 18 boards (humans: $\Gamma=0.76$, free-text questions to a partner who was right 92.5\% of the time; shots-only proxy $\Gsh=0.50$, their control predicted from shot information alone). Differences in bits per shot; two-way bootstrap (captain $\times$ board for the humans, the same board weights for the agent; $B=10{,}000$); no session variance is included (see text). TOST: both one-sided 5\% tests reject a difference of $0.2$ bits per shot. Only the agent's channel changes between rows; the humans always had questions. $^{\ddagger}$Condition B: the games were played by a program that the agent wrote and ran in its session (one session per cell). Source: \file{exp/p3/battleship/out/r2\_analysis.json}.}
 \label{tab:bs-matched}
 \end{table}

@@ -3,5 +3,6 @@ raw/
 # regenerable per-game analysis cache of analyze_ai.py
 battleship/out/ai_cache/
 __pycache__/
-# NOTE: battleship/secrets/ (answer keys of sets H/T/F/N/Q and the set-Q noise salt) is PUBLISHED now that the
-# AI study is complete (reproducibility of every statistic and of the noisy answers). These sets are no longer fresh.
+# NOTE: battleship/secrets/ (answer keys of sets H/T/F/N/Q/P and the noise salts of sets Q and P) is PUBLISHED now
+# that the AI study is complete (reproducibility of every statistic and of the noisy answers). These sets are no
+# longer fresh. The set-P salt (noise_salt_P.txt) was kept out of git until the last P game ended (2026-12-28).

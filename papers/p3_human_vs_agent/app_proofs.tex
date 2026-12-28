@@ -1,0 +1,31 @@
+\section{Proofs of the Inequalities Used}
+\label{app:proofs}
+
+These short proofs make the paper self-contained; \citet{companionP1} gives the general theory. Throughout, $\theta\sim\pi$, a gain function $S(\theta,a)\in[0,1]$, $s_0=\max_a\sum_\theta\pi(\theta)S(\theta,a)$, sums over observations may be replaced by integrals, and a randomized policy is a mixture of deterministic ones, so it suffices to consider deterministic policies $a(\cdot)$.
+
+\begin{lemma}[experience theorem; \citealp{alvim2012gain}]\label{lem:T1}
+For every channel $P$ and policy, $s\le s^*(S,P)\le\Lambda(P)\,s_0$.
+\end{lemma}
+\begin{proof}
+$s=\sum_o\sum_\theta\pi(\theta)P(o\mid\theta)S(\theta,a(o))\le\sum_o\max_a\sum_\theta\pi(\theta)P(o\mid\theta)S(\theta,a)=s^*(S,P)$. For each $o$, $\sum_\theta\pi(\theta)P(o\mid\theta)S(\theta,a)\le\max_\theta P(o\mid\theta)\sum_\theta\pi(\theta)S(\theta,a)\le\max_\theta P(o\mid\theta)\,s_0$ because $S\ge0$; summing over $o$ gives $\Lambda(P)s_0$.
+\end{proof}
+
+\paragraph{Adaptive experiments and the chain rule.} If the experiments are chosen adaptively, the whole history $o_{1:t}$ is one observation of the induced channel $P_\tau(o_{1:t}\mid\theta)=\prod_iP(o_i\mid\theta,o_{<i})$, and Lemma~\ref{lem:T1} applies to it. Since $\max_\theta\prod_iP(o_i\mid\theta,o_{<i})\le\prod_i\max_\theta P(o_i\mid\theta,o_{<i})$, summing the last factor first gives $\Lambda(P_\tau)\le\prod_i\max_{o_{<i}}\Lambda\big(P(\cdot\mid\cdot,o_{<i})\big)$; for deterministic experiments with alphabets $A_i$ this is at most $\prod_i|A_i|$.
+
+\begin{lemma}[certificate lemma]\label{lem:cert}
+Let the action depend on $(o,o')$. (a) If $o\sim P(\cdot\mid\theta)$ and then $o'\sim P'(\cdot\mid\theta,o)$, then $s\le\max_o\Lambda\big(P'(\cdot\mid\cdot,o)\big)\,s^*(S,P)\le\max_o\Lambda\big(P'(\cdot\mid\cdot,o)\big)\,\Lambda(P)\,s_0$, which gives~\eqref{eq:cert-a} and~\eqref{eq:cert-star}. (b) If $o'\sim P'(\cdot\mid\theta)$ and then $o\sim P(\cdot\mid\theta,o')$, then $s\le\max_{o'}\Lambda\big(P(\cdot\mid\cdot,o')\big)\,\Lambda(P')\,s_0$, which gives~\eqref{eq:cert-b}.
+\end{lemma}
+\begin{proof}
+(a) $s=\sum_{o,o'}\sum_\theta\pi(\theta)P(o\mid\theta)P'(o'\mid\theta,o)S(\theta,a(o,o'))\le\sum_o\sum_{o'}\max_\theta P'(o'\mid\theta,o)\max_a\sum_\theta\pi(\theta)P(o\mid\theta)S(\theta,a)$, using $S\ge0$ as in Lemma~\ref{lem:T1}. The inner sum over $o'$ is $\Lambda(P'(\cdot\mid\cdot,o))$; bounding it by its maximum over $o$ leaves $\sum_o\max_a\sum_\theta\pi(\theta)P(o\mid\theta)S(\theta,a)=s^*(S,P)\le\Lambda(P)s_0$. (b) In the same way, $s\le\sum_{o'}\sum_o\max_\theta P(o\mid\theta,o')\max_a\sum_\theta\pi(\theta)P'(o'\mid\theta)S(\theta,a)\le\max_{o'}\Lambda\big(P(\cdot\mid\cdot,o')\big)\sum_{o'}\max_\theta P'(o'\mid\theta)\,s_0$. If the outside input changes which experiments are run, $P(\cdot\mid\cdot,o')$ is the channel of the strategy chosen after $o'$, and any bound on $\Lambda$ that holds for all strategies (for example the chain-rule product) can replace the maximum.
+\end{proof}
+
+\paragraph{Statistical form.} If items are drawn i.i.d.\ from $\pi$, $s$ is the success probability of one item, and $p_{\mathrm{lo}}$ is a one-sided $(1-\delta)$ lower confidence bound for $s$, then on the event $s\ge p_{\mathrm{lo}}$, which has probability at least $1-\delta$, Lemma~\ref{lem:cert} gives $R(P')\ge\log(p_{\mathrm{lo}}/s_0)-\log\Lambda$. The distribution-free bound of Appendix~\ref{app:wordle-forensics} uses only $\E X\ge c\Pr[X>c]$ for a nonnegative random variable $X$ (Markov's inequality) with simultaneous Clopper--Pearson bounds on $\Pr[X>c]$. If items share state (as in the sequential memorization probe), the i.i.d.\ assumption fails and a martingale confidence sequence is needed instead.
+
+\begin{lemma}[identification under a uniform prior]\label{lem:ident}
+Let $\pi$ be uniform on $M$ worlds and $S(\theta,a)=\ind{a=\theta}$ (guesses outside the support have gain 0). Then $s_0=1/M$ and $s^*(S,P)=\Lambda(P)/M$ for every channel $P$, so $\Gamma^*(S,P)=R(P)$. A policy that always guesses a world $\theta$ with $P(o\mid\theta)=\max_{\theta'}P(o\mid\theta')$ attains it; for a deterministic channel, any guess consistent with $o$ does.
+\end{lemma}
+\begin{proof}
+$s^*=\sum_o\max_a\frac1M P(o\mid a)=\frac1M\sum_o\max_\theta P(o\mid\theta)=\Lambda(P)/M$, and the maximizing guess is a most likely world given $o$. For a deterministic channel every world consistent with $o$ has $P(o\mid\theta)=1$.
+\end{proof}
+
+\paragraph{Padding convention (Wordle).} ``Solved within $k$ guesses'' is turned into a single terminal action after $k-1$ rounds of feedback by letting a player that has already solved keep submitting the answer: its $k$-th guess is correct exactly when the game was solved within $k$. Guesses that are allowed words but not possible answers have gain 0 as terminal actions. With this convention Lemma~\ref{lem:ident} applies to the guess after $t$ rounds of feedback; at $t=1$ the best first guess separates the 2315 answers into at most 150 classes, so $s_2\le150/2315$ and $\Gamma^*_1=\log150$.

@@ -6,8 +6,10 @@ used 40 answers of 2022. For each answer we take the NYT WordleBot daily counts 
   s_k  = P(solved within k guesses), Gamma_{k-1} = log2(s_k / s0) with s0 = 1/2315,
   mean guesses with a failure counted as 7 (humans; the LLM solved every game).
 Humans are a day-mean over the 40 words (every word weight 1). The LLM is pooled over games; the CI for the
-LLM-minus-human difference in mean guesses resamples LLM instances (games are clustered in instances) and, inside,
-words (the human value is per word). Post-launch days (>= 2022-04-07, puzzle 292) are also reported separately:
+LLM-minus-human difference in mean guesses resamples LLM instances only (games are clustered in instances; each
+resampled instance keeps all its games/words, and the human value per word is treated as fixed, so the CI is
+conditional on these 40 words). A two-stage bootstrap that also resamples words within instances, the normal/hard
+split and solvers under both priors are in r2_wordle.py. Post-launch days (>= 2022-04-07, puzzle 292) are also reported separately:
 before WordleBot's launch the daily counts come from later archive play (~1,100 plays/day).
 Output: exp/p3/wordle/out/same_words.json, same_words.md. Deterministic (seed 2027).
 """

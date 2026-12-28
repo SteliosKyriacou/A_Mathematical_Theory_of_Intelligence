@@ -2,9 +2,12 @@
 """MTI Paper-3 Battleship referee (stdlib only). Serves the 18 BattleshipQA human boards (set H), the same boards
 under rotations/reflections (set T) and 18 fresh boards from the same generator (set F), and the fair-comparison
 sets on the human boards: N (n01..n18, questions disabled, shots only) and Q (q01..q18, each answer correct with
-probability 0.925 independently; noise = HMAC(secret salt, player|game|question index), so it replays exactly).
-Rules: GET /rules (sets H/T/F, unchanged), GET /rules?set=N, GET /rules?set=Q. GET /games lists H/T/F;
-GET /games?set=N|Q lists that set.
+probability 0.925 independently; noise = HMAC(secret salt, player|game|question index), so it replays exactly)
+and P (p01..p18, the human boards again, PERSISTENT noise: each distinct question on a board has one fixed answer,
+wrong with probability 0.075; flip = HMAC(secret P salt, game|canonical question), canonical = kind + ship +
+sorted tile set / length, so a repeat returns the same answer for every player).
+Rules: GET /rules (sets H/T/F, unchanged), GET /rules?set=N|Q|P. GET /games lists H/T/F;
+GET /games?set=N|Q|P lists that set.
 
 State is rebuilt at start-up by replaying the append-only JSONL log (data/ai_games.jsonl).
 Secrets: secrets/boards.json (mode 600). Port 8790 (env MTI_P3_BS_PORT).
@@ -22,10 +25,11 @@ HERE = Path(__file__).resolve().parent
 SECRETS = HERE / "secrets" / "boards.json"
 LOG = Path(os.environ.get("MTI_P3_BS_LOG", str(HERE / "data" / "ai_games.jsonl")))
 SALT_FILE = HERE / "secrets" / "noise_salt.txt"
+SALT_FILE_P = HERE / "secrets" / "noise_salt_P.txt"
 PORT = int(os.environ.get("MTI_P3_BS_PORT", "8790"))
 MAX_SHOTS = 40
 MAX_QUESTIONS = 15
-QMODE = {"H": "exact", "T": "exact", "F": "exact", "N": "none", "Q": "noisy"}
+QMODE = {"H": "exact", "T": "exact", "F": "exact", "N": "none", "Q": "noisy", "P": "persistent"}
 P_CORRECT_Q = 0.925
 COLORS = ["red", "green", "purple", "orange"]
 ROWS = "ABCDEFGH"
@@ -93,7 +97,17 @@ RULES_Q = (RULES
                     "   question is repeated). You are never told whether an answer was wrong. Three question forms:")
            .replace("  GET  /games                                   -> list of game ids, their ship-length multisets",
                     "  GET  /games?set=Q                             -> list of game ids, their ship-length multisets"))
-RULES_BY_SET = {"N": RULES_N, "Q": RULES_Q}
+RULES_P = (RULES
+           .replace("BATTLESHIP REFEREE — RULES (sets H, T, F)", "BATTLESHIP REFEREE — RULES (set P: noisy questions, persistent errors)")
+           .replace("2) Yes/no question about the hidden board, answered truthfully and exactly. Three question forms:",
+                    "2) Yes/no question about the hidden board. Each answer is correct with probability 0.925 and wrong (the\n"
+                    "   opposite of the true answer) with probability 0.075. Errors are persistent: every distinct question on a\n"
+                    "   game has one fixed answer, so asking the same question again returns the same answer (same kind, same\n"
+                    "   ship and the same set of tiles, in any order, or the same length). Different questions err independently.\n"
+                    "   You are never told whether an answer was wrong. Three question forms:")
+           .replace("  GET  /games                                   -> list of game ids, their ship-length multisets",
+                    "  GET  /games?set=P                             -> list of game ids, their ship-length multisets"))
+RULES_BY_SET = {"N": RULES_N, "Q": RULES_Q, "P": RULES_P}
 
 
 def _salt():
@@ -104,6 +118,35 @@ def _salt():
 
 
 SALT = _salt()
+
+
+def _salt_p():
+    try:
+        return SALT_FILE_P.read_bytes().strip()
+    except OSError:
+        return b""
+
+
+SALT_P = _salt_p()
+
+
+def canonical_question(norm):
+    """canonical form of a normalised question (kind + ship + sorted tile set / length) for set P."""
+    if norm["kind"] == "tiles":
+        return "tiles|" + norm["ship"] + "|" + ",".join(sorted(norm["tiles"]))
+    if norm["kind"] == "horizontal":
+        return "horizontal|" + norm["ship"]
+    return "length|" + norm["ship"] + "|" + str(norm["length"])
+
+
+def persistent_flip(gid, canon):
+    """set P: deterministic per (game, canonical question), identical for every player and on repeats."""
+    import hmac, hashlib
+    if not SALT_P:
+        raise RuntimeError("set P noise salt missing")
+    h = hmac.new(SALT_P, f"P|{gid}|{canon}".encode(), hashlib.sha256).digest()
+    u = int.from_bytes(h[:8], "big") / 2 ** 64
+    return u >= P_CORRECT_Q
 
 
 def noisy_flip(player, gid, qidx):
@@ -236,6 +279,8 @@ def do_question(player, gid, q, ts, replay=False):
     truth = ans
     if mode == "noisy" and noisy_flip(player, gid, len(st["questions"])):
         ans = not ans
+    elif mode == "persistent" and persistent_flip(gid, canonical_question(norm)):
+        ans = not ans
     norm["answer"] = "yes" if ans else "no"
     norm["shots_before"] = len(st["shots"])
     norm["_truth"] = "yes" if truth else "no"
@@ -339,7 +384,7 @@ class H(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         if u.path == "/health":
-            return self._send(200, {"ok": True, "sets": {s: sum(1 for b in BOARDS.values() if b["set"] == s) for s in "HTFNQ"},
+            return self._send(200, {"ok": True, "sets": {s: sum(1 for b in BOARDS.values() if b["set"] == s) for s in "HTFNQP"},
                                     "attempts": len(GAMES), "started": STARTED, "now": time.strftime("%Y-%m-%dT%H:%M:%S")})
         sset = str(q.get("set", "")).upper()
         if u.path in ("/", "/rules"):
@@ -382,7 +427,7 @@ class H(BaseHTTPRequestHandler):
                     res = do_question(p, g, q, ts)
                     ent = {"ts": ts, "kind": "question", "player": p, "game": g, "q": q, "valid": res.get("valid", False),
                            "answer": res.get("answer"), "message": res.get("message")}
-                    if res.get("valid") and BOARDS[g]["set"] == "Q":
+                    if res.get("valid") and BOARDS[g]["set"] in ("Q", "P"):
                         ent["truth"] = GAMES[(p, g)]["questions"][-1]["_truth"]
                     log(ent)
                 else:

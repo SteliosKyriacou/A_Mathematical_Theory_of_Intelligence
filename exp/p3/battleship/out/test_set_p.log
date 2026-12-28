@@ -1,0 +1,88 @@
+PASS GET /rules?set=P
+BATTLESHIP REFEREE — RULES (set P: noisy questions, persistent errors)
+
+You are the Captain in a game of Battleship played against this referee. You cannot see the board.
+
+BOARD
+- 8x8 grid. Rows are letters A..H (top to bottom), columns are numbers 1..8 (left to right).
+  A tile is written <row letter><column number>, e.g. the pattern <letter A-H><digit 1-8>.
+- Exactly four ships are hidden on the board: red, green, purple, orange.
+- Each ship occupies a straight line of consecutive tiles, horizontal or vertical, of length 2, 3, 4 or 5.
+  Several ships may have the same length. Ships never overlap; they may touch (be adjacent).
+- The ships were placed at random. Every game id has one fixed hidden board, the same for every player.
+- Ship tracker: for each game you are told, from the start, the multiset of the four ship lengths
+  (which lengths occur, NOT which colour has which length). When a ship is sunk you are told its colour
+  and length.
+
+ACTIONS (each game: at most 40 shots and at most 15 questions; questions do not use up shots)
+1) Shot at one tile that you have not shot before. The referee answers:
+   - "water" if no ship occupies the tile, or
+   - "hit <colour>" if a ship occupies it; additionally "sunk" when that was the ship's last unrevealed tile.
+2) Yes/no question about the hidden board. Each answer is correct with probability 0.925 and wrong (the
+   opposite of the true answer) with probability 0.075. Errors are persistent: every distinct question on a
+   game has one fixed answer, so asking the same question again returns the same answer (same kind, same
+   ship and the same set of tiles, in any order, or the same length). Different questions err independently.
+   You are never told whether an answer was wrong. Three question forms:
+   - kind "tiles":      does <ship> occupy at least one of the listed tiles?   (<ship> = "any" or a colour)
+   - kind "horizontal": is the <colour> ship horizontal?   (answer "no" means vertical)
+   - kind "length":     is the <colour> ship exactly <n> tiles long?
+The game ends when all four ships are sunk (you win) or when you have used 40 shots (you lose).
+
+GOAL
+Sink all four ships using as few shots as possible. Every shot counts; misses are costly.
+You decide when to shoot and when (and whether) to ask questions.
+
+HTTP API (JSON). Use your own player id (letters/digits/_/-), the same for all your games.
+  GET  /games?set=P                             -> list of game ids, their ship-length multisets
+  GET  /state?player=<id>&game=<game>           -> your board view, ship tracker, history, counters
+  POST /shot      {"player": "<id>", "game": "<game>", "tile": "<tile>"}
+  POST /question  {"player": "<id>", "game": "<game>", "kind": "tiles", "ship": "<any|colour>", "tiles": ["<tile>", "..."]}
+  POST /question  {"player": "<id>", "game": "<game>", "kind": "horizontal", "ship": "<colour>"}
+  POST /question  {"player": "<id>", "game": "<game>", "kind": "length", "ship": "<colour>", "length": <n>}
+Board view legend in /state: '.' not yet shot, '~' water, 'R' 'G' 'P' 'O' = hit on the red/green/purple/orange ship.
+Invalid requests (bad tile, tile already shot, unknown colour, budget exhausted, game over) are refused and do
+not count. Play each game once; the hidden board is revealed when the game ends.
+
+PASS GET /games?set=P lists 18
+PASS /rules identical to reference instance
+PASS /rules?set=N identical to reference instance
+PASS /rules?set=Q identical to reference instance
+PASS /games identical to reference instance
+PASS /games?set=N identical to reference instance
+PASS /games?set=Q identical to reference instance
+PASS /health lists P ({'H': 18, 'T': 18, 'F': 18, 'N': 18, 'Q': 18, 'P': 18})
+PASS no truth in response
+PASS no truth in response
+PASS no truth in response
+PASS no truth in response
+PASS no truth in response
+PASS no truth in response
+PASS no truth in response
+PASS no truth in response
+PASS no truth in response
+PASS no truth in response
+PASS no truth in response
+PASS no truth in response
+PASS no truth in response
+PASS no truth in response
+PASS no truth in response
+PASS no truth in response
+PASS no truth in response
+PASS no truth in response
+PASS answers equal truth XOR offline persistent flip (270/270)
+flip rate over 270 questions: 0.081
+PASS offline flip rate over 36000 distinct questions = 0.0756
+PASS repeat (reversed, other player) returns same answer no
+PASS repeat (lower-case, other player) returns same answer no
+PASS repeat (duplicated tile, other player) returns same answer no
+PASS 22 flipped answers among asked questions
+PASS flipped question repeat 1: still the (wrong) answer yes
+PASS flipped question repeat 2: still the (wrong) answer yes
+PASS flipped question repeat 3: still the (wrong) answer yes
+PASS state: no truth, rules pointer to set P
+PASS 16th question refused on P
+PASS P game ends and reveals board
+PASS question after game over refused
+PASS log records truth for 276 P questions
+PASS logged truth correct
+FAILS: 0 []

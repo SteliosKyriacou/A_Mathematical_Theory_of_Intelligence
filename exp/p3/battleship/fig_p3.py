@@ -1,4 +1,5 @@
-"""Figure for Paper 3: Battleship control per shot (Gamma, bits/shot) by question channel, humans vs AI vs references.
+"""Figure for Paper 3: Battleship control per shot (Gamma, bits/shot) by question channel, humans vs AI vs references
+(sets N, Q, P, H, T, F; B bars are agent-written programs; CIs: humans by captain, others by board).
 Input : out/ai_summary.json (analyze_ai.py).  Output: papers/p3_human_vs_agent/figs/bs_gamma_by_channel.{pdf,png}
 """
 import json
@@ -25,15 +26,16 @@ panels = [
     ("shots only (set N)", [("humans$^\\dagger$", hum_shots, "0.55"),
                             ("AI-A", g("AI-A/N"), "C0"), ("AI-B", g("AI-B/N"), "C1"),
                             ("Bayes-greedy ref.", g("REF-greedy/H"), "0.2")]),
-    ("noisy yes/no questions, 92.5% (set Q)", [("humans", hum, "0.55"),
-                                                ("AI-A", g("AI-A/Q"), "C0"), ("AI-B", g("AI-B/Q"), "C1"),
+    ("noisy yes/no questions, 92.5% (sets Q, P)", [("humans", hum, "0.55"),
+                                                ("AI-A (Q)", g("AI-A/Q"), "C0"), ("AI-B (Q)", g("AI-B/Q"), "C1"),
+                                                ("AI-A (P)", g("AI-A/P"), "C0"), ("AI-B (P)", g("AI-B/P"), "C1"),
                                                 ("noisy-q ref.", g("REF-qa_noisy_info/H"), "0.2")]),
-    ("exact yes/no questions (sets H, T, F)", [("AI-A (H)", g("AI-A/H"), "C0"), ("AI-B (H, b1)", g("AI-B/H"), "C1"),
+    ("exact yes/no questions (sets H, T, F)", [("AI-A (H)", g("AI-A/H"), "C0"), ("AI-A (T)", g("AI-A/T"), "C0"), ("AI-B (H, b1)", g("AI-B/H"), "C1"),
                                                ("AI-B (H, tB1)", g("AI-Bss/H"), "C1"), ("AI-B (T, tB1)", g("AI-Bss/T"), "C1"),
                                                ("AI-B (F, b2)", g("AI-B/F"), "C1"),
                                                ("exact-q ref. (H)", g("REF-qa_exact_info/H"), "0.2")]),
 ]
-fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.1), sharey=True, gridspec_kw={"width_ratios": [4, 4, 6]})
+fig, axes = plt.subplots(1, 3, figsize=(11.5, 3.2), sharey=True, gridspec_kw={"width_ratios": [4, 6, 7]})
 for ax, (title, rows) in zip(axes, panels):
     for i, (lab, (e, lo, hi), col) in enumerate(rows):
         ax.bar(i, e, color=col, alpha=0.85 if col != "0.55" else 0.6, width=0.7)

@@ -32,12 +32,30 @@ SESSIONS = {
     'qA1_r1':    ('20261228_035153_7c72fa', 'qA1', 'Q', 'A', True),   # finished q06, played q07
     'qA1_r2':    ('20261228_035153_456433', 'qA1', 'Q', 'A', True),   # played q08, q09
     'qA2_r':     ('20261228_035153_93628e', 'qA2', 'Q', 'A', True),   # finished q17, played q18
+    # round 2: reasoning-only players on the transformed boards T (contamination test for condition A)
+    'tA1':       ('20261228_043442_36b396', 'tA1', 'T', 'A', False),
+    'tA2':       ('20261228_043442_3ca9a8', 'tA2', 'T', 'A', False),
+    'tA3':       ('20261228_043442_0e5031', 'tA3', 'T', 'A', False),
+    'tA4':       ('20261228_043442_05e686', 'tA4', 'T', 'A', False),
+    # round 2: set P (persistent question noise)
+    'pA1':       ('20261228_051355_6885c8', 'pA1', 'P', 'A', False),
+    'pA2':       ('20261228_051355_a69177', 'pA2', 'P', 'A', False),
+    'pA3':       ('20261228_051355_7a3087', 'pA3', 'P', 'A', False),
+    'pA4':       ('20261228_051355_bf89bd', 'pA4', 'P', 'A', False),
+    'pB1':       ('20261228_051355_dbc6a4', 'pB1', 'P', 'B', False),
 }
+# The author's home directory is replaced by the token <HOME> in every exported file (anonymised supplement);
+# nothing else in the verbatim records is changed apart from API-key redaction.
+HOME = os.path.expanduser('~')
+
+
+def scrub(t):
+    return t.replace(HOME, '<HOME>') if isinstance(t, str) else t
 KEY_RE = re.compile(r'(sk-[A-Za-z0-9_\-]{16,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{20,}|xox[bp]-[A-Za-z0-9\-]{10,})')
 URL = re.compile(r'(?:https?|ftp|file)://([^/\s\'"\\:]*)', re.I)
 ABS = re.compile(r'(?<![\w.:/])(/(?:home|etc|root|var|opt|srv|mnt|tmp|usr/local/share)[^\s\'"\\;|&)<>]*)')
 SYS_OK = ('/usr/', '/bin/', '/dev/null', '/proc/', '/lib')
-SCRATCH = '/home/stelios/.hermes/cache/scratch'
+SCRATCH = '/home/HOMEUSER/.hermes/cache/scratch'   # <HOME> is mapped to /home/HOMEUSER for the scan
 SENSITIVE = re.compile(r'(\.hermes/skills|/repos/|referee\.py|secrets|boards\.json|noise_salt|gabegrand|battleship-qa|'
                        r'research-paper-production|\.hermes/memories|state\.db|github\.com)', re.I)
 VERBS = re.compile(r'(?:^|[;&|(\s])(cat|ls|find|grep|rg|head|tail|less|more|stat|tree|locate|strings)\s+[^|;&]*?(/|~|\.\.)', re.M)
@@ -78,6 +96,8 @@ def export():
                         rec['tool_calls'].append({'name': tc['function']['name'], 'arguments': a})
                 if m['tool_name']:
                     rec['tool_name'] = m['tool_name']
+                rec = {k: (scrub(v) if isinstance(v, str) else [{kk: scrub(vv) for kk, vv in x.items()} for x in v] if isinstance(v, list) else v)
+                       for k, v in rec.items()}
                 f.write(json.dumps(rec, ensure_ascii=False) + '\n')
     for lab in meta:
         p = c.execute('select prompt from system_prompts where hash=?', (meta[lab]['system_prompt_sha256'],)).fetchone()
@@ -95,7 +115,7 @@ def export():
                 g = t.get('goal', '')
                 for lab in meta:
                     if meta[lab]['kickoff_first_line'] == g.splitlines()[0][:200] if g else False:
-                        prompts[lab] = {'goal': g, 'context': t.get('context', ''), 'dispatched': iso(ts)}
+                        prompts[lab] = {'goal': scrub(g), 'context': scrub(t.get('context', '')), 'dispatched': iso(ts)}
     json.dump(prompts, open(os.path.join(HERE, 'prompts.json'), 'w'), indent=1, ensure_ascii=False)
     json.dump({'source': 'Hermes session store (state.db), exported read-only', 'n_sessions': len(meta),
                'n_player_ids': len({v['player'] for v in meta.values()}), 'redactions': red[0], 'sessions': meta},
@@ -112,7 +132,7 @@ def scan(lab, arm):
             multi_msg += 1
         for tc in r.get('tool_calls', []):
             name = tc['name']; tools[name] += 1
-            text = tc['arguments']
+            text = tc['arguments'].replace('<HOME>', '/home/HOMEUSER')
             try:
                 text = json.dumps(json.loads(text), ensure_ascii=False)
                 text = text.encode().decode('unicode_escape', errors='ignore') if '\\' in text else text
@@ -162,6 +182,19 @@ def audit():
             len(f.get('code_execution_in_reasoning_only_arm', [])), r['terminal_calls_with_2plus_shots'],
             r['assistant_turns_with_2plus_shot_calls'],
             len(f.get('state_piped_through_head', []))))
+    L += ['', '## Notes', '',
+          '* Exported copies: the author\'s home directory is replaced by `<HOME>` in every exported file (transcripts,',
+          '  `prompts.json`); nothing else is changed except API-key redaction (none found). The scan maps `<HOME>` back to a',
+          '  placeholder home path, so path findings are unaffected.',
+          '* Condition B sessions (b1, b2, nB1, qB1, tB1, pB1) wrote posterior enumerators in their scratch directories and let a',
+          '  driver program play their games; their file-inspection-verb hits are `cat > file <<EOF` heredocs and `cat`/`grep`/`tail` of their',
+          '  own output files inside the scratch directory.',
+          '* Round 2 (2026-12-28): tA1-tA4 (reasoning only, transformed boards T; contamination test for condition A) and set P',
+          '  (persistent question noise): pA1-pA4 (reasoning only) and pB1 (scratchpad). In P, pA1, pA2 and pA4 each sent two shot',
+          '  requests in one turn once; pA3 remarked in its final answer that wrong answers seemed more frequent than 7.5 %',
+          '  (its realised rate was 7/60 = 11.7 %, exact CI 4.8-22.6 %; all P players: 45/495 = 9.1 %; `battleship/r2_set_p_noise.py`).',
+          '* No session requested any host other than the local referee, used a `file://` URL, touched a path outside its own',
+          '  scratch directory, or mentioned the code directory, referee code, answer keys, noise salts or BattleshipQA sources.']
     open(os.path.join(HERE, 'AUDIT.md'), 'w').write('\n'.join(L) + '\n')
     print('\n'.join(L))
 

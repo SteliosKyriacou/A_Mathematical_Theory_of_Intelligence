@@ -52,7 +52,11 @@ EPS_Q = 0.075
 CONDITION = {"a1": "AI-A", "a2": "AI-A", "a3": "AI-A", "b1": "AI-B", "b2": "AI-B",
              "nA1": "AI-A", "nA2": "AI-A", "nB1": "AI-B",
              "qA1": "AI-A", "qA2": "AI-A", "qB1": "AI-B",
-             "tB1": "AI-Bss"}
+             "tB1": "AI-Bss",
+             # round 2: reasoning-only players on the transformed boards T (same condition A as a1-a3 on H)
+             "tA1": "AI-A", "tA2": "AI-A", "tA3": "AI-A", "tA4": "AI-A",
+             # round 2: set P (persistent question noise), fresh players
+             "pA1": "AI-A", "pA2": "AI-A", "pA3": "AI-A", "pA4": "AI-A", "pB1": "AI-B"}
 CACHE = HERE / "out" / "ai_cache"
 BOOT = 10000
 
@@ -73,6 +77,7 @@ def load_attempts(include_test=False):
         v = S[g]
         cfg = tuple(v["cfg"])
         steps = []
+        seen_q = set()   # set P: persistent noise -> a repeated (canonical) question carries no new information
         for e in evs:
             if e["kind"] == "shot":
                 steps.append(("shot", B.parse_tile(e["tile"])))
@@ -91,6 +96,14 @@ def load_attempts(include_test=False):
                 if v["set"] == "Q":
                     assert e.get("truth") is None or (e["truth"] == "yes") == truth
                     steps.append(("q", (q["kind"], col, arg, ans, EPS_Q)))
+                elif v["set"] == "P":
+                    assert e.get("truth") is None or (e["truth"] == "yes") == truth
+                    ck = (q["kind"], col, arg)
+                    if ck in seen_q:
+                        steps.append(("nlq", None))     # repeat: same answer by construction, no likelihood factor
+                    else:
+                        seen_q.add(ck)
+                        steps.append(("q", (q["kind"], col, arg, ans, EPS_Q)))
                 else:
                     assert truth == ans
                     steps.append(("q", (q["kind"], col, arg, ans)))
@@ -353,11 +366,11 @@ def main():
     chan = {"AI-A/H": "exact_q/H", "AI-B/H": "exact_q/H", "AI-B/F": "exact_q/F", "Human/H(free-text, 92.5%)": "noisy_q/H",
             "AI-Bss/H": "exact_q/H", "AI-Bss/T": "exact_q/H"}
     for k, g in summ["groups"].items():
-        st = "H" if ("/H" in k or "/N" in k or "/Q" in k or "/T" in k) else "F"
+        st = "H" if ("/H" in k or "/N" in k or "/Q" in k or "/T" in k or "/P" in k) else "F"
         cand = chan.get(k)
         if cand is None and "/N" in k:
             cand = f"shots_only/{st}"
-        if cand is None and "/Q" in k:
+        if cand is None and ("/Q" in k or "/P" in k):
             cand = f"noisy_q/{st}"
         if cand is None:
             cand = f"exact_q/{st}"
@@ -374,7 +387,7 @@ def main():
     paired = {}
     for k in groups + ([f"REF-{x}/H" for x in ("greedy", "qa_exact", "qa_exact_info", "qa_noisy", "qa_noisy_info")] if RM is not None else []):
         cond, st = k.split("/")
-        if st not in ("H", "N", "Q", "T"):
+        if st not in ("H", "N", "Q", "T", "P"):
             continue
         src = (RM if cond.startswith("REF-") else M)
         sub = src[(src.condition == cond) & (src.set == st)]
@@ -395,12 +408,14 @@ def main():
     pairs = [("AI-B", "H", "AI-B", "F"), ("AI-B", "H", "AI-A", "H"), ("AI-B", "N", "AI-A", "N"),
              ("AI-B", "Q", "AI-A", "Q"), ("AI-B", "H", "AI-B", "Q"), ("AI-A", "H", "AI-A", "Q"),
              ("AI-B", "Q", "AI-B", "N"), ("AI-A", "Q", "AI-A", "N"), ("AI-Bss", "H", "AI-B", "H"),
-             ("AI-Bss", "T", "AI-B", "F"), ("AI-Bss", "H", "AI-A", "H")]
+             ("AI-Bss", "T", "AI-B", "F"), ("AI-Bss", "H", "AI-A", "H"),
+             ("AI-A", "P", "AI-A", "Q"), ("AI-B", "P", "AI-B", "Q"), ("AI-A", "H", "AI-A", "P"),
+             ("AI-B", "H", "AI-B", "P"), ("AI-B", "P", "AI-A", "P"), ("AI-A", "T", "AI-A", "H")]
     for c1, s1, c2, s2 in pairs:
         if f"{c1}/{s1}" not in summ["groups"] or f"{c2}/{s2}" not in summ["groups"]:
             continue
         _, e1, b1 = _boot(c1, s1, 11); _, e2, b2 = _boot(c2, s2, 12)
-        _cs = {"N": "shots_only/H", "Q": "noisy_q/H", "T": "exact_q/H", "H": "exact_q/H", "F": "exact_q/F"}
+        _cs = {"N": "shots_only/H", "Q": "noisy_q/H", "P": "noisy_q/H", "T": "exact_q/H", "H": "exact_q/H", "F": "exact_q/F"}
         g1 = star.get(_cs[s1]); g2 = star.get(_cs[s2])
         d = {}
         for k in ("Gamma", "luck_full", "Gamma_q", "Gamma_shots", "s"):
@@ -442,14 +457,15 @@ def main():
         for signs in itertools.product((1, -1), repeat=len(d)):
             tot += 1; cnt += abs((np.array(signs) * d).sum()) >= obs_ - 1e-9
         th_test["signflip_p_shots"] = cnt / tot
-        th_test["order_note"] = "alternating t01,h01,t02,h02,...; T games are played before the H game of the same pair"
+        th_test["order_note"] = ("game ids alternate t01,h01,t02,h02,... but H and T ids were permuted independently: the T copy "
+                                 "preceded its H twin for 9 of 18 source boards (counterbalanced, not T-first); see r2_analysis.py")
         summ["same_session_TH_test"] = th_test
     # ---- humans vs AI on the SAME boards: board-cluster bootstrap of pooled Gamma (both groups resampled by board)
     hsum = HM.assign(_n=1).groupby("board")[POOL_COLS].sum()
     pb = {}
     for k in groups:
         cond, st = k.split("/")
-        if st not in ("H", "N", "Q", "T"):
+        if st not in ("H", "N", "Q", "T", "P"):
             continue
         sub = M[(M.condition == cond) & (M.set == st)]
         a_ = sub.assign(_n=1).groupby("source")[POOL_COLS].sum()

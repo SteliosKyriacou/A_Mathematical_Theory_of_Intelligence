@@ -378,7 +378,7 @@
   title        = {{WordleBot} daily summaries and {W}ordle puzzle data},
   howpublished = {Undocumented public JSON endpoints \url{https://www.nytimes.com/svc/wordle/v2/} and \url{https://static01.nyt.com/newsgraphics/2022/wordlebot/}},
   year         = {2026},
-  note         = {Fetched 27 December 2026 for all days from 19 June 2021 to 26 December 2026; raw files pinned by SHA-256 in the repository}
+  note         = {Fetched 27 December 2026 for all days from 19 June 2021 to 26 December 2026; raw files pinned by SHA-256 in the code and data archive}
 }
 
 @misc{kagglewordle,
@@ -860,7 +860,7 @@
 
 @misc{dilger2023wordle,
   author        = {Dilger, James P.},
-  title         = {Wordle: A Microcosm of Life. Luck, Skill, Cheating, Loyalty, and Influence!},
+  title         = {{Wordle}: A Microcosm of Life. {Luck}, Skill, Cheating, Loyalty, and Influence!},
   year          = {2023},
   howpublished  = {arXiv:2309.02110},
   eprint        = {2309.02110},
@@ -876,13 +876,13 @@
   archivePrefix = {arXiv}
 }
 
-@misc{cunanan2023wordle,
-  author        = {Cunanan, Michael and Thielscher, Michael},
-  title         = {On Optimal Strategies for {W}ordle and General Guessing Games},
-  year          = {2023},
-  howpublished  = {arXiv:2305.09111},
-  eprint        = {2305.09111},
-  archivePrefix = {arXiv}
+@inproceedings{cunanan2023wordle,
+  author    = {Cunanan, Michael and Thielscher, Michael},
+  title     = {On Optimal Strategies for {W}ordle and General Guessing Games},
+  booktitle = {Proceedings of the Thirty-Second International Joint Conference on Artificial Intelligence ({IJCAI} 2023)},
+  pages     = {5541--5548},
+  year      = {2023},
+  doi       = {10.24963/ijcai.2023/615}
 }
 
 @inproceedings{lokshtanov2022wordle,
@@ -1168,4 +1168,91 @@
   pages   = {e2218523120},
   year    = {2023},
   doi     = {10.1073/pnas.2218523120}
+}
+
+% ---- added in the round-2 revision of Paper 3 (each verified on the publisher page, arXiv or dblp, 28 December 2026) ----
+@article{najemnik2005optimal,
+  author  = {Najemnik, Jiri and Geisler, Wilson S.},
+  title   = {Optimal Eye Movement Strategies in Visual Search},
+  journal = {Nature},
+  volume  = {434},
+  number  = {7031},
+  pages   = {387--391},
+  year    = {2005},
+  doi     = {10.1038/nature03390}
+}
+@article{nelson2010experience,
+  author  = {Nelson, Jonathan D. and McKenzie, Craig R. M. and Cottrell, Garrison W. and Sejnowski, Terrence J.},
+  title   = {Experience Matters: Information Acquisition Optimizes Probability Gain},
+  journal = {Psychological Science},
+  volume  = {21},
+  number  = {7},
+  pages   = {960--969},
+  year    = {2010},
+  doi     = {10.1177/0956797610372637}
+}
+@article{meder2012information,
+  author  = {Meder, Bj{\"o}rn and Nelson, Jonathan D.},
+  title   = {Information Search with Situation-Specific Reward Functions},
+  journal = {Judgment and Decision Making},
+  volume  = {7},
+  number  = {2},
+  pages   = {119--148},
+  year    = {2012}
+}
+@article{markant2016local,
+  author  = {Markant, Douglas B. and Settles, Burr and Gureckis, Todd M.},
+  title   = {Self-Directed Learning Favors Local, Rather Than Global, Uncertainty},
+  journal = {Cognitive Science},
+  volume  = {40},
+  number  = {1},
+  pages   = {100--120},
+  year    = {2016},
+  doi     = {10.1111/cogs.12220}
+}
+@article{crupi2018generalized,
+  author  = {Crupi, Vincenzo and Nelson, Jonathan D. and Meder, Bj{\"o}rn and Cevolani, Gustavo and Tentori, Katya},
+  title   = {Generalized Information Theory Meets Human Cognition: Introducing a Unified Framework to Model Uncertainty and Information Search},
+  journal = {Cognitive Science},
+  volume  = {42},
+  number  = {5},
+  pages   = {1410--1456},
+  year    = {2018},
+  doi     = {10.1111/cogs.12613}
+}
+@inproceedings{rothe2016asking,
+  author    = {Rothe, Anselm and Lake, Brenden M. and Gureckis, Todd M.},
+  title     = {Asking and Evaluating Natural Language Questions},
+  booktitle = {Proceedings of the 38th Annual Conference of the Cognitive Science Society ({CogSci} 2016)},
+  year      = {2016}
+}
+@inproceedings{grand2024loose,
+  author    = {Grand, Gabriel and Pepe, Valerio and Andreas, Jacob and Tenenbaum, Joshua B.},
+  title     = {Loose {LIPS} Sink Ships: Asking Questions in {B}attleship with Language-Informed Program Sampling},
+  booktitle = {Proceedings of the 46th Annual Conference of the Cognitive Science Society ({CogSci} 2024)},
+  year      = {2024},
+  note      = {arXiv:2402.19471}
+}
+@misc{paglieri2025balrog,
+  author        = {Paglieri, Davide and Cupia{\l}, Bart{\l}omiej and Coward, Samuel and Piterbarg, Ulyana and Wo{\l}czyk, Maciej and Khan, Akbir and Pignatelli, Eduardo and Kuci{\'n}ski, {\L}ukasz and Pinto, Lerrel and Fergus, Rob and Foerster, Jakob Nicolaus and Parker-Holder, Jack and Rockt{\"a}schel, Tim},
+  title         = {{BALROG}: Benchmarking Agentic {LLM} and {VLM} Reasoning on Games},
+  year          = {2024},
+  howpublished  = {arXiv:2411.13543},
+  eprint        = {2411.13543},
+  archivePrefix = {arXiv}
+}
+@misc{xiao2024testers,
+  author        = {Xiao, Chang and Yang, Brenda Z.},
+  title         = {{LLMs} May Not Be Human-Level Players, But They Can Be Testers: Measuring Game Difficulty with {LLM} Agents},
+  year          = {2024},
+  howpublished  = {arXiv:2410.02829},
+  eprint        = {2410.02829},
+  archivePrefix = {arXiv}
+}
+@inproceedings{rikters2024strategic,
+  author    = {Rikters, Mat{\=\i}ss and Reinsone, Sanita},
+  title     = {Strategic Insights in Human and Large Language Model Tactics at Word Guessing Games},
+  booktitle = {Proceedings of the 4th Wordplay: When Language Meets Games Workshop (Wordplay @ {ACL} 2024)},
+  year      = {2024},
+  note      = {arXiv:2409.11112}
 }

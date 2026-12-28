@@ -1,0 +1,124 @@
+{
+ "per_player": {
+  "pA1": {
+   "errors": 7,
+   "questions": 75,
+   "rate": 0.09333333333333334,
+   "ci95": [
+    0.03835390654172753,
+    0.18289352655626814
+   ],
+   "p_two_sided_vs_0.075": 0.5083536204931671,
+   "distinct": 75,
+   "repeats": 0
+  },
+  "pA2": {
+   "errors": 3,
+   "questions": 75,
+   "rate": 0.04,
+   "ci95": [
+    0.008326165666167284,
+    0.11247682176000982
+   ],
+   "p_two_sided_vs_0.075": 0.37628794632331064,
+   "distinct": 75,
+   "repeats": 0
+  },
+  "pA3": {
+   "errors": 7,
+   "questions": 60,
+   "rate": 0.11666666666666667,
+   "ci95": [
+    0.048214841871314335,
+    0.2257161531456925
+   ],
+   "p_two_sided_vs_0.075": 0.2158294327264883,
+   "distinct": 60,
+   "repeats": 0
+  },
+  "pA4": {
+   "errors": 8,
+   "questions": 59,
+   "rate": 0.13559322033898305,
+   "ci95": [
+    0.06040351396081093,
+    0.2498040323358993
+   ],
+   "p_two_sided_vs_0.075": 0.08266288634235823,
+   "distinct": 59,
+   "repeats": 0
+  },
+  "pB1": {
+   "errors": 20,
+   "questions": 226,
+   "rate": 0.08849557522123894,
+   "ci95": [
+    0.05489479824835362,
+    0.13336471394173227
+   ],
+   "p_two_sided_vs_0.075": 0.4469689139561759,
+   "distinct": 226,
+   "repeats": 0
+  }
+ },
+ "nominal": 0.075,
+ "overall_asked": {
+  "errors": 45,
+  "questions": 495,
+  "rate": 0.09090909090909091,
+  "ci95": [
+   0.06708274028479777,
+   0.11975146948296622
+  ],
+  "p_two_sided_vs_0.075": 0.17249439165886685
+ },
+ "reasoning_only_A": {
+  "errors": 25,
+  "questions": 269,
+  "rate": 0.09293680297397769,
+  "ci95": [
+   0.061049314334237235,
+   0.1341336410542448
+  ],
+  "p_two_sided_vs_0.075": 0.2476165014526185
+ },
+ "union_distinct_game_question": {
+  "errors": 45,
+  "questions": 492,
+  "rate": 0.09146341463414634,
+  "ci95": [
+   0.0674966820011351,
+   0.12046990562723404
+  ],
+  "p_two_sided_vs_0.075": 0.17019993269878372
+ },
+ "shared_across_players": 3,
+ "inconsistent_answers_same_key": 0,
+ "salt_population_flip_rate_random_tile_questions": {
+  "n": 200000,
+  "rate": 0.076005
+ },
+ "set_Q_repeats": {
+  "qA1": {
+   "questions": 132,
+   "distinct": 130,
+   "repeats": 2,
+   "errors": 16,
+   "error_rate": 0.12121212121212122
+  },
+  "qA2": {
+   "questions": 135,
+   "distinct": 133,
+   "repeats": 2,
+   "errors": 6,
+   "error_rate": 0.044444444444444446
+  },
+  "qB1": {
+   "questions": 266,
+   "distinct": 265,
+   "repeats": 1,
+   "errors": 22,
+   "error_rate": 0.08270676691729323
+  }
+ }
+}

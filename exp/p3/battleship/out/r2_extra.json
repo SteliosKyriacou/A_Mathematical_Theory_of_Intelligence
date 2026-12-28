@@ -1,0 +1,1109 @@
+{
+ "phase": {
+  "bins": [
+   [
+    1,
+    5
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    11,
+    15
+   ],
+   [
+    16,
+    20
+   ],
+   [
+    21,
+    25
+   ],
+   [
+    26,
+    40
+   ]
+  ],
+  "human_share_of_shots": [
+   0.18155619596541786,
+   0.18155619596541786,
+   0.17896253602305476,
+   0.1654178674351585,
+   0.13429394812680115,
+   0.15821325648414986
+  ],
+  "human_Gamma_by_bin": [
+   0.8131753718282028,
+   0.9211825614465691,
+   0.8612123732079209,
+   0.6656242206962774,
+   0.7888000933042066,
+   0.42299632601368303
+  ],
+  "human_Gamma": 0.7609708798094152,
+  "groups": {
+   "AI-A/H": {
+    "Gamma_pooled": 1.4987861213892777,
+    "Gamma_by_bin": [
+     1.665696609933942,
+     1.5419612415116972,
+     1.3731439816297086,
+     1.2156273437593224,
+     1.8333357872846114,
+     null
+    ],
+    "shots_by_bin": [
+     90,
+     90,
+     80,
+     45,
+     6,
+     0
+    ],
+    "Gamma_human_phase_weighted": {
+     "est": 1.5221379102249606,
+     "lo": 1.4345102716202884,
+     "hi": 1.6186796693404164
+    },
+    "human_shot_share_covered": 0.8417867435158501
+   },
+   "AI-A/N": {
+    "Gamma_pooled": 0.7420312114869828,
+    "Gamma_by_bin": [
+     0.47587205105392494,
+     0.9021368057560228,
+     1.060834551775081,
+     0.6595042477987254,
+     0.4717043334828912,
+     0.746730494086416
+    ],
+    "shots_by_bin": [
+     90,
+     90,
+     90,
+     89,
+     75,
+     99
+    ],
+    "Gamma_human_phase_weighted": {
+     "est": 0.7463149626579282,
+     "lo": 0.6242899536953402,
+     "hi": 0.8820616407233071
+    },
+    "human_shot_share_covered": 1.0
+   },
+   "AI-A/P": {
+    "Gamma_pooled": 1.0770572442752389,
+    "Gamma_by_bin": [
+     1.090581895169133,
+     1.1197282408286495,
+     1.3760352838721375,
+     0.9795488543982905,
+     0.6563639543386844,
+     0.7408362752574904
+    ],
+    "shots_by_bin": [
+     90,
+     90,
+     87,
+     71,
+     48,
+     34
+    ],
+    "Gamma_human_phase_weighted": {
+     "est": 1.0370853517792873,
+     "lo": 0.8969205013915492,
+     "hi": 1.2902018299460702
+    },
+    "human_shot_share_covered": 1.0
+   },
+   "AI-A/Q": {
+    "Gamma_pooled": 1.091112140579317,
+    "Gamma_by_bin": [
+     1.283226973111529,
+     1.333853046181497,
+     1.2037925056171241,
+     0.7765094574051559,
+     0.5226254132769318,
+     0.6242471535231849
+    ],
+    "shots_by_bin": [
+     90,
+     90,
+     90,
+     69,
+     36,
+     48
+    ],
+    "Gamma_human_phase_weighted": {
+     "est": 1.0314818946080486,
+     "lo": 0.8876164670346492,
+     "hi": 1.2484693165811633
+    },
+    "human_shot_share_covered": 1.0
+   },
+   "AI-A/T": {
+    "Gamma_pooled": 1.4364117681684514,
+    "Gamma_by_bin": [
+     1.5633348923042643,
+     1.475872051053925,
+     1.3671525603601695,
+     1.223926787153995,
+     1.543019832655726,
+     null
+    ],
+    "shots_by_bin": [
+     90,
+     90,
+     86,
+     53,
+     8,
+     0
+    ],
+    "Gamma_human_phase_weighted": {
+     "est": 1.4377155019215349,
+     "lo": 1.332101684794915,
+     "hi": 1.6373490493702016
+    },
+    "human_shot_share_covered": 0.8417867435158501
+   },
+   "AI-B/F": {
+    "Gamma_pooled": 1.486581320560431,
+    "Gamma_by_bin": [
+     1.3928109779648594,
+     1.5281628308597457,
+     1.6312822725319664,
+     1.2632364806522975,
+     1.4283357389169034,
+     null
+    ],
+    "shots_by_bin": [
+     90,
+     90,
+     85,
+     37,
+     6,
+     0
+    ],
+    "Gamma_human_phase_weighted": {
+     "est": 1.4549905219572292,
+     "lo": 1.3556249330620405,
+     "hi": 1.5801748073211543
+    },
+    "human_shot_share_covered": 0.8417867435158501
+   },
+   "AI-B/H": {
+    "Gamma_pooled": 1.6921776638497297,
+    "Gamma_by_bin": [
+     1.7237995644975104,
+     1.9021368057560228,
+     1.4249679991961821,
+     1.4197836088130622,
+     null,
+     null
+    ],
+    "shots_by_bin": [
+     90,
+     90,
+     67,
+     20,
+     0,
+     0
+    ],
+    "Gamma_human_phase_weighted": {
+     "est": 1.6268957244969648,
+     "lo": 1.520446555798224,
+     "hi": 1.7700879928475657
+    },
+    "human_shot_share_covered": 0.707492795389049
+   },
+   "AI-B/N": {
+    "Gamma_pooled": 0.7846991624042254,
+    "Gamma_by_bin": [
+     0.6457970524962374,
+     1.1482973930254203,
+     0.6853254166828745,
+     0.533973365714867,
+     0.7750545054472132,
+     0.8422102419014028
+    ],
+    "shots_by_bin": [
+     90,
+     90,
+     90,
+     89,
+     78,
+     87
+    ],
+    "Gamma_human_phase_weighted": {
+     "est": 0.7875501573961523,
+     "lo": 0.6837971888945077,
+     "hi": 0.9097053536033007
+    },
+    "human_shot_share_covered": 1.0
+   },
+   "AI-B/P": {
+    "Gamma_pooled": 1.2659702069279284,
+    "Gamma_by_bin": [
+     1.1197282408286495,
+     1.2307595532173934,
+     1.4442337793910873,
+     1.3930265764175973,
+     1.1026577287039947,
+     0.6371334615002342
+    ],
+    "shots_by_bin": [
+     90,
+     90,
+     84,
+     65,
+     28,
+     15
+    ],
+    "Gamma_human_phase_weighted": {
+     "est": 1.2135902109653889,
+     "lo": 1.0859290538183943,
+     "hi": 1.42185745428825
+    },
+    "human_shot_share_covered": 1.0
+   },
+   "AI-B/Q": {
+    "Gamma_pooled": 1.2265615381857247,
+    "Gamma_by_bin": [
+     1.6853254166828746,
+     1.4066093886168112,
+     1.0085333218333925,
+     0.8514017693206387,
+     0.6552984803012112,
+     0.47493106382883027
+    ],
+    "shots_by_bin": [
+     90,
+     90,
+     83,
+     59,
+     30,
+     26
+    ],
+    "Gamma_human_phase_weighted": {
+     "est": 1.1089686097966032,
+     "lo": 0.957158184901946,
+     "hi": 1.49663048743927
+    },
+    "human_shot_share_covered": 1.0
+   },
+   "AI-Bss/H": {
+    "Gamma_pooled": 1.3965329536561994,
+    "Gamma_by_bin": [
+     1.6457970524962373,
+     1.5419612415116972,
+     1.0138319738041275,
+     1.2815690982865715,
+     1.1971783740632582,
+     null
+    ],
+    "shots_by_bin": [
+     90,
+     90,
+     89,
+     55,
+     10,
+     0
+    ],
+    "Gamma_human_phase_weighted": {
+     "est": 1.3634933522551933,
+     "lo": 1.2760302566250987,
+     "hi": 1.5203459549802512
+    },
+    "human_shot_share_covered": 0.8417867435158501
+   },
+   "AI-Bss/T": {
+    "Gamma_pooled": 1.469819802335227,
+    "Gamma_by_bin": [
+     1.665696609933942,
+     1.3827626466624434,
+     1.4546702203845128,
+     1.2592166223285404,
+     1.3546494912133424,
+     null
+    ],
+    "shots_by_bin": [
+     90,
+     90,
+     88,
+     45,
+     3,
+     0
+    ],
+    "Gamma_human_phase_weighted": {
+     "est": 1.4340027241984932,
+     "lo": 1.2984772251525285,
+     "hi": 1.6885384225630748
+    },
+    "human_shot_share_covered": 0.8417867435158501
+   }
+  }
+ },
+ "parallel": {
+  "n_parallel_shots_identified": 95,
+  "matched_in_log": 95,
+  "groups": {
+   "AI-A/H": {
+    "n_shots": 311,
+    "n_parallel": 35,
+    "Gamma_all": {
+     "est": 1.4987861213892777,
+     "lo": 1.3911677623919512,
+     "hi": 1.6296899979721147
+    },
+    "Gamma_excl_parallel": {
+     "est": 1.444350839023319,
+     "lo": 1.3250611193279722,
+     "hi": 1.5840896999422207
+    },
+    "conv_loss_all": -0.004516631937056669,
+    "conv_loss_excl_parallel": -0.005347542629476546,
+    "residual_all": 0.02947458799305944,
+    "residual_excl_parallel": 0.031933019267752355
+   },
+   "AI-A/N": {
+    "n_shots": 533,
+    "n_parallel": 14,
+    "Gamma_all": {
+     "est": 0.7420312114869828,
+     "lo": 0.617058090153583,
+     "hi": 0.8785931187425726
+    },
+    "Gamma_excl_parallel": {
+     "est": 0.704681309456089,
+     "lo": 0.5844396732722786,
+     "hi": 0.8381845555403039
+    },
+    "conv_loss_all": -0.07404091805271339,
+    "conv_loss_excl_parallel": -0.07710891578445872,
+    "residual_all": -0.03392042618267005,
+    "residual_excl_parallel": -0.031015582551770764
+   },
+   "AI-A/P": {
+    "n_shots": 420,
+    "n_parallel": 3,
+    "Gamma_all": {
+     "est": 1.0770572442752384,
+     "lo": 0.9109815895701618,
+     "hi": 1.2529958304938327
+    },
+    "Gamma_excl_parallel": {
+     "est": 1.0689403605627052,
+     "lo": 0.9026732337370944,
+     "hi": 1.2443454342016016
+    },
+    "conv_loss_all": -0.02917196666629924,
+    "conv_loss_excl_parallel": -0.029539439201360165,
+    "residual_all": -0.07271542731983631,
+    "residual_excl_parallel": -0.07366484670366567
+   },
+   "AI-A/Q": {
+    "n_shots": 423,
+    "n_parallel": 31,
+    "Gamma_all": {
+     "est": 1.0911121405793167,
+     "lo": 0.9033857229824591,
+     "hi": 1.2775562482714242
+    },
+    "Gamma_excl_parallel": {
+     "est": 1.094157309051913,
+     "lo": 0.9194470293028192,
+     "hi": 1.2755455454790996
+    },
+    "conv_loss_all": -0.03987982108241655,
+    "conv_loss_excl_parallel": -0.04311352436145515,
+    "residual_all": -0.05562431151121414,
+    "residual_excl_parallel": -0.04546241480895406
+   },
+   "AI-A/T": {
+    "n_shots": 327,
+    "n_parallel": 12,
+    "Gamma_all": {
+     "est": 1.4364117681684512,
+     "lo": 1.3385400786325459,
+     "hi": 1.5466069925173829
+    },
+    "Gamma_excl_parallel": {
+     "est": 1.4187018416953068,
+     "lo": 1.3136723476793146,
+     "hi": 1.5299520906376076
+    },
+    "conv_loss_all": -0.007360751239704933,
+    "conv_loss_excl_parallel": -0.007752857880392185,
+    "residual_all": -0.02046406929304765,
+    "residual_excl_parallel": -0.023748279299057845
+   }
+  }
+ },
+ "grand_metrics": {
+  "humans": {
+   "games": 126,
+   "win": 0.7063492063492064,
+   "precision_per_game": 0.46800081958011147,
+   "f1_per_game": 0.6117916840401363
+  },
+  "AI-A/H": {
+   "games": 18,
+   "win": 1.0,
+   "precision_per_game": 0.7500754200315604,
+   "f1_per_game": 0.8470896258575,
+   "Gamma_per_game_mean": 1.5469771765521767
+  },
+  "AI-A/N": {
+   "games": 18,
+   "win": 1.0,
+   "precision_per_game": 0.44572106085136554,
+   "f1_per_game": 0.6063444501875401,
+   "Gamma_per_game_mean": 0.7727395312812432
+  },
+  "AI-A/P": {
+   "games": 18,
+   "win": 1.0,
+   "precision_per_game": 0.5803180205890306,
+   "f1_per_game": 0.7197001756672368,
+   "Gamma_per_game_mean": 1.1439468449669432
+  },
+  "AI-A/Q": {
+   "games": 18,
+   "win": 1.0,
+   "precision_per_game": 0.58658340038629,
+   "f1_per_game": 0.7219107075439175,
+   "Gamma_per_game_mean": 1.141501560797529
+  },
+  "AI-A/T": {
+   "games": 18,
+   "win": 1.0,
+   "precision_per_game": 0.7093068163720337,
+   "f1_per_game": 0.8192431791781432,
+   "Gamma_per_game_mean": 1.4638800452094676
+  },
+  "AI-B/F": {
+   "games": 18,
+   "win": 1.0,
+   "precision_per_game": 0.7417463043820338,
+   "f1_per_game": 0.8480873341945943,
+   "Gamma_per_game_mean": 1.5346716152343112
+  },
+  "AI-B/H": {
+   "games": 18,
+   "win": 1.0,
+   "precision_per_game": 0.859675678638527,
+   "f1_per_game": 0.9201511265046255,
+   "Gamma_per_game_mean": 1.7665146847661413
+  },
+  "AI-B/N": {
+   "games": 18,
+   "win": 1.0,
+   "precision_per_game": 0.4543712127823962,
+   "f1_per_game": 0.6126600087286688,
+   "Gamma_per_game_mean": 0.790895318731891
+  },
+  "AI-B/P": {
+   "games": 18,
+   "win": 1.0,
+   "precision_per_game": 0.6496320259226229,
+   "f1_per_game": 0.7729164285295304,
+   "Gamma_per_game_mean": 1.3100678948655313
+  },
+  "AI-B/Q": {
+   "games": 18,
+   "win": 1.0,
+   "precision_per_game": 0.6557688243988554,
+   "f1_per_game": 0.772389799940878,
+   "Gamma_per_game_mean": 1.3076981725517542
+  },
+  "AI-Bss/H": {
+   "games": 18,
+   "win": 1.0,
+   "precision_per_game": 0.6869580610021787,
+   "f1_per_game": 0.8076388979443055,
+   "Gamma_per_game_mean": 1.4312510524584143
+  },
+  "AI-Bss/T": {
+   "games": 18,
+   "win": 1.0,
+   "precision_per_game": 0.7211978221201647,
+   "f1_per_game": 0.832845403534629,
+   "Gamma_per_game_mean": 1.5083718641757775
+  }
+ },
+ "parallel_shot_list": [
+  {
+   "player": "a1",
+   "game": "h01",
+   "tile": "G2",
+   "session": "a1"
+  },
+  {
+   "player": "a1",
+   "game": "h02",
+   "tile": "E6",
+   "session": "a1"
+  },
+  {
+   "player": "a1",
+   "game": "h03",
+   "tile": "E3",
+   "session": "a1"
+  },
+  {
+   "player": "a1",
+   "game": "h03",
+   "tile": "F4",
+   "session": "a1"
+  },
+  {
+   "player": "a1",
+   "game": "h03",
+   "tile": "G4",
+   "session": "a1"
+  },
+  {
+   "player": "a1",
+   "game": "h04",
+   "tile": "C4",
+   "session": "a1"
+  },
+  {
+   "player": "a1",
+   "game": "h04",
+   "tile": "E7",
+   "session": "a1"
+  },
+  {
+   "player": "a1",
+   "game": "h04",
+   "tile": "G7",
+   "session": "a1"
+  },
+  {
+   "player": "a1",
+   "game": "h04",
+   "tile": "A2",
+   "session": "a1"
+  },
+  {
+   "player": "a1",
+   "game": "h04",
+   "tile": "A4",
+   "session": "a1"
+  },
+  {
+   "player": "a1",
+   "game": "h05",
+   "tile": "C2",
+   "session": "a1"
+  },
+  {
+   "player": "a1",
+   "game": "h05",
+   "tile": "A4",
+   "session": "a1"
+  },
+  {
+   "player": "a1",
+   "game": "h05",
+   "tile": "A5",
+   "session": "a1"
+  },
+  {
+   "player": "a2",
+   "game": "h07",
+   "tile": "E4",
+   "session": "a2"
+  },
+  {
+   "player": "a2",
+   "game": "h07",
+   "tile": "C5",
+   "session": "a2"
+  },
+  {
+   "player": "a2",
+   "game": "h07",
+   "tile": "D5",
+   "session": "a2"
+  },
+  {
+   "player": "a2",
+   "game": "h08",
+   "tile": "A5",
+   "session": "a2"
+  },
+  {
+   "player": "a2",
+   "game": "h08",
+   "tile": "A6",
+   "session": "a2"
+  },
+  {
+   "player": "a2",
+   "game": "h10",
+   "tile": "B2",
+   "session": "a2"
+  },
+  {
+   "player": "a2",
+   "game": "h11",
+   "tile": "F1",
+   "session": "a2"
+  },
+  {
+   "player": "a2",
+   "game": "h12",
+   "tile": "D7",
+   "session": "a2"
+  },
+  {
+   "player": "a2",
+   "game": "h12",
+   "tile": "D8",
+   "session": "a2"
+  },
+  {
+   "player": "a3",
+   "game": "h13",
+   "tile": "C4",
+   "session": "a3"
+  },
+  {
+   "player": "a3",
+   "game": "h14",
+   "tile": "F3",
+   "session": "a3"
+  },
+  {
+   "player": "a3",
+   "game": "h14",
+   "tile": "G3",
+   "session": "a3"
+  },
+  {
+   "player": "a3",
+   "game": "h15",
+   "tile": "B4",
+   "session": "a3"
+  },
+  {
+   "player": "a3",
+   "game": "h16",
+   "tile": "H2",
+   "session": "a3"
+  },
+  {
+   "player": "a3",
+   "game": "h17",
+   "tile": "A6",
+   "session": "a3"
+  },
+  {
+   "player": "a3",
+   "game": "h17",
+   "tile": "A7",
+   "session": "a3"
+  },
+  {
+   "player": "a3",
+   "game": "h17",
+   "tile": "A8",
+   "session": "a3"
+  },
+  {
+   "player": "a3",
+   "game": "h18",
+   "tile": "B1",
+   "session": "a3"
+  },
+  {
+   "player": "a3",
+   "game": "h18",
+   "tile": "A1",
+   "session": "a3"
+  },
+  {
+   "player": "a3",
+   "game": "h18",
+   "tile": "H6",
+   "session": "a3"
+  },
+  {
+   "player": "a3",
+   "game": "h18",
+   "tile": "H7",
+   "session": "a3"
+  },
+  {
+   "player": "a3",
+   "game": "h18",
+   "tile": "H8",
+   "session": "a3"
+  },
+  {
+   "player": "nA1",
+   "game": "n01",
+   "tile": "H7",
+   "session": "nA1"
+  },
+  {
+   "player": "nA1",
+   "game": "n01",
+   "tile": "H8",
+   "session": "nA1"
+  },
+  {
+   "player": "nA1",
+   "game": "n03",
+   "tile": "B1",
+   "session": "nA1"
+  },
+  {
+   "player": "nA1",
+   "game": "n04",
+   "tile": "E2",
+   "session": "nA1"
+  },
+  {
+   "player": "nA1",
+   "game": "n06",
+   "tile": "G2",
+   "session": "nA1"
+  },
+  {
+   "player": "nA1",
+   "game": "n06",
+   "tile": "G1",
+   "session": "nA1"
+  },
+  {
+   "player": "nA1",
+   "game": "n07",
+   "tile": "C6",
+   "session": "nA1"
+  },
+  {
+   "player": "nA1",
+   "game": "n08",
+   "tile": "A7",
+   "session": "nA1"
+  },
+  {
+   "player": "nA1",
+   "game": "n09",
+   "tile": "A7",
+   "session": "nA1"
+  },
+  {
+   "player": "nA1",
+   "game": "n09",
+   "tile": "A8",
+   "session": "nA1"
+  },
+  {
+   "player": "nA2",
+   "game": "n11",
+   "tile": "B7",
+   "session": "nA2"
+  },
+  {
+   "player": "nA2",
+   "game": "n12",
+   "tile": "B5",
+   "session": "nA2"
+  },
+  {
+   "player": "nA2",
+   "game": "n15",
+   "tile": "E1",
+   "session": "nA2"
+  },
+  {
+   "player": "qA1",
+   "game": "q03",
+   "tile": "H6",
+   "session": "qA1"
+  },
+  {
+   "player": "qA1",
+   "game": "q04",
+   "tile": "C2",
+   "session": "qA1"
+  },
+  {
+   "player": "qA2",
+   "game": "q11",
+   "tile": "D5",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q11",
+   "tile": "G5",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q11",
+   "tile": "E1",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q11",
+   "tile": "A1",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q11",
+   "tile": "A5",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q11",
+   "tile": "A6",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q12",
+   "tile": "C7",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q12",
+   "tile": "F2",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q12",
+   "tile": "C3",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q12",
+   "tile": "E3",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q12",
+   "tile": "B5",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q12",
+   "tile": "B2",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q12",
+   "tile": "D2",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q12",
+   "tile": "D8",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q12",
+   "tile": "F8",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q13",
+   "tile": "D5",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q13",
+   "tile": "G5",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q13",
+   "tile": "G3",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q13",
+   "tile": "E4",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q14",
+   "tile": "C6",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q14",
+   "tile": "C4",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q14",
+   "tile": "A8",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q15",
+   "tile": "G7",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q15",
+   "tile": "A2",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q15",
+   "tile": "A1",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q16",
+   "tile": "G3",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q16",
+   "tile": "G6",
+   "session": "qA2"
+  },
+  {
+   "player": "qA2",
+   "game": "q16",
+   "tile": "G1",
+   "session": "qA2"
+  },
+  {
+   "player": "nA2",
+   "game": "n18",
+   "tile": "C1",
+   "session": "nA2_r"
+  },
+  {
+   "player": "qA1",
+   "game": "q07",
+   "tile": "A2",
+   "session": "qA1_r1"
+  },
+  {
+   "player": "tA1",
+   "game": "t01",
+   "tile": "D2",
+   "session": "tA1"
+  },
+  {
+   "player": "tA1",
+   "game": "t01",
+   "tile": "B8",
+   "session": "tA1"
+  },
+  {
+   "player": "tA2",
+   "game": "t06",
+   "tile": "D7",
+   "session": "tA2"
+  },
+  {
+   "player": "tA2",
+   "game": "t06",
+   "tile": "G6",
+   "session": "tA2"
+  },
+  {
+   "player": "tA2",
+   "game": "t06",
+   "tile": "G4",
+   "session": "tA2"
+  },
+  {
+   "player": "tA2",
+   "game": "t07",
+   "tile": "H4",
+   "session": "tA2"
+  },
+  {
+   "player": "tA2",
+   "game": "t07",
+   "tile": "D6",
+   "session": "tA2"
+  },
+  {
+   "player": "tA2",
+   "game": "t07",
+   "tile": "D7",
+   "session": "tA2"
+  },
+  {
+   "player": "tA2",
+   "game": "t07",
+   "tile": "D8",
+   "session": "tA2"
+  },
+  {
+   "player": "tA2",
+   "game": "t10",
+   "tile": "G4",
+   "session": "tA2"
+  },
+  {
+   "player": "tA3",
+   "game": "t11",
+   "tile": "B8",
+   "session": "tA3"
+  },
+  {
+   "player": "tA4",
+   "game": "t16",
+   "tile": "C3",
+   "session": "tA4"
+  },
+  {
+   "player": "pA1",
+   "game": "p02",
+   "tile": "G2",
+   "session": "pA1"
+  },
+  {
+   "player": "pA2",
+   "game": "p09",
+   "tile": "A8",
+   "session": "pA2"
+  },
+  {
+   "player": "pA4",
+   "game": "p16",
+   "tile": "G3",
+   "session": "pA4"
+  }
+ ]
+}

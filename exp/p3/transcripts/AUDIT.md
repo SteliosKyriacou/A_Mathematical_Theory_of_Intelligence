@@ -18,3 +18,27 @@
 | qA1_r1 | qA1 | Q | A | yes | 49 | terminal:49 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | qA1_r2 | qA1 | Q | A | yes | 66 | terminal:66 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | qA2_r | qA2 | Q | A | yes | 48 | terminal:48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| tA1 | tA1 | T | A |  | 169 | terminal:169 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| tA2 | tA2 | T | A |  | 164 | terminal:164 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 |
+| tA3 | tA3 | T | A |  | 132 | terminal:132 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| tA4 | tA4 | T | A |  | 139 | terminal:139 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| pA1 | pA1 | P | A |  | 192 | terminal:192 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| pA2 | pA2 | P | A |  | 175 | terminal:175 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| pA3 | pA3 | P | A |  | 168 | terminal:168 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| pA4 | pA4 | P | A |  | 162 | terminal:162 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| pB1 | pB1 | P | B |  | 34 | terminal:26, tool_call:3, write_file:5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
+
+## Notes
+
+* Exported copies: the author's home directory is replaced by `<HOME>` in every exported file (transcripts,
+  `prompts.json`); nothing else is changed except API-key redaction (none found). The scan maps `<HOME>` back to a
+  placeholder home path, so path findings are unaffected.
+* Condition B sessions (b1, b2, nB1, qB1, tB1, pB1) wrote posterior enumerators in their scratch directories and let a
+  driver program play their games; their file-inspection-verb hits are `cat > file <<EOF` heredocs and `cat`/`grep`/`tail` of their
+  own output files inside the scratch directory.
+* Round 2 (2026-12-28): tA1-tA4 (reasoning only, transformed boards T; contamination test for condition A) and set P
+  (persistent question noise): pA1-pA4 (reasoning only) and pB1 (scratchpad). In P, pA1, pA2 and pA4 each sent two shot
+  requests in one turn once; pA3 remarked in its final answer that wrong answers seemed more frequent than 7.5 %
+  (its realised rate was 7/60 = 11.7 %, exact CI 4.8-22.6 %; all P players: 45/495 = 9.1 %; `battleship/r2_set_p_noise.py`).
+* No session requested any host other than the local referee, used a `file://` URL, touched a path outside its own
+  scratch directory, or mentioned the code directory, referee code, answer keys, noise salts or BattleshipQA sources.
