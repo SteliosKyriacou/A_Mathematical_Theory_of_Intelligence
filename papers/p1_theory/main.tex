@@ -53,16 +53,36 @@
 
 \newcommand{\aimark}{\textsuperscript{$\ast$}}
 
+% Companion papers: the bibliography follows the byline rule of the build (main.pdf: human author and Claude
+% agents, as in the companions' own main builds; main_submission.pdf: human author only).
+\ifsubmission
+\newcommand{\citeptwo}{\citep{companionP2}}
+\newcommand{\citepthree}{\citep{companionP3}}
+\newcommand{\citepboth}{\citep{companionP2,companionP3}}
+\else
+\newcommand{\citeptwo}{\citep{companionP2ai}}
+\newcommand{\citepthree}{\citep{companionP3ai}}
+\newcommand{\citepboth}{\citep{companionP2ai,companionP3ai}}
+\fi
+% Pointer to the separate supplementary file (supplement.tex -> supplement.pdf)
+\newcommand{\supp}[1]{Section~S#1 of the supplementary material}
+\newcommand{\repohash}{HASHPLACEHOLDER}
+\newcommand{\repourl}{\url{https://github.com/SteliosKyriacou/A_Mathematical_Theory_of_Intelligence}}
+
 \begin{document}
 
 \title{A Mathematical Theory of Intelligence}
 
+% TODO (pending author decision; not rendered): JMLR requires the corresponding author's e-mail and full
+% postal address on the title page. Insert the e-mail with \email{...} directly after "\name Stylianos Kyriacou"
+% in BOTH author blocks below (e.g. \name Stylianos Kyriacou \email{<address>} \\), and complete the postal
+% address in \addr if a street address is to be given. Until then only "Saisho.ai, Palo Alto, CA, USA" is shown.
 \ifsubmission
 \author{\name Stylianos Kyriacou \\
-       \addr Saisho.ai, Palo Alto, CA, USA}
+       \addr Saisho.ai\\ Palo Alto, CA, USA}
 \else
 \author{\name Stylianos Kyriacou \\
-       \addr Saisho.ai, Palo Alto, CA, USA
+       \addr Saisho.ai\\ Palo Alto, CA, USA
        \AND
        \begin{tabular}{@{}l@{\hspace{1.6em}}l@{\hspace{1.6em}}l@{}}
        \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark\\
@@ -76,12 +96,12 @@
 
 \ifsubmission\else
 \begingroup\renewcommand{\thefootnote}{$\ast$}%
-\footnotetext{AI system (Claude, Anthropic). Listed as an author at the direction of the human author to reflect its contribution; the human author takes responsibility for the work. Contributions are itemized in Table~\ref{tab:contrib}.}%
+\footnotetext{AI system (Claude, Anthropic; model identifier \texttt{claude-opus-5-5}). Listed as an author at the direction of the human author to reflect its contribution; the human author takes responsibility for the work. Contributions are itemized in Table~\ref{tab:contrib}.}%
 \endgroup
 \fi
 
 \begin{abstract}%
-We study one question about a single decision problem: how much can an agent's experience of an unknown world raise its probability of achieving a given goal? A goal is a gain function $S:\Theta\times A\to[0,1]$; control is $\Gamma=\log_2(s/s_0)$, the log-ratio of the agent's success to the best blind success under a reference prior; and the revealable information of the experience channel is $R=\log_2\sum_o\max_\theta P(o\mid\theta)$, known as maximal leakage in quantitative information flow and as the logarithm of the Shtarkov sum in universal coding. The known ``miracle'' bound $\Gamma\le R$, for every prior, goal and policy, says that there is no control without information, but it is attained only for the most favourable goal. Our main result is its fixed-goal counterpart. For a fixed prior and goal, the best success attainable with experience that reveals at most $r$ worst-case bits is the value of an explicit linear program, concave in $2^r$ and computable in polynomial time; the bound $\Gamma\le R$ is attained at every budget if and only if it is attained at a single corner budget; and experiments with at most $2^r$ outcomes are no better than menus of $2^r$ actions, so they can lose a factor $1-(1-2^{-r})^{2^r}$, no more, and the best of them is NP-hard to find. Around these results we restate, with attribution, the known results needed to use the bound as a certified ceiling for evaluating agents (attainable control is multiplicative $g$-leakage) and add small extensions: a variable-length adaptive chain rule, coin-dependent randomization, an open-loop form for action sequences, measurable world spaces and a certificate of outside information. The finite-set statements listed in the paper are machine-checked in Lean~4; the measurable-space extension, a Fano-type bound, the statistical certificate and the complexity and rounding statements have paper proofs. In Wordle every quantity is exactly computable: no agent can solve within two guesses more than $150/2315$ of the time. Because policies are unrestricted, the theory does not price computation; we formulate a goal-relative version of this pricing problem, show by cryptographic examples that computation can cost one bit, a constant fraction of $R$, or any fraction of the attainable control, and leave it open. Empirical studies are reported in companion papers.
+We study one question about a single decision problem: how much can an agent's experience of an unknown world raise its probability of achieving a given goal? A goal is a gain function $S:\Theta\times A\to[0,1]$; control is $\Gamma=\log_2(s/s_0)$, the log-ratio of the agent's success to the best blind success under a reference prior; and the revealable information of the experience channel is $R=\log_2\sum_o\max_\theta P(o\mid\theta)$, known as maximal leakage in quantitative information flow and as the logarithm of the Shtarkov sum in universal coding. The known ``miracle'' bound $\Gamma\le R$, for every prior, goal and policy, says that there is no control without information, but it is attained only for the most favourable goal. Our main result, which builds on the cost--leakage linear program of Wu, Wagner and Suh (2020) and the $k$-location analysis of Cornu\'ejols, Fisher and Nemhauser (1977), is its fixed-goal counterpart. For a fixed prior and goal, the best success attainable with experience that reveals at most $r$ worst-case bits is the value of that linear program and is concave in $2^r$; the attainable control equals $\min(r,\log_2(s_{\mathrm{full}}/s_0))$, the converse capped by full information, at every budget if and only if it does so at the corner budget $r_c=\log_2(s_{\mathrm{full}}/s_0)$; and experiments with at most $2^r$ outcomes are no better than menus of $2^r$ actions, which retain at least a fraction $1-(1-2^{-r})^{2^r}$ of the optimum, a constant that cannot be improved, so the best experiment at a given budget may have to be noisy. Around this result we restate, with attribution, the known results needed to use the bound as a certified ceiling for evaluating agents, with small extensions (variable-length adaptive composition, measurable worlds, a certificate of outside information). Section~\ref{sec:formal} lists exactly which statements are machine-checked in Lean~4: among them the main bounds, the revelation step and the upper bound of the fixed-goal theorem, and the Wordle ceilings; the rest, including the linear-programming form, the corner test and the rounding bound, have paper proofs. In Wordle every quantity is exactly computable: no agent can solve within two guesses more than $150/2315$ of the time. Because policies are unrestricted, the theory does not price computation; we formulate a goal-relative version of this pricing problem, show by cryptographic examples that computation can cost one bit, a constant fraction of $R$, or any prescribed fraction of the attainable control, and leave it open.
 \end{abstract}
 
 \begin{keywords}
@@ -101,14 +121,12 @@ We study one question about a single decision problem: how much can an agent's e
 \input{sec_ethics}
 \input{sec_contrib}
 
-\acks{We thank the independent AI reviewer instances (Claude, Anthropic) who read earlier drafts; one of their reports proposed normalizing control by the attainable control $\Gamma^*$, which led to the efficiency ratios of Section~\ref{sec:measure}, and others pointed us to the prior work on $g$-leakage, the generalized Fano inequality and maximal-leakage mechanism design that we now cite. Their reading is disclosed for transparency and is not peer review. No external funding was received. \emph{Competing interests:} the human author is affiliated with Saisho.ai, which develops AI models for drug-development decision support; no Saisho.ai product is discussed in this paper, and the author declares no other competing interests.}
+\acks{We thank the independent AI reviewer instances (Claude, Anthropic) who read the manuscript; one of their reports proposed normalizing control by the attainable control $\Gamma^*$, which led to the efficiency ratios of Section~\ref{sec:measure}, and others pointed us to prior work on $g$-leakage, the generalized Fano inequality, maximal-leakage mechanism design, information design and the integrality gap of the $k$-location relaxation. No external funding was received. \emph{Competing interests:} the human author is affiliated with Saisho.ai, which develops AI models for drug-development decision support; no Saisho.ai product is discussed in this paper, and the author declares no other competing interests.}
 
 \input{sec_repro}
 
 \appendix
 \input{app_proofs}
-\input{app_lean}
-\input{app_synth}
 
 \vskip 0.2in
 {\footnotesize\bibliography{refs}}

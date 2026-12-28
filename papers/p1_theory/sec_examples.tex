@@ -1,7 +1,7 @@
 \section{Worked Examples}
 \label{sec:examples}
 
-The examples below are exactly computable; every number is traced in \file{papers/p1\_theory/NUMBERS.md} to the script or arithmetic that produces it. Empirical studies with human and AI agents are in the companion papers \citep{companionP2,companionP3}.
+The examples below are exactly computable (the reference-prior example is in Section~\ref{sec:nature-nurture}); every number is traced in \file{papers/p1\_theory/NUMBERS.md} to the script or arithmetic that produces it. Empirical studies with human and AI agents are in the companion papers \citepboth{}.
 
 \subsection{Wordle as an exactly solvable instance}
 \label{sec:wordle}
@@ -11,11 +11,6 @@ In Wordle the player must identify a hidden five-letter word within six guesses;
 \paragraph{Generic and exact ceilings.} By Corollary~\ref{cor:wordle}, every agent, possibly randomized, solves within $k$ guesses with probability at most $\min(1,238^{k-1}/M)$: $1/2315$ for $k=1$ (no information), $238/2315=0.103$ for $k=2$ ($243/2315=0.105$ with the full alphabet), and the generic bound is vacuous from $k=3$, because $238^2>M$. The guess-2 ceiling can be computed exactly. The number $n(g)$ of distinct feedback patterns that a first guess $g$ produces over the 2315 answers is maximized by \texttt{trace}, with $n=150$ (\texttt{slate}: 147, \texttt{crane}: 142, \texttt{soare}: 127). Hence no agent whatsoever solves within two guesses more than $150/2315=6.48\%$ of the time, that is, $\Gamma_1\le\log_2150=7.23$ bits against the generic $7.925$ bits; the ceiling is attained by opening with \texttt{trace} and then guessing any consistent answer (Proposition~\ref{prop:consistent}). Like every bound here, it holds in expectation over a uniformly drawn answer, not day by day.
 
 \paragraph{Acquisition and conversion.} For each agent and round $t$, the revelation factor $\Lambda_t$ of the agent's own channel is its number of distinct $t$-round feedback histories, and $\rho_t=s_{t+1}/(\Lambda_ts_0)$ is its conversion ratio, which for identification under a uniform prior equals $s_{t+1}/s^*$, that is $2^{-(\text{conversion loss})}$ (Section~\ref{sec:measure}); it is not the conversion efficiency $\chi$, a ratio of logarithms (for \texttt{soare} at $t=1$, $\rho_1=0.346$ but $\chi=\log_244/\log_2127=0.781$). Computed over all 2315 answers, an information-greedy solver that opens with \texttt{soare} (5.886 bits of expected feedback entropy) has $\Lambda_1=127$ but solves only 44 answers on the second guess ($s_2=0.0190$, $\rho_1=0.346$), because \texttt{soare} is not a possible answer; it buys revealable information for later rounds, from which it converts almost perfectly ($\rho_t\ge0.94$ for $t\ge2$). An agent that always guesses a uniformly random consistent answer has $\rho_t=1$ exactly, in every seed and round, as Proposition~\ref{prop:consistent} requires, and over these two agents and a blind one, in all seeds and rounds, the number of answers solved within $t+1$ guesses never exceeds $\Lambda_t$. Theorem~\ref{thm:experience} is thus attained in a nontrivial interactive task by the consistent agent (Proposition~\ref{prop:consistent}), and the slack of the other agents is attributable to their choices.
-
-\subsection{The reference prior}
-\label{sec:ex-prior}
-
-Section~\ref{sec:nature-nurture} gave the example: under the hierarchical prior in which the answer list is itself random, knowing the 2315-word list certifies at least $\log_2(12972/2315)=2.49$ worst-case bits, the attainable control it confers on the first guess, although the channel that reveals the list has $R\approx8{,}771$ bits; under the uniform prior on the answer list it is worth 0 bits. Every quantity of the theory, and every conclusion drawn from it, must be reported together with its reference prior.
 
 \subsection{A certificate in worst-case and in Shannon bits}
 \label{sec:ex-certificate}

@@ -1,7 +1,7 @@
 \section{Theorems}
 \label{sec:theorems}
 
-Results marked \emph{known} restate, with attribution, results from quantitative information flow, Bayesian prediction or universal coding; results marked as forms or corollaries are short consequences of them. Proofs not given here are in Appendix~\ref{app:proofs}. Section~\ref{sec:formal} lists exactly which statements are machine-checked, and Table~\ref{tab:leanmap} gives the Lean name of each.
+Results marked \emph{known} restate, with attribution, results from quantitative information flow, Bayesian prediction or universal coding; results marked as forms or corollaries are short consequences of them. Proofs not given here are in Appendix~\ref{app:proofs}. Section~\ref{sec:formal} lists exactly which statements are machine-checked, and \supp{1} gives the Lean name of each.
 
 \subsection{The experience theorem and attainable control}
 
@@ -25,11 +25,12 @@ For a stochastic channel, $1\le\Lambda(P)\le\min(|O|,|\Theta|)$, so $\Gamma\le\l
 
 The theorem holds uniformly over goals: whatever the agent wants, its multiplicative advantage over blind action is bounded by one number that depends only on the channel. Information is necessary for control, relative to the reference prior and a computationally unbounded blind baseline, but not sufficient; the goal-specific benchmark is the attainable control, the multiplicative $g$-leakage.
 
-\begin{theorem}[Attainable control; known, \citealp{alvim2012gain}, Definition~3.3 and Theorems~4.1 and~5.1]\label{thm:attainable}
+\begin{theorem}[Attainable control; known]\label{thm:attainable}
+\citep[Definition~3.3, Theorems~4.1 and~5.1]{alvim2012gain}
 For every prior, goal, channel and policy, $s(P,Q)\le s^*(S,P)\le\Lambda(P)\,s_0$, and $s^*(S,P)$ is attained by the deterministic Bayes policy $o\mapsto\argmax_a\sum_\theta\pi(\theta)P(o\mid\theta)S(\theta,a)$. If $P$ is stochastic, $s_0\le s^*(S,P)$. Hence $\Gamma\le\Gamma^*(S,P)\le R(P)$, and $\Gamma^*\ge0$ for stochastic $P$.
 \end{theorem}
 
-Attainment by a Bayes policy is a finite-set statement; on general spaces $s^*$ is a supremum and attainment needs a measurable-selection argument. For random goals the ceiling is loose: over 100{,}000 random finite systems (Appendix~\ref{app:synth}) the median channel relevance $\Gamma^*/R$ is about $4\%$. Section~\ref{sec:value} determines, for a fixed goal, the largest $\Gamma^*$ attainable at each budget $R$.
+Attainment by a Bayes policy is a finite-set statement; on general spaces $s^*$ is a supremum and attainment needs a measurable-selection argument. For random goals the ceiling is loose: over 100{,}000 random finite systems (\supp{2}) the median channel relevance $\Gamma^*/R$ is about $4\%$. Section~\ref{sec:value} determines, for a fixed goal, the largest $\Gamma^*$ attainable at each budget $R$.
 
 \subsection{Tightness}
 
@@ -53,7 +54,7 @@ Real agents act, observe, and choose what to observe next. A two-stage interacti
 $\Lambda(P)\le\Lambda(P_1)\cdot\max_{o_1}\Lambda\big(P_2(\cdot\mid\cdot,o_1)\big)$. More generally, if the round-$t$ channel given any history $h\in O^t$ has $\Lambda(P_t(\cdot\mid\cdot,h))\le B_t$, then the $n$-round channel has $\Lambda\le\prod_{t<n}B_t$; for stochastic rounds with a common alphabet, $\Lambda\le|O|^n$ and $\Gamma\le\sum_{t<n}\max_hR(P_t(\cdot\mid\cdot,h))\le n\log|O|$. Round-dependent alphabets are covered by Theorem~\ref{thm:tree}.
 \end{theorem}
 
-Revealable information is thus \emph{subadditive} across rounds: it at most adds up. Equality fails in general, even for non-adaptive products, because different worlds can maximize different factors. Theorem~\ref{thm:chain} is the adaptive composition property of $R$ in quantitative information flow \citep{issa2020operational}, used for adaptive data analysis by \citet{esposito2019adaptive}. It is also the composition rule of max-information \citep{dwork2015generalization,rogers2016maxinfo}.
+Revealable information is thus \emph{subadditive} across rounds: it at most adds up. Equality fails in general, even for non-adaptive products, because different worlds can maximize different factors. Theorem~\ref{thm:chain} is the adaptive composition property of $R$ in quantitative information flow \citep{issa2020operational}, used for adaptive data analysis by \citet{esposito2021generalization}. It is also the composition rule of max-information \citep{dwork2015generalization,rogers2016maxinfo}.
 
 Real strategies also stop when they are done, and choose among experiments with different alphabets. A sum of realized $\log|O_q|$ along the path actually taken, or its average over tasks, is \emph{not} a valid bound: a strategy can stop after one query in most worlds and run many in a few, which makes the average small while $\Lambda$ is large.
 
@@ -82,7 +83,7 @@ Assume (i) $\theta\sim\pi$, the reference prior used for $s_0$, and (ii) $s$ is 
   \item \emph{Outside input after the modelled channel:} if $o\sim P(\cdot\mid\theta)$ and $o'\sim P'(\cdot\mid\theta,o)$, then $R(P')\ge\log(s/s_0)-R(P)$, where $R(P'):=\max_oR(P'(\cdot\mid\cdot,o))$.
   \item \emph{Outside input first:} if $o'\sim P'(\cdot\mid\theta)$ and then $o\sim P(\cdot\mid\theta,o')$, then $R(P')\ge\log(s/s_0)-\max_{o'}R\big(P(\cdot\mid\cdot,o')\big)$.
 \end{enumerate}
-In both cases any bound $\Lambda$ on the modelled channel that holds uniformly over the agent's strategies, such as $243^t$ after $t$ Wordle rounds, may replace the maximum, and $s>\Lambda s_0$ certifies an outside channel with $R(P')>0$. \emph{Statistical version:} if items $\theta_1,\dots,\theta_n$ are drawn i.i.d.\ from $\pi$ independently of the agent, the agent carries no state from item to item, and $p_{\mathrm{lo}}$ is a one-sided $(1-\delta)$ lower confidence bound for $s$ (for example Clopper--Pearson), then with confidence $1-\delta$, $R(P')\ge\log(p_{\mathrm{lo}}/s_0)-\log\Lambda$.
+In both cases any bound $\Lambda$ on the modelled channel that holds uniformly over the agent's strategies, such as $238^t$ after $t$ Wordle rounds (Corollary~\ref{cor:wordle}), may replace the maximum, and $s>\Lambda s_0$ certifies an outside channel with $R(P')>0$. \emph{Statistical version:} if items $\theta_1,\dots,\theta_n$ are drawn i.i.d.\ from $\pi$ independently of the agent, the agent carries no state from item to item, and $p_{\mathrm{lo}}$ is a one-sided $(1-\delta)$ lower confidence bound for $s$ (for example Clopper--Pearson), then with confidence $1-\delta$, $R(P')\ge\log(p_{\mathrm{lo}}/s_0)-\log\Lambda$.
 \end{lemma}
 \begin{proof}
 In (a), $s\le\Lambda(P)\Lambda(P')s_0$ by Theorems~\ref{thm:experience} and~\ref{thm:chain}; in (b), $s\le\Lambda(P')\max_{o'}\Lambda(P(\cdot\mid\cdot,o'))s_0$ by the same theorems with the stages exchanged. Under the sampling model the outcomes are i.i.d.\ Bernoulli$(s)$, so $s\ge p_{\mathrm{lo}}$ with probability at least $1-\delta$.
@@ -129,8 +130,9 @@ This is the one-shot converse for communication over $W$ with a trivial decoder 
 \begin{corollary}[Input--output bound]\label{thm:io}\label{thm:joint}
 Let $\theta\sim\pi$ be unknown with world channels $W_\theta$; let the agent receive $g$ uniform on $G\subseteq Y$, $|G|=M$, observe $o\sim P(\cdot\mid\theta)$, act by $Q(a\mid o,g)$, and succeed if the outcome is $g$. With $\bar W_\pi(y\mid a)=\sum_\theta\pi(\theta)W_\theta(y\mid a)$,
 \[
-s\;\le\;\Lambda(P)\,\frac1M\sum_{g\in G}\max_a\bar W_\pi(g\mid a)\;\le\;\Lambda(P)\,2^{C_\infty(\bar W_\pi)}/M,\qquad\text{so}\qquad \log M+\log s\le R(P)+C_\infty(\bar W_\pi).
+s\;\le\;\Lambda(P)\,\frac1M\sum_{g\in G}\max_a\bar W_\pi(g\mid a)\;\le\;\Lambda(P)\,2^{C_\infty(\bar W_\pi)}/M,
 \]
+so $\log M+\log s\le R(P)+C_\infty(\bar W_\pi)$.
 \end{corollary}
 
 For each $g$, $Q(\cdot\mid\cdot,g)$ is a policy for the goal $S_g(\theta,a)=W_\theta(g\mid a)$, whose blind value is $\max_a\bar W_\pi(g\mid a)$; the first inequality is T1 for each $g$, averaged, and the second is T4's summation. The output side enters only through the averaged world, and the agent's learning of $\theta$ only through $\Lambda(P)$. The bound is attained beyond the trivial case $|\Theta|=1$: for cyclic-shift worlds $W_\theta(y\mid a)=\ind{y=a+\theta\bmod M}$ with $\pi$ uniform, identity experience and $G=Y$, the averaged world is uniform ($C_\infty(\bar W_\pi)=0$), $\Lambda(P)=M$, and the agent that plays $a=g-\theta$ has $s=1$, equal to both bounds. It is a joint converse with no coding theorem behind it.
@@ -139,7 +141,8 @@ For each $g$, $Q(\cdot\mid\cdot,g)$ is a policy for the goal $S_g(\theta,a)=W_\t
 
 The learning theorem prices ignorance in sequence prediction. Let $\{P_\theta\}$ be a finite class of sequence models, $\pi$ a prior with $\pi(\theta)>0$, and $\xi=\sum_\theta\pi(\theta)P_\theta$ the Bayes mixture.
 
-\begin{theorem}[Learning theorem; T5; known, \citealp{solomonoff1978,cesabianchi2006prediction}]\label{thm:learning}
+\begin{theorem}[Learning theorem; T5; known]\label{thm:learning}
+\citep{solomonoff1978,cesabianchi2006prediction}
 For every $\theta$ and sequence $x$, $\xi(x)\ge\pi(\theta)P_\theta(x)$, hence $-\log\xi(x)\le-\log P_\theta(x)+\log(1/\pi(\theta))$: the mixture's regret is at most the world's description length under the prior.
 \end{theorem}
 

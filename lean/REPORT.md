@@ -1,8 +1,8 @@
 # Lean formalisation report — A Mathematical Theory of Intelligence
 
-**Status (round-2 revision): `lake build` succeeds; no `sorry`, `admit`, new `axiom` or `native_decide`.
+**Status (final submission version): `lake build` succeeds; no `sorry`, `admit`, new `axiom` or `native_decide`.
 `Axioms.lean` audits 87 theorems (79 for the paper's results and the Wordle kernel — Theory, Extensions,
-Adaptive, Guessing, Wordle, Budget, Round2 — and 8 for the circuit checker of the companion benchmark);
+Adaptive, Guessing, Wordle, Budget, Additions — and 8 for the circuit checker of the companion benchmark);
 every one depends only on `propext`, `Classical.choice`, `Quot.sound` (or a subset).**
 
 Machine-checked paper results (finite sets): T1 (+ deterministic-policy form, log form `control_le_revelation_log'`
@@ -19,7 +19,7 @@ the two halves of Thm "Shtarkov identity", Prop. "consistent agents convert perf
 (`consistent_attains_solved`), the Wordle kernel properties and the equivalence of the imperative two-pass
 algorithm with the closed form (`twoPass_eq_feedback`), and the circuit checker.
 
-New in round 2 — **value of r worst-case bits** (`Budget.lean`, paper Thm "value of r bits" and Prop. "exact
+**Value of r worst-case bits** (`Budget.lean`, paper Thm "value of r bits" and Prop. "exact
 cases and a gap"): data processing for Λ (`revelation_garble_le`); revelation principle (`bayes_recommendation`,
 `recValue_le_bayesValue`); upper bound s* ≤ min(L·s₀, s_full) (`budget_value_le`, `bayesValue_le_full`);
 the mixing step behind concavity (`revelation_mix_le`, `budget_mix`); identification under the uniform prior,
@@ -34,7 +34,9 @@ certificate lemma; the randomized extension of the Wordle corollary and the rand
 from the multiplicative statements; the max-over-goals identity Λ = max s*/s₀ and the Shtarkov minimax identity
 (each assembled from two checked halves); the restriction of Λ to the support of π; in the value-of-r-bits
 theorem: the LP form, piecewise linearity, monotonicity of V(L)/L, V(1) = s₀, saturation, the corner test,
-the rounding bound and its tightness, the general m-subset family, the "hedge" example and the complexity
+the extension from deterministic to stochastic channels with ≤ k outputs (convexity of s* in P), the realization
+of a menu by a deterministic channel, monotonicity of V, the partition attainment and the case L > M in the
+identification proposition, the rounding bound and its tightness, the general m-subset family, the "hedge" example and the complexity
 statements; all numerical values (n(trace) = 150, agents' Λ_t, the random-instance checks of
 `papers/p1_theory/scripts/value_bits.py`); the cryptographic examples of the pricing-computation section;
 the synthetic checks.
@@ -48,7 +50,7 @@ identifiers were renamed, e.g. `control_le_revelation_log`, `revelation_le_card`
 ```bash
 export PATH=$HOME/.local/mamba/root/envs/git/bin:$HOME/.elan/bin:$PATH
 cd lean/MTI
-lake build                      # library MTI: Theory, Extensions, Adaptive, Guessing, Wordle, Budget, Round2, Circuit
+lake build                      # library MTI: Theory, Extensions, Adaptive, Guessing, Wordle, Budget, Additions, Circuit
 lake build wordle_fb circuit_eval   # executables
 lake env lean Axioms.lean > ../axioms_output.txt   # #print axioms for 87 theorems
 ../check_vectors.sh             # differential test vs exp/data/fb_vectors.txt -> vectors=5459241 mismatches=0
@@ -57,7 +59,7 @@ grep -rnwE 'sorry|admit|axiom|native_decide' MTI/*.lean *.lean   # no output
 
 Toolchain: Lean `v4.38.0-rc2`, Mathlib `v4.38.0-rc2` (lake cache). Files: `MTI/Theory.lean` (T1–T5b),
 `MTI/Extensions.lean`, `MTI/Adaptive.lean`, `MTI/Guessing.lean`, `MTI/Wordle.lean`, `MTI/Budget.lean`,
-`MTI/Round2.lean`, `MTI/Circuit.lean`,
+`MTI/Additions.lean`, `MTI/Circuit.lean`,
 `WordleMain.lean`, `CircuitMain.lean` (executables), `Axioms.lean`; `lean/check_vectors.sh`.
 
 ## Definitions (Theory.lean)
@@ -494,23 +496,23 @@ vectors=5459241 mismatches=0
 
 No statement of the paper was found to be false as written.
 
-## Round-2 additions
+## Additions (certificates, Wordle 238 bound, sharper corollaries)
 
-### `Round2.lean`
+### `Additions.lean`
 
 | paper | Lean | line |
 |---|---|---|
-| T1 log form under `0 < s` only (s₀ > 0 derived) | `control_le_revelation_log'` | Round2.lean:30 |
-| Certificate, outside input first: `B·Bm·s₀ < s` and `∀ o', Λ(P(·|·,o')) ≤ Bm` ⇒ `B < Λ(P')` | `certificate_pre` | Round2.lean:53 |
-| n-round chain rule with `0 ≤ B t` (no `[Nonempty O]`) | `chain_rule_rounds'` | Round2.lean:76 |
-| Consistent agents, padded game end to end: #solved = #histories | `consistent_attains_solved` | Round2.lean:98 |
-| Input–output, per-goal form `Σ_{g∈G} ≤ Λ(P)·Σ_{g∈G} max_a W̄(g|a)` | `input_output_sharp` | Round2.lean:121 |
-| Four greens + one yellow never occur (any guess, any length) | `no_four_green_one_yellow` | Round2.lean:139 |
-| 238 realizable patterns (`decide`, kernel reduction) | `card_realizable`, `feedback_mem_realizable` | Round2.lean:156, 158 |
-| Wordle ceiling 238^t/M | `wordle_ceiling_238` | Round2.lean:165 |
+| T1 log form under `0 < s` only (s₀ > 0 derived) | `control_le_revelation_log'` | Additions.lean:30 |
+| Certificate, outside input first: `B·Bm·s₀ < s` and `∀ o', Λ(P(·|·,o')) ≤ Bm` ⇒ `B < Λ(P')` | `certificate_pre` | Additions.lean:53 |
+| n-round chain rule with `0 ≤ B t` (no `[Nonempty O]`) | `chain_rule_rounds'` | Additions.lean:76 |
+| Consistent agents, padded game end to end: #solved = #histories | `consistent_attains_solved` | Additions.lean:98 |
+| Input–output, per-goal form `Σ_{g∈G} ≤ Λ(P)·Σ_{g∈G} max_a W̄(g|a)` | `input_output_sharp` | Additions.lean:121 |
+| Four greens + one yellow never occur (any guess, any length) | `no_four_green_one_yellow` | Additions.lean:139 |
+| 238 realizable patterns (`decide`, kernel reduction) | `card_realizable`, `feedback_mem_realizable` | Additions.lean:156, 158 |
+| Wordle ceiling 238^t/M | `wordle_ceiling_238` | Additions.lean:165 |
 
 `certificate_pre`, `chain_rule_rounds'`, `consistent_attains_solved` and `no_four_green_one_yellow` adapt the
-probe code of the round-2 formal-verification referee.
+probe code suggested during review.
 
 ### `Budget.lean` — the value of r worst-case bits
 
@@ -531,9 +533,15 @@ probe code of the round-2 formal-verification referee.
 The supremum V(L) is not defined in Lean; its concavity is assembled on paper from `bayes_recommendation`,
 `recValue_le_bayesValue` and `budget_mix`.
 
-### Deviation added in round 2
+### Further deviation
 
 - **Sequential theorem.** `sequential_experience_theorem` is literally T1 with action set `Fin n → A` and channel
   `pathProb T`; `act` may depend on the whole leaf, so non-anticipation is not enforced (a harmless
   generalization). Its content is the reduction; the modelling step that ties each node's experiment to the
   action chosen there is on paper.
+
+## Repository
+
+Public repository: https://github.com/SteliosKyriacou/A_Mathematical_Theory_of_Intelligence (the final commit
+hash of the submitted version is recorded in the paper's reproducibility statement and in the camera-ready version).
+The file formerly named `Round2.lean` is now `Additions.lean` (same theorems, same line numbers).

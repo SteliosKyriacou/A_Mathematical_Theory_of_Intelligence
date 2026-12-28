@@ -1,0 +1,6 @@
+# LaTeX intermediates (supplement.tex reads main_submission.aux: build main_submission.tex with --keep-intermediates first)
+*.aux
+*.bbl
+*.blg
+*.log
+*.out

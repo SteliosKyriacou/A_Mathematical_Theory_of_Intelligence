@@ -76,7 +76,7 @@ open MTI MTI.Wordle MTI.DTree MTI.Circuit
 #print axioms ident_value
 #print axioms det_channel_menu
 #print axioms subset_gap
--- Round2.lean
+-- Additions.lean
 #print axioms control_le_revelation_log'
 #print axioms certificate_pre
 #print axioms chain_rule_rounds'

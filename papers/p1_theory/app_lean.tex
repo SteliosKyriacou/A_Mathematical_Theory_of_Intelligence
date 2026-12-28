@@ -1,7 +1,7 @@
 \section{Lean Formalization: Map and Exact Statements}
 \label{app:lean}
 
-Table~\ref{tab:leanmap} maps each result to its Lean name. All are in namespace \lean{MTI}. File letters: \file{Theory.lean} (T), \file{Extensions.lean} (E), \file{Adaptive.lean} (D; namespace \lean{MTI.DTree}), \file{Guessing.lean} (G), \file{Wordle.lean} (W; namespace \lean{MTI.Wordle}), \file{Budget.lean} (B), \file{Round2.lean} (R; Wordle items in namespace \lean{MTI.Wordle}) and \file{Circuit.lean} (namespace \lean{MTI.Circuit}; the companion paper's circuit checker, not listed here), all under \file{lean/MTI/MTI/}. Every listed theorem depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, or a subset of them (output of \file{lean/MTI/Axioms.lean}, stored in \file{lean/axioms\_output.txt}). The Lean identifier \lean{revelation P} denotes the revelation factor $\Lambda(P)=2^{R(P)}$.
+Table~\ref{tab:leanmap} maps each result to its Lean name. All are in namespace \lean{MTI}. File letters: \file{Theory.lean} (T), \file{Extensions.lean} (E), \file{Adaptive.lean} (D; namespace \lean{MTI.DTree}), \file{Guessing.lean} (G), \file{Wordle.lean} (W; namespace \lean{MTI.Wordle}), \file{Budget.lean} (B), \file{Additions.lean} (R; Wordle items in namespace \lean{MTI.Wordle}) and \file{Circuit.lean} (namespace \lean{MTI.Circuit}; the companion paper's circuit checker, not listed here), all under \file{lean/MTI/MTI/}. Every listed theorem depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, or a subset of them (output of \file{lean/MTI/Axioms.lean}, stored in \file{lean/axioms\_output.txt}). The Lean identifier \lean{revelation P} denotes the revelation factor $\Lambda(P)=2^{R(P)}$.
 
 \begin{table}[!htbp]
 \centering\scriptsize
@@ -38,7 +38,7 @@ Wordle kernel & all green on self \lean{feedback\_self}; green iff equal \lean{f
 \quad & two-pass algorithm \lean{twoPass\_eq\_feedback} & W:308\\
 \quad generic & candidate filtering \lean{answer\_consistent}, \lean{consistent\_history\_iff}; indistinguishability \lean{indistinguishable} & W:329, 337, 348\\
 \midrule
-Not formalized & see the list in Section~\ref{sec:formal} & --\\
+Not formalized & see the list in Section~\ref{sec:formal} of the main paper & --\\
 \bottomrule
 \end{tabular}
 \caption{Map from the paper's results to the Lean development.}
@@ -54,7 +54,7 @@ Not formalized & see the list in Section~\ref{sec:formal} & --\\
   \item \emph{Wordle corollary.} Strategies are deterministic and defined on all histories; ``solved within $t+1$ guesses'' is the event that some guess at round $s\le t$ names the answer, and \lean{solvedWithin\_iff} proves it equal to the padded event of Definition~\ref{def:padding}. The terminal action set is \lean{Option (Fin M)} (the answer named by the padded guess), so T1 applies with a finite action set.
   \item \emph{Trees.} All nodes share an ambient finite alphabet; a node whose experiment has fewer outcomes puts no mass on the others, and \lean{supportCard} counts its possible outcomes.
   \item \emph{Sequential theorem.} \lean{sequential\_experience\_theorem} is T1 with action set \lean{Fin n → A} and channel \lean{pathProb T}; the action map \lean{act} may depend on the whole leaf, so non-anticipation (each action depends only on earlier outcomes) is not enforced. This is a harmless generalization; the modelling step that ties the experiment at each node to the action chosen there is on paper.
-  \item \emph{Value of $r$ bits.} The Lean statements are about recommendation channels \lean{x : Θ → A → ℝ} and their value \lean{recValue}; the supremum $V(L)$ itself is not defined in Lean, and its concavity is assembled on paper from \lean{bayes\_recommendation}, \lean{recValue\_le\_bayesValue} and \lean{budget\_mix}. \lean{subset\_gap} is the instance $n=4$, $k=2$, with menus enumerated by \lean{decide}.
+  \item \emph{Value of $r$ bits.} The Lean statements are about recommendation channels \lean{x : Θ → A → ℝ} and their value \lean{recValue}; the supremum $V(L)$ itself is not defined in Lean, and its concavity is assembled on paper from \lean{bayes\_recommendation}, \lean{recValue\_le\_bayesValue} and \lean{budget\_mix}. \lean{subset\_gap} is the instance $n=4$, $k=2$, with menus enumerated by \lean{decide}; it bounds \emph{deterministic} channels with at most two outputs, and \lean{det\_channel\_menu} proves only that a deterministic channel is worth at most some menu. The extension to stochastic channels with at most $k$ outputs (convexity of $s^*$ in $P$) and the realization of a menu by a deterministic channel are on paper.
 \end{enumerate}
 T1 needs neither $\sum_\theta\pi(\theta)=1$ nor $\sum_oP(o\mid\theta)=1$ nor $S\le1$; T5 in multiplicative form needs nonnegativity but not strict positivity of the prior; \lean{one\_le\_revelation} needs only $\sum_oP(o\mid\theta)=1$.
 

@@ -1,12 +1,12 @@
 import MTI.Guessing
 
 /-!
-# Round-2 additions
+# Additions: certificates, Wordle 238 bound, sharper corollaries
 
 * `control_le_revelation_log'`: the log form of T1 under the single hypothesis `0 < s`
   (positivity of `s₀` is derived from T1);
 * `certificate_pre`: the certificate lemma with the outside input *first* (training data,
-  memorised answers), which may steer the modelled experiments: `s ≤ Λ(P') · max_{o'} Λ(P(·|·,o')) · s₀`;
+  memorised answers), may steer the experiments: `s ≤ Λ(P') · max_{o'} Λ(P(·|·,o')) · s₀`;
 * `chain_rule_rounds'`: the `n`-round chain rule with `0 ≤ B t` instead of `[Nonempty O]`;
 * `consistent_attains_solved`: Prop. "consistent agents convert perfectly" end-to-end for a
   guessing game (padded consistent final guess ⇒ number solved = number of histories);
@@ -14,8 +14,8 @@ import MTI.Guessing
   never occur for any guess, so at most 238 patterns are realizable and the Wordle ceiling
   sharpens to `238^t / M`.
 
-The first four statements are due to the round-2 formal-verification referee (compiled probe
-code), adapted here.
+The first four statements were suggested during review (as compiled probe code) and are
+adapted here.
 -/
 
 open Finset
@@ -114,7 +114,7 @@ section InputOutputSharp
 
 variable {Θ O A Y : Type*} [Fintype Θ] [Fintype O] [Fintype A] [Fintype Y]
   [Nonempty Θ] [Nonempty A]
-
+omit [Fintype Y] in
 /-- **Input–output corollary, per-goal form.** T1 applied to each goal `g` (gain `W θ a g`,
 blind value `max_a W̄_π(g|a)`) and summed over `G`:
 `Σ_{g∈G} Pr[success | g] ≤ Λ(P) · Σ_{g∈G} max_a W̄_π(g|a)`. -/
@@ -141,7 +141,7 @@ theorem no_four_green_one_yellow {n : ℕ} (g a : Word n) (i : Fin n)
   have hne : g i ≠ a i := fun h => by
     have := (feedback_green_iff g a i).mpr h; rw [this] at hi; cases hi
   have hlt : rank g a i < avail g a (g i) := by
-    unfold feedback at hi; rw [if_neg hne] at hi; split_ifs at hi with h; exact h
+    unfold feedback at hi; simp only [hne, ↓reduceIte] at hi; split_ifs at hi with h; exact h
   obtain ⟨j, hj'⟩ := card_pos.mp (lt_of_le_of_lt (Nat.zero_le _) hlt)
   simp only [mem_filter, mem_univ, true_and] at hj'
   by_cases hji : j = i
@@ -176,7 +176,7 @@ theorem wordle_ceiling_238 {M : ℕ} [NeZero M] (w : Fin M → Word 5) (hw : Fun
     obtain ⟨θ, _, rfl⟩ := mem_image.mp hh
     rw [Fintype.mem_piFinset]
     intro i
-    show pat (fun g θ => feedback g (w θ)) guess θ i.val ∈ realizable
+    change pat (fun g θ => feedback g (w θ)) guess θ i.val ∈ realizable
     rw [pat_eq]
     exact feedback_mem_realizable _ _
   have := card_le_card hsub
