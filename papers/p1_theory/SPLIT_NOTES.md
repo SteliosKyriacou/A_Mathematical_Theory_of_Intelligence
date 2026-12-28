@@ -47,3 +47,6 @@ statement; same `\submissionbuild` toggle as the combined paper). 34 pp total; m
 ## Not changed
 - `paper/` (archived combined version), `lean/` (shared formalization; P1 cites it as is).
 - No figures copied: P1's only figure is the TikZ agent–world diagram.
+
+## Round 2 (theory fixer)
+New Sec. 5 (`sec_value.tex`, proofs in `app_proofs_value.tex`): value of r worst-case bits; Lean in `lean/MTI/MTI/Budget.lean`, other Lean additions in `Round2.lean`; numerical checks `scripts/value_bits.py`. Companion numbers removed from P1. Response: `reviews/round2/p1/RESPONSE.md`.

@@ -1,11 +1,11 @@
 \section{Theorems}
 \label{sec:theorems}
 
-Results marked \emph{known} restate, with attribution, results from quantitative information flow, Bayesian prediction or universal coding. Proofs not given here are in Appendix~\ref{app:proofs}. Section~\ref{sec:formal} lists exactly which statements are machine-checked, and Table~\ref{tab:leanmap} gives the Lean name of each.
+Results marked \emph{known} restate, with attribution, results from quantitative information flow, Bayesian prediction or universal coding; results marked as forms or corollaries are short consequences of them. Proofs not given here are in Appendix~\ref{app:proofs}. Section~\ref{sec:formal} lists exactly which statements are machine-checked, and Table~\ref{tab:leanmap} gives the Lean name of each.
 
 \subsection{The experience theorem and attainable control}
 
-\begin{theorem}[Experience theorem; T1; known, \citealp{alvim2012gain}]\label{thm:experience}
+\begin{theorem}[Experience theorem; T1; known, \citealp{alvim2012gain}, Theorem~5.1]\label{thm:experience}
 For every prior $\pi$, goal $S$, experience channel $P$ and policy $Q$,
 \[
   s(P,Q)\;\le\;\Lambda(P)\,s_0 .
@@ -17,19 +17,19 @@ Equivalently, whenever $s>0$ (which by the inequality forces $s_0>0$), $\Gamma\l
 Exchange the order of summation in \eqref{eq:success}: $s=\sum_o\sum_aQ(a\mid o)\sum_\theta\pi(\theta)P(o\mid\theta)S(\theta,a)$. Bound $P(o\mid\theta)$ by $m(o)=\max_{\theta'}P(o\mid\theta')$. Since $\pi,S\ge0$, the inner sum is at most $m(o)\sum_\theta\pi(\theta)S(\theta,a)\le m(o)s_0$. Since $\sum_aQ(a\mid o)=1$, summing over $a$ and then $o$ gives at most $\Lambda(P)s_0$.
 \end{proof}
 
-The proof uses only nonnegativity and $\sum_aQ(a\mid o)=1$. The prior need not be normalized, the channel need not be stochastic, and the gain need not be bounded by 1, which is the form proved in Lean.
+The proof uses only nonnegativity and $\sum_aQ(a\mid o)=1$. The prior need not be normalized, the channel need not be stochastic, and the gain need not be bounded by 1, which is the form proved in Lean. (Alvim et al.\ state it for gains in $[0,1]$; nonnegative gains are covered by the same proof and by \citealp{alvim2014additive,alvim2020qif}.)
 
 \begin{corollary}[Cardinality form; T1b]\label{cor:card}
 For a stochastic channel, $1\le\Lambda(P)\le\min(|O|,|\Theta|)$, so $\Gamma\le\log\min(|O|,|\Theta|)$. For a deterministic channel $o=f(\theta)$, $\Lambda(P)=|f(\Theta)|$.
 \end{corollary}
 
-The theorem holds uniformly over goals: whatever the agent wants, and however it uses its experience, its multiplicative advantage over blind action is bounded by one number that depends only on the channel. Information about the world is necessary for control, relative to the reference prior and to a computationally unbounded blind baseline. It is not sufficient. The goal-specific benchmark is the attainable control.
+The theorem holds uniformly over goals: whatever the agent wants, its multiplicative advantage over blind action is bounded by one number that depends only on the channel. Information is necessary for control, relative to the reference prior and a computationally unbounded blind baseline, but not sufficient; the goal-specific benchmark is the attainable control, the multiplicative $g$-leakage.
 
-\begin{theorem}[Attainable control]\label{thm:attainable}
+\begin{theorem}[Attainable control; known, \citealp{alvim2012gain}, Definition~3.3 and Theorems~4.1 and~5.1]\label{thm:attainable}
 For every prior, goal, channel and policy, $s(P,Q)\le s^*(S,P)\le\Lambda(P)\,s_0$, and $s^*(S,P)$ is attained by the deterministic Bayes policy $o\mapsto\argmax_a\sum_\theta\pi(\theta)P(o\mid\theta)S(\theta,a)$. If $P$ is stochastic, $s_0\le s^*(S,P)$. Hence $\Gamma\le\Gamma^*(S,P)\le R(P)$, and $\Gamma^*\ge0$ for stochastic $P$.
 \end{theorem}
 
-For random goals the ceiling is loose: over 100{,}000 random finite systems (Appendix~\ref{app:synth}) the median channel relevance $\Gamma^*/R$ is about $4\%$.
+Attainment by a Bayes policy is a finite-set statement; on general spaces $s^*$ is a supremum and attainment needs a measurable-selection argument. For random goals the ceiling is loose: over 100{,}000 random finite systems (Appendix~\ref{app:synth}) the median channel relevance $\Gamma^*/R$ is about $4\%$. Section~\ref{sec:value} determines, for a fixed goal, the largest $\Gamma^*$ attainable at each budget $R$.
 
 \subsection{Tightness}
 
@@ -43,75 +43,78 @@ For every channel $P$, with $\pi$ uniform on $\Theta$, $A=\Theta$ and $S(\theta,
 
 This is the fact that a uniform prior attains the one-try capacity of the channel \citep{braun2009oneTry}, extended to gain functions by \citet{alvim2012gain}. It justifies $R$ as the measure of information for an agent whose goal is not fixed in advance, because the maximizing goal is chosen adversarially. For a given goal the benchmark is $\Gamma^*$.
 
-Proposition~\ref{prop:general-theta} (Appendix~\ref{app:proofs}) extends T1 to arbitrary measurable world and action sets with countable $O$, replacing maxima by suprema. It covers, for example, a continuous physical parameter observed through a quantized simulator, where $\Lambda$ is the number of reachable transcripts, and is proved on paper only.
+Proposition~\ref{prop:general-theta} (Appendix~\ref{app:proofs}, paper proof only) extends T1 to measurable world and action sets with countable $O$ or observation densities; examples are a \emph{deterministic} quantized simulator, where $\Lambda$ is the number of reachable transcripts, and a Gaussian location model.
 
 \subsection{Interaction: adaptive chain rules}
 
 Real agents act, observe, and choose what to observe next. A two-stage interaction is a channel $P((o_1,o_2)\mid\theta)=P_1(o_1\mid\theta)P_2(o_2\mid\theta,o_1)$, where the dependence of $P_2$ on $o_1$ is the agent's choice of its next experiment.
 
 \begin{theorem}[Adaptive chain rule; T3; known]\label{thm:chain}
-$\Lambda(P)\le\Lambda(P_1)\cdot\max_{o_1}\Lambda\big(P_2(\cdot\mid\cdot,o_1)\big)$. More generally, if the round-$t$ channel given any history $h\in O^t$ has $\Lambda(P_t(\cdot\mid\cdot,h))\le B_t$, then the $n$-round channel has $\Lambda\le\prod_{t<n}B_t$; for stochastic rounds $\Lambda\le|O|^n$ and $\Gamma\le\sum_{t<n}\max_hR(P_t(\cdot\mid\cdot,h))\le n\log|O|$.
+$\Lambda(P)\le\Lambda(P_1)\cdot\max_{o_1}\Lambda\big(P_2(\cdot\mid\cdot,o_1)\big)$. More generally, if the round-$t$ channel given any history $h\in O^t$ has $\Lambda(P_t(\cdot\mid\cdot,h))\le B_t$, then the $n$-round channel has $\Lambda\le\prod_{t<n}B_t$; for stochastic rounds with a common alphabet, $\Lambda\le|O|^n$ and $\Gamma\le\sum_{t<n}\max_hR(P_t(\cdot\mid\cdot,h))\le n\log|O|$. Round-dependent alphabets are covered by Theorem~\ref{thm:tree}.
 \end{theorem}
 
 Revealable information is thus \emph{subadditive} across rounds: it at most adds up. Equality fails in general, even for non-adaptive products, because different worlds can maximize different factors. Theorem~\ref{thm:chain} is the adaptive composition property of $R$ in quantitative information flow \citep{issa2020operational}, used for adaptive data analysis by \citet{esposito2019adaptive}. It is also the composition rule of max-information \citep{dwork2015generalization,rogers2016maxinfo}.
 
 Real strategies also stop when they are done, and choose among experiments with different alphabets. A sum of realized $\log|O_q|$ along the path actually taken, or its average over tasks, is \emph{not} a valid bound: a strategy can stop after one query in most worlds and run many in a few, which makes the average small while $\Lambda$ is large.
 
-\begin{theorem}[Variable-length adaptive chain rule]\label{thm:tree}
-Let an adaptive experiment strategy be a finite decision tree. At internal node $v$ the agent runs an experiment with channel $P_v$, which can produce at most $|O_v|$ outcomes; the child depends on the outcome; at a leaf it stops. Its experience channel maps $\theta$ to the leaf reached. If $\Lambda(P_v)\le c_v$ for every node, then
+\begin{theorem}[Variable-length adaptive chain rule; path-maximum form]\label{thm:tree}
+Let an adaptive experiment strategy be a finite decision tree. At internal node $v$ the agent runs an experiment with channel $P_v$, which can produce at most $|O_v|$ outcomes; the child depends on the outcome; at a leaf it stops. Its experience channel maps $\theta$ to the leaf reached. If $\Lambda(P_v)\le b_v$ for every node, then
 \[
-\Lambda(P_{\mathrm{tree}})\le\max_{\text{root-to-leaf paths }p}\ \prod_{v\in p}c_v\le\max_p\prod_{v\in p}|O_v|\le\big(\max_v|O_v|\big)^{K},
+\Lambda(P_{\mathrm{tree}})\le\max_{\text{root-to-leaf paths }p}\ \prod_{v\in p}b_v\le\max_p\prod_{v\in p}|O_v|\le\big(\max_v|O_v|\big)^{K},
 \]
 where $K$ is the depth. Hence every policy acting on the transcript has $s\le\max_p\prod_{v\in p}|O_v|\cdot s_0$.
 \end{theorem}
 
-With Corollary~\ref{cor:card}, a strategy with budget $K$ has
+For deterministic experiments the tree partitions the worlds into at most as many cells as it has leaves, and the bound $\Lambda\le\#\text{leaves}$ is the standard counting argument for adaptive side-channel attacks \citep{kopf2007adaptive}; for fixed depth, the stochastic case also follows from adaptive composition \citep{issa2020operational} after padding short branches with trivial experiments ($\Lambda=1$). What the theorem adds is the maximum over paths of the product of node bounds when alphabets and depths vary by branch, which can be much smaller than $\prod_t\max_hB_t$. With Corollary~\ref{cor:card}, a strategy with budget $K$ has
 \[R\le\min\big(K\log\max_q|O_q|,\ \log|\mathrm{supp}\,\pi|\big).\]
 
 \begin{lemma}[Private randomness cannot buy revelation]\label{lem:random}
 Let an agent draw a coin $r\sim\nu$ independently of $\theta$ and then run an experiment strategy with channel $P_r$ that may depend on $r$, observing $(r,o)$. Its channel has $\Lambda=\sum_r\nu(r)\Lambda(P_r)\le\max_r\Lambda(P_r)$, so its success is at most $\max_r\Lambda(P_r)\,s_0$. Coins that do not affect the experiment are free and useless: $\Lambda(P\otimes\nu)=\Lambda(P)$.
 \end{lemma}
 
-The chain rule also turns T1 into a certificate of information that did not come through the modelled channel.
+If the coin influences the experiment but is not observed (an agent that forgets its seed), the channel is the mixture $\sum_r\nu(r)P_r$, and $\Lambda(\sum_r\nu(r)P_r)\le\sum_r\nu(r)\Lambda(P_r)$ by subadditivity of the maximum, so the same bound holds.
+
+The chain rule also turns T1 into a certificate of information that did not come through the modelled channel. Outside information can arrive after the modelled experience, or before it, in which case it may change which experiments the agent runs (training data and memorized answers are of this kind).
 
 \begin{lemma}[Certificate of outside information]\label{lem:certificate}
-Let the agent's modelled experience be $o\sim P(\cdot\mid\theta)$, let $o'$ be any further input with an arbitrary law $P'(o'\mid\theta,o)$ (training data, memorized answers, side channels), and let the action be any, possibly randomized, function of $(o,o')$. Assume (i) $\theta\sim\pi$, the reference prior used for $s_0$, and (ii) $s$ is the expected success under $\pi$. Then
-\[
-R(P')\;\ge\;\log\frac{s}{s_0}-R(P),\qquad R(P'):=\max_oR\big(P'(\cdot\mid\cdot,o)\big),
-\]
-so $s>\Lambda(P)s_0$ certifies $R(P')>0$. \emph{Statistical version:} if items $\theta_1,\dots,\theta_n$ are drawn i.i.d.\ from $\pi$ independently of the agent and $p_{\mathrm{lo}}$ is a one-sided $(1-\delta)$ lower confidence bound for $s$ (for example Clopper--Pearson), then with confidence $1-\delta$, $R(P')\ge\log(p_{\mathrm{lo}}/s_0)-R(P)$.
+Assume (i) $\theta\sim\pi$, the reference prior used for $s_0$, and (ii) $s$ is the expected success under $\pi$ of an action that is any, possibly randomized, function of the modelled experience $o$ and an outside input $o'$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Outside input after the modelled channel:} if $o\sim P(\cdot\mid\theta)$ and $o'\sim P'(\cdot\mid\theta,o)$, then $R(P')\ge\log(s/s_0)-R(P)$, where $R(P'):=\max_oR(P'(\cdot\mid\cdot,o))$.
+  \item \emph{Outside input first:} if $o'\sim P'(\cdot\mid\theta)$ and then $o\sim P(\cdot\mid\theta,o')$, then $R(P')\ge\log(s/s_0)-\max_{o'}R\big(P(\cdot\mid\cdot,o')\big)$.
+\end{enumerate}
+In both cases any bound $\Lambda$ on the modelled channel that holds uniformly over the agent's strategies, such as $243^t$ after $t$ Wordle rounds, may replace the maximum, and $s>\Lambda s_0$ certifies an outside channel with $R(P')>0$. \emph{Statistical version:} if items $\theta_1,\dots,\theta_n$ are drawn i.i.d.\ from $\pi$ independently of the agent, the agent carries no state from item to item, and $p_{\mathrm{lo}}$ is a one-sided $(1-\delta)$ lower confidence bound for $s$ (for example Clopper--Pearson), then with confidence $1-\delta$, $R(P')\ge\log(p_{\mathrm{lo}}/s_0)-\log\Lambda$.
 \end{lemma}
 \begin{proof}
-$s\le\Lambda(P)\Lambda(P')s_0$ by Theorems~\ref{thm:experience} and~\ref{thm:chain}; under the sampling model $s\ge p_{\mathrm{lo}}$ with probability at least $1-\delta$.
+In (a), $s\le\Lambda(P)\Lambda(P')s_0$ by Theorems~\ref{thm:experience} and~\ref{thm:chain}; in (b), $s\le\Lambda(P')\max_{o'}\Lambda(P(\cdot\mid\cdot,o'))s_0$ by the same theorems with the stages exchanged. Under the sampling model the outcomes are i.i.d.\ Bernoulli$(s)$, so $s\ge p_{\mathrm{lo}}$ with probability at least $1-\delta$.
 \end{proof}
-The certified quantity is in worst-case bits: the revealable information of a hypothetical outside channel, not storage or Shannon information. Its Shannon counterpart, from Proposition~\ref{prop:fano} and the chain rule for mutual information, is $I(\theta;O'\mid O)\ge d(s\|s_0)-I(\theta;O)$, typically far smaller. Both are relative to the reference prior: if items come from $\pi^*\ne\pi$, the excess may reflect only the mismatch. For a fixed, editorially chosen sequence of items the confidence statement is heuristic.
+The certified quantity is in worst-case bits: the revealable information of a hypothetical outside channel, not storage or Shannon information. Its Shannon counterpart, from Proposition~\ref{prop:fano} and the chain rule for mutual information, is $I(\theta;O'\mid O)\ge d(s\|s_0)-I(\theta;O)$, typically far smaller. Both are relative to the reference prior: if items come from $\pi^*\ne\pi$, the excess may reflect only the mismatch. An agent that carries state across items (memory, learning, ``answers do not repeat'') makes outcomes dependent and lets the outside channel vary with the item; a martingale (betting) lower confidence bound for the average conditional success then certifies $\max_iR(P'_i)\ge\log(p_{\mathrm{lo}}/s_0)-\log\Lambda$. For a fixed, editorially chosen sequence of items the confidence statement is heuristic.
 
 \subsection{Sequences of actions}
 
-\begin{theorem}[Sequential experience theorem]\label{thm:sequential}
-Let an agent take actions $a_1,\dots,a_n$, observing after each an outcome whose law may depend on $\theta$, on past actions and on past outcomes, and let the goal $S(\theta,a_1\cdots a_n)\in[0,1]$ depend on the whole sequence. For a deterministic agent with observation-history channel $P_{\mathrm{pol}}$,
+\begin{theorem}[Sequential experience theorem; a form of T1]\label{thm:sequential}
+Let an agent take actions $a_1,\dots,a_n$, observing after each of $a_1,\dots,a_{n-1}$ an outcome whose law may depend on $\theta$, on past actions and on past outcomes, and let the goal $S(\theta,a_1\cdots a_n)\in[0,1]$ depend on $\theta$ and the whole action sequence. For a deterministic agent whose observation-history channel (the outcomes that precede its actions) is $P_{\mathrm{pol}}$,
 \[
 s\le\Lambda(P_{\mathrm{pol}})\,s_0^{\mathrm{OL}},\qquad s_0^{\mathrm{OL}}=\max_{\bar a\in A^n}\sum_\theta\pi(\theta)S(\theta,\bar a),
 \]
-the value of the best \emph{open-loop} action sequence; $\Lambda(P_{\mathrm{pol}})$ is bounded by Theorem~\ref{thm:tree}, and randomized agents are covered by Lemma~\ref{lem:random}.
+the value of the best \emph{open-loop} action sequence; $\Lambda(P_{\mathrm{pol}})$ is bounded by Theorem~\ref{thm:tree}, and randomized agents are covered by Lemma~\ref{lem:random}, since by Kuhn's theorem (perfect recall) a behavioural strategy is equivalent to a mixture of deterministic ones \citep{kuhn1953extensive}.
 \end{theorem}
 
-This covers trajectory goals such as rescaled cumulative rewards. For ``solve within $k$ guesses'' the open-loop baseline $k/M$ is weak; a convention gives a sharper ceiling.
+A final outcome after $a_n$ does not change the bound: the goal does not see it. The theorem is T1 with action set $A^n$ (Appendix~\ref{app:proofs}); its content is the reduction. It covers trajectory goals whose conditional expected value given $\theta$ and the actions does not depend on past outcomes (for example bandits whose rewards depend only on the arm and $\theta$), and any goal once $\theta$ includes all randomness of the world. Goals that depend on realized outcomes beyond $\theta$ are not covered, unless the outcome channel is included in $\theta$: with $|\Theta|=1$ ($\Lambda=1$), a fair coin as first outcome and the goal of copying it with $a_2$, $s_0^{\mathrm{OL}}=1/2$ but the closed-loop agent has $s=1$. Feedback control against process noise with known dynamics is of this kind, and fits the theory only when the noise is part of $\theta$, so that observing it counts as revealable information (Section~\ref{sec:model}). For ``solve within $k$ guesses'' the open-loop baseline $k/M$ is weak; a convention gives a sharper ceiling.
 
 \begin{definition}[Padding convention]\label{def:padding}
 In an identification game with an ``all-correct'' answer (all green in Wordle), the \emph{padded} agent repeats the solving guess after seeing that answer. ``Solved within $k$ guesses'' is then the event that its $k$-th guess equals $\theta$: a terminal action that depends on $k-1$ rounds of feedback.
 \end{definition}
 
 \begin{corollary}[Wordle ceiling; folklore]\label{cor:wordle}
-In Wordle with the uniform prior over $M$ answers, every agent, possibly randomized, solves within $k$ guesses with probability at most $\min(1,243^{k-1}/M)$. A deterministic agent succeeds with probability at most $\Lambda_{k-1}/M$, where $\Lambda_{k-1}$ is its number of distinct feedback histories after $k-1$ guesses. For $k=2$ the bound is $\max_gn(g)/M$, where $n(g)$ is the number of distinct patterns that first guess $g$ produces over the answers; it is attained by guessing $\argmax_gn(g)$ and then any consistent answer (Proposition~\ref{prop:consistent}).
+In Wordle with the uniform prior over $M$ answers, every agent, possibly randomized, solves within $k$ guesses with probability at most $\min(1,238^{k-1}/M)$. A deterministic agent succeeds with probability at most $\Lambda_{k-1}/M$, where $\Lambda_{k-1}$ is its number of distinct feedback histories after $k-1$ guesses. For $k=2$ the bound is $\max_gn(g)/M$, where $n(g)$ is the number of distinct patterns that first guess $g$ produces over the answers; it is attained by guessing $\argmax_gn(g)$ and then any consistent answer (Proposition~\ref{prop:consistent}).
 \end{corollary}
 
-This is the classical decision-tree counting bound, familiar from sorting and Mastermind \citep{knuth1976mastermind,chvatal1983mastermind}. Only 238 of the 243 patterns can occur (four greens and one yellow is impossible), so $238^{k-1}/M$ is a valid, slightly sharper bound. For the original list ($M=2315$), $\max_gn(g)=n(\texttt{trace})=150$ (Section~\ref{sec:wordle}), so no agent can solve within two guesses more than $150/2315=6.48\%$ of the time, in expectation over a uniformly drawn answer.
+This is the classical decision-tree counting bound, familiar from sorting and Mastermind \citep{knuth1976mastermind,chvatal1983mastermind}. Of the $3^5=243$ patterns, the five with four greens and one yellow never occur for any guess, which gives $238$ in place of $243$. For the original list ($M=2315$), $\max_gn(g)=n(\texttt{trace})=150$ (Section~\ref{sec:wordle}), so no agent can solve within two guesses more than $150/2315=6.48\%$ of the time, in expectation over a uniformly drawn answer.
 
 \subsection{Innate knowledge relative to a reference prior}
 \label{sec:nature-nurture}
 
-The accounting is relative to the analyst's reference prior: knowledge of $\pi$ is free, and only correlation with the \emph{realized} world counts. Within it, innate structure $o_0$ (from a design or evolutionary channel $P_0$), learned data $o_1\sim P_1(\cdot\mid\theta,o_0)$ and instruction $o_2\sim P_2(\cdot\mid\theta,o_0,o_1)$ form an adaptive channel, so $\Gamma\le R(P_0)+\max R(P_1)+\max R(P_2)$. This is an interpretation, not a substantive result. The number of innate bits depends on the reference prior: ``good inductive bias'' is knowledge of $\pi$ and is not counted unless the analyst adopts a hierarchical model with a hyperprior, on which the count then depends. For example, against a reference prior uniform over the 12{,}972 allowed Wordle words, an agent that knows the 2{,}315-word answer list wins blind with probability $1/2315$ instead of $1/12972$, and Lemma~\ref{lem:certificate} certifies $\log_2(12972/2315)=2.49$ worst-case bits of innate knowledge; against the uniform prior on the answer list, the same knowledge is worth 0 bits. A policy chosen by a designer who knows $\theta$ is itself innate design, with $R(P_0)\le\log(\text{number of designs})$, which is valid but vacuous for realistic agents.
+The accounting is relative to the analyst's reference prior: knowledge of $\pi$ is free, and only correlation with the \emph{realized} world counts. Within it, innate structure $o_0$ (from a design or evolutionary channel $P_0$), learned data $o_1\sim P_1(\cdot\mid\theta,o_0)$ and instruction $o_2\sim P_2(\cdot\mid\theta,o_0,o_1)$ form an adaptive channel, so $\Gamma\le R(P_0)+\max R(P_1)+\max R(P_2)$. This is an interpretation, not a substantive result. The number of innate bits depends on the reference prior: ``good inductive bias'' is knowledge of $\pi$ and is not counted unless the analyst adopts a hierarchical model with a hyperprior, on which the count then depends. For example, let the world be $\theta=(L,w)$, where the answer list $L$ is a uniformly random 2{,}315-word subset of the 12{,}972 allowed Wordle words and the answer $w$ is uniform in $L$, so that $w$ is marginally uniform on the allowed words and the blind first-guess success is $s_0=1/12972$. An agent born knowing the list ($o_0=L$) wins on the first guess with probability $1/2315$, so Lemma~\ref{lem:certificate} certifies \emph{at least} $\log_2(12972/2315)=2.49$ worst-case bits of innate knowledge. The channel that reveals the list has $R(P_0)=\log_2\binom{12972}{2315}\approx8{,}771$ bits, almost all of them irrelevant to this goal ($\Gamma^*=2.49$ bits, $\kappa\approx0.03\%$). Against the uniform prior on the answer list itself, the same knowledge is worth 0 bits. Because repeated items share one list, they are not independent draws from the marginal prior, and the statistical version of the lemma does not apply to them. A policy chosen by a designer who knows $\theta$ is itself innate design, with $R(P_0)\le\log(\text{number of designs})$, which is valid but vacuous for realistic agents.
 
 \subsection{The action theorem and a joint input--output bound}
 
@@ -121,36 +124,36 @@ The world also limits the output side. Let $W:A\to\Delta(Y)$ be a known world ch
 For every policy $Q$, $\frac1M\sum_{g\in G}\sum_aQ(a\mid g)W(g\mid a)\le\frac1M\sum_y\max_aW(y\mid a)=2^{C_\infty(W)}/M$. An agent cannot reliably steer the world to more than $2^{C_\infty(W)}$ distinct futures.
 \end{theorem}
 
-This is the one-shot converse for communication over $W$ with a trivial decoder \citep{polyanskiy2010channel}; for a deterministic world it is Ashby's law of requisite variety \citep{ashby1956}. For set-valued goals the ``number of futures'' reading holds for pairwise disjoint target sets. When the world is unknown, the two sides combine.
+This is the one-shot converse for communication over $W$ with a trivial decoder \citep{polyanskiy2010channel}; for a deterministic world it is Ashby's law of requisite variety \citep{ashby1956}. For set-valued goals the ``number of futures'' reading holds for pairwise disjoint target sets. When the world is unknown, T1 applied to each goal combines the two sides.
 
-\begin{theorem}[Input--output theorem]\label{thm:io}\label{thm:joint}
+\begin{corollary}[Input--output bound]\label{thm:io}\label{thm:joint}
 Let $\theta\sim\pi$ be unknown with world channels $W_\theta$; let the agent receive $g$ uniform on $G\subseteq Y$, $|G|=M$, observe $o\sim P(\cdot\mid\theta)$, act by $Q(a\mid o,g)$, and succeed if the outcome is $g$. With $\bar W_\pi(y\mid a)=\sum_\theta\pi(\theta)W_\theta(y\mid a)$,
 \[
-s\le\Lambda(P)\,2^{C_\infty(\bar W_\pi)}/M,\qquad\text{that is,}\qquad \log M+\log s\le R(P)+C_\infty(\bar W_\pi).
+s\;\le\;\Lambda(P)\,\frac1M\sum_{g\in G}\max_a\bar W_\pi(g\mid a)\;\le\;\Lambda(P)\,2^{C_\infty(\bar W_\pi)}/M,\qquad\text{so}\qquad \log M+\log s\le R(P)+C_\infty(\bar W_\pi).
 \]
-\end{theorem}
+\end{corollary}
 
-Experience multiplies the number of futures a blind agent can reach through the averaged world by at most $\Lambda(P)$; for $|\Theta|=1$ the theorem is T4, and is attained whenever T4 is. It is a joint \emph{converse}, with no coding theorem behind it: there is no achievability for a fixed goal beyond Bayes attainment and identification, and there are no rates. The analogy with Shannon's theory is limited to this one-shot, worst-case form.
+For each $g$, $Q(\cdot\mid\cdot,g)$ is a policy for the goal $S_g(\theta,a)=W_\theta(g\mid a)$, whose blind value is $\max_a\bar W_\pi(g\mid a)$; the first inequality is T1 for each $g$, averaged, and the second is T4's summation. The output side enters only through the averaged world, and the agent's learning of $\theta$ only through $\Lambda(P)$. The bound is attained beyond the trivial case $|\Theta|=1$: for cyclic-shift worlds $W_\theta(y\mid a)=\ind{y=a+\theta\bmod M}$ with $\pi$ uniform, identity experience and $G=Y$, the averaged world is uniform ($C_\infty(\bar W_\pi)=0$), $\Lambda(P)=M$, and the agent that plays $a=g-\theta$ has $s=1$, equal to both bounds. It is a joint converse with no coding theorem behind it.
 
 \subsection{The learning theorem and the Shtarkov identity}
 
 The learning theorem prices ignorance in sequence prediction. Let $\{P_\theta\}$ be a finite class of sequence models, $\pi$ a prior with $\pi(\theta)>0$, and $\xi=\sum_\theta\pi(\theta)P_\theta$ the Bayes mixture.
 
-\begin{theorem}[Learning theorem; T5; known]\label{thm:learning}
+\begin{theorem}[Learning theorem; T5; known, \citealp{solomonoff1978,cesabianchi2006prediction}]\label{thm:learning}
 For every $\theta$ and sequence $x$, $\xi(x)\ge\pi(\theta)P_\theta(x)$, hence $-\log\xi(x)\le-\log P_\theta(x)+\log(1/\pi(\theta))$: the mixture's regret is at most the world's description length under the prior.
 \end{theorem}
 
-\begin{theorem}[Learning converse; T5b]\label{thm:learning-converse}
+\begin{theorem}[Learning converse; T5b; known]\label{thm:learning-converse}
 Let $x_1,\dots,x_M$ ($M\ge1$) be the distinct outputs of $M$ deterministic worlds. For every predictor $q\ge0$ with $\sum_xq(x)\le1$ some world has $q(x_i)\le1/M$, that is, regret at least $\log M$.
 \end{theorem}
 
-For overlapping stochastic worlds the regret can be much smaller than $\log(1/\pi(\theta))$. T5b is the deterministic case of a classical identity that makes the link between the two sides of the theory exact.
+For overlapping stochastic worlds the regret can be much smaller than $\log(1/\pi(\theta))$. T5b is the deterministic case of a classical identity.
 
 \begin{theorem}[Shtarkov identity; known, \citealp{shtarkov1987universal}]\label{thm:shtarkov}
-View a channel $P$ with finite $O$ and $\Lambda(P)>0$ as a model class for predicting the observation. Every sub-probability $q$ on $O$ has an outcome with $\max_\theta P(o\mid\theta)\ge\Lambda(P)q(o)$, and the normalized maximum-likelihood distribution $q^*(o)=\max_\theta P(o\mid\theta)/\Lambda(P)$ has equality at every $o$. Hence $R(P)=\min_q\max_{o,\theta}\log\big(P(o\mid\theta)/q(o)\big)$, the minimax pointwise log-loss regret of the class.
+View a channel $P$ with finite $O$ and $\Lambda(P)>0$ as a model class for predicting the observation, and let $O^+=\{o:\max_\theta P(o\mid\theta)>0\}$. Every sub-probability $q$ on $O$ has an outcome $o\in O^+$ with $\max_\theta P(o\mid\theta)\ge\Lambda(P)q(o)$, and the normalized maximum-likelihood distribution $q^*(o)=\max_\theta P(o\mid\theta)/\Lambda(P)$ has equality at every $o$. Hence $R(P)=\min_q\max_{o\in O^+,\theta}\log\big(P(o\mid\theta)/q(o)\big)$, the minimax pointwise log-loss regret of the class.
 \end{theorem}
 
-For $M$ deterministic, distinct worlds, $\Lambda=M$ and this is T5b. So $R(P)$ is both the largest attainable control that $P$ confers over all goals (Proposition~\ref{prop:tight-any}) and the minimax regret of predicting the experience itself \citep[ch.~6]{grunwald2007mdl}: the experience and learning theorems are two faces of one quantity. (The identity concerns log-loss, and does not by itself bound control for a given goal.)
+For $M$ deterministic, distinct worlds, $\Lambda=M$ and this is T5b. So the largest value of information that $P$ confers over all goals (Proposition~\ref{prop:tight-any}) equals the minimax regret of predicting the experience itself \citep[ch.~6]{grunwald2007mdl}, a coincidence of maximal leakage and stochastic complexity noted by \citet{rosas2020learning}. The identity concerns log-loss and the goal-uniform maximum: it does not link $\Gamma^*$ for a given goal to the Bayes-mixture regret of T5.
 
 \subsection{When the bound is attained}
 

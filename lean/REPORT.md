@@ -1,23 +1,43 @@
 # Lean formalisation report — A Mathematical Theory of Intelligence
 
-**Status (round-1 revision): `lake build` succeeds; no `sorry`, `admit`, new `axiom` or `native_decide`.
-`Axioms.lean` audits 67 theorems (all of Theory, Extensions, Adaptive, Guessing, Wordle and the circuit
-checker); every one depends only on `propext`, `Classical.choice`, `Quot.sound` (or a subset).**
+**Status (round-2 revision): `lake build` succeeds; no `sorry`, `admit`, new `axiom` or `native_decide`.
+`Axioms.lean` audits 87 theorems (79 for the paper's results and the Wordle kernel — Theory, Extensions,
+Adaptive, Guessing, Wordle, Budget, Round2 — and 8 for the circuit checker of the companion benchmark);
+every one depends only on `propext`, `Classical.choice`, `Quot.sound` (or a subset).**
 
-Machine-checked paper results: T1 (+ deterministic-policy and log forms), Cor. T1b (incl. Λ ≤ |Θ| and
-Λ = |f(Θ)| for deterministic channels), Thm "attainable control" (s ≤ s* ≤ Λ s₀, s₀ ≤ s*, Bayes policy attains s*),
-T2, Prop. "identification attains revealable information" (`ml_attains`), T3 (two-stage, n-round),
-Thm "variable-length adaptive chain rule" (decision trees), Lemma "private randomness" (coin-dependent
-experiments), Lemma "certificate" (deterministic part), Thm "sequential experience theorem", Cor. "Wordle
-ceiling" for deterministic strategies (243^t/M and guess-2 n(g)/M forms, with the verified kernel), T4,
-Thm "input–output", T5, T5b, Thm "Shtarkov identity", Prop. "consistent agents convert perfectly", the
-Wordle kernel properties and the equivalence of the imperative two-pass algorithm with the closed form,
-and the circuit checker.
+Machine-checked paper results (finite sets): T1 (+ deterministic-policy form, log form `control_le_revelation_log'`
+under `s > 0` alone), Cor. T1b (multiplicative forms, Λ ≤ |Θ|, Λ = |f(Θ)| for deterministic channels),
+Thm "attainable control" (s ≤ s* ≤ Λ s₀, s₀ ≤ s*, Bayes policy attains s*), T2, first sentence of Prop.
+"identification attains revealable information" (`ml_attains`), T3 (two-stage, n-round; also
+`chain_rule_rounds'` with `0 ≤ B t` instead of `[Nonempty O]`), Thm "variable-length adaptive chain rule"
+(decision trees), Lemma "private randomness" (coin-dependent experiments), Lemma "certificate" in both orders
+of arrival (`certificate`: outside input after the modelled channel; `certificate_pre`: outside input first),
+expectation (non-statistical) form, Thm "sequential experience theorem", Cor. "Wordle ceiling" for deterministic
+strategies (243^t/M, **238^t/M** via `no_four_green_one_yellow`/`card_realizable`, and guess-2 n(g)/M, with the
+verified kernel), T4, Cor. "input–output" (`input_output_sharp`, per-goal form, and `input_output`), T5, T5b,
+the two halves of Thm "Shtarkov identity", Prop. "consistent agents convert perfectly" end to end
+(`consistent_attains_solved`), the Wordle kernel properties and the equivalence of the imperative two-pass
+algorithm with the closed form (`twoPass_eq_feedback`), and the circuit checker.
 
-NOT machine-checked: Prop. I ≤ R (known), Prop. Fano-type I ≥ d(s‖s₀), Prop. measurable Θ, the statistical
-(confidence) part of the certificate lemma, the randomized extension of the Wordle corollary (an average of
-deterministic ceilings), the numeric value n(trace) = 150 (Python), the cryptographic examples of the
-pricing-computation section.
+New in round 2 — **value of r worst-case bits** (`Budget.lean`, paper Thm "value of r bits" and Prop. "exact
+cases and a gap"): data processing for Λ (`revelation_garble_le`); revelation principle (`bayes_recommendation`,
+`recValue_le_bayesValue`); upper bound s* ≤ min(L·s₀, s_full) (`budget_value_le`, `bayesValue_le_full`);
+the mixing step behind concavity (`revelation_mix_le`, `budget_mix`); identification under the uniform prior,
+V(L) = L/|Θ| for every real 1 ≤ L ≤ |Θ| (`ident_value`, attainment by `leakChannel` and upper bound);
+deterministic channels are menus (`det_channel_menu`); the K₄ gap instance (`subset_gap`: a stochastic channel
+with Λ = 2 attains s* = 1 = Λ·s₀, every deterministic channel with ≤ 2 outputs has s* ≤ 5/6).
+
+NOT machine-checked (same list as the paper, Sec. "Machine-Checked Formalization"): Prop. I ≤ R (known),
+Prop. Fano-type I ≥ d(s‖s₀) (known), Prop. measurable Θ / densities; the statistical (confidence) part of the
+certificate lemma; the randomized extension of the Wordle corollary and the randomized clause of Prop.
+"consistent agents"; all logarithmic forms other than T1's (T1b, T3, certificate, input–output), which follow
+from the multiplicative statements; the max-over-goals identity Λ = max s*/s₀ and the Shtarkov minimax identity
+(each assembled from two checked halves); the restriction of Λ to the support of π; in the value-of-r-bits
+theorem: the LP form, piecewise linearity, monotonicity of V(L)/L, V(1) = s₀, saturation, the corner test,
+the rounding bound and its tightness, the general m-subset family, the "hedge" example and the complexity
+statements; all numerical values (n(trace) = 150, agents' Λ_t, the random-instance checks of
+`papers/p1_theory/scripts/value_bits.py`); the cryptographic examples of the pricing-computation section;
+the synthetic checks.
 
 Naming: the revelation factor Λ(P) = Σ_o max_θ P(o|θ) is `MTI.revelation` (formerly `leakage`; all
 identifiers were renamed, e.g. `control_le_revelation_log`, `revelation_le_card`, `one_le_revelation`,
@@ -28,15 +48,16 @@ identifiers were renamed, e.g. `control_le_revelation_log`, `revelation_le_card`
 ```bash
 export PATH=$HOME/.local/mamba/root/envs/git/bin:$HOME/.elan/bin:$PATH
 cd lean/MTI
-lake build                      # library MTI: Theory, Extensions, Adaptive, Guessing, Wordle, Circuit
+lake build                      # library MTI: Theory, Extensions, Adaptive, Guessing, Wordle, Budget, Round2, Circuit
 lake build wordle_fb circuit_eval   # executables
-lake env lean Axioms.lean > ../axioms_output.txt   # #print axioms for 67 theorems
+lake env lean Axioms.lean > ../axioms_output.txt   # #print axioms for 87 theorems
 ../check_vectors.sh             # differential test vs exp/data/fb_vectors.txt -> vectors=5459241 mismatches=0
 grep -rnwE 'sorry|admit|axiom|native_decide' MTI/*.lean *.lean   # no output
 ```
 
 Toolchain: Lean `v4.38.0-rc2`, Mathlib `v4.38.0-rc2` (lake cache). Files: `MTI/Theory.lean` (T1–T5b),
-`MTI/Extensions.lean`, `MTI/Adaptive.lean`, `MTI/Guessing.lean`, `MTI/Wordle.lean`, `MTI/Circuit.lean`,
+`MTI/Extensions.lean`, `MTI/Adaptive.lean`, `MTI/Guessing.lean`, `MTI/Wordle.lean`, `MTI/Budget.lean`,
+`MTI/Round2.lean`, `MTI/Circuit.lean`,
 `WordleMain.lean`, `CircuitMain.lean` (executables), `Axioms.lean`; `lean/check_vectors.sh`.
 
 ## Definitions (Theory.lean)
@@ -298,7 +319,7 @@ def feedback (g a : Word n) : Fin n → Color := fun i =>
   else if rank g a i < avail g a (g i) then .yellow else .gray
 ```
 
-This is the closed form of the standard two-pass rule (greens first; non-green guess letters scanned left to right, each yellow consuming one unmatched answer occurrence): after `rank i` earlier same-letter non-green positions, `avail − min(rank, avail)` occurrences remain, which is > 0 iff `rank < avail`. Equivalence to an imperative two-pass implementation is not proved in Lean; it is checked empirically by the differential test below. Properties (a)–(e), proved:
+This is the closed form of the standard two-pass rule (greens first; non-green guess letters scanned left to right, each yellow consuming one unmatched answer occurrence): after `rank i` earlier same-letter non-green positions, `avail − min(rank, avail)` occurrences remain, which is > 0 iff `rank < avail`. Equivalence to the imperative two-pass implementation is proved in Lean (`twoPass_eq_feedback`, section "two-pass algorithm = closed form" below); the differential test below additionally checks the Python implementations and the compiled executable against the verified function. Properties (a)–(e), proved:
 
 ### (a) all-green on self
 
@@ -472,3 +493,47 @@ vectors=5459241 mismatches=0
 7. **Certificate lemma** — only the deterministic inequality; the confidence statement (Clopper–Pearson under i.i.d. sampling) is informal.
 
 No statement of the paper was found to be false as written.
+
+## Round-2 additions
+
+### `Round2.lean`
+
+| paper | Lean | line |
+|---|---|---|
+| T1 log form under `0 < s` only (s₀ > 0 derived) | `control_le_revelation_log'` | Round2.lean:30 |
+| Certificate, outside input first: `B·Bm·s₀ < s` and `∀ o', Λ(P(·|·,o')) ≤ Bm` ⇒ `B < Λ(P')` | `certificate_pre` | Round2.lean:53 |
+| n-round chain rule with `0 ≤ B t` (no `[Nonempty O]`) | `chain_rule_rounds'` | Round2.lean:76 |
+| Consistent agents, padded game end to end: #solved = #histories | `consistent_attains_solved` | Round2.lean:98 |
+| Input–output, per-goal form `Σ_{g∈G} ≤ Λ(P)·Σ_{g∈G} max_a W̄(g|a)` | `input_output_sharp` | Round2.lean:121 |
+| Four greens + one yellow never occur (any guess, any length) | `no_four_green_one_yellow` | Round2.lean:139 |
+| 238 realizable patterns (`decide`, kernel reduction) | `card_realizable`, `feedback_mem_realizable` | Round2.lean:156, 158 |
+| Wordle ceiling 238^t/M | `wordle_ceiling_238` | Round2.lean:165 |
+
+`certificate_pre`, `chain_rule_rounds'`, `consistent_attains_solved` and `no_four_green_one_yellow` adapt the
+probe code of the round-2 formal-verification referee.
+
+### `Budget.lean` — the value of r worst-case bits
+
+| paper | Lean | line |
+|---|---|---|
+| Λ(K∘P) ≤ Λ(P) for stochastic post-processing K | `revelation_garble_le` | Budget.lean:37 |
+| Revelation principle: recommendation channel with same Bayes value, Λ no larger | `bayes_recommendation` | Budget.lean:53 |
+| Recommendation channel value ≤ its Bayes value | `recValue_le_bayesValue` | Budget.lean:72 |
+| s* ≤ s_full | `bayesValue_le_full` | Budget.lean:84 |
+| Λ(P) ≤ L ⇒ s* ≤ L·s₀ and s* ≤ s_full | `budget_value_le` | Budget.lean:99 |
+| Λ of a mixture ≤ mixture of Λ | `revelation_mix_le` | Budget.lean:108 |
+| Mixing recommendation channels mixes budgets and values (concavity step) | `budget_mix` | Budget.lean:119 |
+| Λ(leakChannel θ₀ c) = 1 + (|Θ|−1)c | `revelation_leak` | Budget.lean:180 |
+| Identification, uniform prior: V(L) = L/|Θ| for real 1 ≤ L ≤ |Θ| (both halves) | `ident_value` | Budget.lean:192 |
+| Deterministic channel with k outputs = decision rule with ≤ k values (menu) | `det_channel_menu` | Budget.lean:244 |
+| K₄ instance: noisy probe Λ = 2, s* = 1 = Λ·s₀; deterministic ≤ 2 outputs ⇒ s* ≤ 5/6 | `subset_gap` | Budget.lean:285 |
+
+The supremum V(L) is not defined in Lean; its concavity is assembled on paper from `bayes_recommendation`,
+`recValue_le_bayesValue` and `budget_mix`.
+
+### Deviation added in round 2
+
+- **Sequential theorem.** `sequential_experience_theorem` is literally T1 with action set `Fin n → A` and channel
+  `pathProb T`; `act` may depend on the whole leaf, so non-anticipation is not enforced (a harmless
+  generalization). Its content is the reduction; the modelling step that ties each node's experiment to the
+  action chosen there is on paper.

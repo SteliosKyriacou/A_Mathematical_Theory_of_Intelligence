@@ -81,17 +81,18 @@
 \fi
 
 \begin{abstract}%
-We study one question: how much can an agent's experience of an unknown world raise its probability of achieving a goal? A goal is an arbitrary gain function $S:\Theta\times A\to[0,1]$; control is $\Gamma=\log_2(s/s_0)$, the log-ratio of the agent's success to the best blind success under a reference prior; and the revealable information of the experience channel is $R=\log_2\sum_o\max_\theta P(o\mid\theta)$, known as maximal leakage in quantitative information flow and as the logarithm of the Shtarkov sum in universal coding. The known bound $\Gamma\le R$, for every prior, goal and policy, says that there is no control without information. Our scope is narrow: single decision problems over finite or standard Borel world spaces, with information, not computation, priced. We collect, extend and formally verify (in Lean~4) the results needed to use this bound as a certified ceiling for evaluating agents: a variable-length adaptive chain rule, randomized agents, sequences of actions against an open-loop baseline, general world spaces, goal-relative attainable control $\Gamma^*$ that separates agent efficiency from channel relevance, a joint input--output limit, the Shtarkov identity linking the value of information to the regret of learning, and a certificate of outside information with a Fano-type Shannon counterpart. We state exactly which results are machine-checked. In Wordle every quantity is exactly computable: no agent can solve within two guesses more than $150/2315$ of the time. Because policies are unrestricted, the theory does not price computation; we formulate a well-posed, goal-relative version of this pricing problem, show by two cryptographic examples that its answer can range from one bit to a constant fraction of $R$, and leave it open. Empirical studies of humans, AI agents and engineering design tasks are reported in companion papers.
+We study one question about a single decision problem: how much can an agent's experience of an unknown world raise its probability of achieving a given goal? A goal is a gain function $S:\Theta\times A\to[0,1]$; control is $\Gamma=\log_2(s/s_0)$, the log-ratio of the agent's success to the best blind success under a reference prior; and the revealable information of the experience channel is $R=\log_2\sum_o\max_\theta P(o\mid\theta)$, known as maximal leakage in quantitative information flow and as the logarithm of the Shtarkov sum in universal coding. The known ``miracle'' bound $\Gamma\le R$, for every prior, goal and policy, says that there is no control without information, but it is attained only for the most favourable goal. Our main result is its fixed-goal counterpart. For a fixed prior and goal, the best success attainable with experience that reveals at most $r$ worst-case bits is the value of an explicit linear program, concave in $2^r$ and computable in polynomial time; the bound $\Gamma\le R$ is attained at every budget if and only if it is attained at a single corner budget; and experiments with at most $2^r$ outcomes are no better than menus of $2^r$ actions, so they can lose a factor $1-(1-2^{-r})^{2^r}$, no more, and the best of them is NP-hard to find. Around these results we restate, with attribution, the known results needed to use the bound as a certified ceiling for evaluating agents (attainable control is multiplicative $g$-leakage) and add small extensions: a variable-length adaptive chain rule, coin-dependent randomization, an open-loop form for action sequences, measurable world spaces and a certificate of outside information. The finite-set statements listed in the paper are machine-checked in Lean~4; the measurable-space extension, a Fano-type bound, the statistical certificate and the complexity and rounding statements have paper proofs. In Wordle every quantity is exactly computable: no agent can solve within two guesses more than $150/2315$ of the time. Because policies are unrestricted, the theory does not price computation; we formulate a goal-relative version of this pricing problem, show by cryptographic examples that computation can cost one bit, a constant fraction of $R$, or any fraction of the attainable control, and leave it open. Empirical studies are reported in companion papers.
 \end{abstract}
 
 \begin{keywords}
-  quantitative information flow, maximal leakage, value of information, Shtarkov sum, control, agent evaluation, formal verification, Lean
+  quantitative information flow, maximal leakage, value of information, agent evaluation, formal verification
 \end{keywords}
 
 \input{sec_intro}
 \input{sec_related}
 \input{sec_model}
 \input{sec_theorems}
+\input{sec_value}
 \input{sec_examples}
 \input{sec_formal}
 \input{sec_computation}
@@ -100,7 +101,7 @@ We study one question: how much can an agent's experience of an unknown world ra
 \input{sec_ethics}
 \input{sec_contrib}
 
-\acks{We thank the independent AI reviewer instances (Claude, Anthropic) whose four referee reports on the combined manuscript from which this paper was split shaped the theory, in particular the goal-relative formulation of attainable control and of the open problem; their reading is disclosed for transparency and is not peer review. No external funding was received. \emph{Competing interests:} the human author is affiliated with Saisho.ai, which develops AI models for drug-development decision support; no Saisho.ai product is discussed in this paper, and the author declares no other competing interests.}
+\acks{We thank the independent AI reviewer instances (Claude, Anthropic) who read earlier drafts; one of their reports proposed normalizing control by the attainable control $\Gamma^*$, which led to the efficiency ratios of Section~\ref{sec:measure}, and others pointed us to the prior work on $g$-leakage, the generalized Fano inequality and maximal-leakage mechanism design that we now cite. Their reading is disclosed for transparency and is not peer review. No external funding was received. \emph{Competing interests:} the human author is affiliated with Saisho.ai, which develops AI models for drug-development decision support; no Saisho.ai product is discussed in this paper, and the author declares no other competing interests.}
 
 \input{sec_repro}
 
@@ -110,6 +111,6 @@ We study one question: how much can an agent's experience of an unknown world ra
 \input{app_synth}
 
 \vskip 0.2in
-{\small\bibliography{refs}}
+{\footnotesize\bibliography{refs}}
 
 \end{document}

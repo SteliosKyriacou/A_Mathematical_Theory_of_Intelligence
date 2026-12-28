@@ -1,0 +1,49 @@
+\section{The Value of \texorpdfstring{$r$}{r} Worst-Case Bits for a Fixed Goal}
+\label{sec:value}
+
+The experience theorem is a converse: no channel with $R(P)\le r$ lets any agent exceed $2^rs_0$. Proposition~\ref{prop:tight-any} shows that the converse is attained for the most favourable goal, but says nothing about a \emph{given} goal. This section answers the fixed-goal question: for a fixed prior and goal, what is the best success that experience revealing at most $r$ worst-case bits can buy, and what kind of experiment buys it? Write $L=2^r\ge1$ for the budget in revelation factors and
+\[
+V(L)\;=\;V_{\pi,S}(L)\;=\;\sup\big\{\,s^*(S,P)\;:\;P\text{ a stochastic channel with finite }O,\ \Lambda(P)\le L\,\big\},
+\]
+so that $\log(V(L)/s_0)$ is the largest attainable control (Definition~\ref{def:attainable}) at budget $r$. Let $s_{\mathrm{full}}=\sum_\theta\pi(\theta)\max_aS(\theta,a)$ be the full-information value and, for an integer $k\ge1$, let
+\[
+D(k)\;=\;\max_{B\subseteq A,\ |B|\le k}\ \sum_\theta\pi(\theta)\max_{a\in B}S(\theta,a)
+\]
+be the value of the best \emph{menu} of $k$ actions.
+
+\begin{theorem}[Value of $r$ worst-case bits]\label{thm:value}
+Fix $\pi$ and $S$ with $s_0>0$.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Revelation principle.} Every channel can be replaced by the channel that outputs its Bayes action, without lowering $s^*$ or raising $\Lambda$. Hence
+  \begin{equation}\label{eq:valuelp}
+  V(L)=\max\Big\{\sum_{\theta,a}\pi(\theta)x(a\mid\theta)S(\theta,a)\;:\;x(\cdot\mid\theta)\in\Delta(A),\ \ \sum_a\max_\theta x(a\mid\theta)\le L\Big\},
+  \end{equation}
+  the maximum is attained by a channel with output set $A$, and $V(L)$ is the value of a linear program with $|\Theta||A|+|A|$ variables, computable in polynomial time.
+  \item \emph{Shape.} $V(1)=s_0$; $V$ is nondecreasing, concave and piecewise linear on $[1,\infty)$; $V(L)/L$ is nonincreasing, so one more worst-case bit at most doubles the attainable success; and
+  \[
+  V(L)\le\min\big(L\,s_0,\ s_{\mathrm{full}}\big),\qquad V(L)=s_{\mathrm{full}}\ \text{ for }L\ge\min(|A|,|\Theta|).
+  \]
+  \item \emph{When the converse is attained.} Let $L_c=s_{\mathrm{full}}/s_0$. Then $V(L)=\min(Ls_0,s_{\mathrm{full}})$ for every $L\ge1$ if and only if $V(L_c)=s_{\mathrm{full}}$.
+  \item \emph{Deterministic experiments are menus.} For an integer $k$, the best channel with at most $k$ outputs, deterministic or not, has value $D(k)$, and
+  \[
+  \Big(1-\big(1-\tfrac1k\big)^k\Big)\,V(k)\;\le\;D(k)\;\le\;V(k).
+  \]
+  The left inequality holds for the greedy menu, and its constant cannot be improved.
+\end{enumerate}
+\end{theorem}
+
+Parts (i) and (ii) say that the fixed-goal value of revealable information is an explicit, efficiently computable, concave function of the budget. Part (iii) gives a one-point test for when the goal-uniform ceiling $\Gamma\le R$ is also the fixed-goal answer. Part (iv) is the part we find least expected: at an integer budget of $r$ bits the best experiment may need \emph{more} than $2^r$ outcomes and must then be noisy, because every experiment with at most $2^r$ outcomes is no better than a menu of $2^r$ actions. Proofs are in Appendix~\ref{app:proofs}.
+
+\paragraph{Prior work and what is new.} The linear program~\eqref{eq:valuelp}, its convexity in $L$ and the induced deterministic schemes appear in the design of protection mechanisms that trade expected cost against maximal leakage \citep{wu2020optimal}, where for ``staircase'' costs an optimum mixes at most two deterministic schemes, and the identification case is solved for every prior by \citet[Theorem~6]{saeidian2021optimal}. The menu problem $D(k)$ is the $k$-location problem of \citet{cornuejols1977location}, whose greedy algorithm attains $1-(1-1/k)^k$ of its linear-programming relaxation \citep[see also][]{nemhauser1978analysis}; the rounding argument we give in the appendix is the standard one. What we add is the identification of these objects with the value of revealable information for a fixed goal: by the revelation principle, $V(k)$ \emph{is} that relaxation, the integrality gap of the $k$-location relaxation is exactly the price of insisting on experiments with at most $2^r$ outcomes, and the converse $\Gamma\le R$ is attained at every budget exactly when the one-point test (iii) holds. Whether the gap in (iv) occurs is a property of the goal: it does not occur for identification (Proposition~\ref{prop:value-cases}(a)); for staircase costs every point of the curve is a mixture of at most two deterministic schemes \citep{wu2020optimal}; and it occurs, asymptotically as large as the bound allows, for the goals of Proposition~\ref{prop:value-cases}(b).
+
+\begin{proposition}[Exact cases and a gap]\label{prop:value-cases}\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Identification, known.} For $\pi$ uniform on $M$ worlds and $S(\theta,a)=\ind{a=\theta}$, $V(L)=\min(1,L/M)=\min(1,Ls_0)$ for every real $L\ge1$, attained for $L\le M$ by the channel that reveals each world other than a fixed $\theta_0$ with probability $(L-1)/(M-1)$ and otherwise points to $\theta_0$; for integer $L$ also by a partition into $L$ cells \citep[Theorem~6, for every prior]{saeidian2021optimal}.
+  \item \emph{Name a member of a hidden set.} Let $\theta$ be a uniformly random $m$-subset of $\{1,\dots,n\}$ with $n=km$, $A=\{1,\dots,n\}$ and $S(\theta,a)=\ind{a\in\theta}$, so $s_0=1/k$ and $s_{\mathrm{full}}=1$. The noisy probe that reveals a uniformly random member of $\theta$ has $\Lambda=k$ and $s^*=1$, so $V(k)=1=ks_0$; but every experiment with at most $k$ outcomes has $s^*\le D(k)=1-\binom{n-k}{m}/\binom nm$, which tends to $1-(1-1/k)^k$ as $m\to\infty$. For $n=4$, $k=2$ (the hidden world is an edge of $K_4$), one worst-case bit buys certainty, while every two-outcome experiment fails with probability at least $1/6$.
+  \item \emph{A goal far from the converse.} With two equally likely worlds, two specialist actions that succeed only in their own world and a safe action that succeeds with probability $0.9$ in both, $s_0=0.9$, $s_{\mathrm{full}}=1$ and $V(L)=0.9+0.1(L-1)$ on $[1,2]$: at the corner $L_c=10/9$ the converse allows $s=1$ but $V(L_c)=0.911$, so $R=0.152$ bits buy only $\Gamma^*=0.018$ bits.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Computation.} By (i), the value of $r$ bits is easy to compute. Finding the best experiment with at most $2^r$ outcomes is not: with $0/1$ gains and a uniform prior, $|\Theta|\,D(k)$ is the maximum number of elements covered by $k$ sets (worlds are elements, actions are sets), so computing $D(k)$ is NP-hard, and approximating it within a factor $1-1/e+\delta$ for any $\delta>0$ is NP-hard as well \citep{feige1998threshold}. By (iv), the greedy menu attains this factor against $V(k)$ and not only against $D(k)$.
+
+\paragraph{Numerical checks and position.} On 2{,}973 random systems ($|\Theta|,|A|\le7$; \file{papers/p1\_theory/scripts/}) all 14{,}865 random channels satisfied $s^*(S,P)\le V(\Lambda(P))$ (largest excess $9\times10^{-11}$, solver tolerance), $V$ was concave with $V(L)/L$ nonincreasing, the corner test agreed with a direct comparison in all 2{,}958 non-borderline cases, $D(k)\le V(k)$ and the bound of (iv) held, and the identification formula matched the linear program to $10^{-15}$; strict gaps $D(k)<V(k)$ occurred in only 12 of 11{,}889 random (system, $k$) pairs, but systematically in the family (b). Theorem~\ref{thm:value} is a fixed-goal achievability statement in the one-shot, worst-case setting of the experience theorem: the converse $\Gamma\le R$ and the exact value $\log(V(2^R)/s_0)$ now bracket what any agent can do with $r$ revealable bits for its own goal. It is not a coding theorem: there are no rates, blocks or separation, and the value depends on the goal through a linear program rather than a single number.

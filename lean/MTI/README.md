@@ -11,11 +11,13 @@ the paper, is in [`../REPORT.md`](../REPORT.md).
 | `MTI/Theory.lean` | definitions (`success`, `blindValue`, `revelation` = Λ(P), …) and T1 (experience theorem), T1b, T2 (tightness), T3 (adaptive chain rule, n rounds), T4 (action theorem), T5/T5b (Bayes mixture and converse) |
 | `MTI/Extensions.lean` | attainable control (Bayes value, s ≤ s* ≤ Λ·s₀, s₀ ≤ s*), tightness for every channel, Λ ≤ \|Θ\|, Λ of deterministic channels, Shtarkov/NML identity, randomized agents with coin-dependent experiments, input–output theorem, certificate lemma |
 | `MTI/Adaptive.lean` | adaptive strategies as decision trees: Λ ≤ max over paths of ∏ \|O_q\| (variable length, variable alphabets), T1 for trees, sequential experience theorem |
-| `MTI/Guessing.lean` | deterministic guessing games: T1 instantiated for adaptive guessing, padding, the Wordle ceiling 243^t/M and the guess-2 form n(g)/M, consistent agents attain the ceiling |
+| `MTI/Guessing.lean` | deterministic guessing games: T1 instantiated for adaptive guessing, padding, the Wordle ceiling 243^t/M and the guess-2 form n(g)/M, consistent agents attain the ceiling (238^t/M in `Round2.lean`) |
 | `MTI/Wordle.lean` | verified Wordle feedback kernel; proof that the imperative two-pass algorithm equals the closed form |
+| `MTI/Budget.lean` | the value of r worst-case bits for a fixed goal: data processing for Λ, revelation principle, upper bound, mixing (concavity), identification V(L) = L/|Θ|, deterministic channels are menus, the K₄ deterministic-vs-noisy gap |
+| `MTI/Round2.lean` | certificate with outside input first, chain rule with nonnegative bounds, consistent agents end to end, per-goal input–output bound, T1 log form under s > 0, the 238-pattern Wordle bound |
 | `MTI/Circuit.lean` | verified netlist evaluator and sound/complete equivalence checker for the logic tasks |
 | `WordleMain.lean`, `CircuitMain.lean` | executables `wordle_fb`, `circuit_eval` used in differential tests |
-| `Axioms.lean` | `#print axioms` for 67 theorems (output: `../axioms_output.txt`) |
+| `Axioms.lean` | `#print axioms` for 87 theorems (output: `../axioms_output.txt`) |
 
 ## Build
 

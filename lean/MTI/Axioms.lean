@@ -64,6 +64,28 @@ open MTI MTI.Wordle MTI.DTree MTI.Circuit
 #print axioms answer_consistent
 #print axioms consistent_history_iff
 #print axioms indistinguishable
+-- Budget.lean (value of r worst-case bits)
+#print axioms revelation_garble_le
+#print axioms bayes_recommendation
+#print axioms recValue_le_bayesValue
+#print axioms bayesValue_le_full
+#print axioms budget_value_le
+#print axioms revelation_mix_le
+#print axioms budget_mix
+#print axioms revelation_leak
+#print axioms ident_value
+#print axioms det_channel_menu
+#print axioms subset_gap
+-- Round2.lean
+#print axioms control_le_revelation_log'
+#print axioms certificate_pre
+#print axioms chain_rule_rounds'
+#print axioms consistent_attains_solved
+#print axioms no_four_green_one_yellow
+#print axioms card_realizable
+#print axioms feedback_mem_realizable
+#print axioms wordle_ceiling_238
+#print axioms input_output_sharp
 -- Circuit.lean
 #print axioms equiv_iff
 #print axioms equiv_iff_denote
