@@ -53,3 +53,11 @@ New Sec. 5 (`sec_value.tex`, proofs in `app_proofs_value.tex`): value of r worst
 
 ## Alpha-family integration
 New Sec. 7 (`sec_alpha.tex`, "Why Revealable Information? The α-Family"; full proofs in supplement S3, `app_proofs_alpha.tex`) from `theory/alpha_family.md`; Lean `lean/MTI/MTI/Alpha.lean`; checks `scripts/alpha_family.py`. To keep main_submission.pdf ≤ 38 pp, the proofs of Thm "value of r bits" and Prop. "exact cases" (`app_proofs_value.tex`) moved from App. A to supplement S4.
+
+## Round-4 restructure
+Main order: intro, related, model, one-shot bounds (`sec_theorems.tex`, with the Battleship ceiling), α-family,
+value of r bits (with the strip instance), rates, consistency checks (`sec_predictions.tex`), computation, formal,
+discussion. `sec_examples.tex` removed (Battleship → `sec_theorems.tex` §4.4, strip → `sec_value.tex` §6.1,
+certificate example → supplement S6). Supplement adds S6 `app_further.tex` (further known bounds, certificates),
+S7 `app_pnp.tex` (P vs NP), S8 `app_proofs.tex` (former Appendix A). Rates scripts: `scripts/rates/`.
+Response: `reviews/round4/p1/RESPONSE.md`.

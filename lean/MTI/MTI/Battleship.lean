@@ -111,7 +111,7 @@ theorem question_revelation_le_two (q : Θ → Bool) : revelation (detCh q) ≤ 
   have := revelation_le_card (detCh q) (detCh_nonneg q) (detCh_sum q)
   simpa using this
 
-/-- ... with equality iff both answers can occur. -/
+/-- ... with equality when both answers can occur. -/
 theorem question_revelation_eq_two (q : Θ → Bool) (h₁ : ∃ θ, q θ = true)
     (h₂ : ∃ θ, q θ = false) : revelation (detCh q) = 2 := by
   have h := revelation_det q

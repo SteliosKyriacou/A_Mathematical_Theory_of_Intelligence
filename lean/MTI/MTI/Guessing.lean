@@ -53,7 +53,7 @@ theorem hist_kernel : ∀ (t : ℕ) (θ : Θ) (h : Fin t → Pat),
     adaptiveKernel (stepK fb guess) t θ h = if hist fb guess t θ = h then 1 else 0
   | 0, θ, h => by
       simp only [adaptiveKernel]
-      rw [if_pos (funext fun i => i.elim0)]
+      rw [ite_eq_left (funext fun i => i.elim0)]
   | t + 1, θ, h => by
       simp only [adaptiveKernel]
       rw [hist_kernel t θ (Fin.init h), stepK]
@@ -64,11 +64,11 @@ theorem hist_kernel : ∀ (t : ℕ) (θ : Θ) (h : Fin t → Pat),
           fb (guess t (hist fb guess t θ)) θ = h (Fin.last t)) := by
         rw [eq_iff_init_last, hinit, hlast]
       by_cases h1 : hist fb guess t θ = Fin.init h
-      · rw [if_pos h1, one_mul]
+      · rw [ite_eq_left h1, one_mul]
         by_cases h2 : fb (guess t (Fin.init h)) θ = h (Fin.last t)
-        · rw [if_pos h2, if_pos (key.mpr ⟨h1, by rw [h1]; exact h2⟩)]
-        · rw [if_neg h2, if_neg (fun e => h2 (by have := (key.mp e).2; rw [h1] at this; exact this))]
-      · rw [if_neg h1, zero_mul, if_neg (fun e => h1 (key.mp e).1)]
+        · rw [ite_eq_left h2, ite_eq_left (key.mpr ⟨h1, by rw [h1]; exact h2⟩)]
+        · rw [ite_eq_right h2, ite_eq_right (fun e => h2 (by have := (key.mp e).2; rw [h1] at this; exact this))]
+      · rw [ite_eq_right h1, zero_mul, ite_eq_right (fun e => h1 (key.mp e).1)]
 
 theorem revelation_hist (t : ℕ) :
     revelation (adaptiveKernel (stepK fb guess) t) = (univ.image (hist fb guess t)).card := by

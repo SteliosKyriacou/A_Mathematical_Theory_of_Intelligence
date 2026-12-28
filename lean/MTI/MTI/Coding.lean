@@ -1,16 +1,18 @@
 import Mathlib
 
 /-!
-# P4: finite core of the uncooperative-world coding theorem
+# Finite core of the uncooperative-world coding theorem (P1, Section "Rates in an Uncooperative World")
 
 World `θ = (θ_1,…,θ_n)`, `θ_j` i.i.d. `π` on a finite `Θ`. A *local* experiment `(j, e)` returns
 `y ~ P e θ_j`. There is no encoder. This file formalises the finite (finite-horizon, finite
-alphabets) core of `papers/p4_theory/THEORY_P4.md`.
+alphabets) core of P1's rates section (`papers/p1_theory/sec_rates.tex`, proofs in supplement S5,
+`papers/p1_theory/app_proofs_rates.tex`). References below use the LaTeX labels of P1
+(e.g. `thm:coding`(a) is part (a) of the uncooperative coding theorem).
 
 * `Strat`: single-component strategies (finite trees with probe and private-chance nodes);
   `cost`, `dist`: expected number of experiments and expected distortion in world `θ`.
 * `MStrat n`: `n`-component local strategies; `mval`, `mcount`.
-* `sim_dist`, `sim_cost`: **private simulation** (Theorem 1a). Component `j` of any
+* `sim_dist`, `sim_cost`: **private simulation** (P1 `thm:coding`(a)). Component `j` of any
   `n`-component strategy is reproduced exactly by a single-component strategy that simulates the
   other components privately.
 * `lagrangian_converse`: **exact-`n` converse, Lagrangian form.** For every `n`, every local
@@ -24,19 +26,20 @@ alphabets) core of `papers/p4_theory/THEORY_P4.md`.
   `D ≥ (1−1/M)(1 − (1−ε) E N)`, and "repeat until revealed, at most `L` times" meets this line
   with equality for every `L` (so ARQ is optimal, in particular at the lossless point).
 * `noiseless_cell_lagrangian`: for a fair bit and a noiseless shot, `E d + ½ E N ≥ ½`.
-* `expected_budget_counterexample`: the hard-vs-expected budget dichotomy (Theorem 1d). A
+* `expected_budget_counterexample`: the hard-vs-expected budget dichotomy (P1 `thm:coding`(d)). A
   strategy with `E N = n/2` has `P(d_n = 0) ≥ ½` for every `n`, while every strategy with
   `E N ≤ n/2` has `E d_n ≥ ¼`.
-* `price_split`, `zero_price_iff`: the three-term split of the price as an identity, and
-  "no price iff all slacks vanish".
-* `grv_garbling_strict`, `qary_grv_garbling_strict`: strict garbling off the GRV point (Prop 3.2
-  and its `M`-ary version): `R(D_k) < k·C` for `0 < k < 1` (rates in nats, via strict concavity
+* `price_split`, `zero_price_iff`: the three-term split of the price as an identity (`by ring`) and
+  "no price iff all slacks vanish" (an order fact); the mutual-information content of P1
+  `thm:anatomy` (identification and nonnegativity of the three terms) is on paper.
+* `grv_garbling_strict`, `qary_grv_garbling_strict`: strict garbling off the GRV point (the chord step
+  for `k < 1` in P1 `prop:grv`, binary and `M`-ary instances): `R(D_k) < k·C` for `0 < k < 1` (rates in nats, via strict concavity
   of `binEntropy` / `qaryEntropy`); `qaryEntropy_max`: `H_M(1-1/M) = log M`.
 * `bsc_risk_step`, `bsc_risk_chord`, `bsc_weight_bound`, `bsc_potential`, `bsc_chord_lower_bound`:
   for a uniform bit seen through BSC(`p`), every adaptive strategy has
   `E d + (½−p) E N ≥ ½` (potential `½ − (½−p)|#0 − #1|` on the count lattice), so
   `D*(k) = ½ − (½−p)k` on `[0,1]`: adaptivity cannot beat the non-adaptive chord below one look
-  (Prop 5(i)), and `D*(1) = p` without using Shannon's converse.
+  (the lower bound in P1 `prop:adaptivity`(i); achievability by mixing is on paper), and `D*(1) = p` without using Shannon's converse.
 -/
 
 open Finset
@@ -142,7 +145,7 @@ lemma sim_WF (P : E → Θ → Y → ℝ) (hP : ∀ e θ y, 0 ≤ P e θ y) (hP1
 
 variable [DecidableEq (Fin n)]
 
-/-- **Simulation preserves distortion** (Theorem 1a). -/
+/-- **Simulation preserves distortion** (P1 `thm:coding`(a)). -/
 theorem sim_dist (P : E → Θ → Y → ℝ) (d : Θ → A → ℝ) (j : Fin n) (θ' : Fin n → Θ) (t : Θ) :
     ∀ σ : MStrat n E Y A, (sim P j θ' σ).dist P d t =
       mval P (Function.update θ' j t) (fun a => d t (a j)) σ
@@ -229,7 +232,7 @@ variable {n : ℕ} [DecidableEq (Fin n)] [DecidableEq Θ]
 def lagr (P : E → Θ → Y → ℝ) (d : Θ → A → ℝ) (π : Θ → ℝ) (lam : ℝ) (τ : Strat E Y A) : ℝ :=
   ∑ t, π t * (τ.dist P d t + lam * τ.cost P t)
 
-/-- **Exact-`n` converse, Lagrangian form (Theorem 1a).** For every `n`, every finite local
+/-- **Exact-`n` converse, Lagrangian form (P1 `thm:coding`(a)).** For every `n`, every finite local
 strategy `σ` and every `λ`, if `W` lower-bounds the single-component Lagrangian value of every
 (well-formed) single-component strategy, then
 `E Σ_j d(θ_j, a_j) + λ · E N ≥ n · W` under the product prior. -/
@@ -265,7 +268,7 @@ theorem lagrangian_converse (P : E → Θ → Y → ℝ) (hP : ∀ e θ y, 0 ≤
 
 end Converse
 
-/-! ## 5. Convexity step (Theorem 1a, `D*` form) -/
+/-! ## 5. Convexity step (P1 `thm:coding`(a), `D*` form) -/
 
 /-- If `D*` is convex and antitone on `[0,∞)`, component `j` has distortion `≥ D*(k_j)` and
 `Σ k_j ≤ n k`, then the average distortion is `≥ D*(k)`. -/
@@ -288,7 +291,7 @@ theorem converse_convexity {n : ℕ} (hn : 0 < n) (Dstar : ℝ → ℝ)
     exact mul_le_mul_of_nonneg_left (sum_le_sum fun j _ => hd j) (by positivity)
   linarith
 
-/-! ## 6. Erasure experiments: the converse line and ARQ tightness (Prop 3.3) -/
+/-! ## 6. Erasure experiments: the converse line and ARQ tightness (P1 `prop:erasure`) -/
 
 section Erasure
 
@@ -412,7 +415,7 @@ theorem erasure_repeat_dist (ε : ℝ) (a₀ θ : Θ) :
 
 /-- **ARQ meets the erasure converse with equality for every cap `L`.** Hence the erasure
 `D*(k)` is exactly the line `(1-1/M)(1-(1-ε)k)` at `k = (1-ε^L)/(1-ε)`, and letting `L → ∞`
-the lossless budget `1/(1-ε)` is optimal (Prop 3.3). -/
+the lossless budget `1/(1-ε)` is optimal (P1 `prop:erasure`). -/
 theorem erasure_repeat_tight [Nonempty Θ] (ε : ℝ) (a₀ : Θ) (L : ℕ) :
     ((Fintype.card Θ : ℝ) - 1) - ((Fintype.card Θ : ℝ) - 1) / Fintype.card Θ * (1 - ε)
       * totN ε (rep a₀ L) = totD ε (rep a₀ L) := by
@@ -425,7 +428,7 @@ theorem erasure_repeat_tight [Nonempty Θ] (ε : ℝ) (a₀ : Θ) (L : ℕ) :
 
 end Erasure
 
-/-! ## 7. The hard-vs-expected budget dichotomy (Theorem 1d) -/
+/-! ## 7. The hard-vs-expected budget dichotomy (P1 `thm:coding`(d)) -/
 
 section Counterexample
 
@@ -483,7 +486,7 @@ lemma mcount_shootAll (θ : Fin n → Bool) (i : Fin n) :
       · subst h; simp; ring
       · simp [h]
 
-/-- **Theorem 1(d).** With a fair bit per component and noiseless shots: the coin-flip strategy
+/-- **P1 `thm:coding`(d).** With a fair bit per component and noiseless shots: the coin-flip strategy
 "with probability ½ shoot everything, otherwise shoot nothing" has `E N = n/2` and
 `P(all n components correct) ≥ ½` for every `n`; yet every mixture of local strategies with
 `E N ≤ n/2` has `E Σ_j d_j ≥ n/4` (i.e. `E d_n ≥ D*(½) = ¼`). So no strong converse holds under
@@ -555,7 +558,7 @@ theorem expected_budget_counterexample (n : ℕ) :
 
 end Counterexample
 
-/-! ## 8. Price anatomy (Theorem 3) and strict garbling off the GRV point (Prop 3.2) -/
+/-! ## 8. Price anatomy (algebra of P1 `thm:anatomy`) and strict garbling off the GRV point (P1 `prop:grv`) -/
 
 /-- The three-term split `kC − R(D) = drift + garbling + mismatch` (an identity). -/
 theorem price_split (kC IH Ia R : ℝ) : kC - R = (kC - IH) + (IH - Ia) + (Ia - R) := by ring
@@ -567,7 +570,7 @@ theorem zero_price_iff {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c
   · intro h; refine ⟨by linarith, by linarith, by linarith⟩
   · rintro ⟨rfl, rfl, rfl⟩; ring
 
-/-- **Strict garbling off the GRV point (Prop 3.2, `k < 1`).** Uniform bit, BSC(`p`), Hamming:
+/-- **Strict garbling off the GRV point (P1 `prop:grv`, `k < 1`).** Uniform bit, BSC(`p`), Hamming:
 mixing "one look" with "no look" gives `D_k = (1-k)/2 + k p`, and in nats
 `R(D_k) = log 2 − h(D_k) < k (log 2 − h(p)) = k C` for `0 < k < 1`, `p ≠ ½`. -/
 theorem grv_garbling_strict {p k : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hp : p ≠ 1 / 2)
@@ -579,7 +582,7 @@ theorem grv_garbling_strict {p k : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hp : p 
   simp only [smul_eq_mul, one_div, Real.binEntropy_two_inv] at h
   rw [one_div]; linarith
 
-/-- **`M`-ary version (Prop 3.2').** For `q`-ary entropy `H_M(D) = D log(M-1) + h(D)` and any
+/-- **`M`-ary version (P1 `prop:grv`, `M`-ary instance).** For `q`-ary entropy `H_M(D) = D log(M-1) + h(D)` and any
 `D₀ ≠ q` in `[0,1]`: `H_M(D₀) − H_M((1-k)D₀ + k q) < k (H_M(D₀) − H_M(q))` for `0 < k < 1`.
 With `D₀ = 1 − 1/M` (`qaryEntropy_max`), `H_M(D₀) − H_M(D) = R(D)` is the rate–distortion function
 of the uniform `M`-ary source under Hamming loss and `H_M(D₀) − H_M(q)` is the capacity of the
@@ -609,7 +612,7 @@ theorem qaryEntropy_max {M : ℕ} (hM : 2 ≤ M) :
   field_simp
   ring
 
-/-! ## 9. BSC cells: `D*(k)` is the chord on `[0,1]` (Prop 5(i), adaptive = non-adaptive for `k ≤ 1`) -/
+/-! ## 9. BSC cells: `D*(k)` is the chord on `[0,1]` (lower bound of P1 `prop:adaptivity`(i)) -/
 
 section BSC
 
@@ -752,7 +755,7 @@ theorem bsc_potential {p : ℝ} (hp0 : 0 ≤ p) (hp : p ≤ 1 / 2) :
             rw [← sum_mul, hk.2.1, one_mul]
         _ ≤ _ := sum_le_sum fun y _ => mul_le_mul_of_nonneg_left (IH y) (hk.1 y)
 
-/-- **Prop 5(i).** Uniform bit, BSC(`p`), Hamming: every adaptive strategy satisfies
+/-- **P1 `prop:adaptivity`(i), lower bound.** Uniform bit, BSC(`p`), Hamming: every adaptive strategy satisfies
 `E d + (½ − p) E N ≥ ½`, i.e. `D*(k) ≥ ½ − (½−p) k`. One look attains this at `k = 1`, so on
 `[0,1]` the adaptive optimum equals the non-adaptive chord, and `D*(1) = p`. -/
 theorem bsc_chord_lower_bound {p : ℝ} (hp0 : 0 ≤ p) (hp : p ≤ 1 / 2) (τ : Strat Unit Bool Bool)

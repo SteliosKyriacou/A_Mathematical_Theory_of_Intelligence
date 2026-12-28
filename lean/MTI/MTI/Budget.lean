@@ -336,10 +336,10 @@ theorem subset_gap :
       intro θ
       have hmem : h θ ∈ B := mem_image_of_mem h (mem_univ θ)
       by_cases hc : (k4edge θ).1 ∈ B ∨ (k4edge θ).2 ∈ B
-      · rw [if_pos hc]; exact k4gain_le_one θ (h θ)
-      · rw [if_neg hc]
+      · rw [ite_eq_left hc]; exact k4gain_le_one θ (h θ)
+      · rw [ite_eq_right hc]
         unfold k4gain
-        rw [if_neg]
+        rw [ite_eq_right]
         rintro (h1 | h1)
         · exact hc (Or.inl (h1 ▸ hmem))
         · exact hc (Or.inr (h1 ▸ hmem))

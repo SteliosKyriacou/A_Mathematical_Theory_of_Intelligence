@@ -194,7 +194,7 @@ theorem revelation_det [DecidableEq O] (f : Θ → O) :
       · simpa using le_colMax (fun θ o => if f θ = o then (1 : ℝ) else 0) θ (f θ)
     · apply le_antisymm
       · exact sup'_le _ _ fun θ' _ => by
-          dsimp only; rw [if_neg]; intro h; exact ho (mem_image.mpr ⟨θ', mem_univ _, h⟩)
+          dsimp only; rw [ite_eq_right]; intro h; exact ho (mem_image.mpr ⟨θ', mem_univ _, h⟩)
       · exact (show (0 : ℝ) ≤ _ by split_ifs <;> norm_num).trans
           (le_colMax (fun θ o => if f θ = o then (1 : ℝ) else 0) (Classical.arbitrary Θ) o)
   simp_rw [this]

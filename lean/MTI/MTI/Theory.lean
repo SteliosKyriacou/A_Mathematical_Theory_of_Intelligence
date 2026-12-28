@@ -150,7 +150,7 @@ instance : NeZero (2 ^ k) := ⟨pow_ne_zero k two_ne_zero⟩
 
 theorem tight_success : success (tPrior k) (tGain k) (tChan k) (tPol k) = 1 := by
   unfold success tPrior tGain tChan tPol
-  simp only [mul_ite, mul_one, mul_zero, sum_ite_eq, mem_univ, if_true, sum_ite_eq']
+  simp only [mul_ite, mul_one, mul_zero, sum_ite_eq, mem_univ, ite_true, sum_ite_eq']
   simp [card_univ, Fintype.card_fin]
 
 theorem tight_blindValue : blindValue (tPrior k) (tGain k) = 1 / (2 : ℝ) ^ k := by

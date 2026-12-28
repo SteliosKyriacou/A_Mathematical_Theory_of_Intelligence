@@ -44,11 +44,13 @@ World"): the every-n converse of the coding theorem in Lagrangian form, n·W ≤
 strategy tree, every n and every λ (`lagrangian_converse`), through exact private simulation (`MStrat.sim_dist`,
 `MStrat.sim_cost`, `MStrat.sim_WF`) and product-prior resampling (`prodW_update`, `sum_resample`), with the convexity step
 (`converse_convexity`); the expected-budget counterexample (`expected_budget_counterexample`, `noiseless_cell_lagrangian`);
-the three-term identity of the price and its zero-price equivalence (`price_split`, `zero_price_iff`; algebra only);
+the trivial algebra behind the anatomy of the price (`price_split`, proved `by ring`, and `zero_price_iff`, an order
+fact; these are listed for completeness and carry none of the theorem's information-theoretic content);
 the strict chord (garbling) inequality off the matched point, binary and M-ary (`grv_garbling_strict`,
 `qary_grv_garbling_strict`, `qaryEntropy_max`); the erasure converse and the tightness of repeat-until-revealed
 (`erasure_converse`, `erasure_repeat_cost`, `erasure_repeat_dist`, `erasure_repeat_tight`); and, for a uniform bit seen
-through BSC(p), E d + (½−p) E N ≥ ½ for every finite adaptive strategy (`bsc_risk_step`, `bsc_risk_chord`,
+through BSC(p), E d + (½−p) E N ≥ ½ for every finite adaptive strategy (the lower bound in Prop. "adaptivity" (i);
+achievability by mixing is on paper) (`bsc_risk_step`, `bsc_risk_chord`,
 `bsc_weight_bound`, `bsc_potential`, `bsc_chord_lower_bound`).
 
 NOT machine-checked (same list as the paper, Sec. "Machine-Checked Formalization"): Prop. I ≤ R (known),
@@ -72,7 +74,7 @@ numbers, Thm "what singles out R" (iii)–(iv), Thm "α-control bound", Thm "two
 other properties of D*, achievability and the strong converse, every mutual-information statement (the single-letter
 cooperative bound and the information content of the anatomy; the chain rule over strategy trees is not formalised)
 and the results resting on it, the noisy-probe, universal-menu, adaptivity (ii)–(iii), goal-dependence and one-shot
-propositions, the exponent theorem, and all numbers (scripts in `papers/p4_theory/scripts/`).
+propositions, the exponent theorem, and all numbers (scripts in `papers/p1_theory/scripts/rates/`).
 
 Naming: the revelation factor Λ(P) = Σ_o max_θ P(o|θ) is `MTI.revelation` (formerly `leakage`; all
 identifiers were renamed, e.g. `control_le_revelation_log`, `revelation_le_card`, `one_le_revelation`,
@@ -92,8 +94,6 @@ grep -rnwE 'sorry|admit|axiom|native_decide' MTI/*.lean *.lean   # no output
 Toolchain: Lean `v4.38.0-rc2`, Mathlib `v4.38.0-rc2` (lake cache). Files: `MTI/Theory.lean` (T1–T5b),
 `MTI/Extensions.lean`, `MTI/Adaptive.lean`, `MTI/Guessing.lean`, `MTI/Budget.lean`,
 `MTI/Additions.lean`, `MTI/Battleship.lean`, `MTI/Alpha.lean`, `MTI/Coding.lean`, `MTI/Circuit.lean`, `CircuitMain.lean` (executable), `Axioms.lean`.
-The Wordle kernel (`Wordle.lean`, `WordleMain.lean`, `check_vectors.sh`) is no longer part of the development
-(it remains in the git history).
 
 ## Definitions (Theory.lean)
 
@@ -369,7 +369,7 @@ questions are arbitrary `q : Θ → Bool`; channels are `detCh` (Budget.lean). A
 | |Outcome k| = 2k+1 (= 9 for four ships) | `card_outcome` | 67 |
 | a shot is water iff the tile is unoccupied | `shot_eq_none_iff` | 81 |
 | question: Λ ≤ 2 | `question_revelation_le_two` | 110 |
-| question: Λ = 2 iff both answers occur | `question_revelation_eq_two` | 115 |
+| question: Λ = 2 if both answers occur (the converse, Λ = 1 otherwise, is on paper) | `question_revelation_eq_two` | 115 |
 | one question at most doubles success (any goal, any policy) | `question_one_bit` | 127 |
 | shot: Λ ≤ 2k+1 | `shot_revelation_le` | 135 |
 | one shot: next-shot hit rate ≤ (2k+1)·s₀ | `shot_hit_bound` | 144 |
@@ -611,15 +611,15 @@ S ≤ 1 (identification satisfies both); `R_tensor`, `R_garble_le` carry the pos
 
 | paper | Lean | line |
 |---|---|---|
-| Thm "coding" (a): private simulation reproduces component j's distortion and real-experiment count | `MStrat.sim_dist`, `MStrat.sim_cost`, `MStrat.sim_WF` | Coding.lean:146, 160, 134 |
-| product-prior resampling Σ_θ w(θ) Σ_t π(t) F(θ[j↦t]) = Σ_θ w(θ) F(θ) | `prodW_update`, `sum_resample` | Coding.lean:184, 196 |
-| Thm "coding" (a), every-n converse, Lagrangian form | `lagrangian_converse` | Coding.lean:236 |
-| Thm "coding" (a), convexity step | `converse_convexity` | Coding.lean:272 |
-| Thm "coding" (d): E N = n/2, P(all correct) ≥ ½, every mixture with E N ≤ n/2 has E Σ d ≥ n/4 | `expected_budget_counterexample`, `noiseless_cell_lagrangian` | Coding.lean:491, 437 |
-| Thm "anatomy": kC − R = drift + garble + mismatch; zero iff all vanish (algebra) | `price_split`, `zero_price_iff` | Coding.lean:561, 564 |
-| Prop "matched points are isolated": strict chord inequality, binary and M-ary | `grv_garbling_strict`, `qary_grv_garbling_strict`, `qaryEntropy_max` | Coding.lean:573, 587, 597 |
-| Prop "erasures": converse line and tightness of repeat-until-revealed | `erasure_converse`, `erasure_repeat_cost`, `erasure_repeat_dist`, `erasure_repeat_tight` | Coding.lean:335, 396, 405, 416 |
-| Prop "adaptivity" (i): E d + (½−p) E N ≥ ½ for BSC(p) | `bsc_risk_step`, `bsc_risk_chord`, `bsc_weight_bound`, `bsc_potential`, `bsc_chord_lower_bound` | Coding.lean:629, 647, 656, 702, 758 |
+| Thm "coding" (a): private simulation reproduces component j's distortion and real-experiment count | `MStrat.sim_dist`, `MStrat.sim_cost`, `MStrat.sim_WF` | Coding.lean:149, 163, 137 |
+| product-prior resampling Σ_θ w(θ) Σ_t π(t) F(θ[j↦t]) = Σ_θ w(θ) F(θ) | `prodW_update`, `sum_resample` | Coding.lean:187, 199 |
+| Thm "coding" (a), every-n converse, Lagrangian form | `lagrangian_converse` | Coding.lean:239 |
+| Thm "coding" (a), convexity step | `converse_convexity` | Coding.lean:275 |
+| Thm "coding" (d): E N = n/2, P(all correct) ≥ ½, every mixture with E N ≤ n/2 has E Σ d ≥ n/4 | `expected_budget_counterexample`, `noiseless_cell_lagrangian` | Coding.lean:494, 440 |
+| Thm "anatomy": kC − R = drift + garble + mismatch; zero iff all vanish (algebra) | `price_split`, `zero_price_iff` | Coding.lean:564, 567 |
+| Prop "matched points are isolated": strict chord inequality, binary and M-ary | `grv_garbling_strict`, `qary_grv_garbling_strict`, `qaryEntropy_max` | Coding.lean:576, 590, 600 |
+| Prop "erasures": converse line and tightness of repeat-until-revealed | `erasure_converse`, `erasure_repeat_cost`, `erasure_repeat_dist`, `erasure_repeat_tight` | Coding.lean:338, 399, 408, 419 |
+| Prop "adaptivity" (i): E d + (½−p) E N ≥ ½ for BSC(p) | `bsc_risk_step`, `bsc_risk_chord`, `bsc_weight_bound`, `bsc_potential`, `bsc_chord_lower_bound` | Coding.lean:632, 650, 659, 705, 761 |
 
 Definitions: `Strat` (single-component trees: `stop` / `probe` / `mix`, the last a private coin), `Strat.cost`,
 `Strat.dist`, `Strat.WF`; `MStrat` (n-component local trees, no coin nodes: randomized strategies are mixtures and all

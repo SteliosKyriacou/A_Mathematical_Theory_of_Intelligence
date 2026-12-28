@@ -1,7 +1,7 @@
-\section{Theorems}
+\section{One-Shot Bounds}
 \label{sec:theorems}
 
-Results marked \emph{known} restate, with attribution, results from quantitative information flow, Bayesian prediction or universal coding; results marked as forms or corollaries are short consequences of them. Proofs not given here are in Appendix~\ref{app:proofs}. Section~\ref{sec:formal} lists exactly which statements are machine-checked, and \supp{1} gives the Lean name of each.
+Results marked \emph{known} restate, with attribution, results from quantitative information flow; results marked as forms or corollaries are short consequences of them. Proofs not given here are in \supp{8}; Section~\ref{sec:formal} lists exactly which statements are machine-checked, and \supp{1} gives the Lean name of each. Further known bounds that the evaluation of agents uses (an action theorem and an input--output bound, a sequential form for trajectory goals, the learning theorem and the Shtarkov identity, perfect conversion by consistent agents, and a certificate of outside information in both orders of arrival) are stated and proved in \supp{6}.
 
 \subsection{The experience theorem and attainable control}
 
@@ -44,7 +44,7 @@ For every channel $P$, with $\pi$ uniform on $\Theta$, $A=\Theta$ and $S(\theta,
 
 This is the fact that a uniform prior attains the one-try capacity of the channel \citep{braun2009oneTry}, extended to gain functions by \citet{alvim2012gain}. It justifies $R$ as the measure of information for an agent whose goal is not fixed in advance, because the maximizing goal is chosen adversarially. For a given goal the benchmark is $\Gamma^*$.
 
-Proposition~\ref{prop:general-theta} (Appendix~\ref{app:proofs}, paper proof only) extends T1 to measurable world and action sets with countable $O$ or observation densities; examples are a \emph{deterministic} quantized simulator, where $\Lambda$ is the number of reachable transcripts, and a Gaussian location model.
+The measurable-space form of T1 (\supp{8}, paper proof only) extends T1 to measurable world and action sets with countable $O$ or observation densities; examples are a \emph{deterministic} quantized simulator, where $\Lambda$ is the number of reachable transcripts, and a Gaussian location model.
 
 \subsection{Interaction: adaptive chain rules}
 
@@ -75,95 +75,13 @@ Let an agent draw a coin $r\sim\nu$ independently of $\theta$ and then run an ex
 
 If the coin influences the experiment but is not observed (an agent that forgets its seed), the channel is the mixture $\sum_r\nu(r)P_r$, and $\Lambda(\sum_r\nu(r)P_r)\le\sum_r\nu(r)\Lambda(P_r)$ by subadditivity of the maximum, so the same bound holds.
 
-The chain rule also turns T1 into a certificate of information that did not come through the modelled channel. Outside information can arrive after the modelled experience, or before it, in which case it may change which experiments the agent runs (training data and memorized answers are of this kind).
+\subsection{Battleship: two experiments, two revelation factors}
+\label{sec:battleship}
 
-\begin{lemma}[Certificate of outside information]\label{lem:certificate}
-Assume (i) $\theta\sim\pi$, the reference prior used for $s_0$, and (ii) $s$ is the expected success under $\pi$ of an action that is any, possibly randomized, function of the modelled experience $o$ and an outside input $o'$.
-\begin{enumerate}[label=(\alph*)]
-  \item \emph{Outside input after the modelled channel:} if $o\sim P(\cdot\mid\theta)$ and $o'\sim P'(\cdot\mid\theta,o)$, then $R(P')\ge\log(s/s_0)-R(P)$, where $R(P'):=\max_oR(P'(\cdot\mid\cdot,o))$.
-  \item \emph{Outside input first:} if $o'\sim P'(\cdot\mid\theta)$ and then $o\sim P(\cdot\mid\theta,o')$, then $R(P')\ge\log(s/s_0)-\max_{o'}R\big(P(\cdot\mid\cdot,o')\big)$.
-\end{enumerate}
-In both cases any bound $\Lambda$ on the modelled channel that holds uniformly over the agent's strategies, such as $9^t2^q$ after $t$ shots and $q$ questions in Battleship (Corollary~\ref{cor:battleship}), may replace the maximum, and $s>\Lambda s_0$ certifies an outside channel with $R(P')>0$. \emph{Statistical version:} if items $\theta_1,\dots,\theta_n$ are drawn i.i.d.\ from $\pi$ independently of the agent, the agent carries no state from item to item, and $p_{\mathrm{lo}}$ is a one-sided $(1-\delta)$ lower confidence bound for $s$ (for example Clopper--Pearson), then with confidence $1-\delta$, $R(P')\ge\log(p_{\mathrm{lo}}/s_0)-\log\Lambda$.
-\end{lemma}
-\begin{proof}
-In (a), $s\le\Lambda(P)\Lambda(P')s_0$ by Theorems~\ref{thm:experience} and~\ref{thm:chain}; in (b), $s\le\Lambda(P')\max_{o'}\Lambda(P(\cdot\mid\cdot,o'))s_0$ by the same theorems with the stages exchanged. Under the sampling model the outcomes are i.i.d.\ Bernoulli$(s)$, so $s\ge p_{\mathrm{lo}}$ with probability at least $1-\delta$.
-\end{proof}
-The certified quantity is in worst-case bits: the revealable information of a hypothetical outside channel, not storage or Shannon information. Its Shannon counterpart, from Proposition~\ref{prop:fano} and the chain rule for mutual information, is $I(\theta;O'\mid O)\ge d(s\|s_0)-I(\theta;O)$, typically far smaller. Both are relative to the reference prior: if items come from $\pi^*\ne\pi$, the excess may reflect only the mismatch. An agent that carries state across items (memory, learning, ``answers do not repeat'') makes outcomes dependent and lets the outside channel vary with the item; a martingale (betting) lower confidence bound for the average conditional success then certifies $\max_iR(P'_i)\ge\log(p_{\mathrm{lo}}/s_0)-\log\Lambda$. For a fixed, editorially chosen sequence of items the confidence statement is heuristic.
-
-\subsection{Sequences of actions}
-
-\begin{theorem}[Sequential experience theorem; a form of T1]\label{thm:sequential}
-Let an agent take actions $a_1,\dots,a_n$, observing after each of $a_1,\dots,a_{n-1}$ an outcome whose law may depend on $\theta$, on past actions and on past outcomes, and let the goal $S(\theta,a_1\cdots a_n)\in[0,1]$ depend on $\theta$ and the whole action sequence. For a deterministic agent whose observation-history channel (the outcomes that precede its actions) is $P_{\mathrm{pol}}$,
-\[
-s\le\Lambda(P_{\mathrm{pol}})\,s_0^{\mathrm{OL}},\qquad s_0^{\mathrm{OL}}=\max_{\bar a\in A^n}\sum_\theta\pi(\theta)S(\theta,\bar a),
-\]
-the value of the best \emph{open-loop} action sequence; $\Lambda(P_{\mathrm{pol}})$ is bounded by Theorem~\ref{thm:tree}, and randomized agents are covered by Lemma~\ref{lem:random}, since by Kuhn's theorem (perfect recall) a behavioural strategy is equivalent to a mixture of deterministic ones \citep{kuhn1953extensive}.
-\end{theorem}
-
-A final outcome after $a_n$ does not change the bound: the goal does not see it. The theorem is T1 with action set $A^n$ (Appendix~\ref{app:proofs}); its content is the reduction. It covers trajectory goals whose conditional expected value given $\theta$ and the actions does not depend on past outcomes (for example bandits whose rewards depend only on the arm and $\theta$), and any goal once $\theta$ includes all randomness of the world. Goals that depend on realized outcomes beyond $\theta$ are not covered, unless the outcome channel is included in $\theta$: with $|\Theta|=1$ ($\Lambda=1$), a fair coin as first outcome and the goal of copying it with $a_2$, $s_0^{\mathrm{OL}}=1/2$ but the closed-loop agent has $s=1$. Feedback control against process noise with known dynamics is of this kind, and fits the theory only when the noise is part of $\theta$, so that observing it counts as revealable information (Section~\ref{sec:model}). For ``solve within $k$ guesses'' the open-loop baseline $k/M$ is weak; a convention gives a sharper ceiling.
-
-\begin{definition}[Padding convention]\label{def:padding}
-In an identification game with an ``all-correct'' answer (as in Mastermind), the \emph{padded} agent repeats the solving guess after seeing that answer. ``Solved within $k$ guesses'' is then the event that its $k$-th guess equals $\theta$: a terminal action that depends on $k-1$ rounds of feedback.
-\end{definition}
-
-In Battleship, the running example (Section~\ref{sec:battleship}), the world places $k$ labelled ships on a grid; a \emph{shot} at a tile returns water, a hit on a named ship, or a hit that sinks it, and a \emph{question} is any yes/no function of the board.
+We use the version of Battleship in the BattleshipQA study \citep{grand2026battleship}, which the companion paper \citepthree{} plays with human and AI agents. The world $\theta$ is a placement of $m=4$ labelled ships on an $8\times8$ grid, each a horizontal or vertical line of 2--5 tiles, without overlap. The reference prior is the published board generator (ships placed one after another, uniformly over the free lines), conditioned on the multiset $\mathcal L$ of ship lengths, which the player is shown: $\pi_{\mathcal L}=\pi(\cdot\mid\mathcal L)$. A \emph{shot} at a tile returns water, a hit on a named ship, or a hit that sinks it; a \emph{question} is any yes/no function of the board, answered correctly. A game allows at most 40 shots and 15 questions. Both experiments are deterministic channels, so the revelation factor of each is the number of answers that can occur (Corollary~\ref{cor:card}).
 
 \begin{corollary}[Battleship ceiling]\label{cor:battleship}
-In Battleship with any prior over boards, a yes/no question has $\Lambda\le2$ (one worst-case bit, with equality if and only if both answers can occur), and a shot has $\Lambda\le2k+1$ ($\log_29=3.17$ bits in the game), and $\Lambda\le k+1$ for the first shot if every ship has at least two tiles. Hence an agent, possibly randomized, that makes $t$ shots and asks $q$ questions, in any adaptive order, and then takes any action succeeds, for every goal, with probability at most $\min\big(1,(2k+1)^t2^q\,s_0\big)$; for the goal ``this shot hits'', $s_0=\max_x\pi(x\text{ occupied})$.
+In Battleship with $m$ ships and any prior over boards, a yes/no question has $\Lambda\le2$ (one worst-case bit; $\Lambda=2$ when both answers can occur), a shot has $\Lambda\le2m+1$ ($\log_29=3.17$ bits in the game), and the first shot has $\Lambda\le m+1$ if every ship has at least two tiles. Hence an agent, possibly randomized, that makes $t$ shots and asks $q$ questions, in any adaptive order, and then takes any action succeeds, for every goal, with probability at most $\min\big(1,(2m+1)^t2^q\,s_0\big)$.
 \end{corollary}
 
-This is the decision-tree counting bound familiar from sorting and Mastermind \citep{knuth1976mastermind,chvatal1983mastermind}, with two experiment types of different revelation factors. For ``this shot hits'' it is vacuous after one shot (Section~\ref{sec:battleship}).
-
-\subsection{Innate knowledge relative to a reference prior}
-\label{sec:nature-nurture}
-
-The accounting is relative to the analyst's reference prior: knowledge of $\pi$ is free, and only correlation with the \emph{realized} world counts. Within it, innate structure $o_0$ (from a design or evolutionary channel $P_0$), learned data $o_1\sim P_1(\cdot\mid\theta,o_0)$ and instruction $o_2\sim P_2(\cdot\mid\theta,o_0,o_1)$ form an adaptive channel, so $\Gamma\le R(P_0)+\max R(P_1)+\max R(P_2)$. This is an interpretation, not a substantive result. The number of innate bits depends on the reference prior: ``good inductive bias'' is knowledge of $\pi$ and is not counted unless the analyst adopts a hierarchical model with a hyperprior, on which the count then depends. For example, in Battleship let the reference prior be the board generator's unconditional prior $\pi$, under which the multiset $L$ of ship lengths is random (35 multisets), and let the goal be ``the first shot hits''. A player who is shown $L$, as the game's interface does, has received a deterministic channel with $R(P_0)=\log_235=5.13$ bits, yet for this goal it is worth exactly $\Gamma^*=0$ bits ($\kappa=0$): the generator is invariant under the symmetries of the board, and for every $L$ the best first shot is one of the four central tiles, so the best blind shot under $\pi$ is already the best shot given $L$. Against $\pi_L=\pi(\cdot\mid L)$ it is free by construction. A policy chosen by a designer who knows $\theta$ is itself innate design, with $R(P_0)\le\log(\text{number of designs})$, which is valid but vacuous for realistic agents.
-
-\subsection{The action theorem and a joint input--output bound}
-
-The world also limits the output side. Let $W:A\to\Delta(Y)$ be a known world channel; the agent receives a goal $g$ drawn uniformly from $G\subseteq Y$, $|G|=M\ge1$, chooses $a\sim Q(\cdot\mid g)$, and succeeds if the outcome is $g$.
-
-\begin{theorem}[Action theorem; T4; known]\label{thm:action}
-For every policy $Q$, $\frac1M\sum_{g\in G}\sum_aQ(a\mid g)W(g\mid a)\le\frac1M\sum_y\max_aW(y\mid a)=2^{C_\infty(W)}/M$. An agent cannot reliably steer the world to more than $2^{C_\infty(W)}$ distinct futures.
-\end{theorem}
-
-This is the one-shot converse for communication over $W$ with a trivial decoder \citep{polyanskiy2010channel}; for a deterministic world it is Ashby's law of requisite variety \citep{ashby1956}. For set-valued goals the ``number of futures'' reading holds for pairwise disjoint target sets. When the world is unknown, T1 applied to each goal combines the two sides.
-
-\begin{corollary}[Input--output bound]\label{thm:io}\label{thm:joint}
-Let $\theta\sim\pi$ be unknown with world channels $W_\theta$; let the agent receive $g$ uniform on $G\subseteq Y$, $|G|=M$, observe $o\sim P(\cdot\mid\theta)$, act by $Q(a\mid o,g)$, and succeed if the outcome is $g$. With $\bar W_\pi(y\mid a)=\sum_\theta\pi(\theta)W_\theta(y\mid a)$,
-\[
-s\;\le\;\Lambda(P)\,\frac1M\sum_{g\in G}\max_a\bar W_\pi(g\mid a)\;\le\;\Lambda(P)\,2^{C_\infty(\bar W_\pi)}/M,
-\]
-so $\log M+\log s\le R(P)+C_\infty(\bar W_\pi)$.
-\end{corollary}
-
-For each $g$, $Q(\cdot\mid\cdot,g)$ is a policy for the goal $S_g(\theta,a)=W_\theta(g\mid a)$, whose blind value is $\max_a\bar W_\pi(g\mid a)$; the first inequality is T1 for each $g$, averaged, and the second is T4's summation. The output side enters only through the averaged world, and the agent's learning of $\theta$ only through $\Lambda(P)$. The bound is attained beyond the trivial case $|\Theta|=1$: for cyclic-shift worlds $W_\theta(y\mid a)=\ind{y=a+\theta\bmod M}$ with $\pi$ uniform, identity experience and $G=Y$, the averaged world is uniform ($C_\infty(\bar W_\pi)=0$), $\Lambda(P)=M$, and the agent that plays $a=g-\theta$ has $s=1$, equal to both bounds. It is a joint converse with no coding theorem behind it.
-
-\subsection{The learning theorem and the Shtarkov identity}
-
-The learning theorem prices ignorance in sequence prediction. Let $\{P_\theta\}$ be a finite class of sequence models, $\pi$ a prior with $\pi(\theta)>0$, and $\xi=\sum_\theta\pi(\theta)P_\theta$ the Bayes mixture.
-
-\begin{theorem}[Learning theorem; T5; known]\label{thm:learning}
-\citep{solomonoff1978,cesabianchi2006prediction}
-For every $\theta$ and sequence $x$, $\xi(x)\ge\pi(\theta)P_\theta(x)$, hence $-\log\xi(x)\le-\log P_\theta(x)+\log(1/\pi(\theta))$: the mixture's regret is at most the world's description length under the prior.
-\end{theorem}
-
-\begin{theorem}[Learning converse; T5b; known]\label{thm:learning-converse}
-Let $x_1,\dots,x_M$ ($M\ge1$) be the distinct outputs of $M$ deterministic worlds. For every predictor $q\ge0$ with $\sum_xq(x)\le1$ some world has $q(x_i)\le1/M$, that is, regret at least $\log M$.
-\end{theorem}
-
-For overlapping stochastic worlds the regret can be much smaller than $\log(1/\pi(\theta))$. T5b is the deterministic case of a classical identity.
-
-\begin{theorem}[Shtarkov identity; known, \citealp{shtarkov1987universal}]\label{thm:shtarkov}
-View a channel $P$ with finite $O$ and $\Lambda(P)>0$ as a model class for predicting the observation, and let $O^+=\{o:\max_\theta P(o\mid\theta)>0\}$. Every sub-probability $q$ on $O$ has an outcome $o\in O^+$ with $\max_\theta P(o\mid\theta)\ge\Lambda(P)q(o)$, and the normalized maximum-likelihood distribution $q^*(o)=\max_\theta P(o\mid\theta)/\Lambda(P)$ has equality at every $o$. Hence $R(P)=\min_q\max_{o\in O^+,\theta}\log\big(P(o\mid\theta)/q(o)\big)$, the minimax pointwise log-loss regret of the class.
-\end{theorem}
-
-For $M$ deterministic, distinct worlds, $\Lambda=M$ and this is T5b. So the largest value of information that $P$ confers over all goals (Proposition~\ref{prop:tight-any}) equals the minimax regret of predicting the experience itself \citep[ch.~6]{grunwald2007mdl}, a coincidence of maximal leakage and stochastic complexity noted by \citet{rosas2020learning}. The identity concerns log-loss and the goal-uniform maximum: it does not link $\Gamma^*$ for a given goal to the Bayes-mixture regret of T5.
-
-\subsection{When the bound is attained}
-
-\begin{proposition}[Consistent agents convert perfectly]\label{prop:consistent}
-In a deterministic interactive game with a uniform prior over $M$ worlds, identification gain and a guess set containing every world, let a deterministic agent's padded $k$-th guess be, at every history that occurs, a world consistent with that history. Then it solves within $k$ guesses with probability exactly $\Lambda_{k-1}/M$, where $\Lambda_{k-1}$ is its number of distinct $(k{-}1)$-round histories, so $\rho=1$. A randomized agent with this property for every coin outcome attains it coin by coin.
-\end{proposition}
-
-In deterministic identification games, then, the only way to lose control relative to what one's own experience reveals is to guess outside the consistent set. An agent may do this on purpose, to buy more revealable information for later rounds, as information-greedy solvers of Mastermind-type games do with their opening guess.
+This is the decision-tree counting bound familiar from sorting and Mastermind \citep{knuth1976mastermind,chvatal1983mastermind}, with two experiment types of different revelation factors. However cleverly it is chosen, a question reveals at most one worst-case bit; a shot at most $\log_29=3.17$ bits, the first shot at most $\log_25=2.32$ bits, and a shot at a tile known to be water nothing. Over a whole game the chain rule allows at most $40\log_29+15=141.8$ bits, and in any case no more than the logarithm of the number of boards with lengths $\mathcal L$ ($\Lambda\le|\Theta|$), which is between 21.5 and 29.2 bits depending on $\mathcal L$. Revealable information is not what is scarce in Battleship. Take the goal ``this shot hits''. Its blind value $s_0=\max_x\pi_{\mathcal L}(x\text{ occupied})$, computed by exact enumeration of the boards, lies between 0.146 and 0.371 depending on $\mathcal L$, always at one of the four central tiles. Because $S\le1$, no agent's control exceeds $\log(1/s_0)$, between 1.43 and 2.78 bits per shot, while Corollary~\ref{cor:battleship} is vacuous after a single shot because $9s_0>1$ for every $\mathcal L$. What limits a player is how much of the revealable information is relevant to the next shot: the attainable control $\Gamma^*$ of its own experience, which the exact posterior gives shot by shot and against which the companion paper \citepthree{} measures human and AI players. Every number in this paragraph is traced in \file{NUMBERS.md} to \file{scripts/battleship\_example.py}.

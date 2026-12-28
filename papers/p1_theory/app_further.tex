@@ -1,0 +1,115 @@
+\section{Further Known Bounds, Small Extensions and Certificates}
+\label{app:further}
+
+This section collects results that the main text does not need for its argument but that the evaluation of agents and the companion papers use. Results marked \emph{known} restate, with attribution, results from quantitative information flow, Bayesian prediction or universal coding. Numbering is prefixed with S; theorem and section numbers without S refer to the main paper.
+
+\subsection{Sequences of actions}\label{sec:sequences}
+
+\begin{theorem}[Sequential experience theorem; a form of T1]\label{thm:sequential}
+Let an agent take actions $a_1,\dots,a_n$, observing after each of $a_1,\dots,a_{n-1}$ an outcome whose law may depend on $\theta$, on past actions and on past outcomes, and let the goal $S(\theta,a_1\cdots a_n)\in[0,1]$ depend on $\theta$ and the whole action sequence. For a deterministic agent whose observation-history channel (the outcomes that precede its actions) is $P_{\mathrm{pol}}$,
+\[
+s\le\Lambda(P_{\mathrm{pol}})\,s_0^{\mathrm{OL}},\qquad s_0^{\mathrm{OL}}=\max_{\bar a\in A^n}\sum_\theta\pi(\theta)S(\theta,\bar a),
+\]
+the value of the best \emph{open-loop} action sequence; $\Lambda(P_{\mathrm{pol}})$ is bounded by Theorem~\ref{thm:tree}, and randomized agents are covered by Lemma~\ref{lem:random}, since by Kuhn's theorem (perfect recall) a behavioural strategy is equivalent to a mixture of deterministic ones \citep{kuhn1953extensive}.
+\end{theorem}
+
+A final outcome after $a_n$ does not change the bound: the goal does not see it. The theorem is T1 with action set $A^n$ (proof at the end of this section); its content is the reduction. It covers trajectory goals whose conditional expected value given $\theta$ and the actions does not depend on past outcomes (for example bandits whose rewards depend only on the arm and $\theta$), and any goal once $\theta$ includes all randomness of the world. Goals that depend on realized outcomes beyond $\theta$ are not covered, unless the outcome channel is included in $\theta$: with $|\Theta|=1$ ($\Lambda=1$), a fair coin as first outcome and the goal of copying it with $a_2$, $s_0^{\mathrm{OL}}=1/2$ but the closed-loop agent has $s=1$. Feedback control against process noise with known dynamics is of this kind, and fits the theory only when the noise is part of $\theta$, so that observing it counts as revealable information (Section~\ref{sec:model}). For ``solve within $k$ guesses'' the open-loop baseline $k/M$ is weak; a convention gives a sharper ceiling.
+
+\begin{definition}[Padding convention]\label{def:padding}
+In an identification game with an ``all-correct'' answer (as in Mastermind), the \emph{padded} agent repeats the solving guess after seeing that answer. ``Solved within $k$ guesses'' is then the event that its $k$-th guess equals $\theta$: a terminal action that depends on $k-1$ rounds of feedback.
+\end{definition}
+
+\subsection{Innate knowledge relative to a reference prior}
+\label{sec:nature-nurture}
+
+The accounting is relative to the analyst's reference prior: knowledge of $\pi$ is free, and only correlation with the \emph{realized} world counts. Within it, innate structure $o_0$ (from a design or evolutionary channel $P_0$), learned data $o_1\sim P_1(\cdot\mid\theta,o_0)$ and instruction $o_2\sim P_2(\cdot\mid\theta,o_0,o_1)$ form an adaptive channel, so $\Gamma\le R(P_0)+\max R(P_1)+\max R(P_2)$. This is an interpretation, not a substantive result. The number of innate bits depends on the reference prior: ``good inductive bias'' is knowledge of $\pi$ and is not counted unless the analyst adopts a hierarchical model with a hyperprior, on which the count then depends. For example, in Battleship let the reference prior be the board generator's unconditional prior $\pi$, under which the multiset $\mathcal L$ of ship lengths is random (35 multisets), and let the goal be ``the first shot hits''. A player who is shown $\mathcal L$, as the game's interface does, has received a deterministic channel with $R(P_0)=\log_235=5.13$ bits, yet for this goal it is worth exactly $\Gamma^*=0$ bits ($\kappa=0$): the generator is invariant under the symmetries of the board, and for every $\mathcal L$ the best first shot is one of the four central tiles, so the best blind shot under $\pi$ is already the best shot given $\mathcal L$. Against $\pi_{\mathcal L}$ it is free by construction. A policy chosen by a designer who knows $\theta$ is itself innate design, with $R(P_0)\le\log(\text{number of designs})$, which is valid but vacuous for realistic agents.
+
+\subsection{The action theorem and a joint input--output bound}
+
+The world also limits the output side. Let $W:A\to\Delta(Y)$ be a known world channel; the agent receives a goal $g$ drawn uniformly from $G\subseteq Y$, $|G|=M\ge1$, chooses $a\sim Q(\cdot\mid g)$, and succeeds if the outcome is $g$.
+
+\begin{theorem}[Action theorem; T4; known]\label{thm:action}
+For every policy $Q$, $\frac1M\sum_{g\in G}\sum_aQ(a\mid g)W(g\mid a)\le\frac1M\sum_y\max_aW(y\mid a)=2^{C_\infty(W)}/M$. An agent cannot reliably steer the world to more than $2^{C_\infty(W)}$ distinct futures.
+\end{theorem}
+
+This is the one-shot converse for communication over $W$ with a trivial decoder \citep{polyanskiy2010channel}; for a deterministic world it is Ashby's law of requisite variety \citep{ashby1956}. For set-valued goals the ``number of futures'' reading holds for pairwise disjoint target sets. When the world is unknown, T1 applied to each goal combines the two sides.
+
+\begin{corollary}[Input--output bound]\label{thm:io}\label{thm:joint}
+Let $\theta\sim\pi$ be unknown with world channels $W_\theta$; let the agent receive $g$ uniform on $G\subseteq Y$, $|G|=M$, observe $o\sim P(\cdot\mid\theta)$, act by $Q(a\mid o,g)$, and succeed if the outcome is $g$. With $\bar W_\pi(y\mid a)=\sum_\theta\pi(\theta)W_\theta(y\mid a)$,
+\[
+s\;\le\;\Lambda(P)\,\frac1M\sum_{g\in G}\max_a\bar W_\pi(g\mid a)\;\le\;\Lambda(P)\,2^{C_\infty(\bar W_\pi)}/M,
+\]
+so $\log M+\log s\le R(P)+C_\infty(\bar W_\pi)$.
+\end{corollary}
+
+For each $g$, $Q(\cdot\mid\cdot,g)$ is a policy for the goal $S_g(\theta,a)=W_\theta(g\mid a)$, whose blind value is $\max_a\bar W_\pi(g\mid a)$; the first inequality is T1 for each $g$, averaged, and the second is T4's summation. The output side enters only through the averaged world, and the agent's learning of $\theta$ only through $\Lambda(P)$. The bound is attained beyond the trivial case $|\Theta|=1$: for cyclic-shift worlds $W_\theta(y\mid a)=\ind{y=a+\theta\bmod M}$ with $\pi$ uniform, identity experience and $G=Y$, the averaged world is uniform ($C_\infty(\bar W_\pi)=0$), $\Lambda(P)=M$, and the agent that plays $a=g-\theta$ has $s=1$, equal to both bounds. It is a joint converse with no coding theorem behind it.
+
+\subsection{The learning theorem and the Shtarkov identity}
+
+The learning theorem prices ignorance in sequence prediction. Let $\{P_\theta\}$ be a finite class of sequence models, $\pi$ a prior with $\pi(\theta)>0$, and $\xi=\sum_\theta\pi(\theta)P_\theta$ the Bayes mixture.
+
+\begin{theorem}[Learning theorem; T5; known]\label{thm:learning}
+\citep{solomonoff1978,cesabianchi2006prediction}
+For every $\theta$ and sequence $x$, $\xi(x)\ge\pi(\theta)P_\theta(x)$, hence $-\log\xi(x)\le-\log P_\theta(x)+\log(1/\pi(\theta))$: the mixture's regret is at most the world's description length under the prior.
+\end{theorem}
+
+\begin{theorem}[Learning converse; T5b; known]\label{thm:learning-converse}
+Let $x_1,\dots,x_M$ ($M\ge1$) be the distinct outputs of $M$ deterministic worlds. For every predictor $q\ge0$ with $\sum_xq(x)\le1$ some world has $q(x_i)\le1/M$, that is, regret at least $\log M$.
+\end{theorem}
+
+For overlapping stochastic worlds the regret can be much smaller than $\log(1/\pi(\theta))$. T5b is the deterministic case of a classical identity.
+
+\begin{theorem}[Shtarkov identity; known, \citealp{shtarkov1987universal}]\label{thm:shtarkov}
+View a channel $P$ with finite $O$ and $\Lambda(P)>0$ as a model class for predicting the observation, and let $O^+=\{o:\max_\theta P(o\mid\theta)>0\}$. Every sub-probability $q$ on $O$ has an outcome $o\in O^+$ with $\max_\theta P(o\mid\theta)\ge\Lambda(P)q(o)$, and the normalized maximum-likelihood distribution $q^*(o)=\max_\theta P(o\mid\theta)/\Lambda(P)$ has equality at every $o$. Hence $R(P)=\min_q\max_{o\in O^+,\theta}\log\big(P(o\mid\theta)/q(o)\big)$, the minimax pointwise log-loss regret of the class.
+\end{theorem}
+
+For $M$ deterministic, distinct worlds, $\Lambda=M$ and this is T5b. So the largest value of information that $P$ confers over all goals (Proposition~\ref{prop:tight-any}) equals the minimax regret of predicting the experience itself \citep[ch.~6]{grunwald2007mdl}, a coincidence of maximal leakage and stochastic complexity noted by \citet{rosas2020learning}. The identity concerns log-loss and the goal-uniform maximum: it does not link $\Gamma^*$ for a given goal to the Bayes-mixture regret of T5.
+
+\subsection{When the bound is attained}
+
+\paragraph{Conversion ratio.} The \emph{conversion ratio} of the agent's own channel, $\rho=s/(\Lambda(P_\tau)s_0)\in[0,1]$, a ratio of success probabilities, satisfies $\Gamma=R(P_\tau)+\log\rho$ by Theorem~\ref{thm:experience}. In general $\rho\le s/s^*(S,P_\tau)$. For identification under a uniform prior, which includes Mastermind-type guessing games with the padding convention of Definition~\ref{def:padding} (guesses outside $\Theta$ have zero gain, so $s^*$ is unchanged), $s^*(S,P_\tau)=\Lambda(P_\tau)s_0$ (Proposition~\ref{prop:tight-any}). There $R(P_\tau)=\Gamma^*(S,P_\tau)$ and $\rho=s/s^*=2^{-(\text{conversion loss})}$; this is not the conversion efficiency $\chi$, which is a ratio of logarithms.
+
+\begin{proposition}[Consistent agents convert perfectly]\label{prop:consistent}
+In a deterministic interactive game with a uniform prior over $M$ worlds, identification gain and a guess set containing every world, let a deterministic agent's padded $k$-th guess be, at every history that occurs, a world consistent with that history. Then it solves within $k$ guesses with probability exactly $\Lambda_{k-1}/M$, where $\Lambda_{k-1}$ is its number of distinct $(k{-}1)$-round histories, so $\rho=1$. A randomized agent with this property for every coin outcome attains it coin by coin.
+\end{proposition}
+
+In deterministic identification games, then, the only way to lose control relative to what one's own experience reveals is to guess outside the consistent set. An agent may do this on purpose, to buy more revealable information for later rounds, as information-greedy solvers of Mastermind-type games do with their opening guess.
+\subsection{Certificates of outside information}
+\label{sec:contamination}
+
+The chain rule also turns T1 into a certificate of information that did not come through the modelled channel. Outside information can arrive after the modelled experience, or before it, in which case it may change which experiments the agent runs (training data and memorized answers are of this kind).
+
+\begin{lemma}[Certificate of outside information]\label{lem:certificate}
+Assume (i) $\theta\sim\pi$, the reference prior used for $s_0$, and (ii) $s$ is the expected success under $\pi$ of an action that is any, possibly randomized, function of the modelled experience $o$ and an outside input $o'$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Outside input after the modelled channel:} if $o\sim P(\cdot\mid\theta)$ and $o'\sim P'(\cdot\mid\theta,o)$, then $R(P')\ge\log(s/s_0)-R(P)$, where $R(P'):=\max_oR(P'(\cdot\mid\cdot,o))$.
+  \item \emph{Outside input first:} if $o'\sim P'(\cdot\mid\theta)$ and then $o\sim P(\cdot\mid\theta,o')$, then $R(P')\ge\log(s/s_0)-\max_{o'}R\big(P(\cdot\mid\cdot,o')\big)$.
+\end{enumerate}
+In both cases any bound $\Lambda$ on the modelled channel that holds uniformly over the agent's strategies, such as $9^t2^q$ after $t$ shots and $q$ questions in Battleship (Corollary~\ref{cor:battleship} of the main paper), may replace the maximum, and $s>\Lambda s_0$ certifies an outside channel with $R(P')>0$. \emph{Statistical version:} if items $\theta_1,\dots,\theta_n$ are drawn i.i.d.\ from $\pi$ independently of the agent, the agent carries no state from item to item, and $p_{\mathrm{lo}}$ is a one-sided $(1-\delta)$ lower confidence bound for $s$ (for example Clopper--Pearson), then with confidence $1-\delta$, $R(P')\ge\log(p_{\mathrm{lo}}/s_0)-\log\Lambda$.
+\end{lemma}
+\begin{proof}
+In (a), $s\le\Lambda(P)\Lambda(P')s_0$ by Theorems~\ref{thm:experience} and~\ref{thm:chain}; in (b), $s\le\Lambda(P')\max_{o'}\Lambda(P(\cdot\mid\cdot,o'))s_0$ by the same theorems with the stages exchanged. Under the sampling model the outcomes are i.i.d.\ Bernoulli$(s)$, so $s\ge p_{\mathrm{lo}}$ with probability at least $1-\delta$.
+\end{proof}
+The certified quantity is in worst-case bits: the revealable information of a hypothetical outside channel, not storage or Shannon information. Its Shannon counterpart, from Proposition~\ref{prop:fano} and the chain rule for mutual information, is $I(\theta;O'\mid O)\ge \mathrm{kl}(s\|s_0)-I(\theta;O)$, typically far smaller. Both are relative to the reference prior: if items come from $\pi^*\ne\pi$, the excess may reflect only the mismatch. An agent that carries state across items (memory, learning, ``answers do not repeat'') makes outcomes dependent and lets the outside channel vary with the item; a martingale (betting) lower confidence bound for the average conditional success then certifies $\max_iR(P'_i)\ge\log(p_{\mathrm{lo}}/s_0)-\log\Lambda$. For a fixed, editorially chosen sequence of items the confidence statement is heuristic.
+
+
+\paragraph{A certificate in worst-case and in Shannon bits.}
+\label{sec:ex-certificate}
+
+Suppose that in a fraction $\beta$ of games of Battleship the player has seen the board in advance, and then hits with the first shot, and otherwise shoots blind. The first shot has no in-game experience ($R(P)=0$), so Lemma~\ref{lem:certificate} certifies an outside channel with $R(P')\ge\log_2(s_1/s_0)$, where $s_1=\beta+(1-\beta)s_0$ is the first-shot hit rate. For the lengths $\mathcal L=\{2,3,4,5\}$, $s_0=0.292$, and for $\beta=0.01$, $s_1=0.299$ and the certificate is $0.035$ worst-case bits. The peeking channel itself reveals far more: over the $N=512{,}497{,}728$ boards with these lengths its revealable information is $\log_2(1+\beta(N-1))=22.3$ bits, and its Shannon information is $\beta H(\pi_L)\le\beta\log_2N=0.29$ bits; the Fano-type lower bound of Proposition~\ref{prop:fano} gives $\mathrm{kl}(s_1\|s_0)=0.00017$ bits. The certificate is the multiplicative advantage that the outside information confers on the goal, here at most $\log_2(1/s_0)=1.78$ bits whatever the player knows, a goal-relative lower bound on $R(P')$; the Shannon count is the average number of bits transmitted per game. A statistical certificate replaces $s_1$ by a one-sided lower confidence bound, which requires the boards to be drawn from the reference prior; for boards chosen otherwise the confidence statement is heuristic, and a prior that differs from the true distribution of boards can create apparent excess by itself.
+
+The certificate lemma applies to any benchmark: \emph{success beyond what a probe can reveal certifies an outside channel}. If a probe gives an agent experience that can reveal at most $R$ bits about the answer (for example, nothing at all about the answer of a held-out item), then success above $2^Rs_0$ certifies a channel that did not come through the probe: test-set contamination, answers available in advance, or a prior shaped by the test distribution. If items are drawn independently from the reference prior, the agent carries no state across items, $k$ of $n$ are solved, and $p_{\mathrm{lo}}$ is a one-sided $(1-\delta)$ lower confidence bound for the success probability \citep[for example][]{clopper1934}, then with confidence $1-\delta$ the outside channel has revealable information at least $\log_2(p_{\mathrm{lo}}/s_0)-R$ bits.
+
+\paragraph{Relation to existing tests.} Formally, the certificate inverts a family of one-sided binomial tests: it is the largest $b$ for which ``success $\le2^{R+b}s_0$'' is rejected at level $\delta$; at $b=0$ it is a chance-level test of the kind used, with permutations, by \citet{oren2024proving}. Unlike a p-value, it gives a magnitude in worst-case bits that composes with the information the task itself provides, so it applies to interactive tasks with $R>0$, such as Battleship; it needs only outcomes and holds for every agent. On the other hand it assumes that items are drawn from the reference prior, whereas the exchangeability test of \citet{oren2024proving} needs no prior. The corresponding Shannon information is much smaller (the example above).
+
+\paragraph{Probe designs.} Cue-only, option-shuffle, regenerated and post-cutoff probes \citep[for example][]{golchin2024timetravel,mirzadeh2025gsmsymbolic} fit the lemma once the information the probe can reveal is bounded. The certificate is always a \emph{lower} bound: no probe can certify the absence of contamination.
+
+\subsection{Proofs}
+
+\paragraph{Theorem~\ref{thm:sequential}.} A deterministic agent's actions are functions of the observations that precede them, so the sequence $\bar a(h)$ is a function of the history $h$, and each node of its decision tree runs the experiment determined by the action chosen there. Then $s=\sum_\theta\pi(\theta)\sum_hP_{\mathrm{pol}}(h\mid\theta)S(\theta,\bar a(h))$, which is Theorem~\ref{thm:experience} with action set $A^n$ and deterministic policy $h\mapsto\bar a(h)$, whose blind value is $s_0^{\mathrm{OL}}$. An outcome observed after $a_n$ only refines $h$ without changing $\bar a(h)$, so its marginalization leaves $s$ unchanged; the bound with the coarser history channel is the sharper one. A behavioural strategy of an agent with perfect recall is equivalent to a mixture of deterministic strategies \citep{kuhn1953extensive}, to which Lemma~\ref{lem:random} applies.
+
+\paragraph{Theorem~\ref{thm:action} and Corollary~\ref{thm:io}.} For T4, $\sum_aQ(a\mid g)W(g\mid a)\le\max_aW(g\mid a)$; sum over $g\in G$ and enlarge to all $y$. For Corollary~\ref{thm:io}, fix $g$ and apply Theorem~\ref{thm:experience} to the goal $S_g(\theta,a)=W_\theta(g\mid a)$ and the policy $Q(\cdot\mid\cdot,g)$: the success given $g$ is at most $\Lambda(P)\max_a\sum_\theta\pi(\theta)W_\theta(g\mid a)=\Lambda(P)\max_a\bar W_\pi(g\mid a)$. Average over $g\in G$, and enlarge the sum over $G$ to a sum over $Y$ for the second inequality. In the cyclic-shift example, $\bar W_\pi(y\mid a)=1/M$ for all $a,y$, so $\sum_y\max_a\bar W_\pi(y\mid a)=1$.
+
+\paragraph{Theorems~\ref{thm:learning}, \ref{thm:learning-converse} and~\ref{thm:shtarkov}.} $\xi(x)$ is a sum of nonnegative terms, one of which is $\pi(\theta)P_\theta(x)$. For T5b, if $q(x_i)>1/M$ for all $i$ then $\sum_xq(x)>1$. For Theorem~\ref{thm:shtarkov}, if $\max_\theta P(o\mid\theta)<\Lambda(P)q(o)$ for every $o\in O^+$, then, since outcomes outside $O^+$ contribute nothing to $\Lambda(P)$, summing gives $\Lambda(P)<\Lambda(P)\sum_oq(o)\le\Lambda(P)$; the NML claim is the definition, and $\sum_oq^*(o)=1$.
+
+\paragraph{Proposition~\ref{prop:consistent}.} The histories partition the worlds into $\Lambda_{k-1}$ nonempty classes. In each class the padded $k$-th guess is a fixed member of the class, so exactly one world per class is solved, and $s=\Lambda_{k-1}/M=\Lambda_{k-1}s_0$.
