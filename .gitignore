@@ -40,3 +40,4 @@ paper/*.bbl
 paper/*.blg
 paper/*.toc
 exp/eng/airfoil/validation/refs/*.pdf
+exp/p3/
