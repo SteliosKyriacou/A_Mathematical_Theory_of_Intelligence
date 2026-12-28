@@ -64,7 +64,8 @@ PHYSICS / SIMULATOR (used both for experiments and for grading — they are the 
   MIT XFOIL 6.99 (M. Drela; viscous-inviscid interaction: linear-vorticity panel method coupled to an
   integral boundary layer with e^N transition). Incompressible (Mach 0). Free transition (no trip).
   Geometry: XFOIL's built-in NACA 4-digit generator ("NACA mptt"), repanelled with XFOIL defaults (PANE, 160 panels).
-  Reported coefficients: Cl (lift), Cd (total drag), Cm (pitching moment about the quarter chord, nose-up positive).
+  Coefficients: Cl (lift), Cd (total drag), Cm (pitching moment about the quarter chord, nose-up positive).
+  Experiments report only the quantized quantities listed under EXPERIMENTS; grading uses the unquantized Cl, Cd, Cm.
   Fixed solution protocol per (airfoil, Re, Ncrit): viscous sweep alpha = 0, +0.25, ..., +13 deg (boundary layer carried
   from point to point, ITER 150), then INIT and sweep -0.25, ..., -5 deg; any grid angle still unconverged gets one retry
   (fresh run starting from a converged grid angle <= 0.5 deg closer to zero, 0.05-deg steps, ITER 300); remaining
@@ -102,7 +103,8 @@ FINAL DESIGN  POST {URL}/submit   (same body format as /query; exactly ONE submi
   The response reports success, the unquantized Cl, Cd, Cm, each criterion, and reveals the task's theta.
 
 TASK SPECS  GET {URL}/tasks  lists, per task: cl_target, cl_tol, cd_max, cm_max, t_min, max_queries.
-  The specs were fixed from the prior alone; cd_max was set so that a good design exists in most (not all) worlds.
+  The specs were fixed from the prior alone; cd_max was set so that a good design exists in most (not all) worlds;
+  in some worlds no design meets the spec.
 STATE  GET {URL}/state?player=<your id>&task=<task id>  (your experiments so far; submission result if any).
 Use one consistent player id for all tasks.
 """

@@ -116,5 +116,35 @@ def main():
     print("\n".join(lines))
 
 
+def plot_reference():
+    """Figure: family-average success vs K for the reference agents (from out/calibration.json)."""
+    p = os.path.join(OUT, "calibration.json")
+    if not os.path.exists(p):
+        return
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    cal = json.load(open(p))
+    fam = cal["family"]
+    Ks = sorted({int(k.rsplit("_K", 1)[1]) for k in fam["agents"]})
+    figs = os.path.normpath(os.path.join(HERE, "..", "..", "..", "paper", "figs"))
+    os.makedirs(figs, exist_ok=True)
+    fig, ax = plt.subplots(figsize=(5, 3.6))
+    for ag, lab in (("random", "random queries + Bayes design"), ("info_greedy", "info-greedy + Bayes design"),
+                    ("decision_greedy", "decision-greedy + Bayes design")):
+        ax.plot([0] + Ks, [fam["s0"]] + [fam["agents"][f"{ag}_K{K}"]["s"] for K in Ks], "o-", label=lab)
+    ax.axhline(fam["s_full"], ls="--", c="k", lw=0.8, label="full information")
+    ax.axhline(fam["s0"], ls=":", c="gray", lw=0.8, label="blind s0")
+    ax.set_xlabel("experiments K")
+    ax.set_ylabel("success rate s (exact prior expectation)")
+    ax.set_title("Airfoil family (XFOIL), 20 task specs")
+    ax.set_ylim(0, 1)
+    ax.legend(fontsize=7, loc="lower right")
+    fig.tight_layout()
+    for ext in ("pdf", "png"):
+        fig.savefig(os.path.join(figs, f"eng_airfoil_s_vs_K.{ext}"), dpi=150)
+
+
 if __name__ == "__main__":
     main()
+    plot_reference()

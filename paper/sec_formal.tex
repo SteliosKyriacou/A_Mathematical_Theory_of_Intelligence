@@ -8,7 +8,7 @@ All theorems of Section~\ref{sec:theorems} except Propositions~\ref{prop:mi}, \r
 \paragraph{Deviations from the informal statements.}
 \begin{enumerate}
   \item \emph{Logarithms.} Logarithmic corollaries use the natural logarithm (\lean{Real.log}). T5 is also stated in bits (\lean{Real.logb 2}). Because Lean defines $\log0=0$, every logarithmic statement carries positivity hypotheses ($s>0$ and $s_0>0$; $\pi(\theta)>0$ and $P_\theta(x)>0$; $q(x_i)>0$).
-  \item \emph{$n$-round chain rule.} The $n$-round theorem is stated with general per-round bounds $B_t$ and the product $\prod_{t<n}B_t$, and it assumes \lean{[Nonempty O]}. Without that assumption the product form is false: with $O=\emptyset$, $B_0=1$ and $B_1=-1$, the hypothesis on round 1 holds vacuously because there are no histories, yet the 2-round leakage is $0>-1$. The additive logarithmic form is the logarithm of the proved product form and is not separately stated.
+  \item \emph{$n$-round chain rule.} The $n$-round theorem is stated with general per-round bounds $B_t$ and the product $\prod_{t<n}B_t$, and it assumes \lean{[Nonempty O]}. Without that assumption the product form is false: with $O=\emptyset$, $B_0=1$ and $B_1=-1$, the hypothesis on round 1 holds vacuously because there are no histories, yet the 2-round revelation factor is $0>-1$. The additive logarithmic form is the logarithm of the proved product form and is not separately stated.
   \item \emph{T5b} assumes $M\ge1$, since for $M=0$ the existential statement is false, and quantifies over predictors on a finite type of sequences.
   \item \emph{Wordle corollary.} Corollary~\ref{cor:wordle} is not separately formalized. It follows from T1 and \lean{leakage\_rounds\_le\_card\_pow} with $|O|=243$.
 \end{enumerate}

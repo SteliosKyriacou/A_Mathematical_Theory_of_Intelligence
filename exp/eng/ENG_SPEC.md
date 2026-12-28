@@ -4,8 +4,8 @@ Goal: hard, non-memorizable, auto-graded engineering tasks that instantiate the 
 the agent must *produce a future it selects (meet a spec) through a world it does not fully know*.
 Each task = hidden world parameters θ ~ prior (fresh, procedurally generated, seeded; generated
 after the model's training cutoff, so unmemorizable) + a budget of K experiments (queries) whose
-outputs are QUANTIZED to a known finite alphabet O_q (so leakage per query ≤ log2|O_q| bits, and by
-T1/T3 the total leakage L ≤ Σ log2|O_q|) + a final design submission graded by a simulator on the
+outputs are QUANTIZED to a known finite alphabet O_q (so each query can reveal ≤ log2|O_q| bits about the world, and by
+T1/T3 the total revealable information R ≤ Σ log2|O_q|) + a final design submission graded by a simulator on the
 TRUE θ (success = meets spec; binary).
 
 Measured quantities (per task family, per agent):
@@ -13,7 +13,7 @@ Measured quantities (per task family, per agent):
   robust design with zero experiments (compute it by optimization over the design space against a
   large prior sample; report the design achieving it, and an upper-confidence value).
 - Γ = log2(s/s0) bits of control; L_used = Σ_q log2|O_q| over queries actually used (worst-case
-  leakage bound; deterministic channel => exact Λ ≤ ∏|O_q|); η = Γ/L_used.
+  bound on revealable information R; deterministic channel => exact Λ ≤ ∏|O_q|); η = Γ/L_used.
 - T1 ceiling: s ≤ Λ·s0 (report it; for small K this can be binding).
 - Reference agents with the same query budget: (a) blind robust design (no queries) = s0;
   (b) random queries + Bayes/posterior-optimal design (approximate via prior samples / likelihood

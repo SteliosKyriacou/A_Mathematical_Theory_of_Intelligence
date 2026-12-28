@@ -1,7 +1,7 @@
 \section{Lean Formalization: Map and Exact Statements}
 \label{app:lean}
 
-Table~\ref{tab:leanmap} maps each result to its Lean name. All are in namespace \lean{MTI}, and line numbers refer to \file{lean/MTI/MTI/Theory.lean} (T) or \file{lean/MTI/MTI/Wordle.lean} (W). Every listed theorem depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} (output of \file{lean/MTI/Axioms.lean}).
+Table~\ref{tab:leanmap} maps each result to its Lean name. All are in namespace \lean{MTI}, and line numbers refer to \file{lean/MTI/MTI/Theory.lean} (T) or \file{lean/MTI/MTI/Wordle.lean} (W). Every listed theorem depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} (output of \file{lean/MTI/Axioms.lean}). The Lean identifier \lean{leakage P} denotes the revelation factor $\Lambda(P)=2^{R(P)}$; Lean names containing \lean{leakage} refer to it.
 
 \begin{table}[h]
 \centering\footnotesize
@@ -55,7 +55,7 @@ theorem experience_theorem (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ → 
     success π S P Q ≤ leakage P * blindValue π S
 \end{Verbatim}
 
-\paragraph{T2.} \lean{tightness} states, for the prior \lean{tPrior k θ = 1/2\^{}k} and the identity gain, channel and policy on \lean{Fin (2\^{}k)}, that success $=1$, blind value $=2^{-k}$, leakage $=2^k$, and success $=$ leakage $\times$ blind value.
+\paragraph{T2.} \lean{tightness} states, for the prior \lean{tPrior k θ = 1/2\^{}k} and the identity gain, channel and policy on \lean{Fin (2\^{}k)}, that success $=1$, blind value $=2^{-k}$, revelation factor (\lean{leakage}) $=2^k$, and success $=$ revelation factor $\times$ blind value.
 
 \paragraph{T3.} The $n$-round kernel \lean{adaptiveKernel step n θ h} multiplies the round-$t$ probabilities \lean{step t θ (history) o} along the history \lean{h : Fin n → O}.
 \begin{Verbatim}[fontsize=\footnotesize]

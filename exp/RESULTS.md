@@ -41,7 +41,7 @@ vectorised NumPy one) agree on all lines (0 mismatches); all edge cases match th
 | blind | 1 | 0.00086 | 1.000 | 4.798 | 103.7 | 6.696 | 0.019 |
 | blind | 5 | 0.00259 | 2.585 | 10.441 | 1672.05 | 10.707 | 0.0036 |
 
-(Λ_t for randomised agents = mean over seeds = leakage of the seed-mixture channel. Full table incl. t ≤ 9:
+(Λ_t for randomised agents = mean over seeds = revelation factor of the seed-mixture channel. Full table incl. t ≤ 9:
 `out/agent_metrics.csv`; per seed: `out/agent_metrics_by_seed.csv`.)
 
 **T1 check (exact integer form):** max over all agents, seeds and t of (#answers solved by guess t+1) − Λ_t = **0**,
@@ -49,7 +49,7 @@ i.e. s_t ≤ Λ_t s0 always (max float ratio 1.0000000000000002 = roundoff). Γ_
 **Observation:** every always-consistent deterministic agent attains the bound with *equality* at every t
 (consistent-random: s_t = Λ_t s0 in 100% of seed×t cells): in a deterministic game the only loss is guessing
 non-candidates. The Bayes solver deliberately sacrifices early control (ratio 0.35 at t=1: `soare` is not an answer)
-to buy leakage (log2 Λ_1 = 6.99 vs 6.68 for consistent-random), then converts almost perfectly (ratio ≥ 0.94 from t=2).
+to buy revealable information (log2 Λ_1 = 6.99 vs 6.68 for consistent-random), then converts almost perfectly (ratio ≥ 0.94 from t=2).
 Blind random acquires the same information (I_t) but converts essentially none of it (ratio ≤ 0.02) —
 information without conversion is not control.
 
@@ -100,8 +100,8 @@ with concentration 10^U(−1,1); gains uniform / Bernoulli / identification; 20%
 | T5 π_θ P_θ(x) ≤ ξ(x) | 1.0 | 0 |
 | T5b min_θ q(x_θ) ≤ 1/M | 1.0 | 0 |
 
-T2 family (Θ=A=O=2^k, identity channel/gain/policy, k = 0..10): s = 1 = Λ s0 exactly for all k (Γ = L = k).
-η = Γ/L for the Bayes-optimal policy (83,564 environments with L > 0): max 0.9985, median 0.041, 34% exactly 0
+T2 family (Θ=A=O=2^k, identity channel/gain/policy, k = 0..10): s = 1 = Λ s0 exactly for all k (Γ = R = k).
+η = Γ/R for the Bayes-optimal policy (83,564 environments with R > 0): max 0.9985, median 0.041, 34% exactly 0
 (information useless for the goal); min Γ = −8e−16 (roundoff). Output: `out/synth_checks.json`.
 
 ## 6. Referee server for AI games
@@ -130,7 +130,7 @@ pooled statistics with bootstrap CIs: `python exp/analyze_ai_pooled.py` → `out
 * `wordle_cdf` — P(solved by guess k), humans vs solvers on the same 358 words, with Λ_t s0.
 * `wordle_forensics` — first-try win % per day vs s0 (left); first-try % vs the answer's first-guess entropy (right).
 * `wordle_human_trends` — human mean tries, hard-mode share, number of reports over 2022.
-* `synth_gamma_over_L` — distribution of conversion efficiency η = Γ/L over 100k random environments (never > 1).
+* `synth_gamma_over_L` — distribution of conversion efficiency η = Γ/R over 100k random environments (never > 1).
 * `ai_vs_humans` — cumulative success of AI players vs humans/solvers on the 40 referee words.
 
 ## Reproduce

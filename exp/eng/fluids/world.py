@@ -267,7 +267,10 @@ def parse_design(q):
             raise ValueError(f"each upgrade needs 'pipe' in P1..P{NP - 1}")
         if u.get("diameter_mm") not in CATALOG_MM:
             raise ValueError(f"'diameter_mm' must be one of {CATALOG_MM}")
-        out.append((PIPE_IDS.index(u["pipe"]), int(u["diameter_mm"])))
+        k = PIPE_IDS.index(u["pipe"])
+        if u["diameter_mm"] < PIPES[k][4]:
+            raise ValueError(f"{u['pipe']}: the new diameter must be >= the existing {PIPES[k][4]} mm")
+        out.append((k, int(u["diameter_mm"])))
     if len(out) > MAX_UPGRADES:
         raise ValueError(f"at most {MAX_UPGRADES} pipes may be replaced")
     if len({k for k, _ in out}) != len(out):

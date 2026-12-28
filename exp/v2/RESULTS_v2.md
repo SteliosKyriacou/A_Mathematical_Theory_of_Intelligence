@@ -150,7 +150,7 @@ Pre-launch (89 days, Jan 7 – Apr 6; WordleBot = retroactive population): s₁ 
   estimate for the *non-cheating* regular posters, not an unbiased population value. The unscreened regular
   cohort (s₁ ≈ 0.57–0.78%, 3.7–4.2 bits) is the outcome-independent figure, and it is above WordleBot.
 * Reading: out-of-game information is concentrated in a few users, but even the screened regular posters stay
-  above s₀ by ≈ 1–1.5 bits (CI excludes 0 for the ≥ 70% cohort): small leaks (spoilers, previous-answer
+  above s₀ by ≈ 1–1.5 bits (CI excludes 0 for the ≥ 70% cohort): small amounts of information from outside the game (spoilers, previous-answer
   exclusion ≈ 0.1–0.4 bits, …) remain.
 
 **Grid/pattern statistics** (`out/kaggle_patterns.json`, all 6.88M games): mean greens per row 0.62, 1.61, 2.62,

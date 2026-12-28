@@ -1,0 +1,322 @@
+{
+ "s0": 0.0877436526754364,
+ "s0_CI95": [
+  0.08619093968741576,
+  0.08938152888127363
+ ],
+ "s0_design": {
+  "upgrades": [
+   {
+    "pipe": "P2",
+    "diameter_mm": 350
+   },
+   {
+    "pipe": "P13",
+    "diameter_mm": 200
+   }
+  ],
+  "pump_speed": 1.0
+ },
+ "log2_O_per_query": 4.0,
+ "references": {
+  "official/blind/K=0": {
+   "n": 20,
+   "k": 3,
+   "s": 0.15,
+   "s_CI95": [
+    0.05236779195949584,
+    0.36042329588695743
+   ],
+   "Gamma_bits": 0.7735958301329499,
+   "L_used_bits": 0.0,
+   "eta": NaN,
+   "T1_ceiling": 0.0877436526754364,
+   "within_T1": false
+  },
+  "official/random/K=2": {
+   "n": 10,
+   "k": 1,
+   "s": 0.1,
+   "s_CI95": [
+    0.01787574951572113,
+    0.4041563854975721
+   ],
+   "Gamma_bits": 0.1886333294117938,
+   "L_used_bits": 8.0,
+   "eta": 0.023579166176474226,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "median_posterior_size": 39839,
+   "frac_identified": 0.0
+  },
+  "official/random/K=4": {
+   "n": 10,
+   "k": 1,
+   "s": 0.1,
+   "s_CI95": [
+    0.01787574951572113,
+    0.4041563854975721
+   ],
+   "Gamma_bits": 0.1886333294117938,
+   "L_used_bits": 16.0,
+   "eta": 0.011789583088237113,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "median_posterior_size": 9184,
+   "frac_identified": 0.0
+  },
+  "official/random/K=6": {
+   "n": 10,
+   "k": 2,
+   "s": 0.2,
+   "s_CI95": [
+    0.056680947980693314,
+    0.5098431532792765
+   ],
+   "Gamma_bits": 1.188633329411794,
+   "L_used_bits": 24.0,
+   "eta": 0.049526388725491415,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "median_posterior_size": 2167,
+   "frac_identified": 0.0
+  },
+  "official/random/K=8": {
+   "n": 10,
+   "k": 1,
+   "s": 0.1,
+   "s_CI95": [
+    0.01787574951572113,
+    0.4041563854975721
+   ],
+   "Gamma_bits": 0.1886333294117938,
+   "L_used_bits": 32.0,
+   "eta": 0.0058947915441185566,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "median_posterior_size": 1051,
+   "frac_identified": 0.0
+  },
+  "official/greedy/K=2": {
+   "n": 20,
+   "k": 4,
+   "s": 0.2,
+   "s_CI95": [
+    0.0806563532712,
+    0.41602172202575993
+   ],
+   "Gamma_bits": 1.188633329411794,
+   "L_used_bits": 8.0,
+   "eta": 0.14857916617647424,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "median_posterior_size": 2966,
+   "frac_identified": 0.0
+  },
+  "official/greedy/K=4": {
+   "n": 20,
+   "k": 9,
+   "s": 0.45,
+   "s_CI95": [
+    0.25819502085709295,
+    0.6579179916924003
+   ],
+   "Gamma_bits": 2.3585583308541063,
+   "L_used_bits": 16.0,
+   "eta": 0.14740989567838164,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "median_posterior_size": 61,
+   "frac_identified": 0.0
+  },
+  "official/greedy/K=6": {
+   "n": 20,
+   "k": 16,
+   "s": 0.8,
+   "s_CI95": [
+    0.5839782779742401,
+    0.9193436467288
+   ],
+   "Gamma_bits": 3.1886333294117937,
+   "L_used_bits": 24.0,
+   "eta": 0.13285972205882474,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "median_posterior_size": 2,
+   "frac_identified": 0.35
+  },
+  "official/greedy/K=8": {
+   "n": 20,
+   "k": 19,
+   "s": 0.95,
+   "s_CI95": [
+    0.7638641064874331,
+    0.9911187805671268
+   ],
+   "Gamma_bits": 3.4365608428553793,
+   "L_used_bits": 32.0,
+   "eta": 0.1073925263392306,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "median_posterior_size": 1,
+   "frac_identified": 0.9
+  },
+  "calib/blind/K=0": {
+   "n": 40,
+   "k": 2,
+   "s": 0.05,
+   "s_CI95": [
+    0.013820377146101098,
+    0.165041708179252
+   ],
+   "Gamma_bits": -0.8113666705882062,
+   "L_used_bits": 0.0,
+   "eta": NaN,
+   "T1_ceiling": 0.0877436526754364,
+   "within_T1": true
+  },
+  "all/blind/K=0": {
+   "n": 60,
+   "k": 5,
+   "s": 0.08333333333333333,
+   "s_CI95": [
+    0.03611992405048589,
+    0.18069168468112481
+   ],
+   "Gamma_bits": -0.0744010764220002,
+   "L_used_bits": 0.0,
+   "eta": NaN,
+   "T1_ceiling": 0.0877436526754364,
+   "within_T1": true
+  },
+  "all/random/K=2": {
+   "n": 10,
+   "k": 1,
+   "s": 0.1,
+   "s_CI95": [
+    0.01787574951572113,
+    0.4041563854975721
+   ],
+   "Gamma_bits": 0.1886333294117938,
+   "L_used_bits": 8.0,
+   "eta": 0.023579166176474226,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "median_posterior_size": 39839,
+   "frac_identified": 0.0
+  },
+  "all/random/K=4": {
+   "n": 10,
+   "k": 1,
+   "s": 0.1,
+   "s_CI95": [
+    0.01787574951572113,
+    0.4041563854975721
+   ],
+   "Gamma_bits": 0.1886333294117938,
+   "L_used_bits": 16.0,
+   "eta": 0.011789583088237113,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "median_posterior_size": 9184,
+   "frac_identified": 0.0
+  },
+  "all/random/K=6": {
+   "n": 10,
+   "k": 2,
+   "s": 0.2,
+   "s_CI95": [
+    0.056680947980693314,
+    0.5098431532792765
+   ],
+   "Gamma_bits": 1.188633329411794,
+   "L_used_bits": 24.0,
+   "eta": 0.049526388725491415,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "median_posterior_size": 2167,
+   "frac_identified": 0.0
+  },
+  "all/random/K=8": {
+   "n": 10,
+   "k": 1,
+   "s": 0.1,
+   "s_CI95": [
+    0.01787574951572113,
+    0.4041563854975721
+   ],
+   "Gamma_bits": 0.1886333294117938,
+   "L_used_bits": 32.0,
+   "eta": 0.0058947915441185566,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "median_posterior_size": 1051,
+   "frac_identified": 0.0
+  },
+  "all/greedy/K=2": {
+   "n": 20,
+   "k": 4,
+   "s": 0.2,
+   "s_CI95": [
+    0.0806563532712,
+    0.41602172202575993
+   ],
+   "Gamma_bits": 1.188633329411794,
+   "L_used_bits": 8.0,
+   "eta": 0.14857916617647424,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "median_posterior_size": 2966,
+   "frac_identified": 0.0
+  },
+  "all/greedy/K=4": {
+   "n": 20,
+   "k": 9,
+   "s": 0.45,
+   "s_CI95": [
+    0.25819502085709295,
+    0.6579179916924003
+   ],
+   "Gamma_bits": 2.3585583308541063,
+   "L_used_bits": 16.0,
+   "eta": 0.14740989567838164,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "median_posterior_size": 61,
+   "frac_identified": 0.0
+  },
+  "all/greedy/K=6": {
+   "n": 20,
+   "k": 16,
+   "s": 0.8,
+   "s_CI95": [
+    0.5839782779742401,
+    0.9193436467288
+   ],
+   "Gamma_bits": 3.1886333294117937,
+   "L_used_bits": 24.0,
+   "eta": 0.13285972205882474,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "median_posterior_size": 2,
+   "frac_identified": 0.35
+  },
+  "all/greedy/K=8": {
+   "n": 20,
+   "k": 19,
+   "s": 0.95,
+   "s_CI95": [
+    0.7638641064874331,
+    0.9911187805671268
+   ],
+   "Gamma_bits": 3.4365608428553793,
+   "L_used_bits": 32.0,
+   "eta": 0.1073925263392306,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "median_posterior_size": 1,
+   "frac_identified": 0.9
+  }
+ },
+ "players": {}
+}

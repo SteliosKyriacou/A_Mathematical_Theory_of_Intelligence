@@ -1,0 +1,195 @@
+{
+ "N_THETA": 163800,
+ "n_designs": 36900,
+ "n_upgrade_sets": 900,
+ "stageA_worlds": 6000,
+ "stageA_feasible": 3958,
+ "p_feasible": 0.6596666666666666,
+ "p_feasible_CI95": [
+  0.6475785725085049,
+  0.6715504331601322
+ ],
+ "s0": 0.0877436526754364,
+ "s0_CI95": [
+  0.08619093968741576,
+  0.08938152888127363
+ ],
+ "s0_unconditioned_exact": 0.05788156288156288,
+ "s0_design": {
+  "upgrades": [
+   {
+    "pipe": "P2",
+    "diameter_mm": 350
+   },
+   {
+    "pipe": "P13",
+    "diameter_mm": 200
+   }
+  ],
+  "pump_speed": 1.0
+ },
+ "excluded_sets_best_sample_rate_feasible": 0.057857503789792826,
+ "excluded_sets_wilson_upper_feasible": 0.06556904556825065,
+ "top10": [
+  {
+   "upgrades": [
+    {
+     "pipe": "P2",
+     "diameter_mm": 350
+    },
+    {
+     "pipe": "P13",
+     "diameter_mm": 200
+    }
+   ],
+   "pump_speed": 1.0,
+   "n_success_all_worlds": 9481,
+   "p_success_unconditioned": 0.05788156288156288,
+   "p_success_feasible": 0.0877436526754364
+  },
+  {
+   "upgrades": [
+    {
+     "pipe": "P2",
+     "diameter_mm": 350
+    },
+    {
+     "pipe": "P13",
+     "diameter_mm": 250
+    }
+   ],
+   "pump_speed": 1.0,
+   "n_success_all_worlds": 9470,
+   "p_success_unconditioned": 0.05781440781440782,
+   "p_success_feasible": 0.0876418511587789
+  },
+  {
+   "upgrades": [
+    {
+     "pipe": "P2",
+     "diameter_mm": 350
+    },
+    {
+     "pipe": "P13",
+     "diameter_mm": 200
+    }
+   ],
+   "pump_speed": 1.01,
+   "n_success_all_worlds": 9428,
+   "p_success_unconditioned": 0.05755799755799756,
+   "p_success_feasible": 0.08725315445881389
+  },
+  {
+   "upgrades": [
+    {
+     "pipe": "P2",
+     "diameter_mm": 350
+    },
+    {
+     "pipe": "P13",
+     "diameter_mm": 250
+    }
+   ],
+   "pump_speed": 1.01,
+   "n_success_all_worlds": 9421,
+   "p_success_unconditioned": 0.05751526251526252,
+   "p_success_feasible": 0.08718837167548639
+  },
+  {
+   "upgrades": [
+    {
+     "pipe": "P2",
+     "diameter_mm": 350
+    },
+    {
+     "pipe": "P13",
+     "diameter_mm": 200
+    }
+   ],
+   "pump_speed": 0.99,
+   "n_success_all_worlds": 8614,
+   "p_success_unconditioned": 0.05258852258852259,
+   "p_success_feasible": 0.07971984222615855
+  },
+  {
+   "upgrades": [
+    {
+     "pipe": "P2",
+     "diameter_mm": 350
+    },
+    {
+     "pipe": "P13",
+     "diameter_mm": 250
+    }
+   ],
+   "pump_speed": 0.99,
+   "n_success_all_worlds": 8605,
+   "p_success_unconditioned": 0.052533577533577534,
+   "p_success_feasible": 0.07963655007616605
+  },
+  {
+   "upgrades": [
+    {
+     "pipe": "P2",
+     "diameter_mm": 350
+    },
+    {
+     "pipe": "P13",
+     "diameter_mm": 200
+    }
+   ],
+   "pump_speed": 1.02,
+   "n_success_all_worlds": 8472,
+   "p_success_unconditioned": 0.05172161172161172,
+   "p_success_feasible": 0.07840567719294349
+  },
+  {
+   "upgrades": [
+    {
+     "pipe": "P2",
+     "diameter_mm": 350
+    },
+    {
+     "pipe": "P13",
+     "diameter_mm": 250
+    }
+   ],
+   "pump_speed": 1.02,
+   "n_success_all_worlds": 8463,
+   "p_success_unconditioned": 0.051666666666666666,
+   "p_success_feasible": 0.07832238504295098
+  },
+  {
+   "upgrades": [
+    {
+     "pipe": "P2",
+     "diameter_mm": 300
+    },
+    {
+     "pipe": "P13",
+     "diameter_mm": 200
+    }
+   ],
+   "pump_speed": 1.0,
+   "n_success_all_worlds": 8386,
+   "p_success_unconditioned": 0.051196581196581194,
+   "p_success_feasible": 0.07760977442634846
+  },
+  {
+   "upgrades": [
+    {
+     "pipe": "P2",
+     "diameter_mm": 300
+    },
+    {
+     "pipe": "P13",
+     "diameter_mm": 250
+    }
+   ],
+   "pump_speed": 1.0,
+   "n_success_all_worlds": 8382,
+   "p_success_unconditioned": 0.051172161172161175,
+   "p_success_feasible": 0.07757275569301846
+  }
+ ]
+}

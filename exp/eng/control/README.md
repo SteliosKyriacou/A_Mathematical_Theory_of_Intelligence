@@ -190,7 +190,7 @@ So s0 ≈ 0.015 is in the target range, K = 10 random agents succeed only partly
 
 ## Caveats
 - **T1 ceiling is never binding** here: one experiment carries ≥ 7.9 bits ≫ log2(1/s0) ≈ 6.1 bits, so Λ·s0 ≥ 1 for
-  any K ≥ 1; η is correspondingly small (≤ 0.06 at K = 10, ≈ 0.2 at K = 2). The worst-case leakage bound is very loose
+  any K ≥ 1; η is correspondingly small (≤ 0.06 at K = 10, ≈ 0.2 at K = 2). The worst-case bound on revealable information is very loose
   relative to the information actually needed.
 - s0 is a held-out estimate for one selected design (a lower bound on the true max over the continuous design
   space); the in-sample maximum (0.0169) is an upper reference. Either choice changes Γ by < 0.2 bits.

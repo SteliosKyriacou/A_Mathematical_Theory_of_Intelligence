@@ -21,18 +21,21 @@ multiplicative forms (preferred: multiplicative forms, no logs needed).
 - Policy Q : O → A → ℝ≥0, Σ_a Q o a = 1 (randomised allowed).
 - Success  s(P,Q) = Σ_θ π θ Σ_o P θ o Σ_a Q o a · S θ a.
 - Blind value s₀ = max_a Σ_θ π θ · S θ a. (best success with no experience)
-- Leakage (max-leakage / multiplicative Bayes capacity of the experience channel):
-  Λ(P) = Σ_o max_θ P θ o.     L(P) = log Λ(P) bits.   Note 1 ≤ Λ(P) ≤ |O|.
+- Revealable information of the experience channel (what experience can reveal about the world;
+  called maximal leakage / multiplicative Bayes capacity in quantitative information flow — we avoid
+  the security connotation, since here the "secret" is the world and revealing it is the point):
+  revelation factor Λ(P) = Σ_o max_θ P θ o.     R(P) = log Λ(P) bits.   Note 1 ≤ Λ(P) ≤ |O|.
 - Control gained (bits):  Γ = log s − log s₀.
-- Conversion efficiency η = Γ / L  (∈ (-∞,1] by Thm 1, when L>0).
+- Conversion efficiency η = Γ / R  (∈ (-∞,1] by Thm 1, when R>0).
 
 ## 2. Theorems (all to be machine-checked in Lean 4 + Mathlib)
 
 **T1 (Experience theorem / "no control without information").**
-For every π, S, P, Q:  s(P,Q) ≤ Λ(P) · s₀.  Hence Γ ≤ L(P) ≤ log|O|.
+No agent can gain more control than its experience can reveal about the world.
+For every π, S, P, Q:  s(P,Q) ≤ Λ(P) · s₀.  Hence Γ ≤ R(P) ≤ log|O|.
 Proof: s ≤ Σ_o max_a Σ_θ π θ P θ o S θ a ≤ Σ_o (max_θ' P θ' o) max_a Σ_θ π θ S θ a.
-(Known in quantitative information flow as the multiplicative-g-leakage capacity bound,
-"miracle theorem", Alvim et al. 2012/2014; and maximal leakage, Issa–Wagner–Kamath 2016/2020.
+(Known in quantitative information flow as the multiplicative g-leakage capacity bound,
+"miracle theorem", Alvim et al. 2012/2014; R(P) is the maximal leakage of Issa–Wagner–Kamath 2016/2020.
 We reinterpret: the "adversary" is the agent, the "secret" is the world.)
 
 **T1b (Corollary, cardinality form).** s ≤ |O| · s₀.
@@ -44,7 +47,7 @@ for which s = 1 = Λ(P)·s₀ = 2^k · 2^{-k}. Every bit of experience buys exac
 **T3 (Adaptive chain rule).** If experience is gathered in two stages,
 P((o₁,o₂)|θ) = P₁ θ o₁ · P₂ (θ,o₁) o₂  (second channel may depend on first observation —
 interaction/active learning), then  Λ(P) ≤ Λ(P₁) · max_{o₁} Λ(P₂(·,o₁)).
-Hence L over n interaction rounds ≤ Σ_t max L_t ≤ n log|O_round|.
+Hence R over n interaction rounds ≤ Σ_t max R_t ≤ n log|O_round|.
 (Corollary: in Wordle, each guess reveals ≤ log₂ 243 ≈ 7.92 bits; after t guesses
 win probability ≤ 243^t / 2315 under the uniform prior on the 2315 answers.)
 

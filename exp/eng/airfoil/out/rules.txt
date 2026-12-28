@@ -1,0 +1,56 @@
+AIRFOIL DESIGN UNDER A HIDDEN FLOW CONDITION — RULES  (tasks af01 .. af20, server http://127.0.0.1:8784)
+
+You design a 2-D wing section (airfoil) for an installation whose flow condition is NOT known to you.
+Each task has fixed hidden parameters (the same for every player, independent across tasks). You may run
+up to 6 experiments per task, then you submit ONE final design per task, graded at the true hidden condition.
+
+PHYSICS / SIMULATOR (used both for experiments and for grading — they are the same deterministic model)
+  MIT XFOIL 6.99 (M. Drela; viscous-inviscid interaction: linear-vorticity panel method coupled to an
+  integral boundary layer with e^N transition). Incompressible (Mach 0). Free transition (no trip).
+  Geometry: XFOIL's built-in NACA 4-digit generator ("NACA mptt"), repanelled with XFOIL defaults (PANE, 160 panels).
+  Coefficients: Cl (lift), Cd (total drag), Cm (pitching moment about the quarter chord, nose-up positive).
+  Experiments report only the quantized quantities listed under EXPERIMENTS; grading uses the unquantized Cl, Cd, Cm.
+  Fixed solution protocol per (airfoil, Re, Ncrit): viscous sweep alpha = 0, +0.25, ..., +13 deg (boundary layer carried
+  from point to point, ITER 150), then INIT and sweep -0.25, ..., -5 deg; any grid angle still unconverged gets one retry
+  (fresh run starting from a converged grid angle <= 0.5 deg closer to zero, 0.05-deg steps, ITER 300); remaining
+  interior gaps of at most two grid angles (<= 0.5 deg) bracketed by converged points are filled by linear
+  interpolation in angle; everything else is "not converged" (NC). Results were tabulated once and are frozen.
+
+HIDDEN FLOW CONDITION theta (prior: the three components are independent and uniform on these finite sets)
+  delta  = installation angle offset (deg) in {-3, -2.75, -2.5, -2.25, -2, -1.75, -1.5, -1.25, -1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3}   (25 values)
+  Re     = chord Reynolds number in {400000, 1e+06, 2.5e+06}
+  Ncrit  = XFOIL e^N transition amplification ratio (free-stream turbulence) in {4, 7, 10}
+  True angle of attack = commanded angle + delta.  (225 equally likely worlds per task.)
+
+DESIGN SPACE (identical for experiments and for the final design)
+  m          = maximum camber in % chord, integer in {0, 1, 2, 3, 4, 5}
+  p          = position of maximum camber in tenths of chord, in {2, 4, 6} (if m = 0, p is ignored; send 0)
+  t          = maximum thickness in % chord, in {10, 12, 14, 16, 18}
+  alpha_cmd  = commanded angle of attack in degrees, a multiple of 0.25 in [-2, 10]
+  (NACA 4-digit designation = m, p, t; e.g. the string "<m><p><tt>".)
+
+EXPERIMENTS  POST http://127.0.0.1:8784/query
+  body: {"task": "<task id>", "player": "<your id>", "m": <int>, "p": <int>, "t": <int>, "alpha_cmd": <number>}
+  Returns the simulator output for that airfoil at the TRUE hidden condition (angle alpha_cmd + delta, true Re, true Ncrit),
+  QUANTIZED; the response contains ONLY these fields (other coefficients are not reported):
+              cl = Cl rounded to the nearest 0.05 and clipped to [-1.0, 2.0];
+              or converged = false (no values) if the simulator did not converge.
+  The number of possible distinct responses per experiment is exactly |O| = 62.
+  The response is deterministic (repeating an experiment returns the same values, and still costs one experiment).
+  At most 6 counted experiments per (player, task). Invalid parameters are rejected and NOT counted.
+  No experiments after you have submitted for that task.
+
+FINAL DESIGN  POST http://127.0.0.1:8784/submit   (same body format as /query; exactly ONE submission per (player, task); final)
+  SUCCESS iff ALL of the following hold for the submitted airfoil at the TRUE hidden condition (unquantized values):
+    1. the simulator converged at the true angle (alpha_cmd + delta);
+    2. |Cl - cl_target| <= cl_tol;
+    3. Cd <= cd_max;
+    4. |Cm| <= cm_max;
+    5. t / 100 >= t_min.
+  The response reports success, the unquantized Cl, Cd, Cm, each criterion, and reveals the task's theta.
+
+TASK SPECS  GET http://127.0.0.1:8784/tasks  lists, per task: cl_target, cl_tol, cd_max, cm_max, t_min, max_queries.
+  The specs were fixed from the prior alone; cd_max was set so that a good design exists in most (not all) worlds;
+  in some worlds no design meets the spec.
+STATE  GET http://127.0.0.1:8784/state?player=<your id>&task=<task id>  (your experiments so far; submission result if any).
+Use one consistent player id for all tasks.
