@@ -1,5 +1,14 @@
 # Engineering family: DIGITAL LOGIC (black-box circuit induction + synthesis)
 
+> **Round-2 release notes (v2).** (1) The rules reproduced below are the rules served to the pilot players
+> (rules version 1), kept verbatim for the record; the live pilot referees keep serving them. Rules version 2 is identical to version 1 for this family.
+> (2) Future evaluations should use a fresh private task set (`../fresh_set.py`: seed via environment, private
+> output directory, commitment binding code version + seed, answer-key hash), authenticated players
+> (`../refauth.py`: per-player tokens and budgets, `/state` restricted to the caller), the budget ladder and tiers
+> of `../README.md`, and the analysis in `../analyze_r2.py`. (3) "L_used" in the tables below is the nominal sum
+> of log2|O_q| over the experiments run; it is descriptive and NOT a bound for adaptive strategies (the bound is
+> R_max = min(K log2 max|O_q|, log2|supp π|)).
+
 Hidden world θ = a 6-input Boolean function f drawn from a documented random-circuit prior; experiments =
 single-row evaluations f(x) ∈ {0,1} (|O_q| = 2, so each query can reveal ≤ 1 bit about the world; deterministic channel ⇒
 Λ ≤ 2^K); design = a netlist of ≤ G = 8 gates; success iff it equals f on all 64 rows.
@@ -85,7 +94,7 @@ half B (unbiased w.r.t. the selection) and on the whole sample; Wilson 95% CIs.
   used for conservative Γ: 0.001398); log2(1/s0) = 9.48 bits.
 * Argmax function: truth table `0xfffffcfcfffffcfc` (depends on x1, x2, x4; orbit of 20
   equally likely functions under input relabelling). Blind design: `{"gates": [["OR", "x2", "x4"], ["OR", "x1", "g1"]], "output": "g2"}`.
-* T1 ceiling at K = 16: min(1, 2^16 · s0) = 1 (not binding); binding for K ≲ 9.5.
+* ceiling at K = 16: min(1, 2^16 · s0) = 1 (not binding); binding for K ≲ 9.5.
 
 ## Reference agents (`agents.py`)
 
@@ -99,7 +108,7 @@ each query is the row with maximal posterior answer entropy (ties broken randoml
 
 ### Calibration: Monte Carlo over the prior (n = 1000 fresh functions per cell, seeds 50000000..50000999)
 
-| agent | K = L_used (bits) | n | s [Wilson 95%] | Γ = log2(s/s0) | η = Γ/L_used | T1 ceiling min(1, 2^K s0) | mean posterior MAP prob |
+| agent | K = L_used (bits) | n | s [Wilson 95%] | Γ = log2(s/s0) | η = Γ/L_used | ceiling min(1, 2^K s0) | mean posterior MAP prob |
 |---|---|---|---|---|---|---|---|
 | blind | 0 | 1000 | 0.002 [0.001, 0.007] | 0.52 | — | 0.0014 | 0.001 |
 | greedy | 4 | 1000 | 0.021 [0.014, 0.032] | 3.91 | 0.978 | 0.0223 | 0.022 |

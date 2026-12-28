@@ -9,7 +9,7 @@ $PY make_tasks.py                                      # secrets/tasks.json (chm
 $PY agents.py calib --n 1000 --Ks 0,4,6,8,10,12,14,16,20 --workers 8   # out/calibration.json
 $PY agents.py tasks                                    # out/ref_tasks.json (20 referee tasks)
 # Lean-verified evaluator + differential test (>= 1e5 circuits and 1e5 pairs)
-(cd ../../../lean/MTI && PATH=$HOME/.local/mamba/root/envs/git/bin:$HOME/.elan/bin:$PATH lake build circuit_eval)
+(cd ../../../lean/MTI && PATH=${LAKE_PATH:-$HOME/.elan/bin}:$PATH lake build circuit_eval)
 $PY difftest.py --n 100000                             # out/difftest.json
 # Restarting the live referee is opt-in (it would interrupt running games): MTI_RESTART_REFEREE=1 sh run_all.sh
 if [ "${MTI_RESTART_REFEREE:-0}" = 1 ]; then

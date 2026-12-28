@@ -1,0 +1,93 @@
+{
+ "s0": 0.0877436526754364,
+ "sets": {
+  "official": [
+   {
+    "K": 0,
+    "n": 20,
+    "s": 0.15,
+    "ceiling": 0.0877436526754364
+   },
+   {
+    "K": 1,
+    "n": 20,
+    "s": 0.1,
+    "median_C": 19423.5,
+    "exact_fraction": 0.0,
+    "s_post_exact_mean": null,
+    "ceiling": 1.0
+   },
+   {
+    "K": 2,
+    "n": 20,
+    "s": 0.2,
+    "median_C": 2236.5,
+    "exact_fraction": 0.0,
+    "s_post_exact_mean": null,
+    "ceiling": 1.0
+   },
+   {
+    "K": 3,
+    "n": 20,
+    "s": 0.4,
+    "median_C": 317.0,
+    "exact_fraction": 0.5,
+    "s_post_exact_mean": null,
+    "ceiling": 1.0
+   },
+   {
+    "K": 4,
+    "n": 20,
+    "s": 0.55,
+    "median_C": 31.0,
+    "exact_fraction": 0.95,
+    "s_post_exact_mean": null,
+    "ceiling": 1.0
+   },
+   {
+    "K": 5,
+    "n": 20,
+    "s": 0.6,
+    "median_C": 7.5,
+    "exact_fraction": 1.0,
+    "s_post_exact_mean": 0.6835385981852551,
+    "ceiling": 1.0
+   },
+   {
+    "K": 6,
+    "n": 20,
+    "s": 0.9,
+    "median_C": 2.0,
+    "exact_fraction": 1.0,
+    "s_post_exact_mean": 0.8515873015873016,
+    "ceiling": 1.0
+   },
+   {
+    "K": 7,
+    "n": 20,
+    "s": 0.95,
+    "median_C": 1.0,
+    "exact_fraction": 1.0,
+    "s_post_exact_mean": 0.9107142857142858,
+    "ceiling": 1.0
+   },
+   {
+    "K": 8,
+    "n": 20,
+    "s": 1.0,
+    "median_C": 1.0,
+    "exact_fraction": 1.0,
+    "s_post_exact_mean": 1.0,
+    "ceiling": 1.0
+   }
+  ],
+  "calib": [
+   {
+    "K": 0,
+    "n": 40,
+    "s": 0.05,
+    "ceiling": 0.0877436526754364
+   }
+  ]
+ }
+}

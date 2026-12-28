@@ -2,7 +2,7 @@
 # Full reproducible pipeline for the FLUIDS family (seeds fixed inside each script).
 set -e
 cd "$(dirname "$0")"
-PY=../../../.venv/bin/python
+PY=${PY:-../../../.venv/bin/python}   # repo-relative venv (override with PY=...)
 mkdir -p logs data out
 NUMBA_NUM_THREADS=2 $PY validate.py      > logs/validate.log 2>&1      # solver validation vs EPANET 2.2 -> out/VALIDATION.md
 NUMBA_NUM_THREADS=14 $PY s0.py           > logs/s0.log 2>&1            # blind value s0 -> out/s0.json

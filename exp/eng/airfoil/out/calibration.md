@@ -27,7 +27,7 @@
 
 ## Family averages (mean over the 20 task specs; exact prior expectations)
 
-| agent | K | s | Gamma = log2(s/s0) | L_used = K log2|O| | eta | T1 ceiling min(1, |O|^K s0) | mean Lambda (distinct transcripts) | Lambda*s0 | instance successes /20 |
+| agent | K | s | Gamma = log2(s/s0) | L_used = K log2|O| | eta | ceiling min(1, |O|^K s0) | mean Lambda (distinct transcripts) | Lambda*s0 | instance successes /20 |
 |---|---|---|---|---|---|---|---|---|---|
 | blind robust | 0 | 0.0916 | 0 | 0 | – | 0.0916 | 1 | 0.0916 | 1 |
 | random | 1 | 0.6082 | 2.73 | 6.0 | 0.459 | 1.000 | 14.3 | 1.000 | 12.6 |
@@ -47,5 +47,5 @@
 | decision_greedy | 6 | 0.7938 | 3.12 | 35.7 | 0.087 | 1.000 | 225.0 | 1.000 | 14.0 |
 | full information (oracle) | – | 0.7938 | 3.12 | – | – | – | – | – | – |
 
-The worst-case T1 ceiling |O|^K s0 is not binding for K >= 1 (|O| = 62). The exact revelation factor of a deterministic channel equals the number of distinct transcripts Lambda <= |Theta| = 225; per-agent ceilings Lambda*s0 (per task, then averaged) are shown.
+The worst-case ceiling |O|^K s0 is not binding for K >= 1 (|O| = 62). The exact revelation factor of a deterministic channel equals the number of distinct transcripts Lambda <= |Theta| = 225; per-agent ceilings Lambda*s0 (per task, then averaged) are shown.
 

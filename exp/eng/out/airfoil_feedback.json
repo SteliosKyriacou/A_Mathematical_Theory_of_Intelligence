@@ -1,0 +1,194 @@
+{
+ "w1": {
+  "arm": "A",
+  "n_submissions": 10,
+  "order": [
+   "af01",
+   "af02",
+   "af03",
+   "af04",
+   "af05",
+   "af06",
+   "af07",
+   "af08",
+   "af09",
+   "af10"
+  ],
+  "success_in_order": [
+   false,
+   false,
+   false,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   false
+  ],
+  "first_half": "2/5",
+  "second_half": "3/5",
+  "first_submission_ts": "2026-12-28T01:56:10.418114+00:00",
+  "confirmed_use": "used: msgs 13, 39 read the revealed Cm of its af01 design as ~0.93 of thin-airfoil theory and applied that factor to later candidates; msg 23 notes repeated drag failures and changes section family",
+  "n_hits_after_first_submit": 4,
+  "hits": [
+   {
+    "msg": 23,
+    "kind": "reasoning",
+    "match": "Ncrit",
+    "context": " the minimum thickness is fixed, so the camber choice is the main lever, and p=4 might beat p=6 or p=2. I'm wondering whether experiments could pin down Re and Ncrit, since the drag-versus-Re trend is still hard to read without tables.  I'm working through how the camber line shifts the loading toward the rear, which could "
+   },
+   {
+    "msg": 29,
+    "kind": "reasoning",
+    "match": "Ncrit",
+    "context": "The 0.00718 versus 0.00712 gap is close, but 3 cases still fail, so the p=2 idea may be wrong. With Ncrit 10 at Re 1e6, I'm wondering whether p=4 would do better. Max camber at 20% puts the pressure minimum near there, so transition lands just after it, and moving "
+   },
+   {
+    "msg": 89,
+    "kind": "text",
+    "match": "Ncrit",
+    "context": " request at a time, as player w1.  | Task | Experiments used | Design submitted (NACA, alpha_cmd) | Result | Graded Cl / Cd / Cm | Hidden condition (delta, Re, Ncrit) | |---|---|---|---|---|---| | af01 | 3 | 4212, 0.5 | **FAIL** (drag) | 0.7729 / 0.00872 (max 0.00825) / -0.0685 | +2.75, 1e6, 7 | | af02 | 4 | 2614, -1.25 | *"
+   },
+   {
+    "msg": 89,
+    "kind": "text",
+    "match": "offset",
+    "context": "r as the moment limit allowed. I estimated each airfoil's moment by hand from thin-airfoil theory. - **Angle:** the first experiment estimated the hidden angle offset from the measured lift. The next one or two found the angle where the reported lift matched the target.  **What the results showed:** - Lift was within toleran"
+   }
+  ]
+ },
+ "w2": {
+  "arm": "A",
+  "n_submissions": 10,
+  "order": [
+   "af11",
+   "af12",
+   "af13",
+   "af14",
+   "af15",
+   "af16",
+   "af17",
+   "af18",
+   "af19",
+   "af20"
+  ],
+  "success_in_order": [
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "first_half": "4/5",
+  "second_half": "1/5",
+  "first_submission_ts": "2026-12-28T01:55:56.070155+00:00",
+  "confirmed_use": "not detected (later reasoning infers delta from its own experiments only)",
+  "n_hits_after_first_submit": 5,
+  "hits": [
+   {
+    "msg": 17,
+    "kind": "reasoning",
+    "match": "offset",
+    "context": "I'm estimating the angle-of-attack offset from the lift coefficient, which lands at roughly -0.75 to -1 degrees, a moderate value. I'm also weighing whether the 3410 airfoil would serve better for drag"
+   },
+   {
+    "msg": 23,
+    "kind": "reasoning",
+    "match": "offset",
+    "context": "I'm estimating the angle offset: delta comes out near -1.25 if I use the true angle of about 4.5\u00b0, but a check with the lift-coefficient points gives values around -2.2. I'm also wondering wh"
+   },
+   {
+    "msg": 67,
+    "kind": "text",
+    "match": "Ncrit",
+    "context": "imits. The five failures were all on drag being over the limit.  | Task | Experiments | Design (NACA, alpha_cmd) | Result | Graded Cl / Cd / Cm | Hidden \u03b4, Re, Ncrit | |---|---|---|---|---|---| | af11 | 3 | 3410, 0.5 | \u2705 | 0.580 / 0.00654 / \u22120.078 | +1.5, 2.5e6, 4 | | af12 | 2 | 2410, 3.25 | \u2705 | 0.514 / 0.00671 / \u22120.052 | \u2212"
+   },
+   {
+    "msg": 67,
+    "kind": "text",
+    "match": "Ncrit",
+    "context": " check always passed.  **What I learned:** - **Forward camber (max camber at 20% chord) gave high drag twice** (af15, af18). It only did well at high lift with Ncrit 10 (af14). The 40%-chord designs did best. - **The three Re = 4e5 worlds (af17, af19, af20) all failed on drag.** The af19 and af20 drag limits look out of rea"
+   },
+   {
+    "msg": 67,
+    "kind": "text",
+    "match": "Ncrit",
+    "context": " out of reach at that Reynolds number. For af17, more camber at a lower angle might have worked. - **Lift readings can't tell you the hidden Reynolds number or Ncrit,** so the drag outcome depended entirely on which airfoil I chose.  I created or changed no files, and I followed the ground rules: one curl call per request, "
+   }
+  ]
+ },
+ "w3": {
+  "arm": "B",
+  "n_submissions": 10,
+  "order": [
+   "af01",
+   "af02",
+   "af03",
+   "af04",
+   "af05",
+   "af06",
+   "af07",
+   "af08",
+   "af09",
+   "af10"
+  ],
+  "success_in_order": [
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   false
+  ],
+  "first_half": "4/5",
+  "second_half": "3/5",
+  "first_submission_ts": "2026-12-28T02:00:08.412232+00:00",
+  "confirmed_use": "used: msg 29 compares its drag model with the revealed af01 result (Cl 0.758, Cd 0.00765 at Re 1e6, alpha 4.5) and scales its model drag by 0.85; msg 69 reuses the af01 result for the lift slope",
+  "n_hits_after_first_submit": 0,
+  "hits": []
+ },
+ "w4": {
+  "arm": "B",
+  "n_submissions": 10,
+  "order": [
+   "af11",
+   "af12",
+   "af13",
+   "af14",
+   "af15",
+   "af16",
+   "af17",
+   "af18",
+   "af19",
+   "af20"
+  ],
+  "success_in_order": [
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   false
+  ],
+  "first_half": "4/5",
+  "second_half": "2/5",
+  "first_submission_ts": "2026-12-28T01:57:18.248049+00:00",
+  "confirmed_use": "not detected",
+  "n_hits_after_first_submit": 0,
+  "hits": []
+ }
+}

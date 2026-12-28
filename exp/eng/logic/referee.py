@@ -20,12 +20,18 @@ from urllib.parse import parse_qs, urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))
+import refauth as RA  # noqa: E402
+if __name__ == "__main__":
+    RA.apply_cli_args()
 from common import (G_MAX, GATES, N_IN, PRIOR_TEXT, ROWS, NetlistError, eval_netlist, parse_netlist,  # noqa: E402
                     parse_row, row_str)
 
-LOG = os.environ.get("LOGIC_LOG", os.path.join(HERE, "data", "log.jsonl"))
-HOST, PORT = "127.0.0.1", int(os.environ.get("LOGIC_PORT", "8781"))
-_sec = json.load(open(os.path.join(HERE, "secrets", "tasks.json")))
+LOG = RA.cfg("MTI_LOG", os.path.join(HERE, "data", "log.jsonl"), "LOGIC_LOG")
+HOST, PORT = RA.cfg("MTI_HOST", "127.0.0.1"), int(RA.cfg("MTI_PORT", "8781", "LOGIC_PORT"))
+TASKS_FILE = RA.cfg("MTI_TASKS", os.path.join(HERE, "secrets", "tasks.json"))
+_sec = json.load(open(TASKS_FILE))
+AUTH = RA.Auth("logic")
 K = _sec["K"]
 G = _sec["G"]
 assert G == G_MAX
@@ -82,6 +88,7 @@ OTHER ENDPOINTS: GET {URL}/tasks ; GET {URL}/state?player=<id>&task=<task id> (y
 you submitted) ; GET {URL}/health.
 Scoring: success rate over tasks.  Use your own reasoning and tools; do not try to read the referee's files.
 """
+RULES = RA.versioned_rules(RULES, []) + AUTH.rules_note()   # logic: v2 wording identical to v1
 
 
 def now():
@@ -138,19 +145,23 @@ class H(BaseHTTPRequestHandler):
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         if u.path == "/health":
             return self._send(200, {"ok": True, "family": "logic", "tasks": len(IDS), "K": K, "G": G,
-                                    "started": STARTED, "now": now(), "players": len({p for p, _ in STATE})})
+                                    "started": STARTED, "now": now(), "players": len({p for p, _ in STATE}),
+                                    "auth": AUTH.mode, **RA.rules_meta(RULES)})
         if u.path == "/rules":
             return self._send(200, RULES, "text/plain")
         if u.path == "/tasks":
             return self._send(200, {"tasks": IDS, "K": K, "G": G, "n_inputs": N_IN})
         if u.path == "/state":
-            p, t = q.get("player"), q.get("task")
+            t = q.get("task")
+            p, err = AUTH.identify(self.headers, q, t)
+            if err:
+                return self._send(*err)
             if t not in TASKS or not p:
                 return self._send(400, {"error": "need valid player and task"})
             with LOCK:
                 s = STATE.get((p, t), {"queries": [], "submitted": None})
                 body = {"task": t, "player": p, "queries": [{"x": row_str(r), "y": y} for r, y in s["queries"]],
-                        "queries_used": len(s["queries"]), "queries_left": K - len(s["queries"]),
+                        "queries_used": len(s["queries"]), "queries_left": AUTH.budget(p, K) - len(s["queries"]),
                         "submitted": s["submitted"] is not None}
                 if s["submitted"]:
                     body["result"] = {k: s["submitted"][k] for k in ("success", "mismatching_rows", "gates")}
@@ -166,7 +177,14 @@ class H(BaseHTTPRequestHandler):
             assert isinstance(req, dict)
         except Exception:  # noqa: BLE001
             return self._send(400, {"error": "body must be a JSON object"})
-        t, p = req.get("task"), req.get("player")
+        if u.path == "/admin/issue":
+            return self._send(*AUTH.admin_issue(self.headers, req))
+        t = req.get("task")
+        p, err = AUTH.identify(self.headers, req, t if t in TASKS else None)
+        if err:
+            return self._send(*err)
+        req.pop("token", None)
+        KP = AUTH.budget(p, K)
         if t not in TASKS:
             return self._send(400, {"error": f"unknown task {t!r}", "valid": False})
         if not isinstance(p, str) or not p.strip() or len(p) > 100:
@@ -184,15 +202,15 @@ class H(BaseHTTPRequestHandler):
                 if r in prev:
                     y, rep = prev[r], True
                 else:
-                    if len(s["queries"]) >= K:
+                    if len(s["queries"]) >= KP:
                         return self._send(409, {"error": "query budget exhausted", "valid": False,
-                                                "queries_used": K, "queries_left": 0})
+                                                "queries_used": KP, "queries_left": 0})
                     y, rep = (TASKS[t] >> r) & 1, False
                     s["queries"].append([r, y])
                 log({"type": "query", "player": p, "task": t, "row": r, "x": row_str(r), "y": y, "repeat": rep,
                      "n": len(s["queries"])})
                 return self._send(200, {"task": t, "x": row_str(r), "y": y, "repeat": rep, "valid": True,
-                                        "queries_used": len(s["queries"]), "queries_left": K - len(s["queries"])})
+                                        "queries_used": len(s["queries"]), "queries_left": KP - len(s["queries"])})
         if u.path == "/submit":
             with LOCK:
                 s = st(p, t)
@@ -222,5 +240,6 @@ if __name__ == "__main__":
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     rebuild()
     srv = ThreadingHTTPServer((HOST, PORT), H)
-    print(f"logic referee on {URL}, {len(IDS)} tasks, K={K}, G={G}", flush=True)
+    print(f"logic referee on {URL}, {len(IDS)} tasks, K={K}, G={G}, auth={AUTH.mode}, "
+          f"rules v{RA.rules_version()}, log {LOG}", flush=True)
     srv.serve_forever()

@@ -1,5 +1,14 @@
 # Engineering family: CONTROL — PID design for an unknown plant
 
+> **Round-2 release notes (v2).** (1) The rules reproduced below are the rules served to the pilot players
+> (rules version 1), kept verbatim for the record; the live pilot referees keep serving them. Rules version 2 (`MTI_RULES_VERSION=2`) replaces 'not published anywhere' by 'not disclosed to players' (the pilot answer keys are public) and describes `leakage_bits_used` as nominal bits, not worst-case information.
+> (2) Future evaluations should use a fresh private task set (`../fresh_set.py`: seed via environment, private
+> output directory, commitment binding code version + seed, answer-key hash), authenticated players
+> (`../refauth.py`: per-player tokens and budgets, `/state` restricted to the caller), the budget ladder and tiers
+> of `../README.md`, and the analysis in `../analyze_r2.py`. (3) "L_used" in the tables below is the nominal sum
+> of log2|O_q| over the experiments run; it is descriptive and NOT a bound for adaptive strategies (the bound is
+> R_max = min(K log2 max|O_q|, log2|supp π|)). (4) The blind value's CI is the sampling interval of the selected grid design, not a bound on the restricted-design bias; see `out/s0_continuous.json`.
+
 Hidden-world design task (see `../ENG_SPEC.md`, `../../../THEORY.md`). Each task hides one stable SISO plant
 (2nd-order + delay, optional lightly-damped resonance, optional RHP zero) drawn from a documented prior. The player
 gets K = 10 quantized experiments (frequency response at a chosen ω, or an open-loop step-response sample at a chosen
@@ -25,7 +34,7 @@ GM ≥ 6 dB, PM ≥ 45°, integral action required).
 | `s0.py` | blind value s0 → `out/s0.json` |
 | `infer.py` | particle posterior (tempered MCMC on quantization-cell likelihood) + posterior-optimal design |
 | `agents.py` | reference agents → `out/ref_runs.jsonl` |
-| `analyze.py` | reference + AI-player metrics (s, Γ, L_used, η, T1 ceiling, spec failures) + figures |
+| `analyze.py` | reference + AI-player metrics (s, Γ, L_used, η, nominal ceiling, spec failures) + figures |
 | `referee.py`, `test_referee_client.py` | HTTP referee and its smoke test |
 
 ## Rules (verbatim, `GET /rules`)
@@ -149,9 +158,9 @@ Sets: official c01–c20; calibration k001–k060 (separate seeds); budget curve
 
 ## Calibration table
 s = success rate; Γ = log2(s/s0) with s0 = 0.0149; L_used = mean Σ log2|O_q| over queries used
-(|O_freq| = 2988 → 11.545 bits, |O_step| = 243 → 7.925 bits); η = Γ/L_used; T1 ceiling = mean min(1, 2^L_used·s0).
+(|O_freq| = 2988 → 11.545 bits, |O_step| = 243 → 7.925 bits); η = Γ/L_used; nominal ceiling = mean min(1, 2^L_used·s0) (descriptive only; not a bound for adaptive strategies).
 
-| agent | set | K | n | s | 95% CI | Γ (bits) | L_used (bits) | η | T1 ceiling | spec failures |
+| agent | set | K | n | s | 95% CI | Γ (bits) | L_used (bits) | η | nominal ceiling (descriptive) | spec failures |
 |---|---|---|---|---|---|---|---|---|---|---|
 | blind | calib | 0 | 30 | 0.033 | 0.006–0.167 | 1.16 | 0.0 | – | 0.015 | {'settling': 29, 'overshoot': 18, 'phase_margin': 16, 'gain_margin': 14} |
 | blind | official | 0 | 20 | 0.000 | 0.000–0.161 | −∞ | 0.0 | – | 0.015 | {'settling': 20, 'gain_margin': 14, 'overshoot': 16, 'phase_margin': 14} |
@@ -189,7 +198,7 @@ So s0 ≈ 0.015 is in the target range, K = 10 random agents succeed only partly
 Γ ≈ log2(1/s0) ≈ 6 bits; at K = 2 even the strong agents reach only 17–33 %.
 
 ## Caveats
-- **T1 ceiling is never binding** here: one experiment carries ≥ 7.9 bits ≫ log2(1/s0) ≈ 6.1 bits, so Λ·s0 ≥ 1 for
+- **The ceiling is never binding** here: one experiment carries ≥ 7.9 bits ≫ log2(1/s0) ≈ 6.1 bits, so Λ·s0 ≥ 1 for
   any K ≥ 1; η is correspondingly small (≤ 0.06 at K = 10, ≈ 0.2 at K = 2). The worst-case bound on revealable information is very loose
   relative to the information actually needed.
 - s0 is a held-out estimate for one selected design (a lower bound on the true max over the continuous design

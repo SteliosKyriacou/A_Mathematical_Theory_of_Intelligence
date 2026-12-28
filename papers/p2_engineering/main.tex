@@ -14,6 +14,9 @@
 \usepackage{enumitem}
 \usepackage{array}
 \usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{makecell}
+\usepackage{url}
 \usepackage[htt]{hyphenat}
 \setlength{\emergencystretch}{2.5em}
 \setlist{itemsep=2pt,topsep=4pt}
@@ -51,7 +54,7 @@
 
 \begin{document}
 
-\title{Hidden-World Engineering Design:\\ A Benchmark of Information-to-Control in AI Agents}
+\title{Hidden-World Engineering Design Tasks:\\ Measuring How AI Agents Turn Experiments into Working Designs}
 
 \ifsubmission
 \author{\name Stylianos Kyriacou \\
@@ -79,7 +82,7 @@
 \fi
 
 \begin{abstract}%
-Agent benchmarks report whether an agent succeeded, but not how much of its success its experience could have bought. We present a benchmark of hidden-world engineering design tasks in which this is computable. Each task hides a world parameter $\theta$ drawn from a published prior; the agent runs up to $K$ experiments of its choice, whose outputs are quantized to published finite alphabets, and then submits one design, graded by a fully specified simulator on the true $\theta$. Four families instantiate the template: digital logic synthesis, with a Lean-verified equivalence checker; PID control of an unknown plant; rehabilitation of a hydraulic network, with a solver validated against EPANET~2.2; and airfoil design, with XFOIL~6.99 validated against NACA wind-tunnel data. Blind values range from 0.0014 to 0.092 and the worst-case revealable information of any budget-$K$ strategy from 7.8 to 115 bits, so the experience theorem of the companion theory paper gives a ceiling that holds for every agent, and an agent's control $\Gamma=\log_2(s/s_0)$ can be compared with reference agents and split into acquisition and conversion losses. Because the simulators are fully specified, the hidden world is the only thing an agent does not know; we explain why design under known physics measures computation rather than information. In a pilot with one model (\texttt{claude-opus-5-5}, 16 blind instances), reasoning alone solved 40 of 80 tasks and the same model with a private code scratchpad 73 of 80, better in all eight matched instance pairs (exact sign test $p=0.008$); with the scratchpad it matched the information-greedy reference agents. The reasoning-only losses were mostly at acquisition in logic and at both steps in hydraulics. We release the referees, simulators, reference agents, the answer keys of the task sets used here, and a commit--reveal protocol for fresh private task sets.
+Agent benchmarks report whether an agent succeeded, but not how much of its success its experience could have bought. We present hidden-world engineering design tasks in which this is computable. Each task hides a world parameter $\theta$ drawn from a published prior; the agent runs up to $K$ experiments of its choice, whose outputs are quantized to published finite alphabets, and then submits one design, graded by a fully specified simulator on the true $\theta$. Four families instantiate the template: digital logic synthesis, graded by an exhaustive equivalence check differential-tested against a Lean-verified checker; PID control of an unknown plant; rehabilitation of a hydraulic network, with a solver validated against EPANET~2.2; and airfoil design with XFOIL~6.99. Blind success rates range from 0.0014 to 0.092. A multiplicative bound on the success gain from an observation channel \citep{alvim2012gain}, read as a bound on control \citep{companionP1}, then gives a ceiling that holds for every agent, and an agent's control $\Gamma=\log_2(s/s_0)$ can be compared with reference agents and split into acquisition and conversion losses. In a pilot with one model (\texttt{claude-opus-5-5}, 16 blind instances), reasoning alone solved 40 of 80 tasks and the same model with a private code scratchpad 73 of 80, better in all eight matched instance pairs (sign test $p=0.008$, the smallest attainable with eight pairs; 6 of 6 pairs, $p=0.031$, without the secondary airfoil family); computation was not controlled. With the scratchpad the model showed no detectable difference from information-greedy reference agents, and at a lower token cost per task than reasoning alone in three of the four families. Reasoning alone lost mainly by acquiring less decision-relevant information, in logic and in hydraulics. At the official budgets the tasks are saturated; budget ladders of reference agents show where the ceiling binds and calibrate harder tiers, which have no AI results yet. We release the referees with optional player authentication, simulators, reference agents, the pilot answer keys, a datasheet, and a commit--reveal protocol for fresh private task sets.
 \end{abstract}
 
 \begin{keywords}
@@ -92,6 +95,7 @@ Agent benchmarks report whether an agent succeeded, but not how much of its succ
 \input{sec_benchmark}
 \input{sec_protocol}
 \input{sec_results}
+\input{sec_tiers}
 \input{sec_release}
 \input{sec_discussion}
 
@@ -109,6 +113,7 @@ Agent benchmarks report whether an agent succeeded, but not how much of its succ
 \input{app_hydraulics}
 \input{app_airfoil}
 \input{app_protocol}
+\input{app_datasheet}
 
 \vskip 0.2in
 {\small\bibliography{refs}}

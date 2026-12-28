@@ -23,6 +23,14 @@ import numpy as np
 from common import (ACMD, DELTAS, FLOWS, K_BUDGET, LOG2_O, N_OUT, OUT, SECRETS, SHAPES, code)
 import world as W
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import taskseed as TS  # noqa: E402
+HERE = os.path.dirname(os.path.abspath(__file__))
+# Fresh private sets (MTI_TASK_SEED set): per-task seeds from taskseed, outputs to a git-ignored private directory,
+# and the hidden world is drawn from the worlds in which SOME design meets the spec (feasibility-conditioned prior,
+# as in hydraulics; round-2 review R2 minor 8 / R3 minor 8).  The pilot set (no env) is reproduced unchanged.
+FEASIBLE_ONLY = TS.feasible_only()
+
 SEED_BASE, FAMILY_OFFSET = 2027, 500
 N_TASKS = 20
 KS = [1, 2, 3, 4, 6]
@@ -36,11 +44,11 @@ def design_str(d):
 
 
 def make_spec(n, A):
-    rng = np.random.default_rng(SEED_BASE + FAMILY_OFFSET + n)
+    rng = np.random.default_rng(TS.task_seed("airfoil", n, SEED_BASE + FAMILY_OFFSET + n))
     spec = {"cl_target": round(float(rng.choice(np.round(np.arange(0.30, 1.0001, 0.05), 2))), 2),
             "cm_max": float(rng.choice([0.04, 0.06, 0.08, 0.10])),
             "t_min": float(rng.choice([0.10, 0.12, 0.14])), "cl_tol": 0.05}
-    th = int(rng.integers(W.NTH))
+    # (the cd_max loop below does not use rng, so drawing theta after it gives the pilot draw unchanged)
     # cd_max calibration (prior only)
     base = dict(spec, cd_max=1.0)
     S0 = W.success_matrix(base, A)
@@ -59,6 +67,12 @@ def make_spec(n, A):
             break
         q = round(q - 0.05, 2)
     spec["feas_quantile"] = q
+    if FEASIBLE_ONLY:
+        feas = np.flatnonzero(W.success_matrix(spec, A).any(0))
+        th = int(feas[int(rng.integers(len(feas)))])
+        spec["feasibility_conditioned"] = True
+    else:
+        th = int(rng.integers(W.NTH))
     di, fi = divmod(th, len(FLOWS))
     return spec, {"theta_index": th, "delta_deg": float(DELTAS[di]), "re": FLOWS[fi][0], "ncrit": FLOWS[fi][1]}
 
@@ -77,8 +91,12 @@ def calib_task(n):
     S = W.success_matrix(spec, A)
     OBS = A["OBS"]
     th = hidden["theta_index"]
-    s0, d0 = W.blind(S)
-    sfull = float(S.any(0).mean())
+    C0 = np.flatnonzero(S.any(0)) if FEASIBLE_ONLY else np.arange(W.NTH)   # support of the (conditioned) prior
+    NW = len(C0)
+    v0 = S[:, C0].mean(1)
+    d0 = int(np.argmax(v0))
+    s0 = float(v0[d0])
+    sfull = float(S[:, C0].any(0).mean())
     r = {"task": f"af{n:02d}", "spec": spec, "hidden": hidden, "s0": s0, "blind_design": design_str(d0),
          "n_designs_with_s0": int((S.mean(1) >= s0 - 1e-12).sum()), "s_full_info": sfull,
          "blind_success_on_instance": bool(S[d0, th]), "agents": {}}
@@ -87,16 +105,16 @@ def calib_task(n):
         # random queries + posterior-optimal design (average over seeds)
         vals, leaves_n, inst = [], [], []
         for sd in RAND_SEEDS:
-            tot, nl, L = W.run_tree(S, OBS, K, W.random_chooser(1000 * n + sd))
-            vals.append(tot / W.NTH)
+            tot, nl, L = W.run_tree(S, OBS, K, W.random_chooser(1000 * n + sd), C=C0)
+            vals.append(tot / NW)
             leaves_n.append(nl)
             inst.append(bool(S[leaf_of(L, th), th]))
         res["random"] = {"s": float(np.mean(vals)), "s_by_seed": vals, "Lambda": float(np.mean(leaves_n)),
                          "instance_success_rate": float(np.mean(inst))}
-        tot, nl, L = W.run_tree(S, OBS, K, W.info_chooser(OBS))
-        res["info_greedy"] = {"s": tot / W.NTH, "Lambda": nl, "instance_success": bool(S[leaf_of(L, th), th])}
-        tot, nl, L = W.run_tree(S, OBS, K, W.greedy_chooser(S, OBS))
-        res["decision_greedy"] = {"s": tot / W.NTH, "Lambda": nl, "instance_success": bool(S[leaf_of(L, th), th])}
+        tot, nl, L = W.run_tree(S, OBS, K, W.info_chooser(OBS), C=C0)
+        res["info_greedy"] = {"s": tot / NW, "Lambda": nl, "instance_success": bool(S[leaf_of(L, th), th])}
+        tot, nl, L = W.run_tree(S, OBS, K, W.greedy_chooser(S, OBS), C=C0)
+        res["decision_greedy"] = {"s": tot / NW, "Lambda": nl, "instance_success": bool(S[leaf_of(L, th), th])}
         r["agents"][f"K{K}"] = res
     r["sec"] = round(time.time() - t0, 1)
     print(f"af{n:02d} s0={s0:.3f} full={sfull:.3f} K6 rand={r['agents']['K6']['random']['s']:.3f} "
@@ -122,7 +140,7 @@ def summarize(rows):
                      f"NACA {bd['naca']} @ {bd['alpha_cmd']:+.2f} |")
     fam = {"s0": float(np.mean([r["s0"] for r in rows])), "s_full": float(np.mean([r["s_full_info"] for r in rows]))}
     lines.append("\n## Family averages (mean over the 20 task specs; exact prior expectations)\n")
-    lines.append("| agent | K | s | Gamma = log2(s/s0) | L_used = K log2|O| | eta | T1 ceiling min(1, |O|^K s0) | mean Lambda (distinct transcripts) | Lambda*s0 | instance successes /20 |")
+    lines.append("| agent | K | s | Gamma = log2(s/s0) | L_used = K log2|O| | eta | ceiling min(1, |O|^K s0) | mean Lambda (distinct transcripts) | Lambda*s0 | instance successes /20 |")
     lines.append("|---|---|---|---|---|---|---|---|---|---|")
     inst0 = sum(r["blind_success_on_instance"] for r in rows)
     lines.append(f"| blind robust | 0 | {fam['s0']:.4f} | 0 | 0 | – | {fam['s0']:.4f} | 1 | {fam['s0']:.4f} | {inst0} |")
@@ -141,7 +159,7 @@ def summarize(rows):
             lines.append(f"| {ag} | {K} | {s:.4f} | {g:.2f} | {L:.1f} | {g / L:.3f} | {min(1.0, fam['s0'] * N_OUT ** K):.3f} | "
                          f"{lam:.1f} | {min(1, lams0):.3f} | {inst:.1f} |")
     lines.append(f"| full information (oracle) | – | {fam['s_full']:.4f} | {math.log2(fam['s_full'] / fam['s0']):.2f} | – | – | – | – | – | – |")
-    lines.append("\nThe worst-case T1 ceiling |O|^K s0 is not binding for K >= 1 (|O| = 62). The exact revelation factor of a "
+    lines.append("\nThe worst-case ceiling |O|^K s0 is not binding for K >= 1 (|O| = 62). The exact revelation factor of a "
                  "deterministic channel equals the number of distinct transcripts Lambda <= |Theta| = 225; "
                  "per-agent ceilings Lambda*s0 (per task, then averaged) are shown.\n")
     return fam, "\n".join(lines) + "\n"
@@ -149,18 +167,24 @@ def summarize(rows):
 
 if __name__ == "__main__":
     workers = int(sys.argv[1]) if len(sys.argv) > 1 else 8
-    os.makedirs(OUT, exist_ok=True)
+    outd = TS.out_dir(HERE) if TS.fresh() else OUT
+    os.makedirs(outd, exist_ok=True)
     os.makedirs(SECRETS, exist_ok=True)
     W.world_arrays()  # warm cache before fork
     with Pool(workers) as pool:
         rows = pool.map(calib_task, range(1, N_TASKS + 1))
     fam, md = summarize(rows)
-    tasks = {r["task"]: {"spec": r["spec"], "hidden": r["hidden"], "seed": SEED_BASE + FAMILY_OFFSET + int(r["task"][2:]),
+    tasks = {r["task"]: {"spec": r["spec"], "hidden": r["hidden"],
+                         "seed": TS.task_seed("airfoil", int(r["task"][2:]), SEED_BASE + FAMILY_OFFSET + int(r["task"][2:])),
                          "s0": r["s0"], "blind_design": r["blind_design"]} for r in rows}
-    p = os.path.join(SECRETS, "tasks.json")
-    json.dump({"K": K_BUDGET, "tasks": tasks}, open(p, "w"), indent=1)
+    p = TS.tasks_path(HERE)
+    doc = {"K": K_BUDGET, "tasks": tasks}
+    if TS.fresh():
+        doc.update(provenance=TS.provenance(), feasibility_conditioned=FEASIBLE_ONLY)
+    json.dump(doc, open(p, "w"), indent=1)
     os.chmod(p, 0o600)
     json.dump({"rows": rows, "family": fam, "N_OUT": N_OUT, "LOG2_O": LOG2_O, "K": K_BUDGET,
-               "nfill": int(W.world_arrays()["nfill"])}, open(os.path.join(OUT, "calibration.json"), "w"), indent=1)
-    open(os.path.join(OUT, "calibration.md"), "w").write(md)
+               "nfill": int(W.world_arrays()["nfill"]), "feasibility_conditioned": FEASIBLE_ONLY},
+              open(os.path.join(outd, "calibration.json"), "w"), indent=1)
+    open(os.path.join(outd, "calibration.md"), "w").write(md)
     print(md)

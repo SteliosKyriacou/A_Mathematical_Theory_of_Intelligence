@@ -2,13 +2,16 @@
 
 s0 = 0.0149 (95% CI 0.0116–0.0192); log2(1/s0) = 6.07 bits; |O_freq| = 2988 (11.54 bits), |O_step| = 243 (7.92 bits); K = 10.
 
-| agent | set | K | n | s | 95% CI | Γ (bits) | L_used (bits) | η | T1 ceiling | spec failures |
+| agent | set | K | n | s | 95% CI | Γ (bits) | L_used (bits) | η | nominal ceiling (descriptive) | spec failures |
 |---|---|---|---|---|---|---|---|---|---|---|
 | blind | calib | 0 | 30 | 0.033 | 0.006–0.167 | 1.16 | 0.0 | – | 0.015 | {'settling': 29, 'overshoot': 18, 'phase_margin': 16, 'gain_margin': 14} |
 | blind | official | 0 | 20 | 0.000 | 0.000–0.161 | −∞ | 0.0 | – | 0.015 | {'settling': 20, 'gain_margin': 14, 'overshoot': 16, 'phase_margin': 14} |
+| greedy_post | calib | 1 | 30 | 0.133 | 0.053–0.297 | 3.16 | 11.5 | 0.274 | 1.000 | {'settling': 24, 'gain_margin': 11, 'overshoot': 13, 'phase_margin': 9} |
 | greedy_post | calib | 2 | 30 | 0.333 | 0.192–0.512 | 4.49 | 23.1 | 0.194 | 1.000 | {'settling': 16, 'overshoot': 6, 'gain_margin': 2, 'phase_margin': 5} |
+| greedy_post | calib | 3 | 30 | 0.667 | 0.488–0.808 | 5.49 | 33.3 | 0.165 | 1.000 | {'settling': 8, 'overshoot': 2, 'phase_margin': 1} |
 | greedy_post | calib | 4 | 30 | 0.733 | 0.556–0.858 | 5.62 | 44.4 | 0.127 | 1.000 | {'overshoot': 4, 'settling': 5, 'gain_margin': 1, 'phase_margin': 1} |
 | greedy_post | calib | 6 | 30 | 0.800 | 0.627–0.905 | 5.75 | 66.4 | 0.087 | 1.000 | {'settling': 5, 'overshoot': 1} |
+| greedy_post | calib | 8 | 30 | 0.967 | 0.833–0.994 | 6.02 | 87.9 | 0.069 | 1.000 | {'settling': 1} |
 | greedy_post | calib | 10 | 60 | 0.950 | 0.863–0.983 | 6.00 | 108.3 | 0.055 | 1.000 | {'settling': 2, 'gain_margin': 1} |
 | greedy_post | official | 10 | 20 | 1.000 | 0.839–1.000 | 6.07 | 107.5 | 0.056 | 1.000 | {} |
 | random_post | calib | 2 | 30 | 0.267 | 0.142–0.444 | 4.16 | 19.5 | 0.214 | 1.000 | {'overshoot': 10, 'settling': 20, 'gain_margin': 10, 'phase_margin': 6} |
@@ -36,7 +39,7 @@ s0 = 0.0149 (95% CI 0.0116–0.0192); log2(1/s0) = 6.07 bits; |O_freq| = 2988 (1
 
 ## AI players (official tasks c01–c20; test* excluded)
 
-| player | tasks | s | 95% CI | Γ (bits) | L_used | η | mean queries | T1 ceiling | spec failures |
+| player | tasks | s | 95% CI | Γ (bits) | L_used | η | mean queries | nominal ceiling (descriptive) | spec failures |
 |---|---|---|---|---|---|---|---|---|---|
 | h1 | 10 | 0.600 | 0.313–0.832 | 5.33 | 63.0 | 0.085 | 5.8 | 1.000 | {'settling': 3, 'overshoot': 2} |
 | h2 | 10 | 0.700 | 0.397–0.892 | 5.56 | 65.4 | 0.085 | 5.7 | 1.000 | {'settling': 2, 'overshoot': 1} |

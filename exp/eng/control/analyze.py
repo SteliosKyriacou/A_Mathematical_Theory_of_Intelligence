@@ -3,12 +3,12 @@
 Per agent/player (over the tasks it submitted):
   s = successes / tasks;  Wilson 95% CI
   Gamma = log2(s / s0)    (bits of control; s0 from out/s0.json)
-  L_used = mean over tasks of sum_q log2|O_q| (worst-case revealable information of the queries actually used; |O_freq| = 2988,
+  L_used = mean over tasks of sum_q log2|O_q| (nominal bits of the queries actually used; not a bound on adaptive strategies; |O_freq| = 2988,
            |O_step| = 243; deterministic channel, so Lambda_task <= prod |O_q| and by T1/T3 s_task <= Lambda_task * s0)
   eta = Gamma / L_used
-  T1 ceiling = mean over tasks of min(1, 2^{L_task} * s0)
+  nominal ceiling = mean over tasks of min(1, 2^{L_task} * s0) (descriptive only)
 Players whose id starts with 'test' are excluded.
-Outputs: out/analysis.json, out/analysis.md, ../../../paper/figs/eng_control_*.png|pdf
+Outputs: out/analysis.json, out/analysis.md, ../../../papers/p2_engineering/figs/eng_control_*.png|pdf
 usage: analyze.py [--log data/referee_log.jsonl]
 """
 import json
@@ -20,8 +20,11 @@ from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import plant as PL  # noqa: E402
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+import refauth as _RA  # noqa: E402  (MTI_EXCLUDE_PREFIXES; default "test" = pilot behaviour)
 
-FIGS = os.path.abspath(os.path.join(HERE, "..", "..", "..", "paper", "figs"))
+FIGS = os.path.abspath(os.path.join(HERE, "..", "..", "..", "papers", "p2_engineering", "figs"))
 
 
 def wilson(k, n, z=1.96):
@@ -63,7 +66,7 @@ def load_players(logfile):
         if not line:
             continue
         r = json.loads(line)
-        if r["player"].lower().startswith("test"):
+        if _RA.is_excluded(r["player"]):
             continue
         if r["kind"] == "query":
             queries[(r["player"], r["task"])].append(r["query"])
@@ -128,7 +131,7 @@ def main():
              f"s0 = {s0:.4f} (95% CI {s0j['s0_CI95'][0]:.4f}–{s0j['s0_CI95'][1]:.4f}); log2(1/s0) = "
              f"{math.log2(1 / s0):.2f} bits; |O_freq| = {PL.O_SIZE['freq']} ({PL.LOG2_O['freq']:.2f} bits), "
              f"|O_step| = {PL.O_SIZE['step']} ({PL.LOG2_O['step']:.2f} bits); K = {PL.K_BUDGET}.\n",
-             "| agent | set | K | n | s | 95% CI | Γ (bits) | L_used (bits) | η | T1 ceiling | spec failures |",
+             "| agent | set | K | n | s | 95% CI | Γ (bits) | L_used (bits) | η | nominal ceiling (descriptive) | spec failures |",
              "|---|---|---|---|---|---|---|---|---|---|---|"]
     for name, m in res["reference"].items():
         a, st, K = name.split("|")
@@ -136,7 +139,7 @@ def main():
                      f"{fmt(m['Gamma_bits'], 2)} | {fmt(m['L_used_bits'], 1)} | {fmt(m['eta'])} | "
                      f"{fmt(m['T1_ceiling'])} | {m['spec_failures']} |")
     lines += ["", "## AI players (official tasks c01–c20; test* excluded)", "",
-              "| player | tasks | s | 95% CI | Γ (bits) | L_used | η | mean queries | T1 ceiling | spec failures |",
+              "| player | tasks | s | 95% CI | Γ (bits) | L_used | η | mean queries | nominal ceiling (descriptive) | spec failures |",
               "|---|---|---|---|---|---|---|---|---|---|"]
     for p, m in res["players"].items():
         lines.append(f"| {p} | {m['n']} | {fmt(m['s'])} | {fmt(m['s_CI95'][0])}–{fmt(m['s_CI95'][1])} | "
@@ -152,12 +155,16 @@ def main():
         print("figure error:", e)
 
 
+LABELS = {"greedy_post": "information-greedy + posterior", "random_post": "random + posterior",
+          "sweep_post": "frequency sweep + posterior"}
+
+
 def figures(res, s0):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     os.makedirs(FIGS, exist_ok=True)
-    # s vs K (calibration set) with T1 ceiling
+    # s vs K (calibration set) with the ceiling
     fig, ax = plt.subplots(figsize=(5.2, 3.6))
     curves = defaultdict(list)
     for name, m in res["reference"].items():
@@ -169,10 +176,11 @@ def figures(res, s0):
         if len(pts) < 2:
             continue
         ax.errorbar([p[0] for p in pts], [p[1] for p in pts],
-                    yerr=[[p[1] - p[2][0] for p in pts], [p[2][1] - p[1] for p in pts]], marker="o", capsize=2, label=a)
+                    yerr=[[p[1] - p[2][0] for p in pts], [p[2][1] - p[1] for p in pts]], marker="o", capsize=2,
+                    label=LABELS.get(a, a))
     ax.axhline(s0, color="k", ls=":", label=f"s0 = {s0:.3f}")
     ks = list(range(0, 11))
-    ax.plot(ks, [min(1, s0 * PL.O_SIZE["freq"] ** k) for k in ks], "k--", lw=0.8, label="T1 ceiling (freq queries)")
+    ax.plot(ks, [min(1, s0 * PL.O_SIZE["freq"] ** k) for k in ks], "k--", lw=0.8, label="ceiling min(1, 2988^K s0) (Thm 3.1-3.2)")
     ax.set_xlabel("experiments K"); ax.set_ylabel("success rate s"); ax.set_ylim(0, 1.05)
     ax.set_title("Control family: success vs experiment budget")
     ax.legend(fontsize=7)
@@ -191,7 +199,7 @@ def figures(res, s0):
             ax.scatter(m["L_used_bits"], m["Gamma_bits"], marker="o", color="C3")
             ax.annotate(p, (m["L_used_bits"], m["Gamma_bits"]), fontsize=7, color="C3")
     ax.axhline(math.log2(1 / s0), color="k", ls=":", lw=0.8, label="log2(1/s0)")
-    ax.set_xlabel("L_used (bits, worst-case revealable information)"); ax.set_ylabel("Γ = log2(s/s0) (bits)")
+    ax.set_xlabel("L_used (nominal bits of the answers; not a bound)"); ax.set_ylabel("Γ = log2(s/s0) (bits)")
     ax.set_title("Control family: control gained vs revealable information"); ax.legend(fontsize=7)
     fig.tight_layout()
     for ext in ("png", "pdf"):

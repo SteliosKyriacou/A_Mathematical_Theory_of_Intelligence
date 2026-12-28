@@ -9,6 +9,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))
+import taskseed as TS  # noqa: E402
 import plant as PL  # noqa: E402
 import sim as SM  # noqa: E402
 
@@ -37,13 +39,16 @@ def main():
     if which == "official":
         tasks = {}
         for i in range(1, PL.N_TASKS + 1):
-            tasks[f"c{i:02d}"] = make_instance(PL.SEED_BASE + PL.FAMILY_OFFSET + i, G)
+            tasks[f"c{i:02d}"] = make_instance(TS.task_seed("control", i, PL.SEED_BASE + PL.FAMILY_OFFSET + i), G)
             print(f"c{i:02d}", tasks[f"c{i:02d}"]["tstar"], tasks[f"c{i:02d}"]["n_grid_designs_ok"], flush=True)
         os.makedirs(os.path.join(HERE, "secrets"), exist_ok=True)
         os.chmod(os.path.join(HERE, "secrets"), 0o700)
-        fn = os.path.join(HERE, "secrets", "tasks.json")
+        fn = TS.tasks_path(HERE)
+        d = {"family": "control", "K": PL.K_BUDGET, "tasks": tasks}
+        if TS.fresh():
+            d["provenance"] = TS.provenance()
         with open(fn, "w") as f:
-            json.dump({"family": "control", "K": PL.K_BUDGET, "tasks": tasks}, f, indent=1)
+            json.dump(d, f, indent=1)
         os.chmod(fn, 0o600)
     else:
         n = int(sys.argv[2])

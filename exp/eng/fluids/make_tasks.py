@@ -15,6 +15,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))
+import taskseed as TS  # noqa: E402
 import design_opt as DO  # noqa: E402
 import world as W  # noqa: E402
 
@@ -49,14 +51,14 @@ def main():
         tasks = {}
         for i in range(1, N_TASKS + 1):
             tid = f"fn{i:02d}"
-            tasks[tid] = make_instance(SEED_BASE + FAMILY_OFFSET + i)
+            tasks[tid] = make_instance(TS.task_seed("fluids", i, SEED_BASE + FAMILY_OFFSET + i))
             print(tid, tasks[tid]["theta_index"], tasks[tid]["draws"], tasks[tid]["n_ok_designs"], flush=True)
-        d = os.path.join(HERE, "secrets")
-        os.makedirs(d, exist_ok=True)
-        os.chmod(d, 0o700)
-        fn = os.path.join(d, "tasks.json")
+        fn = TS.tasks_path(HERE)
+        out = {"family": "fluids", "K": K_BUDGET, "tasks": tasks}
+        if TS.fresh():
+            out["provenance"] = TS.provenance()
         with open(fn, "w") as f:
-            json.dump({"family": "fluids", "K": K_BUDGET, "tasks": tasks}, f, indent=1)
+            json.dump(out, f, indent=1)
         os.chmod(fn, 0o600)
     else:
         n = int(sys.argv[2])

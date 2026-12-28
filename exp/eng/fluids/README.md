@@ -1,5 +1,19 @@
 # Hidden-world design family: FLUIDS (hydraulic pipe network)
 
+> **Transitional friction (not written out in the pilot rules).** For 2000 < Re < 4000, with r = Re/2000,
+> y2 = eps/(3.7 D) + 5.74/4000^0.9, y3 = -2 log10(y2), fa = 1/y3^2, fb = fa (2 - 0.0051422/(y2 y3)):
+> f = x1 + r (x2 + r (x3 + r x4)), x1 = 7fa - fb, x2 = 0.128 - 17fa + 2.5fb, x3 = -0.128 + 13fa - 2fb,
+> x4 = 0.032 - 3fa + 0.5fb (EPANET 2.2 hydcoeffs.c; `hydro.friction_factor`).
+
+> **Round-2 release notes (v2).** (1) The rules reproduced below are the rules served to the pilot players
+> (rules version 1), kept verbatim for the record; the live pilot referees keep serving them. Rules version 2 (`MTI_RULES_VERSION=2`) replaces 'not published anywhere' by 'not disclosed to players' (the pilot answer keys are public) and describes `leakage_bits_used` as nominal bits, not worst-case information.
+> (2) Future evaluations should use a fresh private task set (`../fresh_set.py`: seed via environment, private
+> output directory, commitment binding code version + seed, answer-key hash), authenticated players
+> (`../refauth.py`: per-player tokens and budgets, `/state` restricted to the caller), the budget ladder and tiers
+> of `../README.md`, and the analysis in `../analyze_r2.py`. (3) "L_used" in the tables below is the nominal sum
+> of log2|O_q| over the experiments run; it is descriptive and NOT a bound for adaptive strategies (the bound is
+> R_max = min(K log2 max|O_q|, log2|supp π|)). (4) The posterior quantities of the round-2 analysis are feasibility-conditioned and use an exact Bayes design (`decomp_exact.py`); `out/s0_exact.json` grades every world against every design (`feasibility_all.py`).
+
 Referee: **http://127.0.0.1:8783** (systemd user unit `mti-eng-fluids`, Restart=always, state rebuilt from
 `data/referee_log.jsonl`; secrets in `secrets/tasks.json`, chmod 600, dir 700). Tasks fn01..fn20, K = 8 experiments,
 |O_q| = 16 (4 bits per experiment), L_max = 32 bits.
@@ -23,7 +37,7 @@ roughness class, two large-customer demands, pump wear and the district demand f
 | referee.py | stdlib HTTP referee (GET /rules /health /tasks /state, POST /query /submit) |
 | test_client.py | end-to-end referee test (player `test*`, excluded from analysis) |
 | agents.py, run_refs.py, run_refs.sh | reference agents (blind / random + posterior design / info-greedy + posterior design) |
-| analyze.py | s, Gamma, L_used, eta, T1 ceiling for reference agents and for players in the referee log -> out/ANALYSIS.md |
+| analyze.py | s, Gamma, L_used, eta, nominal ceiling for reference agents and for players in the referee log -> out/ANALYSIS.md |
 | player_conversion.py | acquisition/conversion decomposition of AI players (consistent set, posterior-optimal design from their own data) -> out/player_conversion.json |
 | build_readme.py, run_all.sh | this README; full pipeline |
 
@@ -203,9 +217,9 @@ exactly deterministic and self-consistent.
 random = uniformly random valid experiments (2 seeds per instance); greedy = information-greedy experiment
 (max entropy of the reading over the exact posterior, from a pool of ~120 configurations x 12 nodes); both followed by
 the posterior-optimal design (exact consistent-set posterior, design optimised over <= 800 posterior worlds).
-Gamma = log2(s/s0), L_used = 4 bits x experiments used, eta = Gamma / L_used, T1 ceiling = min(1, 2^L_used s0).
+Gamma = log2(s/s0), L_used = 4 bits x experiments used, eta = Gamma / L_used, nominal ceiling min(1, 2^L_used s0) (descriptive only; valid for non-adaptive strategies).
 
-| set / agent / K | n | s (95% CI) | Gamma (bits) | L_used | eta | T1 ceiling | median posterior size | identified |
+| set / agent / K | n | s (95% CI) | Gamma (bits) | L_used | eta | nominal ceiling (descriptive) | median posterior size | identified |
 |---|---|---|---|---|---|---|---|---|
 | official/blind/K=0 | 20 | 0.150 (0.05..0.36) | 0.77 | 0 | - | 0.088 | - | - |
 | official/random/K=2 | 40 | 0.075 (0.03..0.20) | -0.23 | 8 | -0.028 | 1.000 | 35548 | 0.00 |
@@ -239,7 +253,7 @@ Gamma = log2(s/s0), L_used = 4 bits x experiments used, eta = Gamma / L_used, T1
 * The prior is discrete and fully enumerable; an agent with enough compute can do exact Bayesian filtering (as the
   reference agents do). That is intended: the bottleneck is choosing informative experiments under K = 8 and 4-bit
   readings and turning the posterior into a robust design.
-* The T1 ceiling min(1, 16^K s0) is not binding for any K >= 1 (16 s0 = 1.40): one 4-bit reading could
+* The ceiling min(1, 16^K s0) is not binding for any K >= 1 (16 s0 = 1.40): one 4-bit reading could
   in principle already suffice; the observed gap to the ceiling (eta << 1) measures how far agents are from it.
 * s0 is defined over the design space with no downsizing; the TCV is fixed open in the graded operating point.
 * EPANET agreement is to ~0.1 m head; the game is defined by this solver (documented in the rules), not by EPANET.

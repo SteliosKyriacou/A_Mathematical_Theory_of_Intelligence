@@ -4,7 +4,7 @@ s0 = 0.0877 (95% CI 0.0862..0.0894); |O_q| = 16 (4 bits/query)
 
 ## Reference agents
 
-| set / agent / K | n | s (95% CI) | Gamma (bits) | L_used (bits) | eta | T1 ceiling | median C | identified |
+| set / agent / K | n | s (95% CI) | Gamma (bits) | L_used (bits) | eta | nominal ceiling (descriptive) | median C | identified |
 |---|---|---|---|---|---|---|---|---|
 | official/blind/K=0 | 20 | 0.150 (0.05..0.36) | 0.77 | 0.0 | - | 0.088 | - | - |
 | official/random/K=2 | 40 | 0.075 (0.03..0.20) | -0.23 | 8.0 | -0.028 | 1.000 | 35548 | 0.00 |
@@ -36,7 +36,7 @@ s0 = 0.0877 (95% CI 0.0862..0.0894); |O_q| = 16 (4 bits/query)
 
 ## Players (referee log, test* excluded)
 
-| player | tasks | s (95% CI) | Gamma | L_used | eta | T1 ceiling |
+| player | tasks | s (95% CI) | Gamma | L_used | eta | nominal ceiling (descriptive) |
 |---|---|---|---|---|---|---|
 | v1 | 10 | 0.300 (0.11..0.60) | 1.77 | 31.6 | 0.056 | 1.000 |
 | v2 | 10 | 0.100 (0.02..0.40) | 0.19 | 31.2 | 0.006 | 1.000 |

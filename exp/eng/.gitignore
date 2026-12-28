@@ -1,0 +1,5 @@
+# Fresh private task sets (round-2 protocol: fresh_set.py, taskseed.py): seeds, commit records, answer keys,
+# per-set calibration, token files and referee logs of future evaluations are never tracked.
+*/secrets/private/
+# token files for authenticated referees (refauth.py)
+*tokens*.json

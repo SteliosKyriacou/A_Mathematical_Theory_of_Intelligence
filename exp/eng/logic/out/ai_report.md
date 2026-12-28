@@ -1,7 +1,7 @@
 # DIGITAL LOGIC — AI player report
 
 K = 16 queries (1 bit each), G = 8 gates, s0 = 0.001397 (log2 1/s0 = 9.48 bits)
-T1 ceiling at full budget: min(1, 2^K s0) = 1.000
+ceiling at full budget: min(1, 2^K s0) = 1.000
 
 | player | games | succ | s [95% CI] | Γ bits | L_used | η | I bits | truth=MAP | design=MAP | consistent | query eff | gates |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|

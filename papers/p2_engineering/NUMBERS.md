@@ -1,4 +1,4 @@
-# NUMBERS.md — provenance of every number in P2 (Hidden-World Engineering Design)
+# NUMBERS.md — provenance of every number in P2 (Hidden-World Engineering Design Tasks)
 
 Paths relative to the repository root. This file keeps every number of the combined manuscript's engineering
 section (inherited block below, verbatim from `paper/NUMBERS.md`) and adds the numbers that are new in P2.
@@ -88,6 +88,30 @@ cross-family/condition numbers by `exp/eng/summary_fig.py` → `exp/eng/out/summ
 | v3 first request 03:49:49 UTC after v4 last 03:40:20 UTC | `exp/eng/fluids/data/referee_log.jsonl` |
 | airfoil winnable: A 10/14, B 13/14 | `exp/eng/out/summary.json` |
 
+## Round-2 revision (new numbers)
+Recompute: `exp/eng/fluids/decomp_exact.py players` (or `players_from_log logs/decomp_exact_players.log`), `exp/eng/analyze_r2.py`,
+`exp/eng/effort_r2.py`, `exp/eng/airfoil/feedback_r2.py`, the family `ladder.py` scripts, `exp/eng/ladders_r2.py`,
+`exp/eng/control/s0_continuous.py`, `exp/eng/airfoil/selftest_xfoil.py`.
+
+| number | where | source |
+|---|---|---|
+| instance tests: 8/8 pairs, sign p = 0.0078 (floor), Wilcoxon 0.0078, paired t 0.0031, mean diff 0.41 (t CI 0.19–0.63; sign-flip 0.20–0.65) | §6.2, abstract | `exp/eng/out/r2_analysis.json` (`instance_tests.all_families`) |
+| without airfoil: 6/6, p = 0.031 (floor), 60/60 vs 30/60, diff 0.50 (t CI 0.24–0.76; sign-flip 0.30–0.90) | §6.2, abstract | `r2_analysis.json` (`instance_tests.excl_airfoil`) |
+| McNemar p 0.016, 0.016, 3e-5, 0.38 (descriptive) | §6.2 | `exp/eng/out/r1_analysis.json` (`mcnemar_family_holm.*.p`) |
+| B − reference CIs: logic −0.11..0.07, control −0.13..0.10, hydraulics −0.13..0.11, airfoil −0.32..0.23 | §6.2 | `r2_analysis.json` (`B_vs_reference`) |
+| Table effort (wall, tool calls, fg. tool, tokens, USD) | Table `tab:effort` | `exp/eng/out/effort_r2.json` (sums over the two instances) |
+| B core-hour upper bound 78 (16 × 291 fg. minutes) | §6.2 | `effort_r2.json` |
+| Γ per USD 208/54, 43/22, 24/1.3; per minute 2.1/12.5, 0.40/0.36 | §6.2, §7 | `r2_analysis.json` (`cost_normalized`) |
+| decomposition Table `tab:decomp` (p̄, acq, conv, luck, CIs) | §6.3 | `r2_analysis.json` (`decomposition`) |
+| hydraulics mean f_C 0.88 (min 0.07) A, 0.94 B; round-1 routine 0.489 → exact 0.506 (0.586 conditioned) | §6.3, App. D | `r2_analysis.json` (`decomposition.fluids.*.extra`), `exp/eng/fluids/out/decomp_exact.json` |
+| Poisson-binomial: hydraulics A Σp_sub 8.74 vs 4 (P = 0.015); logic A 13.5 vs 13 | §6.3 | `r2_analysis.json` |
+| airfoil feedback use w1, w3; halves A 6/10→4/10, B 8/10→5/10 | §6.4 | `exp/eng/out/airfoil_feedback.json` |
+| control continuous s0 check: in-sample 0.0174 vs 0.0169, held-out 0.0146 (0.0113–0.0189), 8638 designs | §4.4, App. C | `exp/eng/control/out/s0_continuous.json` |
+| XFOIL rebuild: SHA-256 8961a814…, 579/579 points identical on 8 polars | §4.3, App. E | `exp/eng/airfoil/out/xfoil_selftest.json`, `build_xfoil.sh` |
+| ladders Table `tab:ladders` (logic, control, hydraulics, airfoil) | §8 | `exp/eng/out/ladder_summary.json` ← `logic/out/ladder.json`, `logic/out/calibration.json`, `control/out/analysis.json`, `fluids/out/ladder.json`, `airfoil/out/ladder.json` |
+| noisy logic tier: greedy s 0.65/0.88/0.97 (ε=0.05) and 0.42/0.66/0.84 (ε=0.1) at K=16/24/32, n=500 each (seeds 70,000,000–70,000,499); R_max 14.8/13.6 at K=16; ceiling 1; noiseless K=16 0.95 | §8 | `exp/eng/logic/out/ladder.json` (`noisy`), `python ladder.py noisy --n 500 --workers 12` |
+| conditioned airfoil fresh test set: s0 0.108, decision-greedy 0.80/0.97/1.00 (K=1,2,6) | §8 | `exp/eng/airfoil/secrets/private/test-r2/calibration.json` (git-ignored; regenerate with `fresh_set.py`) |
+
 ## From the literature (not computed by the repo)
-- PID tuning rules (Ziegler–Nichols 1942; Tyreus–Luyben 1992; SIMC, Skogestad 2003): citations only.
+- PID tuning rules (Ziegler–Nichols 1942; Tyreus–Luyben PID settings as tabulated in Luyben & Luyben 1997; SIMC, Skogestad 2003): citations only.
 - NACA 0012 data (Ladson 1988), NACA 2412 summary (Abbott & von Doenhoff 1959): validation targets.

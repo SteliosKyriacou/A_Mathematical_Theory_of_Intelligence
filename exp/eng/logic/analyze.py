@@ -10,10 +10,10 @@ Per (player, task) [a game = a player's attempt at a task; games without a valid
   posterior MAP probability, whether the submitted function == posterior MAP (Bayes-rational conversion),
   query efficiency = sum_t H(answer_t | history) / sum_t max_x H(answer_x | history)  (info-greedy = 1).
 Aggregates (per player and pooled): s with Wilson 95% CI, Gamma = log2(s/s0) (CI from Wilson ends),
-  mean L_used, eta = Gamma / mean L_used, T1 ceiling min(1, 2^K * s0) (K = budget) and the per-game mean of
+  mean L_used, eta = Gamma / mean L_used, nominal ceiling min(1, 2^K * s0) (K = budget) and the per-game mean of
   min(1, 2^K_used s0); reference agents (random / greedy, same K) on the same 20 tasks (out/ref_tasks.json) and
   their Monte-Carlo values (out/calibration.json).
-Outputs: out/ai_per_game.csv, out/ai_summary.json, out/ai_report.md, ../../../paper/figs/eng_logic_s_vs_K.{pdf,png}
+Outputs: out/ai_per_game.csv, out/ai_summary.json, out/ai_report.md, ../../../papers/p2_engineering/figs/eng_logic_s_vs_K.{pdf,png}
 """
 import argparse
 import csv
@@ -28,9 +28,12 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from common import ROWS  # noqa: E402
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+import refauth as _RA  # noqa: E402  (MTI_EXCLUDE_PREFIXES; default "test" = pilot behaviour)
 
 OUT = os.path.join(HERE, "out")
-FIGS = os.path.normpath(os.path.join(HERE, "..", "..", "..", "paper", "figs"))
+FIGS = os.path.normpath(os.path.join(HERE, "..", "..", "..", "papers", "p2_engineering", "figs"))
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--include-test", action="store_true")
@@ -101,7 +104,7 @@ if os.path.exists(args.log):
     for line in open(args.log):
         r = json.loads(line)
         p = r["player"]
-        if p.lower().startswith("test") and not args.include_test:
+        if _RA.is_excluded(p) and not args.include_test:
             continue
         g = games[(p, r["task"])]
         if r["type"] == "query" and not r.get("repeat"):
@@ -170,7 +173,7 @@ json.dump(summary, open(os.path.join(OUT, "ai_summary.json"), "w"), indent=1)
 f = lambda x, d=3: "—" if x is None else (f"{x:.{d}f}" if isinstance(x, float) else str(x))  # noqa: E731
 lines = [f"# DIGITAL LOGIC — AI player report\n",
          f"K = {K} queries (1 bit each), G = {sec['G']} gates, s0 = {s0:.6f} (log2 1/s0 = {math.log2(1 / s0):.2f} bits)",
-         f"T1 ceiling at full budget: min(1, 2^K s0) = {min(1.0, 2 ** K * s0):.3f}\n",
+         f"ceiling at full budget: min(1, 2^K s0) = {min(1.0, 2 ** K * s0):.3f}\n",
          "| player | games | succ | s [95% CI] | Γ bits | L_used | η | I bits | truth=MAP | design=MAP | consistent | query eff | gates |",
          "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
 for p, a in list(summary["players"].items()) + ([("POOLED", summary["pooled"])] if rows else []):
@@ -204,7 +207,7 @@ try:
             pts = sorted((r["K"], r["s"]) for r in cal["rows"] if r["agent"] in (ag, "blind"))
             ax.plot([p[0] for p in pts], [max(p[1], 1e-4) for p in pts], mk, label=f"{ag} + MAP")
         Ks = np.arange(0, 21)
-        ax.plot(Ks, np.minimum(1, 2.0 ** Ks * s0), "k--", label=r"T1 ceiling $2^K s_0$")
+        ax.plot(Ks, np.minimum(1, 2.0 ** Ks * s0), "k--", label=r"ceiling $\min(1,2^K s_0)$")
         for p, a in summary["players"].items():
             if a["s"] > 0:
                 ax.plot([a["L_used_mean"]], [a["s"]], "r*", ms=10)

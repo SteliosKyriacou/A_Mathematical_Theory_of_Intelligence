@@ -17,6 +17,9 @@ import numpy as np
 
 import agents as AG
 import world as W
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+import refauth as _RA  # noqa: E402  (MTI_EXCLUDE_PREFIXES; default "test" = pilot behaviour)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -27,7 +30,7 @@ def main():
     sub = {}
     for line in open(os.path.join(HERE, "data", "referee_log.jsonl")):
         r = json.loads(line)
-        if r["player"].lower().startswith("test"):
+        if _RA.is_excluded(r["player"]):
             continue
         if r["kind"] == "query":
             hist[(r["player"], r["task"])].append((r["query"], r["reading"]))

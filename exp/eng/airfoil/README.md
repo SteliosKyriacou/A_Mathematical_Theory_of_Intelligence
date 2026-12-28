@@ -1,5 +1,14 @@
 # Engineering family: AERODYNAMICS / AIRFOIL (af01..af20)
 
+> **Round-2 release notes (v2).** (1) The rules reproduced below are the rules served to the pilot players
+> (rules version 1), kept verbatim for the record; the live pilot referees keep serving them. Pilot submissions returned the unquantized Cl, Cd, Cm and theta (a cross-task signal about the simulator; two scratchpad players used it, see the paper); `MTI_AIRFOIL_FEEDBACK=withhold` returns only pass/fail per criterion.
+> (2) Future evaluations should use a fresh private task set (`../fresh_set.py`: seed via environment, private
+> output directory, commitment binding code version + seed, answer-key hash), authenticated players
+> (`../refauth.py`: per-player tokens and budgets, `/state` restricted to the caller), the budget ladder and tiers
+> of `../README.md`, and the analysis in `../analyze_r2.py`. (3) "L_used" in the tables below is the nominal sum
+> of log2|O_q| over the experiments run; it is descriptive and NOT a bound for adaptive strategies (the bound is
+> R_max = min(K log2 max|O_q|, log2|supp π|)). (4) XFOIL: `build_xfoil.sh` now builds with `-std=legacy` (required for the PACC polar files) and reproduces the paper's binary byte for byte; `selftest_xfoil.py` compares rebuilt polars with the frozen table (`out/xfoil_selftest.json`: 579/579 points identical). (5) Fresh sets are feasibility-conditioned (every task winnable) and their s0 and reference calibration are recomputed per set. (6) `data/xfoil_table.jsonl` has 758 rows: the 720 official (section, Re, Ncrit) polars plus 38 rows at Re = 6e5 and 1.6e6 from an earlier pilot grid, which `common.build_npz` ignores.
+
 2-D airfoil design under a hidden flow condition. Hidden θ = (installation angle offset δ, chord Reynolds
 number Re, e^N transition parameter Ncrit), uniform on 25 × 3 × 3 = 225 worlds. Per task the agent may run
 K = 6 experiments (NACA 4-digit shape + commanded angle → quantized Cl at the TRUE condition, |O| = 62 exactly)
@@ -180,7 +189,7 @@ ground truth, so validation only concerns realism, not grading correctness.
 
 ## Family averages (mean over the 20 task specs; exact prior expectations)
 
-| agent | K | s | Gamma = log2(s/s0) | L_used = K log2|O| | eta | T1 ceiling min(1, |O|^K s0) | mean Lambda (distinct transcripts) | Lambda*s0 | instance successes /20 |
+| agent | K | s | Gamma = log2(s/s0) | L_used = K log2|O| | eta | ceiling min(1, |O|^K s0) | mean Lambda (distinct transcripts) | Lambda*s0 | instance successes /20 |
 |---|---|---|---|---|---|---|---|---|---|
 | blind robust | 0 | 0.0916 | 0 | 0 | – | 0.0916 | 1 | 0.0916 | 1 |
 | random | 1 | 0.6082 | 2.73 | 6.0 | 0.459 | 1.000 | 14.3 | 1.000 | 12.6 |
@@ -200,10 +209,10 @@ ground truth, so validation only concerns realism, not grading correctness.
 | decision_greedy | 6 | 0.7938 | 3.12 | 35.7 | 0.087 | 1.000 | 225.0 | 1.000 | 14.0 |
 | full information (oracle) | – | 0.7938 | 3.12 | – | – | – | – | – | – |
 
-The worst-case T1 ceiling |O|^K s0 is not binding for K >= 1 (|O| = 62). The exact revelation factor of a deterministic channel equals the number of distinct transcripts Lambda <= |Theta| = 225; per-agent ceilings Lambda*s0 (per task, then averaged) are shown.
+The worst-case ceiling |O|^K s0 is not binding for K >= 1 (|O| = 62). The exact revelation factor of a deterministic channel equals the number of distinct transcripts Lambda <= |Theta| = 225; per-agent ceilings Lambda*s0 (per task, then averaged) are shown.
 
 
-Γ = log2(s/s0); L_used = K·log2 62 = 5.95 K bits (worst-case revealable information); η = Γ/L_used; T1 ceiling
+Γ = log2(s/s0); L_used = K·log2 62 = 5.95 K bits (nominal bits; not a bound on adaptive strategies); η = Γ/L_used; nominal ceiling
 min(1, 62^K s0) = 1 for every K ≥ 1 (not binding). Exact revelation factor: Λ = number of distinct transcripts ≤ 225.
 
 Live-referee check (`test_client.py`, decision-greedy K = 6 and blind design over HTTP): every response matched

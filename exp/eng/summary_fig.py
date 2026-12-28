@@ -2,7 +2,7 @@
 
 Reads the per-family analysis outputs (run each family's analyze.py first) and writes
   exp/eng/out/summary.json, exp/eng/out/summary.md
-  paper/figs/eng_summary.{pdf,png}
+  papers/p2_engineering/figs/eng_summary.{pdf,png}
 Conditions: A = reasoning-only AI agents (curl only, no code), B = the same model with a private code scratchpad.
 Player ids: logic e1,e2 (A) e3,e4 (B); control h1,h2 (A) h3,h4 (B); airfoil w1,w2 (A) w3,w4 (B);
 fluids v1,v2 (A) v3,v4 (B). Each condition covers all 20 tasks of a family exactly once (two players x 10 tasks).
@@ -22,7 +22,7 @@ from scipy.stats import binomtest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-FIGS = os.path.join(ROOT, "paper", "figs")
+FIGS = os.path.join(ROOT, "papers", "p2_engineering", "figs")   # P2 figures (round 2: was the combined paper/)
 COND = {"logic": (["e1", "e2"], ["e3", "e4"]), "control": (["h1", "h2"], ["h3", "h4"]),
         "fluids": (["v1", "v2"], ["v3", "v4"]), "airfoil": (["w1", "w2"], ["w3", "w4"])}
 
@@ -201,23 +201,22 @@ def main():
         ax.set_yticks(y)
         ax.set_yticklabels([it[0] for it in items], fontsize=8)
         ax.axvline(s0[fam][0], color="k", ls=":", lw=1.2, label="blind value $s_0$")
-        if fam == "airfoil":
-            ax.axvline(n_win / 20, color="tab:red", ls="--", lw=1.2, label="max achievable (14/20)")
-        else:
-            ax.axvline(1.0, color="tab:red", ls="--", lw=1.2, label="revealable-information ceiling $\\min(1,\\Lambda s_0)$")
+        ax.axvline(1.0, color="tab:red", ls="--", lw=1.2, label="revealable-information ceiling $\\min(1,2^{R_{\\max}} s_0)$")
+        if fam == "airfoil":   # realized feasibility of the 20 drawn worlds: a different quantity from the ceiling
+            ax.axvline(n_win / 20, color="tab:green", ls="-.", lw=1.2, label="max achievable on these tasks (14/20)")
         ax.set_xlim(-0.02, 1.05)
         ax.set_title(titles[fam], fontsize=9)
         ax.set_xlabel("success rate on the 20 tasks", fontsize=8)
         ax.tick_params(axis="x", labelsize=8)
     from matplotlib.lines import Line2D
     hs = [Line2D([], [], color="k", ls=":", label="blind value $s_0$"),
-          Line2D([], [], color="tab:red", ls="--",
-                 label="ceiling $\\min(1,\\Lambda s_0)=1$ (logic, control, hydraulics) / max achievable 14/20 (airfoil)"),
+          Line2D([], [], color="tab:red", ls="--", label="ceiling $\\min(1,2^{R_{\\max}}s_0)$ (= 1 in every family)"),
+          Line2D([], [], color="tab:green", ls="-.", label="airfoil: max achievable on the 20 drawn worlds (14/20)"),
           Line2D([], [], color="0.55", marker="o", ls="", label="reference agents (same 20 tasks)"),
           Line2D([], [], color="tab:orange", marker="o", ls="", label="AI, reasoning only (A)"),
           Line2D([], [], color="tab:blue", marker="o", ls="", label="AI + private code scratchpad (B)")]
-    fig.legend(handles=hs, loc="lower center", ncol=5, fontsize=7.5, frameon=False)
-    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    fig.legend(handles=hs, loc="lower center", ncol=3, fontsize=7.5, frameon=False)
+    fig.tight_layout(rect=(0, 0.12, 1, 1))
     for ext in ("pdf", "png"):
         fig.savefig(os.path.join(FIGS, f"eng_summary.{ext}"), dpi=160)
     print("figure written")

@@ -1,0 +1,514 @@
+{
+ "sessions": {
+  "e1": {
+   "family": "logic",
+   "arm": "A",
+   "wall_minutes": 7.1,
+   "messages": 224,
+   "tool_calls": 171,
+   "tools": {
+    "terminal": 171
+   },
+   "input_tokens": 106,
+   "cache_read_tokens": 2199146,
+   "output_tokens": 32281,
+   "reasoning_tokens_field": 0,
+   "context_tokens_total": 2199252,
+   "foreground_tool_minutes": 1.2,
+   "background_processes": 0,
+   "background_lifetime_minutes_upper": 0.0,
+   "parallel_indicators": [],
+   "compile_commands": 0,
+   "core_minutes_upper_bound_16cores": 114.0,
+   "reasoning_effort": {
+    "enabled": true,
+    "effort": "medium"
+   },
+   "usd_list_price_lower_bound": 1.53
+  },
+  "e2": {
+   "family": "logic",
+   "arm": "A",
+   "wall_minutes": 7.1,
+   "messages": 234,
+   "tool_calls": 171,
+   "tools": {
+    "terminal": 171
+   },
+   "input_tokens": 126,
+   "cache_read_tokens": 2786288,
+   "output_tokens": 31612,
+   "reasoning_tokens_field": 0,
+   "context_tokens_total": 2786414,
+   "foreground_tool_minutes": 1.2,
+   "background_processes": 0,
+   "background_lifetime_minutes_upper": 0.0,
+   "parallel_indicators": [],
+   "compile_commands": 0,
+   "core_minutes_upper_bound_16cores": 114.0,
+   "reasoning_effort": {
+    "enabled": true,
+    "effort": "medium"
+   },
+   "usd_list_price_lower_bound": 1.75
+  },
+  "e3": {
+   "family": "logic",
+   "arm": "B",
+   "wall_minutes": 17.6,
+   "messages": 45,
+   "tool_calls": 23,
+   "tools": {
+    "terminal": 16,
+    "write_file": 4,
+    "execute_code": 1,
+    "tool_call": 2
+   },
+   "input_tokens": 44,
+   "cache_read_tokens": 519935,
+   "output_tokens": 12091,
+   "reasoning_tokens_field": 0,
+   "context_tokens_total": 519979,
+   "foreground_tool_minutes": 15.6,
+   "background_processes": 1,
+   "background_lifetime_minutes_upper": 3.1,
+   "parallel_indicators": [
+    "nproc"
+   ],
+   "compile_commands": 2,
+   "core_minutes_upper_bound_16cores": 282.0,
+   "reasoning_effort": {
+    "enabled": true,
+    "effort": "medium"
+   },
+   "usd_list_price_lower_bound": 0.45
+  },
+  "e4": {
+   "family": "logic",
+   "arm": "B",
+   "wall_minutes": 72.5,
+   "messages": 54,
+   "tool_calls": 26,
+   "tools": {
+    "terminal": 23,
+    "write_file": 3
+   },
+   "input_tokens": 56,
+   "cache_read_tokens": 485025,
+   "output_tokens": 13390,
+   "reasoning_tokens_field": 0,
+   "context_tokens_total": 485081,
+   "foreground_tool_minutes": 69.9,
+   "background_processes": 2,
+   "background_lifetime_minutes_upper": 131.3,
+   "parallel_indicators": [
+    "nproc"
+   ],
+   "compile_commands": 2,
+   "core_minutes_upper_bound_16cores": 1160.0,
+   "reasoning_effort": {
+    "enabled": true,
+    "effort": "medium"
+   },
+   "usd_list_price_lower_bound": 0.46
+  },
+  "h1": {
+   "family": "control",
+   "arm": "A",
+   "wall_minutes": 11.6,
+   "messages": 122,
+   "tool_calls": 69,
+   "tools": {
+    "terminal": 69
+   },
+   "input_tokens": 106,
+   "cache_read_tokens": 2658819,
+   "output_tokens": 62661,
+   "reasoning_tokens_field": 0,
+   "context_tokens_total": 2658925,
+   "foreground_tool_minutes": 0.2,
+   "background_processes": 0,
+   "background_lifetime_minutes_upper": 0.0,
+   "parallel_indicators": [],
+   "compile_commands": 0,
+   "core_minutes_upper_bound_16cores": 186.0,
+   "reasoning_effort": {
+    "enabled": true,
+    "effort": "medium"
+   },
+   "usd_list_price_lower_bound": 2.32
+  },
+  "h2": {
+   "family": "control",
+   "arm": "A",
+   "wall_minutes": 11.7,
+   "messages": 132,
+   "tool_calls": 68,
+   "tools": {
+    "terminal": 68
+   },
+   "input_tokens": 128,
+   "cache_read_tokens": 3302419,
+   "output_tokens": 63132,
+   "reasoning_tokens_field": 0,
+   "context_tokens_total": 3302547,
+   "foreground_tool_minutes": 0.3,
+   "background_processes": 0,
+   "background_lifetime_minutes_upper": 0.0,
+   "parallel_indicators": [],
+   "compile_commands": 0,
+   "core_minutes_upper_bound_16cores": 187.0,
+   "reasoning_effort": {
+    "enabled": true,
+    "effort": "medium"
+   },
+   "usd_list_price_lower_bound": 2.58
+  },
+  "h3": {
+   "family": "control",
+   "arm": "B",
+   "wall_minutes": 25.4,
+   "messages": 101,
+   "tool_calls": 51,
+   "tools": {
+    "terminal": 43,
+    "write_file": 5,
+    "tool_call": 1,
+    "skill_manage": 2
+   },
+   "input_tokens": 100,
+   "cache_read_tokens": 2731200,
+   "output_tokens": 38171,
+   "reasoning_tokens_field": 0,
+   "context_tokens_total": 2731300,
+   "foreground_tool_minutes": 19.1,
+   "background_processes": 2,
+   "background_lifetime_minutes_upper": 22.1,
+   "parallel_indicators": [
+    "fopenmp",
+    "nproc"
+   ],
+   "compile_commands": 2,
+   "core_minutes_upper_bound_16cores": 406.0,
+   "reasoning_effort": {
+    "enabled": true,
+    "effort": "medium"
+   },
+   "usd_list_price_lower_bound": 1.86
+  },
+  "h4": {
+   "family": "control",
+   "arm": "B",
+   "wall_minutes": 26.2,
+   "messages": 51,
+   "tool_calls": 26,
+   "tools": {
+    "terminal": 16,
+    "write_file": 6,
+    "patch": 2,
+    "skill_manage": 2
+   },
+   "input_tokens": 50,
+   "cache_read_tokens": 966397,
+   "output_tokens": 29744,
+   "reasoning_tokens_field": 0,
+   "context_tokens_total": 966447,
+   "foreground_tool_minutes": 21.3,
+   "background_processes": 1,
+   "background_lifetime_minutes_upper": 8.0,
+   "parallel_indicators": [
+    "nproc"
+   ],
+   "compile_commands": 1,
+   "core_minutes_upper_bound_16cores": 419.0,
+   "reasoning_effort": {
+    "enabled": true,
+    "effort": "medium"
+   },
+   "usd_list_price_lower_bound": 0.98
+  },
+  "v1": {
+   "family": "fluids",
+   "arm": "A",
+   "wall_minutes": 32.4,
+   "messages": 182,
+   "tool_calls": 90,
+   "tools": {
+    "terminal": 90
+   },
+   "input_tokens": 184,
+   "cache_read_tokens": 13133926,
+   "output_tokens": 187298,
+   "reasoning_tokens_field": 0,
+   "context_tokens_total": 13134110,
+   "foreground_tool_minutes": 0.7,
+   "background_processes": 0,
+   "background_lifetime_minutes_upper": 0.0,
+   "parallel_indicators": [],
+   "compile_commands": 0,
+   "core_minutes_upper_bound_16cores": 518.0,
+   "reasoning_effort": {
+    "enabled": true,
+    "effort": "medium"
+   },
+   "usd_list_price_lower_bound": 9.0
+  },
+  "v2": {
+   "family": "fluids",
+   "arm": "A",
+   "wall_minutes": 33.8,
+   "messages": 179,
+   "tool_calls": 89,
+   "tools": {
+    "terminal": 89
+   },
+   "input_tokens": 180,
+   "cache_read_tokens": 12916926,
+   "output_tokens": 195139,
+   "reasoning_tokens_field": 0,
+   "context_tokens_total": 12917106,
+   "foreground_tool_minutes": 0.8,
+   "background_processes": 0,
+   "background_lifetime_minutes_upper": 0.0,
+   "parallel_indicators": [],
+   "compile_commands": 0,
+   "core_minutes_upper_bound_16cores": 541.0,
+   "reasoning_effort": {
+    "enabled": true,
+    "effort": "medium"
+   },
+   "usd_list_price_lower_bound": 9.07
+  },
+  "v3": {
+   "family": "fluids",
+   "arm": "B",
+   "wall_minutes": 96.0,
+   "messages": 79,
+   "tool_calls": 40,
+   "tools": {
+    "terminal": 33,
+    "write_file": 5,
+    "tool_describe": 1,
+    "tool_call": 1
+   },
+   "input_tokens": 78,
+   "cache_read_tokens": 1296359,
+   "output_tokens": 34799,
+   "reasoning_tokens_field": 0,
+   "context_tokens_total": 1296437,
+   "foreground_tool_minutes": 89.9,
+   "background_processes": 5,
+   "background_lifetime_minutes_upper": 276.8,
+   "parallel_indicators": [
+    "fopenmp",
+    "nproc"
+   ],
+   "compile_commands": 3,
+   "core_minutes_upper_bound_16cores": 1536.0,
+   "reasoning_effort": {
+    "enabled": true,
+    "effort": "medium"
+   },
+   "usd_list_price_lower_bound": 1.21
+  },
+  "v4": {
+   "family": "fluids",
+   "arm": "B",
+   "wall_minutes": 78.9,
+   "messages": 107,
+   "tool_calls": 54,
+   "tools": {
+    "terminal": 38,
+    "write_file": 6,
+    "tool_call": 10
+   },
+   "input_tokens": 106,
+   "cache_read_tokens": 2440058,
+   "output_tokens": 35418,
+   "reasoning_tokens_field": 0,
+   "context_tokens_total": 2440164,
+   "foreground_tool_minutes": 72.5,
+   "background_processes": 4,
+   "background_lifetime_minutes_upper": 56.4,
+   "parallel_indicators": [
+    "fopenmp",
+    "nproc"
+   ],
+   "compile_commands": 4,
+   "core_minutes_upper_bound_16cores": 1262.0,
+   "reasoning_effort": {
+    "enabled": true,
+    "effort": "medium"
+   },
+   "usd_list_price_lower_bound": 1.68
+  },
+  "w1": {
+   "family": "airfoil",
+   "arm": "A",
+   "wall_minutes": 4.5,
+   "messages": 90,
+   "tool_calls": 44,
+   "tools": {
+    "terminal": 44
+   },
+   "input_tokens": 92,
+   "cache_read_tokens": 1585021,
+   "output_tokens": 22620,
+   "reasoning_tokens_field": 0,
+   "context_tokens_total": 1585113,
+   "foreground_tool_minutes": 0.1,
+   "background_processes": 0,
+   "background_lifetime_minutes_upper": 0.0,
+   "parallel_indicators": [],
+   "compile_commands": 0,
+   "core_minutes_upper_bound_16cores": 72.0,
+   "reasoning_effort": {
+    "enabled": true,
+    "effort": "medium"
+   },
+   "usd_list_price_lower_bound": 1.09
+  },
+  "w2": {
+   "family": "airfoil",
+   "arm": "A",
+   "wall_minutes": 3.2,
+   "messages": 68,
+   "tool_calls": 33,
+   "tools": {
+    "terminal": 33
+   },
+   "input_tokens": 70,
+   "cache_read_tokens": 1034988,
+   "output_tokens": 17055,
+   "reasoning_tokens_field": 0,
+   "context_tokens_total": 1035058,
+   "foreground_tool_minutes": 0.1,
+   "background_processes": 0,
+   "background_lifetime_minutes_upper": 0.0,
+   "parallel_indicators": [],
+   "compile_commands": 0,
+   "core_minutes_upper_bound_16cores": 51.0,
+   "reasoning_effort": {
+    "enabled": true,
+    "effort": "medium"
+   },
+   "usd_list_price_lower_bound": 0.76
+  },
+  "w3": {
+   "family": "airfoil",
+   "arm": "B",
+   "wall_minutes": 8.0,
+   "messages": 98,
+   "tool_calls": 48,
+   "tools": {
+    "terminal": 47,
+    "write_file": 1
+   },
+   "input_tokens": 100,
+   "cache_read_tokens": 2525011,
+   "output_tokens": 28013,
+   "reasoning_tokens_field": 0,
+   "context_tokens_total": 2525111,
+   "foreground_tool_minutes": 2.5,
+   "background_processes": 1,
+   "background_lifetime_minutes_upper": 5.7,
+   "parallel_indicators": [],
+   "compile_commands": 0,
+   "core_minutes_upper_bound_16cores": 128.0,
+   "reasoning_effort": {
+    "enabled": true,
+    "effort": "medium"
+   },
+   "usd_list_price_lower_bound": 1.57
+  },
+  "w4": {
+   "family": "airfoil",
+   "arm": "B",
+   "wall_minutes": 4.4,
+   "messages": 76,
+   "tool_calls": 37,
+   "tools": {
+    "terminal": 36,
+    "write_file": 1
+   },
+   "input_tokens": 78,
+   "cache_read_tokens": 1613642,
+   "output_tokens": 20970,
+   "reasoning_tokens_field": 0,
+   "context_tokens_total": 1613720,
+   "foreground_tool_minutes": 0.4,
+   "background_processes": 0,
+   "background_lifetime_minutes_upper": 0.0,
+   "parallel_indicators": [
+    "nproc"
+   ],
+   "compile_commands": 1,
+   "core_minutes_upper_bound_16cores": 70.0,
+   "reasoning_effort": {
+    "enabled": true,
+    "effort": "medium"
+   },
+   "usd_list_price_lower_bound": 1.07
+  }
+ },
+ "airfoil_feedback": {
+  "w1": {
+   "submissions_seen": 10,
+   "turns_using_revealed_values": 0,
+   "examples": [],
+   "success_by_position": "0001110110",
+   "first5": 2,
+   "last5": 3
+  },
+  "w2": {
+   "submissions_seen": 10,
+   "turns_using_revealed_values": 0,
+   "examples": [],
+   "success_by_position": "1111010000",
+   "first5": 4,
+   "last5": 1
+  },
+  "w3": {
+   "submissions_seen": 10,
+   "turns_using_revealed_values": 1,
+   "examples": [
+    {
+     "turn": 51,
+     "after_submissions": 4,
+     "excerpt": "I'm checking how the scale factor of 0.84 holds up: it gives five worlds for 3412, six for 3212, and four for 2412. But that calibration came from the p=4 cases, so I'm not sure it carries over to p=2, where the laminar-separation artifact "
+    }
+   ],
+   "success_by_position": "1011110110",
+   "first5": 4,
+   "last5": 3
+  },
+  "w4": {
+   "submissions_seen": 10,
+   "turns_using_revealed_values": 5,
+   "examples": [
+    {
+     "turn": 19,
+     "after_submissions": 1,
+     "excerpt": "I'm checking my model against an XFOIL calibration point: the 2410 airfoil at Re 2.5e6, N4, cl 0.594, where XFOIL gives Cd 0.0071, and my model gave 0.0084, about 18% high. At N4 transition comes early, so the 0.0071 drag sits above 0.00689"
+    },
+    {
+     "turn": 25,
+     "after_submissions": 2,
+     "excerpt": "I'm checking the calibration point at a lift coefficient of 0.487, where the drag comes out a bit under the model's value, a ratio of about 0.81. The pitching moment there is around -0.052. Next I'm comparing the af13 candidate at higher li"
+    },
+    {
+     "turn": 33,
+     "after_submissions": 3,
+     "excerpt": "Re-running the comparison at Re 2.5e6 with N=4 gives a ratio of about 0.76 for the model, while the camber term comes out at 0.90 against the inverse design. For af14 at Cl 0.95, the 4210 option lands at a moment coefficient near -0.069 ver"
+    }
+   ],
+   "success_by_position": "0111110100",
+   "first5": 4,
+   "last5": 2
+  }
+ },
+ "notes": {
+  "cpu": "CPU-seconds not recorded; core-minute upper bound = 16 x wall minutes (16-core host)",
+  "reasoning_tokens": "reported inside output_tokens by the provider; harness field is 0"
+ }
+}

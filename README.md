@@ -51,6 +51,9 @@ bash exp/v2/run_v2.sh --download && .venv/bin/python exp/v2/fig_gamma_v2.py
 for f in logic control fluids airfoil; do (cd exp/eng/$f && sh run_all.sh); done
 for f in logic control fluids airfoil; do (cd exp/eng/$f && ../../../.venv/bin/python analyze.py); done
 .venv/bin/python exp/eng/fluids/player_conversion.py && .venv/bin/python exp/eng/summary_fig.py
+# Engineering round-2 analyses (P2): exact hydraulics posteriors, decomposition with CIs, effort, ladders
+.venv/bin/python exp/eng/fluids/decomp_exact.py && .venv/bin/python exp/eng/analyze_r2.py && .venv/bin/python exp/eng/effort_r2.py
+.venv/bin/python exp/eng/ladders_r2.py      # after the family ladder.py runs (see exp/eng/README.md)
 (cd lean/MTI && lake build circuit_eval) && .venv/bin/python exp/eng/logic/difftest.py
 # Paper: author-list version and venue-policy version
 cd paper && ../tectonic main.tex && ../tectonic main_submission.tex
@@ -62,12 +65,19 @@ The frozen XFOIL table and all intermediate outputs are tracked, so the analyses
 ## Answer keys and fresh tests
 The answer keys of every task set used in the paper are **published** (`exp/eng/*/secrets/tasks.json`,
 `exp/v2/secrets/games2.json`): they are regenerable bit-for-bit from the public seeded generators, so withholding
-them protected nothing. These task sets are therefore public and no longer fresh tests. For future evaluations, draw
-a private seed and publish only its commitment:
+them protected nothing. These task sets are therefore public and no longer fresh tests. For future evaluations of the engineering benchmark
+use the commit-reveal protocol of `exp/eng/fresh_set.py` (round 2; supersedes `commit_seed.py`), which binds the
+generator version (git commit), the seed and the answer key, writes everything private to git-ignored
+`exp/eng/<family>/secrets/private/<tag>/`, and needs no edits to tracked files:
 ```bash
-python exp/eng/commit_seed.py new --family logic      # writes private_seed_logic.txt (gitignored), prints SHA-256 commitment
-python exp/eng/commit_seed.py verify <seed> <commitment> --family logic   # after the evaluation, anyone can check
+python exp/eng/fresh_set.py commit   --family airfoil --tag 2027a   # on a clean checkout; publish the printed line
+python exp/eng/fresh_set.py generate --family airfoil --tag 2027a   # only after publishing; prints the key hash
+python exp/eng/fresh_set.py reveal   --family airfoil --tag 2027a   # after the evaluation
+python exp/eng/fresh_set.py verify   --family airfoil --tag 2027a --git-commit G --seed S --commitment C --tasks-sha256 H
 ```
+Referees accept `--port/--log/--tasks/--tokens/--rules-version` (or `MTI_*` environment variables); with a token
+file (`exp/eng/refauth.py issue ...`) players are authenticated and budgets hold per token. Defaults reproduce the
+pilot exactly. Benchmark documentation: `exp/eng/README.md`, `exp/eng/DATASHEET.md`.
 
 ## Data
 - Raw third-party data are pinned by SHA-256 (`exp/data/SOURCES.sha256`, `exp/v2/data/raw_wordlebot/SHA256SUMS`).

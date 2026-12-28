@@ -1,7 +1,7 @@
 """Analysis for the FLUIDS family.
-  1. Reference agents (data/refs.jsonl): s at each experiment budget, Gamma = log2(s/s0), L_used, eta, T1 ceiling.
+  1. Reference agents (data/refs.jsonl): s at each experiment budget, Gamma = log2(s/s0), L_used, eta, nominal ceiling.
   2. Players from the referee log (data/referee_log.jsonl; player ids starting with 'test' are excluded):
-     per player s, Gamma, L_used (= sum of log2|O_q| = 4 bits per query actually used), eta, T1 ceiling.
+     per player s, Gamma, L_used (= sum of log2|O_q| = 4 bits per query actually used), eta, nominal ceiling.
 Writes out/analysis.json and out/ANALYSIS.md.
   python analyze.py
 """
@@ -9,6 +9,9 @@ import json
 import math
 import os
 from collections import defaultdict
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+import refauth as _RA  # noqa: E402  (MTI_EXCLUDE_PREFIXES; default "test" = pilot behaviour)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
@@ -67,7 +70,7 @@ def players(s0):
     sub = {}
     for line in open(fn):
         r = json.loads(line)
-        if r["player"].lower().startswith("test"):
+        if _RA.is_excluded(r["player"]):
             continue
         if r["kind"] == "query":
             q[(r["player"], r["task"])] += 1
@@ -108,7 +111,7 @@ def main():
     lines = ["# FLUIDS analysis", "",
              f"s0 = {s0:.4f} (95% CI {s0j['s0_CI95'][0]:.4f}..{s0j['s0_CI95'][1]:.4f}); |O_q| = 16 (4 bits/query)", "",
              "## Reference agents", "",
-             "| set / agent / K | n | s (95% CI) | Gamma (bits) | L_used (bits) | eta | T1 ceiling | median C | identified |",
+             "| set / agent / K | n | s (95% CI) | Gamma (bits) | L_used (bits) | eta | nominal ceiling (descriptive) | median C | identified |",
              "|---|---|---|---|---|---|---|---|---|"]
     for k, m in R.items():
         lines.append(f"| {k} | {m['n']} | {fmt(m['s'])} ({fmt(m['s_CI95'][0], 2)}..{fmt(m['s_CI95'][1], 2)}) | "
@@ -119,7 +122,7 @@ def main():
     if not P:
         lines.append("(no non-test players yet)")
     else:
-        lines += ["| player | tasks | s (95% CI) | Gamma | L_used | eta | T1 ceiling |", "|---|---|---|---|---|---|---|"]
+        lines += ["| player | tasks | s (95% CI) | Gamma | L_used | eta | nominal ceiling (descriptive) |", "|---|---|---|---|---|---|---|"]
         for p, m in P.items():
             lines.append(f"| {p} | {m['n']} | {fmt(m['s'])} ({fmt(m['s_CI95'][0], 2)}..{fmt(m['s_CI95'][1], 2)}) | "
                          f"{fmt(m['Gamma_bits'], 2)} | {fmt(m['L_used_bits'], 1)} | {fmt(m['eta'], 3)} | "

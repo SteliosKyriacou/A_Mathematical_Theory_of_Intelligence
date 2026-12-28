@@ -59,7 +59,7 @@ roughness class, two large-customer demands, pump wear and the district demand f
 | referee.py | stdlib HTTP referee (GET /rules /health /tasks /state, POST /query /submit) |
 | test_client.py | end-to-end referee test (player `test*`, excluded from analysis) |
 | agents.py, run_refs.py, run_refs.sh | reference agents (blind / random + posterior design / info-greedy + posterior design) |
-| analyze.py | s, Gamma, L_used, eta, T1 ceiling for reference agents and for players in the referee log -> out/ANALYSIS.md |
+| analyze.py | s, Gamma, L_used, eta, nominal ceiling for reference agents and for players in the referee log -> out/ANALYSIS.md |
 | player_conversion.py | acquisition/conversion decomposition of AI players (consistent set, posterior-optimal design from their own data) -> out/player_conversion.json |
 | build_readme.py, run_all.sh | this README; full pipeline |
 
@@ -92,9 +92,9 @@ roughness class, two large-customer demands, pump wear and the district demand f
 random = uniformly random valid experiments (2 seeds per instance); greedy = information-greedy experiment
 (max entropy of the reading over the exact posterior, from a pool of ~120 configurations x 12 nodes); both followed by
 the posterior-optimal design (exact consistent-set posterior, design optimised over <= 800 posterior worlds).
-Gamma = log2(s/s0), L_used = 4 bits x experiments used, eta = Gamma / L_used, T1 ceiling = min(1, 2^L_used s0).
+Gamma = log2(s/s0), L_used = 4 bits x experiments used, eta = Gamma / L_used, nominal ceiling min(1, 2^L_used s0) (descriptive only; valid for non-adaptive strategies).
 
-| set / agent / K | n | s (95% CI) | Gamma (bits) | L_used | eta | T1 ceiling | median posterior size | identified |
+| set / agent / K | n | s (95% CI) | Gamma (bits) | L_used | eta | nominal ceiling (descriptive) | median posterior size | identified |
 |---|---|---|---|---|---|---|---|---|
 {chr(10).join(rows)}
 
@@ -102,7 +102,7 @@ Gamma = log2(s/s0), L_used = 4 bits x experiments used, eta = Gamma / L_used, T1
 * The prior is discrete and fully enumerable; an agent with enough compute can do exact Bayesian filtering (as the
   reference agents do). That is intended: the bottleneck is choosing informative experiments under K = 8 and 4-bit
   readings and turning the posterior into a robust design.
-* The T1 ceiling min(1, 16^K s0) is not binding for any K >= 1 (16 s0 = {16 * s0['s0']:.2f}): one 4-bit reading could
+* The ceiling min(1, 16^K s0) is not binding for any K >= 1 (16 s0 = {16 * s0['s0']:.2f}): one 4-bit reading could
   in principle already suffice; the observed gap to the ceiling (eta << 1) measures how far agents are from it.
 * s0 is defined over the design space with no downsizing; the TCV is fixed open in the graded operating point.
 * EPANET agreement is to ~0.1 m head; the game is defined by this solver (documented in the rules), not by EPANET.

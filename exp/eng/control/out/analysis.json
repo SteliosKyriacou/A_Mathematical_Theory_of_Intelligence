@@ -58,6 +58,30 @@
     "phase_margin": 14
    }
   },
+  "greedy_post|calib|K=1": {
+   "n": 30,
+   "successes": 4,
+   "s": 0.13333333333333333,
+   "s_CI95": [
+    0.05309569424218104,
+    0.2968168394441695
+   ],
+   "Gamma_bits": 3.1632076022161284,
+   "Gamma_CI95": [
+    1.8348368794876277,
+    4.317743046288976
+   ],
+   "L_used_bits": 11.544964432789241,
+   "eta": 0.2739902422940513,
+   "mean_queries": 1.0,
+   "T1_ceiling": 1.0,
+   "spec_failures": {
+    "settling": 24,
+    "gain_margin": 11,
+    "overshoot": 13,
+    "phase_margin": 9
+   }
+  },
   "greedy_post|calib|K=2": {
    "n": 30,
    "successes": 10,
@@ -80,6 +104,29 @@
     "overshoot": 6,
     "gain_margin": 2,
     "phase_margin": 5
+   }
+  },
+  "greedy_post|calib|K=3": {
+   "n": 30,
+   "successes": 20,
+   "s": 0.6666666666666666,
+   "s_CI95": [
+    0.48779725813830266,
+    0.807697044731538
+   ],
+   "Gamma_bits": 5.485135697103491,
+   "Gamma_CI95": [
+    5.034451751843438,
+    5.761984363707891
+   ],
+   "L_used_bits": 33.30750425766711,
+   "eta": 0.16468167817890042,
+   "mean_queries": 3.0,
+   "T1_ceiling": 1.0,
+   "spec_failures": {
+    "settling": 8,
+    "overshoot": 2,
+    "phase_margin": 1
    }
   },
   "greedy_post|calib|K=4": {
@@ -126,6 +173,27 @@
    "spec_failures": {
     "settling": 5,
     "overshoot": 1
+   }
+  },
+  "greedy_post|calib|K=8": {
+   "n": 30,
+   "successes": 29,
+   "s": 0.9666666666666667,
+   "s_CI95": [
+    0.8332924860304112,
+    0.9940915620051425
+   ],
+   "Gamma_bits": 6.0211885973437,
+   "Gamma_CI95": [
+    5.806993074016025,
+    6.061548842015724
+   ],
+   "L_used_bits": 87.89486141632098,
+   "eta": 0.06850444383573077,
+   "mean_queries": 8.0,
+   "T1_ceiling": 1.0,
+   "spec_failures": {
+    "settling": 1
    }
   },
   "greedy_post|calib|K=10": {

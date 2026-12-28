@@ -1,0 +1,73 @@
+{
+ "n_evaluations": 8638,
+ "best_continuous_design": {
+  "Kp": 0.716,
+  "Ki": 0.639,
+  "Kd": 0.105,
+  "Tf": 0.0213
+ },
+ "best_continuous_in_sample_A": 0.017408855809259494,
+ "grid_best_in_sample_A": 0.016904251293049073,
+ "best_continuous_heldout_B": 0.014631685166498487,
+ "best_continuous_heldout_B_CI95": [
+  0.011336014530490641,
+  0.01886720729167081
+ ],
+ "s0_published": 0.014883955600403632,
+ "s0_published_CI95": [
+  0.011556727602923072,
+  0.019150546598748684
+ ],
+ "note": "Restriction-bias check: a cross-entropy search of the continuous design space found in-sample (selection half A) success 0.0174 against 0.0169 for the best grid design; held out (B) the continuous design scores 0.0146. The published s0 CI is the sampling interval of the selected design's value and is not a bound on the restriction bias.",
+ "history": [
+  {
+   "start": 0,
+   "best_A_so_far": 0.017408855809259494
+  },
+  {
+   "start": 1,
+   "best_A_so_far": 0.017408855809259494
+  },
+  {
+   "start": 2,
+   "best_A_so_far": 0.017408855809259494
+  },
+  {
+   "start": 3,
+   "best_A_so_far": 0.017408855809259494
+  },
+  {
+   "start": 4,
+   "best_A_so_far": 0.017408855809259494
+  },
+  {
+   "start": 5,
+   "best_A_so_far": 0.017408855809259494
+  },
+  {
+   "start": 6,
+   "best_A_so_far": 0.017408855809259494
+  },
+  {
+   "start": 7,
+   "best_A_so_far": 0.017408855809259494
+  },
+  {
+   "start": 8,
+   "best_A_so_far": 0.017408855809259494
+  },
+  {
+   "start": 9,
+   "best_A_so_far": 0.017408855809259494
+  },
+  {
+   "start": 10,
+   "best_A_so_far": 0.017408855809259494
+  },
+  {
+   "start": 11,
+   "best_A_so_far": 0.017408855809259494
+  }
+ ],
+ "secs": 1919.4
+}

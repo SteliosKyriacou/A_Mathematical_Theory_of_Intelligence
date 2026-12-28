@@ -6,7 +6,7 @@ Per (player, task):
   |C| = number of worlds consistent with the player's quantized observations, I_acq = log2(225/|C|),
   p_post(submitted) = posterior success probability of the submitted design given the player's own data,
   p_bayes = posterior success probability of the Bayes-optimal design given the same data (conversion check),
-  T1 ceiling for that task = min(1, |O|^n_q * s0) and the exact-channel bound min(1, |C|-free) not needed.
+  nominal ceiling for that task = min(1, |O|^n_q * s0) and the exact-channel bound min(1, |C|-free) not needed.
 Per player (over the tasks they submitted, and over all 20 with no-submit = failure):
   s, mean s0, Gamma = log2(s / mean s0), mean L_used, eta = Gamma / mean L_used, and the expected-success
   estimator mean p_post (lower variance than the 0/1 outcomes).
@@ -24,6 +24,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from common import LOG2_O, N_OUT, OUT  # noqa: E402
 import world as W  # noqa: E402
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+import refauth as _RA  # noqa: E402  (MTI_EXCLUDE_PREFIXES; default "test" = pilot behaviour)
 
 LOG = os.path.join(HERE, "data", "referee_log.jsonl")
 
@@ -45,7 +48,7 @@ def main():
             if not r.get("counted"):
                 continue
             p = r.get("player", "")
-            if not include_test and p.lower().startswith("test"):
+            if not include_test and _RA.is_excluded(p):
                 continue
             key = (p, r["task"])
             if r["endpoint"] == "/query":
@@ -108,7 +111,7 @@ def main():
                      f"{v['Gamma']:.2f} | {v['mean_L_used']:.1f} | {eta} | {v['mean_p_post']:.3f} | "
                      f"{v['Gamma_expected']:.2f} | {v['mean_p_bayes_given_own_data']:.3f} | {v['mean_I_acq']:.2f} | "
                      f"{v['mean_queries']:.1f} | {f['cl_ok']}/{f['cd_ok']}/{f['cm_ok']}/{f['t_ok']}/{f['converged']} |")
-    lines.append("\nGamma = log2(s / mean s0); L_used = n_queries * log2|O| (worst-case revealable information, T1/T3); eta = Gamma / L_used. "
+    lines.append("\nGamma = log2(s / mean s0); L_used = n_queries * log2|O| (nominal bits of the experiments run; not a bound on adaptive strategies); eta = Gamma / L_used. "
                  "E[p_post] = posterior success probability of the submitted design given the player's own observations "
                  "(uniform prior, exact); p_bayes = the same for the Bayes-optimal design (gap = conversion loss). "
                  "I_acq = log2(225 / #consistent worlds).\n")
@@ -127,7 +130,7 @@ def plot_reference():
     cal = json.load(open(p))
     fam = cal["family"]
     Ks = sorted({int(k.rsplit("_K", 1)[1]) for k in fam["agents"]})
-    figs = os.path.normpath(os.path.join(HERE, "..", "..", "..", "paper", "figs"))
+    figs = os.path.normpath(os.path.join(HERE, "..", "..", "..", "papers", "p2_engineering", "figs"))
     os.makedirs(figs, exist_ok=True)
     fig, ax = plt.subplots(figsize=(5, 3.6))
     for ag, lab in (("random", "random queries + Bayes design"), ("info_greedy", "info-greedy + Bayes design"),

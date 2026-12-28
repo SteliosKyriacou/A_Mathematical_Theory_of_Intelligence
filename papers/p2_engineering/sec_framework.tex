@@ -25,7 +25,7 @@ The bound holds uniformly over goals, so it can be computed from the channel alo
 
 In the benchmark the agent chooses each experiment after seeing the previous outcomes, may choose among experiment types with different alphabets, and may stop early. Its experience is the transcript, and its channel is induced by its strategy, a decision tree.
 
-\begin{theorem}[Variable-length adaptive chain rule; Lean]\label{thm:tree}
+\begin{theorem}[Variable-length adaptive chain rule; extends the adaptive composition of \citealp{issa2020operational} to variable alphabets and early stopping; new in the companion paper; Lean]\label{thm:tree}
 Let an experiment strategy be a finite decision tree whose internal node $v$ runs an experiment with at most $|O_v|$ possible outcomes. Then its transcript channel satisfies $\Lambda\le\max_p\prod_{v\in p}|O_v|\le(\max_v|O_v|)^K$, the maximum over root-to-leaf paths $p$ of depth at most $K$. Private randomness does not help: a mixture of strategies has $\Lambda$ at most the largest $\Lambda$ of its components.
 \end{theorem}
 
@@ -33,7 +33,9 @@ Combined with the cardinality bound of Theorem~\ref{thm:experience}, every strat
 \begin{equation}\label{eq:rmax}
 R\le\Rmax=\min\Big(K\log\max_q|O_q|,\ \log|\mathrm{supp}\,\pi|\Big),\qquad s\le\min\big(1,2^{\Rmax}s_0\big).
 \end{equation}
-We report $\Rmax$ as the information ceiling of each family. The sum of $\log|O_q|$ over the experiments an agent actually ran, averaged over tasks, is \emph{not} a valid bound (a strategy that stops early in most worlds and runs long in a few has a small average but a large $\Lambda$), and we report it only descriptively.
+We report $\Rmax$ as the information ceiling of each family. The sum of $\log|O_q|$ over the experiments an agent actually ran, averaged over tasks, is \emph{not} a valid bound (a strategy that stops early in most worlds and runs long in a few has a small average but a large $\Lambda$), and we report it only descriptively. (The rules served to the pilot players called this sum ``the worst-case information your answers can carry''; that sentence is superseded in the corrected rules of the release, Section~\ref{sec:release}.)
+
+\paragraph{What the ceiling does and does not do.} The ceiling is a guarantee and a test, not a yardstick. It holds for every agent, so it can certify information that did not come through the channel (Section~\ref{sec:certificate}); but where it equals 1, as at the official budgets of all four families, ``no agent exceeded it'' is true of any agent on any binary task. The quantities that grade agents are the blind value $s_0$, the attainable control $\Gamma^*_K$ (or its lower bound $\Gamma_{\mathrm{ref}}$), the acquisition--conversion split, and cost. The ceiling becomes informative at budgets where it binds; Section~\ref{sec:tiers} defines such budgets for every family and shows that there the reference agents come within a few hundredths of a bit of it.
 
 \subsection{Attainable control, efficiency and the acquisition--conversion split}
 \label{sec:attainable}
@@ -54,12 +56,16 @@ Let $\tau$ be the agent's experiment strategy and $P_\tau$ the channel it induce
 \end{equation}
 The acquisition loss measures how much less the agent's own experiments make attainable than the best experiments could; the conversion loss measures how much worse its design is than the Bayes design given its own transcript.
 
-\paragraph{Estimating the split.} Neither $\Gamma^*_K$ nor $\Gamma^*(P_\tau)$ is directly observed. Two estimates make the split usable.
+\paragraph{Estimating the split.} Neither $\Gamma^*_K$ nor $\Gamma^*(P_\tau)$ is directly observed. Three estimates make the split usable, all on the scale of posterior-expected success.
 \begin{itemize}
   \item \emph{Reference in place of $\Gamma^*_K$.} The information-greedy reference agent of each family (Section~\ref{sec:refs}) reaches some $s_{\mathrm{ref}}\le s^*_K$, so $\Gamma_{\mathrm{ref}}=\log(s_{\mathrm{ref}}/s_0)\le\Gamma^*_K$ and $\eref=\Gamma/\Gamma_{\mathrm{ref}}\ge\varepsilon$ whenever $\Gamma_{\mathrm{ref}}>0$. $\eref$ is an \emph{upper bound} on efficiency and can exceed 1 by sampling noise or because the reference is not optimal.
-  \item \emph{Posterior-expected success in place of $s^*(P_\tau)$.} For each task, compute the posterior over worlds given the agent's own transcript, and the posterior success $p_{\mathrm{Bayes}}=\max_a\Pr[S(\theta,a)=1\mid o]$ of the Bayes design. When tasks are drawn from $\pi$, the mean of $p_{\mathrm{Bayes}}$ over tasks is an unbiased estimate of $s^*(P_\tau)$ (Proposition~\ref{prop:unbiased}, Appendix~\ref{app:proofs}). The posterior success of the design actually submitted, $p_{\mathrm{sub}}$, is likewise an unbiased estimate of the agent's success with lower variance than the binary outcome.
+  \item \emph{Posterior-expected success in place of $s^*(P_\tau)$.} For each task, compute the posterior over worlds given the agent's own transcript, and the posterior success $p_{\mathrm{Bayes}}=\max_a\Pr[S(\theta,a)=1\mid o]$ of the Bayes design. When tasks are drawn from $\pi$ and the posterior and the maximization are exact, the mean $\bar p_{\mathrm{Bayes}}$ over tasks is an unbiased estimate of $s^*(P_\tau)$ (Proposition~\ref{prop:unbiased}, Appendix~\ref{app:proofs}). The posterior success of the design actually submitted, $p_{\mathrm{sub}}$, is likewise unbiased for the agent's success, with lower variance than the binary outcome; the reference's own $\bar p_{\mathrm{ref}}$ is computed in the same way from its transcripts.
 \end{itemize}
-These estimates require an exact or well-approximated posterior: they are exact in the hydraulics and airfoil families, use a $10^9$-draw tabulation of the prior in logic, and are not computed in control, where only a particle approximation exists.
+The split is then estimated on one footing,
+\begin{equation}\label{eq:split-est}
+\widehat{\mathrm{acq}}=\log\frac{\bar p_{\mathrm{ref}}}{\bar p_{\mathrm{Bayes}}},\qquad \widehat{\mathrm{conv}}=\log\frac{\bar p_{\mathrm{Bayes}}}{\bar p_{\mathrm{sub}}},\qquad \widehat{\mathrm{luck}}=\log\frac{\bar p_{\mathrm{sub}}}{s},
+\end{equation}
+with the realized outcome entering only the separate ``luck'' term, which is reported as a calibration check (a Poisson-binomial tail probability of the realized number of successes under the $p_{\mathrm{sub}}$). The log of a ratio of means is consistent but slightly biased in small samples, so we give task-bootstrap intervals. The estimates require an exact or well-approximated posterior: in hydraulics they are exact (the feasibility-conditioned posterior over the enumerated worlds, with the Bayes design found by exhaustive search over all 36,900 designs); in logic they are plug-in values under a $10^9$-draw tabulation of the prior; in airfoil they are exact under the XFOIL table, which the players did not have, so the airfoil split is relative to a simulator the players lacked; in control they are not computed, because only a particle approximation exists.
 
 \paragraph{Ceiling ratio.} The ratio $\Gamma/\Rmax$ mixes the agent's efficiency with the relevance of the channel to the goal (an optimal agent has a small ratio when the channel reveals much that the design does not need, as in control). We report it only to show how far each agent is from the goal-uniform ceiling, not as a measure of the agent.
 
@@ -72,7 +78,7 @@ The chain rule turns the ceiling into a test for information that did not come t
 Let an agent's modelled experience be $o\sim P(\cdot\mid\theta)$ and let it also receive an arbitrary further input $o'\sim P'(\cdot\mid\theta,o)$. If tasks are drawn from the reference prior $\pi$ used for $s_0$, then $R(P')\ge\log(s/s_0)-R(P)$, with $R(P')=\max_oR(P'(\cdot\mid\cdot,o))$. If the tasks are i.i.d.\ draws from $\pi$ and $p_{\mathrm{lo}}$ is a one-sided $(1-\delta)$ lower confidence bound for $s$, then with confidence $1-\delta$, $R(P')\ge\log(p_{\mathrm{lo}}/s_0)-\Rmax$.
 \end{lemma}
 
-At full budget the ceiling $2^{\Rmax}s_0$ exceeds 1 in all four families, so this certificate cannot fire there; it can fire at small budgets, where the ceiling binds (in logic for $K\le9$), and in a zero-budget probe, where $\Rmax=0$ and any success above $s_0$ certifies outside information. Section~\ref{sec:release} uses this to recommend a zero- or low-budget control condition for future evaluations on public task sets.
+At the official budgets the ceiling $2^{\Rmax}s_0$ exceeds 1 in all four families, so this certificate cannot fire there; it can fire at small budgets, where the ceiling binds (Section~\ref{sec:tiers}: logic $K\le9$, airfoil $K=0$, control and hydraulics $K=0$), and in a zero-budget probe, where $\Rmax=0$ and any success above $s_0$ certifies outside information. Section~\ref{sec:release} uses this to recommend a zero- or low-budget control condition for future evaluations on public task sets.
 
 \subsection{Why the world must be hidden}
 \label{sec:hidden}
@@ -87,7 +93,7 @@ This gives the design principles of the benchmark:
   \item \textbf{Quantized, deterministic experiments.} Each experiment has a published finite alphabet, so $\Rmax$ follows from the rules (Equation~\ref{eq:rmax}).
   \item \textbf{Fully specified simulator.} The equations and numerics of the grader are in the rules, so that $\theta$ is the only unknown; the airfoil family relaxes this for agents without the tabulated simulator (Section~\ref{sec:fam-airfoil}).
   \item \textbf{Binary success on the true world} against a specification, so that $S\in\{0,1\}$ and $s$ is a probability.
-  \item \textbf{Hard blind, solvable informed.} Specifications are tight enough that $s_0$ is small (here $0.001$--$0.09$) and textbook rules fail, but loose enough that the information-greedy reference succeeds at full budget.
-  \item \textbf{No priming.} Rules contain no example of a good design or real answer, only placeholders, because language-model players copy examples (a lesson from the companion studies, \citealp{companionP3}).
+  \item \textbf{Hard blind, solvable informed.} Specifications are tight enough that $s_0$ is small (here $0.001$--$0.09$) and textbook rules fail, but loose enough that the information-greedy reference succeeds at the official budget. This principle guarantees that an agent able to reimplement the reference pipeline saturates the official budget; headroom therefore has to come from tighter budgets and harder tiers (Section~\ref{sec:tiers}).
+  \item \textbf{No priming.} Rules contain no example of a good design or real answer, only placeholders, as a precaution against players copying or anchoring on examples; we did not test the effect of examples in this benchmark.
   \item \textbf{Fresh seeds.} Task sets are drawn from seeded generators; for an evaluation that must remain a fresh test, the seed is private and committed in advance (Section~\ref{sec:release}).
 \end{enumerate}

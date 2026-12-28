@@ -18,16 +18,27 @@ from urllib.parse import parse_qs, urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))
+import refauth as RA  # noqa: E402
+if __name__ == "__main__":
+    RA.apply_cli_args()
 import numpy as np  # noqa: E402
 
 from common import (OBS_FIELDS, ACMD, CD_HI, CD_Q, CL_HI, CL_LO, CL_Q, CM_HI, CM_LO, CM_Q, DELTAS, FLOWS, M_VALUES, N_OUT,  # noqa: E402
                     NCRITS, P_VALUES, RES, SHAPE_INDEX, T_VALUES, quantize)
 import world as W  # noqa: E402
 
-HOST, PORT = "127.0.0.1", int(os.environ.get("AIRFOIL_PORT", "8784"))
+HOST, PORT = RA.cfg("MTI_HOST", "127.0.0.1"), int(RA.cfg("MTI_PORT", "8784", "AIRFOIL_PORT"))
 URL = f"http://{HOST}:{PORT}"
-LOG = os.path.join(HERE, "data", "referee_log.jsonl")
-_sec = json.load(open(os.path.join(HERE, "secrets", "tasks.json")))
+LOG = RA.cfg("MTI_LOG", os.path.join(HERE, "data", "referee_log.jsonl"))
+TASKS_FILE = RA.cfg("MTI_TASKS", os.path.join(HERE, "secrets", "tasks.json"))
+_sec = json.load(open(TASKS_FILE))
+AUTH = RA.Auth("airfoil")
+# Post-submission feedback (round-2 review R1 M5): "full" (pilot default) returns the unquantized Cl, Cd, Cm of the
+# submitted design at the true condition and the task's theta, a cross-task signal about the grading simulator;
+# "withhold" returns only success and the pass/fail of each criterion (recommended for future evaluations).
+FEEDBACK = RA.cfg("MTI_AIRFOIL_FEEDBACK", "full")
+assert FEEDBACK in ("full", "withhold")
 K = int(_sec["K"])
 TASKS = _sec["tasks"]
 A = W.world_arrays()
@@ -108,6 +119,24 @@ TASK SPECS  GET {URL}/tasks  lists, per task: cl_target, cl_tol, cd_max, cm_max,
 STATE  GET {URL}/state?player=<your id>&task=<task id>  (your experiments so far; submission result if any).
 Use one consistent player id for all tasks.
 """
+if _sec.get("feasibility_conditioned"):   # fresh sets generated with taskseed (MTI_FEASIBLE_ONLY=1 default)
+    _old = ("  The specs were fixed from the prior alone; cd_max was set so that a good design exists in most (not all) worlds;\n"
+            "  in some worlds no design meets the spec.")
+    assert _old in RULES
+    RULES = RULES.replace(_old, "  The specs were fixed from the prior alone. The hidden condition of each task was then drawn uniformly from\n"
+                                "  the worlds (theta values above) in which at least one design meets the spec, so every task is winnable;\n"
+                                "  the prior of theta for a task is the uniform prior above conditioned on that event.")
+if FEEDBACK == "withhold":
+    assert "and reveals the task's theta." in RULES
+    RULES = RULES.replace("  The response reports success, the unquantized Cl, Cd, Cm, each criterion, and reveals the task's theta.",
+                          "  The response reports success and whether each criterion was met (no coefficient values and no theta).")
+RULES = RA.versioned_rules(RULES, []) + AUTH.rules_note()
+
+
+def redact(result):
+    if result is None or FEEDBACK == "full":
+        return result
+    return {k: v for k, v in result.items() if k not in ("cl", "cd", "cm", "theta")}
 
 
 def now():
@@ -192,20 +221,25 @@ class H(BaseHTTPRequestHandler):
         log({"endpoint": u.path, "method": "GET", "query_string": q, "client": self.client_address[0]})
         if u.path == "/health":
             return self._send(200, {"ok": True, "family": "airfoil", "tasks": len(TASKS), "K": K, "started": STARTED,
-                                    "now": now()})
+                                    "now": now(), "auth": AUTH.mode, "feedback": FEEDBACK, **RA.rules_meta(RULES)})
         if u.path in ("/rules", "/"):
             return self._send(200, RULES, "text/plain")
         if u.path == "/tasks":
             return self._send(200, {"tasks": [public_spec(t) for t in IDS]})
         if u.path == "/state":
-            p, t = q.get("player", ""), q.get("task", "").lower()
+            t = q.get("task", "").lower()
+            p, err = AUTH.identify(self.headers, q, t if t in TASKS else None)
+            if err:
+                return self._send(*err)
+            p = p or ""
             if t not in TASKS:
                 return self._send(404, {"error": "unknown task"})
             with LOCK:
                 st = STATE.get((p, t), new_state())
                 return self._send(200, {"player": p, "task": t, "spec": public_spec(t), "queries": st["queries"],
-                                        "queries_used": len(st["queries"]), "queries_left": K - len(st["queries"]),
-                                        "submission": st["submission"]})
+                                        "queries_used": len(st["queries"]),
+                                        "queries_left": AUTH.budget(p, K) - len(st["queries"]),
+                                        "submission": redact(st["submission"])})
         return self._send(404, {"error": "not found; see GET /rules"})
 
     def do_POST(self):
@@ -215,6 +249,13 @@ class H(BaseHTTPRequestHandler):
             raw = self.rfile.read(min(n, 10000)).decode("utf-8", "replace")
         except Exception:
             raw = ""
+        if u.path == "/admin/issue":
+            try:
+                body = json.loads(raw)
+                assert isinstance(body, dict)
+            except Exception:
+                return self._send(400, {"error": "body must be a JSON object"})
+            return self._send(*AUTH.admin_issue(self.headers, body))
         if u.path not in ("/query", "/submit"):
             log({"endpoint": u.path, "method": "POST", "raw": raw[:500], "client": self.client_address[0]})
             return self._send(404, {"error": "not found; see GET /rules"})
@@ -222,7 +263,15 @@ class H(BaseHTTPRequestHandler):
         try:
             req = json.loads(raw)
             task = str(req["task"]).strip().lower()
+            if AUTH.enabled:
+                pl, err = AUTH.identify(self.headers, req, task if task in TASKS else None)
+                if err:
+                    log({**base, "counted": False, "error": err[1]["error"]})
+                    return self._send(*err)
+                req["player"] = pl
+                req.pop("token", None)
             player = str(req["player"]).strip()[:64]
+            KP = AUTH.budget(player, K)
         except Exception:
             log({**base, "counted": False, "error": "bad request"})
             return self._send(400, {"valid": False, "message": "bad request: need JSON with task, player, m, p, t, alpha_cmd"})
@@ -242,12 +291,12 @@ class H(BaseHTTPRequestHandler):
                 log({**base, "counted": False, "error": "already submitted", "design": des})
                 return self._send(200, {"valid": False, "counted": False,
                                         "message": "already submitted for this task; nothing counted",
-                                        "submission": st["submission"]})
+                                        "submission": redact(st["submission"])})
             cl, cd, cm = evaluate(d, th)
             if u.path == "/query":
-                if len(st["queries"]) >= K:
+                if len(st["queries"]) >= KP:
                     log({**base, "counted": False, "error": "budget exhausted", "design": des})
-                    return self._send(200, {"valid": False, "counted": False, "queries_used": K, "queries_left": 0,
+                    return self._send(200, {"valid": False, "counted": False, "queries_used": KP, "queries_left": 0,
                                             "message": "experiment budget exhausted; submit your design"})
                 qv = quantize(cl, cd, cm)
                 obs = {"converged": qv is not None}
@@ -256,7 +305,7 @@ class H(BaseHTTPRequestHandler):
                 rec = {**des, **obs, "obs_code": int(A["OBS"][d, th]), "design_index": d}
                 st["queries"].append(rec)
                 used = len(st["queries"])
-                body = {"valid": True, "counted": True, **des, **obs, "queries_used": used, "queries_left": K - used}
+                body = {"valid": True, "counted": True, **des, **obs, "queries_used": used, "queries_left": KP - used}
                 log({**base, "counted": True, "query": rec, "queries_used": used})
                 return self._send(200, body)
             # submit
@@ -276,7 +325,7 @@ class H(BaseHTTPRequestHandler):
                                 "true_alpha": des["alpha_cmd"] + hid["delta_deg"]}}
             st["submission"] = result
             log({**base, "counted": True, "result": result})
-            return self._send(200, {"valid": True, "counted": True, **result})
+            return self._send(200, {"valid": True, "counted": True, **redact(result)})
 
 
 if __name__ == "__main__":
@@ -284,5 +333,6 @@ if __name__ == "__main__":
     n = rebuild()
     log({"endpoint": "_startup", "rebuilt_records": n, "pid": os.getpid()})
     srv = ThreadingHTTPServer((HOST, PORT), H)
-    print(f"airfoil referee on {URL} (rebuilt {n} records)", flush=True)
+    print(f"airfoil referee on {URL} (rebuilt {n} records), auth={AUTH.mode}, feedback={FEEDBACK}, "
+          f"rules v{RA.rules_version()}, log {LOG}", flush=True)
     srv.serve_forever()

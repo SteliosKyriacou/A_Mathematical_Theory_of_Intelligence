@@ -1,0 +1,47 @@
+\section{Budget Ladders, Binding Ceilings and Harder Tiers}
+\label{sec:tiers}
+
+At the official budgets a tool-using agent and the simple references are saturated (Section~\ref{sec:results}), and the ceiling equals 1 in every family. To show where the benchmark still discriminates, we ran the reference agents (no language-model players) over budget ladders and define harder tiers calibrated by the same references. \textbf{Only the official tier has AI results}; every other number in this section is a reference-agent or exact computation (\file{exp/eng/ladders\_r2.py}, \file{exp/eng/out/ladder\_summary.json}).
+
+\paragraph{Where the ceiling binds.} The ceiling $\min(1,2^{\Rmax}s_0)$ is below 1 only when the experiments cannot carry $\log_2(1/s_0)$ bits. In logic ($|O|=2$, $\log_2(1/s_0)=9.48$) this holds for every $K\le9$. In control, hydraulics and airfoil a single experiment has 2988, 16 and 62 outcomes, more than $1/s_0$ (67, 11 and 11), so the ceiling binds only at $K=0$. In those families the budget ladders below still show headroom for agents, but the ceiling is not what limits the references; a binding ceiling there would need coarser outcomes (for example, pass/fail experiments), which we have not implemented.
+
+\begin{table}[t]
+\centering
+\caption{Reference agents over budget ladders (no AI players). Logic: 1000 functions from the prior, posterior-expected success of the information-greedy (G) and random (R) agents, with $\Gamma$ and the bracket $\Gamma_{\mathrm G}\le\Gamma^*_K\le\min(K,\log_2(1/s_0))$. Control: information-greedy agent with posterior design on 30 calibration plants (realized). Hydraulics: information-greedy experiments with the exact Bayes design on the 20 official tasks (realized). Airfoil: exact prior expectations over the 225 worlds on the 20 official specifications; $s^*_K$ is the exact attainable success (Bayes-optimal decision tree) at $K\le1$ and $K\ge3$ and bracketed at $K=2$. Official budgets in bold.}
+\label{tab:ladders}
+\small
+\begin{tabular}{rcccc|rcc|rc|rccc}
+\toprule
+\multicolumn{5}{c|}{logic ($s_0=0.0014$)} & \multicolumn{3}{c|}{control ($s_0=0.015$)} & \multicolumn{2}{c|}{hydraulics ($s_0=0.088$)} & \multicolumn{4}{c}{airfoil ($s_0=0.092$)}\\
+$K$ & ceiling & $s_{\mathrm G}$ & $\Gamma_{\mathrm G}$ & $\Gamma_{\mathrm R}$ & $K$ & G & $\Gamma$ & $K$ & G & $K$ & $s^*_K$ & $\Gamma^*_K$ & dec.-greedy\\
+\midrule
+2 & 0.006 & 0.0056 & 2.00 & 1.98 & 1 & 4/30 & 3.2 & 1 & 2/20 & 0 & 0.092 & 0 & 0.092\\
+3 & 0.011 & 0.0111 & 3.00 & 2.94 & 2 & 10/30 & 4.5 & 2 & 4/20 & 1 & 0.668 & 2.87 & 0.658\\
+4 & 0.022 & 0.0220 & 3.98 & 3.81 & 3 & 20/30 & 5.5 & 3 & 8/20 & 2 & 0.780--0.794 & 3.09--3.12 & 0.780\\
+5 & 0.045 & 0.0411 & 4.88 & 4.53 & 4 & 22/30 & 5.6 & 4 & 11/20 & 3 & 0.794 & 3.12 & 0.794\\
+7 & 0.179 & 0.110 & 6.30 & 5.85 & 6 & 24/30 & 5.7 & 5 & 12/20 & 4 & 0.794 & 3.12 & 0.794\\
+9 & 0.715 & 0.317 & 7.83 & 6.92 & 8 & 29/30 & 6.0 & 6 & 18/20 & 5 & 0.794 & 3.12 & 0.794\\
+\textbf{16} & 1 & 0.945 & 9.40 & 8.61 & \textbf{10} & 29/30 & 6.0 & \textbf{8} & 20/20 & \textbf{6} & 0.794 & 3.12 & 0.794\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results (Table~\ref{tab:ladders}, Figure~\ref{fig:ladders}).} In logic the information-greedy reference is within 0.01~bits of the ceiling for $K\le4$, so there $\Gamma^*_K$ is pinned to $[3.97,4]$ at $K=4$ and the reference is essentially optimal; from $K=5$ it falls below the ceiling (7.83 against 9 bits at $K=9$), so the bracket widens, and the random agent trails by 0.1--0.9~bits. In airfoil, $\Gamma^*_K$ is exact: one experiment already buys 2.87 of the 3.12 attainable bits, and three suffice for the full-information value; the decision-greedy reference is optimal at $K\ge2$ and within 0.01 at $K=1$. In control the greedy reference needs 3 experiments to reach two thirds of the plants and 8 for 29/30; in hydraulics it reaches half the tasks at $K=4$ and all at $K=8$. With the exact Bayes design the hydraulics reference solves all 20 official tasks at $K=8$, against 19 with the round-1 design routine.
+
+\paragraph{Harder tiers.} We define four tiers in addition to the official one; each is served by the released referees (per-player budgets through tokens, Section~\ref{sec:release}) and calibrated by the references above.
+\begin{itemize}
+  \item \textbf{Binding-budget tier}: logic $K=4$ (ceiling 0.022, $\Gamma^*_4\in[3.97,4]$) and $K=7$; airfoil $K=1$ ($s^*_1=0.668$ exact). Here the certificate lemma is informative, and an agent's efficiency against $\Gamma^*_K$ (not only against a reference) can be measured.
+  \item \textbf{Low-budget tier}: control $K=2$ and hydraulics $K=4$, where the references solve a third and a half of the tasks, leaving room above and below.
+  \item \textbf{Noisy logic}: every answer bit is flipped independently with probability $\varepsilon$, so each experiment carries at most $\log_2(2(1-\varepsilon))$ worst-case bits and repeats become useful. With 500 fresh functions from the prior per cell, the information-greedy reference (maximum entropy of the noisy answer, posterior-MAP design) reaches $s=0.65$, 0.88 and 0.97 at $K=16$, 24 and 32 for $\varepsilon=0.05$, and 0.42, 0.66 and 0.84 for $\varepsilon=0.1$ (noiseless: 0.95 at $K=16$). The ceiling is 1 in every cell ($\Rmax=14.8$ and 13.6~bits at $K=16$ exceed $\log_2(1/s_0)=9.5$), so the tier is graded against the reference, not the ceiling: at the official budget $K=16$ noise at $\varepsilon=0.1$ halves the reference's success, and about twice the budget restores most of it.
+  \item \textbf{Conditioned airfoil}: fresh feasibility-conditioned sets with post-submission feedback withheld. On the set generated in our protocol test (Section~\ref{sec:release}), $s_0=0.108$, the full-information value is 1, and the decision-greedy reference reaches 0.80, 0.97 and 1.00 at $K=1$, 2 and 6; over the official specifications conditioned on feasibility, $s^*_1=0.842$ and $s^*_2\in[0.991,1]$.
+\end{itemize}
+We did not implement larger world spaces or experiments with unequal costs; both fit the framework (a cost budget replaces $K$ in $\Rmax$ when each experiment's cost is fixed in advance).
+
+\paragraph{Cost-normalized efficiency.} Where a tier is saturated, agents should be ranked by what they spent to reach the same control. We report $\Gamma$ per experiment used, per dollar at list price, and per wall-clock minute. In the official pilot (Table~\ref{tab:effort}), B obtained more control per dollar than A in logic, control and hydraulics (208, 43 and 24~bits per dollar against 54, 22 and 1.3) and less per minute in every family (for example 0.40 against 0.36~bits per minute in hydraulics, but 2.1 against 12.5 in logic). The two normalizations rank the conditions differently, so both should be reported.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/eng_ladders.pdf}
+\caption{Budget ladders of the reference agents (lines) with the ceiling $\min(1,2^{\Rmax}s_0)$ (dashed) and the attainable success $s^*_K$ in airfoil (grey); dots: the AI conditions at the official budget (offset horizontally by $\pm0.25$ for legibility). The hydraulics point at $K=0$ is the exact blind value $s_0=0.088$. Source: \file{exp/eng/ladders\_r2.py}.}
+\label{fig:ladders}
+\end{figure}

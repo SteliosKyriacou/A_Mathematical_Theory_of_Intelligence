@@ -1,0 +1,539 @@
+{
+ "instance_level": {
+  "all_families": {
+   "pairs": 8,
+   "B_better": 8,
+   "A_better": 0,
+   "sign_test_p": 0.0078125,
+   "sign_test_floor_p": 0.0078125,
+   "wilcoxon_exact_p": 0.0078125,
+   "paired_t_p": 0.0030983148165602574,
+   "mean_diff": 0.4125,
+   "t_ci95": [
+    0.19159196575416382,
+    0.6334080342458361
+   ],
+   "signflip_ci95": [
+    0.2,
+    0.6499999999999999
+   ],
+   "A": "40/80",
+   "B": "73/80"
+  },
+  "excl_airfoil": {
+   "pairs": 6,
+   "B_better": 6,
+   "A_better": 0,
+   "sign_test_p": 0.03125,
+   "sign_test_floor_p": 0.03125,
+   "wilcoxon_exact_p": 0.03125,
+   "paired_t_p": 0.004104715980053323,
+   "mean_diff": 0.5,
+   "t_ci95": [
+    0.24294181643636847,
+    0.7570581835636315
+   ],
+   "signflip_ci95": [
+    0.3,
+    0.9000000000000001
+   ],
+   "A": "30/60",
+   "B": "60/60"
+  },
+  "note": "co-primary: all four families and the three families excluding airfoil"
+ },
+ "decomposition": {
+  "logic": {
+   "A": {
+    "n_tasks": 20,
+    "means": {
+     "p_ref": 0.9605106349253327,
+     "p_bayes": 0.6743742356520144,
+     "p_sub": 0.6740854989707393,
+     "s": 0.65
+    },
+    "Gamma_post_ref": 9.42566093269344,
+    "Gamma_star_tau_hat": 8.915408764391898,
+    "Gamma_post_sub": 8.914790935065788,
+    "Gamma_realized": 8.862299063108127,
+    "terms_bits": {
+     "acq": 0.5102521683015417,
+     "conv": 0.0006178293261103798,
+     "luck": 0.05249187195766209,
+     "total_post": 0.5108699976276521
+    },
+    "terms_ci95_task_bootstrap": {
+     "acq": [
+      0.26018615704559983,
+      0.8330176205479307
+     ],
+     "conv": [
+      5.4590116099752503e-05,
+      0.0017257463672385065
+     ],
+     "luck": [
+      -0.14793712102980586,
+      0.33900543502524194
+     ],
+     "total_post": [
+      0.2602459717007976,
+      0.8337974273063345
+     ]
+    },
+    "calibration": {
+     "sum_p_sub": 13.481709979414786,
+     "realized": 13,
+     "P_X_le_realized": 0.508629680847236,
+     "P_X_ge_realized": 0.7476309187905117
+    },
+    "per_instance": {
+     "e1": {
+      "p_ref": 0.9351031904034132,
+      "p_bayes": 0.7043644526675522,
+      "p_sub": 0.7043644526675522,
+      "s": 0.7
+     },
+     "e2": {
+      "p_ref": 0.9859180794472525,
+      "p_bayes": 0.6443840186364765,
+      "p_sub": 0.6438065452739263,
+      "s": 0.6
+     }
+    }
+   },
+   "B": {
+    "n_tasks": 20,
+    "means": {
+     "p_ref": 0.9605106349253327,
+     "p_bayes": 0.9887129740760212,
+     "p_sub": 0.9887129740760212,
+     "s": 1.0
+    },
+    "Gamma_post_ref": 9.42566093269344,
+    "Gamma_star_tau_hat": 9.467411108643898,
+    "Gamma_post_sub": 9.467411108643898,
+    "Gamma_realized": 9.483787439854396,
+    "terms_bits": {
+     "acq": -0.04175017595045725,
+     "conv": 0.0,
+     "luck": -0.01637633121049861,
+     "total_post": -0.04175017595045725
+    },
+    "terms_ci95_task_bootstrap": {
+     "acq": [
+      -0.1346551369387117,
+      0.005951733183590416
+     ],
+     "conv": [
+      0.0,
+      0.0
+     ],
+     "luck": [
+      -0.03489897096628273,
+      -0.005880986273703472
+     ],
+     "total_post": [
+      -0.1346551369387117,
+      0.005951733183590416
+     ]
+    },
+    "calibration": {
+     "sum_p_sub": 19.774259481520424,
+     "realized": 20,
+     "P_X_le_realized": 1.0,
+     "P_X_ge_realized": 0.7908949434193635
+    },
+    "per_instance": {
+     "e3": {
+      "p_ref": 0.9351031904034132,
+      "p_bayes": 0.9939391022311513,
+      "p_sub": 0.9939391022311513,
+      "s": 1.0
+     },
+     "e4": {
+      "p_ref": 0.9859180794472525,
+      "p_bayes": 0.9834868459208913,
+      "p_sub": 0.9834868459208913,
+      "s": 1.0
+     }
+    }
+   }
+  },
+  "fluids": {
+   "A": {
+    "n_tasks": 20,
+    "means": {
+     "p_ref": 0.975,
+     "p_bayes": 0.5858915235739294,
+     "p_sub": 0.43712506624695163,
+     "s": 0.2
+    },
+    "Gamma_post_ref": 3.474035548274042,
+    "Gamma_star_tau_hat": 2.7392669072185227,
+    "Gamma_post_sub": 2.3166794389773733,
+    "Gamma_realized": 1.188633329411794,
+    "terms_bits": {
+     "acq": 0.7347686410555193,
+     "conv": 0.4225874682411491,
+     "luck": 1.1280461095655798,
+     "total_post": 1.1573561092966687
+    },
+    "terms_ci95_task_bootstrap": {
+     "acq": [
+      0.5102634760097985,
+      0.9988813638321377
+     ],
+     "conv": [
+      0.26354479297932165,
+      0.6289911368526129
+     ],
+     "luck": [
+      0.28029306672355125,
+      3.0269769606374166
+     ],
+     "total_post": [
+      0.8481570235720153,
+      1.5387678926010622
+     ]
+    },
+    "calibration": {
+     "sum_p_sub": 8.742501324939033,
+     "realized": 4,
+     "P_X_le_realized": 0.014987135599952892,
+     "P_X_ge_realized": 0.9966792311168304
+    },
+    "per_instance": {
+     "v1": {
+      "p_ref": 0.95,
+      "p_bayes": 0.6478154727602263,
+      "p_sub": 0.5029654023486866,
+      "s": 0.3
+     },
+     "v2": {
+      "p_ref": 1.0,
+      "p_bayes": 0.5239675743876326,
+      "p_sub": 0.3712847301452167,
+      "s": 0.1
+     }
+    },
+    "unconditioned_round1_style": {
+     "p_bayes_uncond_exact": 0.5063760473973179,
+     "p_sub_uncond": 0.3767696748058492,
+     "p_bayes_routine_round1": 0.4885410675566238,
+     "mean_f_C": 0.875489804702039,
+     "min_f_C": 0.06973058637083994,
+     "exact_bayes_design_successes_on_truth": null,
+     "tasks_where_routine_below_submitted": [
+      "fn06"
+     ]
+    }
+   },
+   "B": {
+    "n_tasks": 20,
+    "means": {
+     "p_ref": 0.975,
+     "p_bayes": 1.0,
+     "p_sub": 1.0,
+     "s": 1.0
+    },
+    "Gamma_post_ref": 3.474035548274042,
+    "Gamma_star_tau_hat": 3.5105614242991563,
+    "Gamma_post_sub": 3.5105614242991563,
+    "Gamma_realized": 3.5105614242991563,
+    "terms_bits": {
+     "acq": -0.03652587602511404,
+     "conv": 0.0,
+     "luck": 0.0,
+     "total_post": -0.03652587602511404
+    },
+    "terms_ci95_task_bootstrap": {
+     "acq": [
+      -0.1124747292584125,
+      0.0
+     ],
+     "conv": [
+      0.0,
+      0.0
+     ],
+     "luck": [
+      0.0,
+      0.0
+     ],
+     "total_post": [
+      -0.1124747292584125,
+      0.0
+     ]
+    },
+    "calibration": {
+     "sum_p_sub": 20.0,
+     "realized": 20,
+     "P_X_le_realized": 1.0,
+     "P_X_ge_realized": 1.0
+    },
+    "per_instance": {
+     "v3": {
+      "p_ref": 0.95,
+      "p_bayes": 1.0,
+      "p_sub": 1.0,
+      "s": 1.0
+     },
+     "v4": {
+      "p_ref": 1.0,
+      "p_bayes": 1.0,
+      "p_sub": 1.0,
+      "s": 1.0
+     }
+    },
+    "unconditioned_round1_style": {
+     "p_bayes_uncond_exact": 0.9416666666666667,
+     "p_sub_uncond": 0.9416666666666667,
+     "p_bayes_routine_round1": 0.8916666666666666,
+     "mean_f_C": 0.9416666666666667,
+     "min_f_C": 0.3333333333333333,
+     "exact_bayes_design_successes_on_truth": null,
+     "tasks_where_routine_below_submitted": [
+      "fn02"
+     ]
+    }
+   }
+  },
+  "airfoil": {
+   "A": {
+    "n_tasks": 20,
+    "means": {
+     "p_ref": 0.7,
+     "p_bayes": 0.6229120879120879,
+     "p_sub": 0.45889693639693635,
+     "s": 0.5
+    },
+    "Gamma_post_ref": 2.9346355860914226,
+    "Gamma_star_tau_hat": 2.7663092329288776,
+    "Gamma_post_sub": 2.3254508393616886,
+    "Gamma_realized": 2.449208758921181,
+    "terms_bits": {
+     "acq": 0.16832635316254502,
+     "conv": 0.4408583935671892,
+     "luck": -0.12375791955949253,
+     "total_post": 0.6091847467297342
+    },
+    "terms_ci95_task_bootstrap": {
+     "acq": [
+      -0.21428420522746663,
+      0.4276452746542204
+     ],
+     "conv": [
+      0.17814523933977783,
+      0.8210643820947444
+     ],
+     "luck": [
+      -0.48085651585090683,
+      0.4625351842944212
+     ],
+     "total_post": [
+      0.1336928645488066,
+      1.0836966998338369
+     ]
+    },
+    "calibration": {
+     "sum_p_sub": 9.177938727938727,
+     "realized": 10,
+     "P_X_le_realized": 0.755569239865736,
+     "P_X_ge_realized": 0.43764913210411716
+    },
+    "per_instance": {
+     "w1": {
+      "p_ref": 0.7,
+      "p_bayes": 0.5642857142857143,
+      "p_sub": 0.4642857142857143,
+      "s": 0.5
+     },
+     "w2": {
+      "p_ref": 0.7,
+      "p_bayes": 0.6815384615384615,
+      "p_sub": 0.4535081585081585,
+      "s": 0.5
+     }
+    }
+   },
+   "B": {
+    "n_tasks": 20,
+    "means": {
+     "p_ref": 0.7,
+     "p_bayes": 0.5485289710289709,
+     "p_sub": 0.49689636752136745,
+     "s": 0.65
+    },
+    "Gamma_post_ref": 2.9346355860914226,
+    "Gamma_star_tau_hat": 2.5828484838528993,
+    "Gamma_post_sub": 2.4402256593771354,
+    "Gamma_realized": 2.8277203821749106,
+    "terms_bits": {
+     "acq": 0.3517871022385233,
+     "conv": 0.1426228244757639,
+     "luck": -0.3874947227977752,
+     "total_post": 0.49440992671428696
+    },
+    "terms_ci95_task_bootstrap": {
+     "acq": [
+      -0.08152055906001432,
+      0.6469729918115913
+     ],
+     "conv": [
+      0.0660173334441256,
+      0.23081183426500873
+     ],
+     "luck": [
+      -0.7460370462184089,
+      0.12604765945262816
+     ],
+     "total_post": [
+      0.048354901514484544,
+      0.8181552193339459
+     ]
+    },
+    "calibration": {
+     "sum_p_sub": 9.93792735042735,
+     "realized": 13,
+     "P_X_le_realized": 0.9620048008068806,
+     "P_X_ge_realized": 0.10371917177085743
+    },
+    "per_instance": {
+     "w3": {
+      "p_ref": 0.7,
+      "p_bayes": 0.4737878787878788,
+      "p_sub": 0.41820124320124313,
+      "s": 0.7
+     },
+     "w4": {
+      "p_ref": 0.7,
+      "p_bayes": 0.6232700632700633,
+      "p_sub": 0.5755914918414918,
+      "s": 0.6
+     }
+    }
+   }
+  }
+ },
+ "reference_posterior": {
+  "fluids_greedy_K8_mean_p": 0.975,
+  "fluids_greedy_K8_realized": 0.95,
+  "airfoil_info_greedy_K6_mean_p": 0.7,
+  "airfoil_info_greedy_K6_realized": 0.7
+ },
+ "B_vs_reference": {
+  "logic": {
+   "B": "20/20",
+   "ref": "948/1000",
+   "ref_source": "greedy, prior Monte Carlo n=1000 (K=16)",
+   "diff": 0.052000000000000046,
+   "ci95": [
+    -0.10958584501188426,
+    0.0675560593409884
+   ],
+   "noninferior_margin_0.10": false,
+   "noninferior_margin_0.15": true
+  },
+  "control": {
+   "B": "20/20",
+   "ref": "77/80",
+   "ref_source": "greedy, 20 official + 60 calibration plants",
+   "diff": 0.03749999999999998,
+   "ci95": [
+    -0.12550709281419495,
+    0.1045489197439432
+   ],
+   "noninferior_margin_0.10": false,
+   "noninferior_margin_0.15": true
+  },
+  "fluids": {
+   "B": "20/20",
+   "ref": "58/60",
+   "ref_source": "greedy, 40 calibration + 20 official tasks",
+   "diff": 0.033333333333333326,
+   "ci95": [
+    -0.12959566981251353,
+    0.11363987528925379
+   ],
+   "noninferior_margin_0.10": false,
+   "noninferior_margin_0.15": true
+  },
+  "airfoil": {
+   "B": "13/20",
+   "ref": "14/20",
+   "ref_source": "greedy on the 20 official tasks (exact prior value 0.794 is not comparable: 6 unwinnable)",
+   "diff": -0.04999999999999993,
+   "ci95": [
+    -0.31651790158806276,
+    0.22649194794182614
+   ],
+   "noninferior_margin_0.10": false,
+   "noninferior_margin_0.15": false
+  }
+ },
+ "cost_normalized": {
+  "logic": {
+   "A": {
+    "Gamma": 8.862299063108127,
+    "usd_per_task": 0.164,
+    "wall_min_per_task": 0.71,
+    "bits_per_usd": 54.03840892139102,
+    "bits_per_wall_min": 12.48211135649032
+   },
+   "B": {
+    "Gamma": 9.483787439854396,
+    "usd_per_task": 0.0455,
+    "wall_min_per_task": 4.505,
+    "bits_per_usd": 208.43488878800872,
+    "bits_per_wall_min": 2.1051692430309425
+   }
+  },
+  "control": {
+   "A": {
+    "Gamma": 5.448609821078377,
+    "usd_per_task": 0.24500000000000002,
+    "wall_min_per_task": 1.1649999999999998,
+    "bits_per_usd": 22.239223759503577,
+    "bits_per_wall_min": 4.6769183013548306
+   },
+   "B": {
+    "Gamma": 6.070098197824647,
+    "usd_per_task": 0.142,
+    "wall_min_per_task": 2.5799999999999996,
+    "bits_per_usd": 42.747170407215826,
+    "bits_per_wall_min": 2.352751239466918
+   }
+  },
+  "fluids": {
+   "A": {
+    "Gamma": 1.188633329411794,
+    "usd_per_task": 0.9035,
+    "wall_min_per_task": 3.3099999999999996,
+    "bits_per_usd": 1.3155875256356324,
+    "bits_per_wall_min": 0.359103724897823
+   },
+   "B": {
+    "Gamma": 3.5105614242991563,
+    "usd_per_task": 0.1445,
+    "wall_min_per_task": 8.745000000000001,
+    "bits_per_usd": 24.294542728713886,
+    "bits_per_wall_min": 0.4014364121554209
+   }
+  },
+  "airfoil": {
+   "A": {
+    "Gamma": 2.449208758921181,
+    "usd_per_task": 0.0925,
+    "wall_min_per_task": 0.385,
+    "bits_per_usd": 26.477932528877634,
+    "bits_per_wall_min": 6.361581192003068
+   },
+   "B": {
+    "Gamma": 2.8277203821749106,
+    "usd_per_task": 0.132,
+    "wall_min_per_task": 0.62,
+    "bits_per_usd": 21.422124107385685,
+    "bits_per_wall_min": 4.560839326088566
+   }
+  }
+ }
+}

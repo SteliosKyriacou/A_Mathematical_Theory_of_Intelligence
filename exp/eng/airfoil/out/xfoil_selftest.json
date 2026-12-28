@@ -1,0 +1,76 @@
+{
+ "binary": "/home/stelios/.hermes/cache/scratch/clone_xf/exp/eng/airfoil/bin/xfoil",
+ "binary_sha256": "8961a81463f9cdd1e25a179ff73bc5adc2ce7dea78b886da7578f27a202bfdff",
+ "n_polars": 8,
+ "points_compared": 579,
+ "points_identical": 579,
+ "missing_in_rebuild": 0,
+ "extra_in_rebuild": 0,
+ "seconds": 52.1,
+ "polars": [
+  {
+   "code": "3414",
+   "re": 1000000.0,
+   "ncrit": 10.0,
+   "points_table": 71,
+   "points_rebuilt": 71,
+   "identical": 71
+  },
+  {
+   "code": "3616",
+   "re": 400000.0,
+   "ncrit": 7.0,
+   "points_table": 73,
+   "points_rebuilt": 73,
+   "identical": 73
+  },
+  {
+   "code": "0018",
+   "re": 2500000.0,
+   "ncrit": 7.0,
+   "points_table": 73,
+   "points_rebuilt": 73,
+   "identical": 73
+  },
+  {
+   "code": "2418",
+   "re": 400000.0,
+   "ncrit": 10.0,
+   "points_table": 71,
+   "points_rebuilt": 71,
+   "identical": 71
+  },
+  {
+   "code": "4416",
+   "re": 2500000.0,
+   "ncrit": 4.0,
+   "points_table": 72,
+   "points_rebuilt": 72,
+   "identical": 72
+  },
+  {
+   "code": "4410",
+   "re": 2500000.0,
+   "ncrit": 10.0,
+   "points_table": 73,
+   "points_rebuilt": 73,
+   "identical": 73
+  },
+  {
+   "code": "3614",
+   "re": 1000000.0,
+   "ncrit": 4.0,
+   "points_table": 73,
+   "points_rebuilt": 73,
+   "identical": 73
+  },
+  {
+   "code": "3210",
+   "re": 1000000.0,
+   "ncrit": 7.0,
+   "points_table": 73,
+   "points_rebuilt": 73,
+   "identical": 73
+  }
+ ]
+}

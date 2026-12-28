@@ -71,7 +71,7 @@ ground truth, so validation only concerns realism, not grading correctness.
 
 ## Calibration and reference agents
 {calmd}
-Γ = log2(s/s0); L_used = K·log2 62 = 5.95 K bits (worst-case revealable information); η = Γ/L_used; T1 ceiling
+Γ = log2(s/s0); L_used = K·log2 62 = 5.95 K bits (nominal bits; not a bound on adaptive strategies); η = Γ/L_used; nominal ceiling
 min(1, 62^K s0) = 1 for every K ≥ 1 (not binding). Exact revelation factor: Λ = number of distinct transcripts ≤ 225.
 
 Live-referee check (`test_client.py`, decision-greedy K = 6 and blind design over HTTP): every response matched

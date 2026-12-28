@@ -33,13 +33,23 @@ def naca_code(m, p, t):
     return f"{m:d}{p:d}{t:02d}"
 
 
+class XfoilError(RuntimeError):
+    """XFOIL terminated abnormally (e.g. a binary built without -std=legacy aborts when it appends to a
+    PACC polar file: 'Sequential READ or WRITE not allowed after EOF marker').  Raised instead of silently
+    reporting 'not converged' (round-2 review R2 M1)."""
+
+
 def _run(cmds, workdir, timeout=TIMEOUT):
+    if not os.path.exists(XFOIL):
+        raise XfoilError(f"XFOIL binary not found at {XFOIL}; run build_xfoil.sh")
     try:
-        subprocess.run([XFOIL], input="\n".join(cmds) + "\n", text=True, cwd=workdir,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=timeout)
-        return True
+        p = subprocess.run([XFOIL], input="\n".join(cmds) + "\n", text=True, cwd=workdir,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=timeout)
     except subprocess.TimeoutExpired:
         return False
+    if p.returncode != 0:
+        raise XfoilError(f"XFOIL exited with status {p.returncode}: {p.stderr.strip()[-400:]}")
+    return True
 
 
 def _parse_polar(path):

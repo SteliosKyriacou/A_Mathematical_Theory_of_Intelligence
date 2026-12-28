@@ -17,7 +17,7 @@ p = os.path.join(HERE, "out", "random_reseed.log")
 if os.path.exists(p):
     reseed = open(p).read().strip()
 
-cal_rows = ["| agent | K = L_used (bits) | n | s [Wilson 95%] | Γ = log2(s/s0) | η = Γ/L_used | T1 ceiling min(1, 2^K s0) | mean posterior MAP prob |",
+cal_rows = ["| agent | K = L_used (bits) | n | s [Wilson 95%] | Γ = log2(s/s0) | η = Γ/L_used | ceiling min(1, 2^K s0) | mean posterior MAP prob |",
             "|---|---|---|---|---|---|---|---|"]
 for r in sorted(cal["rows"], key=lambda r: (r["K"], r["agent"])):
     G = f"{r['Gamma']:.2f}" if r["Gamma"] is not None else "—"
@@ -66,7 +66,7 @@ half B (unbiased w.r.t. the selection) and on the whole sample; Wilson 95% CIs.
   used for conservative Γ: {s0j['s0_upper']:.6f}); log2(1/s0) = {math.log2(1/s0):.2f} bits.
 * Argmax function: truth table `{am['f']}` (depends on x{am['deps'][0]}, x{am['deps'][1]}, x{am['deps'][2]}; orbit of {am['orbit_size']}
   equally likely functions under input relabelling). Blind design: `{json.dumps(bc)}`.
-* T1 ceiling at K = 16: min(1, 2^16 · s0) = {min(1, 2**16*s0):.3g} (not binding); binding for K ≲ {math.log2(1/s0):.1f}.
+* ceiling at K = 16: min(1, 2^16 · s0) = {min(1, 2**16*s0):.3g} (not binding); binding for K ≲ {math.log2(1/s0):.1f}.
 
 ## Reference agents (`agents.py`)
 
