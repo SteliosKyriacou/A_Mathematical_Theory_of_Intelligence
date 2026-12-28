@@ -1,0 +1,36 @@
+PASS A potential U <= b on lattice (p grid, m<400) :: min(b-U)=-5.551e-17
+PASS A D*(k)=chord on [0,1], p=0.1 :: max dev 5.55e-17
+PASS A D*(k)=chord on [0,1], p=0.2 :: max dev 5.55e-17
+PASS A D*(k)=chord on [0,1], p=0.3 :: max dev 1.11e-16
+PASS B curtailed m=3 p=0.1: E N<m, same error :: EN=2.1800
+PASS B curtailed m=5 p=0.1: E N<m, same error :: EN=3.3186
+PASS B curtailed m=7 p=0.1: E N<m, same error :: EN=4.4394
+PASS B curtailed m=9 p=0.1: E N<m, same error :: EN=5.5538
+PASS B D*<D_na on (1,8], p=0.1 :: min gap 1.25e-03
+PASS B curtailed m=3 p=0.2: E N<m, same error :: EN=2.3200
+PASS B curtailed m=5 p=0.2: E N<m, same error :: EN=3.6336
+PASS B curtailed m=7 p=0.2: E N<m, same error :: EN=4.9267
+PASS B curtailed m=9 p=0.2: E N<m, same error :: EN=6.2043
+PASS B D*<D_na on (1,8], p=0.2 :: min gap 1.24e-03
+PASS B curtailed m=3 p=0.3: E N<m, same error :: EN=2.4200
+PASS B curtailed m=5 p=0.3: E N<m, same error :: EN=3.8946
+PASS B curtailed m=7 p=0.3: E N<m, same error :: EN=5.3780
+PASS B curtailed m=9 p=0.3: E N<m, same error :: EN=6.8587
+PASS B D*<D_na on (1,8], p=0.3 :: min gap 8.58e-04
+PASS C delta_2 >= conv delta(2) >= D*(2) :: 0.2000 >= 0.1520 >= 0.1273
+PASS D M=3 q=0.1: C=I(unif), gamma2>0, R(D_k)<kC, equality at k=1, strict at 0.5/1.5/2 :: gamma2=0.7091, max(R-kC)=-0.0101, D*(1.5)=0.0649 vs 0.0063
+PASS D M=3 q=0.2: C=I(unif), gamma2>0, R(D_k)<kC, equality at k=1, strict at 0.5/1.5/2 :: gamma2=0.3201, max(R-kC)=-0.0066, D*(1.5)=0.1516 vs 0.1052
+PASS D M=3 q=0.3: C=I(unif), gamma2>0, R(D_k)<kC, equality at k=1, strict at 0.5/1.5/2 :: gamma2=0.1235, max(R-kC)=-0.0040, D*(1.5)=0.2519 vs 0.2197
+PASS D M=4 q=0.1: C=I(unif), gamma2>0, R(D_k)<kC, equality at k=1, strict at 0.5/1.5/2 :: gamma2=1.0097, max(R-kC)=-0.0136, D*(1.5)=0.0631 vs 0.0000
+PASS D M=4 q=0.2: C=I(unif), gamma2>0, R(D_k)<kC, equality at k=1, strict at 0.5/1.5/2 :: gamma2=0.5195, max(R-kC)=-0.0095, D*(1.5)=0.1465 vs 0.0858
+PASS D M=4 q=0.3: C=I(unif), gamma2>0, R(D_k)<kC, equality at k=1, strict at 0.5/1.5/2 :: gamma2=0.2404, max(R-kC)=-0.0061, D*(1.5)=0.2435 vs 0.1990
+PASS E repeat-L meets converse line for all tested (M,eps,L)
+   strip1x12_ships2+3 k=1.5: g2-opt 0.0469  optimal-infomax 0.3766  greedy-infomax 0.1250
+   strip1x12_ships2+3 k=2: g2-opt 0.0000  optimal-infomax 0.3355  greedy-infomax 0.0625
+PASS F strip1x12_ships2+3: optimal infomax strictly worse than g2-opt at some k
+   board4x4_ship3 k=2: g2-opt 0.1919  optimal-infomax 0.4071  greedy-infomax 0.3400
+PASS F board4x4_ship3: optimal infomax strictly worse than g2-opt at some k
+PASS G Lambda(P^(k)) < Lambda(P)^k for k>=2 (both examples) :: {'noiseless_bit': {1: 2.0, 2: 2.0, 3: 2.0, 4: 2.0}, 'bsc0.2': {1: 1.6, 2: 1.6, 3: 1.792, 4: 1.792}}
+   H: A = sum pi/D = 1.1138  W/(lam ln 1/lam), EN/ln(1/lam): [(0.001, np.float64(1.2661), np.float64(1.1047)), (0.0001, np.float64(1.2306), np.float64(1.1075)), (1e-05, np.float64(1.207), np.float64(1.1082)), (1e-06, np.float64(1.1941), np.float64(1.1012))]
+PASS H ratios approach A (within 25% at lam=1e-6)
+FAILS: []

@@ -1,9 +1,11 @@
 # P4 theory notes: the uncooperative-world coding theorem
 
-Status: research notes, Dec 2026 (ROADMAP Phase B item 1). Every statement below is labelled
-**[proved]** (full proof here), **[proved, sketch]** (the argument is complete but some routine
-measure-theoretic steps are only indicated), **[known]** (a restatement, with attribution),
-**[numerical]** (checked by the scripts only) or **[conjecture]**.
+Status: research notes, Dec 2026 (ROADMAP Phase B item 1); adversarially re-checked 28 Dec 2026
+(§14 lists every error found and how it was fixed; §15 is the status table). Every statement is
+labelled **[proved+Lean]** (proof here and the finite core machine-checked in
+`lean/MTI/MTI/Coding.lean`), **[proved]** (full proof here), **[proved, sketch]** (complete
+argument, routine measure-theoretic steps only indicated), **[known]** (a restatement, with
+attribution), **[numerical]** (scripts only) or **[conjecture]**.
 Scripts: `scripts/` (run from that directory with `/home/stelios/repos/mti/.venv/bin/python`);
 raw outputs: `results/`.
 
@@ -39,23 +41,29 @@ raw outputs: `results/`.
   * the Gastpar–Rimoldi–Vetterli matched point (uniform bit, BSC, Hamming) is an *isolated*
     point k = 1 of equality (Prop. 3.2);
   * for erasure experiments equality holds only at k = 0 and at the lossless point, and the
-    whole loss in between is garbling (Prop. 3.3);
+    whole loss in between is garbling for the symmetrised optimal strategy (Prop. 3.3);
   * **the gap is unbounded**: with noisy local experiments no finite budget gives reliable
-    identification, while an encoder needs only k > H(π)/C (Prop. 4).
+    identification, while an encoder needs only k > H(π)/C (Prop. 4; for binary components this
+    is essentially Malloy–Nowak's lower bound for coordinate-wise sequential sampling, see §11).
 * **Adaptivity is first-order in an indifferent world.** In the cooperative problem feedback
   changes neither C nor D_π(kC); it only changes exponents. In the uncooperative problem
   adaptivity changes D\*(k) itself. For a BSC(0.2) cell at k = 2: 0.127 adaptive vs 0.152
-  non-adaptive. It also changes the decay exponent of D\*(k), from the Chernoff information
-  (non-adaptive) to D(p‖1−p) (adaptive) (Prop. 5).
+  non-adaptive; adaptivity is useless for k ≤ 1 and strictly useful for every k > 1 (Prop. 5,
+  proved; the k ≤ 1 half in Lean). It also changes the decay exponent of D\*(k), from the
+  Chernoff information (non-adaptive) to D(p‖1−p) (adaptive) (Thm 4.1). The same
+  coordinate-wise-adaptive vs non-adaptive contrast is known in sparse recovery (Malloy–Nowak;
+  Haupt–Castro–Nowak), see §11.
 * **Separation.** (i) Across components, "learn each part separately, pool the budget" is
   asymptotically optimal (Cor. 1.2). (ii) Learn-then-act is optimal by construction for
   terminal goals. (iii) **Source–channel separation fails.** There is no goal-agnostic
-  exploration phase: infomax ("learn the world") is optimal exactly for log-loss and can be
-  strictly suboptimal for other goals. For example, on a 1×12 Battleship strip at k = 1.5, hitting
-  a ship fails 4.7% of the time with goal-directed exploration, 12.5% with infomax and 37.7%
-  with exploration tuned for sinking (Prop. 8).
+  exploration phase: infomax ("learn the world") is optimal for log-loss and can be strictly
+  suboptimal for other goals (a consequence of Blackwell/DeGroot, see §8). For example, on a
+  1×12 Battleship strip at k = 1.5, hitting a ship fails 4.7% of the time with goal-directed
+  exploration, 12.5% with greedy infomax and 37.7% with exact log-loss-optimal exploration
+  (which here gives the same numbers as exploration tuned for sinking) (Prop. 8).
 * **"R governs one-shot control, I governs rates"** holds in this model (Prop. 7):
-  * the one-shot ceiling s ≤ 2^{kn·C_∞} s_0 of P1 is valid and attained for identification;
+  * the one-shot ceiling s ≤ 2^{kn·C_∞} s_0 of P1 is valid; it is attained for k ≤ 1 but in
+    general **not** for k > 1 (local repetition, see below);
   * reliable control needs Shannon information (C_1), which is never more than C_∞;
   * in the uncooperative world the relevant one-shot quantity is Λ of the *repetition*
     channel, Λ(P^{(k)}) ≤ min(Λ(P)^k, |Θ|), not Λ(P)^k.
@@ -113,8 +121,10 @@ with stopping time N, possibly randomized, and then acts. Define
 
 *Proof.* Monotonicity is immediate. For convexity, mix two strategies with a private coin
 that is drawn before any experiment. Both E N and E d are linear in the mixture. Continuity on
-(0, ∞) follows from convexity and finiteness. At 0, mixing the blind action with any strategy
-of budget 1 gives D\*(m) ≤ (1−m)D\*(0) + m D\*(1). Then
+(0, ∞) follows from convexity and finiteness. At 0: mixing the blind action with any strategy
+of budget 1 gives D\*(m) ≤ (1−m)D\*(0) + m D\*(1); conversely the event {N = 0} is decided
+by the private coin alone, hence independent of θ, so E d ≥ P(N = 0)·D_max ≥ (1−m)D_max for
+E N ≤ m (review fix: the original proof gave only the upper half). Then
 W_λ(π) = inf_m [D\*(m) + λm]. This is the concave conjugate of the convex, lower
 semicontinuous function D\*, so Fenchel–Moreau gives 3. ∎
 
@@ -134,7 +144,7 @@ P(θ|h) ∝ Π_j π(θ_j) Π_{t: j_t = j} P_{e_t}(Y_t|θ_j). ∎
 
 **Theorem 1.** In the local model:
 
-(a) **Converse, every n [proved].** Every strategy with E[N] ≤ kn has E d_n(θ, a) ≥ D\*(k).
+(a) **Converse, every n [proved+Lean, Lagrangian form].** Every strategy with E[N] ≤ kn has E d_n(θ, a) ≥ D\*(k).
 
 (b) **Achievability [proved].** For every D > D\*(k) there are strategies with hard budget kn
 and P(d_n ≤ D) → 1, hence also E d_n → ≤ D.
@@ -142,11 +152,22 @@ and P(d_n ≤ D) → 1, hence also E d_n → ≤ D.
 (c) **Strong converse under a hard budget [proved].** If N ≤ kn almost surely and D < D\*(k),
 then P(d_n ≤ D) ≤ 2 exp(−c n) for some c = c(D, k, d_max) > 0.
 
-(d) **Under an expected budget, (c) fails [proved].** There is a strategy with E N = kn and
+(d) **Under an expected budget, (c) fails [proved+Lean].** There is a strategy with E N = kn and
 lim inf P(d_n ≤ D) > 0 for some D < D\*(k).
 
 So the operational distortion–budget function is D\*(k) under both criteria. The equivalent
 resolution rate is ρ_unc(k) = R_π(D\*(k)).
+
+**Lagrangian form of (a) [proved+Lean].** For every n, every finite local strategy σ and every
+λ ≥ 0: E Σ_j d(θ_j, a_j) + λ E N ≥ n W_λ(π) (`MTI.Coding.lagrangian_converse`, finite Θ, finite
+menu, finite-horizon trees, product prior; the proof in Lean is the simulation argument below,
+via `sim_dist`, `sim_cost`, `sum_resample`). With N ≤ kn or E N ≤ kn this gives
+E d_n ≥ W_λ(π) − λk, and the supremum over λ is D\*(k) by Lemma 0.3 (Fenchel–Moreau, proved on
+paper, not in Lean). The convexity route is `converse_convexity` (Jensen). *Honest note:* this
+weak-duality bound, valid for every n, is the standard Lagrangian-relaxation bound for weakly
+coupled DPs (Hawkins 2003; Adelman–Mersereau 2008); what the simulation adds is that each
+component's marginal behaviour is *itself* a single-component strategy, which is what the
+information-theoretic results of §3 need.
 
 *Proof of (a): simulation and convexity.* Fix σ and a component j. Build a single-component
 strategy τ_j acting on θ_j ~ π:
@@ -162,7 +183,8 @@ of τ_j. τ_j uses N_j real experiments, with E N_j =: k_j, so E d(θ_j, a_j) �
 Σ_j N_j = N, we have Σ_j k_j ≤ kn. Convexity and monotonicity of D\* then give
 E d_n ≥ (1/n) Σ_j D\*(k_j) ≥ D\*((1/n) Σ k_j) ≥ D\*(k). ∎
 
-*Proof of (b).* Let D > D\*(k). Pick ε > 0 with D\*(k − ε) < D − 3ε. Continuity of D\*
+*Proof of (b).* For k = 0 the blind action and Hoeffding suffice. Let k > 0, D > D\*(k), and
+read the hard budget as ⌊kn⌋. Pick ε ∈ (0, k) with D\*(k − ε) < D − 3ε. Continuity of D\*
 allows this.
 
 1. Choose a single-component strategy τ with E N ≤ k − ε and E d ≤ D\*(k − ε) + ε.
@@ -200,22 +222,33 @@ gives P(d_n ≤ D) → 1, exponentially fast. ∎
    P(d_n ≤ D | h) ≤ exp(−2n(m(h) − D)²/d_max²), where m(h) = (1/n) Σ_j b(p_j(N)).
 7. Take ε = (D\*(k) − D)/4 and combine 5 and 6. ∎
 
-*Proof of (d).* Take a fair cell with a noiseless shot and Hamming distortion. Then
+*Proof of (d) [proved+Lean].* Take a fair cell with a noiseless shot and Hamming distortion. Then
 D\*(k) = (1−k)/2 on [0,1]. With probability ½ (a coin drawn first), shoot every cell, using
-budget n; otherwise shoot none. E N = n/2, so k = ½ and D\*(½) = ¼. But P(d_n = 0) = ½,
-so P(d_n ≤ D) ≥ ½ for every D ≥ 0. ∎
+budget n; otherwise shoot none. E N = n/2, so k = ½ and D\*(½) = ¼. But P(d_n = 0) ≥ ½,
+so P(d_n ≤ D) ≥ ½ for every D ≥ 0. ∎ (`expected_budget_counterexample`: E N = n/2,
+P(all correct) ≥ ½, and every mixture of local strategies with E N ≤ n/2 has E Σ_j d_j ≥ n/4,
+via `lagrangian_converse` + `noiseless_cell_lagrangian`.)
+
+*Coding analogue.* Polyanskiy–Poor–Verdú (2011, "Feedback in the non-asymptotic regime") show
+that variable-length feedback codes under an *average* length constraint have ε-capacity
+C/(1−ε): the strong converse fails for the same reason (a coin can concentrate effort on a
+fraction of runs). Our scheme "with probability 1−ε run the budget-k/(1−ε) strategy, otherwise
+stop" gives P(d_n ≤ D\*(k/(1−ε)) + δ) → 1 − ε under E N ≤ kn. **[conjecture C5]** This is
+optimal: the ε-excess-distortion function under an expected budget is D\*(k/(1−ε)).
 
 **Corollary 1.1 (gain form) [proved].** For additive gains S(θ,a) ∈ [0,1], the best average
 success is V\*(k) = sup{E S(θ,a): E N ≤ k}, with the same converse, achievability and strong
 converse. (Take d = 1 − S.)
 
-**Corollary 1.2 (separation across components; budget pooling) [proved].** Asymptotically
-optimal strategies run *independent* single-component sequential tests, each with *expected*
-budget k. Cross-component adaptivity ("look where you are most uncertain") is useful only for
-pooling the budget.
+**Corollary 1.2 (separation across components; budget pooling) [proved].** There exist
+asymptotically optimal strategies that run *independent* single-component sequential tests,
+each with *expected* budget k (proof of (b)); cross-component adaptivity is needed only to keep
+the pooled budget (it is not claimed that every optimal strategy has this form).
 
 The value of pooling is δ_k − D\*(k) ≥ 0 at integer k, where δ_k is the best value with a
-hard per-component budget. For BSC(0.2) cells at k = 2: δ_2 = 0.200 vs D\*(2) = 0.127.
+hard per-component budget. It splits as [δ_k − conv δ(k)] (unequal but pre-allocated budgets,
+= the non-adaptive D_na(k)) + [conv δ(k) − D\*(k)] (adaptive allocation). For BSC(0.2) cells at
+k = 2: δ_2 = 0.200, conv δ(2) = 0.152, D\*(2) = 0.127 [E7-C].
 
 [numerical, E2] Exact joint DP over all adaptive strategies with hard budget 2n gives
 V_n/n = 0.200, 0.152, 0.146, 0.141, 0.138, 0.136 for n = 1…6. This decreases toward
@@ -226,15 +259,16 @@ Battleship cell (shot + sonar) at k = 1, n ≤ 4.
 distortion 0.1286 at n = 10⁴, with sd 0.0031. P(d_n ≤ 0.135) = 0.49, 0.67, 0.98 and
 P(d_n ≤ 0.12) = 0.39, 0.18, 0.00 for n = 10², 10³, 10⁴.
 
-**Remark (what is and isn't new).** The decomposition is the asymptotic tightness of the
-Lagrangian relaxation of a *weakly coupled* stochastic dynamic program with i.i.d.
-subproblems. That fact is known in operations research: Whittle 1988; Hawkins 2003; Adelman &
-Mersereau 2008; Brown & Smith 2020; Gast–Gaujal–Yan 2022, "LP-update" policies. The
-information-theoretic content is different:
-* the converse is exact at every n (the simulation argument needs no LP);
-* the strong converse has an explicit exponent;
-* the hard/expected budget dichotomy (c)/(d);
-* above all, the comparison with the encoder (§3–§4).
+**Remark (what is and isn't new; revised after the literature audit).** Theorem 1 is the
+Lagrangian relaxation of a *weakly coupled* stochastic DP with i.i.d. subproblems and a single
+*total* budget: the every-n lower bound is weak duality and achievability is asymptotic
+tightness of the relaxation (Whittle 1988; Hawkins 2003; Adelman–Mersereau 2008; Brown–Smith
+2020; Gast–Gaujal–Yan 2022). Decomposition of many-alternative Bayesian sampling problems into
+independent optimal-stopping problems also appears in Xie–Frazier (Oper. Res. 2013) and, for
+coordinate-wise sequential testing, in Malloy–Nowak (2011, 2014). We do **not** claim the
+decomposition or the every-n converse as new. What remains ours: the strong converse with an
+explicit exponent via the Lagrangian supermartingale, the hard/expected dichotomy (the
+coding analogue is PPV 2011), and above all the comparison with the encoder (§3–§4).
 
 ---------------------------------------------------------------------------------------------
 
@@ -278,10 +312,13 @@ Let 0 < kC ≤ R_π(D_min), i.e. the budget is not more than an encoder needs fo
 fidelity. Then **D\*(k) = D_π(kC) iff there are strategies τ_m with E N → k, E N ≤ k and all
 three slacks → 0.**
 
-The price of indifference, in bits per component, is
-Π(k) := kC − R_π(D\*(k)) = inf over optimal-sequence strategies of the total slack. Its
-budget form is the ratio k_unc(D)/k_coop(D), where k_unc = (D\*)^{−1}(D) and
-k_coop = R_π(D)/C.
+The price of indifference, in bits per component, is Π(k) := kC − R_π(D\*(k)). Where D\* is
+strictly decreasing at k, every optimal sequence has E N → k and Π(k) is the limit of its total
+slack; on a flat part of D\* (e.g. beyond the erasure lossless point) optimal sequences may use
+less budget and the slack limit is then smaller than Π(k) (review fix: the original "Π = inf of
+slack" was false there). Budget form: k_unc(D)/k_coop(D), with k_unc = (D\*)^{−1}(D) and
+k_coop = R_π(D)/C. The identity itself is `price_split`, and "no price iff all slacks vanish"
+is `zero_price_iff` (Lean; trivial algebra).
 
 *Proof.* The identity is the telescoping of the chain in Theorem 2. Each term is nonnegative:
 the first by ι_t ≤ C, the second by data processing, the third by the definition of R_π.
@@ -320,23 +357,59 @@ But D_π(kC) < D_max for kC > 0, a contradiction. ∎
 * At k = 0.5 these are 0.085 vs 0.023. The lossless budget ratio is 1/h(q) = 1.52.
 * The whole price is drift: 1 − h(0.17) = 0.342 bits at k = 1 [E4].
 
-**Proposition 3.2 (the GRV point is isolated) [proved].** Take a uniform binary θ, a single
-BSC(p) experiment with 0 < p < ½, and Hamming distortion. Then D\*(1) = p = D_π(C), and
-D\*(k) > D_π(kC) for every k ∈ (0, ∞) \ {1} with D_π(kC) > 0. (For k ≥ 1/C, D_π(kC) = 0
-while D\*(k) > 0 by Prop. 4.)
+**Proposition 3.2' (GRV points are isolated; general form) [proved].** Let C := max_e C(P_e)
+and suppose
+* (G1) *one-shot match:* D_1 := the best distortion with exactly one experiment equals D_π(C),
+  and 0 < C < R_π(D_min);
+* (G2) *one-step drift:* γ₂ := C − max{ I(p₁; P_e) : e ∈ E, p₁ a posterior reachable after one
+  observation from π } > 0 (a finite maximum);
+* (G3) R_π is strictly convex on [D_1, D_max].
 
-*Proof.* Uniform π is capacity-achieving, so there is no first-step drift. After one
-observation the posterior is (1−p, p), and
-γ₂ := C − I((1−p,p); BSC(p)) > 0. So Δ_drift ≥ γ₂ P(N ≥ 2), and equality would need
-P(N ≥ 2) → 0. Restrict to N ∈ {0,1} with q := P(N = 1) ≤ min(k,1) + o(1).
-* **k > 1:** D ≥ (1−q)/2 + qp ≥ p > D_π(kC).
-* **k < 1:** the optimal action yields θ → a = BSC(D_q) with D_q = qp + (1−q)/2.
-  * This channel is the R–D test channel for (uniform, Hamming), so Δ_mismatch = 0.
-  * However I(θ;H) = q(1 − h(p)) while I(θ;a) = 1 − h(D_q). Strict concavity of h gives
-    Δ_garble = q(1−h(p)) − 1 + h(D_q) > 0 for q ∈ (0,1).
-  * q → 0 forces D → ½, and q → 1 needs k ≥ 1.
+Then D\*(1) = D_π(C), and D\*(k) > D_π(kC) for every k ∈ (0, k_max] \ {1}, where
+k_max := R_π(D_min)/C > 1. If moreover D\*(k) > D_min for all k (e.g. full-support channels,
+Prop. 4(a)), the strict gap holds for every k ∈ (0, ∞) \ {1}, since D_π(kC) = D_min for k ≥ k_max.
 
-So no sequence has all slacks → 0. ∎
+*Proof.* D\*(1) ≤ D_1 = D_π(C) ≤ D\*(1) by (G1) and Theorem 2. Suppose D\*(k) = D_π(kC) for
+some k ∈ (0, k_max] \ {1}, and let τ_m be an optimal sequence (E N ≤ k, D_m → D_π(kC)).
+1. *Drift forces N ≤ 1.* Every second experiment is run from a one-step posterior, so
+   Δ_drift ≥ γ₂ P(N ≥ 2). Since 0 < kC ≤ R_π(D_min), Theorem 3 (⇒) gives Δ_drift → 0, hence
+   P_m(N ≥ 2) → 0.
+2. *Truncate.* Stop τ_m after its first observation. Distortion changes by at most
+   d_max·P_m(N ≥ 2) → 0 and the budget does not increase. The truncated strategy decides to
+   look (probability q_m = P_m(N ≥ 1) ≤ min(k, 1)) with its private coin, before observing, so
+   its distortion is ≥ (1−q_m)D_max + q_m D_1.
+3. *k > 1:* (1−q)D_max + qD_1 ≥ D_1 = D_π(C) > D_π(kC) for every q ≤ 1 (D_π is strictly
+   decreasing on [0, R_π(D_min)]): contradiction with D_m → D_π(kC).
+4. *k < 1:* lim D_m ≥ (1−k)D_max + kD_1 =: D^{01}_k. By (G3) the convex function
+   k ↦ R_π(D^{01}_k) equals 0 at k = 0 and C at k = 1 and lies strictly below the chord:
+   R_π(D^{01}_k) < kC, i.e. D^{01}_k > D_π(kC). Contradiction. ∎
+
+(Review fix: the original proof "restricted to N ∈ {0,1}" without justification; step 2 is the
+justification, and steps 3–4 replace the slack bookkeeping by a direct distortion bound.)
+
+**Proposition 3.2 (binary GRV point) [proved; strictness in Lean].** Uniform bit, single BSC(p),
+0 < p < ½, Hamming: D\*(1) = p = D_π(C) and D\*(k) > D_π(kC) for every k ∈ (0,∞) \ {1}.
+*Proof.* (G1): one look gives p = h⁻¹(1 − C). (G2): after one look the posterior is (1−p, p)
+and I((1−p,p); BSC(p)) < 1 − h(p) since uniform is the unique capacity-achieving input.
+(G3): R(D) = 1 − h(D), strictly convex; the needed inequality
+log 2 − h((1−k)/2 + kp) < k(log 2 − h(p)) is `grv_garbling_strict` (Lean, nats). The BSC has
+full support, so D\* > 0 = D_min (Prop. 4(a)) and the gap holds for all k ≠ 1. ∎
+(For k ≤ 1 the exact value D\*(k) = ½ − (½−p)k is Prop. 5(i), also in Lean.)
+
+**Proposition 3.2'' (M-ary GRV point) [proved; strictness in Lean].** Uniform π on M ≥ 2 symbols,
+one M-ary symmetric channel with crossover q ∈ (0, 1 − 1/M) (correct w.p. 1−q, otherwise
+uniform on the other M−1 symbols), Hamming. Then D\*(1) = q = D_π(C) and
+D\*(k) > D_π(kC) for all k ∈ (0,∞) \ {1}.
+*Proof.* With H_M(D) := h(D) + D log(M−1), R(D) = log M − H_M(D) on [0, 1−1/M] and
+C = log M − H_M(q) = R(q): (G1) holds with the MAP rule after one look (D_1 = q).
+(G2): the channel matrix has eigenvalues 1 and 1 − q − q/(M−1) ≠ 0, so p ↦ pP is injective,
+H(pP) is strictly concave in p, the capacity-achieving input is unique (uniform), and the
+one-step posterior (1−q, q/(M−1), …) is not uniform; hence γ₂ > 0. (G3): H_M is strictly
+concave (`Real.strictConcaveOn_qaryEntropy`); `qary_grv_garbling_strict` and
+`qaryEntropy_max` (H_M(1−1/M) = log M) give the inequality of step 4 in Lean. Full support
+(q > 0) gives D\* > 0 = D_min, so the gap holds for all k ≠ 1. ∎
+[E7-D: γ₂ = 0.71, 0.32, 0.12 bits for M = 3, q = 0.1, 0.2, 0.3; max_k (R(D^{01}_k) − kC) < 0;
+DP gives D\*(1) = q and strict gaps at k = 0.5, 1.5, 2.]
 
 [numerical, E1] D\*(k) vs D_π(kC):
 
@@ -352,23 +425,34 @@ At the vertices of D\*, essentially all of the price is drift; garbling is ≤ 0
 
 The same pattern holds for a uniform ternary cell with a ternary symmetric channel (0.8 on the
 diagonal) and Hamming distortion: equality at k = 1 (D = 0.2), then a growing drift of
-0.39–1.11 bits for k ∈ [2.5, 3.9], with garbling ≤ 0.04 bits [E4]. The proof of Prop. 3.2
-carries over to symmetric M-ary channels (posterior drift after the first observation;
-garbling for N ∈ {0,1} mixtures by strict concavity of H). **[proved, sketch]**
+0.39–1.11 bits for k ∈ [2.5, 3.9], with garbling ≤ 0.04 bits [E4]. This is Prop. 3.2''
+(now fully proved).
 
-**Proposition 3.3 (erasure experiments: ARQ is lossless-optimal, lossy-suboptimal) [proved].**
+**Proposition 3.3 (erasure experiments: ARQ is lossless-optimal, lossy-suboptimal) [proved+Lean
+for the formula and ARQ tightness].**
 Take π uniform on M symbols, one experiment that reveals θ with probability 1−ε and otherwise
 erases, and Hamming distortion.
 * D\*(k) = (1 − 1/M)(1 − k(1−ε)) on [0, 1/(1−ε)].
 * D\*(k) = D_π(kC) only at k = 0 and at the lossless point k = 1/(1−ε) (repeat until
   revealed, which is the classical fact that feedback/ARQ achieves BEC capacity).
-* For 0 < k < 1/(1−ε) the gap is strict and **all of it is garbling.**
+* For 0 < k < 1/(1−ε) the gap is strict. Every optimal strategy has zero drift, and the optimal
+  strategy that guesses uniformly at random when nothing was revealed has zero mismatch too, so
+  for it **all of the slack is garbling**. (Review fix: an optimal strategy with a fixed default
+  guess has the same distortion but a non-symmetric θ → a channel, hence positive mismatch;
+  the original "all of it is garbling" holds only for the symmetrised optimal strategy.)
 
-*Proof.* Every posterior visited is either π (after an erasure), which is capacity-achieving,
-or a point mass, after which further experiments give I = 0 and an optimal strategy stops. So
-there is no drift on optimal strategies. Each experiment taken from π reveals θ with
-probability 1−ε. Distortion is (1−1/M) P(never revealed) and E N ≥ P(revealed)/(1−ε), which
-gives the linear formula, attained by "repeat until revealed, up to a random cap".
+*Proof.* *Formula.* Let r = P(revealed). Distortion ≥ (1−1/M)(1 − r), since an unrevealed
+posterior is π. By Wald's identity applied to the experiments taken while unrevealed (each
+reveals with probability 1−ε independently of the past), r = (1−ε)E[N_unrev] ≤ (1−ε)E N. Hence
+D ≥ (1−1/M)(1 − (1−ε)E N) (`erasure_converse`, by induction over finite strategy trees with
+private-coin nodes). "Repeat until revealed, at most L times" has (1−ε)E N = 1 − ε^L and
+D = (1−1/M)ε^L, i.e. it lies **on** the line for every L (`erasure_repeat_cost`,
+`erasure_repeat_dist`, `erasure_repeat_tight`); mixing with "do nothing" fills in the rest, and
+L → ∞ reaches the lossless point k = 1/(1−ε). *Strictness.* R(D) = log M − H_M(D) is strictly
+convex, so k ↦ R(D\*(k)) (convex, = 0 at k = 0 and = kC at k = 1/(1−ε)) is strictly below kC
+in between. *Drift.* For k < 1/(1−ε), D\* is strictly decreasing, so an optimal strategy cannot
+waste experiments after revelation (dropping them would give the same distortion with less
+budget); every experiment is then run from π, which is capacity-achieving: drift = 0.
 
 The induced channel θ → a is symmetric: correct with probability r + (1−r)/M, otherwise
 uniform on the rest. That is the R–D test channel for (uniform, Hamming), so Δ_mismatch = 0.
@@ -403,8 +487,13 @@ posteriors that remain capacity-achieving along every continued path.
 
 (b) For exact identification of θ^n under any hard budget kn, P(â = θ^n) ≤ (1 − (π_min/|Θ|) η^{2k})^{n/2} → 0.
 
-By contrast, with an encoder, P(correct) → 1 iff H(π) < kC [known; strong converse
-Wolfowitz]. So the indifferent world has **reliable identification rate 0** at every finite
+(b') **[proved, new in review]** The same holds under an *expected* budget E N ≤ kn:
+P(â = θ^n) ≤ E exp(−c Σ_j η^{N_j}) ≤ E exp(−c n η^{N/n}) ≤ δ + exp(−c n η^{k/δ}) for every
+δ ∈ (0,1) (Jensen for the convex map x ↦ η^x, then Markov N ≤ kn/δ), with c = π_min/|Θ|;
+let n → ∞ then δ → 0. So unlike Thm 1(d), a coin cannot rescue exact identification.
+
+By contrast, with an encoder, P(correct) → 1 if H(π) < kC and only if H(π) ≤ kC [known; strong
+converse Wolfowitz]. So the indifferent world has **reliable identification rate 0** at every finite
 budget, while the cooperative world has rate kC.
 
 *Proof.*
@@ -417,14 +506,50 @@ map N ↦ η^N.
 Σ_j N_j ≤ kn, at least n/2 components have N_j ≤ 2k, and for those
 e_j(h) ≥ (π_min/|Θ|) η^{2k}. ∎
 
-**Exponent of D\*(k).** For a binary uniform cell with a BSC(p):
+**Theorem 4.1 (exponent of D\*(k)) [proved; replaces the sketch and most of conjecture C1].**
+Single component, Hamming identification, all KL divergences finite and positive.
 
-* Adaptive: −(1/k) ln D\*(k) → D(p‖1−p) = (1−2p) ln((1−p)/p).
-* Non-adaptive: −(1/k) ln D_na(k) → C_Ch = −ln(2√(p(1−p))), the Chernoff information.
+(a) *Binary Θ, one experiment (P_0, P_1), prior π [proved].* With D_0 = D(P_0‖P_1),
+D_1 = D(P_1‖P_0) and E\* := (π_0/D_0 + π_1/D_1)^{−1},
+−(1/k) ln D\*(k) → E\*. For a uniform bit and BSC(p): E\* = D(p‖1−p) = (1−2p) ln((1−p)/p).
 
-Status: **[proved, sketch]**. Achievability is by SPRT (Wald). The converse uses Wald's
-identity E_θ[N] D ≥ d(1−α_θ ‖ α_θ') together with E N ≤ k. Both directions are classical
-(Wald 1945; Chernoff 1959).
+(b) *Converse for M-ary Θ and finite menus [proved].* With
+D_θ\* := max_{λ∈Δ(E)} min_{θ'≠θ} Σ_e λ_e D(P_e(·|θ)‖P_e(·|θ')),
+limsup −(1/k) ln D\*(k) ≤ (Σ_θ π_θ / D_θ\*)^{−1}.
+
+(c) *Achievability for M-ary menus [known ingredient].* Under Chernoff's (1959) positivity
+assumption (or Naghshvar–Javidi 2013's weaker one), Chernoff's procedure stopped when the
+posterior error is ≤ δ has error ≤ δ and E_θ N ≤ ln(1/δ)/D_θ\* (1 + o(1)); averaging over θ
+gives liminf −(1/k) ln D\*(k) ≥ (Σ_θ π_θ/D_θ\*)^{−1}. So C1 holds whenever (c) applies.
+
+*Proof of the converse (a, b).* Fix a strategy with E N ≤ k and Bayes error D. Let
+x_θ := E_θ N and α_θ := P_θ(a ≠ θ) ≤ D/π_θ. For θ' ≠ θ, data processing for the transcript law
+and Wald's identity for the log-likelihood ratio (the strategy's choice, stopping and coin
+factors cancel; E N < ∞) give
+d(P_θ(a=θ) ‖ P_θ'(a=θ)) ≤ D(P_θ^H‖P_θ'^H) = E_θ Σ_{t≤N} D(P_{e_t}(·|θ)‖P_{e_t}(·|θ')).
+Choose θ' minimising the right side; with λ_e := E_θ N_e / x_θ it is ≤ x_θ D_θ\*. Using
+d(u‖v) ≥ u ln(1/v) − ln 2 and P_θ(a=θ) = 1 − α_θ:
+P_θ'(a = θ) ≥ exp(−(x_θ D_θ\* + ln 2)/(1 − α_θ)), and D ≥ π_θ' P_θ'(a=θ). Hence for every θ,
+−ln D ≤ ln(1/π_min) + (x_θ D_θ\* + ln 2)/(1 − D/π_min). Since Σ_θ π_θ x_θ ≤ k, some θ has
+x_θ D_θ\* ≤ k (Σ_θ π_θ/D_θ\*)^{−1} (otherwise Σ π_θ x_θ > k). Along optimal strategies D → 0
+(by (a)/(c), or trivially if not), which gives (b), and (a)'s upper half with D_θ\* = D_θ.
+
+*Proof of achievability in (a).* SPRT on Λ_t = Σ_{s≤t} ln(P_0(y_s)/P_1(y_s)) with thresholds
+±B (decide 0 at Λ ≥ B, 1 at Λ ≤ −B). Change of measure gives P_1(decide 0) ≤ e^{−B} and
+P_0(decide 1) ≤ e^{−B}. With c := max_y |ln(P_0(y)/P_1(y))|, Wald's identity gives
+E_0 N = E_0 Λ_N / D_0 ≤ (B + c)/D_0 and E_1 N ≤ (B + c)/D_1, so E N ≤ (B + c)/E\*. Take
+B = E\* k − c: E N ≤ k and D ≤ e^{c} e^{−E\* k}. ∎
+
+*Non-adaptive exponent (BSC) [proved].* D_na is the lower hull of δ_m (MAP error with m looks),
+and δ_m = e^{−m C_Ch + o(m)} with C_Ch = −ln(2√(p(1−p))) (Chernoff 1952). A mixture with mean m̄
+has Σ w_m δ_m ≥ c_ε Σ w_m e^{−m(C_Ch+ε)} ≥ c_ε e^{−m̄(C_Ch+ε)} (Jensen), so the hull has the same
+exponent C_Ch.
+
+*Honest note.* (a)–(c) are the expected-budget dual of Chernoff's (1959) first-order Bayes risk
+c ln(1/c) Σ_θ π_θ/D_θ\* for sampling cost c (Kiefer–Sacks 1963 for many actions): by Lemma 0.3,
+W_λ ≈ A λ ln(1/λ) with A = Σ π_θ/D_θ\* translates into exponent 1/A [E7-H: E N_λ/ln(1/λ) ≈ 1.10
+vs A = 1.11 for the E6 instance]. We use, not improve, this classical theory; the expected
+budget averages the *per-hypothesis* rates harmonically, which the hard budget cannot do.
 
 [numerical, E1] Slopes of −ln D\*(k):
 
@@ -433,12 +558,8 @@ identity E_θ[N] D ≥ d(1−α_θ ‖ α_θ') together with E N ≤ k. Both dir
 | 0.2 | k ∈ [10, 20] | 0.8295 | 0.8318 | 0.2279 | 0.2231 |
 | 0.1 | k ∈ [6, 12] | 1.751 | 1.758 | 0.507 | 0.511 |
 
-**[conjecture C1]** For general binary experiments with prior π, the exponent is
-(Σ_θ π(θ)/D_θ)^{−1}, with D_0 = D(P_0‖P_1) and D_1 = D(P_1‖P_0). For M-ary components and
-menus, D_θ is replaced by Chernoff's/Naghshvar–Javidi's
-D_θ = max_{λ∈Δ(E)} min_{θ'≠θ} Σ_e λ_e D(P_e(·|θ)‖P_e(·|θ')).
-Rationale: the asymptotically optimal tests have E_θ N ≈ ln(1/δ)/D_θ, and the expected budget
-averages over θ.
+**Former conjecture C1** — now Theorem 4.1 (binary single experiment: proved; general: converse
+proved, achievability = Chernoff/Naghshvar–Javidi under their assumptions).
 
 [E6] Asymmetric binary case: P_0 = (0.9, 0.1), P_1 = (0.3, 0.7), π uniform.
 * The finite-k slope of −ln D\*(k) on k ∈ [6, 12] is 0.880.
@@ -446,16 +567,38 @@ averages over θ.
 * The non-adaptive slope is 0.256, against a Chernoff information of 0.244.
 * Larger windows are corrupted by the depth cap (L = 44) and by numerical tolerance.
 
-The evidence is consistent with C1 but does not decide it.
+The slope 0.880 at k ≤ 12 vs the limit 0.898 is the expected O(1/k) finite-budget correction
+(the converse has an additive O(1) term); Theorem 4.1(a) settles the limit.
 
 ---------------------------------------------------------------------------------------------
 
 ## 5. Proposition 5: adaptivity
 
-**Proposition 5 [proved for the examples; general statement trivial].**
-D\*(k) ≤ D_na(k), and the inequality can be strict at first order: the curve itself changes,
-not only exponents. For BSC(p) cells, D\*(k) = D_na(k) for k ≤ 1, and D\*(k) < D_na(k) for
-every k > 1 [E1]. Examples:
+**Proposition 5 (BSC cells) [proved; (i) proved+Lean].** Uniform bit, BSC(p), 0 < p < ½,
+Hamming. D\*(k) ≤ D_na(k) trivially, and:
+
+(i) D\*(k) = D_na(k) = ½ − (½ − p)k for k ∈ [0, 1]: adaptivity is useless below one look.
+*Proof.* Let s = #(y = 1) − #(y = 0) be the count difference, a sufficient statistic. The
+potential U(s) := ½ − λ|s|, λ := ½ − p, satisfies U(s) ≤ E U(s') + λ for one more look (since
+|s ± 1| ≤ |s| + 1), so U(s_t) + λt is a submartingale, and U(s) ≤ b(s) := p^{|s|}/(p^{|s|} +
+(1−p)^{|s|}), the stopping risk, on the integer lattice (b is the logistic of a linear function
+of |s|, convex in |s| ≥ 0, and U is its chord through |s| = 0, 1; in Lean via the one-step bound
+b(m) − b(m+1) ≤ λ). Optional stopping: E d + λ E N ≥ E b(s_N) + λ E N ≥ U(0) = ½, i.e.
+D\*(k) ≥ ½ − λk; one look with probability k attains it. (`bsc_potential`,
+`bsc_chord_lower_bound`: for every finite strategy tree with private coins,
+E d + (½−p)E N ≥ ½.) Note U > b off the lattice, so the lattice (uniform prior) matters. ∎
+
+(ii) D\*(k) < D_na(k) for **every** k > 1 (review: previously numerical only).
+*Proof.* D\* is convex, nonincreasing, positive (Prop. 4(a)) and → 0 (Thm 4.1), hence strictly
+decreasing. D_na(k) is attained by a mixture of at most two fixed sample sizes m. If the mixture
+uses only m ≤ 1, its budget is ≤ 1 < k, so D\*(k) < D\*(1) ≤ D_na(k). Otherwise replace each
+m-run with m ≥ 2 by a cheaper run with the same error: for even m, δ_m = δ_{m−1} (the extra look
+only breaks ties), so use m − 1 looks; for odd m ≥ 3, use *curtailed* majority (stop once one
+value has (m+1)/2 votes), same decision, E N < m [E7-B: E N = 2.32, 3.63, 4.93, 6.20 for
+m = 3, 5, 7, 9 at p = 0.2]. The new mixture has the same error D_na(k) with budget k' < k, so
+D\*(k) < D\*(k') ≤ D_na(k). ∎ [E7-B: min gap on k ∈ (1, 8] is 1.2e−3 at p = 0.2.]
+
+Examples:
 
 | p | k | D\*(k) | D_na(k) |
 |---|---|---|---|
@@ -523,11 +666,15 @@ formula; whether it single-letterizes is open.
 
 Let C_∞(P) = R(P) = log Λ(P) (P1; Sibson order ∞) and C_1(P) = Shannon capacity.
 
-**Proposition 7 [proved].** In the local model with n components and budget kn:
+**Proposition 7 [proved; (a) corrected in review].** In the local model with n components and budget kn:
 
 (a) **One-shot (P1 T1 + T3).** For every goal S_n on Θ^n × A_n,
-s ≤ 2^{kn·max_e C_∞(P_e)} s_0. The ceiling is attained by the best goal (identification under
-a uniform prior), so R measures the largest control at *any* success level.
+s ≤ 2^{kn·max_e C_∞(P_e)} s_0. For k ≤ 1 (kn integer) the ceiling is attained: run the best
+experiment once on kn components and identify them under a uniform prior. **Review fix:** for
+k > 1 the ceiling is in general *not* attained by any local strategy, because repeated looks at
+one component are a repetition channel: Λ(P^{(k)}) < Λ(P)^k [E7-G: noiseless bit Λ(P^{(k)}) = 2
+for all k vs 2^k; BSC(0.2): 1.6, 1.6, 1.79, 1.79 vs 1.6^k]. The sharp uncooperative one-shot
+constant for adaptive local strategies is open (for non-adaptive repetition it is (c)).
 
 (b) **Reliability.** Success → 1 for identification up to D requires D ≥ D\*(k)
 (Theorem 1c). Since D\*(k) ≥ D_π(kC_1), it also requires R_π(D) ≤ kC_1 ≤ k C_∞. **The
@@ -541,8 +688,10 @@ success exactly (Λ(P_e^{(k)})/M)^n. Here P_e^{(k)}(y^k|θ) = Π_i P_e(y_i|θ) i
 * By P1 T1 with Prop. tight-any and multiplicativity of Λ over independent components,
   this success is exact.
 * Λ(P^{(k)}) ≤ min(Λ(P)^k, M).
-* An encoder may use the product channel instead, for which Λ is exactly Λ(P)^k.
-So the one-shot price of indifference is Λ(P)^k / Λ(P^{(k)}).
+* An encoder may use the product channel instead, for which Λ is exactly Λ(P)^k, and M
+  messages give success min(Λ(P)^k, M)/M.
+So the one-shot price of indifference is min(Λ(P)^k, M) / Λ(P^{(k)}) (review fix: the cap M
+was missing).
 
 *Proof of (c).* Components are independent and the channel is a product, so Λ factorizes
 over components: Λ(⊗_j Q_j) = Π_j Λ(Q_j) for product inputs. Under a uniform prior the ML
@@ -559,7 +708,8 @@ rule attains s\* = Λ s_0 (P1 Prop. tight-any). Λ(P^{(k)}) ≤ Λ(P)^k by the c
 
 Here the two regimes are as far apart as possible, and the slogan "R governs one-shot control,
 I governs rates" is literal. Arimoto's correct-decoding exponent (1973) interpolates between
-them: its slope-1 asymptote is log Λ. **[to check]** The uncooperative analogue of Arimoto's
+them: for large rates the correct-decoding exponent is R − log Λ (Arimoto's E_0(ρ) → −log Λ as
+ρ → −1, and Λ^n/M is the one-shot success ceiling) [checked in review]. The uncooperative analogue of Arimoto's
 exponent, the success exponent of the product goal "identify all n" under local adaptive
 strategies above the threshold, is open.
 
@@ -583,23 +733,39 @@ fraction of budget spent on scored probes. This is the PLAN's experiment.
 * In the cooperative problem the channel code does not depend on the source or the goal.
 * In the indifferent world the optimal exploration policy depends on d.
 * For log-loss, d(θ, q) = −log q(θ), the Bayes risk is H(θ | H_N) = H(π) − I(θ; H_N). So
-  **infomax is exactly optimal for log-loss**: maximizing expected information gain is
-  "learning the world".
-* For other goals infomax can be strictly suboptimal.
+  **(non-greedy) infomax is exactly optimal for log-loss**: maximizing the expected total
+  information gain under the budget is "learning the world". Greedy infomax is a heuristic for
+  it (Golovin–Krause bound its loss when adaptive submodularity holds).
+* For other goals infomax can be strictly suboptimal. (Review fix: the summary's "optimal
+  *exactly* for log-loss / iff" was an overclaim; infomax can also be optimal for other goals,
+  e.g. identification in symmetric cases.)
+* *Prior art.* That the best experiment depends on the decision problem unless one experiment
+  Blackwell-dominates the other is Blackwell's theorem (1951, 1953); DeGroot (1962) makes each
+  decision problem induce its own uncertainty function and information measure, with Shannon
+  entropy the log-loss case (see also Howard 1966 on value of information). Prop. 8(iii) is
+  therefore a restatement in the agent setting; the new content is the contrast with
+  source–channel separation and the computed Battleship losses.
 
 Example: Θ = {0,1,2,3} uniform. Experiment e₁ reveals parity (1 bit), e₂ reveals the partition
 {0},{1},{2,3} (1.5 bits), budget k = 1.
 * Goal "parity": e₁ gives D = 0; infomax picks e₂ and gets D = ¼.
 * Goal "identify": e₂ gives ¼ vs ½ for e₁.
 
-Battleship numbers [E3]. Goals: g1 sink (identify the placement), g2 hit (name a ship cell),
-g3 per-cell map. Entries are g2 failure probability at budget k:
+Battleship numbers [E3, E7-F]. Goals: g1 sink (identify the placement), g2 hit (name a ship
+cell), g3 per-cell map. Entries are g2 failure probability at budget k (final action always
+re-optimised for g2):
 
-| board | k | g2-optimal | infomax | g1-optimal exploration |
+| board | k | g2-optimal | greedy infomax | log-loss-optimal (= g1-optimal) exploration |
 |---|---|---|---|---|
 | 1×12 strip, ships 2+3 | 1.5 | 0.047 | 0.125 | 0.377 |
 | 1×12 strip, ships 2+3 | 2 | 0.000 | 0.063 | 0.336 |
 | 4×4 board, ship 3 | 2 | 0.192 | 0.340 | 0.407 |
+
+(Review fix: the old "infomax" column was *greedy* infomax. Exact log-loss-optimal exploration,
+which is what the log-loss identity concerns, gives the same numbers as g1-optimal exploration
+here (with noiseless shots and a uniform prior, both risks are increasing functions of the
+number of consistent placements; the computed frontiers coincide). So "learning the world" optimally is even worse for g2
+than the greedy heuristic.)
 
 For g3 (per-cell map) infomax is near-optimal: 0.164 vs 0.193 at k = 3 on the strip, and
 equal on the 4×4 board.
@@ -639,7 +805,8 @@ the agent can only *not look*. Noisy probes make the lossless price infinite.
 | `e3_battleship.py` | boards: D\* vs D_coop, zero-error budgets, separation (g1/g2/g3, infomax) | `results/e3.log` |
 | `e4_random_anatomy.py` | 900 strategies on 150 random instances: E d ≥ D_π(C E N) (0 violations; min slack −1.5e−4 = BA tolerance); drift/garble/mismatch decomposition | `results/e4.log` |
 | `e5_concentration.py` | exact max P(errors ≤ Dn), n ≤ 12; Monte-Carlo of achievability to n = 10⁴ | `results/e5.log` |
-| `e6_exponent.py` | conjecture C1 (asymmetric binary exponent) | `results/e6.log` |
+| `e6_exponent.py` | Thm 4.1(a) asymmetric binary exponent, finite-k slope (formerly C1) | `results/e6.log` |
+| `e7_adversarial.py` | review checks: BSC potential & chord (Prop 5(i)); curtailment & strict adaptivity gain (5(ii)); pooling split; M-ary GRV (3.2''); ARQ tightness (3.3); optimal-infomax Battleship column (8); repetition Λ (7); Chernoff duality (4.1) | `results/e7.log` |
 
 Caveats:
 * The computed D\* curves are upper bounds, since depth is capped at L.
@@ -648,82 +815,175 @@ Caveats:
 
 ---------------------------------------------------------------------------------------------
 
-## 11. Prior-art map and honest novelty
+## 11. Prior-art map and honest novelty (revised after the 28 Dec 2026 literature audit)
+
+All entries below were checked by web search (title/venue/abstract) on 28 Dec 2026.
 
 | topic | closest prior work | relation |
 |---|---|---|
-| decomposition across i.i.d. subproblems | weakly coupled DPs, Lagrangian relaxation: Whittle 1988; Hawkins 2003; Adelman–Mersereau 2008; Brown–Smith 2020; Gast–Gaujal–Yan 2022; multistage allocation over many tests: Wei 2014 (arXiv:1410.0950) | Theorem 1(b) is an instance of asymptotic tightness of the relaxation. **New:** exact-every-n converse by simulation, strong converse via the Lagrangian supermartingale, hard-vs-expected budget dichotomy, information-theoretic reading |
-| single-component problem | Bayesian sequential testing / design: Wald 1945; Chernoff 1959; Naghshvar–Javidi 2013; controlled sensing: Nitinawarat–Atia–Veeravalli 2013 | D\*(k) is their value function under an expected-budget constraint; exponents are theirs. We use it, we don't improve it |
-| cooperative benchmark | Shannon separation; feedback: Shannon 1956, Massey 1990, Burnashev 1976 | known |
-| uncoded optimality | Gastpar–Rimoldi–Vetterli 2003; Bansal–Başar 1989 (LQG over Gaussian channel) | **New:** sequential/adaptive version, the drift term, isolated equality points, three-term anatomy |
-| global questions | noisy 20 questions: Horstein 1963, Jedynak et al. 2012, Shayevitz–Feder 2011 posterior matching | universal menus ⇒ no price (known ingredients) |
-| region questions | group testing: Ungar 1960; Aldridge 2019 (adaptive, linear regime); Aldridge 2019 (non-adaptive individual optimal); Aldridge–Johnson–Scarlett survey 2019 | intermediate locality; known |
-| adaptivity | active learning: Dasgupta 2005, Castro–Nowak 2008; adaptive sensing: Arias-Castro–Candès–Davenport 2013; adaptive submodularity: Golovin–Krause 2011 | Golovin–Krause bounds greedy against the adaptive optimum *within one component* (the inner problem of D\*); it says nothing about the coding limit. P1's menu result (1−1/e) is a one-shot cousin |
-| control with rate limits | data-rate theorem: Nair–Evans 2004; Tatikonda–Mitter 2004; anytime capacity: Sahai–Mitter 2006 | these assume an encoder at the plant; our setting is the no-encoder analogue. **Open:** a data-rate theorem for an uncooperative plant observed through agent-chosen local sensors |
-| information acquisition | dynamic info acquisition: Liang–Mu–Syrgkanis 2017/2022; rational inattention: Sims 2003; side-information vending machine: Permuter–Weissman 2011; rate-distortion for "what to learn": Arumugam–Van Roy 2021 | related cost-of-information models; none has the encoder-vs-no-encoder comparison |
-| one-shot vs rate | P1 (C_∞), Sibson/Arimoto α-family; Arimoto 1973 correct-decoding exponent | Prop. 7 is a short consequence |
+| **same local model, sparse regime** | Malloy–Nowak, "On the limits of sequential testing in high dimensions" (Asilomar 2011, arXiv:1105.4540) and "Sequential testing for sparse recovery" (IEEE TIT 60, 2014, arXiv:1212.1801): *coordinate-wise* sequential sampling of n components with an average budget per component; reliable support recovery iff the average budget exceeds log s / D(P_0‖P_1); non-sequential needs log n / D(P_1‖P_0); SPRTs achieve | **The closest prior work.** Their setting is our local model with binary components, a sparsity prior varying with n and exact recovery. It contains Prop. 4(b) in spirit (budget per component must grow) and the adaptive-vs-non-adaptive gap of Prop. 5 at the level of log s vs log n. Not covered there: fixed-prior per-letter distortion, the single-letter D\*(k), and the encoder comparison |
+| adaptive coordinate-wise sensing | Haupt–Castro–Nowak, distilled sensing (IEEE TIT 2011); Castro, adaptive sensing lower bounds (Bernoulli 2014); Arias-Castro–Candès–Davenport (IEEE TIT 2013) for global linear measurements | "adaptivity matters with local measurements, little with global ones" is already visible here; our Prop. 5/6 restate it for fixed priors |
+| decomposition across i.i.d. subproblems | weakly coupled DPs: Whittle 1988; Hawkins 2003 (MIT thesis); Adelman–Mersereau (Oper. Res. 2008); Brown–Smith (Mgmt. Sci. 2020); Gast–Gaujal–Yan (Math. Oper. Res., arXiv:2106.10067); many-alternative Bayesian sampling: Xie–Frazier (Oper. Res. 2013); sequential multiple testing across streams: Song–Fellouris (arXiv:1603.02791) | Thm 1(a)(b) = weak duality + asymptotic tightness of the Lagrangian relaxation. **Not new.** The simulation proof is a second proof (useful for §3) |
+| single-component problem, exponents | Wald 1945; Chernoff 1952, 1959 (incl. the c ln(1/c) Bayes-risk asymptotics); Kiefer–Sacks 1963; Naghshvar–Javidi (Ann. Stat. 2013); Nitinawarat–Atia–Veeravalli, controlled sensing (IEEE TAC 2013); Li–Liu, ranking experiments under sequential sampling with an expected-sample budget (arXiv:2608.19897, 2026; directed-KL dominance) | D\*(k) is their value function under an expected budget. Thm 4.1 is the expected-budget dual of Chernoff's asymptotics; we give a self-contained converse. Li–Liu's KL-dominance order is the experiment-comparison counterpart of our harmonic-mean exponent |
+| strong converse vs expected budget | Polyanskiy–Poor–Verdú, "Feedback in the non-asymptotic regime" (IEEE TIT 2011): VLF codes with average length have ε-capacity C/(1−ε) | the coding analogue of Thm 1(d); motivates C5 |
+| cooperative benchmark | Shannon separation; Shannon 1956; Massey 1990; Burnashev 1976 | known |
+| uncoded optimality | Gastpar–Rimoldi–Vetterli (IEEE TIT 2003); Gastpar (IEEE TIT 2008, Gaussian sensor network); Bansal–Başar (Automatica 1989) | **New (as far as we found):** the sequential/adaptive version, the drift term, isolated equality points (Prop. 3.2'), the pure-garbling erasure case |
+| sensing without an encoder | Rachlin–Negi–Khosla, "The sensing capacity of sensor networks" (IEEE TIT 2011): non-adaptive sensors with fixed local connections, environment "encoded" by the sensor configuration | closest to our b-local open problem (C2), non-adaptive, no single-letter D\*; we cite it as the non-adaptive b-local precedent |
+| costly observation / remote estimation | Imer–Başar, estimation with a hard budget of measurements (IJSCC 2010); Lipsa–Martins (IEEE TAC 2011); Nayyar–Başar–Teneketzis–Veeravalli (IEEE TAC 2013); search theory: Stone 1975 | single process, sensor-side (encoder-like) decisions or search for one target; no encoder-vs-no-encoder comparison |
+| global questions | noisy 20 questions: Horstein 1963; Jedynak–Frazier–Sznitman (J. Appl. Prob. 2012); posterior matching: Shayevitz–Feder (IEEE TIT 2011) | universal menus ⇒ no price (known ingredients) |
+| region questions | group testing: Ungar 1960; Aldridge, "Rates of adaptive group testing in the linear regime" (ISIT 2019: > 0.9 bits/test zero-error, > 0.95 small-error, for < ½ defective); Aldridge, "Individual testing is optimal for nonadaptive group testing in the linear regime" (IEEE TIT 2019); Aldridge–Johnson–Scarlett survey 2019 | intermediate locality; known; numbers in §6(b) verified against the abstracts |
+| goal-dependence of experiments | Blackwell 1951/1953; DeGroot (Ann. Math. Stat. 1962); Howard (IEEE TSSC 1966); Golovin–Krause (JAIR 2011); Raginsky–Rakhlin (NeurIPS 2011, active-learning lower bounds) | Prop. 8(iii) is a restatement; new are the separation framing and numbers |
+| control with rate limits | Nair–Evans (SICON 2004); Tatikonda–Mitter (IEEE TAC 2004); Sahai–Mitter (IEEE TIT 2006) | encoder at the plant. **Open:** a data-rate theorem for an uncooperative plant observed through agent-chosen local sensors |
+| information acquisition | Liang–Mu–Syrgkanis (Econometrica 2022); Sims 2003; Permuter–Weissman, side-information vending machine (IEEE TIT 2011); Arumugam–Van Roy (ICML 2021) | cost-of-information models without the encoder comparison |
+| one-shot vs rate | P1 (C_∞), Sibson/Arimoto α-family; Arimoto 1973 | Prop. 7 is a short consequence |
 
-**What is genuinely new (our assessment):**
-1. Posing the *no-encoder* source-over-channel problem with agent-chosen local experiments, and
-   the single-letter answer D\*(k) with exact-n converse and strong converse (Theorem 1). The
-   ingredients are classical, the statement and comparison appear new.
-2. The anatomy kC − R_π(D) = drift + garble + mismatch (Theorem 3) and its consequences:
-   * strict gap from the first step (Cor. 3.1);
-   * the GRV point is isolated (Prop. 3.2);
-   * erasure: lossless-optimal, lossy-strict, pure garbling (Prop. 3.3);
-   * infinite lossless price for noisy local probes (Prop. 4).
-3. "Adaptivity is first-order without an encoder, second-order with one" (Prop. 5), and
-   "locality, not noise or adaptivity, creates the price" (Prop. 6).
-4. Failure of source–channel separation for agents: infomax is optimal iff the goal is log-loss
-   (Prop. 8). The log-loss identity is folklore; framing it as the separation question, with
-   computed Battleship losses, appears new.
+"Uncoded sensing" as a term: no prior use in our sense was found (the phrase appears only for
+uncoded *transmission* of sensor data, e.g. arXiv:2001.09594). We avoid it anyway and speak of
+"no encoder" / "indifferent world".
 
-What reduces to known results: the coop benchmark; exponents (Wald/Chernoff/NJ); the universal
-menu case; group-testing numbers; the OR-literature asymptotic decomposition; Prop. 7(a)
-(P1).
+**What is genuinely new (revised, honest):**
+1. Posing the *no-encoder* source-over-channel problem with agent-chosen local experiments and
+   comparing it with the encoder benchmark: D\*(k) vs D_π(kC). The ingredients of Theorem 1 are
+   classical (Lagrangian relaxation; Malloy–Nowak have the local model in the sparse regime);
+   the strong converse via the Lagrangian supermartingale and the use of the simulation to
+   transfer single-letter information bounds appear new.
+2. The anatomy kC − R_π(D) = drift + garble + mismatch (Theorem 3) and its consequences: strict
+   gap from the first step (Cor. 3.1); GRV points isolated under (G1)–(G3), with binary and
+   M-ary instances (Prop. 3.2', 3.2, 3.2''); erasures: ARQ optimal at the lossless point but the
+   whole lossy slack is garbling (Prop. 3.3). This is the part with no close precedent.
+3. Quantitative facts that are new as stated but close to known phenomena: adaptivity is
+   useless below one look and strictly useful above it for BSC cells (Prop. 5; cf. distilled
+   sensing / Malloy–Nowak); zero reliable identification rate for noisy local probes even under
+   an expected budget (Prop. 4(b'); cf. Malloy–Nowak's lower bound).
+4. Demoted: "failure of separation / infomax" (Blackwell–DeGroot); exponents (Chernoff); the
+   every-n converse (weak duality).
 
-**Literature not yet checked** (do before submission):
-* sequential *rate–distortion with feedback* and "estimation with costly observations"
-  (Lipsa–Martins; Nayyar et al. on remote estimation);
-* the sequential design literature on "sensor selection for estimation of many targets"
-  (search theory: Stone);
-* any prior use of the name "uncoded sensing".
+What reduces to known results: the coop benchmark; exponents (Wald/Chernoff/Kiefer–Sacks/NJ);
+the universal-menu case; group-testing numbers; the OR decomposition; Prop. 7(a) (P1).
+
+**Literature items formerly "not yet checked" — now checked:**
+* remote estimation / costly observations (Lipsa–Martins 2011; Nayyar et al. 2013; Imer–Başar
+  2010): different problem (single process; sensor-side decisions); no overlap with the claims.
+* search theory (Stone 1975): single target, detection functions; related in spirit to region
+  questions, no overlap with D\*(k).
+* "uncoded sensing": not used in the literature in our sense.
+* new and important: Malloy–Nowak 2011/2014 (closest), Rachlin–Negi–Khosla 2011, Xie–Frazier
+  2013, PPV 2011, Li–Liu 2026, DeGroot 1962. Still to read in full before submission:
+  Malloy–Nowak's exact assumptions (do they cover linear sparsity s = πn?), and Song–Fellouris.
 
 ---------------------------------------------------------------------------------------------
 
 ## 12. Proof gaps and open problems
 
-* Thm 1–3, Cor 3.1, Props 3.2, 3.3, 4(a,b), 6(a), 7, 8(iii): complete as written, at the
-  level of a paper appendix. Measure-theoretic routine for unbounded N is indicated (truncate
-  at L, monotone limits).
-* Exponent statement in Prop. 4: binary symmetric only, sketch. General M-ary/menu exponent is
-  conjecture C1.
-* C2 (b-local menus, multi-letter limit), C3 (classification of equality cases), C4
-  (interleaved tasks).
-* The product-goal success exponent above threshold (uncooperative Arimoto exponent).
-* Non-i.i.d. worlds (Battleship boards *within* one board are not i.i.d.; we use i.i.d.
-  boards). Extending Theorem 1 to stationary mixing components looks routine via blocking;
-  ergodic Markov fields are open.
+* Complete as written (paper-appendix level): Lemma 0, Thm 1(a)–(d), Cor 1.1–1.2, Thm 2, Thm 3,
+  Cor 3.1, Props 3.2', 3.2, 3.2'', 3.3, Prop 4(a)(b)(b'), Thm 4.1(a)(b), Prop 5(i)(ii),
+  Prop 6(a), Prop 7 (as corrected), Prop 8(iii) (log-loss identity + examples). Measure-theoretic
+  routine for unbounded N is indicated (truncate at L, monotone limits).
+* Thm 4.1(c): relies on Chernoff/NJ achievability (cited, not reproved).
+* Conjectures: C2 (b-local menus, multi-letter limit), C3 (classification of equality cases),
+  C4 (interleaved tasks), C5 (ε-excess distortion under expected budget = D\*(k/(1−ε))).
+* The product-goal success exponent above threshold (uncooperative Arimoto exponent); the sharp
+  one-shot constant for adaptive local strategies with k > 1 (Prop. 7(a)).
+* Non-i.i.d. worlds (Battleship cells within a board are not i.i.d.; we use i.i.d. boards).
 
 ---------------------------------------------------------------------------------------------
 
-## 13. Candidates for Lean formalisation (finite, algebraic, no measure theory)
+## 13. Lean formalisation (`lean/MTI/MTI/Coding.lean`, no sorry, no native_decide)
 
-1. **Product posterior (Lemma 1)** for finite local strategies, as an identity of finite sums
-   and products.
-2. **Simulation inequality** (Thm 1a, finite-depth form): for a finite decision tree σ over
-   n components, Σ_j E d_j ≥ Σ_j D\*_tree(k_j). Then Jensen for a convex function on ℝ
-   (Mathlib has `ConvexOn.map_sum_le`).
-3. **Chain of Theorem 2/3 for finite trees:** I(θ;H) = Σ over internal nodes of
-   P(node) · I(post_node; P_e) ≤ C · E N. This is the information chain rule over a tree. It
-   is the Shannon analogue of P1's `Λ` tree chain rule, already in Lean.
-4. **Prop. 4(a)** likelihood-ratio lemma: posterior ratio ≥ (π(θ')/π(θ)) η^N. Elementary.
-5. **Closed forms:** Bernoulli-cell D\*(k) = q(1−k)⁺ (hull of two points), and the erasure
-   formula. Both are linear programs over two strategies.
-6. **Prop. 3.2 garbling strictness:** q(1−h(p)) > 1 − h(qp + (1−q)/2), by strict concavity of
-   binary entropy. Mathlib has `Real.binEntropy` and strict concavity results.
-7. **Prop. 7(c):** Λ factorizes over product channels, and Λ(P^{(k)}) ≤ min(Λ^k, M). This
-   extends P1's Lean `Λ` lemmas.
+Builds with `lake build` (imported from `MTI.lean`); only the standard axioms
+(propext, Classical.choice, Quot.sound). Theorem names are listed in `HANDOFF_lean.md`.
 
-Items 1, 4, 5, 6, 7 are days each. Items 2–3 need a finite-tree strategy type (weeks), shared
-with P1's `tree` chain rule.
+| result | Lean | scope |
+|---|---|---|
+| Thm 1(a), Lagrangian form | `lagrangian_converse` (+ `sim_dist`, `sim_cost`, `sim_WF`, `sum_resample`) | finite Θ, Y, finite menu, finite-horizon local trees, product prior, every n, every λ |
+| Thm 1(a), convexity step | `converse_convexity` | abstract convex antitone D\* |
+| Thm 1(d) | `expected_budget_counterexample` (+ `noiseless_cell_lagrangian`, `shootAll`) | fair bits, noiseless shots, every n |
+| Thm 3 identity | `price_split`, `zero_price_iff` | algebra only (MI chain rule over trees not formalised) |
+| Prop 3.2 / 3.2'' garbling | `grv_garbling_strict`, `qary_grv_garbling_strict`, `qaryEntropy_max` | step 4 of Prop 3.2' |
+| Prop 3.3 | `erasure_converse`, `erasure_repeat_cost`, `erasure_repeat_dist`, `erasure_repeat_tight` | all finite strategies with private coins |
+| Prop 5(i) | `bsc_risk_step`, `bsc_risk_chord`, `bsc_weight_bound`, `bsc_potential`, `bsc_chord_lower_bound` | all finite strategies with private coins |
+
+Not formalised: Lemma 0 (duality), Thm 1(b)(c), Thm 2 (MI chain rule over trees), Prop 4,
+Thm 4.1, Prop 3.2' steps 1–3 (need the MI chain rule). Next candidate: the MI chain rule over
+`Strat` trees (I(θ;H) = Σ_nodes P(node) I(post; P_e) ≤ C·E N), the Shannon analogue of P1's
+`revelation_tree_le`.
+
+---------------------------------------------------------------------------------------------
+
+## 14. Adversarial review log (28 Dec 2026)
+
+Errors and gaps found while re-deriving every "proved" claim as a skeptical referee:
+
+1. **Lemma 0, continuity at 0:** only the upper bound was shown. Added D\*(m) ≥ (1−m)D_max
+   ({N = 0} is coin-measurable). Minor.
+2. **Thm 1(b):** k = 0 and integrality of kn not handled. Fixed. Minor.
+3. **Thm 1 novelty:** the every-n converse is Lagrangian weak duality (known). Claim withdrawn;
+   the remark now says so. **Changes novelty.**
+4. **Cor 1.2:** worded as "asymptotically optimal strategies run independent tests" (a claim
+   about all optimal strategies). Reworded as existence. Added the pooling split
+   δ_k ≥ conv δ(k) = D_na(k) ≥ D\*(k).
+5. **Thm 3, Π(k):** "Π = inf of total slack over optimal sequences" is false where D\* is flat.
+   Fixed definition and statement.
+6. **Prop 3.2 proof:** the step "restrict to N ∈ {0,1}" was unjustified. Replaced by drift →
+   P(N ≥ 2) → 0 → truncation → direct distortion bound; generalised to Prop 3.2' (G1–G3) with
+   a range caveat (k ≤ R(D_min)/C unless D\* > D_min everywhere). The M-ary sketch is now a full
+   proof (Prop 3.2''), with the uniqueness of the capacity-achieving input made explicit.
+7. **Prop 3.3:** "all of the gap is garbling" holds only for the optimal strategy with uniform
+   random guessing; a fixed default guess has positive mismatch. Every optimal strategy has
+   zero drift (proved). Statement corrected.
+8. **Prop 4:** the coop comparison "P(correct) → 1 iff H(π) < kC" is wrong at equality;
+   fixed. Added (b'): zero identification rate also under an expected budget.
+9. **Exponent sketch:** completed (Thm 4.1(a), SPRT + Wald + data-processing converse); the
+   converse proves conjecture C1's upper half in full generality; achievability for menus is
+   Chernoff/NJ. The result is the dual of Chernoff 1959's c ln(1/c) asymptotics, so not new.
+10. **Prop 5:** was labelled "proved for the examples" but rested on DP numerics. Both halves
+    now proved for all p (i: potential argument, Lean; ii: curtailment + strict monotonicity).
+11. **Prop 7(a):** "the ceiling is attained for identification" is false for k > 1 in the local
+    model (repetition channel). Corrected; 7(c) price needed the cap min(Λ^k, M).
+12. **Prop 8(iii):** "infomax optimal *exactly/iff* log-loss" overclaimed; the Battleship
+    "infomax" column was greedy infomax. Exact log-loss-optimal exploration computed [E7-F]:
+    0.377 / 0.336 / 0.407, worse than greedy. Prior art: Blackwell, DeGroot. **Changes
+    novelty.**
+13. **Literature:** Malloy–Nowak (2011, 2014) study coordinate-wise sequential sampling with an
+    average per-component budget, i.e. our local model in a sparse regime. **Changes novelty**
+    of Props 4(b) and 5 (now "close to known") and of Thm 1's framing.
+
+Checked and found correct as written: Lemma 1; Thm 1(a) simulation (now in Lean); Thm 1(c)
+(Azuma for submartingales with predictable ranges of width 2(d_max+λ) gives exactly the stated
+exponent; conditional Hoeffding step valid by Lemma 1); Thm 1(d) (Lean); Thm 2 (chain rule with
+the coin in H_0, optional stopping, monotone limit); Thm 3 identity and ⇔ (continuity of R_π at
+D_min via convexity + lower semicontinuity); Cor 3.1 ({N ≥ 1} is coin-measurable, so the
+D_min bound on it is valid); Battleship density example; Prop 6(a); log-loss identity.
+New numerical checks: `scripts/e7_adversarial.py` → `results/e7.log` (all PASS).
+
+---------------------------------------------------------------------------------------------
+
+## 15. Status table
+
+| result | status |
+|---|---|
+| Lemma 0 (properties, duality) | proved |
+| Lemma 1 (product posterior) | proved |
+| Thm 1(a) exact-n converse | **proved+Lean** (Lagrangian form + convexity step; Fenchel duality on paper) |
+| Thm 1(b) achievability (pooled budget) | proved |
+| Thm 1(c) strong converse, hard budget | proved |
+| Thm 1(d) expected-budget counterexample | **proved+Lean** |
+| Cor 1.1, 1.2 (gain form; pooling) | proved |
+| Thm 2 D\*(k) ≥ D_π(kC) | proved |
+| Thm 3 three-term split, equality criterion | proved (identity in Lean, trivial) |
+| Cor 3.1 strict gap from first step | proved |
+| Prop 3.2' GRV isolation (general) | proved (step 4 in Lean) |
+| Prop 3.2 binary GRV isolated | proved (garbling strictness in Lean) |
+| Prop 3.2'' M-ary GRV isolated | proved (garbling strictness in Lean) — was sketch |
+| Prop 3.3 erasure: formula, ARQ tight, pure garbling (symmetrised) | **proved+Lean** (formula, tightness); rest proved |
+| Prop 4(a)(b)(b') no reliable rate for noisy local probes | proved |
+| Thm 4.1(a) binary exponent (any prior, one experiment) | proved — was sketch / conjecture C1 |
+| Thm 4.1(b) M-ary/menu exponent converse | proved |
+| Thm 4.1(c) M-ary/menu achievability | known (Chernoff 1959; Naghshvar–Javidi 2013) |
+| Prop 5(i) BSC: adaptive = non-adaptive for k ≤ 1 | **proved+Lean** |
+| Prop 5(ii) BSC: adaptive strictly better for all k > 1 | proved — was numerical |
+| Prop 6(a) universal menus | proved (known ingredients) |
+| Prop 6(b) group tests | known |
+| Prop 7 R vs I (as corrected) | proved |
+| Prop 8(iii) goal-dependent exploration | proved (restatement of Blackwell/DeGroot + numbers) |
+| C2 b-local, C3 equality cases, C4 interleaving, C5 ε-excess under expected budget | conjecture |

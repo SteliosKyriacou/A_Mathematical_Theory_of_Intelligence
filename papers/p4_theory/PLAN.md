@@ -48,13 +48,18 @@ and derives design principles for agents. Theory: `THEORY_P4.md`.
 
 | result | status | Lean? |
 |---|---|---|
-| Thm 1 (a)–(d) | proved | (a) finite-tree form: weeks |
-| Thm 2, Thm 3 | proved | tree chain rule for I: weeks |
-| Cor 3.1, Props 3.2, 3.3 | proved | 3.2 strictness and closed forms: days |
-| Prop 4 (a,b) | proved; exponent: binary symmetric sketch; general = C1 | (a): days |
-| Prop 5, 6 | examples proved / known reduction | no |
-| Prop 7 | proved | Λ product/repetition: days |
-| Prop 8 | proved (log-loss identity + examples) | no |
+| Thm 1 (a)–(d) | proved; (a) every-n converse is Lagrangian weak duality (not new) | (a) Lagrangian form + convexity step, (d): **done** (`Coding.lean`) |
+| Thm 2, Thm 3 | proved | identity only; MI tree chain rule: next |
+| Cor 3.1, Props 3.2', 3.2, 3.2'', 3.3 | proved (3.2'' was a sketch) | garbling strictness (binary, M-ary), erasure formula + ARQ tightness: **done** |
+| Prop 4 (a,b,b') | proved; (b) close to Malloy–Nowak | no |
+| Thm 4.1 exponent | binary: proved; M-ary converse proved, achievability = Chernoff/NJ | no |
+| Prop 5 | proved for all p (was numerical) | (i) **done** |
+| Prop 6 | known reduction / known | no |
+| Prop 7 | proved; (a) corrected (ceiling not attained for k > 1) | Λ repetition: open |
+| Prop 8 | restatement of Blackwell/DeGroot + Battleship numbers (greedy vs optimal infomax) | no |
+
+Review (28 Dec 2026): THEORY_P4.md §14 (errors fixed), §15 (status), §11 (prior art; the closest
+work is Malloy–Nowak 2011/2014 on coordinate-wise sequential sampling).
 
 ## Section 8: Raz-parity memory instance
 
@@ -130,9 +135,9 @@ Design:
 
 ## Risks
 
-* Referees may see Thm 1 as "just" weakly coupled DP decomposition. Answer: the theorem is the
-  framing plus exact-n converse, strong converse and the encoder comparison. Lead with
-  Theorem 3 and Prop 4/6 as the conceptual payload.
+* Referees will see Thm 1 as weakly coupled DP decomposition — they are right (THEORY §11).
+  Present it as such, cite Malloy–Nowak for the local model, and lead with the encoder
+  comparison: Theorem 3 (drift/garble/mismatch), Prop 3.2'/3.3 as the conceptual payload.
 * The "big title" needs the memory section to be more than a restatement. If the
   extractor-in-channel-terms reformulation yields nothing new, the title should be narrower
   ("…of agents in indifferent worlds").
