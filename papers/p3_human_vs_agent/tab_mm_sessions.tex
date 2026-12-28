@@ -1,0 +1,29 @@
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+model & reasoning (recorded) & cond. & set & sessions (completed) & games & wall min (sum / longest) & tool calls & input tok. incl. cache (M) & output tok. (k)\\
+\midrule
+claude-haiku-4-5 & effort medium (none sent) & A & P & 4 (4) & 18 & 22 / 7 & 659 & 17.1 & 82\\
+claude-haiku-4-5 & effort medium (none sent) & A & T & 4 (4) & 18 & 25 / 9 & 720 & 20.5 & 85\\
+claude-haiku-4-5 & effort medium (none sent) & B & P & 1 (1) & 18 & 11 / 11 & 46 & 1.6 & 42\\
+claude-haiku-5-5 & effort medium & A & P & 4 (4) & 18 & 36 / 10 & 654 & 31.3 & 227\\
+claude-haiku-5-5 & effort medium & A & T & 4 (4) & 18 & 30 / 8 & 634 & 28.2 & 174\\
+claude-haiku-5-5 & effort medium & B & P & 1 (1) & 18 & 32 / 32 & 26 & 0.8 & 21\\
+claude-sonnet-5-6 & effort medium & A & P & 4 (4) & 18 & 35 / 15 & 596 & 15.4 & 100\\
+claude-sonnet-5-6 & effort medium & A & T & 4 (4) & 18 & 32 / 9 & 640 & 22.8 & 115\\
+claude-sonnet-5-6 & effort medium & B & P & 1 (1) & 18 & 28 / 28 & 8 & 0.1 & 10\\
+claude-opus-5-6 & effort medium & A & P & 4 (4) & 18 & 44 / 12 & 687 & 24.9 & 159\\
+claude-opus-5-6 & effort medium & A & T & 4 (4) & 18 & 38 / 10 & 567 & 18.0 & 140\\
+claude-opus-5-6 & effort medium & B & P & 1 (1) & 18 & 147 / 147 & 30 & 0.5 & 18\\
+claude-opus-5-5 & effort low & A & P & 4 (4) & 18 & 42 / 13 & 654 & 21.9 & 102\\
+claude-opus-5-5 & effort low & A & T & 4 (4) & 18 & 41 / 12 & 607 & 20.3 & 105\\
+claude-opus-5-5 & effort low & B & P & 1 (1) & 18 & 40 / 40 & 12 & 0.1 & 5\\
+claude-opus-5-5 & effort medium & A & P & 1 (1) & 5 & 12 / 12 & 166 & 6.8 & 37\\
+\bottomrule
+\end{tabular}}
+\caption{Multi-model sessions (28 December 2026, Pacific time). Output tokens include thinking (the API reports no separate count). The six one-game pilot sessions are not listed. Source: \file{exp/p3/multimodel/out/sessions\_table.md}, \file{transcripts/sessions.json}.}
+\label{tab:mm-sessions}
+\end{table}

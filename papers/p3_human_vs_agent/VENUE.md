@@ -5,15 +5,16 @@
 Why TMLR:
 * The contribution is an evaluation methodology for AI agents with a human baseline (control in bits against exact
   blind baselines, an exact split of per-shot control, question quality under one posterior, certificates of outside
-  information), applied to one model. TMLR reviews for correctness of claims and evidence rather than significance
-  thresholds, which suits a pilot-scale study whose claims are deliberately scoped (one model, 18 boards, few sessions).
-* No page limit; appendices follow the references, as the TMLR author guide requires, so the forensic, protocol, proof
+  information), applied to one model in depth and to five model configurations on the human channel. TMLR reviews for correctness of claims and evidence rather than significance
+  thresholds, which suits a pilot-scale study whose claims are deliberately scoped (one developer's models, 18 boards,
+  few sessions).
+* No page limit; appendices follow the references, as the TMLR author guide requires, so the protocol, harness, proof
   and audit material stays in the same document (page counts: see the end of this file).
 * Consistency with the companion engineering paper (P2), which also targets TMLR.
 
 Alternatives considered: *Cognitive Science* / *Computational Brain & Behavior* (natural home for the human
 question-asking literature, but the human data are third-party and the novelty is the measurement of AI agents);
-*Nature Human Behaviour* (would expect several model families, larger samples and a pre-registered design).
+*Nature Human Behaviour* (would expect models from several developers, larger samples and a pre-registered design).
 
 ## TMLR policies from January 2027 (blog "A Few More Policy Updates for 2027", 15 Dec 2026, read 28 Dec 2026)
 * **US$20 submission fee** paid to OpenReview with every submission (also charged on desk rejection).
@@ -27,31 +28,27 @@ question-asking literature, but the human data are third-party and the novelty i
 * LLM policy (editorial policies page): LLMs are not eligible for authorship; authors are fully responsible.
 
 ### Draft declaration of key claims (must match the abstract and Section 1; update if the paper changes)
-1. Humans and a language-model agent can be compared in one unit, control Γ = log2(s/s0) bits, on identical instances
-   of Wordle and Battleship with exact blind baselines; for Battleship an exact posterior splits per-shot control
-   exactly into shot information, question gain and a residual with mean zero.
-2. In WordleBot's outcome-inclusive 2022 plays, first-guess wins certify at least 2.65 worst-case bits of outside
-   information (one-sided 95 %; 1.61 distribution-free), and humans reach 75 % of the exact two-guess ceiling.
-3. On the same 40 Wordle answers the agent (claude-opus-5-5) needed 0.56 fewer guesses than the human sample when told
-   the answer list (two-stage 95 % CI 0.31–0.80) and 0.26 without that statement (two-stage interval reaches +0.01, i.e.
-   includes 0), a difference of the size of the value of knowing the answer list (0.48 guesses for an
-   information-greedy solver; a word-frequency prior recovers 0.20–0.25 of it); the comparison does not separate
-   inference from prior knowledge.
-4. On the 18 BattleshipQA boards (humans: 0.76 bits per shot), the agent without questions is close to humans with
+1. Humans and language-model agents can be compared in one unit, control Γ = log2(s/s0) bits per shot, on identical
+   Battleship boards with an exact blind baseline; an exact posterior splits per-shot control exactly into shot
+   information, question gain and a residual with mean zero.
+2. On the 18 BattleshipQA boards (humans: 0.76 bits per shot), claude-opus-5-5 without questions is close to humans with
    questions (differences beyond ±0.2 bits per shot excluded on board and captain resampling, beyond about ±0.3–0.4 once
    between-session variance is added) and exceeds the humans' shots-only proxy by 0.24–0.29; with formal questions
    answered at 92.5 % accuracy (independent or persistent errors) it leads by 0.32–0.50 (above zero with session
    variance only if the session SD is at most 0.22–0.24), with exact answers by 0.64–0.93.
-5. Under the same posterior, the agent's questions carry 1.32× the expected information and 1.68× the probability gain
-   of the humans' translatable questions; its greedy-hit deficit is at most 0.07 bits per shot, the humans' about 0.5
+3. Under the same posterior, its questions carry 1.32× the expected information and 1.68× the probability gain of the
+   humans' translatable questions; its greedy-hit deficit is at most 0.07 bits per shot, the humans' about 0.5
    (0.48–0.52 depending on their unobserved board luck).
-6. Making question errors persistent instead of independent did not detectably change the agent's control.
-7. Reasoning-only play showed no detectable advantage in control or in the shot residual on the published boards over
-   symmetry-transformed copies.
-8a. Self-reporting is a measured channel: tweeted first-try rates are about 1.55 times WordleBot's at matched rounding,
-   and single-tweet users exceed the guess-2 ceiling 5.7-fold.
-8b. A date-cued memorization probe certifies 7.29 worst-case bits of recall per item for the model (one transcript).
-8. All agent results concern one model, one to four sessions per Battleship condition and 3–8 instances per Wordle set.
+4. Making question errors persistent instead of independent did not detectably change its control.
+5. Five Anthropic model configurations on the noisy persistent-error channel: Haiku 4.5 (no extended thinking) is below
+   the humans (0.41 bits per shot, reasoning only); the four configurations with extended thinking reach 0.97–1.18
+   (reasoning only) and 1.01–1.34 (scratchpad), converting 85–98 % of the control their own observations make attainable;
+   above Haiku 5.5 the models are not separable with 18 boards; low reasoning effort matched medium for claude-opus-5-5
+   (+0.01, CI −0.22 to 0.26).
+6. For every model, the residual of hits against the exact posterior did not differ detectably between the published
+   boards and symmetry-transformed copies (largest |difference| 0.11 bits per shot), including Haiku 4.5, whose knowledge
+   cutoff precedes the human data (negative control).
+7. All agents are Anthropic models; one to four sessions per condition, one scratchpad session per model, 18 boards.
 
 ## Anonymity rules applied in `main_submission.tex`
 * Official `tmlr.sty` in anonymous submission mode (no `[accepted]`/`[preprint]`).
@@ -76,29 +73,26 @@ question-asking literature, but the human data are third-party and the novelty i
 2. **PENDING — AI-author build.** `main.pdf` (human + four Claude roles as authors) should not be circulated publicly
    while the anonymous submission is under review.
 3. **PENDING — Supplementary archive scrub.** Cut the ZIP with a scrub step (home path → `<HOME>`, user name → `<user>`)
-   over *all* trees, including `exp/transcripts/` (Wordle) and the fetch logs, then grep the ZIP for the user name and
-   affiliation. Include `papers/p1_theory/main_anon.pdf` and `supplement_anon.pdf` (now built) and the anonymous P2
-   build. Optional: rename `exp/p3/` → `exp/battleship/` and `exp/v2/` → `exp/wordle/` in the archive (the paper's paths
-   would then need the same change); script/output names with `r1`/`r2` have already been neutralized in the repository.
+   over *all* trees, including `exp/p3/transcripts/` and `exp/p3/multimodel/transcripts/` (and `sessions/`, whose CLI
+   logs carry paths), then grep the ZIP for the user name and affiliation. Include `papers/p1_theory/main_anon.pdf` and `supplement_anon.pdf` (now built) and the anonymous P2
+   build. Optional: rename `exp/p3/` → `exp/battleship/` in the archive (the paper's paths would then need the same
+   change).
 4. **PENDING — Named P1 preprint.** P1 (`main_submission.pdf`, named, JMLR) cites P3 by exact title and author. Either
    keep P1 from being publicly posted during TMLR review, or accept and record that a public named preprint will
    exist (TMLR allows it; P3 must not link to it).
 5. **PENDING — Code/data licence.** The paper says the licence "will be stated in the supplementary archive"; no LICENSE
-   file exists yet. Derived Kaggle aggregates must be CC BY-SA 4.0 (share-alike; licence verified on the Kaggle record
-   on 28 Dec 2026). TMLR publishes papers under CC BY 4.0. Choose a code licence (e.g. MIT), add LICENSE, and name it in
+   file exists yet.
+   TMLR publishes papers under CC BY 4.0. Choose a code licence (e.g. MIT), add LICENSE, and name it in
    the Ethics "Licence" paragraph.
 6. **PENDING — Human verification statement.** Add to the Verification sentence of the AI Contribution Statement which
    artefacts the human author personally inspected (e.g. a sample of N transcripts, the referee rules, the translation
    table). Only the human author can supply this.
-7. **PENDING — NYT data.** The ethics statement says permission was not sought, no legal advice was taken, and the
-   aggregates will be removed on request; the author may prefer to request permission before submission. Also decide
-   whether to add "(raw files briefly present in a public repository were purged)" to the statement (editor O8).
-8. Contact e-mail (TODO comment in `main.tex`).
+7. Contact e-mail (TODO comment in `main.tex`).
 
 ## Page counts (final build)
-* `main_submission.pdf` (TMLR, anonymous): 36 pages — main text to the Conclusion pp. 1–21, Ethics/AI,
-  AI-contribution and reproducibility statements pp. 21–22, references pp. 23–26, appendices (proofs, Wordle,
-  Battleship, contributions) pp. 27–36.
-* `main.pdf` (JMLR style, named build): 46 pages — references from p. 30, appendices from p. 35.
-* Anonymized companion supplement: `papers/p1_theory/main_anon.pdf` (35 pp.) and `supplement_anon.pdf` (4 pp.);
-  text layer and metadata checked (no name, affiliation, URL, acknowledgments; companions cited as Anonymous).
+* `main_submission.pdf` (TMLR, anonymous): 30 pages — main text to the Conclusion pp. 1–20 (multi-model section
+  pp. 15–18), Ethics/AI, AI-contribution and reproducibility statements pp. 20–21, references pp. 21–24, appendices
+  (proofs, Battleship incl. multi-model harness, contributions) pp. 25–30.
+* `main.pdf` (JMLR style, named build): 39 pages — multi-model section from p. 19, Conclusion p. 26, references from
+  p. 28, appendices from p. 32.
+* Anonymized companion supplement: `papers/p1_theory/main_anon.pdf` and `supplement_anon.pdf` (built from P1).

@@ -59,7 +59,7 @@
 \newcommand{\repo}{the anonymized code and data archive supplied as supplementary material}
 \else
 \newcommand{\repo}{the public repository \url{https://github.com/SteliosKyriacou/A_Mathematical_Theory_of_Intelligence}}
-\ShortHeadings{Bits of Control: Humans and a Language-Model Agent}{Kyriacou and Claude}
+\ShortHeadings{Bits of Control: Humans and Language-Model Agents in Battleship}{Kyriacou and Claude}
 \firstpageno{1}
 \fi
 
@@ -67,7 +67,7 @@
 
 \begin{document}
 
-\title{Bits of Control: Humans and a Language-Model Agent\\ on Identical Wordle and Battleship Instances}
+\title{Bits of Control: Humans and Language-Model Agents\\ on Identical Battleship Games}
 
 \ifsubmission
 \author{}
@@ -78,8 +78,8 @@
        \AND
        \begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
        \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark\\
-       \addr orchestrating agent & \addr experiments and data agents (Wordle human\\
-        & \addr data, WordleBot/Kaggle, contamination)\\[5pt]
+       \addr orchestrating agent & \addr multi-model experiments agent\\
+        & \addr (subject harness, sessions, audit)\\[5pt]
        \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark\\
        \addr Battleship data and posterior agent & \addr manuscript agent\\
        \addr (BattleshipQA processing, exact posterior, referee) &
@@ -97,27 +97,27 @@
 \fi
 
 \begin{abstract}%
-Comparisons of people and AI agents usually report scores, which do not say how much of a success the player's experience could have bought. We measure humans and one language-model agent (\texttt{claude-opus-5-5}) in the same unit on identical instances of two games with exactly known priors: control $\Gamma=\log_2(s/s_0)$ bits, the success rate relative to the best blind success. In \emph{Wordle}, outcome-inclusive human data (NYT WordleBot, 2022) reach 75\% of the exact two-guess ceiling, and first-guess wins certify at least 2.65 worst-case bits (one-sided 95\%) of information from outside the game. On the same 40 answers the agent needed 0.56 fewer guesses than the humans when told the answer list (two-stage CI 0.31--0.80) and 0.26 without that statement (CI includes 0), about the value of knowing the list to an information-greedy solver (0.48 guesses). In \emph{Battleship} (BattleshipQA: 126 human games on 18 boards), humans reach 0.76 bits per shot. Without questions the agent is close to the humans with questions (differences beyond $\pm0.2$ bits per shot are excluded on board and captain resampling, beyond about $\pm0.4$ once between-session variance is added) and ahead of their shots-only proxy by about 0.25. With formal questions answered at the human partner's 92.5\% accuracy, whether errors are independent or persistent, it leads by 0.32--0.50 bits per shot, and with exact answers by 0.64--0.93. Scored under the same exact posterior, its questions carry 1.3 times the expected information and 1.7 times the probability gain of the humans' translatable questions, and its shots stay close to the posterior's best, where the humans fall short by about 0.5 bits per shot. Reasoning-only play showed no detectable advantage in control on the published boards over transformed copies. All agent results concern one model with one to four sessions per condition.
+Comparisons of people and AI agents usually report scores, which do not say how much of a success the player's experience could have bought. We measure humans and language-model agents in the same unit on identical Battleship boards with an exactly known prior: control $\Gamma=\log_2(s/s_0)$ bits per shot, the hit rate relative to the best blind hit rate. On the 18 boards of BattleshipQA (126 human games) humans reach 0.76 bits per shot. A \texttt{claude-opus-5-5} agent that reasons without tools and asks no questions is close to the humans with questions (differences beyond $\pm0.2$ bits per shot are excluded on board and captain resampling, beyond about $\pm0.4$ once between-session variance is added) and ahead of their shots-only proxy by about 0.25. With formal questions answered at the human partner's 92.5\% accuracy, whether errors are independent or persistent, it leads by 0.32--0.50 bits per shot, and with exact answers by 0.64--0.93. Scored under the same exact posterior, its questions carry 1.3 times the expected information and 1.7 times the probability gain of the humans' translatable questions, and its shots stay close to the posterior's best, where the humans fall short by about 0.5 bits per shot. Five Anthropic model configurations, run in one clean harness on the noisy channel that matches the humans', range from 0.41 bits per shot (Haiku 4.5, without extended thinking, below the humans) to 0.97--1.18 for the four configurations with extended thinking, which convert 85--93\% of the control their own observations make attainable; above Haiku 5.5 the models cannot be told apart with 18 boards; low reasoning effort matched medium effort for \texttt{claude-opus-5-5}. No model showed a detectable excess of hits over the exact posterior's prediction on the published boards relative to transformed copies, and a model whose training data predate the human study behaved the same way. Agent results rest on one to four sessions per condition and 18 boards.
 \end{abstract}
 
 \ifsubmission\else
 \begin{keywords}
-  human--AI comparison, information and control, maximal leakage, ideal observer, Bayesian experimental design, question asking, probability gain, Wordle, Battleship, data contamination, large language models, agent evaluation
+  human--AI comparison, information and control, maximal leakage, ideal observer, Bayesian experimental design, question asking, probability gain, Battleship, data contamination, large language models, model comparison, agent evaluation
 \end{keywords}
 \fi
 
 \input{sec_intro}
 \input{sec_related}
 \input{sec_framework}
-\input{sec_wordle}
 \input{sec_battleship}
+\input{sec_multimodel}
 \input{sec_discussion}
 
 \input{sec_ethics}
 \input{sec_contrib}
 
 \ifsubmission\else
-\acks{The Claude instances that played the games and answered the memorization probe were experimental subjects: they were blind to the study, its hypotheses, this paper and the repository, and they are not authors. They comprise 20 Wordle sessions (18 game-playing instances in two waves and 2 memorization-probe instances) and 25 Battleship sessions (21 player identities, of which three were continued in four resumed sessions after an interruption), 45 subject sessions in total. We thank the independent Claude instances that critically read drafts of this paper, including the combined draft from which its Wordle part was taken; their reading is disclosed for transparency and is not peer review. We thank G.~Grand, V.~Pepe, J.~Andreas and J.~B.~Tenenbaum for releasing the BattleshipQA data and code under the MIT licence. No external funding was received. \emph{Competing interests:} the human author is affiliated with Saisho.ai, which develops AI models for drug-development decision support; no Saisho.ai product is evaluated in this paper, and the author declares no other competing interests. The evaluated model is a product of Anthropic, whose model Claude also contributed to this work (Table~\ref{tab:contrib}); Anthropic had no role in the design, analysis or reporting.}
+\acks{The Claude instances that played the games were experimental subjects: they were blind to the study, its hypotheses, this paper and the repository, and they are not authors. They comprise 77 Battleship sessions: 25 sessions of \texttt{claude-opus-5-5} in the study of Section~\ref{sec:battleship} (21 player identities, of which three were continued in four resumed sessions after an interruption) and 52 sessions in the multi-model study of Section~\ref{sec:mm} (46 analysed sessions of six model configurations and six one-game pilots). We thank the independent Claude instances that critically read drafts of this paper; their reading is disclosed for transparency and is not peer review. We thank G.~Grand, V.~Pepe, J.~Andreas and J.~B.~Tenenbaum for releasing the BattleshipQA data and code under the MIT licence. No external funding was received. \emph{Competing interests:} the human author is affiliated with Saisho.ai, which develops AI models for drug-development decision support; no Saisho.ai product is evaluated in this paper, and the author declares no other competing interests. The evaluated models are products of Anthropic, whose model Claude also contributed to this work (Table~\ref{tab:contrib}); Anthropic had no role in the design, analysis or reporting.}
 \fi
 
 \input{sec_repro}
@@ -134,7 +134,6 @@ Comparisons of people and AI agents usually report scores, which do not say how 
 \clearpage
 \appendix
 \input{app_proofs}
-\input{app_wordle}
 \input{app_battleship}
 \input{app_contrib}
 
