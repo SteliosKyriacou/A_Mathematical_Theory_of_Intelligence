@@ -91,8 +91,8 @@ renamed. Rates scripts and results moved with `git mv` to `papers/p1_theory/scri
 31/31 PASS); `papers/p4_theory/README.md` points there; sec_repro, sec_contrib, S5 and NUMBERS.md updated.
 **L8** Wordle sentence removed from `lean/REPORT.md` (README had none). **L9** all deprecated-lemma warnings fixed
 (Theory, Extensions, Guessing, Budget: `ite_true`, `ite_eq_left`, `ite_eq_right`); unused-section-variable and style
-linter warnings remain (cosmetic). **L10** `\repohash` now records the content commit of this revision (two-commit
-procedure; see below).
+linter warnings remain (cosmetic). **L10** `\repohash` = `dfdc4f8d86f3`, the content commit of this revision (recorded in a second commit);
+`git ls-tree` of it lists all ten Lean files of Section 10 and `scripts/rates/` (NUMBERS.md, last table).
 
 Build/audit: `lake build` (flock) succeeds, 18,507 jobs, 0 deprecation warnings; `lake env lean Axioms.lean` is
 byte-identical to `lean/axioms_output.txt` (132 theorems: 124 P1 + 8 circuit; axioms ⊆ {propext, Classical.choice,

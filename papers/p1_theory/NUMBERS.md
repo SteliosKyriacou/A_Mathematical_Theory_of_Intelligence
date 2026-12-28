@@ -153,3 +153,8 @@ depth-capped Lagrangian DP (upper bounds up to the cap); D_π, C by Blahut–Ari
 | number | source |
 |---|---|
 | CPython 3.11.18 | `requirements.txt` header / README |
+
+## Reproducibility hash (Reproducibility statement)
+| number | source |
+|---|---|
+| commit dfdc4f8d86f3 (`\repohash` in main.tex) | content commit of the round-4 revision; `git ls-tree -r --name-only dfdc4f8d86f3 lean/MTI/MTI` lists every Lean file named in Sec. 10 (Theory, Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Alpha, Coding, Circuit) and `papers/p1_theory/scripts/rates/` |
