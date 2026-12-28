@@ -1,8 +1,9 @@
 # Lean formalisation report — A Mathematical Theory of Intelligence
 
 **Status (final submission version): `lake build` succeeds; no `sorry`, `admit`, new `axiom` or `native_decide`.
-`Axioms.lean` audits 87 theorems (79 for the paper's results and the Wordle kernel — Theory, Extensions,
-Adaptive, Guessing, Wordle, Budget, Additions — and 8 for the circuit checker of the companion benchmark);
+`Axioms.lean` audits 91 theorems (83 for the paper's results and its Battleship running example — Theory,
+Extensions, Adaptive, Guessing, Budget, Additions, Battleship — and 8 for the circuit checker of the companion
+benchmark);
 every one depends only on `propext`, `Classical.choice`, `Quot.sound` (or a subset).**
 
 Machine-checked paper results (finite sets): T1 (+ deterministic-policy form, log form `control_le_revelation_log'`
@@ -12,12 +13,11 @@ Thm "attainable control" (s ≤ s* ≤ Λ s₀, s₀ ≤ s*, Bayes policy attain
 `chain_rule_rounds'` with `0 ≤ B t` instead of `[Nonempty O]`), Thm "variable-length adaptive chain rule"
 (decision trees), Lemma "private randomness" (coin-dependent experiments), Lemma "certificate" in both orders
 of arrival (`certificate`: outside input after the modelled channel; `certificate_pre`: outside input first),
-expectation (non-statistical) form, Thm "sequential experience theorem", Cor. "Wordle ceiling" for deterministic
-strategies (243^t/M, **238^t/M** via `no_four_green_one_yellow`/`card_realizable`, and guess-2 n(g)/M, with the
-verified kernel), T4, Cor. "input–output" (`input_output_sharp`, per-goal form, and `input_output`), T5, T5b,
+expectation (non-statistical) form, Thm "sequential experience theorem", Cor. "Battleship ceiling" for
+deterministic strategies with a fixed schedule of shots and questions (question Λ ≤ 2, shot Λ ≤ 2k+1, first shot
+Λ ≤ k+1, success ≤ (2k+1)^t 2^q s₀ for every goal), the exact strip instance of the worked examples, T4, Cor. "input–output" (`input_output_sharp`, per-goal form, and `input_output`), T5, T5b,
 the two halves of Thm "Shtarkov identity", Prop. "consistent agents convert perfectly" end to end
-(`consistent_attains_solved`), the Wordle kernel properties and the equivalence of the imperative two-pass
-algorithm with the closed form (`twoPass_eq_feedback`), and the circuit checker.
+(`consistent_attains_solved`), and the circuit checker.
 
 **Value of r worst-case bits** (`Budget.lean`, paper Thm "value of r bits" and Prop. "exact
 cases and a gap"): data processing for Λ (`revelation_garble_le`); revelation principle (`bayes_recommendation`,
@@ -29,7 +29,8 @@ with Λ = 2 attains s* = 1 = Λ·s₀, every deterministic channel with ≤ 2 ou
 
 NOT machine-checked (same list as the paper, Sec. "Machine-Checked Formalization"): Prop. I ≤ R (known),
 Prop. Fano-type I ≥ d(s‖s₀) (known), Prop. measurable Θ / densities; the statistical (confidence) part of the
-certificate lemma; the randomized extension of the Wordle corollary and the randomized clause of Prop.
+certificate lemma; the randomized extension of the Battleship corollary and its adaptive-order extension (by the
+path-maximum tree chain rule), V(L) = L/2 for 1 < L < 2 on the strip (corner test), and the randomized clause of Prop.
 "consistent agents"; all logarithmic forms other than T1's (T1b, T3, certificate, input–output), which follow
 from the multiplicative statements; the max-over-goals identity Λ = max s*/s₀ and the Shtarkov minimax identity
 (each assembled from two checked halves); the restriction of Λ to the support of π; in the value-of-r-bits
@@ -37,7 +38,8 @@ theorem: the LP form, piecewise linearity, monotonicity of V(L)/L, V(1) = s₀, 
 the extension from deterministic to stochastic channels with ≤ k outputs (convexity of s* in P), the realization
 of a menu by a deterministic channel, monotonicity of V, the partition attainment and the case L > M in the
 identification proposition, the rounding bound and its tightness, the general m-subset family, the "hedge" example and the complexity
-statements; all numerical values (n(trace) = 150, agents' Λ_t, the random-instance checks of
+statements; all numerical values of the 8×8 game (computed in `papers/p1_theory/scripts/battleship_example.py`
+from the exact prior enumeration), the random-instance checks of
 `papers/p1_theory/scripts/value_bits.py`); the cryptographic examples of the pricing-computation section;
 the synthetic checks.
 
@@ -50,17 +52,17 @@ identifiers were renamed, e.g. `control_le_revelation_log`, `revelation_le_card`
 ```bash
 export PATH=$HOME/.local/mamba/root/envs/git/bin:$HOME/.elan/bin:$PATH
 cd lean/MTI
-lake build                      # library MTI: Theory, Extensions, Adaptive, Guessing, Wordle, Budget, Additions, Circuit
-lake build wordle_fb circuit_eval   # executables
-lake env lean Axioms.lean > ../axioms_output.txt   # #print axioms for 87 theorems
-../check_vectors.sh             # differential test vs exp/data/fb_vectors.txt -> vectors=5459241 mismatches=0
+lake build                      # library MTI: Theory, Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Circuit
+lake build circuit_eval         # executable
+lake env lean Axioms.lean > ../axioms_output.txt   # #print axioms for 91 theorems
 grep -rnwE 'sorry|admit|axiom|native_decide' MTI/*.lean *.lean   # no output
 ```
 
 Toolchain: Lean `v4.38.0-rc2`, Mathlib `v4.38.0-rc2` (lake cache). Files: `MTI/Theory.lean` (T1–T5b),
-`MTI/Extensions.lean`, `MTI/Adaptive.lean`, `MTI/Guessing.lean`, `MTI/Wordle.lean`, `MTI/Budget.lean`,
-`MTI/Additions.lean`, `MTI/Circuit.lean`,
-`WordleMain.lean`, `CircuitMain.lean` (executables), `Axioms.lean`; `lean/check_vectors.sh`.
+`MTI/Extensions.lean`, `MTI/Adaptive.lean`, `MTI/Guessing.lean`, `MTI/Budget.lean`,
+`MTI/Additions.lean`, `MTI/Battleship.lean`, `MTI/Circuit.lean`, `CircuitMain.lean` (executable), `Axioms.lean`.
+The Wordle kernel (`Wordle.lean`, `WordleMain.lean`, `check_vectors.sh`) is no longer part of the development
+(it remains in the git history).
 
 ## Definitions (Theory.lean)
 
@@ -145,7 +147,7 @@ theorem tightness :
 
 ### T3 — Adaptive chain rule
 
-Status: PROVED. Two-stage kernel `adaptive2 P₁ P₂ θ (o₁,o₂) = P₁ θ o₁ * P₂ θ o₁ o₂`. n-round form: `adaptiveKernel step n θ h` is defined recursively (round t channel `step t θ h` depends on the history `h : Fin t → O`); proved Λ ≤ ∏_{t<n} B_t for any per-round bounds B_t on the conditional revelations, hence Λ ≤ |O|^n for stochastic rounds. Extra hypothesis `[Nonempty O]` in the n-round versions: without it the product form is false (O = ∅, B 0 = 1, B 1 = −1: hB is vacuous at t=1 since there are no histories, Λ(K₂)=0 > −1). The |O|^n corollary would also hold for O = ∅, but it is stated with `[Nonempty O]` too (harmless: a round with no possible observation is meaningless). The Wordle corollary is formalised in Guessing.lean (`Wordle.wordle_ceiling`, below). Variable-length strategies: Adaptive.lean.
+Status: PROVED. Two-stage kernel `adaptive2 P₁ P₂ θ (o₁,o₂) = P₁ θ o₁ * P₂ θ o₁ o₂`. n-round form: `adaptiveKernel step n θ h` is defined recursively (round t channel `step t θ h` depends on the history `h : Fin t → O`); proved Λ ≤ ∏_{t<n} B_t for any per-round bounds B_t on the conditional revelations, hence Λ ≤ |O|^n for stochastic rounds. Extra hypothesis `[Nonempty O]` in the n-round versions: without it the product form is false (O = ∅, B 0 = 1, B 1 = −1: hB is vacuous at t=1 since there are no histories, Λ(K₂)=0 > −1). The |O|^n corollary would also hold for O = ∅, but it is stated with `[Nonempty O]` too (harmless: a round with no possible observation is meaningless). The Battleship corollary instantiates this n-round form (`Battleship.schedule_revelation_le`, below). Variable-length strategies: Adaptive.lean.
 
 `MTI.chain_rule_bound` — `lean/MTI/MTI/Theory.lean:200`
 
@@ -289,128 +291,72 @@ has |O_q| outcomes puts zero mass elsewhere, and `supportCard P` counts its poss
 `sequential_experience_theorem` is T1 (`experience_theorem_det`) instantiated with action set `Fin n → A`
 and a tree channel; its content is the reduction, not a new inequality.
 
-## Guessing games and the Wordle ceiling (Guessing.lean)
+## Guessing games (Guessing.lean)
 
 Deterministic strategy `guess : (t : ℕ) → (Fin t → Pat) → G`, feedback `fb : G → Θ → Pat`, injective naming
-`w : Θ → G` (G arbitrary, e.g. `Word 5 = Fin 5 → Char`). `hist t θ` is defined by well-founded recursion.
+`w : Θ → G` (G arbitrary). `hist t θ` is defined by well-founded recursion.
 
 | paper | Lean | file:line |
 |---|---|---|
-| strategy kernel = paper's `adaptiveKernel` is deterministic | `hist_kernel`, `revelation_hist` | Guessing.lean:55, 76 |
-| padding convention | `solvedWithin_iff` | Guessing.lean:101 |
-| ceiling #histories/|Θ| (T1 + chain rule instantiated) | `guessing_ceiling_image` | Guessing.lean:137 |
-| ceiling |Pat|^t/|Θ| | `guessing_ceiling` | Guessing.lean:170 |
-| guess-2 ceiling n(g)/|Θ| | `guessing_ceiling_two` | Guessing.lean:182 |
-| Prop. consistent agents attain | `consistent_attains` | Guessing.lean:203 |
-| Wordle: ≤ 243^t/M | `Wordle.wordle_ceiling` | Guessing.lean:239 |
-| Wordle guess 2: ≤ n(g)/M | `Wordle.wordle_ceiling_two` | Guessing.lean:254 |
+| strategy kernel = paper's `adaptiveKernel` is deterministic | `hist_kernel`, `revelation_hist` | Guessing.lean:52, 73 |
+| padding convention | `solvedWithin_iff` | Guessing.lean:98 |
+| ceiling #histories/|Θ| (T1 + chain rule instantiated) | `guessing_ceiling_image` | Guessing.lean:134 |
+| ceiling |Pat|^t/|Θ| | `guessing_ceiling` | Guessing.lean:167 |
+| guess-2 ceiling n(g)/|Θ| | `guessing_ceiling_two` | Guessing.lean:179 |
+| Prop. consistent agents attain | `consistent_attains` | Guessing.lean:200 |
 
 The proof of `guessing_ceiling_image` applies `experience_theorem_det` with uniform prior, action set
 `Option Θ` (the answer named by the padded guess, `none` for non-answers), identification gain and the
 deterministic channel `adaptiveKernel (stepK fb guess) t`; s₀ ≤ 1/|Θ| and Λ = #image(hist t) ≤ |Pat|^t.
 
-## Wordle kernel (Wordle.lean)
+## Battleship kernel and exact instance (Battleship.lean, namespace `MTI.Battleship`)
 
-Words: `abbrev Word (n : ℕ) := Fin n → Char` (Wordle n = 5; all theorems are for general n). Feedback (line 40):
-
-```lean
-def rank (g a : Word n) (i : Fin n) : ℕ := #(univ.filter fun j => j < i ∧ g j = g i ∧ g j ≠ a j)
-def avail (g a : Word n) (c : Char) : ℕ := #(univ.filter fun j => a j = c ∧ g j ≠ a j)
-def feedback (g a : Word n) : Fin n → Color := fun i =>
-  if g i = a i then .green
-  else if rank g a i < avail g a (g i) then .yellow else .gray
-```
-
-This is the closed form of the standard two-pass rule (greens first; non-green guess letters scanned left to right, each yellow consuming one unmatched answer occurrence): after `rank i` earlier same-letter non-green positions, `avail − min(rank, avail)` occurrences remain, which is > 0 iff `rank < avail`. Equivalence to the imperative two-pass implementation is proved in Lean (`twoPass_eq_feedback`, section "two-pass algorithm = closed form" below); the differential test below additionally checks the Python implementations and the compiled executable against the verified function. Properties (a)–(e), proved:
-
-### (a) all-green on self
-
-`MTI.Wordle.feedback_self` — `lean/MTI/MTI/Wordle.lean:50`
+The paper's running example. Definitions (lines 42–91):
 
 ```lean
-theorem feedback_self (w : Word n) : feedback w w = fun _ => .green
+abbrev Cell (r c : ℕ) := Fin r × Fin c
+abbrev Board (r c k : ℕ) := Fin k → Finset (Cell r c)          -- ship i occupies b i
+abbrev Outcome (k : ℕ) := Option (Fin k × Bool)                 -- water | hit ship i (sunk?)
+def occupied (b : Board r c k) : Finset (Cell r c) := univ.biUnion b
+def hitShip (b : Board r c k) (x : Cell r c) : Option (Fin k) :=
+  (List.finRange k).find? (fun i => decide (x ∈ b i))
+def shot (b : Board r c k) (H : Finset (Cell r c)) (x : Cell r c) : Outcome k :=
+  match hitShip b x with
+  | none => none
+  | some i => some (i, decide (b i ⊆ insert x H))
+noncomputable def hitGain (b : Θ → Board r c k) (θ : Θ) (a : Cell r c) : ℝ :=
+  if a ∈ occupied (b θ) then 1 else 0
 ```
 
-### (b) green iff letters agree
+Worlds range over any finite type `Θ` with boards `b : Θ → Board r c k`, so every prior over boards is covered;
+questions are arbitrary `q : Θ → Bool`; channels are `detCh` (Budget.lean). An adaptive schedule is
+`e : (t : ℕ) → (Fin t → Obs k) → Θ → Obs k` with `Obs k = Outcome k ⊕ Bool` and a fixed type schedule
+`isShot : ℕ → Bool`.
 
-`MTI.Wordle.feedback_green_iff` — `lean/MTI/MTI/Wordle.lean:54`
+| paper | Lean | line |
+|---|---|---|
+| |Outcome k| = 2k+1 (= 9 for four ships) | `card_outcome` | 67 |
+| a shot is water iff the tile is unoccupied | `shot_eq_none_iff` | 81 |
+| question: Λ ≤ 2 | `question_revelation_le_two` | 110 |
+| question: Λ = 2 iff both answers occur | `question_revelation_eq_two` | 115 |
+| one question at most doubles success (any goal, any policy) | `question_one_bit` | 127 |
+| shot: Λ ≤ 2k+1 | `shot_revelation_le` | 135 |
+| one shot: next-shot hit rate ≤ (2k+1)·s₀ | `shot_hit_bound` | 144 |
+| first shot cannot sink a ship with ≥ 2 tiles | `first_shot_not_sunk` | 154 |
+| first shot: Λ ≤ k+1 | `first_shot_revelation_le` | 169 |
+| schedule: Λ ≤ ∏ (2k+1 or 2) | `schedule_revelation_le` | 212 |
+| Battleship ceiling: success ≤ ∏ (2k+1 or 2) · s₀ | `battleship_ceiling` | 249 |
+| ∏ = (2k+1)^#shots · 2^#questions | `prod_roundBound` | 262 |
+| counting form | `battleship_ceiling_pow` | 271 |
+| strip 1×5, one ship of length 2, uniform: s₀ = 1/2 | `strip_blind` | 320 |
+| s_full = 1 | `strip_full` | 327 |
+| question "covers tile 2?": Λ = 2, s* = 1 = Λ·s₀ | `strip_question` | 337 |
+| every channel with Λ ≤ L: s* ≤ L/2 and s* ≤ 1 | `strip_value_le` | 354 |
+| every first shot x: Λ = 2, blind value of "second shot (another tile) hits" = 1/2, s* = 1/2 at the centre, 3/4 elsewhere | `strip_shot` | 373 |
 
-```lean
-theorem feedback_green_iff (g a : Word n) (i : Fin n) :
-    feedback g a i = .green ↔ g i = a i
-```
-
-### combinatorial core (rank lemma)
-
-`MTI.Wordle.card_rank_lt` — `lean/MTI/MTI/Wordle.lean:63`
-
-```lean
-theorem card_rank_lt (p : Fin n → Prop) [DecidablePred p] (t : ℕ) :
-    #(univ.filter fun i => p i ∧ #(univ.filter fun j => j < i ∧ p j) < t) =
-      min #(univ.filter p) t
-```
-
-### (c) multiset spec
-
-`MTI.Wordle.nongray_count` — `lean/MTI/MTI/Wordle.lean:117`
-
-```lean
-theorem nongray_count (g a : Word n) (c : Char) :
-    #(univ.filter fun i => feedback g a i ≠ .gray ∧ g i = c) = min (count g c) (count a c)
-```
-
-### two-pass algorithm = closed form
-
-`MTI.Wordle.twoPass_eq_feedback` — `lean/MTI/MTI/Wordle.lean:308`
-
-```lean
-theorem twoPass_eq_feedback (g a : Word n) : twoPass g a = feedback g a
-```
-
-`twoPass` = fold of `pass2Step` (mutable count map via `Function.update`, colours written left to right)
-started from `pass1` (fold counting non-green answer letters). This pins down left-to-right allocation of
-duplicate-letter yellows, which (a)–(c) alone do not (a right-to-left variant also satisfies (a)–(c)).
-(d) and (e) below are generic facts about candidate filtering that hold for any feedback function.
-
-### (d) soundness of candidate filtering
-
-`MTI.Wordle.answer_consistent` — `lean/MTI/MTI/Wordle.lean:329`
-
-```lean
-theorem answer_consistent (ans : Word n) (guesses : List (Word n)) :
-    consistent ans (history ans guesses)
-```
-
-`MTI.Wordle.consistent_history_iff` — `lean/MTI/MTI/Wordle.lean:337`
-
-```lean
-theorem consistent_history_iff (a b : Word n) (guesses : List (Word n)) :
-    consistent b (history a guesses) ↔ ∀ g ∈ guesses, feedback g b = feedback g a
-```
-
-### (e) indistinguishability
-
-`MTI.Wordle.indistinguishable` — `lean/MTI/MTI/Wordle.lean:348`
-
-```lean
-theorem indistinguishable (a b : Word n) (guesses : List (Word n))
-    (h : ∀ g ∈ guesses, feedback g a = feedback g b) :
-    history a guesses = history b guesses ∧
-      ∀ cand, consistent cand (history a guesses) ↔ consistent cand (history b guesses)
-```
-
-`consistent cand hist := ∀ p ∈ hist, feedback p.1 cand = p.2`; `history ans guesses := guesses.map fun g => (g, feedback g ans)`; `count w c := #(univ.filter fun i => w i = c)`.
-
-## Executable and differential test
-
-`lean_exe wordle_fb` (root `WordleMain.lean`) reads `guess answer` lines from stdin and prints G/Y/B strings (`ERR` for malformed lines); it calls exactly the verified `feedback`. `#guard` sanity checks in Wordle.lean (speed/abide=BBYBY, eerie/there=YBYBG, llama/hello=YYBBB, crane/crane=GGGGG) run at build time.
-
-Result of `lean/check_vectors.sh` against `exp/data/fb_vectors.txt` (all 2315×2315 answer pairs + 100k random allowed×answer + hand-checked edge cases):
-
-```
-vectors=5459241 mismatches=0
-```
-(~23 s wall.)
+All are instances of `experience_theorem`, `revelation_le_card`, `revelation_det`, `chain_rule_rounds`,
+`budget_value_le` and `bayesValue_le_revelation_mul`. The strip values are computed by `decide` on the finite outcome
+table (`shot_strip`, `mem_occupied_strip`) and `norm_num` on the resulting rationals (no `native_decide`).
 
 ## `#print axioms` output (lake env lean Axioms.lean)
 
@@ -464,16 +410,40 @@ vectors=5459241 mismatches=0
 'MTI.guessing_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.guessing_ceiling_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.consistent_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MTI.Wordle.wordle_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MTI.Wordle.wordle_ceiling_two' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MTI.Wordle.feedback_self' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MTI.Wordle.feedback_green_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MTI.Wordle.card_rank_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MTI.Wordle.nongray_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MTI.Wordle.twoPass_eq_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MTI.Wordle.answer_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MTI.Wordle.consistent_history_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MTI.Wordle.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_garble_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.bayes_recommendation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.recValue_le_bayesValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.bayesValue_le_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.budget_value_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_mix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.budget_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_leak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.ident_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.det_channel_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.subset_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.control_le_revelation_log'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.certificate_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.chain_rule_rounds'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.consistent_attains_solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.input_output_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Battleship.card_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Battleship.shot_eq_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Battleship.question_revelation_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Battleship.question_revelation_eq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Battleship.question_one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Battleship.shot_revelation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Battleship.shot_hit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Battleship.first_shot_not_sunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Battleship.first_shot_revelation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Battleship.schedule_revelation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Battleship.battleship_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Battleship.prod_roundBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Battleship.battleship_ceiling_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Battleship.strip_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Battleship.strip_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Battleship.strip_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Battleship.strip_value_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Battleship.strip_shot' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Circuit.equiv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Circuit.equiv_iff_denote' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Circuit.evalAll_getD' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -491,28 +461,24 @@ vectors=5459241 mismatches=0
 3. **T3 n-round** — general per-round bounds `B t`, product form, with `[Nonempty O]`; without it the product form is false (O = ∅, B 0 = 1, B 1 = −1: hB vacuous at t = 1, Λ = 0 > −1). Trees also assume `[Nonempty O]` (needed for `sup'`).
 4. **Logs** — natural log for T1/T5b log corollaries; T5 also in bits. Positivity hypotheses because `Real.log 0 = 0`. Attainable control, Shtarkov and input–output are stated multiplicatively.
 5. **T5b** needs M ≥ 1; `shtarkov_lower` needs a nonempty alphabet.
-6. **Wordle ceiling** — deterministic strategies defined on all histories; randomized agents are averages (paper). Answers indexed by `Fin M` with injective naming into `Word 5`; n(trace) = 150 is computed in Python.
+6. **Battleship ceiling** — deterministic strategies defined on all histories; the type of each round (shot or question) is a fixed schedule `isShot`, the tile or question may depend on the history; randomized agents are averages and an adaptive order of types follows from the tree chain rule (paper). Boards are arbitrary families of tile sets (validity is never used); the ship hit is the first in label order.
 7. **Certificate lemma** — only the deterministic inequality; the confidence statement (Clopper–Pearson under i.i.d. sampling) is informal.
 
 No statement of the paper was found to be false as written.
 
-## Additions (certificates, Wordle 238 bound, sharper corollaries)
+## Additions (certificates, sharper corollaries)
 
 ### `Additions.lean`
 
 | paper | Lean | line |
 |---|---|---|
-| T1 log form under `0 < s` only (s₀ > 0 derived) | `control_le_revelation_log'` | Additions.lean:30 |
-| Certificate, outside input first: `B·Bm·s₀ < s` and `∀ o', Λ(P(·|·,o')) ≤ Bm` ⇒ `B < Λ(P')` | `certificate_pre` | Additions.lean:53 |
-| n-round chain rule with `0 ≤ B t` (no `[Nonempty O]`) | `chain_rule_rounds'` | Additions.lean:76 |
-| Consistent agents, padded game end to end: #solved = #histories | `consistent_attains_solved` | Additions.lean:98 |
-| Input–output, per-goal form `Σ_{g∈G} ≤ Λ(P)·Σ_{g∈G} max_a W̄(g|a)` | `input_output_sharp` | Additions.lean:121 |
-| Four greens + one yellow never occur (any guess, any length) | `no_four_green_one_yellow` | Additions.lean:139 |
-| 238 realizable patterns (`decide`, kernel reduction) | `card_realizable`, `feedback_mem_realizable` | Additions.lean:156, 158 |
-| Wordle ceiling 238^t/M | `wordle_ceiling_238` | Additions.lean:165 |
+| T1 log form under `0 < s` only (s₀ > 0 derived) | `control_le_revelation_log'` | Additions.lean:27 |
+| Certificate, outside input first: `B·Bm·s₀ < s` and `∀ o', Λ(P(·|·,o')) ≤ Bm` ⇒ `B < Λ(P')` | `certificate_pre` | Additions.lean:50 |
+| n-round chain rule with `0 ≤ B t` (no `[Nonempty O]`) | `chain_rule_rounds'` | Additions.lean:73 |
+| Consistent agents, padded game end to end: #solved = #histories | `consistent_attains_solved` | Additions.lean:95 |
+| Input–output, per-goal form `Σ_{g∈G} ≤ Λ(P)·Σ_{g∈G} max_a W̄(g|a)` | `input_output_sharp` | Additions.lean:118 |
 
-`certificate_pre`, `chain_rule_rounds'`, `consistent_attains_solved` and `no_four_green_one_yellow` adapt the
-probe code suggested during review.
+`certificate_pre`, `chain_rule_rounds'` and `consistent_attains_solved` adapt the probe code suggested during review.
 
 ### `Budget.lean` — the value of r worst-case bits
 
@@ -544,4 +510,4 @@ The supremum V(L) is not defined in Lean; its concavity is assembled on paper fr
 
 Public repository: https://github.com/SteliosKyriacou/A_Mathematical_Theory_of_Intelligence (the final commit
 hash of the submitted version is recorded in the paper's reproducibility statement and in the camera-ready version).
-The file formerly named `Round2.lean` is now `Additions.lean` (same theorems, same line numbers).
+The file formerly named `Round2.lean` is now `Additions.lean`.

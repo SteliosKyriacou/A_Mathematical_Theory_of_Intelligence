@@ -1,7 +1,7 @@
 import MTI.Guessing
 
 /-!
-# Additions: certificates, Wordle 238 bound, sharper corollaries
+# Additions: certificates and sharper corollaries
 
 * `control_le_revelation_log'`: the log form of T1 under the single hypothesis `0 < s`
   (positivity of `s₀` is derived from T1);
@@ -9,10 +9,7 @@ import MTI.Guessing
   memorised answers), may steer the experiments: `s ≤ Λ(P') · max_{o'} Λ(P(·|·,o')) · s₀`;
 * `chain_rule_rounds'`: the `n`-round chain rule with `0 ≤ B t` instead of `[Nonempty O]`;
 * `consistent_attains_solved`: Prop. "consistent agents convert perfectly" end-to-end for a
-  guessing game (padded consistent final guess ⇒ number solved = number of histories);
-* `no_four_green_one_yellow`, `card_realizable`, `wordle_ceiling_238`: four greens and one yellow
-  never occur for any guess, so at most 238 patterns are realizable and the Wordle ceiling
-  sharpens to `238^t / M`.
+  guessing game (padded consistent final guess ⇒ number solved = number of histories).
 
 The first four statements were suggested during review (as compiled probe code) and are
 adapted here.
@@ -132,57 +129,5 @@ theorem input_output_sharp (π : Θ → ℝ) (P : Θ → O → ℝ) (W : Θ → 
   rwa [hb] at h
 
 end InputOutputSharp
-
-namespace Wordle
-
-/-- Four greens and one yellow never occur, for any guess and answer (any word length). -/
-theorem no_four_green_one_yellow {n : ℕ} (g a : Word n) (i : Fin n)
-    (hi : feedback g a i = .yellow) (hj : ∀ j, j ≠ i → feedback g a j = .green) : False := by
-  have hne : g i ≠ a i := fun h => by
-    have := (feedback_green_iff g a i).mpr h; rw [this] at hi; cases hi
-  have hlt : rank g a i < avail g a (g i) := by
-    unfold feedback at hi; simp only [hne, ↓reduceIte] at hi; split_ifs at hi with h; exact h
-  obtain ⟨j, hj'⟩ := card_pos.mp (lt_of_le_of_lt (Nat.zero_le _) hlt)
-  simp only [mem_filter, mem_univ, true_and] at hj'
-  by_cases hji : j = i
-  · subst hji; exact hne hj'.1.symm
-  · exact hj'.2 ((feedback_green_iff g a j).mp (hj j hji))
-
-/-- Patterns that are not "four greens and one yellow". -/
-def realizable : Finset (Fin 5 → Color) :=
-  univ.filter fun p => ¬ ∃ i, p i = .yellow ∧ ∀ j, j ≠ i → p j = .green
-
-set_option maxRecDepth 100000 in
-theorem card_realizable : realizable.card = 238 := by decide
-
-theorem feedback_mem_realizable (g a : Word 5) : feedback g a ∈ realizable := by
-  simp only [realizable, mem_filter, mem_univ, true_and]
-  rintro ⟨i, hi, hj⟩
-  exact no_four_green_one_yellow g a i hi hj
-
-open Classical in
-/-- **Sharper Wordle ceiling (machine-checked):** `Pr[solved within t+1 guesses] ≤ 238^t / M`. -/
-theorem wordle_ceiling_238 {M : ℕ} [NeZero M] (w : Fin M → Word 5) (hw : Function.Injective w)
-    (guess : (t : ℕ) → (Fin t → (Fin 5 → Color)) → Word 5) (t : ℕ) :
-    (1 / (M : ℝ)) * (univ.filter fun θ =>
-        solvedWithin (fun g θ => feedback g (w θ)) guess w t θ).card ≤ (238 : ℝ) ^ t / M := by
-  have h := guessing_ceiling_image (fun g θ => feedback g (w θ)) guess w (fun _ => .green)
-    (fun g θ => feedback_allGreen_iff g (w θ)) hw t
-  rw [Fintype.card_fin] at h
-  refine h.trans (div_le_div_of_nonneg_right ?_ (Nat.cast_nonneg _))
-  have hsub : univ.image (hist (fun g θ => feedback g (w θ)) guess t) ⊆
-      Fintype.piFinset (fun _ : Fin t => realizable) := by
-    intro h hh
-    obtain ⟨θ, _, rfl⟩ := mem_image.mp hh
-    rw [Fintype.mem_piFinset]
-    intro i
-    change pat (fun g θ => feedback g (w θ)) guess θ i.val ∈ realizable
-    rw [pat_eq]
-    exact feedback_mem_realizable _ _
-  have := card_le_card hsub
-  rw [Fintype.card_piFinset, prod_const, card_realizable, card_univ, Fintype.card_fin] at this
-  exact_mod_cast this
-
-end Wordle
 
 end MTI

@@ -18,9 +18,5 @@ rev = "v4.38.0-rc2"
 name = "MTI"
 
 [[lean_exe]]
-name = "wordle_fb"
-root = "WordleMain"
-
-[[lean_exe]]
 name = "circuit_eval"
 root = "CircuitMain"

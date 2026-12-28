@@ -2,17 +2,18 @@
 
 Paths relative to the repository root. "RESULTS" = `exp/RESULTS.md`. These are the subset of the numbers of
 the combined manuscript (`paper/NUMBERS.md`, archived) that P1 still contains, plus a few derived by arithmetic
-(marked *derived*; one-line Python given). Recompute the Wordle/synthetic outputs with `bash exp/run_all.sh`.
+(marked *derived*; one-line Python given). Recompute the Battleship numbers with
+`.venv/bin/python papers/p1_theory/scripts/battleship_example.py` (→ `papers/p1_theory/scripts/out/battleship_example.json`,
+"BE" below) and the synthetic outputs with `bash exp/run_all.sh`.
 
 ## Formalization (Sec. 7; supplement S1)
 | number | source |
 |---|---|
 | Lean v4.38.0-rc2 | `lean/MTI/lean-toolchain` |
-| eight Lean files (Theory, Extensions, Adaptive, Guessing, Wordle, Budget, Additions, Circuit) | `ls lean/MTI/MTI/*.lean` (Basic.lean is an empty stub) |
-| 87 audited theorems; 79 for P1 results + Wordle kernel, 8 `MTI.Circuit.*` (companion P2) | `lean/axioms_output.txt` (`grep -c 'depends on axioms'` = 87; `grep 'depends on axioms' \| grep -c Circuit` = 8) |
+| eight Lean files (Theory, Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Circuit) | `lean/MTI/MTI.lean` imports (Basic.lean is an empty stub) |
+| 91 audited theorems; 83 for P1 (65 general + 18 `MTI.Battleship.*`), 8 `MTI.Circuit.*` (companion P2) | `lean/axioms_output.txt` (`grep -c 'depends on axioms'` = 91; `grep -c Battleship` = 18; `grep 'depends on axioms' \| grep -c Circuit` = 8) |
 | axioms propext / Classical.choice / Quot.sound or a subset | `lean/axioms_output.txt`, `lean/REPORT.md` |
 | Lean names and file:line in Table S1 (supplement.pdf) | `lean/REPORT.md`; checked against `lean/MTI/MTI/*.lean` (unchanged from combined paper) |
-| 5,459,241 vectors, 0 mismatches; 2315² pairs + 100,000 random + 16 hand cases | `lean/REPORT.md`, RESULTS §2 |
 | counterexample O=∅, B0=1, B1=−1 | `lean/REPORT.md` (T3) |
 
 ## Synthetic checks (supplement S2; quoted in Sec. 3, Sec. 4.1 "median channel relevance about 4%" and Sec. 9.3)
@@ -23,33 +24,27 @@ the combined manuscript (`paper/NUMBERS.md`, archived) that P1 still contains, p
 | T2 equality k=0..10 | `exp/out/synth_checks.json` ("T2") |
 | 83,564 systems with R>0; Γ*/R max 0.9985, median 0.041 (≈4%), 34% zero | `exp/out/synth_checks.json` ("Gamma_over_L_optimal_policy": n, max, median, frac_zero) |
 
-## Wordle (Abstract; Sec. 1; Cor. "Wordle ceiling"; Sec. 4.5; Sec. 6.1)
+## Battleship (Abstract; Sec. 1; Cor. "Battleship ceiling"; Sec. 3 (Shannon bits); Sec. 4 (innate knowledge); Sec. 6.1–6.2)
 | number | source |
 |---|---|
-| 2315 answers, 12,972 allowed | `exp/data/answers.txt`, `allowed.txt`, `exp/data/SOURCES.md` |
-| s0=1/2315, log2(1/s0)=11.177, log2 243=7.925 | RESULTS header |
-| 238 of 243 patterns occur | RESULTS §2 |
-| 243/2315 = 0.105; 238/2315 = 0.103; 243² = 59049 > 2315 | *derived* `print(243/2315, 238/2315, 243**2)` |
-| n(trace)=150, n(slate)=147, n(crane)=142, n(soare)=127 | `exp/out/ai_pooled.json` ("ceiling"); trace=150 also RESULTS §4 |
-| 150/2315 = 0.0648 (6.48%); log2 150 = 7.23 | `exp/out/ai_pooled.json` (guess2_exact_any_opener, Gamma_guess2_exact_bits) |
-| soare 5.886 bits expected feedback entropy | RESULTS §3; `exp/out/agent_metrics.csv` (bayes, t=1, I) |
-| Bayes-greedy Λ1=127, s2=0.0190 (44 answers), ρ1=0.346; ρ2=0.940, ρ3=0.997 ("ρ_t ≥ 0.94 for t ≥ 2") | `exp/out/agent_metrics.csv` (agent=bayes, t=1..3: s, Lambda, ratio_mixture); distribution {2:44,…} RESULTS §3 |
-| consistent-random ρ_t = 1 in every seed × t; max(solved − Λ_t) = 0 over all agents/seeds/t | RESULTS §3 ("integer T1 check max excess = 0; cons-rand equality 100%"), `exp/out/agent_metrics_by_seed.csv` |
-| optimal policy salet, 3.421 guesses (Related Work) | Bertsimas & Paskov, Operations Research, abstract |
-| log2(12972/2315) = 2.49 bits (innate-knowledge example, hierarchical prior) | *derived* `math.log2(12972/2315)` = 2.486 |
-| R(P0) = log2 C(12972,2315) ≈ 8,771 bits; κ ≈ 0.03% | *derived* `(lgamma(12973)-lgamma(2316)-lgamma(10658))/log(2)` = 8771.37; `2.4863/8771.37` = 0.000283 |
-| 238^{k-1}/M; 238/2315 = 0.103; 238² = 56644 > 2315 | 238 machine-checked (`card_realizable`, Additions.lean); arithmetic *derived* |
-| χ = log2 44 / log2 127 = 0.781 (soare, t=1) | *derived* `math.log2(44)/math.log2(127)` = 0.7811 |
-
-## Worst-case vs Shannon bits (Sec. 3.2 example; Sec. 6.2 certificate example)
-| number | source |
-|---|---|
-| M=2315, β=0.003: R = log2(1+ε(M−1)) = 2.99; I = ε log2 M = 0.034 | *derived* `log2(1+0.003*2314)`=2.9895; `0.003*log2(2315)`=0.0335 |
-| s1 = β+(1−β)/M = 0.343%; certificate log2(s1 M) = 2.99 | *derived* `s=0.003+0.997/2315` = 0.003431; `log2(s*2315)` = 2.9895 |
-| d(s1‖s0) = 0.0059 bits | *derived* binary KL in bits, `s*log2(s*2315)+(1-s)*log2((1-s)/(1-1/2315))` = 0.00594 |
+| 8×8, four ships of length 2–5, 40 shots / 15 questions; generator prior | BattleshipQA rules (Grand et al. 2026); `exp/p3/README.md` §2; `exp/p3/battleship/bs_core.py` |
+| question Λ ≤ 2 (= 2 iff both answers occur); shot Λ ≤ 2k+1 = 9; first shot Λ ≤ k+1 = 5 | machine-checked: `question_revelation_le_two`, `question_revelation_eq_two`, `shot_revelation_le`, `card_outcome`, `first_shot_revelation_le` (Battleship.lean) |
+| log2 9 = 3.17, log2 5 = 2.32, 40 log2 9 + 15 = 141.8 | BE game.log2_9, log2_5, budget_bits |
+| 35 multisets L; log2 #boards 21.5–29.2 | BE game.n_multisets, log2_boards_min/max (from `exp/p3/battleship/out/s0_by_L.json` n_configs) |
+| s0 = 0.146–0.371, always a central tile (D4/D5/E4/E5) | BE game.s0_min/max; s0_by_L.json argmax |
+| control ceiling log2(1/s0) = 1.43–2.78 bits | BE game.ceiling_bits_min/max |
+| 9 s0 > 1 for every L (min 9·0.146 = 1.31) | BE game.nine_s0_min |
+| (2k+1)^t 2^q s0 ceiling | machine-checked `battleship_ceiling`, `battleship_ceiling_pow` (fixed schedule); adaptive order on paper (Thm tree) |
+| innate knowledge of L: R(P0) = log2 35 = 5.13; Γ* = 0, κ = 0 | BE game.innate (R_bits; Gamma_star_bits = −7e−7, i.e. 0 up to the 6-decimal rounding of the stored marginals; exactly 0 because every L's best tile is central and the four central tiles are equivalent under the board symmetries, which leave the generator invariant) |
+| strip 1×5, one ship of length 2: s0 = 1/2, s_full = 1, L_c = 2, ceiling 1 bit | BE strip; machine-checked `strip_blind`, `strip_full` |
+| question "covers tile 2?": Λ = 2, s* = 1, Γ* = R = 1 | BE strip.question; machine-checked `strip_question` |
+| V(L) = min(L/2, 1); D(2) = 1 (menu {2,4}) | BE strip.V (LP, max deviation 0), D2; upper bound machine-checked `strip_value_le`; equality by corner test (paper) |
+| first shot: Λ = 2; blind value 1/2; s* = 3/4 (tiles 1,2,4,5), 1/2 (tile 3); Γ* = log2(3/2) = 0.585, 0; κ = 0.585 | BE strip.first_shot; machine-checked `strip_shot` |
+| certificate example L = {2,3,4,5}: s0 = 0.292 (E4), N = 512,497,728 boards, β = 0.01, s1 = 0.299, certificate 0.035 bits | BE game.cert (s0, N, s1, certificate_bits) |
+| peeking channel R = log2(1+β(N−1)) = 22.3 bits; I ≤ β log2 N = 0.29 bits; d(s1‖s0) = 0.00017 bits; log2(1/s0) = 1.78 | BE game.cert (R_peek_bits, I_peek_upper_bits, fano_kl_bits); *derived* `math.log2(1/0.291676)` = 1.777 |
 
 ## Companion papers
-P1 quotes no numbers from the companion papers; Sec. 8 ("Why it matters for evaluation") and Sec. 9.2 give only qualitative pointers.
+P1 quotes no results from the companion papers (the Battleship prior marginals in `exp/p3/battleship/out/s0_by_L.json` are an exact enumeration of the published generator, not an empirical result); Sec. 8 ("Why it matters for evaluation") and Sec. 9.2 give only qualitative pointers.
 
 ## Value of r bits (Sec. 5; Prop. "exact cases and a gap"; App. A)
 | number | source |

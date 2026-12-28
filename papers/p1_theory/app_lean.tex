@@ -1,7 +1,7 @@
 \section{Lean Formalization: Map and Exact Statements}
 \label{app:lean}
 
-Table~\ref{tab:leanmap} maps each result to its Lean name. All are in namespace \lean{MTI}. File letters: \file{Theory.lean} (T), \file{Extensions.lean} (E), \file{Adaptive.lean} (D; namespace \lean{MTI.DTree}), \file{Guessing.lean} (G), \file{Wordle.lean} (W; namespace \lean{MTI.Wordle}), \file{Budget.lean} (B), \file{Additions.lean} (R; Wordle items in namespace \lean{MTI.Wordle}) and \file{Circuit.lean} (namespace \lean{MTI.Circuit}; the companion paper's circuit checker, not listed here), all under \file{lean/MTI/MTI/}. Every listed theorem depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, or a subset of them (output of \file{lean/MTI/Axioms.lean}, stored in \file{lean/axioms\_output.txt}). The Lean identifier \lean{revelation P} denotes the revelation factor $\Lambda(P)=2^{R(P)}$.
+Table~\ref{tab:leanmap} maps each result to its Lean name. All are in namespace \lean{MTI}. File letters: \file{Theory.lean} (T), \file{Extensions.lean} (E), \file{Adaptive.lean} (D; namespace \lean{MTI.DTree}), \file{Guessing.lean} (G), \file{Budget.lean} (B), \file{Additions.lean} (R) and \file{Battleship.lean} (S; namespace \lean{MTI.Battleship}); \file{Circuit.lean} (namespace \lean{MTI.Circuit}) serves a companion paper and is not listed here, all under \file{lean/MTI/MTI/}. Every listed theorem depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, or a subset of them (output of \file{lean/MTI/Axioms.lean}, stored in \file{lean/axioms\_output.txt}). The Lean identifier \lean{revelation P} denotes the revelation factor $\Lambda(P)=2^{R(P)}$.
 
 \begin{table}[!htbp]
 \centering\scriptsize
@@ -10,33 +10,29 @@ Table~\ref{tab:leanmap} maps each result to its Lean name. All are in namespace 
 paper & Lean name & file:line\\
 \midrule
 Thm.~\ref{thm:experience} (T1) & \lean{experience\_theorem}, \lean{experience\_theorem\_det} & T:69, E:47\\
-\quad log form & \lean{control\_le\_revelation\_log'} (only $s>0$), \lean{control\_le\_revelation\_log} & R:30, T:121\\
+\quad log form & \lean{control\_le\_revelation\_log'} (only $s>0$), \lean{control\_le\_revelation\_log} & R:27, T:121\\
 Cor.~\ref{cor:card} (T1b) & \lean{one\_le\_revelation}, \lean{revelation\_le\_card}, \lean{experience\_theorem\_card}, \lean{revelation\_le\_card\_worlds}, \lean{revelation\_det} & T:108, 100, 113; E:152, 184\\
 Thm.~\ref{thm:attainable} & \lean{success\_le\_bayesValue}, \lean{bayesValue\_attained}, \lean{blindValue\_le\_bayesValue}, \lean{bayesValue\_le\_revelation\_mul} & E:61, 73, 84, 95\\
 Thm.~\ref{thm:tight} (T2) & \lean{tightness} & T:176\\
 Prop.~\ref{prop:tight-any} & \lean{ml\_attains} & E:131\\
 Thm.~\ref{thm:chain} (T3) & \lean{chain\_rule\_bound}, \lean{chain\_rule} & T:200, 216\\
-\quad $n$ rounds & \lean{chain\_rule\_rounds}, \lean{chain\_rule\_rounds'}, \lean{revelation\_rounds\_le\_card\_pow} & T:247, R:76, T:264\\
+\quad $n$ rounds & \lean{chain\_rule\_rounds}, \lean{chain\_rule\_rounds'}, \lean{revelation\_rounds\_le\_card\_pow} & T:247, R:73, T:264\\
 Thm.~\ref{thm:tree} & \lean{revelation\_tree\_le}, \lean{revelation\_tree\_le\_paths}, \lean{revelation\_tree\_le\_pow}, \lean{tree\_experience\_theorem} & D:89, 124, 148, 159\\
 Lemma~\ref{lem:random} & \lean{revelation\_coinMix}, \lean{revelation\_coinMix\_le}, \lean{revelation\_indep\_coin}, \lean{randomized\_experience\_theorem} & E:251, 265, 277, 284\\
-Lemma~\ref{lem:certificate} (a), (b) & \lean{certificate}; \lean{certificate\_pre} (expectation form) & E:361; R:53\\
+Lemma~\ref{lem:certificate} (a), (b) & \lean{certificate}; \lean{certificate\_pre} (expectation form) & E:361; R:50\\
 Thm.~\ref{thm:sequential} & \lean{sequential\_experience\_theorem} & D:175\\
-Cor.~\ref{cor:wordle} & \lean{wordle\_ceiling}, \lean{wordle\_ceiling\_two}, \lean{wordle\_ceiling\_238}; general: \lean{guessing\_ceiling\_image}, \lean{guessing\_ceiling}, \lean{guessing\_ceiling\_two}; channel: \lean{hist\_kernel}; padding: \lean{solvedWithin\_iff} & G:239, 254, R:165; G:137, 170, 182; 55; 101\\
-\quad 238 patterns & \lean{no\_four\_green\_one\_yellow}, \lean{card\_realizable}, \lean{feedback\_mem\_realizable} & R:139, 156, 158\\
+Cor.~\ref{cor:battleship} & question: \lean{question\_revelation\_le\_two}, \lean{question\_revelation\_eq\_two}, \lean{question\_one\_bit}; shot: \lean{card\_outcome}, \lean{shot\_revelation\_le}, \lean{shot\_hit\_bound}, \lean{first\_shot\_not\_sunk}, \lean{first\_shot\_revelation\_le}; ceiling: \lean{schedule\_revelation\_le}, \lean{battleship\_ceiling}, \lean{prod\_roundBound}, \lean{battleship\_ceiling\_pow} & S:110, 115, 127; 67, 135, 144, 154, 169; 212, 249, 262, 271\\
+Sec.~\ref{sec:battleship} (strip) & \lean{strip\_blind}, \lean{strip\_full}, \lean{strip\_question}, \lean{strip\_value\_le}, \lean{strip\_shot}; kernel: \lean{shot\_eq\_none\_iff} & S:320, 327, 337, 354, 373; 81\\
 Thm.~\ref{thm:action} (T4) & \lean{control\_converse}, \lean{control\_converse\_avg} & T:284, 300\\
-Cor.~\ref{thm:io} & \lean{input\_output\_sharp} (per goal), \lean{input\_output} & R:121, E:311\\
+Cor.~\ref{thm:io} & \lean{input\_output\_sharp} (per goal), \lean{input\_output} & R:118, E:311\\
 Thm.~\ref{thm:learning} (T5) & \lean{mixture\_dominance}, \lean{mixture\_regret}, \lean{mixture\_regret\_bits} & T:318, 323, 334\\
 Thm.~\ref{thm:learning-converse} (T5b) & \lean{learning\_converse}, \lean{learning\_converse\_log} & T:345, 363\\
 Thm.~\ref{thm:shtarkov} & \lean{shtarkov\_lower}, \lean{nml\_regret}, \lean{nml\_sum} & E:225, 219, 214\\
-Prop.~\ref{prop:consistent} & \lean{consistent\_attains} (counting core), \lean{consistent\_attains\_solved} (padded game) & G:203, R:98\\
+Prop.~\ref{prop:consistent} & \lean{consistent\_attains} (counting core), \lean{consistent\_attains\_solved} (padded game); channel: \lean{hist\_kernel}, \lean{revelation\_hist}; padding: \lean{solvedWithin\_iff}; ceiling: \lean{guessing\_ceiling\_image}, \lean{guessing\_ceiling} & G:200, R:95; G:52, 73; 98; 134, 167\\
 Thm.~\ref{thm:value}(i) & \lean{revelation\_garble\_le}, \lean{bayes\_recommendation}, \lean{recValue\_le\_bayesValue} & B:37, 53, 72\\
 Thm.~\ref{thm:value}(ii) & \lean{bayesValue\_le\_full}, \lean{budget\_value\_le}; mixing: \lean{revelation\_mix\_le}, \lean{budget\_mix} & B:84, 99; 108, 119\\
 Thm.~\ref{thm:value}(iv) & \lean{det\_channel\_menu} (deterministic channels are menus) & B:244\\
 Prop.~\ref{prop:value-cases}(a), (b) & \lean{ident\_value}, \lean{revelation\_leak}; \lean{subset\_gap} ($K_4$) & B:192, 180; 285\\
-Wordle kernel & all green on self \lean{feedback\_self}; green iff equal \lean{feedback\_green\_iff} & W:50, 54\\
-\quad & rank lemma \lean{card\_rank\_lt}; multiset count \lean{nongray\_count} & W:63; 117\\
-\quad & two-pass algorithm \lean{twoPass\_eq\_feedback} & W:308\\
-\quad generic & candidate filtering \lean{answer\_consistent}, \lean{consistent\_history\_iff}; indistinguishability \lean{indistinguishable} & W:329, 337, 348\\
 \midrule
 Not formalized & see the list in Section~\ref{sec:formal} of the main paper & --\\
 \bottomrule
@@ -51,19 +47,19 @@ Not formalized & see the list in Section~\ref{sec:formal} of the main paper & --
   \item \emph{$n$-round and tree chain rules} assume \lean{[Nonempty O]}; \lean{chain\_rule\_rounds'} replaces this by $B_t\ge0$. Without either hypothesis the product form is false: with $O=\emptyset$, $B_0=1$, $B_1=-1$, the round-1 hypothesis holds vacuously (no histories), yet the 2-round revelation factor is $0>-1$.
   \item \emph{T4.} \lean{control\_converse\_avg} divides by $|G|$; for $G=\emptyset$ it reads $0\le0$ only because $x/0=0$ in Lean. This is not a strengthening; the paper assumes $M\ge1$.
   \item \emph{T5b} and the Shtarkov converse assume $M\ge1$ and a nonempty alphabet, respectively; T5b quantifies over predictors on a finite type.
-  \item \emph{Wordle corollary.} Strategies are deterministic and defined on all histories; ``solved within $t+1$ guesses'' is the event that some guess at round $s\le t$ names the answer, and \lean{solvedWithin\_iff} proves it equal to the padded event of Definition~\ref{def:padding}. The terminal action set is \lean{Option (Fin M)} (the answer named by the padded guess), so T1 applies with a finite action set.
+  \item \emph{Battleship corollary.} Strategies are deterministic and defined on all histories; whether round $t$ is a shot or a question is fixed in advance (\lean{isShot t}), while the tile shot and the question asked may depend on the history. Observations of both types share the type \lean{Outcome k ⊕ Bool}, and the hypotheses state that a shot round returns a shot outcome and a question round an answer. A board is \lean{Fin k → Finset (Fin r × Fin c)}; the hit goal is \lean{hitGain}, and the ship hit by a shot is the first in label order that occupies the tile (on valid boards ships are disjoint). In the exact instance, the second shot's goal \lean{hitNew x} gives zero gain at the first tile $x$.
+  \item \emph{Guessing games.} For Proposition~\ref{prop:consistent}, ``solved within $t+1$ guesses'' is the event that some guess at round $s\le t$ names the answer, and \lean{solvedWithin\_iff} proves it equal to the padded event of Definition~\ref{def:padding}.
   \item \emph{Trees.} All nodes share an ambient finite alphabet; a node whose experiment has fewer outcomes puts no mass on the others, and \lean{supportCard} counts its possible outcomes.
   \item \emph{Sequential theorem.} \lean{sequential\_experience\_theorem} is T1 with action set \lean{Fin n → A} and channel \lean{pathProb T}; the action map \lean{act} may depend on the whole leaf, so non-anticipation (each action depends only on earlier outcomes) is not enforced. This is a harmless generalization; the modelling step that ties the experiment at each node to the action chosen there is on paper.
   \item \emph{Value of $r$ bits.} The Lean statements are about recommendation channels \lean{x : Θ → A → ℝ} and their value \lean{recValue}; the supremum $V(L)$ itself is not defined in Lean, and its concavity is assembled on paper from \lean{bayes\_recommendation}, \lean{recValue\_le\_bayesValue} and \lean{budget\_mix}. \lean{subset\_gap} is the instance $n=4$, $k=2$, with menus enumerated by \lean{decide}; it bounds \emph{deterministic} channels with at most two outputs, and \lean{det\_channel\_menu} proves only that a deterministic channel is worth at most some menu. The extension to stochastic channels with at most $k$ outputs (convexity of $s^*$ in $P$) and the realization of a menu by a deterministic channel are on paper.
 \end{enumerate}
 T1 needs neither $\sum_\theta\pi(\theta)=1$ nor $\sum_oP(o\mid\theta)=1$ nor $S\le1$; T5 in multiplicative form needs nonnegativity but not strict positivity of the prior; \lean{one\_le\_revelation} needs only $\sum_oP(o\mid\theta)=1$.
 
-\paragraph{Exact statements.} The Lean statements are given verbatim in the source files and summarized, with the build and audit commands, in \file{lean/REPORT.md}. The definitions underlying every statement are: \lean{success π S P Q} $=\sum_\theta\pi(\theta)\sum_oP(\theta,o)\sum_aQ(o,a)S(\theta,a)$; \lean{blindValue π S} $=\max_a\sum_\theta\pi(\theta)S(\theta,a)$; \lean{colMax P o} $=\max_\theta P(\theta,o)$ and \lean{revelation P} $=\sum_o$\lean{colMax P o}; \lean{bayesValue π S P} $=\sum_o\max_a\sum_\theta\pi(\theta)P(\theta,o)S(\theta,a)$; \lean{adaptive2 P₁ P₂ θ (o₁,o₂) = P₁ θ o₁ * P₂ θ o₁ o₂}; \lean{rowMax W y} $=\max_aW(a,y)$; \lean{avgWorld π W a y} $=\sum_\theta\pi(\theta)W(\theta,a,y)$; \lean{recValue π S x} $=\sum_\theta\pi(\theta)\sum_ax(\theta,a)S(\theta,a)$; \lean{detCh f θ o} $=\ind{f(\theta)=o}$; maxima are \lean{Finset.sup'} over nonempty finite types, and all kernels are real-valued functions with the nonnegativity and normalization hypotheses stated in each theorem. Decision trees are the inductive type \lean{DTree Θ O} with constructors \lean{leaf} and \lean{node : (Θ → O → ℝ) → (O → DTree Θ O) → DTree Θ O}; \lean{pathProb T θ l} multiplies the node probabilities along the path to leaf \lean{l}. The Wordle kernel is
+\paragraph{Exact statements.} The Lean statements are given verbatim in the source files and summarized, with the build and audit commands, in \file{lean/REPORT.md}. The definitions underlying every statement are: \lean{success π S P Q} $=\sum_\theta\pi(\theta)\sum_oP(\theta,o)\sum_aQ(o,a)S(\theta,a)$; \lean{blindValue π S} $=\max_a\sum_\theta\pi(\theta)S(\theta,a)$; \lean{colMax P o} $=\max_\theta P(\theta,o)$ and \lean{revelation P} $=\sum_o$\lean{colMax P o}; \lean{bayesValue π S P} $=\sum_o\max_a\sum_\theta\pi(\theta)P(\theta,o)S(\theta,a)$; \lean{adaptive2 P₁ P₂ θ (o₁,o₂) = P₁ θ o₁ * P₂ θ o₁ o₂}; \lean{rowMax W y} $=\max_aW(a,y)$; \lean{avgWorld π W a y} $=\sum_\theta\pi(\theta)W(\theta,a,y)$; \lean{recValue π S x} $=\sum_\theta\pi(\theta)\sum_ax(\theta,a)S(\theta,a)$; \lean{detCh f θ o} $=\ind{f(\theta)=o}$; maxima are \lean{Finset.sup'} over nonempty finite types, and all kernels are real-valued functions with the nonnegativity and normalization hypotheses stated in each theorem. Decision trees are the inductive type \lean{DTree Θ O} with constructors \lean{leaf} and \lean{node : (Θ → O → ℝ) → (O → DTree Θ O) → DTree Θ O}; \lean{pathProb T θ l} multiplies the node probabilities along the path to leaf \lean{l}. The Battleship kernel is
 \begin{Verbatim}[fontsize=\footnotesize]
-def rank (g a : Word n) (i : Fin n) : ℕ := #(univ.filter fun j => j < i ∧ g j = g i ∧ g j ≠ a j)
-def avail (g a : Word n) (c : Char) : ℕ := #(univ.filter fun j => a j = c ∧ g j ≠ a j)
-def feedback (g a : Word n) : Fin n → Color := fun i =>
-  if g i = a i then .green
-  else if rank g a i < avail g a (g i) then .yellow else .gray
+abbrev Board (r c k : ℕ) := Fin k → Finset (Fin r × Fin c)
+abbrev Outcome (k : ℕ) := Option (Fin k × Bool)   -- water | hit ship i (sunk?)
+def hitShip (b : Board r c k) (x) : Option (Fin k) := (List.finRange k).find? (fun i => x ∈ b i)
+def shot (b : Board r c k) (H : Finset (Fin r × Fin c)) (x) : Outcome k :=
+  match hitShip b x with | none => none | some i => some (i, decide (b i ⊆ insert x H))
 \end{Verbatim}
-and \lean{twoPass\_eq\_feedback} proves that the imperative two-pass fold computes it.

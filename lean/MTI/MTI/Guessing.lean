@@ -1,8 +1,7 @@
 import MTI.Extensions
-import MTI.Wordle
 
 /-!
-# Deterministic guessing games and the Wordle ceiling
+# Deterministic guessing games and their ceiling
 
 A deterministic adaptive guessing game: worlds `θ : Θ` (the hidden answer), a set of guesses
 `G` (need not be finite), a deterministic feedback `fb : G → Θ → Pat` with a finite pattern set,
@@ -15,9 +14,7 @@ an injective naming `w : Θ → G` of the answers, and a deterministic adaptive 
   — proved by instantiating T1 (`experience_theorem_det`) and the chain rule;
 * `guessing_ceiling_image`: the sharper `≤ #{distinct histories} / |Θ|`, and for `t = 1` the
   guess-2 form `≤ n(g)/|Θ|`, `n(g)` = number of distinct patterns of the first guess;
-* `consistent_attains`: a consistent final guess attains `#{distinct histories}/|Θ|` exactly;
-* `wordle_ceiling`, `wordle_ceiling_two`: the instantiation with the verified Wordle kernel
-  (`|Pat| = 3^5 = 243`).
+* `consistent_attains`: a consistent final guess attains `#{distinct histories}/|Θ|` exactly.
 -/
 
 open Finset
@@ -215,51 +212,5 @@ theorem consistent_attains {H : Type*} [DecidableEq H] (e : Θ → H) (q : H →
     exact ⟨θ', by simp [he, hq'], he⟩
 
 end Guessing
-
-/-! ## Instantiation with the verified Wordle kernel -/
-
-namespace Wordle
-
-instance : Fintype Color where
-  elems := {.green, .yellow, .gray}
-  complete := fun c => by cases c <;> simp
-
-theorem card_pattern : Fintype.card (Fin 5 → Color) = 243 := by
-  rw [Fintype.card_fun, Fintype.card_fin]; rfl
-
-theorem feedback_allGreen_iff (g a : Word 5) : feedback g a = (fun _ => .green) ↔ g = a := by
-  constructor
-  · intro h; funext i; exact (feedback_green_iff g a i).mp (congrFun h i)
-  · rintro rfl; exact feedback_self g
-
-open Classical in
-/-- **Wordle ceiling (machine-checked).** For any list of `M` distinct answers (`w` injective)
-with the uniform prior and any deterministic adaptive strategy, the probability of solving
-within `t+1` guesses is at most `243^t / M`. -/
-theorem wordle_ceiling {M : ℕ} [NeZero M] (w : Fin M → Word 5) (hw : Function.Injective w)
-    (guess : (t : ℕ) → (Fin t → (Fin 5 → Color)) → Word 5) (t : ℕ) :
-    (1 / (M : ℝ)) * (univ.filter fun θ =>
-        solvedWithin (fun g θ => feedback g (w θ)) guess w t θ).card ≤ (243 : ℝ) ^ t / M := by
-  have := guessing_ceiling (fun g θ => feedback g (w θ)) guess w (fun _ => .green)
-    (fun g θ => feedback_allGreen_iff g (w θ)) hw t
-  rw [card_pattern, Fintype.card_fin] at this
-  push_cast at this
-  exact this
-
-open Classical in
-/-- **Wordle guess-2 ceiling (machine-checked).** Within two guesses the success probability is
-at most `n(g)/M`, where `g` is the first guess and `n(g)` the number of distinct feedback
-patterns it produces over the `M` answers (`n(trace) = 150` for the 2315-word list, computed
-outside Lean). -/
-theorem wordle_ceiling_two {M : ℕ} [NeZero M] (w : Fin M → Word 5) (hw : Function.Injective w)
-    (guess : (t : ℕ) → (Fin t → (Fin 5 → Color)) → Word 5) :
-    (1 / (M : ℝ)) * (univ.filter fun θ =>
-        solvedWithin (fun g θ => feedback g (w θ)) guess w 1 θ).card ≤
-      (univ.image fun θ => feedback (guess 0 Fin.elim0) (w θ)).card / M := by
-  have := guessing_ceiling_two (fun g θ => feedback g (w θ)) guess w (fun _ => .green)
-    (fun g θ => feedback_allGreen_iff g (w θ)) hw
-  simpa using this
-
-end Wordle
 
 end MTI

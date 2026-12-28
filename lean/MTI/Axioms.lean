@@ -1,5 +1,5 @@
 import MTI
-open MTI MTI.Wordle MTI.DTree MTI.Circuit
+open MTI MTI.DTree MTI.Circuit
 -- Theory.lean: T1–T5b
 #print axioms experience_theorem
 #print axioms revelation_le_card
@@ -53,17 +53,6 @@ open MTI MTI.Wordle MTI.DTree MTI.Circuit
 #print axioms guessing_ceiling
 #print axioms guessing_ceiling_two
 #print axioms consistent_attains
-#print axioms wordle_ceiling
-#print axioms wordle_ceiling_two
--- Wordle.lean
-#print axioms feedback_self
-#print axioms feedback_green_iff
-#print axioms card_rank_lt
-#print axioms nongray_count
-#print axioms twoPass_eq_feedback
-#print axioms answer_consistent
-#print axioms consistent_history_iff
-#print axioms indistinguishable
 -- Budget.lean (value of r worst-case bits)
 #print axioms revelation_garble_le
 #print axioms bayes_recommendation
@@ -81,11 +70,26 @@ open MTI MTI.Wordle MTI.DTree MTI.Circuit
 #print axioms certificate_pre
 #print axioms chain_rule_rounds'
 #print axioms consistent_attains_solved
-#print axioms no_four_green_one_yellow
-#print axioms card_realizable
-#print axioms feedback_mem_realizable
-#print axioms wordle_ceiling_238
 #print axioms input_output_sharp
+-- Battleship.lean (P1 running example)
+#print axioms MTI.Battleship.card_outcome
+#print axioms MTI.Battleship.shot_eq_none_iff
+#print axioms MTI.Battleship.question_revelation_le_two
+#print axioms MTI.Battleship.question_revelation_eq_two
+#print axioms MTI.Battleship.question_one_bit
+#print axioms MTI.Battleship.shot_revelation_le
+#print axioms MTI.Battleship.shot_hit_bound
+#print axioms MTI.Battleship.first_shot_not_sunk
+#print axioms MTI.Battleship.first_shot_revelation_le
+#print axioms MTI.Battleship.schedule_revelation_le
+#print axioms MTI.Battleship.battleship_ceiling
+#print axioms MTI.Battleship.prod_roundBound
+#print axioms MTI.Battleship.battleship_ceiling_pow
+#print axioms MTI.Battleship.strip_blind
+#print axioms MTI.Battleship.strip_full
+#print axioms MTI.Battleship.strip_question
+#print axioms MTI.Battleship.strip_value_le
+#print axioms MTI.Battleship.strip_shot
 -- Circuit.lean
 #print axioms equiv_iff
 #print axioms equiv_iff_denote
