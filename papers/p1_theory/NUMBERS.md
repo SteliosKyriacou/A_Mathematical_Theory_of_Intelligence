@@ -6,7 +6,7 @@ the combined manuscript (`paper/NUMBERS.md`, archived) that P1 still contains, p
 `.venv/bin/python papers/p1_theory/scripts/battleship_example.py` (→ `papers/p1_theory/scripts/out/battleship_example.json`,
 "BE" below) and the synthetic outputs with `bash exp/run_all.sh`.
 
-## Formalization (Sec. 9; supplement S1)
+## Formalization (Sec. 10; supplement S1)
 | number | source |
 |---|---|
 | Lean v4.38.0-rc2 | `lean/MTI/lean-toolchain` |
@@ -16,7 +16,7 @@ the combined manuscript (`paper/NUMBERS.md`, archived) that P1 still contains, p
 | Lean names and file:line in Table S1 (supplement.pdf) | `lean/REPORT.md`; checked against `lean/MTI/MTI/*.lean` (Alpha rows: `grep -n '^theorem\|^lemma' lean/MTI/MTI/Alpha.lean`; Coding rows (letter K): `grep -nE '^(theorem\|lemma) ' lean/MTI/MTI/Coding.lean`) |
 | counterexample O=∅, B0=1, B1=−1 | `lean/REPORT.md` (T3) |
 
-## Synthetic checks (supplement S2; quoted in Sec. 3, Sec. 4.1 "median channel relevance about 4%" and Sec. 11.3)
+## Synthetic checks (supplement S2; quoted in Sec. 3, Sec. 4.1 "median channel relevance about 4%" and Sec. 12.3)
 | number | source |
 |---|---|
 | 100,000 systems; sizes 1..12; Dirichlet 10^U(−1,1); 20% deterministic | RESULTS §5, `exp/synth.py` |
@@ -44,7 +44,32 @@ the combined manuscript (`paper/NUMBERS.md`, archived) that P1 still contains, p
 | peeking channel R = log2(1+β(N−1)) = 22.3 bits; I ≤ β log2 N = 0.29 bits; d(s1‖s0) = 0.00017 bits; log2(1/s0) = 1.78 | BE game.cert (R_peek_bits, I_peek_upper_bits, fano_kl_bits); *derived* `math.log2(1/0.291676)` = 1.777 |
 
 ## Companion papers
-P1 quotes no results from the companion papers (the Battleship prior marginals in `exp/p3/battleship/out/s0_by_L.json` are an exact enumeration of the published generator, not an empirical result); Sec. 11 ("Implications for evaluating AI agents") and Sec. 11.2 give only qualitative pointers.
+P1 quotes no results from the companion papers (the Battleship prior marginals in `exp/p3/battleship/out/s0_by_L.json` are an exact enumeration of the published generator, not an empirical result); Sec. 12 ("Implications for evaluating AI agents") and Sec. 12.2 give only qualitative pointers. The one exception is Sec. 9 ("Predictions tested"), which runs reference agents on the engineering families of companion P2 and re-analyses the P2 AI-agent logs; its numbers are traced in the next section. No theorem depends on them.
+
+## Predictions tested (Sec. 9; abstract, Sec. 1 contribution list; Fig. "eng-predictions")
+All from `exp/eng/predictions/results.json` ("PR" below; regenerate with `.venv/bin/python exp/eng/predictions/report.py`,
+which also writes `RESULTS.md`, `out/tables.md` and the two figures, copied unchanged to `papers/p1_theory/figs/`).
+
+| number | source |
+|---|---|
+| families: logic 16 one-bit queries, airfoil 225 conditions / 62 outcomes / K ≤ 6, hydraulics 163,800 conditions / 16 bins / K ≤ 8, control frequency response 2,988 outcomes | P2 Table "The four families" (`papers/p2_engineering/sec_benchmark.tex`) |
+| logic prior 1.72 million functions (1,720,248), s0 = 0.0014 | PR logic.n_table, logic.s0 = 0.001399 |
+| airfoil 20 tasks; hydraulics surrogate 7,929 worlds; control 200 held-out plants | PR airfoil.uniform.n_tasks; fluids.N; control_mc.n_truth |
+| bound s_K ≤ V(Λ_K): 939 checks = 80 + 840 + 19, 0 violations | PR bound_checks.logic (80/0), airfoil_uniform + airfoil_conditioned (420 + 420 / 0), fluids (19/0); *derived* 80+840+19 = 939 |
+| logic V(2^K) = 2^K s0 up to K = 4 | PR logic.V_2K vs logic.ceiling (equal to 3 s.f. for K ≤ 4; 0.088 vs 0.090 at K = 6) |
+| ceiling overstates V by up to 1.04 bits; K = 9: V = 0.347 vs 0.716; K = 10: 0.548 vs 1 | PR logic.V_2K[9] = 0.3470, ceiling[9] = 0.7164, V_2K[10] = 0.5485; *derived* `max(log2(ceiling[K]/V_2K[K]))` = 1.044 at K = 9 (K = 10: 0.866). RESULTS.md's "1.06 bits (K = 10)" is info-max's loss against the ceiling, log2(1/0.480), not the ceiling–V gap |
+| V-guided agent within 0.01 bits of V for K ≤ 6, within 0.12 bits for K ≤ 16 | PR logic.dr rows policy = goalV, bits_lost_vs_V (max 0.009 for K ≤ 6; overall max 0.115 at K = 9). RESULTS.md's "0.10 bits (all K ≤ 16)" omits K = 9 |
+| exact optimum = 2^K s0 for K ≤ 3 | PR logic.sep[K].opt = V for K = 1..3 |
+| airfoil V(62) = s_full = 0.794; best single experiment 0.668 = 94% of V(Λ_1) (0.711), Λ_1 ≈ 16.5 | PR airfoil.uniform.s_full = 0.7938, opt1 = 0.6676, V_realized_mean.goal[1] = 0.7114, realized_log2L.goal[1] = 4.04 (2^4.04 = 16.5); *derived* 0.6676/0.7114 = 0.938 |
+| hydraulics: one gauge reading converts 27% (info) / 39% (goal) of V(Λ_1) | PR fluids.dr rows K = 1, eff_vs_V_realized (info 0.269, goal 0.393) |
+| logic AI condition B at k = 16: 0.960 [0.937, 0.994] vs V(2^16) = 0.969; lower CI ≤ V at every k (A and B) | PR logic.ai.B.cv_info[-1], cv_info_ci[-1]; logic.V_2K[16] = 0.9693; logic.ai.{A,B}.cv_bound_ok |
+| control: r ≈ 11.5 nominal bits per experiment; surrogate 3,000 plants, 1,671 cells after one experiment, s_2 = 1; Γ = 4.3 bits after 57 nominal bits | PR control.rbits_per_K = 11.545, control.N, control.opt2 = 1.0; 1,671 cells: RESULTS.md Methods; control_mc.r_nominal.goal[5] = 56.8; *derived* `log2(0.285/0.014884)` = 4.26 (control_mc.s.goal at K = 5, control_mc.s0_family) |
+| logic separation: info-max < V-guided for K = 3..16, by 0.017–0.47 bits; K = 6: 0.063 vs 0.087; info-max < optimum at K = 3 | PR logic.sep[K].goalV_gain_bits (0.019 at K = 3, 0.469 at K = 6, min 0.017 at K = 16), .info, .goalV, .info_strictly_worse_than_opt |
+| airfoil goal − info: +0.020, +0.046, +0.005 (K = 1–3), CIs exclude 0, no task worse (uniform prior); tie from K = 4 | PR airfoil.uniform.sep (goal_minus_info, CI, task counts); RESULTS.md airfoil table |
+| hydraulics goal − info: +0.049, +0.091, +0.036 (K = 1–3), −0.09, −0.14 (K = 4, 5); leaves ≤ 2 worlds at K ≥ 4 | PR fluids.sep[K].goal_minus_info, goal_minus_info_ci, mean_leaf_size_info |
+| control goal − info: +0.015 [−0.025, 0.055] (K = 1); +0.070, +0.115, +0.055, +0.095 (K = 2–5), CIs exclude 0 | PR control_mc.sep[K].goal_minus_info, goal_minus_info_ci |
+| myopic goal beaten by info-max at logic K ≥ 7, hydraulics K ≥ 4 | PR logic.sep[K].goal vs .info (K ≥ 7); fluids.sep |
+| optimum = goal-directed: logic K ≤ 3 (1e-5), airfoil K = 1 exact, K = 2 within 0.005, hydraulics K = 1 | PR logic.sep.opt vs goal; airfoil.uniform.opt1 = goal (0.668), opt2 = 0.794 vs goal 0.791; fluids.opt1 = 0.2114 = goal |
 
 ## Value of r bits (Sec. 5; Prop. "exact cases and a gap"; proofs in supplement S4)
 | number | source |
@@ -60,7 +85,7 @@ P1 quotes no results from the companion papers (the Battleship prior marginals i
 | hedge example: s0 = 0.9, V(10/9) = 0.911, R = log2(10/9) = 0.152, Γ* = log2(0.9111/0.9) = 0.018 | value_bits.json hedge; *derived* `math.log2(10/9)`=0.152, `math.log2(0.91111/0.9)`=0.0177 |
 | Gaussian location Λ = 1 + 2B/(σ√(2π)) | App. A proof (closed form; Prop. general-theta) |
 
-## Pricing computation (Sec. 10.1 "Why computation is the open question")
+## Pricing computation (Sec. 11.1 "Why computation is the open question")
 | number | source |
 |---|---|
 | greedy menu loses at most log2(e/(e−1)) ≈ 0.66 bits against D(k); under P ≠ NP worst-case loss ≥ log2(1/(1−1/e+δ)) (Feige 1998) | *derived* `math.log2(math.e/(math.e-1))` = 0.6617; greedy constant c_k ≥ 1−1/e (Thm. value (iv)) |
