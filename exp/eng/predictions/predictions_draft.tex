@@ -1,0 +1,48 @@
+% Draft for P1 (papers/p1_theory): empirical tests of two predictions on the engineering families of the
+% companion paper (exp/eng/predictions; numbers from results.json / RESULTS.md).  Uses P1 macros (\Lk, \file,
+% \citeptwo) and labels thm:value, prop:value-cases.  Figure paths are relative to papers/p1_theory; copy the PDFs to
+% figs/ if preferred.  Not yet included in main.tex.
+
+\paragraph{Two predictions tested on engineering tasks.}
+The four hidden-world design families of \citeptwo{} (digital logic, feedback control, hydraulics, airfoil) let us
+test two consequences of the theory offline, with reference agents on the families' own simulators.
+\emph{(i) Diminishing returns.} By Theorem~\ref{thm:value}, a policy whose transcript takes $\Lk$ values has
+$s\le V(\Lk)$, and $V$ is concave in $\Lk$ with $V(L)/L$ non-increasing. All 939 checks of $s_K\le V(\Lk_K)$
+over policies, budgets and tasks passed (logic exact over the tabulated prior; airfoil exact on 20 tasks; hydraulics
+exact on a 7{,}929-world surrogate). The binding curve is $V$, not the goal-uniform ceiling $\min(1,2^r s_0)$: in
+logic, where the goal is identification and $V(L)$ is the mass of the $L$ most likely functions, $V(2^K)=2^Ks_0$
+only up to $K=4$ and the ceiling overstates attainable success by up to $1.06$ bits ($K=10$: $V=0.548$); a
+goal-directed agent whose value-to-go is $V$ itself stays within $0.01$ bits of $V(2^K)$ for $K\le6$ and within
+$0.10$ bits for all $K\le16$, and the exact optimum equals $2^Ks_0$ for $K\le3$. In airfoil one $62$-outcome
+measurement could reveal enough for full-information success ($V(62)=s_{\mathrm{full}}=0.794$, against a ceiling of
+$1$), and the best real experiment, which takes about $16$ values, attains $0.668$, i.e.\ $94\%$ of $V(\Lk_1)$. In
+hydraulics a single gauge reading converts only $27$--$39\%$ of $V(\Lk_1)$, an instance of the integrality gap of
+Theorem~\ref{thm:value}(iv): the menu of physically available experiments is far from the optimal channel. The AI
+agents of \citeptwo{} respect the bound as well: in logic the best condition's estimated success after all $16$
+queries is $0.960$ $[0.937,0.994]$, against $V(2^{16})=0.969$.
+\emph{(ii) Goal-directed beats goal-agnostic exploration.} When only the final design is scored, choosing
+experiments to maximise information about the world (``learn the world'') can be strictly worse than choosing them
+for the goal. In logic, information-maximising queries fall below the $V$-guided goal-directed agent at every budget
+$K=3,\dots,16$, by up to $0.47$ bits ($K=6$: $0.063$ vs $0.087$), and below the exact optimum at $K=3$. In airfoil
+and hydraulics a one-step goal-directed agent beats info-max at $K=1$--$3$ (airfoil $+0.020$, $+0.046$, $+0.005$,
+95\% task-bootstrap intervals excluding $0$, never worse on any task under the uniform prior; hydraulics $+0.049$,
+$+0.091$, $+0.036$), and in control, with an approximate posterior and $200$ held-out plants, at $K=2$--$5$
+($+0.07$ to $+0.12$). The prediction concerns the \emph{optimal} goal-directed policy: a myopic goal-directed
+heuristic is itself beaten by info-max at larger budgets (logic $K\ge7$; hydraulics $K\ge4$, where surrogate
+leaves hold at most two worlds), while the $V$-guided agent never is. Details, intervals and code are in
+\file{exp/eng/predictions/RESULTS.md}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../../exp/eng/predictions/fig_diminishing.pdf}\\[2pt]
+  \includegraphics[width=\textwidth]{../../exp/eng/predictions/fig_separation.pdf}
+  \caption{Top: success against revealed bits on the four engineering families of \citeptwo{}. Dashed: the
+  goal-uniform ceiling $\min(1,2^rs_0)$; solid black: the fixed-goal value $V(2^r)$ of Theorem~\ref{thm:value}
+  (hydraulics: against the number of realized outcomes $\Lk_K$); green: information-maximising experiments; purple:
+  goal-directed experiments; grey: random; red/orange: AI agents (two conditions; logic and airfoil:
+  control-variate estimates from the truncated posterior on the 20 tasks; hydraulics: plan values). Control (right):
+  held-out success with Wilson intervals; dotted, the particle agents of \citeptwo{}. Bottom: goal-directed minus
+  information-maximising success at each budget $K$ (logic: $\log_2$ ratio; stars: exact optimum; airfoil and
+  hydraulics: the two goal-directed variants coincide; shaded: surrogate leaves of at most $7$ worlds).}
+  \label{fig:eng-predictions}
+\end{figure}
