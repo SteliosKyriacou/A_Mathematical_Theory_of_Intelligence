@@ -15,7 +15,7 @@ Reports: `R1_theory.md` (theory, proofs and Section 5) and `R2_lean_editor.md` (
 - `lake env lean Axioms.lean` is byte-identical to `lean/axioms_output.txt` (87 lines: 79 for P1, 8 for the circuit checker).
 - The three cosmetic warnings in the former `Round2.lean` are fixed.
 
-**Commit:** the hash of the commit that contains this version is recorded in `sec_repro.tex` (`\repohash`), and in the summary of the final commit below.
+**Commit:** the content of this version is commit `18b15dd981e5` (recorded in `sec_repro.tex` as `\repohash`); a follow-up commit only inserts this hash and rebuilds the PDFs.
 
 ---
 
