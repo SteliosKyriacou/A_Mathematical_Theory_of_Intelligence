@@ -12,7 +12,7 @@ instance, so game-level resampling is anti-conservative. For each set we report
   * instance-level opener counts with one-sided Fisher exact tests (priming ablation);
   * instance-clustered CIs for s_2, s_3, s_4.
 Inputs: exp/out/ai_per_game.csv (wave 1), exp/v2/out/ai2_per_game.csv (sets O, R, M).
-Output: exp/out/ai_r1_clustered.json. Deterministic (default_rng(2027), B = 10,000).
+Output: exp/out/ai_clustered.json. Deterministic (default_rng(2027), B = 10,000).
 """
 import json, os, math
 import numpy as np
@@ -151,7 +151,7 @@ def main():
             ci, _ = cluster_boot(df, 'w', RNG, B=4000)
             sk[name][str(k)] = {'s': float(df['w'].mean()), 'cluster_ci95': ci}
     res['s_k_clustered'] = sk
-    json.dump(res, open(os.path.join(HERE, 'out', 'ai_r1_clustered.json'), 'w'), indent=1)
+    json.dump(res, open(os.path.join(HERE, 'out', 'ai_clustered.json'), 'w'), indent=1)
     for c in res['contrasts'] + [res['R_vs_2315_solver']]:
         print('%-10s diff %+.3f game CI %s cluster CI %s inst-t p %.3f sign p %.3f (%s) wilcoxon p %.3f' % (
             c['set'], c['mean_diff'], np.round(c['game_boot_ci95'], 3), np.round(c['cluster_boot_ci95'], 3), c['instance_t_p'],

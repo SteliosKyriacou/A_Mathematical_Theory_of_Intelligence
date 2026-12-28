@@ -1,0 +1,35 @@
+\documentclass[twoside,11pt]{article}
+% Supplementary material for "A Mathematical Theory of Intelligence".
+% ANONYMIZED supplement (for double-blind companion submissions). Build: first main_anon.tex with intermediates kept, then this file:
+%   ../../tectonic --keep-intermediates main_anon.tex && ../../tectonic supplement_anon.tex
+% Cross-references to the main paper are resolved from main_anon.aux via the xr package.
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{fancyvrb}
+\usepackage{fontspec}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage[htt]{hyphenat}
+\usepackage{xr}
+\externaldocument{main_anon}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{3em}
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.80, ItalicFont=DejaVuSansMono.ttf, ItalicFeatures={FakeSlant=0.2}, BoldFont=DejaVuSansMono-Bold.ttf]
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\ind}[1]{[\![#1]\!]}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\ShortHeadings{A Mathematical Theory of Intelligence: Supplementary Material}{Anonymous}
+\firstpageno{1}
+\begin{document}
+\title{A Mathematical Theory of Intelligence:\\ Supplementary Material}
+\author{\name Anonymous}
+\editor{}
+\maketitle
+\noindent This supplement contains the map from the paper's results to the Lean development, the deviations of the Lean statements from the informal ones (Section~S1), and the synthetic checks (Section~S2). Theorem, section and equation numbers refer to the main paper.
+
+\input{app_lean}
+\input{app_synth}
+\end{document}

@@ -667,7 +667,13 @@
    "answered": 1011,
    "formal_and_answered": 686,
    "spotter_answer_eq_program_truth": 0.9110787172011662,
-   "gold_answer_eq_program_truth": null
+   "gold_answer_eq_program_truth": {
+    "agree": 659,
+    "disagree": 6,
+    "n": 665,
+    "share": 0.9909774436090225,
+    "note": "translated program evaluated on the true board vs the BattleshipQA gold answer; the translator saw the gold labels (human_questions_compact.txt), so this is a consistency check, not a blind validation; the disagreeing translations were not revised"
+   }
   },
   "agents": {
    "AI-A/H": {
@@ -4664,6 +4670,29 @@
    "salt_population_flip_rate_random_tile_questions": {
     "n": 200000,
     "rate": 0.076005
+   },
+   "set_Q_repeats": {
+    "qA1": {
+     "questions": 132,
+     "distinct": 130,
+     "repeats": 2,
+     "errors": 16,
+     "error_rate": 0.12121212121212122
+    },
+    "qA2": {
+     "questions": 135,
+     "distinct": 133,
+     "repeats": 2,
+     "errors": 6,
+     "error_rate": 0.044444444444444446
+    },
+    "qB1": {
+     "questions": 266,
+     "distinct": 265,
+     "repeats": 1,
+     "errors": 22,
+     "error_rate": 0.08270676691729323
+    }
    }
   },
   "AI-A": {

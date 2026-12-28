@@ -1,6 +1,6 @@
-"""Round-2 re-analyses for P3 Battleship (reviewers R1-R3). Writes out/r2_analysis.md and out/r2_analysis.json.
+"""Battleship analyses (two-way and paired bootstraps, session variance, contamination tests, set P). Writes out/bs_analysis.md and out/bs_analysis.json.
 
-(a) human answer-conditioned posterior (r2_human_full.py) -> human Gamma_q, residual, conversion loss comparable to
+(a) human answer-conditioned posterior (bs_human_full.py) -> human Gamma_q, residual, conversion loss comparable to
     the agent's; (b) question quality (EIG at eps 0/0.075/0.1, probability gain, order-infinity g-leakage, worst-case
     bits) for humans and agents; (c) sink-all goal (shots-to-win, misses, P(all sunk within k), Gamma_G2(k));
 (d) two-way (captain x board) bootstrap for human-vs-agent contrasts, paired same-board bootstraps for agent
@@ -8,8 +8,8 @@
 (f) agent without questions vs human shots-only proxy, agent with questions vs humans with questions;
 (g) contamination test: tB1 play order, order effects; reasoning-only T run (tA1-tA4) vs a1-a3 on H;
 (h) set P (persistent question noise, pA1-pA4, pB1): P vs Q and P vs H per condition (paired by board, with
-    session variance), humans vs agent on P, realised error rate (r2_set_p_noise.py).
-Usage: python r2_analysis.py [--procs 8]
+    session variance), humans vs agent on P, realised error rate (bs_set_p_noise.py).
+Usage: python bs_analysis.py [--procs 8]
 """
 import argparse
 import itertools
@@ -24,7 +24,7 @@ import analyze_ai as AI
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
-R2 = OUT / "r2"
+R2 = OUT / "answers"
 NB = 10000
 SEED = 2027
 COLS = AI.POOL_COLS
@@ -202,7 +202,7 @@ def sec_questions(res, Hg, Gai):
     out["humans_EIG0.1_per_game_if_untranslated_like_translated"] = float(qh["EIG_0.1"].mean() * per_game.n_answered.sum() / len(Hg))
     out["translation"] = {"answered": int(hq.answered.sum()), "formal_and_answered": int((hq.formal & hq.answered).sum()),
                           "spotter_answer_eq_program_truth": float((hq.answer_formal == hq.truth_formal)[hq.truth_formal.notna()].mean()),
-                          "gold_answer_eq_program_truth": None}
+                          "gold_answer_eq_program_truth": json.load(open(OUT / "answers" / "translation_status.json"))["gold_check"]}
     groups = {}
     for g, df in qa.groupby("grp"):
         groups[g] = summ(df)
@@ -427,7 +427,7 @@ def sec_order_and_T(res, M, G, boot, sigma_s):
 def sec_set_p(res, AbG, G, Hc, boot, sigma_s):
     """(h) set P: persistent noise vs independent noise (Q), per condition; outcomes; humans vs agent on P."""
     out = {}
-    nz = HERE / "out" / "r2_set_p_noise.json"
+    nz = HERE / "out" / "bs_set_p_noise.json"
     out["realised_noise"] = json.load(open(nz)) if nz.exists() else None
     eh, bh = est_h(Hc), boot.human(Hc, "two-way")
     for cond, kP, kQ in (("AI-A", 4, 2), ("AI-B", 1, 1)):
@@ -505,8 +505,8 @@ def main():
     sec_order_and_T(res, M, G, boot, sigma_s)
     sec_set_p(res, AbG, G, Hc, boot, sigma_s)
     sec_heterogeneity(res, HF, G)
-    json.dump(res, open(OUT / "r2_analysis.json", "w"), indent=1, default=float)
-    print("wrote out/r2_analysis.json")
+    json.dump(res, open(OUT / "bs_analysis.json", "w"), indent=1, default=float)
+    print("wrote out/bs_analysis.json")
 
 
 if __name__ == "__main__":

@@ -58,8 +58,8 @@ F1 0.612, precision 0.468, 8.198 questions/game.
 
 Headline numbers are shot-pooled (ratio of sums); per-game ratios are biased because a game stops right after its
 final hit (optional stopping gives E[Σ(hit − p)] = 0, so pooled ratios are consistent — not unbiased — and target the
-shot-weighted estimand; per-game mean Γ is 0.807). Trial-level versions are in `out/human_report.md` (LEGACY: old IS engine,
-trial-level estimands; superseded by `out/ai_summary.json` and the round-2 `out/r2_analysis.md`).
+shot-weighted estimand; per-game mean Γ is 0.807). Trial-level versions are in `out/human_report.md` (LEGACY: importance-sampling engine,
+trial-level estimands; superseded by `out/ai_summary.json` and `out/bs_analysis.md`).
 
 | quantity (goal G1, bits per shot) | humans |
 |---|---|
@@ -124,7 +124,7 @@ Answer keys `battleship/secrets/boards.json` (the study is complete: keys and th
 | F | f01–f18 | 18 fresh boards from the identical generator (seed 31337), never published — contamination control | exact |
 | **N** | n01–n18 | the 18 human boards (order permuted, seed 2028) | **none** (POST /question refused, 409; budget 0) |
 | **Q** | q01–q18 | the 18 human boards (order permuted, seed 2029) | **noisy**: each answer correct w.p. 0.925 (human Spotter gold accuracy), independently per question incl. repeats; flip = HMAC-SHA256(salt, player\|game\|question index) ≥ 0.925, so replay is deterministic; the log records the true answer (`truth`), never shown to the player |
-| **P** | p01–p18 | the 18 human boards (order permuted, seed 2030; round 2) | **noisy, persistent**: each answer correct w.p. 0.925; every distinct question on a game has ONE fixed answer (wrong w.p. 0.075), identical on repeats and for every player; flip = HMAC-SHA256(P salt, "P\|game\|canonical question") ≥ 0.925, canonical = kind + ship + sorted tile set / length; salt `secrets/noise_salt_P.txt` (published 2026-12-28 after the last P game; it was git-ignored while P was being played); the log records `truth` |
+| **P** | p01–p18 | the 18 human boards (order permuted, seed 2030) | **noisy, persistent**: each answer correct w.p. 0.925; every distinct question on a game has ONE fixed answer (wrong w.p. 0.075), identical on repeats and for every player; flip = HMAC-SHA256(P salt, "P\|game\|canonical question") ≥ 0.925, canonical = kind + ship + sorted tile set / length; salt `secrets/noise_salt_P.txt` (published 2026-12-28 after the last P game; it was git-ignored while P was being played); the log records `truth` |
 
 N and Q were added to the same server (supported: boards are read from `secrets/boards.json` and all state is
 rebuilt from the append-only log at start-up; `add_sets_nq.py` appends the new boards without touching H/T/F).
@@ -246,7 +246,7 @@ BATTLESHIP REFEREE — RULES (set Q: noisy questions)
   GET  /games?set=Q                             -> list of game ids, their ship-length multisets
 ```
 
-### Set P (round 2): persistent question noise
+### Set P: persistent question noise
 Why: in set Q the noise is drawn independently per question index, so repeating a question averages the noise out
 (qB1 used this); a human Spotter who misreads a question usually misreads its repeat (R1-M4, R2-M7). In set P the
 error is a property of the (game, question) pair. Implementation: `referee.py` (`QMODE["P"] = "persistent"`,
@@ -270,8 +270,8 @@ p11–p14, p15–p18) and pB1 (condition B; p01–p18); prompt: "Read GET /rules
 (verbatim in `transcripts/prompts.json`). All 36 games won. Deviations: one turn each in pA1, pA2 and pA4 with two shot
 requests (`transcripts/AUDIT.md`); pB1 wrote a C enumerator, tuned its question rule on simulated boards and played the
 18 games with a driver program. Realised answer-error rate (truth is logged): 45 of 495 questions (9.1 %, exact CI
-6.7–12.0 %; per player 4.0–13.6 %, each consistent with 7.5 %); no player repeated a question (`r2_set_p_noise.py` →
-`out/r2_set_p_noise.json`). Analysis: `analyze_ai.py` (groups AI-A/P, AI-B/P) and `r2_analysis.py` section (h). The P
+6.7–12.0 %; per player 4.0–13.6 %, each consistent with 7.5 %); no player repeated a question (`bs_set_p_noise.py` →
+`out/bs_set_p_noise.json`). Analysis: `analyze_ai.py` (groups AI-A/P, AI-B/P) and `bs_analysis.py` section (h). The P
 noise salt `secrets/noise_salt_P.txt` is now **published** (removed from `.gitignore`), so every P answer can be replayed;
 set P is no longer a fresh test.
 
@@ -336,7 +336,7 @@ Analysis: `python analyze_ai.py` → `out/ai_tables.md`, `out/ai_summary.json`; 
 
 ## 5b. AI results (162 games)
 
-Superseded summary of the first 54 games removed; the full re-analysis of all sets (H, F, N, Q, T and the
+Superseded summary of the first 54 games removed; the full analysis of all sets (H, F, N, Q, T and the
 same-session T/H test) is in `battleship/out/ai_report.md` (narrative + verbatim tables), `ai_tables.md`,
 `ai_summary.json`, and in the paper `papers/p3_human_vs_agent/` (Section 5, Tables 5–9).
 
@@ -384,13 +384,16 @@ $PY analyze_ai.py --refresh-refs # AI + reference + human metrics (excludes test
 $PY make_tables_p3.py; $PY fig_p3.py   # paper tables/figure -> papers/p3_human_vs_agent/
 $PY ../wordle/same_words.py          # humans (WordleBot) vs agent on the same 40 Wordle answers
 $PY ../transcripts/export_audit_bs.py --audit-only   # transcript audit (export needs the private session store)
-# round 2
+# second batch
 $PY add_set_p.py                 # append set P (persistent noise) + P salt; then test on a separate port:
 MTI_P3_BS_PORT=8791 MTI_P3_BS_LOG=<copy of data/ai_games.jsonl> $PY referee.py &  $PY test_set_p.py --log <copy>
-$PY r2_human_questions.py; $PY r2_translate.py      # human question table + formal translations (gold check)
-$PY r2_human_full.py --part all --eps 0.075; $PY r2_human_full.py --part human --eps 0.15; $PY r2_human_full.py --part qm_tA
-$PY r2_analysis.py; $PY r2_report.py                 # -> out/r2_analysis.json, out/r2_analysis.md
-$PY ../wordle/r2_wordle.py                           # -> wordle/out/r2_wordle.md (solvers under both priors, ~5 min)
+$PY bs_human_questions.py; $PY bs_translate.py      # human question table + formal translations (gold check)
+$PY bs_human_full.py --part all --eps 0.075; $PY bs_human_full.py --part human --eps 0.15; $PY bs_human_full.py --part qm_tA
+$PY bs_analysis.py; $PY bs_report.py                 # -> out/bs_analysis.json, out/bs_analysis.md
+$PY ../wordle/wordle_modes.py                           # -> wordle/out/wordle_modes.md (solvers under both priors, ~5 min)
+$PY bs_set_p_noise.py; $PY bs_extra.py               # realised P error rates; phase / parallel-shot / F1 analyses
+$PY bs_checks.py                 # question-answer residual, shot argmax/EIG ratio, session-variance tipping points -> out/bs_checks.json
+$PY ../wordle/wordle_freq_prior.py   # solver under word-frequency priors (data/allowed_wordfreq.csv; ~6 min) -> wordle/out/wordle_freq_prior.json
 ```
 
 ## Files
@@ -398,10 +401,11 @@ $PY ../wordle/r2_wordle.py                           # -> wordle/out/r2_wordle.m
 marginals), `bs_exact.py` (exact factored posterior, exact sampler, answer probabilities), `verify_generator.py`,
 `parse_humans.py`, `analysis_common.py`, `human_metrics.py`, `ref_agents.py`, `ref_agents_nq.py`, `validate_posterior.py`,
 `validate_exact.py`, `make_secrets.py`, `add_sets_nq.py`, `referee.py`, `test_referee_client.py`, `analyze_ai.py`,
-`tools/referee_snapshot.py`, `tools/referee_compare.py`; round 2: `add_set_p.py`, `test_set_p.py`, `r2_human_questions.py`,
-`r2_translate.py` + `r2_translations_manual.json` (human question → formal program), `r2_human_full.py`, `r2_analysis.py`,
-`r2_report.py` (→ `out/r2_analysis.{md,json}`, `out/r2/`), `../wordle/r2_wordle.py`;
+`tools/referee_snapshot.py`, `tools/referee_compare.py`; second batch: `add_set_p.py`, `test_set_p.py`, `bs_human_questions.py`,
+`bs_translate.py` + `bs_translations_manual.json` (human question → formal program), `bs_human_full.py`, `bs_analysis.py`,
+`bs_report.py` (→ `out/bs_analysis.{md,json}`, `out/answers/`), `bs_set_p_noise.py`, `bs_extra.py`, `bs_checks.py`,
+`../wordle/wordle_modes.py`, `../wordle/wordle_freq_prior.py`;
 `data/human_games.jsonl`, `data/ai_games.jsonl` (referee log); `out/` (all results: `ai_report.md`, `ai_tables.md`,
 `ai_summary.json`, `ai_{moves,games,questions}.csv`, `ref_nq_*`, `human_*`, `posterior_validation_exact.json`;
-`out/prev_IS_engine/` = human outputs from the old IS engine); `secrets/` (answer keys and Q noise salt, published after the study);
+`out/is_engine/` = human outputs from the importance-sampling engine); `secrets/` (answer keys and Q noise salt, published after the study);
 `raw/` (third-party downloads, git-ignored: BattleshipQA clone, paper PDFs, OSF Mastermind files).

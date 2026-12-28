@@ -1,7 +1,7 @@
 """LaTeX tables for Paper 3 (Battleship).
 
-Inputs: out/ai_summary.json (analyze_ai.py), out/r2_analysis.json (r2_analysis.py: two-way bootstrap, answer-conditioned
-human posterior, question measures, sink-all goal, contamination tests, set P), out/r2_extra.json (r2_extra.py:
+Inputs: out/ai_summary.json (analyze_ai.py), out/bs_analysis.json (bs_analysis.py: two-way bootstrap, answer-conditioned
+human posterior, question measures, sink-all goal, contamination tests, set P), out/bs_extra.json (bs_extra.py:
 per-game precision/F1), ../transcripts/{audit,sessions}.json.
 Output: papers/p3_human_vs_agent/tab_bs_{control,outcomes,matched,contam,questions,perplayer,audit}.tex
 """
@@ -10,8 +10,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 S = json.load(open(HERE / "out" / "ai_summary.json"))
-R2 = json.load(open(HERE / "out" / "r2_analysis.json"))
-X2 = json.load(open(HERE / "out" / "r2_extra.json"))
+R2 = json.load(open(HERE / "out" / "bs_analysis.json"))
+X2 = json.load(open(HERE / "out" / "bs_extra.json"))
 P3 = HERE.parents[2] / "papers" / "p3_human_vs_agent"
 G = S["groups"]
 HUM = "Human/H(free-text, 92.5%)"
@@ -83,7 +83,7 @@ def control_table():
            "all others by board. $^{a}$Humans: from the 686 answered questions that translate into the referee's formal forms "
            "(Section~\\ref{sec:bs-humanq}); the untranslated third stays in the residual. $^{b}$Against the noisy formal "
            "max-information reference, not the humans' own free-text channel. " + SCRIPTED +
-           " Sources: \\file{exp/p3/battleship/out/ai\\_summary.json}, \\file{out/r2\\_analysis.json}.")
+           " Sources: \\file{exp/p3/battleship/out/ai\\_summary.json}, \\file{out/bs\\_analysis.json}.")
     hdr = ("group & $s$ & $s_0$ & $\\Gamma$ [95\\% CI] & $\\Gsh$ & $\\Gq$ & residual & greedy-hit deficit & $\\eref$ [CI]\\\\")
     open(P3 / "tab_bs_control.tex", "w").write(table("lcccccccc", hdr, L, cap, "tab:bs-control"))
 
@@ -116,7 +116,7 @@ def outcomes_table():
            "Shannon information about the board (for noisy answers the mutual information, at most $1-h_2(0.075)=0.62$). F1: "
            "the targeting score of \\citet{grand2026battleship} (harmonic mean of per-game precision and recall), as a per-game "
            "mean. $^{a}$Losses counted as $\\infty$. " + SCRIPTED + " Sources: \\file{exp/p3/battleship/out/ai\\_summary.json}, "
-           "\\file{out/r2\\_analysis.json}, \\file{out/r2\\_extra.json}.")
+           "\\file{out/bs\\_analysis.json}, \\file{out/bs\\_extra.json}.")
     open(P3 / "tab_bs_outcomes.tex", "w").write(table("lcccccccc", hdr, L, cap, "tab:bs-outcomes", sep="3pt"))
 
 
@@ -139,9 +139,10 @@ def matched_table():
     cap = ("The agent against the humans on the same 18 boards (humans: $\\Gamma=0.76$, free-text questions to a partner who was "
            "right 92.5\\% of the time; shots-only proxy $\\Gsh=0.50$, their control predicted from shot information alone). "
            "Differences in bits per shot; two-way bootstrap (captain $\\times$ board for the humans, the same board weights for the "
-           "agent; $B=10{,}000$); no session variance is included (see text). TOST: both one-sided 5\\% tests reject a "
-           "difference of $0.2$ bits per shot. Only the agent's channel changes between rows; the humans always had questions. "
-           + SCRIPTED + " Source: \\file{exp/p3/battleship/out/r2\\_analysis.json}.")
+           "agent; $B=10{,}000$); no session variance is included. TOST: both one-sided 5\\% tests reject a "
+           "difference of $0.2$ bits per shot; with the session variance added (one-degree-of-freedom estimate 0.20), the "
+           "no-question arm is equivalent only within about $\\pm0.3$ (A) and $\\pm0.4$ (B) (see text). Only the agent's channel changes between rows; the humans always had questions. "
+           + SCRIPTED + " Source: \\file{exp/p3/battleship/out/bs\\_analysis.json}.")
     open(P3 / "tab_bs_matched.tex", "w").write(table("llccccc", hdr, L, cap, "tab:bs-matched", sep="3pt"))
 
 
@@ -166,8 +167,10 @@ def contam_table():
            "prior and posterior structure); H: the boards as published. Paired by source board; board bootstrap; $p$ two-sided "
            "bootstrap; descriptive (no multiplicity adjustment). Only the reasoning-only comparison can detect board knowledge "
            "held by the model: tB1's games were played by a deterministic program reading only the referee's state, so its "
-           "panel checks the program's symmetry invariance (6 of 18 boards have identical shot counts on T and H). "
-           "$^{a}$Exact sign-flip test on per-board shot differences. Sources: \\file{exp/p3/battleship/out/r2\\_analysis.json}, "
+           "panel checks the program's symmetry invariance (6 of 18 boards have identical shot counts on T and H). The residual "
+           "intervals are board-bootstrap only; between-session variation of the residual is about as large (see text), which "
+           "also reports the question-answer residual. "
+           "$^{a}$Exact sign-flip test on per-board shot differences. Sources: \\file{exp/p3/battleship/out/bs\\_analysis.json}, "
            "\\file{out/ai\\_summary.json}.")
     open(P3 / "tab_bs_contam.tex", "w").write(table("lcccc", hdr, L, cap, "tab:bs-contam", sep="3pt"))
 
@@ -187,17 +190,18 @@ def questions_table():
                              num(v["EIG_0.075"], 3), ci(v["PG_0.075"], 3) if k is None else num(v["PG_0.075"], 3),
                              ci(v["Linf_0.075"], 3) if k is None else num(v["Linf_0.075"], 3), num(v["WC_actual"], 3),
                              f"{pg['EIG_0.075']:.2f}"]) + "\\\\")
-    hdr = ("group & questions & per game & EIG$_{0.1}$ & EIG$_{0.075}$ & PG$_{0.075}$ & $L_\\infty$ (order $\\infty$) & worst-case & "
-           "EIG$_{0.075}$ per game\\\\\n & & & (Shannon) & (Shannon) & (prob.\\ gain) & bits & bits & (Shannon)\\\\")
+    hdr = ("group & questions & per game & EIG$_{0.1}$ & EIG$_{0.075}$ & PG$_{0.075}$ & $L_\\infty$ (hit & worst-case & "
+           "EIG$_{0.075}$ per game\\\\\n & & & (Shannon) & (Shannon) & (prob.\\ gain) & $g$-leakage) & bits & (Shannon)\\\\")
     cap = ("Question quality under one posterior and one set of measures, per question (means; humans with captain-clustered CIs). "
            "Each question is scored under the exact posterior just before it, as if its answer were correct with probability "
            "$1-\\epsilon$: EIG$_\\epsilon$, expected Shannon information about the board (the measure of "
            "\\citealp{grand2026battleship}, who use $\\epsilon=0.1$); PG$_\\epsilon$, probability gain $\\E_a\\max_xp(x\\mid a)-\\max_xp(x)$ "
            "for the next shot \\citep{nelson2005finding}; $L_\\infty=\\log_2\\big(\\E_a\\max_xp(x\\mid a)/\\max_xp(x)\\big)$, the "
-           "order-$\\infty$ (min-entropy) leakage of the answer for the hit goal, the currency of $\\Gamma$; worst-case bits, the "
+           "multiplicative $g$-leakage of the answer for the hit gain function, the currency of $\\Gamma$ (a goal-specific "
+           "generalization of probability gain, not a min-entropy measure, since tile marginals do not sum to one); worst-case bits, the "
            "maximal leakage of the question channel actually used ($\\log_22(1-\\epsilon)=0.888$ for any non-redundant noisy "
            "question, 1 for an exact one). Humans: the 686 answered questions that translate into the referee's formal forms. "
-           + SCRIPTED + " Source: \\file{exp/p3/battleship/out/r2\\_analysis.json}.")
+           + SCRIPTED + " Source: \\file{exp/p3/battleship/out/bs\\_analysis.json}.")
     open(P3 / "tab_bs_questions.tex", "w").write(table("lcccccccc", hdr, L, cap, "tab:bs-questions", sep="3pt"))
 
 

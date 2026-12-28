@@ -6272,7 +6272,7 @@
    "T": 270
   },
   "signflip_p_shots": 0.21533203125,
-  "order_note": "game ids alternate t01,h01,t02,h02,... but H and T ids were permuted independently: the T copy preceded its H twin for 9 of 18 source boards (counterbalanced, not T-first); see r2_analysis.py"
+  "order_note": "game ids alternate t01,h01,t02,h02,... but H and T ids were permuted independently: the T copy preceded its H twin for 9 of 18 source boards (counterbalanced, not T-first); see bs_analysis.py"
  },
  "paired_board_bootstrap_vs_humans": {
   "AI-A/H": {

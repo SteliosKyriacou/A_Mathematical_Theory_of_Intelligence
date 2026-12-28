@@ -1,4 +1,4 @@
-"""Round-2: translation of human free-text questions into the referee's formal question forms (programs).
+"""translation of human free-text questions into the referee's formal question forms (programs).
 
 DSL (one translation per question; ';' never used — one formal question per human question):
   any@<region>      does any ship occupy at least one tile of <region>?     -> ("tiles", None, mask)
@@ -11,7 +11,7 @@ DSL (one translation per question; ';' never used — one formal question per hu
 Regions: tiles "A1 B2", rows "row:C" / "rows:E-H", columns "col:3" / "cols:1-4", rectangles "rect:A1-D4",
 union with '+': "row:C+col:3".
 Discourse: "it"/"the ship" = the unique ship with hits that is not sunk (if any); otherwise "any ship".
-Automatic rules handle unambiguous patterns; everything else is in the hand table r2_translations_manual.json.
+Automatic rules handle unambiguous patterns; everything else is in the hand table bs_translations_manual.json.
 """
 import json
 import re
@@ -157,7 +157,7 @@ def board_truth(cfg, fq):
 
 def main():
     Q = load()
-    man_p = HERE / "r2_translations_manual.json"
+    man_p = HERE / "bs_translations_manual.json"
     manual = json.load(open(man_p)) if man_p.exists() else {}
     games = {json.loads(l)["round_id"]: json.loads(l) for l in open(HERE / "data/human_games.jsonl")}
     rows = []
@@ -188,7 +188,12 @@ def main():
             dis += 1
             bad.append((r["i"], q["text"], r["tr"], q["gold_answer"], q["answer"], q["ctx"]))
     print("gold agreement", agree, "disagree", dis)
-    json.dump({"rows": rows, "todo": todo, "bad": bad}, open(HERE / "out/r2/translation_status.json", "w"), indent=0)
+    gold_check = {"agree": agree, "disagree": dis, "n": agree + dis, "share": agree / (agree + dis),
+                  "note": "translated program evaluated on the true board vs the BattleshipQA gold answer; the translator "
+                          "saw the gold labels (human_questions_compact.txt), so this is a consistency check, not a blind "
+                          "validation; the disagreeing translations were not revised"}
+    json.dump({"rows": rows, "todo": todo, "bad": bad, "gold_check": gold_check},
+              open(HERE / "out/answers/translation_status.json", "w"), indent=0)
     return rows, todo, bad
 
 

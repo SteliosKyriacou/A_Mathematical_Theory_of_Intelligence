@@ -1,6 +1,6 @@
-"""Round-2: answer-conditioned human posterior and question-quality measures (humans and AI players).
+"""answer-conditioned human posterior and question-quality measures (humans and AI players).
 
-1. Humans: the 1,033 free-text questions are translated into the referee's formal forms (r2_translate.py; 691 of
+1. Humans: the 1,033 free-text questions are translated into the referee's formal forms (bs_translate.py; 691 of
    the 1,011 answered questions are expressible, 98.6-99.1 % agreement of the program with the gold answer on the true
    board). The Spotter's actual answer enters the posterior as a noisy likelihood factor (eps = 0.075, the Spotter
    gold error rate; sensitivity eps = 0.15); untranslatable questions are not used. analysis_common.analyze_game then
@@ -17,8 +17,8 @@
      WC_eps (worst case)         maximal leakage of the question channel on the current support:
                                  log2(2(1-eps)) if 0 < p_yes < 1, else 0 (P1 worst-case bits; 1 bit exact)
    eps in {0 (exact), 0.075, 0.1}; the agent's actual channel is exact (H/T/F) or 0.075 (Q).
-Outputs: out/r2/human_full_moves.csv, human_full_questions.csv, q_measures_{human,ai}.csv
-Usage: python r2_human_full.py [--procs 14] [--eps 0.075] [--part human|qm_human|qm_ai|all]
+Outputs: out/answers/human_full_moves.csv, human_full_questions.csv, q_measures_{human,ai}.csv
+Usage: python bs_human_full.py [--procs 14] [--eps 0.075] [--part human|qm_human|qm_ai|all]
 """
 import argparse
 import json
@@ -32,10 +32,10 @@ import pandas as pd
 import bs_core as B
 import bs_exact as E
 import analysis_common as A
-import r2_translate as TR
+import bs_translate as TR
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "out" / "r2"
+OUT = HERE / "out" / "answers"
 OUT.mkdir(parents=True, exist_ok=True)
 EPS_LIST = (0.0, 0.075, 0.1)
 
@@ -43,7 +43,7 @@ EPS_LIST = (0.0, 0.075, 0.1)
 def human_steps(eps):
     """per game: steps with translated questions as noisy formal answers (Spotter answer), rest as 'nlq'."""
     Q = TR.load()
-    man = json.load(open(HERE / "r2_translations_manual.json"))
+    man = json.load(open(HERE / "bs_translations_manual.json"))
     games = [json.loads(l) for l in open(HERE / "data/human_games.jsonl")]
     qi = 0
     out = []
@@ -179,9 +179,9 @@ def main():
         run_qm(qm_items_human(a.eps), a.procs, "human")
     if a.part in ("qm_ai", "all"):
         run_qm(qm_items_ai(), a.procs, "ai")
-    if a.part == "qm_tA":      # round-2 reasoning-only T players (run after their games end)
+    if a.part == "qm_tA":      # reasoning-only T players (run after their games end)
         run_qm(qm_items_ai({"tA1", "tA2", "tA3", "tA4"}), a.procs, "ai_tA")
-    if a.part == "qm_P":       # round-2 set P (persistent noise) players
+    if a.part == "qm_P":       # set P (persistent noise) players
         run_qm(qm_items_ai({"pA1", "pA2", "pA3", "pA4", "pB1"}), a.procs, "ai_P")
 
 

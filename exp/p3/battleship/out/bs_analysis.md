@@ -1,7 +1,7 @@
-# P3 round-2 re-analyses (Battleship)
+# Battleship analyses
 
-Source: `r2_analysis.py` → `out/r2_analysis.json` (rendered by `r2_report.py`); answer-conditioned human posterior and
-question measures: `r2_human_full.py` → `out/r2/`; question translations: `r2_translate.py` + `r2_translations_manual.json`.
+Source: `bs_analysis.py` → `out/bs_analysis.json` (rendered by `bs_report.py`); answer-conditioned human posterior and
+question measures: `bs_human_full.py` → `out/answers/`; question translations: `bs_translate.py` + `bs_translations_manual.json`.
 All CIs 95 %, B = 10,000, seed 2027. 'two-way' = captain × board product-weight bootstrap (humans) with the same board
 weights for the agent (paired by source board). Agent-agent contrasts: paired same-board bootstrap. Bits are Shannon
 unless tagged worst-case (WC) or order-∞ (L∞).
@@ -12,7 +12,7 @@ Translation of the 1,033 human questions into the referee's formal forms (tile-s
 orientation, length): 686 of the 1011 answered questions are expressible (67.9%); the rest (touching, conjunctions such as 'horizontal ship in row G',
 counts, 'which half has more', advice requests, unresolvable discourse) are left out. Regions read pragmatically as
 'a not-yet-revealed ship tile' (the gold annotators' stateful reading). The program agrees with the gold answer on the
-true board for 659 of 665 gold-labelled translated questions (99.1 %); the Spotter's answer equals the program's truth
+true board for 659 of 665 gold-labelled translated questions (99.1%; not blind: the translator saw the gold labels); the Spotter's answer equals the program's truth
 for 91.1% of the 686 (≈ the 92.5 % gold accuracy). The Spotter's
 answer enters as a likelihood factor with ε = 0.075 (sensitivity ε = 0.15).
 
@@ -203,7 +203,7 @@ board fixed-effects regression of shots on set and session position: H effect +1
 solver; tB1 ran a program unattended, so model memory could not reach its moves: this is a symmetry-invariance check of the
 agent-written program, not a contamination test of the model).
 
-**Reasoning-only players on T (round 2).** tA1–tA4 (condition A, curl only; 18 games, all 18 T boards,
+**Reasoning-only players on T.** tA1–tA4 (condition A, curl only; 18 games, all 18 T boards,
 5/5/4/4 games) vs a1–a3 on the same 18 source boards in H (different sessions). Paired by source board:
 
 | quantity | A/T (tA1–4) | A/H (a1–3) | H − T, paired board CI |
@@ -224,12 +224,12 @@ agent-written program, not a contamination test of the model).
 * Limits: different sessions (session SD ≈ 0.2 bits/shot for B), 18 boards; the residual test is shifted on fixed boards
   (reference agents show +0.02 to +0.06 on H).
 
-## (h) Set P: persistent question noise (round 2)
+## (h) Set P: persistent question noise
 
 Fresh blind instances: pA1–pA4 (condition A, 5/5/4/4 games) and pB1 (condition B, 18 games), p01–p18 = the 18 human
 boards; every distinct question on a game has one fixed answer, wrong w.p. 0.075 (identical on repeats and across players).
 
-**Realised error rate** (truth is logged; `r2_set_p_noise.py` → `out/r2_set_p_noise.json`):
+**Realised error rate** (truth is logged; `bs_set_p_noise.py` → `out/bs_set_p_noise.json`):
 
 | player | questions | wrong answers | rate | exact 95 % CI | binomial p vs 0.075 | repeats |
 |---|---|---|---|---|---|---|

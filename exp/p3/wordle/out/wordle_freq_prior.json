@@ -1,0 +1,787 @@
+{
+ "n_words": 40,
+ "source": "wordfreq 3.1.1 (en)",
+ "priors": {
+  "freq": {
+   "mean_guesses": 3.775,
+   "opener": "tares",
+   "prior_mass_on_answer_list": 0.8085367459597484,
+   "answer_list_share_of_top2315": 0.6263498920086393,
+   "per_word": {
+    "allow": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "aloin",
+      "apayd",
+      "allow"
+     ]
+    },
+    "aloud": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "aloin",
+      "aahed",
+      "aloud"
+     ]
+    },
+    "avert": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "clart",
+      "avert"
+     ]
+    },
+    "bough": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "could",
+      "bhang",
+      "bough"
+     ]
+    },
+    "brave": {
+     "solved_at": 5,
+     "guesses": [
+      "tares",
+      "blade",
+      "crank",
+      "amaze",
+      "brave"
+     ]
+    },
+    "brine": {
+     "solved_at": 5,
+     "guesses": [
+      "tares",
+      "deice",
+      "grump",
+      "bonza",
+      "brine"
+     ]
+    },
+    "catch": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "chimp",
+      "catch"
+     ]
+    },
+    "choke": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "cline",
+      "odour",
+      "choke"
+     ]
+    },
+    "cinch": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "could",
+      "pinky",
+      "cinch"
+     ]
+    },
+    "comma": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "aloin",
+      "compo",
+      "comma"
+     ]
+    },
+    "cramp": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "doing",
+      "mulch",
+      "cramp"
+     ]
+    },
+    "dandy": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "lindy",
+      "dacha",
+      "dandy"
+     ]
+    },
+    "doubt": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "mount",
+      "boult",
+      "doubt"
+     ]
+    },
+    "exist": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "clipt",
+      "hedge",
+      "exist"
+     ]
+    },
+    "float": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "unlit",
+      "blaff",
+      "float"
+     ]
+    },
+    "fluff": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "could",
+      "bumfs",
+      "fluff"
+     ]
+    },
+    "frame": {
+     "solved_at": 5,
+     "guesses": [
+      "tares",
+      "blade",
+      "crump",
+      "aargh",
+      "frame"
+     ]
+    },
+    "girth": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "unify",
+      "abmho",
+      "girth"
+     ]
+    },
+    "glean": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "clame",
+      "aking",
+      "glean"
+     ]
+    },
+    "gruel": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "nould",
+      "gruel"
+     ]
+    },
+    "libel": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "lownd",
+      "level",
+      "libel"
+     ]
+    },
+    "maple": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "clung",
+      "delph",
+      "maple"
+     ]
+    },
+    "mount": {
+     "solved_at": 2,
+     "guesses": [
+      "tares",
+      "mount"
+     ]
+    },
+    "naive": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "clung",
+      "piezo",
+      "naive"
+     ]
+    },
+    "night": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "mount",
+      "cinct",
+      "night"
+     ]
+    },
+    "other": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "potin",
+      "other"
+     ]
+    },
+    "poise": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "chino",
+      "poise"
+     ]
+    },
+    "saint": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "spiny",
+      "saint"
+     ]
+    },
+    "shall": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "claim",
+      "duply",
+      "shall"
+     ]
+    },
+    "shame": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "plash",
+      "dumka",
+      "shame"
+     ]
+    },
+    "slung": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "uncoy",
+      "gulph",
+      "slung"
+     ]
+    },
+    "solar": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "scoup",
+      "awful",
+      "solar"
+     ]
+    },
+    "story": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "sophy",
+      "story"
+     ]
+    },
+    "tacit": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "linky",
+      "aecia",
+      "tacit"
+     ]
+    },
+    "tangy": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "linky",
+      "tangy"
+     ]
+    },
+    "thyme": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "diene",
+      "solum",
+      "thyme"
+     ]
+    },
+    "train": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "clint",
+      "train"
+     ]
+    },
+    "trash": {
+     "solved_at": 2,
+     "guesses": [
+      "tares",
+      "trash"
+     ]
+    },
+    "usurp": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "pinch",
+      "spork",
+      "usurp"
+     ]
+    },
+    "waltz": {
+     "solved_at": 5,
+     "guesses": [
+      "tares",
+      "chimp",
+      "fonly",
+      "adage",
+      "waltz"
+     ]
+    }
+   },
+   "wave1_minus_solver": {
+    "instance_boot": {
+     "est": -0.4,
+     "lo": -0.675,
+     "hi": -0.15,
+     "p_two_sided": 0.0002
+    },
+    "two_stage_boot": {
+     "est": -0.4,
+     "lo": -0.75,
+     "hi": -0.05,
+     "p_two_sided": 0.0256
+    }
+   },
+   "O_minus_solver": {
+    "instance_boot": {
+     "est": -0.1,
+     "lo": -0.3,
+     "hi": 0.05,
+     "p_two_sided": 0.3922
+    },
+    "two_stage_boot": {
+     "est": -0.1,
+     "lo": -0.425,
+     "hi": 0.225,
+     "p_two_sided": 0.6026
+    }
+   },
+   "humans_minus_solver": 0.16234346500395702
+  },
+  "sigmoid": {
+   "mean_guesses": 3.725,
+   "opener": "tares",
+   "prior_mass_on_answer_list": 0.582763600473545,
+   "answer_list_share_of_top2315": 0.6267818574514039,
+   "per_word": {
+    "allow": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "colin",
+      "blowy",
+      "allow"
+     ]
+    },
+    "aloud": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "colin",
+      "afald",
+      "aloud"
+     ]
+    },
+    "avert": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "clart",
+      "avert"
+     ]
+    },
+    "bough": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "colin",
+      "budge",
+      "bough"
+     ]
+    },
+    "brave": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "clade",
+      "greve",
+      "brave"
+     ]
+    },
+    "brine": {
+     "solved_at": 5,
+     "guesses": [
+      "tares",
+      "deice",
+      "grump",
+      "bonza",
+      "brine"
+     ]
+    },
+    "catch": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "clift",
+      "canto",
+      "catch"
+     ]
+    },
+    "choke": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "colin",
+      "choke"
+     ]
+    },
+    "cinch": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "colin",
+      "ching",
+      "cinch"
+     ]
+    },
+    "comma": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "colin",
+      "beamy",
+      "comma"
+     ]
+    },
+    "cramp": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "droil",
+      "capon",
+      "cramp"
+     ]
+    },
+    "dandy": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "mincy",
+      "neddy",
+      "dandy"
+     ]
+    },
+    "doubt": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "linch",
+      "poboy",
+      "doubt"
+     ]
+    },
+    "exist": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "uplit",
+      "defog",
+      "exist"
+     ]
+    },
+    "float": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "aloud",
+      "abaft",
+      "float"
+     ]
+    },
+    "fluff": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "colin",
+      "bumpy",
+      "fluff"
+     ]
+    },
+    "frame": {
+     "solved_at": 5,
+     "guesses": [
+      "tares",
+      "clade",
+      "greve",
+      "banak",
+      "frame"
+     ]
+    },
+    "girth": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "unify",
+      "abamp",
+      "girth"
+     ]
+    },
+    "glean": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "glade",
+      "gleam",
+      "glean"
+     ]
+    },
+    "gruel": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "viold",
+      "pugil",
+      "gruel"
+     ]
+    },
+    "libel": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "lownd",
+      "level",
+      "libel"
+     ]
+    },
+    "maple": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "gulch",
+      "bedim",
+      "maple"
+     ]
+    },
+    "mount": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "linch",
+      "compt",
+      "mount"
+     ]
+    },
+    "naive": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "gulch",
+      "mavin",
+      "naive"
+     ]
+    },
+    "night": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "linch",
+      "night"
+     ]
+    },
+    "other": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "pitot",
+      "other"
+     ]
+    },
+    "poise": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "spoil",
+      "poise"
+     ]
+    },
+    "saint": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "snipy",
+      "saint"
+     ]
+    },
+    "shall": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "claim",
+      "ahull",
+      "shall"
+     ]
+    },
+    "shame": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "spald",
+      "hokum",
+      "shame"
+     ]
+    },
+    "slung": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "piony",
+      "slung"
+     ]
+    },
+    "solar": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "pouch",
+      "aflaj",
+      "solar"
+     ]
+    },
+    "story": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "sophy",
+      "story"
+     ]
+    },
+    "tacit": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "linky",
+      "tacit"
+     ]
+    },
+    "tangy": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "linky",
+      "tangy"
+     ]
+    },
+    "thyme": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "phone",
+      "abeam",
+      "thyme"
+     ]
+    },
+    "train": {
+     "solved_at": 3,
+     "guesses": [
+      "tares",
+      "clint",
+      "train"
+     ]
+    },
+    "trash": {
+     "solved_at": 2,
+     "guesses": [
+      "tares",
+      "trash"
+     ]
+    },
+    "usurp": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "snick",
+      "fubsy",
+      "usurp"
+     ]
+    },
+    "waltz": {
+     "solved_at": 4,
+     "guesses": [
+      "tares",
+      "clift",
+      "adman",
+      "waltz"
+     ]
+    }
+   },
+   "wave1_minus_solver": {
+    "instance_boot": {
+     "est": -0.35,
+     "lo": -0.625,
+     "hi": -0.125,
+     "p_two_sided": 0.0
+    },
+    "two_stage_boot": {
+     "est": -0.35,
+     "lo": -0.675,
+     "hi": -0.05,
+     "p_two_sided": 0.021
+    }
+   },
+   "O_minus_solver": {
+    "instance_boot": {
+     "est": -0.05,
+     "lo": -0.25,
+     "hi": 0.175,
+     "p_two_sided": 0.7556
+    },
+    "two_stage_boot": {
+     "est": -0.05,
+     "lo": -0.375,
+     "hi": 0.275,
+     "p_two_sided": 0.8392
+    }
+   },
+   "humans_minus_solver": 0.21234346500395684
+  }
+ },
+ "bracket": {
+  "bayes_answer_list_prior": 3.5,
+  "bayes_allowed_uniform_prior": 3.975,
+  "humans_all": 3.937343465003957,
+  "agent_wave1": 3.375,
+  "agent_O": 3.675
+ }
+}

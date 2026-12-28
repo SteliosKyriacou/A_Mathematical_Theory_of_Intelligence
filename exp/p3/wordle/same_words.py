@@ -9,7 +9,7 @@ Humans are a day-mean over the 40 words (every word weight 1). The LLM is pooled
 LLM-minus-human difference in mean guesses resamples LLM instances only (games are clustered in instances; each
 resampled instance keeps all its games/words, and the human value per word is treated as fixed, so the CI is
 conditional on these 40 words). A two-stage bootstrap that also resamples words within instances, the normal/hard
-split and solvers under both priors are in r2_wordle.py. Post-launch days (>= 2022-04-07, puzzle 292) are also reported separately:
+split and solvers under both priors are in wordle_modes.py. Post-launch days (>= 2022-04-07, puzzle 292) are also reported separately:
 before WordleBot's launch the daily counts come from later archive play (~1,100 plays/day).
 Output: exp/p3/wordle/out/same_words.json, same_words.md. Deterministic (seed 2027).
 """

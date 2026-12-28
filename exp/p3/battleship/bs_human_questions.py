@@ -1,6 +1,6 @@
-"""Round-2: table of the 1,033 human questions with context, Spotter answer and gold labels (BattleshipQA).
-Output: data/human_questions.jsonl (one row per question, in game order) and out/r2/human_questions_compact.txt
-(compact listing used for the formal translation in r2_translate.py).
+"""table of the 1,033 human questions with context, Spotter answer and gold labels (BattleshipQA).
+Output: data/human_questions.jsonl (one row per question, in game order) and out/answers/human_questions_compact.txt
+(compact listing used for the formal translation in bs_translate.py).
 """
 import json
 from pathlib import Path
@@ -10,7 +10,7 @@ import bs_core as B
 
 HERE = Path(__file__).resolve().parent
 RAW = HERE.parent / "raw" / "battleship"
-(HERE / "out" / "r2").mkdir(parents=True, exist_ok=True)
+(HERE / "out" / "answers").mkdir(parents=True, exist_ok=True)
 
 d = pd.read_csv(RAW / "data/battleship-qa.csv", low_memory=False)
 gcols = ["gold_answer", "gold_discourse", "gold_stateful", "gold_vague", "gold_ambiguous", "gold_unanswerable"]
@@ -53,7 +53,7 @@ for gm in games:
 with open(HERE / "data/human_questions.jsonl", "w") as f:
     for r in out:
         f.write(json.dumps(r, default=lambda o: o.item() if hasattr(o, "item") else str(o)) + "\n")
-with open(HERE / "out/r2/human_questions_compact.txt", "w") as f:
+with open(HERE / "out/answers/human_questions_compact.txt", "w") as f:
     for i, r in enumerate(out):
         ls = f"{r['last_shot'][0]}{'~' if r['last_shot'][1] == 0 else 'x'}" if r["last_shot"] else "-"
         f.write(f"{i}|{r['text']}|{r['answer']}|{r['gold_answer']}|{r['ctx']}|last {ls}\n")

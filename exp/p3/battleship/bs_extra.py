@@ -1,4 +1,4 @@
-"""Round-2 supplementary analyses for P3 Battleship (written after set P). Output: out/r2_extra.json (+ printed table).
+"""Supplementary Battleship analyses (written after set P). Output: out/bs_extra.json (+ printed table).
 
 (1) Game-phase composition (R3-M1): pooled Gamma by shot-index bin for humans and every agent group, and the agent's
     Gamma re-weighted to the humans' distribution of shot indices (bins the agent never reached are dropped and the
@@ -31,7 +31,7 @@ def load():
     M["_s0"], M["_n"] = M["s0"], 1
     M["grp"] = M.condition + "/" + M.set
     G["grp"] = G.condition + "/" + G.set
-    H = pd.read_csv(OUT / "r2" / "human_full_moves_eps0.075.csv")
+    H = pd.read_csv(OUT / "answers" / "human_full_moves_eps0.075.csv")
     Hg = pd.read_csv(OUT / "human_games.csv")
     H = H.merge(Hg[["round_id", "s0"]], on="round_id", how="left")
     H["_s0"], H["_n"] = H["s0"], 1
@@ -135,7 +135,7 @@ def main():
     par = parallel_shots()
     res = {"phase": phase(M, H), "parallel": parallel_rescore(M, par), "grand_metrics": grand_metrics(G, Hg),
            "parallel_shot_list": par}
-    json.dump(res, open(OUT / "r2_extra.json", "w"), indent=1, default=float)
+    json.dump(res, open(OUT / "bs_extra.json", "w"), indent=1, default=float)
     ph = res["phase"]
     print("human share by bin", [round(x, 3) for x in ph["human_share_of_shots"]], "human Gamma by bin",
           [None if x is None else round(x, 2) for x in ph["human_Gamma_by_bin"]])

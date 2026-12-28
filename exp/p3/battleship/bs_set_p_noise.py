@@ -5,7 +5,7 @@ is directly observable. Also reports: repeats (same canonical question asked twi
 player), questions shared across players (same game + canonical question; answers are identical by construction),
 exact binomial CIs and two-sided binomial tests against the nominal 0.075, and the salt's population flip rate
 on random canonical questions (a check of the HMAC threshold).
-Output: out/r2_set_p_noise.json (+ printed table).
+Output: out/bs_set_p_noise.json (+ printed table).
 """
 import collections
 import json
@@ -83,7 +83,7 @@ for p in sorted({e["player"] for e in Qe}):
     err = sum(e["answer"] != e["truth"] for e in Qe if e["player"] == p and e.get("truth"))
     qrep[p] = {"questions": asked, "distinct": len(seen), "repeats": rep, "errors": err, "error_rate": err / asked}
 out["set_Q_repeats"] = qrep
-(HERE / "out" / "r2_set_p_noise.json").write_text(json.dumps(out, indent=1))
+(HERE / "out" / "bs_set_p_noise.json").write_text(json.dumps(out, indent=1))
 print("set Q repeats:", qrep)
 for p, v in out["per_player"].items():
     print(p, v["errors"], v["questions"], round(v["rate"], 3), [round(x, 3) for x in v["ci95"]], "p=%.3f" % v["p_two_sided_vs_0.075"], "repeats", v["repeats"])

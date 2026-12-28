@@ -388,7 +388,7 @@
   "condition": "B",
   "resumed": false
  },
- "nA2_r": {
+ "nA2_res": {
   "tools": {
    "terminal": 24
   },
@@ -401,7 +401,7 @@
   "condition": "A",
   "resumed": true
  },
- "qA1_r1": {
+ "qA1_res1": {
   "tools": {
    "terminal": 49
   },
@@ -414,7 +414,7 @@
   "condition": "A",
   "resumed": true
  },
- "qA1_r2": {
+ "qA1_res2": {
   "tools": {
    "terminal": 66
   },
@@ -427,7 +427,7 @@
   "condition": "A",
   "resumed": true
  },
- "qA2_r": {
+ "qA2_res": {
   "tools": {
    "terminal": 48
   },

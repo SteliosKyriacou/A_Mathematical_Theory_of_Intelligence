@@ -5,7 +5,7 @@ MCM integer-rounding analysis, and day-mean / user-clustered Kaggle estimates.
 Inputs (all tracked or produced by run_v2.sh):
   out/v2_wordlebot_per_day.csv, ../data/human_mcm.csv, out/v2_forensics.json,
   data/kaggle_games.parquet (optional; Kaggle part skipped if absent)
-Output: out/v2_forensics_r1.json  (+ printed summary)
+Output: out/forensics_bounds.json  (+ printed summary)
 Deterministic: numpy default_rng(2027), B = 10,000 (bootstrap-t: 2,000 inner-free, see below).
 
 Estimand. Theorem 1 bounds the success probability in expectation over a uniformly drawn answer,
@@ -207,7 +207,7 @@ def main():
                 r['users'] = int(len(g))
             kres[name] = r
         res['kaggle_post_launch'] = kres
-    json.dump(res, open(os.path.join(OUT, 'v2_forensics_r1.json'), 'w'), indent=1, default=float)
+    json.dump(res, open(os.path.join(OUT, 'forensics_bounds.json'), 'w'), indent=1, default=float)
     wa = res['wordlebot_all']
     print('WordleBot day-mean %.4f%% = %.3f bits; two-sided %s' % (100 * wa['day_mean'], wa['bits'], ['%.3f' % b for b in wa['two_sided95_bits']]))
     print('  one-sided lower95: percentile %.3f bits, bootstrap-t %.3f bits, distribution-free %.3f bits (c=%.5f, k=%d)'

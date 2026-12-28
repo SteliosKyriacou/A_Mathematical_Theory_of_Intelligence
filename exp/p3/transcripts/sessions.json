@@ -292,7 +292,7 @@
    "system_prompt_sha256": "dadaadda538b47ce6a1c909de090011f36340722a58e79900ba24e6c37e2a66a",
    "skills_index_lists_research_paper_production": true
   },
-  "nA2_r": {
+  "nA2_res": {
    "session_id": "20261228_035153_881ebb",
    "player": "nA2",
    "sets": "N",
@@ -316,7 +316,7 @@
    "system_prompt_sha256": "dadaadda538b47ce6a1c909de090011f36340722a58e79900ba24e6c37e2a66a",
    "skills_index_lists_research_paper_production": true
   },
-  "qA1_r1": {
+  "qA1_res1": {
    "session_id": "20261228_035153_7c72fa",
    "player": "qA1",
    "sets": "Q",
@@ -340,7 +340,7 @@
    "system_prompt_sha256": "dadaadda538b47ce6a1c909de090011f36340722a58e79900ba24e6c37e2a66a",
    "skills_index_lists_research_paper_production": true
   },
-  "qA1_r2": {
+  "qA1_res2": {
    "session_id": "20261228_035153_456433",
    "player": "qA1",
    "sets": "Q",
@@ -364,7 +364,7 @@
    "system_prompt_sha256": "dadaadda538b47ce6a1c909de090011f36340722a58e79900ba24e6c37e2a66a",
    "skills_index_lists_research_paper_production": true
   },
-  "qA2_r": {
+  "qA2_res": {
    "session_id": "20261228_035153_93628e",
    "player": "qA2",
    "sets": "Q",

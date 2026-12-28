@@ -14,10 +14,10 @@
 | qA2 | qA2 | Q | A |  | 289 | terminal:289 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | 0 |
 | qB1 | qB1 | Q | B |  | 28 | patch:2, read_file:1, terminal:21, tool_call:2, write_file:2 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | tB1 | tB1 | T+H | B |  | 37 | terminal:30, tool_call:2, write_file:5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| nA2_r | nA2 | N | A | yes | 24 | terminal:24 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
-| qA1_r1 | qA1 | Q | A | yes | 49 | terminal:49 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
-| qA1_r2 | qA1 | Q | A | yes | 66 | terminal:66 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| qA2_r | qA2 | Q | A | yes | 48 | terminal:48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| nA2_res | nA2 | N | A | yes | 24 | terminal:24 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| qA1_res1 | qA1 | Q | A | yes | 49 | terminal:49 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| qA1_res2 | qA1 | Q | A | yes | 66 | terminal:66 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| qA2_res | qA2 | Q | A | yes | 48 | terminal:48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | tA1 | tA1 | T | A |  | 169 | terminal:169 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
 | tA2 | tA2 | T | A |  | 164 | terminal:164 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 |
 | tA3 | tA3 | T | A |  | 132 | terminal:132 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
@@ -36,9 +36,9 @@
 * Condition B sessions (b1, b2, nB1, qB1, tB1, pB1) wrote posterior enumerators in their scratch directories and let a
   driver program play their games; their file-inspection-verb hits are `cat > file <<EOF` heredocs and `cat`/`grep`/`tail` of their
   own output files inside the scratch directory.
-* Round 2 (2026-12-28): tA1-tA4 (reasoning only, transformed boards T; contamination test for condition A) and set P
+* Second batch (2026-12-28): tA1-tA4 (reasoning only, transformed boards T; contamination test for condition A) and set P
   (persistent question noise): pA1-pA4 (reasoning only) and pB1 (scratchpad). In P, pA1, pA2 and pA4 each sent two shot
   requests in one turn once; pA3 remarked in its final answer that wrong answers seemed more frequent than 7.5 %
-  (its realised rate was 7/60 = 11.7 %, exact CI 4.8-22.6 %; all P players: 45/495 = 9.1 %; `battleship/r2_set_p_noise.py`).
+  (its realised rate was 7/60 = 11.7 %, exact CI 4.8-22.6 %; all P players: 45/495 = 9.1 %; `battleship/bs_set_p_noise.py`).
 * No session requested any host other than the local referee, used a `file://` URL, touched a path outside its own
   scratch directory, or mentioned the code directory, referee code, answer keys, noise salts or BattleshipQA sources.

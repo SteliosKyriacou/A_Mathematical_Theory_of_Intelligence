@@ -1,4 +1,4 @@
-# Round-2 Wordle: same 40 answers — humans by mode, two-stage bootstrap, solvers under both priors
+# Wordle: same 40 answers — humans by mode, two-stage bootstrap, solvers under both priors
 
 ## all40 (40 words)
 

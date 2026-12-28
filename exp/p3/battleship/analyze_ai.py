@@ -53,9 +53,9 @@ CONDITION = {"a1": "AI-A", "a2": "AI-A", "a3": "AI-A", "b1": "AI-B", "b2": "AI-B
              "nA1": "AI-A", "nA2": "AI-A", "nB1": "AI-B",
              "qA1": "AI-A", "qA2": "AI-A", "qB1": "AI-B",
              "tB1": "AI-Bss",
-             # round 2: reasoning-only players on the transformed boards T (same condition A as a1-a3 on H)
+             # second batch: reasoning-only players on the transformed boards T (same condition A as a1-a3 on H)
              "tA1": "AI-A", "tA2": "AI-A", "tA3": "AI-A", "tA4": "AI-A",
-             # round 2: set P (persistent question noise), fresh players
+             # second batch: set P (persistent question noise), fresh players
              "pA1": "AI-A", "pA2": "AI-A", "pA3": "AI-A", "pA4": "AI-A", "pB1": "AI-B"}
 CACHE = HERE / "out" / "ai_cache"
 BOOT = 10000
@@ -458,7 +458,7 @@ def main():
             tot += 1; cnt += abs((np.array(signs) * d).sum()) >= obs_ - 1e-9
         th_test["signflip_p_shots"] = cnt / tot
         th_test["order_note"] = ("game ids alternate t01,h01,t02,h02,... but H and T ids were permuted independently: the T copy "
-                                 "preceded its H twin for 9 of 18 source boards (counterbalanced, not T-first); see r2_analysis.py")
+                                 "preceded its H twin for 9 of 18 source boards (counterbalanced, not T-first); see bs_analysis.py")
         summ["same_session_TH_test"] = th_test
     # ---- humans vs AI on the SAME boards: board-cluster bootstrap of pooled Gamma (both groups resampled by board)
     hsum = HM.assign(_n=1).groupby("board")[POOL_COLS].sum()

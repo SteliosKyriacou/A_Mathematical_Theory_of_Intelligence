@@ -28,16 +28,16 @@ SESSIONS = {
     'qA2':       ('20261228_031749_463380', 'qA2', 'Q', 'A', False),
     'qB1':       ('20261228_031749_cc1610', 'qB1', 'Q', 'B', False),
     'tB1':       ('20261228_031749_e85d9c', 'tB1', 'T+H', 'B', False),
-    'nA2_r':     ('20261228_035153_881ebb', 'nA2', 'N', 'A', True),   # finished n18
-    'qA1_r1':    ('20261228_035153_7c72fa', 'qA1', 'Q', 'A', True),   # finished q06, played q07
-    'qA1_r2':    ('20261228_035153_456433', 'qA1', 'Q', 'A', True),   # played q08, q09
-    'qA2_r':     ('20261228_035153_93628e', 'qA2', 'Q', 'A', True),   # finished q17, played q18
-    # round 2: reasoning-only players on the transformed boards T (contamination test for condition A)
+    'nA2_res':     ('20261228_035153_881ebb', 'nA2', 'N', 'A', True),   # finished n18
+    'qA1_res1':    ('20261228_035153_7c72fa', 'qA1', 'Q', 'A', True),   # finished q06, played q07
+    'qA1_res2':    ('20261228_035153_456433', 'qA1', 'Q', 'A', True),   # played q08, q09
+    'qA2_res':     ('20261228_035153_93628e', 'qA2', 'Q', 'A', True),   # finished q17, played q18
+    # second batch: reasoning-only players on the transformed boards T (contamination test for condition A)
     'tA1':       ('20261228_043442_36b396', 'tA1', 'T', 'A', False),
     'tA2':       ('20261228_043442_3ca9a8', 'tA2', 'T', 'A', False),
     'tA3':       ('20261228_043442_0e5031', 'tA3', 'T', 'A', False),
     'tA4':       ('20261228_043442_05e686', 'tA4', 'T', 'A', False),
-    # round 2: set P (persistent question noise)
+    # second batch: set P (persistent question noise)
     'pA1':       ('20261228_051355_6885c8', 'pA1', 'P', 'A', False),
     'pA2':       ('20261228_051355_a69177', 'pA2', 'P', 'A', False),
     'pA3':       ('20261228_051355_7a3087', 'pA3', 'P', 'A', False),
@@ -189,10 +189,10 @@ def audit():
           '* Condition B sessions (b1, b2, nB1, qB1, tB1, pB1) wrote posterior enumerators in their scratch directories and let a',
           '  driver program play their games; their file-inspection-verb hits are `cat > file <<EOF` heredocs and `cat`/`grep`/`tail` of their',
           '  own output files inside the scratch directory.',
-          '* Round 2 (2026-12-28): tA1-tA4 (reasoning only, transformed boards T; contamination test for condition A) and set P',
+          '* Second batch (2026-12-28): tA1-tA4 (reasoning only, transformed boards T; contamination test for condition A) and set P',
           '  (persistent question noise): pA1-pA4 (reasoning only) and pB1 (scratchpad). In P, pA1, pA2 and pA4 each sent two shot',
           '  requests in one turn once; pA3 remarked in its final answer that wrong answers seemed more frequent than 7.5 %',
-          '  (its realised rate was 7/60 = 11.7 %, exact CI 4.8-22.6 %; all P players: 45/495 = 9.1 %; `battleship/r2_set_p_noise.py`).',
+          '  (its realised rate was 7/60 = 11.7 %, exact CI 4.8-22.6 %; all P players: 45/495 = 9.1 %; `battleship/bs_set_p_noise.py`).',
           '* No session requested any host other than the local referee, used a `file://` URL, touched a path outside its own',
           '  scratch directory, or mentioned the code directory, referee code, answer keys, noise salts or BattleshipQA sources.']
     open(os.path.join(HERE, 'AUDIT.md'), 'w').write('\n'.join(L) + '\n')

@@ -1,4 +1,4 @@
-"""Round-2 Wordle: humans (WordleBot) vs agent vs solvers on the same 40 answers, with
+"""Wordle: humans (WordleBot) vs agent vs solvers on the same 40 answers, with
   (1) human means split by mode (normal / hard / all),
   (2) two bootstraps for agent-minus-human: (a) instance-cluster (as in same_words.py, words fixed) and
       (b) two-stage: resample instances, then games (words) within each resampled instance,
@@ -6,7 +6,7 @@
       bayes_a / consrand_a: uniform prior over the original 2,315-answer list (s0 = 1/2315),
       bayes_b / consrand_b: uniform prior over all 12,972 allowed words (s0 = 1/12972) -> bounds the value of
       list knowledge; agent-minus-solver contrasts under each prior (same bootstraps, solver value per word fixed).
-Output: exp/p3/wordle/out/r2_wordle.json, r2_wordle.md. Deterministic (seed 2027).
+Output: exp/p3/wordle/out/wordle_modes.json, wordle_modes.md. Deterministic (seed 2027).
 """
 import json
 import math
@@ -64,7 +64,7 @@ def _solver_job(args):
 
 def solvers(words):
     import common2 as C2
-    cache = OUT / "r2_solvers_40.json"
+    cache = OUT / "solvers_40.json"
     if cache.exists():
         return json.load(open(cache))
     alw = C2.load1("allowed.txt")
@@ -103,7 +103,7 @@ def main():
     contest = {w: int(G[G.word == w].contest.iloc[0]) for w in words}
     S = solvers(words)
     res = {"n_words": len(words), "groups": {}}
-    md = ["# Round-2 Wordle: same 40 answers — humans by mode, two-stage bootstrap, solvers under both priors", ""]
+    md = ["# Wordle: same 40 answers — humans by mode, two-stage bootstrap, solvers under both priors", ""]
     for lab, sub in (("all40", words), ("post_launch", [w for w in words if contest[w] >= LAUNCH_ID])):
         d = {"n_words": len(sub)}
         hum = {m: {w: human_word(W, contest[w], m) for w in sub} for m in ("all", "normal", "hard")}
@@ -158,8 +158,8 @@ def main():
            "resampled agent instance. Prior knowledge: the wave-1 agent was told the answers come from the original "
            "2021–22 list; bayes_a has that knowledge, bayes_b does not, so bayes_b − bayes_a bounds what list knowledge is "
            "worth to an information-greedy solver on these words."]
-    json.dump(res, open(OUT / "r2_wordle.json", "w"), indent=1)
-    open(OUT / "r2_wordle.md", "w").write("\n".join(md) + "\n")
+    json.dump(res, open(OUT / "wordle_modes.json", "w"), indent=1)
+    open(OUT / "wordle_modes.md", "w").write("\n".join(md) + "\n")
     print("\n".join(md))
 
 

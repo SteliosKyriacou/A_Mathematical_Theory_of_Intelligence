@@ -5216,5 +5216,12 @@
 "yes",
 ""
 ]
-]
+],
+"gold_check": {
+"agree": 659,
+"disagree": 6,
+"n": 665,
+"share": 0.9909774436090225,
+"note": "translated program evaluated on the true board vs the BattleshipQA gold answer; the translator saw the gold labels (human_questions_compact.txt), so this is a consistency check, not a blind validation; the disagreeing translations were not revised"
+}
 }

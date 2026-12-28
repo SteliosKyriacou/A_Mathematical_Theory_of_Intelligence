@@ -1,7 +1,7 @@
-> **LEGACY (round 2):** this report was produced with the old importance-sampling engine and trial-level estimands. Several values
+> **LEGACY:** this report was produced with the old importance-sampling engine and trial-level estimands. Several values
 > (Bayes-greedy Γ 0.876, residual null +0.109, extra-information term 0.312, ε_conv 0.70) are superseded by the exact-engine,
 > shot-pooled values in `out/ai_summary.json` / paper Table 5 (greedy 0.79, null residual +0.037, extra-information 0.263) and
-> by `out/r2_analysis.md`. F1 0.612 and 8.198 questions/game remain valid.
+> by `out/bs_analysis.md`. F1 0.612 and 8.198 questions/game remain valid.
 
 # BattleshipQA — human information-to-control metrics
 

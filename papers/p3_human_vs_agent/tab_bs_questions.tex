@@ -4,8 +4,8 @@
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccccc}
 \toprule
-group & questions & per game & EIG$_{0.1}$ & EIG$_{0.075}$ & PG$_{0.075}$ & $L_\infty$ (order $\infty$) & worst-case & EIG$_{0.075}$ per game\\
- & & & (Shannon) & (Shannon) & (prob.\ gain) & bits & bits & (Shannon)\\
+group & questions & per game & EIG$_{0.1}$ & EIG$_{0.075}$ & PG$_{0.075}$ & $L_\infty$ (hit & worst-case & EIG$_{0.075}$ per game\\
+ & & & (Shannon) & (Shannon) & (prob.\ gain) & $g$-leakage) & bits & (Shannon)\\
 \midrule
 Humans (translated questions) & 686 & 8.2 (5.4 transl.) & 0.388 [0.367, 0.409] & 0.452 & 0.074 [0.063, 0.085] & 0.295 [0.253, 0.336] & 0.868 & 2.46\\
 AI-A, Q & 267 & 14.8 & 0.484 & 0.563 & 0.116 & 0.406 & 0.884 & 8.35\\
@@ -18,6 +18,6 @@ AI-B, H (b1)$^{\ddagger}$ & 256 & 14.2 & 0.528 & 0.613 & 0.201 & 0.638 & 1.000 &
 AI-B, H (tB1)$^{\ddagger}$ & 270 & 15.0 & 0.531 & 0.615 & 0.044 & 0.128 & 1.000 & 9.23\\
 \bottomrule
 \end{tabular}}
-\caption{Question quality under one posterior and one set of measures, per question (means; humans with captain-clustered CIs). Each question is scored under the exact posterior just before it, as if its answer were correct with probability $1-\epsilon$: EIG$_\epsilon$, expected Shannon information about the board (the measure of \citealp{grand2026battleship}, who use $\epsilon=0.1$); PG$_\epsilon$, probability gain $\E_a\max_xp(x\mid a)-\max_xp(x)$ for the next shot \citep{nelson2005finding}; $L_\infty=\log_2\big(\E_a\max_xp(x\mid a)/\max_xp(x)\big)$, the order-$\infty$ (min-entropy) leakage of the answer for the hit goal, the currency of $\Gamma$; worst-case bits, the maximal leakage of the question channel actually used ($\log_22(1-\epsilon)=0.888$ for any non-redundant noisy question, 1 for an exact one). Humans: the 686 answered questions that translate into the referee's formal forms. $^{\ddagger}$Condition B: the games were played by a program that the agent wrote and ran in its session (one session per cell). Source: \file{exp/p3/battleship/out/r2\_analysis.json}.}
+\caption{Question quality under one posterior and one set of measures, per question (means; humans with captain-clustered CIs). Each question is scored under the exact posterior just before it, as if its answer were correct with probability $1-\epsilon$: EIG$_\epsilon$, expected Shannon information about the board (the measure of \citealp{grand2026battleship}, who use $\epsilon=0.1$); PG$_\epsilon$, probability gain $\E_a\max_xp(x\mid a)-\max_xp(x)$ for the next shot \citep{nelson2005finding}; $L_\infty=\log_2\big(\E_a\max_xp(x\mid a)/\max_xp(x)\big)$, the multiplicative $g$-leakage of the answer for the hit gain function, the currency of $\Gamma$ (a goal-specific generalization of probability gain, not a min-entropy measure, since tile marginals do not sum to one); worst-case bits, the maximal leakage of the question channel actually used ($\log_22(1-\epsilon)=0.888$ for any non-redundant noisy question, 1 for an exact one). Humans: the 686 answered questions that translate into the referee's formal forms. $^{\ddagger}$Condition B: the games were played by a program that the agent wrote and ran in its session (one session per cell). Source: \file{exp/p3/battleship/out/bs\_analysis.json}.}
 \label{tab:bs-questions}
 \end{table}

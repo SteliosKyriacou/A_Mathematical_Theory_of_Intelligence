@@ -40,22 +40,34 @@
 % main.tex            -> main.pdf            : author list chosen by the human author (human + three Claude agent roles)
 % main_submission.tex -> main_submission.pdf : venue-policy version for submission: sole human author + AI
 %                                              contribution statement (defines \submissionbuild before \input{main})
+% main_anon.tex       -> main_anon.pdf       : ANONYMIZED copy, supplied as supplementary material to double-blind
+%                                              companion submissions: no names, affiliation, acknowledgments or
+%                                              repository URL; companions cited as Anonymous (defines \anonymousbuild)
 \newif\ifsubmission
 \submissionfalse
 \ifdefined\submissionbuild \submissiontrue \fi
+\newif\ifanonymous
+\anonymousfalse
+\ifdefined\anonymousbuild \anonymoustrue \submissiontrue \fi
 
-\ifsubmission
+\ifanonymous
+\ShortHeadings{A Mathematical Theory of Intelligence}{Anonymous}
+\else\ifsubmission
 \ShortHeadings{A Mathematical Theory of Intelligence}{Kyriacou}
 \else
 \ShortHeadings{A Mathematical Theory of Intelligence}{Kyriacou and Claude}
-\fi
+\fi\fi
 \firstpageno{1}
 
 \newcommand{\aimark}{\textsuperscript{$\ast$}}
 
 % Companion papers: the bibliography follows the byline rule of the build (main.pdf: human author and Claude
 % agents, as in the companions' own main builds; main_submission.pdf: human author only).
-\ifsubmission
+\ifanonymous
+\newcommand{\citeptwo}{\citep{companionP2anon}}
+\newcommand{\citepthree}{\citep{companionP3anon}}
+\newcommand{\citepboth}{\citep{companionP2anon,companionP3anon}}
+\else\ifsubmission
 \newcommand{\citeptwo}{\citep{companionP2}}
 \newcommand{\citepthree}{\citep{companionP3}}
 \newcommand{\citepboth}{\citep{companionP2,companionP3}}
@@ -63,7 +75,7 @@
 \newcommand{\citeptwo}{\citep{companionP2ai}}
 \newcommand{\citepthree}{\citep{companionP3ai}}
 \newcommand{\citepboth}{\citep{companionP2ai,companionP3ai}}
-\fi
+\fi\fi
 % Pointer to the separate supplementary file (supplement.tex -> supplement.pdf)
 \newcommand{\supp}[1]{Section~S#1 of the supplementary material}
 \newcommand{\repohash}{18b15dd981e5}
@@ -77,7 +89,9 @@
 % postal address on the title page. Insert the e-mail with \email{...} directly after "\name Stylianos Kyriacou"
 % in BOTH author blocks below (e.g. \name Stylianos Kyriacou \email{<address>} \\), and complete the postal
 % address in \addr if a street address is to be given. Until then only "Saisho.ai, Palo Alto, CA, USA" is shown.
-\ifsubmission
+\ifanonymous
+\author{\name Anonymous}
+\else\ifsubmission
 \author{\name Stylianos Kyriacou \\
        \addr Saisho.ai\\ Palo Alto, CA, USA}
 \else
@@ -88,7 +102,7 @@
        \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark\\
        \addr orchestrating agent & \addr formal-proof agents (Lean) & \addr manuscript agents
        \end{tabular}}
-\fi
+\fi\fi
 
 \editor{}
 
@@ -121,7 +135,9 @@ We study one question about a single decision problem: how much can an agent's e
 \input{sec_ethics}
 \input{sec_contrib}
 
+\ifanonymous\else
 \acks{We thank the independent AI reviewer instances (Claude, Anthropic) who read the manuscript; one of their reports proposed normalizing control by the attainable control $\Gamma^*$, which led to the efficiency ratios of Section~\ref{sec:measure}, and others pointed us to prior work on $g$-leakage, the generalized Fano inequality, maximal-leakage mechanism design, information design and the integrality gap of the $k$-location relaxation. No external funding was received. \emph{Competing interests:} the human author is affiliated with Saisho.ai, which develops AI models for drug-development decision support; no Saisho.ai product is discussed in this paper, and the author declares no other competing interests.}
+\fi
 
 \input{sec_repro}
 

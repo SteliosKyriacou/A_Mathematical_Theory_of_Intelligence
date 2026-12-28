@@ -1,10 +1,10 @@
-"""Render out/r2_analysis.json (r2_analysis.py) as out/r2_analysis.md (round-2 re-analyses, P3 Battleship)."""
+"""Render out/bs_analysis.json (bs_analysis.py) as out/bs_analysis.md (Battleship analyses)."""
 import json
 import math
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-J = json.load(open(HERE / "out/r2_analysis.json"))
+J = json.load(open(HERE / "out/bs_analysis.json"))
 
 
 def f(d, k=3, p=False):
@@ -18,9 +18,9 @@ def f(d, k=3, p=False):
     return s
 
 
-L = ["# P3 round-2 re-analyses (Battleship)", "",
-     "Source: `r2_analysis.py` → `out/r2_analysis.json` (rendered by `r2_report.py`); answer-conditioned human posterior and",
-     "question measures: `r2_human_full.py` → `out/r2/`; question translations: `r2_translate.py` + `r2_translations_manual.json`.",
+L = ["# Battleship analyses", "",
+     "Source: `bs_analysis.py` → `out/bs_analysis.json` (rendered by `bs_report.py`); answer-conditioned human posterior and",
+     "question measures: `bs_human_full.py` → `out/answers/`; question translations: `bs_translate.py` + `bs_translations_manual.json`.",
      "All CIs 95 %, B = 10,000, seed 2027. 'two-way' = captain × board product-weight bootstrap (humans) with the same board",
      "weights for the agent (paired by source board). Agent-agent contrasts: paired same-board bootstrap. Bits are Shannon",
      "unless tagged worst-case (WC) or order-∞ (L∞).", ""]
@@ -38,7 +38,8 @@ L += ["## (a) Human conversion with an answer-conditioned posterior", "",
       f"({tr['formal_and_answered']/tr['answered']:.1%}); the rest (touching, conjunctions such as 'horizontal ship in row G',",
       "counts, 'which half has more', advice requests, unresolvable discourse) are left out. Regions read pragmatically as",
       "'a not-yet-revealed ship tile' (the gold annotators' stateful reading). The program agrees with the gold answer on the",
-      "true board for 659 of 665 gold-labelled translated questions (99.1 %); the Spotter's answer equals the program's truth",
+      f"true board for {tr['gold_answer_eq_program_truth']['agree']} of {tr['gold_answer_eq_program_truth']['n']} gold-labelled translated "
+      f"questions ({tr['gold_answer_eq_program_truth']['share']:.1%}; not blind: the translator saw the gold labels); the Spotter's answer equals the program's truth",
       f"for {tr['spotter_answer_eq_program_truth']:.1%} of the {tr['formal_and_answered']} (≈ the 92.5 % gold accuracy). The Spotter's",
       "answer enters as a likelihood factor with ε = 0.075 (sensitivity ε = 0.15).", "",
       "| humans, pooled over 3,470 shots | estimate | captain CI | two-way CI | two-way, ε = 0.15 |", "|---|---|---|---|---|"]
@@ -169,7 +170,7 @@ L += ["## (g) Contamination test", "",
       "solver; tB1 ran a program unattended, so model memory could not reach its moves: this is a symmetry-invariance check of the",
       "agent-written program, not a contamination test of the model).", ""]
 if r:
-    L += [f"**Reasoning-only players on T (round 2).** tA1–tA4 (condition A, curl only; {g['tA_games_complete']} games, all 18 T boards,",
+    L += [f"**Reasoning-only players on T.** tA1–tA4 (condition A, curl only; {g['tA_games_complete']} games, all 18 T boards,",
           "5/5/4/4 games) vs a1–a3 on the same 18 source boards in H (different sessions). Paired by source board:", "",
           "| quantity | A/T (tA1–4) | A/H (a1–3) | H − T, paired board CI |", "|---|---|---|---|"]
     for k in ("Gamma", "luck_full", "Gamma_q", "Gamma_shots", "s", "conv_loss_full"):
@@ -186,11 +187,11 @@ if r:
           "  (reference agents show +0.02 to +0.06 on H).", ""]
 hp = J.get("h_set_P")
 if hp:
-    nz = json.load(open(HERE / "out/r2_set_p_noise.json"))   # current realised-noise file (also embedded in the json)
-    L += ["## (h) Set P: persistent question noise (round 2)", "",
+    nz = json.load(open(HERE / "out/bs_set_p_noise.json"))   # current realised-noise file (also embedded in the json)
+    L += ["## (h) Set P: persistent question noise", "",
           "Fresh blind instances: pA1–pA4 (condition A, 5/5/4/4 games) and pB1 (condition B, 18 games), p01–p18 = the 18 human",
           "boards; every distinct question on a game has one fixed answer, wrong w.p. 0.075 (identical on repeats and across players).", "",
-          "**Realised error rate** (truth is logged; `r2_set_p_noise.py` → `out/r2_set_p_noise.json`):", "",
+          "**Realised error rate** (truth is logged; `bs_set_p_noise.py` → `out/bs_set_p_noise.json`):", "",
           "| player | questions | wrong answers | rate | exact 95 % CI | binomial p vs 0.075 | repeats |", "|---|---|---|---|---|---|---|"]
     for p_, v in nz["per_player"].items():
         L.append(f"| {p_} | {v['questions']} | {v['errors']} | {v['rate']:.3f} | [{v['ci95'][0]:.3f}, {v['ci95'][1]:.3f}] | {v['p_two_sided_vs_0.075']:.2f} | {v['repeats']} |")
@@ -231,5 +232,5 @@ L += ["## Other", "",
       "* Human per-move time limit: 60 s per stage (move, question or answer); released data `duration` = 60 for 10,444 of 10,475 stage",
       "  rows (treatment file says maxTime 150; Grand et al. do not state it). Timed-out moves (18 in 8 games) use the 40-move budget",
       "  but are not shots.", ""]
-open(HERE / "out/r2_analysis.md", "w").write("\n".join(L) + "\n")
+open(HERE / "out/bs_analysis.md", "w").write("\n".join(L) + "\n")
 print("\n".join(L))
