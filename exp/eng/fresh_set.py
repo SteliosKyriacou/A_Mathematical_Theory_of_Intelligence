@@ -56,7 +56,7 @@ def head():
 
 
 def dirty(family):
-    return git("status", "--porcelain", "--untracked-files=no", f"exp/eng/{family}", *CODE_PATHS)
+    return git("status", "--porcelain", "--untracked-files=all", f"exp/eng/{family}", *CODE_PATHS)   # untracked files too: an untracked module could shadow the generator
 
 
 def commitment(family, tag, commit, beacon, seed):

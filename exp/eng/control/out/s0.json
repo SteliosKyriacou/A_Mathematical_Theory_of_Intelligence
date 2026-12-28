@@ -32,7 +32,7 @@
  "s0_upper95": 0.019150546598748684,
  "nA": 7927,
  "nB": 3964,
- "s0_note": "s0 = held-out (B) success of the blind design selected/refined on A; in-sample maxima are upward-biased references. The true max over the continuous design space lies between.",
+ "s0_note": "s0 = held-out (B) success of the blind design selected/refined on A; in-sample maxima are upward-biased references. Restricted to the grid plus refinement, s0 is a lower bound on the supremum over the continuous design space; the CI is the sampling interval of the selected design's held-out value, not a bound on that restriction bias. A cross-entropy search of the continuous space (s0_continuous.py, out/s0_continuous.json) found no design better than this one out of sample.",
  "top_refined": [
   {
    "in_sample_A": 0.016904251293049073,

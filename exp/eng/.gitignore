@@ -3,3 +3,7 @@
 */secrets/private/
 # token files for authenticated referees (refauth.py)
 *tokens*.json
+# per-set analysis outputs for fresh/private or custom task sets (setsel.py) are never tracked
+*/out/sets/
+# side logs of the referees (GET requests, start-up markers; refauth.side_log)
+*/logs/

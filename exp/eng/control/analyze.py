@@ -9,8 +9,11 @@ Per agent/player (over the tasks it submitted):
   nominal ceiling = mean over tasks of min(1, 2^{L_task} * s0) (descriptive only)
 Players whose id starts with 'test' are excluded.
 Outputs: out/analysis.json, out/analysis.md, ../../../papers/p2_engineering/figs/eng_control_*.png|pdf
-usage: analyze.py [--log data/referee_log.jsonl]
+usage: analyze.py [--tasks KEY] [--log LOG] [--out DIR]
+Any key or log other than the pilot's writes to out/sets/<set id>/ (or --out), omits the reference agents (which
+were run on the pilot tasks) and writes no paper figure (exp/eng/setsel.py).
 """
+import argparse
 import json
 import math
 import os
@@ -23,6 +26,8 @@ import plant as PL  # noqa: E402
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import refauth as _RA  # noqa: E402  (MTI_EXCLUDE_PREFIXES; default "test" = pilot behaviour)
+
+import setsel  # noqa: E402
 
 FIGS = os.path.abspath(os.path.join(HERE, "..", "..", "..", "papers", "p2_engineering", "figs"))
 
@@ -103,12 +108,17 @@ def fmt(x, d=3):
 
 
 def main():
-    logfile = os.path.join(HERE, "data", "referee_log.jsonl")
-    if "--log" in sys.argv:
-        logfile = sys.argv[sys.argv.index("--log") + 1]
-    s0j = json.load(open(os.path.join(HERE, "out", "s0.json")))
+    pilot_log = os.path.join(HERE, "data", "referee_log.jsonl")
+    ap = argparse.ArgumentParser()
+    setsel.add_args(ap, pilot_log)
+    a = ap.parse_args()
+    TS = setsel.TaskSet(HERE, a.tasks, a.log, a.out, pilot_log)
+    print(TS.banner())
+    logfile, OUT = TS.log, TS.out
+    s0j = json.load(open(os.path.join(HERE, "out", "s0.json")))   # prior-only: seed-independent
     s0 = s0j["s0"]
-    refs = load_refs(os.path.join(HERE, "out", "ref_runs.jsonl"))
+    rp = TS.pilot_only("ref_runs.jsonl")
+    refs = load_refs(rp) if rp else defaultdict(list)
     players = load_players(logfile)
     res = {"s0": s0, "s0_CI95": s0j["s0_CI95"], "K": PL.K_BUDGET,
            "log2_O": PL.LOG2_O, "reference": {}, "players": {}}
@@ -124,8 +134,9 @@ def main():
         m = metrics(recs, s0)
         m["per_task"] = recs
         res["players"][p] = m
-    os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
-    json.dump(res, open(os.path.join(HERE, "out", "analysis.json"), "w"), indent=1, default=str)
+    if not TS.is_pilot:
+        res = {"task_set": TS.header(), **res}
+    json.dump(res, open(os.path.join(OUT, "analysis.json"), "w"), indent=1, default=str)
 
     lines = [f"# Control family — analysis\n",
              f"s0 = {s0:.4f} (95% CI {s0j['s0_CI95'][0]:.4f}–{s0j['s0_CI95'][1]:.4f}); log2(1/s0) = "
@@ -147,10 +158,11 @@ def main():
                      f"{fmt(m['mean_queries'], 1)} | {fmt(m['T1_ceiling'])} | {m['spec_failures']} |")
     if not res["players"]:
         lines.append("| (no AI games logged yet) | | | | | | | | | |")
-    open(os.path.join(HERE, "out", "analysis.md"), "w").write("\n".join(lines) + "\n")
+    open(os.path.join(OUT, "analysis.md"), "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))
     try:
-        figures(res, s0)
+        if TS.figures_allowed():
+            figures(res, s0)
     except Exception as e:  # figures are optional
         print("figure error:", e)
 

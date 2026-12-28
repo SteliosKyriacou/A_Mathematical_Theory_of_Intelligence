@@ -45,6 +45,7 @@ RULES_V2 = [
 ]
 TASKS = SEC["tasks"]
 K = SEC["K"]
+AUTH.family_K = K
 LOG2_O = math.log2(W.Q_LEVELS)
 LOCK = threading.Lock()
 STATE = {}
@@ -230,7 +231,7 @@ class H(BaseHTTPRequestHandler):
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         if u.path == "/health":
             return self._send(200, {"ok": True, "family": "fluids", "tasks": len(TASKS), "K": K, "started": STARTED,
-                                    "auth": AUTH.mode, **RA.rules_meta(RULES)})
+                                    "auth": AUTH.mode, **RA.rules_meta(RULES), **RA.tasks_meta(TASKS_FILE)})
         if u.path == "/rules":
             return self._send(200, RULES, text=True)
         if u.path == "/tasks":

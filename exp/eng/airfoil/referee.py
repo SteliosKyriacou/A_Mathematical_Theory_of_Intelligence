@@ -40,6 +40,7 @@ AUTH = RA.Auth("airfoil")
 FEEDBACK = RA.cfg("MTI_AIRFOIL_FEEDBACK", "full")
 assert FEEDBACK in ("full", "withhold")
 K = int(_sec["K"])
+AUTH.family_K = K
 TASKS = _sec["tasks"]
 A = W.world_arrays()
 LOCK = threading.Lock()
@@ -150,6 +151,19 @@ def log(rec):
         os.fsync(fh.fileno())
 
 
+SIDE_LOG = RA.side_log(LOG)
+
+
+def side_log(rec):
+    """GET requests and start-up markers go to an untracked side log (logs/get_requests.jsonl; MTI_SIDE_LOG=off
+    disables it), never to the state log, which for the pilot is a tracked, deposited file."""
+    if not SIDE_LOG:
+        return
+    os.makedirs(os.path.dirname(SIDE_LOG), exist_ok=True)
+    with open(SIDE_LOG, "a") as fh:
+        fh.write(json.dumps({"ts": now(), **rec}) + "\n")
+
+
 def new_state():
     return {"queries": [], "submission": None}
 
@@ -218,10 +232,11 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
-        log({"endpoint": u.path, "method": "GET", "query_string": q, "client": self.client_address[0]})
+        side_log({"endpoint": u.path, "method": "GET", "query_string": q, "client": self.client_address[0]})
         if u.path == "/health":
             return self._send(200, {"ok": True, "family": "airfoil", "tasks": len(TASKS), "K": K, "started": STARTED,
-                                    "now": now(), "auth": AUTH.mode, "feedback": FEEDBACK, **RA.rules_meta(RULES)})
+                                    "now": now(), "auth": AUTH.mode, "feedback": FEEDBACK, **RA.rules_meta(RULES),
+                                    **RA.tasks_meta(TASKS_FILE)})
         if u.path in ("/rules", "/"):
             return self._send(200, RULES, "text/plain")
         if u.path == "/tasks":
@@ -331,7 +346,7 @@ class H(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     n = rebuild()
-    log({"endpoint": "_startup", "rebuilt_records": n, "pid": os.getpid()})
+    side_log({"endpoint": "_startup", "rebuilt_records": n, "pid": os.getpid(), "log": LOG})
     srv = ThreadingHTTPServer((HOST, PORT), H)
     print(f"airfoil referee on {URL} (rebuilt {n} records), auth={AUTH.mode}, feedback={FEEDBACK}, "
           f"rules v{RA.rules_version()}, log {LOG}", flush=True)

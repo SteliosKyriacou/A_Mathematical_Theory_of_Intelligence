@@ -25,14 +25,28 @@ Licence: to be stated at release.
 2. **Referee** (any family): `python <family>/referee.py --port N --tasks <private>/tasks.json --log <private>/log.jsonl
    --tokens <private>/tokens.json --rules-version 2`. Without flags a referee reproduces the pilot exactly (rules v1,
    open player ids, pilot paths). Rules v2 corrects two sentences of the pilot rules ("not published anywhere";
-   "worst-case information" for the nominal bit count). `/health` reports `auth`, `rules_version`, `rules_sha256`.
+   "worst-case information" for the nominal bit count). `/health` reports `auth`, `rules_version`, `rules_sha256`
+   and `tasks_sha256` (compare with the manifest of the fresh set). GET requests and start-up markers are written
+   only to an untracked side log (`<family>/logs/get_requests.jsonl`; `MTI_SIDE_LOG=off` disables it), never to the
+   state log.
+   **Noisy logic tier**: `MTI_LOGIC_NOISE=0.1 MTI_MAX_K=32 [MTI_NOISE_SEED=<hex>]` on the logic referee: each answer
+   is flipped with probability eps (keyed per player, task and query number), repeats consume budget and are
+   re-noised, and the rules state eps and log2(2(1-eps)) bits per answer. Tested by `test_noisy_logic.py --port 8795`.
 3. **Authenticated players** (`refauth.py`): `python refauth.py admin --tokens T` (admin token for
-   `POST /admin/issue`) or `python refauth.py issue --tokens T --player p01 [--K 4] [--tasks a,b]`. Requests carry
+   `POST /admin/issue`) or `python refauth.py issue --tokens T --player p01 [--K 4] [--tasks a,b]`. Token budgets are
+   capped at `MTI_MAX_K` (default: the family's official K); `/admin/issue` refuses K above the cap and returns
+   `K_effective`. Requests carry
    `Authorization: Bearer <token>`; `/state` shows only the caller's history; per-player `K` serves ladder tiers;
    reserved `test*` ids are refused unless `--allow-test`. Analyses exclude ids by `MTI_EXCLUDE_PREFIXES`
    (default `test`). Airfoil: `MTI_AIRFOIL_FEEDBACK=withhold` hides post-submission coefficients and theta.
 4. **Instructions to players**: referee URL, token, task ids, "read /rules"; no examples; sandbox the condition.
-5. **Report** (`analyze_r2.py`, family `analyze.py`): s with clustered intervals, Γ = log2(s/s0) with the set's s0,
+5. **Analyse per set**: `python <family>/analyze.py --tasks <private>/tasks.json --log <private>/referee_log.jsonl`
+   writes to `<family>/out/sets/<family>-<tag>/` (git-ignored; `setsel.py`). A key that does not match its
+   `manifest.json` is refused; non-pilot analyses never write to `<family>/out/` or `papers/`, and the pilot
+   reference results are used only for the pilot key. `analyze_r2.py` analyses a new evaluation only with
+   `MTI_PAIRS=<pairs.json>` AND `--set-dir <dir>` holding that set's own inputs; without arguments it reproduces
+   the pilot.
+6. **Report** (`analyze_r2.py`, family `analyze.py`): s with clustered intervals, Γ = log2(s/s0) with the set's s0,
    the ladder curve, the acquisition/conversion split with CIs, and cost (experiments, wall time, tokens, money,
    computation); rank saturated families by cost-normalized efficiency.
 
@@ -40,13 +54,16 @@ Licence: to be stated at release.
 `logic/ladder.py`, `control/agents.py calib greedy_post K`, `fluids/ladder.py`, `airfoil/ladder.py`, summarized by
 `ladders_r2.py` → `out/ladder_summary.json`, `papers/p2_engineering/figs/eng_ladders.pdf`. Tiers:
 * **official**: the pilot budgets (saturated by a tool-using agent);
-* **binding budget**: logic K ∈ {2,…,9} (ceiling min(1, 2^K s0) < 1; the greedy reference is within 0.03 bits of
-  it for K ≤ 4), airfoil K ∈ {1, 2} (exact s*_1; s*_2 bracketed within 0.03 bits), hydraulics K ∈ {2, 3, 4},
-  control K ∈ {1, 2, 3};
-* **noisy logic**: each answer bit flipped with probability ε ∈ {0.05, 0.1}, R_max = K log2(2(1-ε));
+* **binding or exact-Γ* budget**: logic K ∈ {4, 7} (ceiling min(1, 2^K s0) < 1 for K ≤ 9; the greedy reference's
+  Monte Carlo estimate is within 0.025 bits (1.8 SE) of it at K = 4; `logic/gamma_star_se.py`); airfoil K = 1
+  (the ceiling is 1, but s*_1 = 0.668 is exact, so efficiency is measured against the exact Γ*_1);
+* **low budget**: control K = 2, hydraulics K = 4 (exact Bayes design on 95% of tasks);
+* **noisy logic**: each answer bit flipped with probability ε ∈ {0.05, 0.1}, R_max = K log2(2(1-ε)); served by the
+  logic referee (`MTI_LOGIC_NOISE`, `MTI_MAX_K`);
 * **airfoil-conditioned**: feasibility-conditioned worlds, withheld post-submission feedback.
 
 ## Reproducing the paper
 See the repository README and `papers/p2_engineering/NUMBERS.md`. Tests of the release: `test_referees_r2.sh`
-(open mode byte-identical rules, smoke tests, rules v2, token mode; test ports 8795-8798 only),
+(smoke tests, rules v2, token mode, noisy tier; test ports 8795-8798 only; `COMPARE_LIVE=1` additionally compares
+open-mode rules with the live pilot referees),
 `airfoil/build_xfoil.sh` (+ `selftest_xfoil.py`), `fresh_set.py commit/generate/verify`.

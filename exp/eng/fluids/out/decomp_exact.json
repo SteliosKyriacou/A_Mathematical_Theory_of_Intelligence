@@ -3,565 +3,1123 @@
   {
    "who": "v1",
    "task": "fn01",
+   "n_queries": 8,
+   "success": false,
    "consistent": 511,
+   "feasible": 498,
    "f_C": 0.974559686888454,
    "p_bayes_cond": 0.5180722891566265,
-   "p_sub_cond": 0.40963855421686746,
-   "success": false,
-   "p_bayes_routine_uncond_round1": 0.5048923679060664,
-   "sec": 62.4,
    "p_bayes_uncond": 0.5048923679060665,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      300
+     ],
+     [
+      "P13",
+      200
+     ]
+    ],
+    "pump_speed": 1.0
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 0.40963855421686746,
    "p_sub_uncond": 0.39921722113502933,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.5048923679060664,
+   "sec": 30.6
   },
   {
    "who": "v1",
    "task": "fn02",
+   "n_queries": 8,
+   "success": true,
    "consistent": 564,
+   "feasible": 347,
    "f_C": 0.6152482269503546,
    "p_bayes_cond": 0.6512968299711815,
-   "p_sub_cond": 0.6512968299711815,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 0.40070921985815416,
-   "sec": 73.5,
    "p_bayes_uncond": 0.40070921985815605,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      350
+     ],
+     [
+      "P13",
+      200
+     ]
+    ],
+    "pump_speed": 1.01
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 0.6512968299711815,
    "p_sub_uncond": 0.40070921985815605,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.40070921985815416,
+   "sec": 26.6
   },
   {
    "who": "v1",
    "task": "fn03",
+   "n_queries": 8,
+   "success": false,
    "consistent": 399,
+   "feasible": 387,
    "f_C": 0.9699248120300752,
    "p_bayes_cond": 0.4418604651162791,
+   "p_bayes_uncond": 0.42857142857142855,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      350
+     ],
+     [
+      "P13",
+      200
+     ]
+    ],
+    "pump_speed": 1.04
+   },
+   "bayes_design_success_on_truth": false,
    "p_sub_cond": 0.08785529715762273,
-   "success": false,
-   "p_bayes_routine_uncond_round1": 0.42857142857142855,
-   "sec": 55.7,
-   "p_bayes_uncond": 0.4285714285714286,
    "p_sub_uncond": 0.08521303258145363,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.42857142857142855,
+   "sec": 21.4
   },
   {
    "who": "v1",
    "task": "fn04",
+   "n_queries": 8,
+   "success": true,
    "consistent": 231,
+   "feasible": 231,
    "f_C": 1.0,
    "p_bayes_cond": 0.9177489177489178,
-   "p_sub_cond": 0.7575757575757576,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 0.9177489177489153,
-   "sec": 32.9,
    "p_bayes_uncond": 0.9177489177489178,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P11",
+      200
+     ],
+     [
+      "P13",
+      200
+     ]
+    ],
+    "pump_speed": 1.0
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 0.7575757575757576,
    "p_sub_uncond": 0.7575757575757576,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.9177489177489153,
+   "sec": 14.5
   },
   {
    "who": "v1",
    "task": "fn05",
+   "n_queries": 8,
+   "success": true,
    "consistent": 810,
+   "feasible": 742,
    "f_C": 0.9160493827160494,
    "p_bayes_cond": 0.6792452830188679,
-   "p_sub_cond": 0.5835579514824798,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 0.541249999999994,
-   "sec": 202.5,
    "p_bayes_uncond": 0.6222222222222222,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      250
+     ],
+     [
+      "P13",
+      200
+     ]
+    ],
+    "pump_speed": 1.03
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 0.5835579514824798,
    "p_sub_uncond": 0.5345679012345679,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.541249999999994,
+   "sec": 38.2
   },
   {
    "who": "v1",
    "task": "fn06",
+   "n_queries": 8,
+   "success": false,
    "consistent": 904,
+   "feasible": 801,
    "f_C": 0.8860619469026548,
    "p_bayes_cond": 0.5967540574282147,
-   "p_sub_cond": 0.533083645443196,
-   "success": false,
-   "p_bayes_routine_uncond_round1": 0.4699999999999955,
-   "sec": 163.4,
    "p_bayes_uncond": 0.5287610619469026,
-   "p_sub_uncond": 0.47234513274336276,
-   "bayes_design_success_on_truth": null
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      300
+     ],
+     [
+      "P13",
+      200
+     ]
+    ],
+    "pump_speed": 1.01
+   },
+   "bayes_design_success_on_truth": false,
+   "p_sub_cond": 0.533083645443196,
+   "p_sub_uncond": 0.4723451327433628,
+   "p_bayes_routine_uncond_round1": 0.4699999999999955,
+   "sec": 39.0
   },
   {
    "who": "v1",
    "task": "fn07",
+   "n_queries": 8,
+   "success": false,
    "consistent": 221,
+   "feasible": 188,
    "f_C": 0.8506787330316742,
    "p_bayes_cond": 0.6382978723404256,
-   "p_sub_cond": 0.6382978723404256,
-   "success": false,
-   "p_bayes_routine_uncond_round1": 0.5429864253393658,
-   "sec": 46.3,
    "p_bayes_uncond": 0.5429864253393665,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      350
+     ],
+     [
+      "P13",
+      200
+     ]
+    ],
+    "pump_speed": 1.01
+   },
+   "bayes_design_success_on_truth": false,
+   "p_sub_cond": 0.6382978723404256,
    "p_sub_uncond": 0.5429864253393665,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.5429864253393658,
+   "sec": 11.3
   },
   {
    "who": "v1",
    "task": "fn08",
+   "n_queries": 8,
+   "success": false,
    "consistent": 147,
+   "feasible": 115,
    "f_C": 0.782312925170068,
    "p_bayes_cond": 0.25217391304347825,
-   "p_sub_cond": 0.0,
-   "success": false,
-   "p_bayes_routine_uncond_round1": 0.19727891156462588,
-   "sec": 26.9,
    "p_bayes_uncond": 0.19727891156462585,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P1",
+      300
+     ],
+     [
+      "P13",
+      200
+     ]
+    ],
+    "pump_speed": 0.96
+   },
+   "bayes_design_success_on_truth": false,
+   "p_sub_cond": 0.0,
    "p_sub_uncond": 0.0,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.19727891156462588,
+   "sec": 7.1
   },
   {
    "who": "v1",
    "task": "fn09",
+   "n_queries": 7,
+   "success": false,
    "consistent": 631,
+   "feasible": 44,
    "f_C": 0.06973058637083994,
    "p_bayes_cond": 0.8863636363636364,
-   "p_sub_cond": 0.5909090909090909,
-   "success": false,
-   "p_bayes_routine_uncond_round1": 0.061806656101426244,
-   "sec": 69.7,
    "p_bayes_uncond": 0.061806656101426306,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P1",
+      350
+     ],
+     [
+      "P2",
+      250
+     ]
+    ],
+    "pump_speed": 1.06
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 0.5909090909090909,
    "p_sub_uncond": 0.04120443740095087,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.061806656101426244,
+   "sec": 24.1
   },
   {
    "who": "v1",
    "task": "fn10",
+   "n_queries": 8,
+   "success": false,
    "consistent": 984,
+   "feasible": 984,
    "f_C": 1.0,
    "p_bayes_cond": 0.8963414634146342,
-   "p_sub_cond": 0.7774390243902439,
-   "success": false,
-   "p_bayes_routine_uncond_round1": 0.9024999999999863,
-   "sec": 137.0,
    "p_bayes_uncond": 0.8963414634146342,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      250
+     ],
+     [
+      "P13",
+      200
+     ]
+    ],
+    "pump_speed": 0.98
+   },
+   "bayes_design_success_on_truth": false,
+   "p_sub_cond": 0.7774390243902439,
    "p_sub_uncond": 0.7774390243902439,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.9024999999999863,
+   "sec": 53.8
   },
   {
    "who": "v2",
    "task": "fn11",
+   "n_queries": 8,
+   "success": false,
    "consistent": 626,
+   "feasible": 539,
    "f_C": 0.8610223642172524,
    "p_bayes_cond": 0.2541743970315399,
+   "p_bayes_uncond": 0.21884984025559107,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P1",
+      350
+     ],
+     [
+      "P2",
+      250
+     ]
+    ],
+    "pump_speed": 1.01
+   },
+   "bayes_design_success_on_truth": false,
    "p_sub_cond": 0.1836734693877551,
-   "success": false,
-   "p_bayes_routine_uncond_round1": 0.21884984025559037,
-   "sec": 82.6,
-   "p_bayes_uncond": 0.21884984025559104,
    "p_sub_uncond": 0.15814696485623003,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.21884984025559037,
+   "sec": 33.9
   },
   {
    "who": "v2",
    "task": "fn12",
+   "n_queries": 7,
+   "success": false,
    "consistent": 924,
+   "feasible": 907,
    "f_C": 0.9816017316017316,
    "p_bayes_cond": 0.4884233737596472,
-   "p_sub_cond": 0.10694597574421169,
-   "success": false,
-   "p_bayes_routine_uncond_round1": 0.3837499999999973,
-   "sec": 122.0,
    "p_bayes_uncond": 0.47943722943722944,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      350
+     ],
+     [
+      "P12",
+      200
+     ]
+    ],
+    "pump_speed": 1.03
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 0.10694597574421169,
    "p_sub_uncond": 0.10497835497835498,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.3837499999999973,
+   "sec": 49.7
   },
   {
    "who": "v2",
    "task": "fn13",
+   "n_queries": 8,
+   "success": false,
    "consistent": 296,
+   "feasible": 288,
    "f_C": 0.972972972972973,
    "p_bayes_cond": 0.5868055555555556,
+   "p_bayes_uncond": 0.5709459459459459,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      300
+     ],
+     [
+      "P14",
+      200
+     ]
+    ],
+    "pump_speed": 1.02
+   },
+   "bayes_design_success_on_truth": true,
    "p_sub_cond": 0.5208333333333334,
-   "success": false,
-   "p_bayes_routine_uncond_round1": 0.5709459459459475,
-   "sec": 38.5,
-   "p_bayes_uncond": 0.570945945945946,
    "p_sub_uncond": 0.5067567567567568,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.5709459459459475,
+   "sec": 17.3
   },
   {
    "who": "v2",
    "task": "fn14",
+   "n_queries": 8,
+   "success": false,
    "consistent": 361,
+   "feasible": 344,
    "f_C": 0.9529085872576177,
    "p_bayes_cond": 0.3226744186046512,
-   "p_sub_cond": 0.21220930232558138,
-   "success": false,
-   "p_bayes_routine_uncond_round1": 0.30747922437673086,
-   "sec": 49.7,
    "p_bayes_uncond": 0.3074792243767313,
-   "p_sub_uncond": 0.20221606648199444,
-   "bayes_design_success_on_truth": null
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P1",
+      350
+     ],
+     [
+      "P2",
+      250
+     ]
+    ],
+    "pump_speed": 1.01
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 0.21220930232558138,
+   "p_sub_uncond": 0.20221606648199447,
+   "p_bayes_routine_uncond_round1": 0.30747922437673086,
+   "sec": 20.7
   },
   {
    "who": "v2",
    "task": "fn15",
+   "n_queries": 8,
+   "success": false,
    "consistent": 22,
+   "feasible": 22,
    "f_C": 1.0,
    "p_bayes_cond": 0.7727272727272727,
-   "p_sub_cond": 0.5,
-   "success": false,
-   "p_bayes_routine_uncond_round1": 0.7727272727272726,
-   "sec": 2.8,
    "p_bayes_uncond": 0.7727272727272727,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P1",
+      300
+     ],
+     [
+      "P6",
+      300
+     ]
+    ],
+    "pump_speed": 1.0
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 0.5,
    "p_sub_uncond": 0.5,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.7727272727272726,
+   "sec": 3.1
   },
   {
    "who": "v2",
    "task": "fn16",
+   "n_queries": 8,
+   "success": false,
    "consistent": 232,
+   "feasible": 229,
    "f_C": 0.9870689655172413,
    "p_bayes_cond": 0.48034934497816595,
-   "p_sub_cond": 0.40611353711790393,
-   "success": false,
-   "p_bayes_routine_uncond_round1": 0.46551724137930955,
-   "sec": 35.7,
    "p_bayes_uncond": 0.47413793103448276,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P1",
+      350
+     ],
+     [
+      "P12",
+      200
+     ]
+    ],
+    "pump_speed": 1.06
+   },
+   "bayes_design_success_on_truth": false,
+   "p_sub_cond": 0.40611353711790393,
    "p_sub_uncond": 0.40086206896551724,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.46551724137930955,
+   "sec": 14.7
   },
   {
    "who": "v2",
    "task": "fn17",
+   "n_queries": 8,
+   "success": true,
    "consistent": 74,
+   "feasible": 74,
    "f_C": 1.0,
    "p_bayes_cond": 0.9324324324324325,
-   "p_sub_cond": 0.5945945945945946,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 0.8513513513513502,
-   "sec": 11.6,
    "p_bayes_uncond": 0.9324324324324325,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P11",
+      200
+     ],
+     [
+      "P13",
+      200
+     ]
+    ],
+    "pump_speed": 0.97
+   },
+   "bayes_design_success_on_truth": false,
+   "p_sub_cond": 0.5945945945945946,
    "p_sub_uncond": 0.5945945945945946,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.8513513513513502,
+   "sec": 6.5
   },
   {
    "who": "v2",
    "task": "fn18",
+   "n_queries": 8,
+   "success": false,
    "consistent": 212,
+   "feasible": 212,
    "f_C": 1.0,
    "p_bayes_cond": 0.4056603773584906,
-   "p_sub_cond": 0.33490566037735847,
-   "success": false,
-   "p_bayes_routine_uncond_round1": 0.36792452830188677,
-   "sec": 34.4,
    "p_bayes_uncond": 0.4056603773584906,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      300
+     ],
+     [
+      "P4",
+      300
+     ]
+    ],
+    "pump_speed": 0.99
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 0.33490566037735847,
    "p_sub_uncond": 0.33490566037735847,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.36792452830188677,
+   "sec": 13.7
   },
   {
    "who": "v2",
    "task": "fn19",
+   "n_queries": 7,
+   "success": false,
    "consistent": 7,
+   "feasible": 7,
    "f_C": 1.0,
    "p_bayes_cond": 0.5714285714285714,
-   "p_sub_cond": 0.42857142857142855,
-   "success": false,
-   "p_bayes_routine_uncond_round1": 0.5714285714285714,
-   "sec": 1.7,
    "p_bayes_uncond": 0.5714285714285714,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P1",
+      350
+     ],
+     [
+      "P2",
+      250
+     ]
+    ],
+    "pump_speed": 0.98
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 0.42857142857142855,
    "p_sub_uncond": 0.42857142857142855,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.5714285714285714,
+   "sec": 2.4
   },
   {
    "who": "v2",
    "task": "fn20",
+   "n_queries": 8,
+   "success": false,
    "consistent": 58,
+   "feasible": 40,
    "f_C": 0.6896551724137931,
    "p_bayes_cond": 0.425,
+   "p_bayes_uncond": 0.29310344827586204,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P1",
+      350
+     ],
+     [
+      "P13",
+      200
+     ]
+    ],
+    "pump_speed": 1.02
+   },
+   "bayes_design_success_on_truth": false,
    "p_sub_cond": 0.425,
-   "success": false,
+   "p_sub_uncond": 0.29310344827586204,
    "p_bayes_routine_uncond_round1": 0.2931034482758621,
-   "sec": 9.3,
-   "p_bayes_uncond": 0.2931034482758621,
-   "p_sub_uncond": 0.2931034482758621,
-   "bayes_design_success_on_truth": null
+   "sec": 5.0
   },
   {
    "who": "v3",
    "task": "fn01",
+   "n_queries": 5,
+   "success": true,
    "consistent": 2,
+   "feasible": 2,
    "f_C": 1.0,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 1.0,
-   "sec": 1.7,
    "p_bayes_uncond": 1.0,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P1",
+      300
+     ],
+     [
+      "P5",
+      300
+     ]
+    ],
+    "pump_speed": 0.98
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 1.0,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 1.0,
+   "sec": 2.1
   },
   {
    "who": "v3",
    "task": "fn02",
+   "n_queries": 7,
+   "success": true,
    "consistent": 2,
+   "feasible": 2,
    "f_C": 1.0,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 0.0,
-   "sec": 0.2,
    "p_bayes_uncond": 1.0,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      350
+     ],
+     [
+      "P13",
+      200
+     ]
+    ],
+    "pump_speed": 1.01
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 1.0,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.0,
+   "sec": 2.0
   },
   {
    "who": "v3",
    "task": "fn03",
+   "n_queries": 7,
+   "success": true,
    "consistent": 4,
+   "feasible": 4,
    "f_C": 1.0,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 1.0,
-   "sec": 1.6,
    "p_bayes_uncond": 1.0,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P3",
+      300
+     ],
+     [
+      "P11",
+      200
+     ]
+    ],
+    "pump_speed": 1.05
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 1.0,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 1.0,
+   "sec": 2.0
   },
   {
    "who": "v3",
    "task": "fn04",
+   "n_queries": 6,
+   "success": true,
    "consistent": 2,
+   "feasible": 2,
    "f_C": 1.0,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 1.0,
-   "sec": 0.9,
    "p_bayes_uncond": 1.0,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P1",
+      300
+     ]
+    ],
+    "pump_speed": 0.99
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 1.0,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 1.0,
+   "sec": 2.0
   },
   {
    "who": "v3",
    "task": "fn05",
+   "n_queries": 7,
+   "success": true,
    "consistent": 3,
+   "feasible": 3,
    "f_C": 1.0,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 1.0,
-   "sec": 1.1,
    "p_bayes_uncond": 1.0,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      350
+     ]
+    ],
+    "pump_speed": 1.02
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 1.0,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 1.0,
+   "sec": 2.1
   },
   {
    "who": "v3",
    "task": "fn06",
+   "n_queries": 6,
+   "success": true,
    "consistent": 1,
+   "feasible": 1,
    "f_C": 1.0,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 1.0,
-   "sec": 0.5,
    "p_bayes_uncond": 1.0,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P1",
+      300
+     ],
+     [
+      "P9",
+      300
+     ]
+    ],
+    "pump_speed": 1.02
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 1.0,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 1.0,
+   "sec": 2.0
   },
   {
    "who": "v3",
    "task": "fn07",
+   "n_queries": 6,
+   "success": true,
    "consistent": 3,
+   "feasible": 3,
    "f_C": 1.0,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 1.0,
-   "sec": 0.9,
    "p_bayes_uncond": 1.0,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      300
+     ],
+     [
+      "P14",
+      200
+     ]
+    ],
+    "pump_speed": 1.0
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 1.0,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 1.0,
+   "sec": 2.0
   },
   {
    "who": "v3",
    "task": "fn08",
+   "n_queries": 4,
+   "success": true,
    "consistent": 6,
+   "feasible": 6,
    "f_C": 1.0,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 0.9999999999999999,
-   "sec": 2.4,
    "p_bayes_uncond": 1.0,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      300
+     ],
+     [
+      "P10",
+      200
+     ]
+    ],
+    "pump_speed": 1.0
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 1.0,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.9999999999999999,
+   "sec": 2.2
   },
   {
    "who": "v3",
    "task": "fn09",
+   "n_queries": 5,
+   "success": true,
    "consistent": 8,
+   "feasible": 4,
    "f_C": 0.5,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 0.5,
-   "sec": 2.3,
    "p_bayes_uncond": 0.5,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P1",
+      300
+     ],
+     [
+      "P2",
+      300
+     ]
+    ],
+    "pump_speed": 1.06
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 0.5,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.5,
+   "sec": 2.2
   },
   {
    "who": "v3",
    "task": "fn10",
+   "n_queries": 5,
+   "success": true,
    "consistent": 2,
+   "feasible": 2,
    "f_C": 1.0,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 1.0,
-   "sec": 1.4,
    "p_bayes_uncond": 1.0,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      250
+     ]
+    ],
+    "pump_speed": 0.99
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 1.0,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 1.0,
+   "sec": 2.0
   },
   {
    "who": "v4",
    "task": "fn11",
+   "n_queries": 8,
+   "success": true,
    "consistent": 1,
+   "feasible": 1,
    "f_C": 1.0,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 1.0,
-   "sec": 0.5,
    "p_bayes_uncond": 1.0,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      250
+     ]
+    ],
+    "pump_speed": 1.02
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 1.0,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 1.0,
+   "sec": 2.1
   },
   {
    "who": "v4",
    "task": "fn12",
+   "n_queries": 8,
+   "success": true,
    "consistent": 17,
+   "feasible": 17,
    "f_C": 1.0,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 1.0,
-   "sec": 4.1,
    "p_bayes_uncond": 1.0,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P3",
+      300
+     ],
+     [
+      "P5",
+      300
+     ]
+    ],
+    "pump_speed": 1.03
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 1.0,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 1.0,
+   "sec": 2.8
   },
   {
    "who": "v4",
    "task": "fn13",
+   "n_queries": 8,
+   "success": true,
    "consistent": 3,
+   "feasible": 1,
    "f_C": 0.3333333333333333,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 0.3333333333333333,
-   "sec": 1.5,
    "p_bayes_uncond": 0.3333333333333333,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      300
+     ],
+     [
+      "P14",
+      200
+     ]
+    ],
+    "pump_speed": 1.02
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 0.3333333333333333,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 0.3333333333333333,
+   "sec": 2.0
   },
   {
    "who": "v4",
    "task": "fn14",
+   "n_queries": 8,
+   "success": true,
    "consistent": 1,
+   "feasible": 1,
    "f_C": 1.0,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 1.0,
-   "sec": 0.8,
    "p_bayes_uncond": 1.0,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P1",
+      300
+     ],
+     [
+      "P2",
+      250
+     ]
+    ],
+    "pump_speed": 1.02
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 1.0,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 1.0,
+   "sec": 2.0
   },
   {
    "who": "v4",
    "task": "fn15",
+   "n_queries": 8,
+   "success": true,
    "consistent": 2,
+   "feasible": 2,
    "f_C": 1.0,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 1.0,
-   "sec": 0.8,
    "p_bayes_uncond": 1.0,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      350
+     ]
+    ],
+    "pump_speed": 1.01
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 1.0,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 1.0,
+   "sec": 2.0
   },
   {
    "who": "v4",
    "task": "fn16",
+   "n_queries": 8,
+   "success": true,
    "consistent": 1,
+   "feasible": 1,
    "f_C": 1.0,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 1.0,
-   "sec": 0.1,
    "p_bayes_uncond": 1.0,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      300
+     ]
+    ],
+    "pump_speed": 1.06
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 1.0,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 1.0,
+   "sec": 1.9
   },
   {
    "who": "v4",
    "task": "fn17",
+   "n_queries": 8,
+   "success": true,
    "consistent": 1,
+   "feasible": 1,
    "f_C": 1.0,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 1.0,
-   "sec": 0.8,
    "p_bayes_uncond": 1.0,
+   "bayes_design": {
+    "upgrades": [],
+    "pump_speed": 0.98
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 1.0,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 1.0,
+   "sec": 1.9
   },
   {
    "who": "v4",
    "task": "fn18",
+   "n_queries": 8,
+   "success": true,
    "consistent": 1,
+   "feasible": 1,
    "f_C": 1.0,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 1.0,
-   "sec": 0.9,
    "p_bayes_uncond": 1.0,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P2",
+      300
+     ]
+    ],
+    "pump_speed": 1.0
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 1.0,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 1.0,
+   "sec": 1.9
   },
   {
    "who": "v4",
    "task": "fn19",
+   "n_queries": 8,
+   "success": true,
    "consistent": 1,
+   "feasible": 1,
    "f_C": 1.0,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 1.0,
-   "sec": 0.3,
    "p_bayes_uncond": 1.0,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P1",
+      300
+     ]
+    ],
+    "pump_speed": 1.01
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 1.0,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 1.0,
+   "sec": 1.9
   },
   {
    "who": "v4",
    "task": "fn20",
+   "n_queries": 8,
+   "success": true,
    "consistent": 1,
+   "feasible": 1,
    "f_C": 1.0,
    "p_bayes_cond": 1.0,
-   "p_sub_cond": 1.0,
-   "success": true,
-   "p_bayes_routine_uncond_round1": 1.0,
-   "sec": 0.6,
    "p_bayes_uncond": 1.0,
+   "bayes_design": {
+    "upgrades": [
+     [
+      "P1",
+      300
+     ],
+     [
+      "P2",
+      250
+     ]
+    ],
+    "pump_speed": 1.02
+   },
+   "bayes_design_success_on_truth": true,
+   "p_sub_cond": 1.0,
    "p_sub_uncond": 1.0,
-   "bayes_design_success_on_truth": null
+   "p_bayes_routine_uncond_round1": 1.0,
+   "sec": 2.0
   }
  ],
- "players_note": "rebuilt from the log of a completed players() run (bayes_design_success_on_truth not logged)",
  "greedy_official": [
   {
    "who": "greedy",

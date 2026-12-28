@@ -47,6 +47,7 @@ def served_rules():
     return RA.versioned_rules(rules_text(), RULES_V2) + AUTH.rules_note()
 TASKS = SEC["tasks"]
 K = SEC["K"]
+AUTH.family_K = K
 LOCK = threading.Lock()
 STATE = {}          # (player, task) -> {"queries": [...], "result": None|dict}
 STARTED = datetime.now(timezone.utc).isoformat()
@@ -202,7 +203,7 @@ class H(BaseHTTPRequestHandler):
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         if u.path == "/health":
             return self._send(200, {"ok": True, "family": "control", "tasks": len(TASKS), "K": K, "started": STARTED,
-                                    "auth": AUTH.mode, **RA.rules_meta(served_rules())})
+                                    "auth": AUTH.mode, **RA.rules_meta(served_rules()), **RA.tasks_meta(TASKS_FILE)})
         if u.path == "/rules":
             return self._send(200, served_rules(), text=True)
         if u.path == "/tasks":

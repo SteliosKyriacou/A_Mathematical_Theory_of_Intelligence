@@ -147,11 +147,15 @@ class Auth:
             return None, (403, {"error": f"task {task!r} is not assigned to this player", "valid": False})
         return p, None
 
+    family_K = None   # set by the referee; enables the cap check in /admin/issue
+
     def budget(self, player, family_K):
+        """Effective per-task budget: the token's K if set, capped by max_K(family_K) (default: the family budget;
+        MTI_MAX_K raises the cap for tier mode, e.g. the noisy-logic budgets K = 24 and 32)."""
         if not self.enabled or player not in self.players:
             return family_K
         k = self.players[player].get("K")
-        return family_K if k is None else min(int(k), family_K)
+        return family_K if k is None else min(int(k), max_K(family_K))
 
     def issue(self, player, K=None, tasks=None):
         if is_excluded(player) and not self.allow_test:
@@ -180,11 +184,21 @@ class Auth:
         p = body.get("player")
         if not isinstance(p, str) or not p.strip() or len(p) > 100:
             return 400, {"error": "player must be a non-empty string"}
+        K = body.get("K")
+        if K is not None and self.family_K is not None:
+            try:
+                K = int(K)
+            except (TypeError, ValueError):
+                return 400, {"error": "K must be an integer"}
+            if K < 0 or K > max_K(self.family_K):
+                return 400, {"error": f"K={K} exceeds this referee's budget cap {max_K(self.family_K)} "
+                                      f"(family budget {self.family_K}; raise the cap with MTI_MAX_K)"}
         try:
-            t = self.issue(p.strip(), body.get("K"), body.get("tasks"))
+            t = self.issue(p.strip(), K, body.get("tasks"))
         except ValueError as e:
             return 409, {"error": str(e)}
-        return 200, {"player": p.strip(), "token": t, "K": body.get("K"), "tasks": body.get("tasks")}
+        eff = None if K is None or self.family_K is None else min(int(K), max_K(self.family_K))
+        return 200, {"player": p.strip(), "token": t, "K": K, "K_effective": eff, "tasks": body.get("tasks")}
 
     def rules_note(self):
         if not self.enabled:
@@ -193,6 +207,33 @@ class Auth:
                 "/query, /submit and /state request as the HTTP header 'Authorization: Bearer <token>' (or a JSON "
                 "field \"token\"). Your player id is the one bound to your token; the \"player\" field may be "
                 "omitted. Your experiment budget per task is the one reported by /state.\n")
+
+
+def max_K(family_K):
+    """Largest per-player budget a token may carry (MTI_MAX_K; default = the family's official budget)."""
+    v = cfg("MTI_MAX_K", None)
+    return int(family_K) if v in (None, "") else max(int(v), 0)
+
+
+def tasks_meta(path):
+    """SHA-256 of the served answer key, reported by /health so that an auditor can check during an evaluation that
+    the served key is the committed one (fresh_set.py manifest tasks_sha256)."""
+    try:
+        with open(path, "rb") as f:
+            return {"tasks_sha256": hashlib.sha256(f.read()).hexdigest()}
+    except OSError:
+        return {}
+
+
+def side_log(main_log, name="get_requests.jsonl"):
+    """Path for non-state records (GET requests, start-up markers).  These never go to the state log, which may be
+    a tracked, deposited file; default <family>/logs/<name> (git-ignored).  MTI_SIDE_LOG=off disables them."""
+    v = cfg("MTI_SIDE_LOG", None)
+    if v == "off":
+        return None
+    if v:
+        return v
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(main_log))), "logs", name)
 
 
 def rules_version():
@@ -220,7 +261,7 @@ def _cli():
     a = sub.add_parser("issue")
     a.add_argument("--tokens", required=True)
     a.add_argument("--player", required=True)
-    a.add_argument("--K", type=int)
+    a.add_argument("--K", type=int, help="per-player budget; the referee caps it at MTI_MAX_K (default: family K)")
     a.add_argument("--tasks")
     a.add_argument("--allow-test", action="store_true")
     b = sub.add_parser("admin")

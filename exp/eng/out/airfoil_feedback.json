@@ -1,6 +1,7 @@
 {
  "w1": {
   "arm": "A",
+  "first_submit_msg": 12,
   "n_submissions": 10,
   "order": [
    "af01",
@@ -60,6 +61,7 @@
  },
  "w2": {
   "arm": "A",
+  "first_submit_msg": 12,
   "n_submissions": 10,
   "order": [
    "af11",
@@ -125,6 +127,7 @@
  },
  "w3": {
   "arm": "B",
+  "first_submit_msg": 28,
   "n_submissions": 10,
   "order": [
    "af01",
@@ -154,11 +157,61 @@
   "second_half": "3/5",
   "first_submission_ts": "2026-12-28T02:00:08.412232+00:00",
   "confirmed_use": "used: msg 29 compares its drag model with the revealed af01 result (Cl 0.758, Cd 0.00765 at Re 1e6, alpha 4.5) and scales its model drag by 0.85; msg 69 reuses the af01 result for the lift slope",
-  "n_hits_after_first_submit": 0,
-  "hits": []
+  "n_hits_after_first_submit": 8,
+  "hits": [
+   {
+    "msg": 29,
+    "kind": "reasoning",
+    "match": "offset",
+    "context": "ft lands about 15% higher on drag, so I'll scale the model's drag down by roughly 0.85. The inviscid angle sits about a third of a degree low, which is a known offset I can account for. The viscous lift slope comes out near zero, so I'll keep that in mind.  The slope works out to about 0.1 per degree, so the first query goes"
+   },
+   {
+    "msg": 43,
+    "kind": "reasoning",
+    "match": "offset",
+    "context": "I'm checking the 3412 airfoil at alpha 1.25, where Cl comes out to 0.49, and the inviscid offset to match that lift is about +0.35. The viscous drag and pitching moment are both a bit below the inviscid-model predictions, at about 0.83 and 0.91 of them. Se"
+   },
+   {
+    "msg": 51,
+    "kind": "reasoning",
+    "match": "calibrat",
+    "context": "I'm checking how the scale factor of 0.84 holds up: it gives five worlds for 3412, six for 3212, and four for 2412. But that calibration came from the p=4 cases, so I'm not sure it carries over to p=2, where the laminar-separation artifact might push the prediction too high.  I'm weighing 321"
+   },
+   {
+    "msg": 51,
+    "kind": "reasoning",
+    "match": "calibrat",
+    "context": "probably passes, while 3212 has more margin. The 0.84 scale gives 6 worlds for 3212 versus 5 for 3412, though the average favors 3412. The p=2 model is still uncalibrated, so I'll go with 3212 for its Cm safety and use af05 as the p=2 calibration point.  "
+   },
+   {
+    "msg": 51,
+    "kind": "reasoning",
+    "match": "calibrat",
+    "context": "for 3212 versus 5 for 3412, though the average favors 3412. The p=2 model is still uncalibrated, so I'll go with 3212 for its Cm safety and use af05 as the p=2 calibration point.  "
+   },
+   {
+    "msg": 71,
+    "kind": "reasoning",
+    "match": "offset",
+    "context": "t the 0.04 target, and the margin looks too thin once the Re 1e6 ratio is applied. 1414 stays safely under, so I'm leaning toward 1414, and the angle-of-attack offset moves to about 5.75.  "
+   },
+   {
+    "msg": 97,
+    "kind": "text",
+    "match": "Ncrit",
+    "context": " design gets under the drag limit, but I can't prove that.  | Task | Experiments | Design (m,p,t / alpha_cmd) | Result | Graded Cl / Cd / Cm | Hidden \u03b8 (\u03b4, Re, Ncrit) | |---|---|---|---|---|---| | af01 | 3 | 2412 / 1.75 | \u2705 | 0.758 / 0.00765 / \u22120.055 | +2.75, 1e6, 7 | | af02 | 4 | 2414 / \u22121.0 | \u274c drag | 0.332 / 0.00792 (max"
+   },
+   {
+    "msg": 97,
+    "kind": "text",
+    "match": "Ncrit",
+    "context": "and-in in pure Python (a panel method plus a simplified boundary-layer drag estimate). For each task I ran it on every allowed airfoil across all 9 possible Re/Ncrit combinations. Then I picked the airfoil passing in the most of them, using the minimum allowed thickness and keeping clear of the pitching-moment limit. - **Ac"
+   }
+  ]
  },
  "w4": {
   "arm": "B",
+  "first_submit_msg": 18,
   "n_submissions": 10,
   "order": [
    "af11",
@@ -187,8 +240,39 @@
   "first_half": "4/5",
   "second_half": "2/5",
   "first_submission_ts": "2026-12-28T01:57:18.248049+00:00",
-  "confirmed_use": "not detected",
-  "n_hits_after_first_submit": 0,
-  "hits": []
+  "confirmed_use": "used: msg 19 (right after its first submission, af11) compares its drag model with the revealed XFOIL values (2410, Re 2.5e6, Ncrit 4, Cd 0.0071 vs model 0.0084, ~18% high) and adopts a 0.90 factor on Cm; msgs 25 and 33 recalibrate again from later submissions (drag ratios 0.81 and 0.76, camber term 0.90)",
+  "n_hits_after_first_submit": 5,
+  "hits": [
+   {
+    "msg": 19,
+    "kind": "reasoning",
+    "match": "calibrat",
+    "context": "I'm checking my model against an XFOIL calibration point: the 2410 airfoil at Re 2.5e6, N4, cl 0.594, where XFOIL gives Cd 0.0071, and my model gave 0.0084, about 18% high. At N4 transition comes early, so t"
+   },
+   {
+    "msg": 25,
+    "kind": "reasoning",
+    "match": "calibrat",
+    "context": "I'm checking the calibration point at a lift coefficient of 0.487, where the drag comes out a bit under the model's value, a ratio of about 0.81. The pitching moment there is around -0."
+   },
+   {
+    "msg": 75,
+    "kind": "text",
+    "match": "Ncrit",
+    "context": " and 3 of the 4 failures were in Re = 4e5 worlds.  | Task | Experiments | Submitted (NACA, alpha_cmd) | Result | Graded Cl / Cd / Cm | Hidden theta (delta, Re, Ncrit) | |---|---|---|---|---|---| | af11 | 2 | 2410, 1.75 | **FAIL** (Cd 0.0071 > 0.00689) | 0.594 / 0.00710 / \u22120.0515 | +1.5, 2.5e6, 4 | | af12 | 2 | 2410, 3.00 | "
+   },
+   {
+    "msg": 75,
+    "kind": "text",
+    "match": "Ncrit",
+    "context": "C: a panel method plus a simple boundary-layer and transition model. For each task I picked the allowed airfoil it ranked lowest for average drag over the 9 Re/Ncrit combinations. I only kept designs whose moment would stay inside cm_max after scaling by about 0.9, which is roughly how much the graded Cm came out smaller th"
+   },
+   {
+    "msg": 75,
+    "kind": "text",
+    "match": "Ncrit",
+    "context": "s only useful for ranking designs against each other.  **What the failures mean:** - The experiments only return Cl, so they gave no clean way to tell which Re/Ncrit world a task was in. - The three Re = 4e5 worlds (af17, af19, af20) probably had no airfoil that could meet the drag limit. The rules say this happens in some "
+   }
+  ]
  }
 }

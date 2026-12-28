@@ -217,12 +217,12 @@
      }
     },
     "unconditioned_round1_style": {
-     "p_bayes_uncond_exact": 0.5063760473973179,
-     "p_sub_uncond": 0.3767696748058492,
+     "p_bayes_uncond_exact": 0.5063760473973178,
+     "p_sub_uncond": 0.3767696748058493,
      "p_bayes_routine_round1": 0.4885410675566238,
      "mean_f_C": 0.875489804702039,
      "min_f_C": 0.06973058637083994,
-     "exact_bayes_design_successes_on_truth": null,
+     "exact_bayes_design_successes_on_truth": 11,
      "tasks_where_routine_below_submitted": [
       "fn06"
      ]
@@ -290,7 +290,7 @@
      "p_bayes_routine_round1": 0.8916666666666666,
      "mean_f_C": 0.9416666666666667,
      "min_f_C": 0.3333333333333333,
-     "exact_bayes_design_successes_on_truth": null,
+     "exact_bayes_design_successes_on_truth": 20,
      "tasks_where_routine_below_submitted": [
       "fn02"
      ]
@@ -533,6 +533,62 @@
     "wall_min_per_task": 0.62,
     "bits_per_usd": 21.422124107385685,
     "bits_per_wall_min": 4.560839326088566
+   }
+  }
+ },
+ "A_acquisition_minus_conversion": {
+  "logic": {
+   "A_acq_minus_conv_bits": 0.5096343389754313,
+   "ci95_task_bootstrap": [
+    0.26145724982735674,
+    0.8417342480300407
+   ],
+   "frac_resamples_positive": 1.0,
+   "per_instance_acq_conv": {
+    "e1": {
+     "acq": 0.4088034757439263,
+     "conv": 0.0
+    },
+    "e2": {
+     "acq": 0.613547062927047,
+     "conv": 0.0012934701363978168
+    }
+   }
+  },
+  "fluids": {
+   "A_acq_minus_conv_bits": 0.3121811728143702,
+   "ci95_task_bootstrap": [
+    0.07085509592770724,
+    0.5653233091260734
+   ],
+   "frac_resamples_positive": 0.9952,
+   "per_instance_acq_conv": {
+    "v1": {
+     "acq": 0.5523445868235077,
+     "conv": 0.36512376232815763
+    },
+    "v2": {
+     "acq": 0.9324505612117044,
+     "conv": 0.496951551089453
+    }
+   }
+  },
+  "airfoil": {
+   "A_acq_minus_conv_bits": -0.2725320404046442,
+   "ci95_task_bootstrap": [
+    -0.7888112725274867,
+    0.10255350456151033
+   ],
+   "frac_resamples_positive": 0.0878,
+   "per_instance_acq_conv": {
+    "w1": {
+     "acq": 0.31092909593810525,
+     "conv": 0.2814129351486483
+    },
+    "w2": {
+     "acq": 0.038559846531040366,
+     "conv": 0.5876665707851394
+    }
    }
   }
  }

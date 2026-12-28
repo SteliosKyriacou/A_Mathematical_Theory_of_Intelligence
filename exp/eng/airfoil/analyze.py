@@ -10,8 +10,11 @@ Per (player, task):
 Per player (over the tasks they submitted, and over all 20 with no-submit = failure):
   s, mean s0, Gamma = log2(s / mean s0), mean L_used, eta = Gamma / mean L_used, and the expected-success
   estimator mean p_post (lower variance than the 0/1 outcomes).
-Usage: analyze.py [--include-test]
+Usage: analyze.py [--include-test] [--tasks KEY] [--log LOG] [--out DIR]
+Task-set handling (exp/eng/setsel.py): the pilot (published key + deposited log) writes out/ and the paper figure;
+any other key or log writes out/sets/<set id>/ (or --out) and never touches out/ or papers/.
 """
+import argparse
 import json
 import math
 import os
@@ -22,18 +25,26 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from common import LOG2_O, N_OUT, OUT  # noqa: E402
+from common import LOG2_O, N_OUT, OUT as PILOT_OUT  # noqa: E402
 import world as W  # noqa: E402
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import refauth as _RA  # noqa: E402  (MTI_EXCLUDE_PREFIXES; default "test" = pilot behaviour)
+import setsel  # noqa: E402
 
-LOG = os.path.join(HERE, "data", "referee_log.jsonl")
+PILOT_LOG = os.path.join(HERE, "data", "referee_log.jsonl")
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--include-test", action="store_true")
+setsel.add_args(_ap, PILOT_LOG)
+ARGS = _ap.parse_args()
+TS = setsel.TaskSet(HERE, ARGS.tasks, ARGS.log, ARGS.out, PILOT_LOG)
+print(TS.banner())
+OUT, LOG = TS.out, TS.log
 
 
 def main():
-    include_test = "--include-test" in sys.argv
-    sec = json.load(open(os.path.join(HERE, "secrets", "tasks.json")))
+    include_test = ARGS.include_test
+    sec = TS.load_key()
     tasks = sec["tasks"]
     A = W.world_arrays()
     S = {t: W.success_matrix(v["spec"], A) for t, v in tasks.items()}
@@ -99,7 +110,7 @@ def main():
                    "fail_reasons": {k: sum(1 for r in sub if not r["checks"][k]) for k in
                                     ("converged", "cl_ok", "cd_ok", "cm_ok", "t_ok")}}
     os.makedirs(OUT, exist_ok=True)
-    json.dump({"per_task": rows, "per_player": summ}, open(os.path.join(OUT, "ai_analysis.json"), "w"), indent=1)
+    json.dump({**({} if TS.is_pilot else {"task_set": TS.header()}), "per_task": rows, "per_player": summ}, open(os.path.join(OUT, "ai_analysis.json"), "w"), indent=1)
     lines = ["# Airfoil family — AI player analysis\n",
              f"|O| = {N_OUT} per experiment (log2 = {LOG2_O:.2f} bits). test* players excluded: {not include_test}.\n",
              "| player | tasks | s | s (all 20) | mean s0 | Gamma | mean L_used | eta | E[p_post] | Gamma_exp | p_bayes(own data) | I_acq | mean q | fails cl/cd/cm/t/nc |",
@@ -121,8 +132,8 @@ def main():
 
 def plot_reference():
     """Figure: family-average success vs K for the reference agents (from out/calibration.json)."""
-    p = os.path.join(OUT, "calibration.json")
-    if not os.path.exists(p):
+    p = os.path.join(PILOT_OUT, "calibration.json")
+    if not os.path.exists(p) or not TS.figures_allowed():
         return
     import matplotlib
     matplotlib.use("Agg")

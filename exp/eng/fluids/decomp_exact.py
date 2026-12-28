@@ -143,6 +143,7 @@ if __name__ == "__main__":
     res = json.load(open(OUT)) if os.path.exists(OUT) else {}
     if what in ("players", "all"):
         res["players"] = players()
+        res.pop("players_note", None)   # direct output (includes bayes_design_success_on_truth)
     if what in ("refs", "all"):
         res["greedy_official"] = refs()
     if what == "players_from_log":       # python decomp_exact.py players_from_log logs/decomp_exact_players.log

@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
-"""Round-2 analysis of the pilot (reviews R1 M1-M3, M5, minors 1-4; R3 M4).  Reads only deposited outputs.
+"""Cross-family analysis of the pilot (instance-level tests, decomposition, comparison with the references,
+cost-normalized efficiency).  Reads only deposited outputs.
+
+Task sets.  Without arguments this reproduces the PILOT analysis from the tracked pilot outputs and writes
+exp/eng/out/r2_analysis.json.  For any other evaluation, pass MTI_PAIRS (JSON {family: [[A_id, B_id], ...]}) AND
+--set-dir DIR, a per-set directory holding that evaluation's inputs (any subset of: summary.json [required],
+r1_analysis.json, effort_r2.json, logic/ai_per_game.csv + logic/ref_tasks.json, fluids/decomp_exact.json,
+airfoil/ai_analysis.json + airfoil/tasks.json, each produced for THAT set); the output goes to DIR/r2_analysis.json.
+MTI_PAIRS without --set-dir is refused (it would mix new players with the pilot keys and reference outputs), and
+--set-dir may not be exp/eng/out.  Families whose inputs are missing are skipped, never filled from the pilot.
 
 1. Instance-level tests: exact sign test (with its attainable floor), Wilcoxon, paired t, t-interval and exact
    sign-flip permutation interval for the mean pair difference (8 pairs; also without airfoil, 6 pairs).
@@ -36,8 +45,27 @@ RNG = np.random.default_rng(2027)
 NB = 10000
 PAIRS = {'logic': [('e1', 'e3'), ('e2', 'e4')], 'control': [('h1', 'h3'), ('h2', 'h4')],
          'fluids': [('v1', 'v3'), ('v2', 'v4')], 'airfoil': [('w1', 'w3'), ('w2', 'w4')]}
+PILOT_OUT = os.path.join(HERE, 'out')
+SETDIR = None
+if '--set-dir' in sys.argv:
+    SETDIR = os.path.abspath(sys.argv[sys.argv.index('--set-dir') + 1])
+    if SETDIR == PILOT_OUT:
+        sys.exit('refusing: --set-dir may not be the tracked pilot output directory exp/eng/out')
 if os.environ.get('MTI_PAIRS'):   # generic use: JSON {family: [[A_id, B_id], ...]} for a new evaluation
+    if SETDIR is None:
+        sys.exit('refusing: MTI_PAIRS (a new evaluation) requires --set-dir DIR with that set\'s own inputs; '
+                 'without it the pilot keys and pilot reference outputs would be used')
     PAIRS = {k: [tuple(p) for p in v] for k, v in json.load(open(os.environ['MTI_PAIRS'])).items()}
+elif SETDIR is not None:
+    sys.exit('--set-dir requires MTI_PAIRS (the player pairs of that evaluation)')
+
+
+def inp(pilot_rel, set_rel=None):
+    """Input path: the pilot file, or the per-set file under --set-dir (None if absent; never the pilot's)."""
+    if SETDIR is None:
+        return os.path.join(HERE, pilot_rel)
+    q = os.path.join(SETDIR, set_rel or os.path.basename(pilot_rel))
+    return q if os.path.exists(q) else None
 
 
 def lg(x):
@@ -113,8 +141,11 @@ def split(rows, s0):
 
 
 def logic_rows():
-    rows = list(csv.DictReader(open(os.path.join(HERE, 'logic', 'out', 'ai_per_game.csv'))))
-    ref = {r['task']: r['post_map'] for r in json.load(open(os.path.join(HERE, 'logic', 'out', 'ref_tasks.json')))['greedy']['per_task']}
+    pg, rt = inp('logic/out/ai_per_game.csv', 'logic/ai_per_game.csv'), inp('logic/out/ref_tasks.json', 'logic/ref_tasks.json')
+    if not (pg and rt):
+        return None
+    rows = list(csv.DictReader(open(pg)))
+    ref = {r['task']: r['post_map'] for r in json.load(open(rt))['greedy']['per_task']}
     out = {}
     for r in rows:
         out.setdefault(r['player'], []).append({'task': r['task'], 'p_ref': float(ref[r['task']]), 'p_bayes': float(r['post_map']),
@@ -123,7 +154,10 @@ def logic_rows():
 
 
 def fluids_rows():
-    d = json.load(open(os.path.join(HERE, 'fluids', 'out', 'decomp_exact.json')))
+    dp = inp('fluids/out/decomp_exact.json', 'fluids/decomp_exact.json')
+    if not dp:
+        return None, None
+    d = json.load(open(dp))
     ref = {r['task']: r for r in d['greedy_official'] if r['K'] == 8}
     out = {}
     for r in d['players']:
@@ -140,7 +174,10 @@ def airfoil_rows():
     sys.path.insert(0, os.path.join(HERE, 'airfoil'))
     import world as AW   # noqa: E402
     A = AW.world_arrays()
-    sec = json.load(open(os.path.join(HERE, 'airfoil', 'secrets', 'tasks.json')))['tasks']
+    kp, ap_ = inp('airfoil/secrets/tasks.json', 'airfoil/tasks.json'), inp('airfoil/out/ai_analysis.json', 'airfoil/ai_analysis.json')
+    if not (kp and ap_):
+        return None, None
+    sec = json.load(open(kp))['tasks']
     ref = {}
     for tid, T in sec.items():
         S = AW.success_matrix(T['spec'], A)
@@ -152,7 +189,7 @@ def airfoil_rows():
             C = C[A['OBS'][q, C] == A['OBS'][q, th]]
         d, v = AW.best_design(S, C)
         ref[tid] = {'p_ref': v / len(C), 'ref_success': bool(S[d, th])}
-    af = json.load(open(os.path.join(HERE, 'airfoil', 'out', 'ai_analysis.json')))['per_task']
+    af = json.load(open(ap_))['per_task']
     out = {}
     for r in af:
         out.setdefault(r['player'], []).append({'task': r['task'], 'p_ref': ref[r['task']]['p_ref'], 'p_bayes': r['p_bayes'],
@@ -175,13 +212,18 @@ def newcombe(k1, n1, k2, n2, z=1.96):
 
 
 def main():
-    r1 = json.load(open(os.path.join(HERE, 'out', 'r1_analysis.json')))
-    summ = json.load(open(os.path.join(HERE, 'out', 'summary.json')))
+    r1p, sp = inp('out/r1_analysis.json', 'r1_analysis.json'), inp('out/summary.json', 'summary.json')
+    if not sp:
+        sys.exit('summary.json (successes, s0 and Gamma of the set) is required')
+    summ = json.load(open(sp))
     s0 = {f: summ['s0'][f]['s0'] for f in summ['s0']}
-    res = {'instance_level': instance_level(r1)}
+    res = {'instance_level': instance_level(json.load(open(r1p))) if r1p else None}
+    if SETDIR is not None:
+        res['task_set_dir'] = SETDIR
     fam_rows = {'logic': logic_rows()}
     fam_rows['fluids'], href = fluids_rows()
     fam_rows['airfoil'], aref = airfoil_rows()
+    fam_rows = {k: v for k, v in fam_rows.items() if v is not None and k in PAIRS}
     dec = {}
     for fam, rows in fam_rows.items():
         dec[fam] = {}
@@ -201,12 +243,15 @@ def main():
                     'exact_bayes_design_successes_on_truth': (int(sum(r['bayes_success_on_truth'] for r in allrows)) if all(r['bayes_success_on_truth'] is not None for r in allrows) else None),
                     'tasks_where_routine_below_submitted': [r['task'] for r in allrows if r['routine_round1'] < r['p_sub_uncond'] - 1e-9]}
     res['decomposition'] = dec
-    res['reference_posterior'] = {'fluids_greedy_K8_mean_p': float(np.mean([v['p_bayes_cond'] for v in href.values()])),
-                                  'fluids_greedy_K8_realized': float(np.mean([v['success'] for v in href.values()])),
-                                  'airfoil_info_greedy_K6_mean_p': float(np.mean([v['p_ref'] for v in aref.values()])),
-                                  'airfoil_info_greedy_K6_realized': float(np.mean([v['ref_success'] for v in aref.values()]))}
-    # B versus reference (non-inferiority / no-detectable-difference)
-    refs = {'logic': (948, 1000, 'greedy, prior Monte Carlo n=1000 (K=16)'),
+    res['reference_posterior'] = {}
+    if href:
+        res['reference_posterior'].update({'fluids_greedy_K8_mean_p': float(np.mean([v['p_bayes_cond'] for v in href.values()])),
+                                           'fluids_greedy_K8_realized': float(np.mean([v['success'] for v in href.values()]))})
+    if aref:
+        res['reference_posterior'].update({'airfoil_info_greedy_K6_mean_p': float(np.mean([v['p_ref'] for v in aref.values()])),
+                                           'airfoil_info_greedy_K6_realized': float(np.mean([v['ref_success'] for v in aref.values()]))})
+    # B versus reference (non-inferiority / no-detectable-difference): reference counts of the PILOT tasks only
+    refs = {} if SETDIR is not None else {'logic': (948, 1000, 'greedy, prior Monte Carlo n=1000 (K=16)'),
             'control': (77, 80, 'greedy, 20 official + 60 calibration plants'),
             'fluids': (39 + 19, 40 + 20, 'greedy, 40 calibration + 20 official tasks'),
             'airfoil': (14, 20, 'greedy on the 20 official tasks (exact prior value 0.794 is not comparable: 6 unwinnable)')}
@@ -218,9 +263,10 @@ def main():
                      'noninferior_margin_0.10': lo > -0.10, 'noninferior_margin_0.15': lo > -0.15}
     res['B_vs_reference'] = comp
     # cost-normalized efficiency (pilot; Kapoor et al.): control per USD at list price and per wall-minute, per task
-    eff = json.load(open(os.path.join(HERE, 'out', 'effort_r2.json')))['sessions']
+    ep = inp('out/effort_r2.json', 'effort_r2.json')
+    eff = json.load(open(ep))['sessions'] if ep else {}
     cne = {}
-    for fam, prs in PAIRS.items():
+    for fam, prs in (PAIRS.items() if eff else []):
         for arm, idx in (('A', 0), ('B', 1)):
             pl = [p[idx] for p in prs]
             usd = sum(eff[p]['usd_list_price_lower_bound'] for p in pl) / 20
@@ -230,7 +276,27 @@ def main():
                                             'bits_per_usd': G / usd if G is not None else None,
                                             'bits_per_wall_min': G / mins if G is not None else None}
     res['cost_normalized'] = cne
-    json.dump(res, open(os.path.join(HERE, 'out', 'r2_analysis.json'), 'w'), indent=1)
+    # paired task bootstrap of acquisition - conversion (separate RNG so the intervals above are unchanged)
+    rng2 = np.random.default_rng(2028)
+    pac = {}
+    for fam, rows in fam_rows.items():
+        pl = [pp[0] for pp in PAIRS[fam]]
+        R = sorted([r for q in pl for r in rows[q]], key=lambda r: r['task'])
+        P = {k: np.array([r[k] for r in R], float) for k in ('p_ref', 'p_bayes', 'p_sub')}
+
+        def d(ix):
+            return lg(P['p_ref'][ix].mean() / P['p_bayes'][ix].mean()) - lg(P['p_bayes'][ix].mean() / P['p_sub'][ix].mean())
+        n = len(R)
+        bs = np.array([d(rng2.integers(0, n, n)) for _ in range(NB)])
+        bs = bs[np.isfinite(bs)]
+        pac[fam] = {'A_acq_minus_conv_bits': float(d(np.arange(n))),
+                    'ci95_task_bootstrap': [float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))],
+                    'frac_resamples_positive': float((bs > 0).mean()),
+                    'per_instance_acq_conv': {q: {'acq': lg(np.mean([r['p_ref'] for r in rows[q]]) / np.mean([r['p_bayes'] for r in rows[q]])),
+                                                  'conv': lg(np.mean([r['p_bayes'] for r in rows[q]]) / np.mean([r['p_sub'] for r in rows[q]]))}
+                                              for q in pl}}
+    res['A_acquisition_minus_conversion'] = pac
+    json.dump(res, open(os.path.join(SETDIR or PILOT_OUT, 'r2_analysis.json'), 'w'), indent=1)
     print(json.dumps(res['instance_level'], indent=1))
     for fam, dd in dec.items():
         for arm, v in dd.items():

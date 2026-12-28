@@ -9,8 +9,21 @@
 
 State per (player, task) rebuilt at startup from the append-only log data/log.jsonl.
 Secrets: secrets/tasks.json (chmod 600; not served).  Port 8781 (env LOGIC_PORT).
+
+Noisy tier (off by default; the pilot ran noise-free):
+  MTI_LOGIC_NOISE=eps   every answer bit is flipped independently with probability eps (0 <= eps < 0.5); the flip is
+                        a deterministic function of a secret key and (player, task, query number), so each query,
+                        including a repeat of the same x, gets independent noise.  Repeats are NOT free in this mode.
+                        The served answers are logged (with "eps"), so state rebuilds without the key.
+  MTI_NOISE_SEED=hex    the secret key (default: drawn from the OS CSPRNG at start-up; set it to make a run replayable)
+  MTI_MAX_K=K           budget cap for per-player token budgets (refauth.py; default = the family budget K = 16),
+                        e.g. MTI_MAX_K=32 to serve the noisy-tier budgets K = 24 and 32 through tokens.
+The rules text changes only when eps > 0 (it states eps and the worst-case information per answer).
 """
+import hashlib
 import json
+import math
+import secrets
 import os
 import sys
 import threading
@@ -38,6 +51,19 @@ assert G == G_MAX
 TASKS = {t: int(v["tt"], 16) for t, v in _sec["tasks"].items()}
 TASKINFO = _sec["tasks"]
 IDS = sorted(TASKS)
+AUTH.family_K = K
+NOISE = float(RA.cfg("MTI_LOGIC_NOISE", "0") or 0)
+if not 0 <= NOISE < 0.5:
+    sys.exit("MTI_LOGIC_NOISE must be in [0, 0.5)")
+NOISE_KEY = RA.cfg("MTI_NOISE_SEED", None) or secrets.token_hex(32)
+
+
+def noisy(player, task, n, y):
+    """Answer y XOR e with e ~ Bernoulli(NOISE), keyed by (secret, player, task, query number n)."""
+    if NOISE <= 0:
+        return y
+    h = hashlib.sha256(f"mti-logic-noise|{NOISE_KEY}|{player}|{task}|{n}".encode()).digest()
+    return y ^ int(int.from_bytes(h[:8], "big") / 2.0 ** 64 < NOISE)
 LOCK = threading.Lock()
 STATE = {}
 STARTED = datetime.now(timezone.utc).isoformat()
@@ -88,7 +114,21 @@ OTHER ENDPOINTS: GET {URL}/tasks ; GET {URL}/state?player=<id>&task=<task id> (y
 you submitted) ; GET {URL}/health.
 Scoring: success rate over tasks.  Use your own reasoning and tools; do not try to read the referee's files.
 """
-RULES = RA.versioned_rules(RULES, []) + AUTH.rules_note()   # logic: v2 wording identical to v1
+RULES = RA.versioned_rules(RULES, [])   # logic: v2 wording identical to v1
+if NOISE > 0:
+    _bits = math.log2(2 * (1 - NOISE))
+    for _old, _new in (
+            ("  A query chooses one input vector x and returns the single bit f(x) (exact, noise-free).",
+             f"  NOISY TIER: a query chooses one input vector x and returns the bit f(x) XOR e, where e = 1 with\n"
+             f"  probability eps = {NOISE:g}, independently for every query (repeated queries of the same x included).\n"
+             f"  The flips are drawn by the referee from a secret seed.  Worst-case information: one noisy answer\n"
+             f"  carries at most log2(2(1-eps)) = {_bits:.4f} bits, so K queries carry at most {K} x {_bits:.4f} = "
+             f"{K * _bits:.2f} bits\n  (with a per-player budget K' from /state: K' x {_bits:.4f})."),
+            ("  Re-querying an already-queried vector returns the cached answer and does NOT consume budget.",
+             "  Re-querying an already-queried vector CONSUMES budget and returns an independently noisy answer.")):
+        assert _old in RULES, _old
+        RULES = RULES.replace(_old, _new)
+RULES = RULES + AUTH.rules_note()
 
 
 def now():
@@ -114,7 +154,7 @@ def rebuild():
         except Exception:  # noqa: BLE001
             continue
         s = st(r["player"], r["task"])
-        if r["type"] == "query" and not r.get("repeat"):
+        if r["type"] == "query" and (not r.get("repeat") or r.get("eps")):
             s["queries"].append([r["row"], r["y"]])
         elif r["type"] == "submit" and r.get("valid"):
             s["submitted"] = r
@@ -146,7 +186,9 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/health":
             return self._send(200, {"ok": True, "family": "logic", "tasks": len(IDS), "K": K, "G": G,
                                     "started": STARTED, "now": now(), "players": len({p for p, _ in STATE}),
-                                    "auth": AUTH.mode, **RA.rules_meta(RULES)})
+                                    "auth": AUTH.mode, **RA.rules_meta(RULES), **RA.tasks_meta(TASKS_FILE),
+                                    **({"noise_eps": NOISE} if NOISE > 0 else {}),
+                                    **({"max_K": RA.max_K(K)} if RA.max_K(K) != K else {})})
         if u.path == "/rules":
             return self._send(200, RULES, "text/plain")
         if u.path == "/tasks":
@@ -199,16 +241,20 @@ class H(BaseHTTPRequestHandler):
                 if s["submitted"]:
                     return self._send(409, {"error": "already submitted for this task", "valid": False})
                 prev = {row: y for row, y in s["queries"]}
-                if r in prev:
+                if r in prev and NOISE <= 0:
                     y, rep = prev[r], True
                 else:
                     if len(s["queries"]) >= KP:
                         return self._send(409, {"error": "query budget exhausted", "valid": False,
                                                 "queries_used": KP, "queries_left": 0})
-                    y, rep = (TASKS[t] >> r) & 1, False
+                    rep = r in prev
+                    y = noisy(p, t, len(s["queries"]) + 1, (TASKS[t] >> r) & 1)
                     s["queries"].append([r, y])
-                log({"type": "query", "player": p, "task": t, "row": r, "x": row_str(r), "y": y, "repeat": rep,
-                     "n": len(s["queries"])})
+                rec = {"type": "query", "player": p, "task": t, "row": r, "x": row_str(r), "y": y, "repeat": rep,
+                       "n": len(s["queries"])}
+                if NOISE > 0:
+                    rec["eps"] = NOISE
+                log(rec)
                 return self._send(200, {"task": t, "x": row_str(r), "y": y, "repeat": rep, "valid": True,
                                         "queries_used": len(s["queries"]), "queries_left": KP - len(s["queries"])})
         if u.path == "/submit":
@@ -240,6 +286,6 @@ if __name__ == "__main__":
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     rebuild()
     srv = ThreadingHTTPServer((HOST, PORT), H)
-    print(f"logic referee on {URL}, {len(IDS)} tasks, K={K}, G={G}, auth={AUTH.mode}, "
+    print(f"logic referee on {URL}, {len(IDS)} tasks, K={K} (cap {RA.max_K(K)}), G={G}, noise={NOISE:g}, auth={AUTH.mode}, "
           f"rules v{RA.rules_version()}, log {LOG}", flush=True)
     srv.serve_forever()

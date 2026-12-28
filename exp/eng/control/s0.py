@@ -101,7 +101,10 @@ def main():
         blind_design=dbest, refined_in_sample_A=float(vA), refined_in_sample_all=float(s_all),
         s0=kB / nB, s0_CI95=wilson(kB, nB), s0_upper95=wilson(kB, nB)[1], nA=int(len(A)), nB=int(nB),
         s0_note="s0 = held-out (B) success of the blind design selected/refined on A; in-sample maxima are "
-                "upward-biased references. The true max over the continuous design space lies between.",
+                "upward-biased references. Restricted to the grid plus refinement, s0 is a lower bound on the "
+                "supremum over the continuous design space; the CI is the sampling interval of the selected design's "
+                "held-out value, not a bound on that restriction bias. A cross-entropy search of the continuous space "
+                "(s0_continuous.py, out/s0_continuous.json) found no design better than this one out of sample.",
         top_refined=[dict(in_sample_A=r[0], design=r[1], from_grid=G[r[2]].tolist()) for r in results],
         secs=round(time.time() - t0, 1))
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)

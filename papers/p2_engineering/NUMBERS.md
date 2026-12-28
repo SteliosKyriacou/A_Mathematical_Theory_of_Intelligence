@@ -100,17 +100,34 @@ Recompute: `exp/eng/fluids/decomp_exact.py players` (or `players_from_log logs/d
 | McNemar p 0.016, 0.016, 3e-5, 0.38 (descriptive) | §6.2 | `exp/eng/out/r1_analysis.json` (`mcnemar_family_holm.*.p`) |
 | B − reference CIs: logic −0.11..0.07, control −0.13..0.10, hydraulics −0.13..0.11, airfoil −0.32..0.23 | §6.2 | `r2_analysis.json` (`B_vs_reference`) |
 | Table effort (wall, tool calls, fg. tool, tokens, USD) | Table `tab:effort` | `exp/eng/out/effort_r2.json` (sums over the two instances) |
-| B core-hour upper bound 78 (16 × 291 fg. minutes) | §6.2 | `effort_r2.json` |
-| Γ per USD 208/54, 43/22, 24/1.3; per minute 2.1/12.5, 0.40/0.36 | §6.2, §7 | `r2_analysis.json` (`cost_normalized`) |
+| B CPU upper bound 88 core-hours = 16 × session wall time (Σ `core_minutes_upper_bound_16cores` over e3,e4,h3,h4,v3,v4,w3,w4 = 5263 core-min); 16 × foreground time (78) is NOT a bound (background processes ran between tool calls) | §6.2 | `effort_r2.json` |
+| B foreground tool minutes 0.4 (w4) – 89.9 (v3); A logic input tokens 2.2 (e1) / 2.8 (e2) M vs B 0.5 M; compile commands in every B instance except w3 | §6.2 | `effort_r2.json` (`foreground_tool_minutes`, `context_tokens_total`, `compile_commands`) |
+| Γ per USD (B/A) 208/54, 43/22, 24/1.3, airfoil 21/26; per wall-minute (B/A) logic 2.1/12.5, control 2.35/4.7, hydraulics 0.40/0.36 (B higher), airfoil 4.6/6.4 | §6.2, §7 | `r2_analysis.json` (`cost_normalized`) |
 | decomposition Table `tab:decomp` (p̄, acq, conv, luck, CIs) | §6.3 | `r2_analysis.json` (`decomposition`) |
-| hydraulics mean f_C 0.88 (min 0.07) A, 0.94 B; round-1 routine 0.489 → exact 0.506 (0.586 conditioned) | §6.3, App. D | `r2_analysis.json` (`decomposition.fluids.*.extra`), `exp/eng/fluids/out/decomp_exact.json` |
+| hydraulics mean f_C 0.88 (min 0.07) A, 0.94 B; approximate routine 0.489 → exact 0.506 (0.586 conditioned) | §6.3, App. D | `r2_analysis.json` (`decomposition.fluids.*.extra`), `exp/eng/fluids/out/decomp_exact.json` |
 | Poisson-binomial: hydraulics A Σp_sub 8.74 vs 4 (P = 0.015); logic A 13.5 vs 13 | §6.3 | `r2_analysis.json` |
-| airfoil feedback use w1, w3; halves A 6/10→4/10, B 8/10→5/10 | §6.4 | `exp/eng/out/airfoil_feedback.json` |
+| airfoil feedback used by w1 (A), w3 (B), w4 (B; msgs 19, 25, 33); not w2. Halves w1 2/5→3/5, w2 4/5→1/5, w3 4/5→3/5, w4 4/5→2/5; pooled A 6/10→4/10, B 8/10→5/10 | §6, App. airfoil feedback | `exp/eng/out/airfoil_feedback.json` (`confirmed_use`, `first_half`, `second_half`; first submission located from the first tool result with a revealed θ) |
 | control continuous s0 check: in-sample 0.0174 vs 0.0169, held-out 0.0146 (0.0113–0.0189), 8638 designs | §4.4, App. C | `exp/eng/control/out/s0_continuous.json` |
 | XFOIL rebuild: SHA-256 8961a814…, 579/579 points identical on 8 polars | §4.3, App. E | `exp/eng/airfoil/out/xfoil_selftest.json`, `build_xfoil.sh` |
 | ladders Table `tab:ladders` (logic, control, hydraulics, airfoil) | §8 | `exp/eng/out/ladder_summary.json` ← `logic/out/ladder.json`, `logic/out/calibration.json`, `control/out/analysis.json`, `fluids/out/ladder.json`, `airfoil/out/ladder.json` |
 | noisy logic tier: greedy s 0.65/0.88/0.97 (ε=0.05) and 0.42/0.66/0.84 (ε=0.1) at K=16/24/32, n=500 each (seeds 70,000,000–70,000,499); R_max 14.8/13.6 at K=16; ceiling 1; noiseless K=16 0.95 | §8 | `exp/eng/logic/out/ladder.json` (`noisy`), `python ladder.py noisy --n 500 --workers 12` |
 | conditioned airfoil fresh test set: s0 0.108, decision-greedy 0.80/0.97/1.00 (K=1,2,6) | §8 | `exp/eng/airfoil/secrets/private/test-r2/calibration.json` (git-ignored; regenerate with `fresh_set.py`) |
+
+## Final version (new or corrected numbers)
+Recompute: `exp/eng/analyze_r2.py`, `exp/eng/airfoil/feedback_r2.py`, `exp/eng/logic/gamma_star_se.py`, `exp/eng/test_noisy_logic.py`.
+
+| number | where | source |
+|---|---|---|
+| logic Γ*_K estimate: K=4 s_post 0.02197 ± 0.00020 (MC SE, n=1000), Γ_G 3.975 ± 0.013 bits (95% 3.95–4.00), gap to ceiling 0.025 bits = 1.8 SE; K=2 estimate 2.004 exceeds ceiling 2 by 0.004 bits (2.7 SE); K=3 2.995 ± 0.011 | §7, Table `tab:ladders` | `exp/eng/logic/out/gamma_star_se.json` |
+| hydraulics A acquisition − conversion 0.31 bits (paired task bootstrap 95% CI 0.07–0.57; positive in 99.5% of resamples); per instance acq/conv v1 0.55/0.37, v2 0.93/0.50; logic acq e1 0.41, e2 0.61 (conv 0.000, 0.001) | §6.3, App. D | `r2_analysis.json` (`A_acquisition_minus_conversion`) |
+| hydraulics exact Bayes design given the player's own data succeeds on the true world: A 11/20, B 20/20 | App. D | `exp/eng/fluids/out/decomp_exact.json` (direct output of `decomp_exact.py players`; field `bayes_design_success_on_truth`), `r2_analysis.json` |
+| hydraulics reference identity: p̄_ref 0.975 = official greedy run (approximate routine experiments), fn02 K=8 posterior 2 worlds, p_Bayes 0.5, exact design fails on truth → 19/20 (19.5 expected); re-run greedy with exact design 20/20; sensitivity A acquisition log2(1/0.586) = 0.77 bits | Table `tab:results` note, Table `tab:decomp` | `exp/eng/fluids/out/decomp_exact.json` (`greedy_official`, fn02, K=8), `exp/eng/fluids/out/ladder.json` |
+| posterior-success pairs: B > A in the 4 logic/hydraulics pairs and the w2/w4 pair; w1/w3 reversed (p̄_sub 0.464 vs 0.418); control n/a | §6.2 | `r2_analysis.json` (`decomposition.*.per_instance`) |
+| B vs reference "no detectable difference": CIs exclude a B deficit larger than 11–13 pp (lower limits −0.110, −0.126, −0.130) | §6.2 | `r2_analysis.json` (`B_vs_reference`) |
+| noisy tier Wilson 95%: ε=0.05 K=16/24/32 0.60–0.69, 0.84–0.90, 0.95–0.98; ε=0.1 0.38–0.46, 0.62–0.70, 0.80–0.87 | §7 | `exp/eng/logic/out/ladder.json` (`noisy.rows[*].s_ci95`) |
+| noisy referee check: ε=0.1 rules state 0.8480 bits/answer; K=32 token 32 queries then 409; K=40 refused (cap 32); state rebuilt after restart | §7, §8 | `exp/eng/test_noisy_logic.py` (run on test port 8795 from a scratch clone: ALL NOISY-TIER TESTS PASSED) |
+| airfoil decision-greedy vs s*: K=1 0.658 vs 0.668 (0.010, 0.02 bits); K=2 0.780 = lower end of [0.780, 0.794]; optimal K≥3 | §7 | `ladder_summary.json` (`airfoil.uniform.ladder`) |
+| hydraulics ladder exact-design fraction 0 (K≤2), 0.5 (K=3), 0.95 (K=4), 1 (K≥5) | Table `tab:ladders` caption | `ladder_summary.json` (`fluids.ladder_official[*].exact_fraction`) |
 
 ## From the literature (not computed by the repo)
 - PID tuning rules (Ziegler–Nichols 1942; Tyreus–Luyben PID settings as tabulated in Luyben & Luyben 1997; SIMC, Skogestad 2003): citations only.

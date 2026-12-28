@@ -1,0 +1,54 @@
+{
+ "s0": 0.001396675477917115,
+ "note": "Monte-Carlo standard errors of the logic lower estimate of Gamma*_K (greedy reference, posterior-expected).\n\nThe ladder (ladder.py, seeds 60,000,000+, K = 2, 3) and the calibration (agents.py calib, seeds 50,000,000+,\nK = 4) report only the MEAN posterior probability of the MAP function, s_post = mean_i p_MAP(o_i).  This script\nre-runs exactly the same agents on exactly the same seeds (deterministic: the reported means are reproduced), keeps\nthe per-function values, and reports\n  s_post, its standard error sd/sqrt(n), Gamma_lo = log2(s_post/s0) and its delta-method SE  se/(s_post ln 2),\n  and the ceiling min(K, log2 1/s0).\ns_post is a plug-in estimate (posterior under the 10^9-draw tabulated prior); it carries Monte-Carlo error and the\nupward bias of a maximum over a tabulated posterior, so Gamma_lo is an ESTIMATE of a lower bound, not a bound.",
+ "rows": [
+  {
+   "K": 2,
+   "n": 1000,
+   "seed_base": 60000000,
+   "s_post": 0.005602815153277824,
+   "s_post_se": 5.922523118274753e-06,
+   "Gamma_lo_est": 2.0041550514997595,
+   "Gamma_lo_se": 0.001525018137942046,
+   "Gamma_lo_ci95": [
+    2.001166015949393,
+    2.007144087050126
+   ],
+   "ceiling_bits": 2,
+   "gap_to_ceiling_bits": -0.004155051499759477,
+   "gap_in_SE": -2.7245915287057247
+  },
+  {
+   "K": 3,
+   "n": 1000,
+   "seed_base": 60000000,
+   "s_post": 0.01113520188778256,
+   "s_post_se": 8.820476944559152e-05,
+   "Gamma_lo_est": 2.9950589653551107,
+   "Gamma_lo_se": 0.011427954764028985,
+   "Gamma_lo_ci95": [
+    2.972660174017614,
+    3.0174577566926075
+   ],
+   "ceiling_bits": 3,
+   "gap_to_ceiling_bits": 0.004941034644889264,
+   "gap_in_SE": 0.43236386098077945
+  },
+  {
+   "K": 4,
+   "n": 1000,
+   "seed_base": 50000000,
+   "s_post": 0.02196698746194434,
+   "s_post_se": 0.00020494335516429407,
+   "Gamma_lo_est": 3.975268283167422,
+   "Gamma_lo_se": 0.013459777435157793,
+   "Gamma_lo_ci95": [
+    3.948887119394513,
+    4.001649446940331
+   ],
+   "ceiling_bits": 4,
+   "gap_to_ceiling_bits": 0.0247317168325778,
+   "gap_in_SE": 1.837453624454219
+  }
+ ]
+}

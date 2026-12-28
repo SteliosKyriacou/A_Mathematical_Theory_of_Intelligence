@@ -1,7 +1,12 @@
 """Analyse AI-player logs of the DIGITAL LOGIC referee (data/log.jsonl), mirroring the reference-agent metrics.
 
-  python analyze.py                  # real players only (ids starting with 'test' excluded)
+  python analyze.py                  # the pilot: deposited log + published key -> out/ and the paper figure
   python analyze.py --include-test   # pipeline check
+  python analyze.py --tasks <private>/tasks.json --log <private>/referee_log.jsonl   # a fresh set
+Task-set handling (exp/eng/setsel.py): the key is --tasks, else $MTI_TASKS, else the pilot key; a non-pilot analysis
+writes to out/sets/<set id>/ (or --out), never to out/ or papers/, and uses the pilot reference agents only when the
+key is the pilot key.  Noisy-tier logs (MTI_LOGIC_NOISE > 0; records carry "eps") are analysed with the noisy
+likelihood: every answer, including repeats, multiplies the weight of f by (1-eps) or eps.
 
 Per (player, task) [a game = a player's attempt at a task; games without a valid submission count as failures]:
   K_used (distinct rows queried) = L_used bits (deterministic 1-bit answers: Lambda <= 2^K_used),
@@ -13,7 +18,7 @@ Aggregates (per player and pooled): s with Wilson 95% CI, Gamma = log2(s/s0) (CI
   mean L_used, eta = Gamma / mean L_used, nominal ceiling min(1, 2^K * s0) (K = budget) and the per-game mean of
   min(1, 2^K_used s0); reference agents (random / greedy, same K) on the same 20 tasks (out/ref_tasks.json) and
   their Monte-Carlo values (out/calibration.json).
-Outputs: out/ai_per_game.csv, out/ai_summary.json, out/ai_report.md, ../../../papers/p2_engineering/figs/eng_logic_s_vs_K.{pdf,png}
+Outputs (pilot): out/ai_per_game.csv, out/ai_summary.json, out/ai_report.md, ../../../papers/p2_engineering/figs/eng_logic_s_vs_K.{pdf,png}
 """
 import argparse
 import csv
@@ -32,19 +37,24 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import refauth as _RA  # noqa: E402  (MTI_EXCLUDE_PREFIXES; default "test" = pilot behaviour)
 
-OUT = os.path.join(HERE, "out")
+import setsel  # noqa: E402
+
 FIGS = os.path.normpath(os.path.join(HERE, "..", "..", "..", "papers", "p2_engineering", "figs"))
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--include-test", action="store_true")
-ap.add_argument("--log", default=os.path.join(HERE, "data", "log.jsonl"))
+setsel.add_args(ap, os.path.join(HERE, "data", "log.jsonl"))
 args = ap.parse_args()
+TS = setsel.TaskSet(HERE, args.tasks, args.log, args.out, os.path.join(HERE, "data", "log.jsonl"))
+print(TS.banner())
+OUT = TS.out
+PILOT_OUT = TS.pilot_out
 
-sec = json.load(open(os.path.join(HERE, "secrets", "tasks.json")))
+sec = TS.load_key()
 K = sec["K"]
-S0J = json.load(open(os.path.join(OUT, "s0.json")))
+S0J = json.load(open(os.path.join(PILOT_OUT, "s0.json")))   # the logic prior and s0 do not depend on the seed
 s0 = S0J["s0"]
-z = np.load(os.path.join(OUT, "prior_table.npz"))
+z = np.load(os.path.join(PILOT_OUT, "prior_table.npz"))
 U, W = z["u"], z["c"] / z["c"].sum()
 
 
@@ -65,6 +75,23 @@ def H2(p):
 
 def bitcol(idx, r):
     return ((U[idx] >> np.uint64(r)) & np.uint64(1)).astype(bool)
+
+
+def game_metrics_noisy(queries, sub, tt, eps):
+    """Noisy tier: posterior weight of f is W(f) * prod_t [(1-eps) if f(x_t) == y_t else eps] (repeats included)."""
+    lw = np.log(W)
+    for r, y in queries:
+        lw = lw + np.where(bitcol(np.arange(len(U)), r) == bool(y), math.log(1 - eps), math.log(eps))
+    w = np.exp(lw - lw.max())
+    w /= w.sum()
+    j = int(np.argmax(w))
+    fmap, pmap = int(U[j]), float(w[j])
+    design = int(sub["design_tt"], 16) if sub else None
+    k = np.searchsorted(U, np.uint64(design)) if design is not None else None
+    pd = float(w[k]) if design is not None and k < len(U) and U[k] == design else 0.0
+    return dict(I_bits=None, n_consistent_table=None, post_map=pmap, truth_is_map=(fmap == tt),
+                design_is_map=(design is not None and design == fmap), design_consistent=None,
+                design_post_prob=pd, query_eff=None)
 
 
 def game_metrics(queries, sub, tt):
@@ -99,7 +126,7 @@ def game_metrics(queries, sub, tt):
 
 
 # ------------------------------------------------------------------ load log
-games = defaultdict(lambda: {"queries": [], "sub": None, "invalid_subs": 0})
+games = defaultdict(lambda: {"queries": [], "sub": None, "invalid_subs": 0, "eps": 0.0})
 if os.path.exists(args.log):
     for line in open(args.log):
         r = json.loads(line)
@@ -107,8 +134,9 @@ if os.path.exists(args.log):
         if _RA.is_excluded(p) and not args.include_test:
             continue
         g = games[(p, r["task"])]
-        if r["type"] == "query" and not r.get("repeat"):
+        if r["type"] == "query" and (not r.get("repeat") or r.get("eps")):
             g["queries"].append((r["row"], r["y"]))
+            g["eps"] = max(g["eps"], float(r.get("eps") or 0.0))
         elif r["type"] == "submit":
             if r.get("valid"):
                 g["sub"] = r
@@ -118,7 +146,8 @@ if os.path.exists(args.log):
 rows = []
 for (p, t), g in sorted(games.items()):
     tt = int(sec["tasks"][t]["tt"], 16)
-    m = game_metrics(g["queries"], g["sub"], tt)
+    m = (game_metrics_noisy(g["queries"], g["sub"], tt, g["eps"]) if g["eps"] > 0
+         else game_metrics(g["queries"], g["sub"], tt))
     ku = len(g["queries"])
     rows.append(dict(player=p, task=t, K_used=ku, L_used=ku, submitted=g["sub"] is not None,
                      success=bool(g["sub"] and g["sub"]["success"]),
@@ -155,15 +184,15 @@ def agg(rs):
 by_player = defaultdict(list)
 for r in rows:
     by_player[r["player"]].append(r)
-summary = dict(K=K, G=sec["G"], s0=s0, s0_ci95=S0J["s0_ci95_all"], blind_circuit=S0J["blind_circuit"],
+summary = dict(**({} if TS.is_pilot else {"task_set": TS.header()}), K=K, G=sec["G"], s0=s0, s0_ci95=S0J["s0_ci95_all"], blind_circuit=S0J["blind_circuit"],
                log2_inv_s0=math.log2(1 / s0), pooled=agg(rows) if rows else None,
                players={p: agg(rs) for p, rs in by_player.items()})
-ref_path = os.path.join(OUT, "ref_tasks.json")
-if os.path.exists(ref_path):
+ref_path = TS.pilot_only("ref_tasks.json")   # reference agents on THESE tasks (pilot key only, or a per-set copy)
+if ref_path:
     ref = json.load(open(ref_path))
     summary["reference_on_tasks"] = {k: {kk: v[kk] for kk in ("K", "successes", "n", "s", "s_ci95", "Gamma", "eta")}
                                      for k, v in ref.items()}
-cal_path = os.path.join(OUT, "calibration.json")
+cal_path = os.path.join(PILOT_OUT, "calibration.json")   # prior Monte Carlo: seed-independent
 if os.path.exists(cal_path):
     cal = json.load(open(cal_path))
     summary["reference_mc"] = [r for r in cal["rows"] if r["K"] in (0, K)]
@@ -171,7 +200,7 @@ json.dump(summary, open(os.path.join(OUT, "ai_summary.json"), "w"), indent=1)
 
 # ------------------------------------------------------------------ report
 f = lambda x, d=3: "—" if x is None else (f"{x:.{d}f}" if isinstance(x, float) else str(x))  # noqa: E731
-lines = [f"# DIGITAL LOGIC — AI player report\n",
+lines = [f"# DIGITAL LOGIC — AI player report\n"] + ([] if TS.is_pilot else [TS.banner() + "\n"]) + [
          f"K = {K} queries (1 bit each), G = {sec['G']} gates, s0 = {s0:.6f} (log2 1/s0 = {math.log2(1 / s0):.2f} bits)",
          f"ceiling at full budget: min(1, 2^K s0) = {min(1.0, 2 ** K * s0):.3f}\n",
          "| player | games | succ | s [95% CI] | Γ bits | L_used | η | I bits | truth=MAP | design=MAP | consistent | query eff | gates |",
@@ -199,7 +228,9 @@ try:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    if os.path.exists(cal_path):
+    if not TS.figures_allowed():
+        print("paper figure not written (not the pilot set)")
+    elif os.path.exists(cal_path):
         os.makedirs(FIGS, exist_ok=True)
         cal = json.load(open(cal_path))
         fig, ax = plt.subplots(figsize=(5, 3.6))

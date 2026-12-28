@@ -1,7 +1,9 @@
 #!/bin/bash
-# Round-2 test of the referee changes on TEST ports (never the live ports 8777-8794).
-# For each family: (1) open mode (pilot defaults) -> /rules byte-identical to the live referee's /rules and the
-# family smoke test passes; (2) rules v2 builds; (3) authenticated mode passes test_auth.py.
+# Test of the release modes of the referees on TEST ports (never the live ports 8777-8794).
+# For each family: (1) open mode (pilot defaults) -> the family smoke test passes and, only with COMPARE_LIVE=1,
+# /rules is byte-identical to the live pilot referee's /rules (opt-in: the pilot airfoil deployment runs the pilot
+# code, which appends GET requests to its tracked log); (2) rules v2 builds; (3) authenticated mode passes
+# test_auth.py; (4) logic only: the noisy tier and the token budget cap pass test_noisy_logic.py.
 set -u
 ENG=$(cd "$(dirname "$0")" && pwd)
 PY=${PY:-$ENG/../../.venv/bin/python}
@@ -17,11 +19,11 @@ for F in ${FAMILIES:-logic control fluids airfoil}; do
   # (1) open mode
   (cd "$ENG/$F" && MTI_PORT=$P MTI_LOG=$S/${F}_open.jsonl exec $PY referee.py > $S/${F}_open.out 2>&1) &
   PID=$!; wait_up $P || { echo "FAIL start"; cat $S/${F}_open.out; RC=1; kill $PID; continue; }
-  if curl -sf "http://127.0.0.1:${LIVE[$F]}/rules" -o $S/${F}_live_rules.txt 2>/dev/null; then
+  if [ "${COMPARE_LIVE:-0}" = 1 ] && curl -sf "http://127.0.0.1:${LIVE[$F]}/rules" -o $S/${F}_live_rules.txt 2>/dev/null; then
     curl -s "http://127.0.0.1:$P/rules" | sed "s/127.0.0.1:$P/127.0.0.1:${LIVE[$F]}/g" > $S/${F}_test_rules.txt
     if cmp -s $S/${F}_live_rules.txt $S/${F}_test_rules.txt; then echo "ok   open-mode /rules identical to live referee (port ${LIVE[$F]})";
     else echo "FAIL open-mode /rules differ from live"; diff $S/${F}_live_rules.txt $S/${F}_test_rules.txt | head; RC=1; fi
-  else echo "skip live comparison (no live referee on ${LIVE[$F]})"; fi
+  else echo "skip live comparison (set COMPARE_LIVE=1; live referee on ${LIVE[$F]})"; fi
   case $F in
     logic)   (cd "$ENG/$F" && $PY test_referee_client.py http://127.0.0.1:$P) > $S/${F}_smoke.out 2>&1 ;;
     control) (cd "$ENG/$F" && CONTROL_URL=http://127.0.0.1:$P $PY test_referee_client.py) > $S/${F}_smoke.out 2>&1 ;;
@@ -41,6 +43,8 @@ for F in ${FAMILIES:-logic control fluids airfoil}; do
   PID=$!; wait_up $P || { echo "FAIL start auth"; cat $S/${F}_auth.out; RC=1; }
   $PY "$ENG/test_auth.py" $F http://127.0.0.1:$P $ADMIN || RC=1
   kill $PID; wait $PID 2>/dev/null
+  # (4) noisy logic tier + budget cap
+  if [ "$F" = logic ]; then TMPDIR=$S $PY "$ENG/test_noisy_logic.py" --port $P || RC=1; fi
 done
 echo "scratch: $S"
 [ $RC -eq 0 ] && echo "ALL REFEREE TESTS PASSED" || echo "SOME REFEREE TESTS FAILED"

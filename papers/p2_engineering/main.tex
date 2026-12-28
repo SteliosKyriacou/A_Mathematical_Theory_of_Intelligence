@@ -1,8 +1,28 @@
-\documentclass[twoside,11pt]{article}
+% ---- Build variants -------------------------------------------------------
+% main.tex            -> main.pdf            : full, non-anonymous version (JMLR style; author list chosen by the
+%                                              human author: human + five Claude agent roles)
+% main_submission.tex -> main_submission.pdf : ANONYMIZED TMLR submission (official tmlr.sty from
+%                                              https://github.com/JmlrOrg/tmlr-style-file, commit 7bf90ef, used without
+%                                              the [accepted]/[preprint] options, i.e. in its anonymous submission
+%                                              mode); defines \submissionbuild before \input{main}
+\newif\ifsubmission
+\submissionfalse
+\ifdefined\submissionbuild \submissiontrue \fi
 
+\ifsubmission
+\documentclass[10pt]{article}
+\usepackage{tmlr}
+\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\else
+\documentclass[twoside,11pt]{article}
 % JMLR style (jmlr2e.sty from https://github.com/JmlrOrg/jmlr-style-file, linked from jmlr.org/format).
 % 'preprint' removes the volume/issue header.
 \usepackage[preprint]{jmlr2e}
+\fi
 
 \usepackage{amsmath}
 \usepackage{mathtools}
@@ -18,7 +38,8 @@
 \usepackage{makecell}
 \usepackage{url}
 \usepackage[htt]{hyphenat}
-\setlength{\emergencystretch}{2.5em}
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
 \setlist{itemsep=2pt,topsep=4pt}
 \setlength{\textfloatsep}{12pt plus 2pt minus 4pt}
 \setlength{\floatsep}{10pt plus 2pt minus 2pt}
@@ -35,20 +56,16 @@
 \newcommand{\eref}{\varepsilon_{\mathrm{ref}}}
 \DeclareMathOperator*{\argmax}{arg\,max}
 
-% ---- Build variants -------------------------------------------------------
-% main.tex            -> main.pdf            : author list chosen by the human author (human + five Claude agent roles)
-% main_submission.tex -> main_submission.pdf : venue-policy version for submission: sole human author + AI
-%                                              contribution statement (defines \submissionbuild before \input{main})
-\newif\ifsubmission
-\submissionfalse
-\ifdefined\submissionbuild \submissiontrue \fi
-
+% Repository location: the anonymized build points to the anonymized supplementary archive.
 \ifsubmission
-\ShortHeadings{Hidden-World Engineering Design}{Kyriacou}
+\newcommand{\repo}{the anonymized code and data archive supplied as supplementary material (a public repository will be linked on acceptance)}
+\newcommand{\repourl}{\textit{(anonymized supplementary archive)}}
 \else
+\newcommand{\repo}{the public repository \url{https://github.com/SteliosKyriacou/A_Mathematical_Theory_of_Intelligence}}
+\newcommand{\repourl}{\url{https://github.com/SteliosKyriacou/A_Mathematical_Theory_of_Intelligence}}
 \ShortHeadings{Hidden-World Engineering Design}{Kyriacou and Claude}
-\fi
 \firstpageno{1}
+\fi
 
 \newcommand{\aimark}{\textsuperscript{$\ast$}}
 
@@ -57,8 +74,7 @@
 \title{Hidden-World Engineering Design Tasks:\\ Measuring How AI Agents Turn Experiments into Working Designs}
 
 \ifsubmission
-\author{\name Stylianos Kyriacou \\
-       \addr Saisho.ai, Palo Alto, CA, USA}
+\author{}
 \else
 \author{\name Stylianos Kyriacou \\
        \addr Saisho.ai, Palo Alto, CA, USA
@@ -71,7 +87,7 @@
        \end{tabular}}
 \fi
 
-\editor{}
+\ifsubmission\else\editor{}\fi
 
 \maketitle
 
@@ -82,12 +98,14 @@
 \fi
 
 \begin{abstract}%
-Agent benchmarks report whether an agent succeeded, but not how much of its success its experience could have bought. We present hidden-world engineering design tasks in which this is computable. Each task hides a world parameter $\theta$ drawn from a published prior; the agent runs up to $K$ experiments of its choice, whose outputs are quantized to published finite alphabets, and then submits one design, graded by a fully specified simulator on the true $\theta$. Four families instantiate the template: digital logic synthesis, graded by an exhaustive equivalence check differential-tested against a Lean-verified checker; PID control of an unknown plant; rehabilitation of a hydraulic network, with a solver validated against EPANET~2.2; and airfoil design with XFOIL~6.99. Blind success rates range from 0.0014 to 0.092. A multiplicative bound on the success gain from an observation channel \citep{alvim2012gain}, read as a bound on control \citep{companionP1}, then gives a ceiling that holds for every agent, and an agent's control $\Gamma=\log_2(s/s_0)$ can be compared with reference agents and split into acquisition and conversion losses. In a pilot with one model (\texttt{claude-opus-5-5}, 16 blind instances), reasoning alone solved 40 of 80 tasks and the same model with a private code scratchpad 73 of 80, better in all eight matched instance pairs (sign test $p=0.008$, the smallest attainable with eight pairs; 6 of 6 pairs, $p=0.031$, without the secondary airfoil family); computation was not controlled. With the scratchpad the model showed no detectable difference from information-greedy reference agents, and at a lower token cost per task than reasoning alone in three of the four families. Reasoning alone lost mainly by acquiring less decision-relevant information, in logic and in hydraulics. At the official budgets the tasks are saturated; budget ladders of reference agents show where the ceiling binds and calibrate harder tiers, which have no AI results yet. We release the referees with optional player authentication, simulators, reference agents, the pilot answer keys, a datasheet, and a commit--reveal protocol for fresh private task sets.
+Agent benchmarks report whether an agent succeeded, but not how much of its success its experience could have bought. We present hidden-world engineering design tasks in which this is computable. Each task hides a world parameter $\theta$ drawn from a published prior; the agent runs up to $K$ experiments of its choice, whose outputs are quantized to published finite alphabets, and then submits one design, graded by a fully specified simulator on the true $\theta$. Four families instantiate the template: digital logic synthesis, graded by an exhaustive equivalence check differential-tested against a Lean-verified checker; PID control of an unknown plant; rehabilitation of a hydraulic network, with a solver validated against EPANET~2.2; and airfoil design with XFOIL~6.99. Blind success rates range from 0.0014 to 0.092. A multiplicative bound on the success gain from an observation channel \citep{alvim2012gain}, read as a bound on control \citep{companionP1}, then gives a ceiling that holds for every agent, and an agent's control $\Gamma=\log_2(s/s_0)$ can be compared with reference agents and split into acquisition and conversion losses. In a pilot with one model (\texttt{claude-opus-5-5}, 16 blind instances), reasoning alone solved 40 of 80 tasks and the same model with a private code scratchpad 73 of 80, better in all eight matched instance pairs (sign test $p=0.008$, the smallest attainable with eight pairs; 6 of 6 pairs, $p=0.031$, without the secondary airfoil family); computation was not controlled. With the scratchpad the model showed no detectable difference from information-greedy reference agents, and at a lower token cost per task than reasoning alone in three of the four families. Reasoning alone lost mainly by acquiring less decision-relevant information, in logic and in hydraulics. At the official budgets the tasks are saturated; budget ladders of reference agents show where the ceiling binds and calibrate harder tiers, which have no AI results yet. We release the referees (with optional player authentication, per-player budgets and a noisy-experiment tier), simulators, reference agents, the pilot answer keys, a datasheet, and a commit--reveal protocol for fresh private task sets.
 \end{abstract}
 
+\ifsubmission\else
 \begin{keywords}
   agent evaluation, benchmark, Bayesian experimental design, system identification, engineering design, maximal leakage, value of information, large language models, tool use
 \end{keywords}
+\fi
 
 \input{sec_intro}
 \input{sec_related}
@@ -102,7 +120,9 @@ Agent benchmarks report whether an agent succeeded, but not how much of its succ
 \input{sec_ethics}
 \input{sec_contrib}
 
-\acks{The 16 Claude instances that played the engineering tasks (two per condition and family) were experimental subjects: they were blind to the study, its hypotheses, this paper and the repository, and they are not authors. We thank the independent AI reviewer instances (Claude, Anthropic) whose four referee reports on the combined manuscript from which this paper was split led to the instance-level statistics, the worst-case information bounds, the acquisition--conversion decomposition and the public answer keys used here; their reading is disclosed for transparency and is not peer review. No external funding was received. \emph{Competing interests:} the human author is affiliated with Saisho.ai, which develops AI models for drug-development decision support; no Saisho.ai product is evaluated in this paper, and the author declares no other competing interests. The evaluated model is a product of Anthropic, whose model Claude also contributed to this work (Table~\ref{tab:contrib}); Anthropic had no role in the design, analysis or reporting.}
+\ifsubmission\else
+\acks{The 16 Claude instances that played the engineering tasks (two per condition and family) were experimental subjects: they were blind to the study, its hypotheses, this paper and the repository, and they are not authors. We thank the independent Claude instances that critically read an earlier combined manuscript from which this paper was split; their suggestions are reflected in the instance-level statistics, the worst-case information bounds, the acquisition--conversion decomposition and the public answer keys used here. Their reading is disclosed for transparency and is not peer review. No external funding was received. \emph{Competing interests:} the human author is affiliated with Saisho.ai, which develops AI models for drug-development decision support; no Saisho.ai product is evaluated in this paper, and the author declares no other competing interests. The evaluated model is a product of Anthropic, whose model Claude also contributed to this work (Table~\ref{tab:contrib}); Anthropic had no role in the design, analysis or reporting.}
+\fi
 
 \input{sec_repro}
 
@@ -113,9 +133,15 @@ Agent benchmarks report whether an agent succeeded, but not how much of its succ
 \input{app_hydraulics}
 \input{app_airfoil}
 \input{app_protocol}
+\input{app_details}
 \input{app_datasheet}
 
 \vskip 0.2in
-{\small\bibliography{refs}}
+\ifsubmission
+\bibliographystyle{tmlr}
+{\small\bibliography{refs,companions_anon}}
+\else
+{\small\bibliography{refs,companions_full}}
+\fi
 
 \end{document}
