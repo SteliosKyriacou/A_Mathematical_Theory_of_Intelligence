@@ -1,0 +1,4 @@
+\section*{Reproducibility Statement}
+\label{sec:repro}
+
+All proofs, code and outputs are in one public repository. The Lean development is under \file{lean/MTI/} (toolchain \texttt{leanprover/lean4:v4.38.0-rc2}, Mathlib from the Lake cache); \file{lean/REPORT.md} gives the build commands (\texttt{lake build}; \texttt{lake env lean Axioms.lean} reproduces \file{lean/axioms\_output.txt}; \file{lean/check\_vectors.sh} runs the differential test of the feedback kernel). The Wordle numbers of Section~\ref{sec:examples} are produced by \file{exp/} scripts with a pinned Python environment (\file{requirements.txt}, CPython 3.11.18) and fixed seeds, and the synthetic checks by \file{exp/synth.py}. \file{papers/p1\_theory/NUMBERS.md} maps every number in this paper to the script and output file, or the arithmetic, that produces it.

@@ -1,0 +1,43 @@
+\section{Proofs}
+\label{app:proofs}
+
+\paragraph{Corollary~\ref{cor:card}.} $\sum_o\max_\theta P(o\mid\theta)\ge\sum_oP(o\mid\theta')=1$ for any $\theta'$. Each column maximum is at most 1 and at most the column sum $\sum_\theta P(o\mid\theta)$, and $\sum_o\sum_\theta P(o\mid\theta)=|\Theta|$. For $o=f(\theta)$ the column maximum is 1 if $o\in f(\Theta)$ and 0 otherwise.
+
+\paragraph{Theorem~\ref{thm:attainable}.} Write $v_o(a)=\sum_\theta\pi(\theta)P(o\mid\theta)S(\theta,a)$. Then $s=\sum_o\sum_aQ(a\mid o)v_o(a)\le\sum_o\max_av_o(a)=s^*$, with equality for the Bayes choice. The second inequality is Theorem~\ref{thm:experience} applied to the Bayes policy. For $s_0\le s^*$, use $\sum_oP(o\mid\theta)=1$: $\sum_\theta\pi(\theta)S(\theta,a)=\sum_ov_o(a)\le\sum_o\max_{a'}v_o(a')$.
+
+\paragraph{Theorem~\ref{thm:tight} and Proposition~\ref{prop:tight-any}.} In T2 the policy always names the world, so $s=1$; each blind action succeeds in one world, so $s_0=2^{-k}$; each column of the identity channel has maximum 1. In Proposition~\ref{prop:tight-any}, $s_0=1/|\Theta|$ and the Bayes value is $\sum_o\max_\theta\frac1{|\Theta|}P(o\mid\theta)=\Lambda(P)/|\Theta|$; the identity follows with Theorem~\ref{thm:attainable}.
+
+\begin{proposition}[Arbitrary measurable worlds and actions]\label{prop:general-theta}
+Let $\Theta$ and $A$ be measurable spaces, $\pi$ a probability measure on $\Theta$, $O$ countable, $\theta\mapsto P(o\mid\theta)$ measurable and stochastic, $S:\Theta\times A\to[0,1]$ jointly measurable, and $Q(\cdot\mid o)$ a probability measure on $A$. Then $s\le\Lambda(P)s_0$, with $\Lambda(P)=\sum_o\sup_\theta P(o\mid\theta)$ (or the $\pi$-essential supremum) and $s_0=\sup_a\int S(\theta,a)\,\pi(d\theta)$. For a deterministic quantized simulator $o=f(\theta)$, $\Lambda(P)=|f(\Theta)|\le|O|$, the number of reachable transcripts.
+\end{proposition}
+
+\paragraph{Proof of Proposition~\ref{prop:general-theta}.} Let $m(o)=\sup_\theta P(o\mid\theta)$. For fixed $o,a$, $\int P(o\mid\theta)S(\theta,a)\,\pi(d\theta)\le m(o)\int S(\theta,a)\,\pi(d\theta)\le m(o)s_0$. The integrand is nonnegative and jointly measurable, so by Tonelli's theorem integrating over $Q(da\mid o)$ gives at most $m(o)s_0$, and summing over $o$ gives $\Lambda(P)s_0$. With the essential supremum, $P(o\mid\theta)\le\operatorname{ess\,sup}_\pi P(o\mid\cdot)$ for $\pi$-almost every $\theta$.
+
+\paragraph{Theorem~\ref{thm:chain}.} For each $(o_1,o_2)$, $\max_\theta P_1(o_1\mid\theta)P_2(o_2\mid\theta,o_1)\le\max_\theta P_1(o_1\mid\theta)\max_\theta P_2(o_2\mid\theta,o_1)$. Summing over $o_2$ and then over $o_1$ gives the two-stage bound. The $n$-round bound follows by induction, since the $(n{+}1)$-round channel is the two-stage composition of the $n$-round channel with round $n$. The last claims follow from Theorem~\ref{thm:experience} and Corollary~\ref{cor:card}.
+
+\paragraph{Theorem~\ref{thm:tree}.} Induction on the tree. A leaf has $\Lambda=1$. At a root with channel $P$ and subtrees $T_o$, the leaves are pairs $(o,\ell)$ with $\ell$ a leaf of $T_o$, and
+\[
+\Lambda(P_{\mathrm{tree}})=\sum_o\sum_\ell\max_\theta P(o\mid\theta)P_{T_o}(\ell\mid\theta)\le\sum_om(o)\Lambda(P_{T_o})\le\Lambda(P)\max_o\Lambda(P_{T_o}).
+\]
+The second inequality of the theorem uses $\Lambda(P_v)\le|O_v|$ (Corollary~\ref{cor:card}), the third uses the depth, and the success bound is Theorem~\ref{thm:experience}.
+
+\paragraph{Lemma~\ref{lem:random}.} $\sum_{r,o}\max_\theta\nu(r)P_r(o\mid\theta)=\sum_r\nu(r)\Lambda(P_r)$ because $\nu(r)\ge0$ does not depend on $\theta$; then use $\sum_r\nu(r)=1$ and Theorem~\ref{thm:experience}.
+
+\paragraph{Theorem~\ref{thm:sequential}.} A deterministic agent's actions are functions of the observations that precede them, so the sequence $\bar a(h)$ is a function of the history $h$, and each node of its decision tree runs the experiment determined by the action chosen there. Then $s=\sum_\theta\pi(\theta)\sum_hP_{\mathrm{pol}}(h\mid\theta)S(\theta,\bar a(h))$, which is Theorem~\ref{thm:experience} with action set $A^n$ and deterministic policy $h\mapsto\bar a(h)$, whose blind value is $s_0^{\mathrm{OL}}$.
+
+\paragraph{Corollary~\ref{cor:wordle}.} With padding, success within $k$ is identification ($s_0=1/M$) by a terminal action that depends on $k-1$ rounds of feedback. For a deterministic agent the $(k{-}1)$-round channel is deterministic with $\Lambda_{k-1}$ distinct histories, so Theorem~\ref{thm:experience} gives $s\le\Lambda_{k-1}/M$, and $\Lambda_{k-1}\le243^{k-1}$ by Theorem~\ref{thm:chain}. For $k=2$, $\Lambda_1=n(g)$. A randomized agent is a $\nu$-mixture of deterministic ones (Lemma~\ref{lem:random}), and its success is the average.
+
+\paragraph{Theorems~\ref{thm:action} and~\ref{thm:io}.} For T4, $\sum_aQ(a\mid g)W(g\mid a)\le\max_aW(g\mid a)$; sum over $g\in G$ and enlarge to all $y$. For Theorem~\ref{thm:io}, exchange sums as in T1: $Ms=\sum_g\sum_o\sum_aQ(a\mid o,g)\sum_\theta\pi(\theta)P(o\mid\theta)W_\theta(g\mid a)$. Bounding $P(o\mid\theta)\le m(o)$ makes the inner sum at most $m(o)\bar W_\pi(g\mid a)\le m(o)\max_{a'}\bar W_\pi(g\mid a')$. Sum over $a$, then $o$, then $g\in G\subseteq Y$.
+
+\paragraph{Theorems~\ref{thm:learning}, \ref{thm:learning-converse} and~\ref{thm:shtarkov}.} $\xi(x)$ is a sum of nonnegative terms, one of which is $\pi(\theta)P_\theta(x)$. For T5b, if $q(x_i)>1/M$ for all $i$ then $\sum_xq(x)>1$. For Theorem~\ref{thm:shtarkov}, if $\max_\theta P(o\mid\theta)<\Lambda(P)q(o)$ for every $o$, summing gives $\Lambda(P)<\Lambda(P)\sum_oq(o)\le\Lambda(P)$; the NML claim is the definition, and $\sum_oq^*(o)=1$.
+
+\paragraph{Proposition~\ref{prop:consistent}.} The histories partition the worlds into $\Lambda_{k-1}$ nonempty classes. In each class the padded $k$-th guess is a fixed member of the class, so exactly one world per class is solved, and $s=\Lambda_{k-1}/M=\Lambda_{k-1}s_0$.
+
+\paragraph{Proposition~\ref{prop:mi}.} Let $p(o)=\sum_\theta\pi(\theta)P(o\mid\theta)$ and restrict sums to $o$ with $p(o)>0$. By Jensen's inequality,
+\[
+I(\theta;O)=\E\log\frac{P(O\mid\theta)}{p(O)}\le\log\sum_o\frac{\sum_\theta\pi(\theta)P(o\mid\theta)^2}{p(o)}\le\log\sum_o\max_\theta P(o\mid\theta),
+\]
+using $\sum_\theta\pi(\theta)P(o\mid\theta)^2\le\max_\theta P(o\mid\theta)\,p(o)$.
+
+\paragraph{Proposition~\ref{prop:fano}.} Let $a\sim Q(\cdot\mid O)$ and, given $(\theta,a)$, $Z\sim\mathrm{Bernoulli}(S(\theta,a))$. Under the joint law $\Pr[Z=1]=s$. Under the product law, with $\theta\sim\pi$ independent of $a$ and the same kernel for $Z$, $\Pr[Z=1]=\sum_a\Pr[a]\sum_\theta\pi(\theta)S(\theta,a)=:q\le s_0$. By data processing for relative entropy, $I(\theta;a)\ge d(s\|q)\ge d(s\|s_0)$, since $q\le s_0\le s$ and $d(s\|\cdot)$ is nonincreasing on $[0,s]$. Finally $I(\theta;O)\ge I(\theta;a)$, because $a$ depends on $\theta$ only through $O$ and independent coins.
+

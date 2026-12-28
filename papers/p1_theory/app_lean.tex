@@ -1,0 +1,182 @@
+\section{Lean Formalization: Map and Exact Statements}
+\label{app:lean}
+
+Table~\ref{tab:leanmap} maps each result to its Lean name. All are in namespace \lean{MTI}. File letters: \file{Theory.lean} (T), \file{Extensions.lean} (E), \file{Adaptive.lean} (D; namespace \lean{MTI.DTree}), \file{Guessing.lean} (G), \file{Wordle.lean} (W; namespace \lean{MTI.Wordle}) and \file{Circuit.lean} (namespace \lean{MTI.Circuit}; the companion paper's circuit checker, not listed here), all under \file{lean/MTI/MTI/}. Every listed theorem depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, or a subset of them (output of \file{lean/MTI/Axioms.lean}, stored in \file{lean/axioms\_output.txt}). The Lean identifier \lean{revelation P} denotes the revelation factor $\Lambda(P)=2^{R(P)}$.
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{p{0.24\textwidth}p{0.54\textwidth}p{0.13\textwidth}}
+\toprule
+paper & Lean name & file:line\\
+\midrule
+Thm.~\ref{thm:experience} (T1) & \lean{experience\_theorem}, \lean{experience\_theorem\_det} & T:69, E:47\\
+\quad log form & \lean{control\_le\_revelation\_log} & T:121\\
+Cor.~\ref{cor:card} (T1b) & \lean{one\_le\_revelation}, \lean{revelation\_le\_card}, \lean{experience\_theorem\_card}, \lean{revelation\_le\_card\_worlds}, \lean{revelation\_det} & T:108, 100, 113; E:152, 184\\
+Thm.~\ref{thm:attainable} & \lean{success\_le\_bayesValue}, \lean{bayesValue\_attained}, \lean{blindValue\_le\_bayesValue}, \lean{bayesValue\_le\_revelation\_mul} & E:61, 73, 84, 95\\
+Thm.~\ref{thm:tight} (T2) & \lean{tightness} & T:176\\
+Prop.~\ref{prop:tight-any} & \lean{ml\_attains} & E:131\\
+Thm.~\ref{thm:chain} (T3) & \lean{chain\_rule\_bound}, \lean{chain\_rule} & T:200, 216\\
+\quad $n$ rounds & \lean{chain\_rule\_rounds}, \lean{revelation\_rounds\_le\_card\_pow} & T:247, 264\\
+Thm.~\ref{thm:tree} & \lean{revelation\_tree\_le}, \lean{revelation\_tree\_le\_paths}, \lean{revelation\_tree\_le\_pow}, \lean{tree\_experience\_theorem} & D:89, 124, 148, 159\\
+Lemma~\ref{lem:random} & \lean{revelation\_coinMix}, \lean{revelation\_coinMix\_le}, \lean{revelation\_indep\_coin}, \lean{randomized\_experience\_theorem} & E:251, 265, 277, 284\\
+Lemma~\ref{lem:certificate} & \lean{certificate} (deterministic part) & E:361\\
+Thm.~\ref{thm:sequential} & \lean{sequential\_experience\_theorem} & D:175\\
+Cor.~\ref{cor:wordle} & \lean{wordle\_ceiling}, \lean{wordle\_ceiling\_two}; general: \lean{guessing\_ceiling\_image}, \lean{guessing\_ceiling}, \lean{guessing\_ceiling\_two}; channel: \lean{hist\_kernel}; padding: \lean{solvedWithin\_iff} & G:239, 254; 137, 170, 182; 55; 101\\
+Thm.~\ref{thm:action} (T4) & \lean{control\_converse}, \lean{control\_converse\_avg} & T:284, 300\\
+Thm.~\ref{thm:io} & \lean{input\_output} & E:311\\
+Thm.~\ref{thm:learning} (T5) & \lean{mixture\_dominance}, \lean{mixture\_regret}, \lean{mixture\_regret\_bits} & T:318, 323, 334\\
+Thm.~\ref{thm:learning-converse} (T5b) & \lean{learning\_converse}, \lean{learning\_converse\_log} & T:345, 363\\
+Thm.~\ref{thm:shtarkov} & \lean{shtarkov\_lower}, \lean{nml\_regret}, \lean{nml\_sum} & E:225, 219, 214\\
+Prop.~\ref{prop:consistent} & \lean{consistent\_attains} & G:203\\
+Wordle (a), (b) & \lean{feedback\_self}, \lean{feedback\_green\_iff} & W:50, 54\\
+rank lemma; (c) & \lean{card\_rank\_lt}; \lean{nongray\_count} & W:63; 117\\
+two-pass algorithm & \lean{twoPass\_eq\_feedback} & W:308\\
+(d), (e) (generic) & \lean{answer\_consistent}, \lean{consistent\_history\_iff}, \lean{indistinguishable} & W:329, 337, 348\\
+\midrule
+Props.~\ref{prop:mi}, \ref{prop:fano}, \ref{prop:general-theta}; statistical part of Lemma~\ref{lem:certificate} & not formalized (proofs in the text) & --\\
+\bottomrule
+\end{tabular}
+\caption{Map from the paper's results to the Lean development.}
+\label{tab:leanmap}
+\end{table}
+
+\paragraph{Deviations from the informal statements.}
+\begin{enumerate}
+  \item \emph{Logarithms.} Logarithmic corollaries use \lean{Real.log} (T5 also \lean{Real.logb 2}). Because $\log0=0$ in Lean, they carry positivity hypotheses ($s,s_0>0$; $\pi(\theta),P_\theta(x)>0$; $q(x_i)>0$). Attainable control, the Shtarkov identity and the input--output theorem are stated multiplicatively.
+  \item \emph{$n$-round and tree chain rules} assume \lean{[Nonempty O]}. Without it the product form is false: with $O=\emptyset$, $B_0=1$, $B_1=-1$, the round-1 hypothesis holds vacuously (no histories), yet the 2-round revelation factor is $0>-1$. The cardinality corollary would hold without it.
+  \item \emph{T4.} \lean{control\_converse\_avg} divides by $|G|$; for $G=\emptyset$ it reads $0\le0$ only because $x/0=0$ in Lean. This is not a strengthening; the paper assumes $M\ge1$.
+  \item \emph{T5b} and the Shtarkov converse assume $M\ge1$ and a nonempty alphabet, respectively; T5b quantifies over predictors on a finite type.
+  \item \emph{Wordle corollary.} Strategies are deterministic and defined on all histories; ``solved within $t+1$ guesses'' is the event that some guess at round $s\le t$ names the answer, and \lean{solvedWithin\_iff} proves it equal to the padded event of Definition~\ref{def:padding}. The terminal action set is \lean{Option (Fin M)} (the answer named by the padded guess), so T1 applies with a finite action set.
+  \item \emph{Trees.} All nodes share an ambient finite alphabet; a node whose experiment has fewer outcomes puts no mass on the others, and \lean{supportCard} counts its possible outcomes.
+\end{enumerate}
+T1 needs neither $\sum_\theta\pi(\theta)=1$ nor $\sum_oP(o\mid\theta)=1$ nor $S\le1$; T5 in multiplicative form needs nonnegativity but not strict positivity of the prior; \lean{one\_le\_revelation} needs only $\sum_oP(o\mid\theta)=1$.
+
+
+\paragraph{Definitions.} Section variables: \lean{\{Θ A O : Type*\}}, \lean{[Fintype Θ] [Fintype A] [Fintype O]}, \lean{[Nonempty Θ] [Nonempty A]}.
+\begin{Verbatim}[fontsize=\footnotesize]
+def success (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ → O → ℝ) (Q : O → A → ℝ) : ℝ :=
+  ∑ θ, π θ * ∑ o, P θ o * ∑ a, Q o a * S θ a
+def blindValue [Nonempty A] (π : Θ → ℝ) (S : Θ → A → ℝ) : ℝ :=
+  univ.sup' univ_nonempty (fun a => ∑ θ, π θ * S θ a)
+def colMax [Nonempty Θ] (P : Θ → O → ℝ) (o : O) : ℝ :=
+  univ.sup' univ_nonempty (fun θ => P θ o)
+def revelation [Nonempty Θ] (P : Θ → O → ℝ) : ℝ := ∑ o, colMax P o
+def bayesValue (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ → O → ℝ) : ℝ :=
+  ∑ o, univ.sup' univ_nonempty (fun a => ∑ θ, π θ * P θ o * S θ a)
+def adaptive2 (P₁ : Θ → O₁ → ℝ) (P₂ : Θ → O₁ → O₂ → ℝ) : Θ → O₁ × O₂ → ℝ :=
+  fun θ p => P₁ θ p.1 * P₂ θ p.1 p.2
+def rowMax (W : A → Y → ℝ) (y : Y) : ℝ := univ.sup' univ_nonempty (fun a => W a y)
+def mixture (π : Θ → ℝ) (P : Θ → X → ℝ) (x : X) : ℝ := ∑ θ, π θ * P θ x
+\end{Verbatim}
+
+\paragraph{T1 and attainable control.}
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem experience_theorem (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ → O → ℝ) (Q : O → A → ℝ)
+    (hπ : ∀ θ, 0 ≤ π θ) (hS : ∀ θ a, 0 ≤ S θ a) (hP : ∀ θ o, 0 ≤ P θ o)
+    (hQ : ∀ o a, 0 ≤ Q o a) (hQ1 : ∀ o, ∑ a, Q o a = 1) :
+    success π S P Q ≤ revelation P * blindValue π S
+
+theorem success_le_bayesValue (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ → O → ℝ) (Q : O → A → ℝ)
+    (hQ : ∀ o a, 0 ≤ Q o a) (hQ1 : ∀ o, ∑ a, Q o a = 1) :
+    success π S P Q ≤ bayesValue π S P
+theorem bayesValue_le_revelation_mul [DecidableEq A] (π : Θ → ℝ) (S : Θ → A → ℝ)
+    (P : Θ → O → ℝ) (hπ : ∀ θ, 0 ≤ π θ) (hS : ∀ θ a, 0 ≤ S θ a) (hP : ∀ θ o, 0 ≤ P θ o) :
+    bayesValue π S P ≤ revelation P * blindValue π S
+theorem ml_attains (P : Θ → O → ℝ) (hP : ∀ θ o, 0 ≤ P θ o) :
+    bayesValue (unifPrior Θ) (idGain Θ) P = revelation P * blindValue (unifPrior Θ) (idGain Θ)
+\end{Verbatim}
+
+\paragraph{T2, T3.} \lean{tightness} states, for the prior \lean{tPrior k θ = 1/2\^{}k} and the identity gain, channel and policy on \lean{Fin (2\^{}k)}, that success $=1$, blind value $=2^{-k}$, revelation factor $=2^k$, and success $=$ revelation factor $\times$ blind value. The $n$-round kernel \lean{adaptiveKernel step n θ h} multiplies the round-$t$ probabilities \lean{step t θ (history) o} along the history \lean{h : Fin n → O}.
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem chain_rule [Nonempty O₁] (P₁ : Θ → O₁ → ℝ) (P₂ : Θ → O₁ → O₂ → ℝ)
+    (h₁ : ∀ θ o₁, 0 ≤ P₁ θ o₁) (h₂ : ∀ θ o₁ o₂, 0 ≤ P₂ θ o₁ o₂) :
+    revelation (adaptive2 P₁ P₂) ≤
+      revelation P₁ * univ.sup' univ_nonempty (fun o₁ => revelation (fun θ o₂ => P₂ θ o₁ o₂))
+
+theorem chain_rule_rounds [Nonempty O] (step : (t : ℕ) → Θ → (Fin t → O) → O → ℝ)
+    (hs : ∀ t θ h o, 0 ≤ step t θ h o) (B : ℕ → ℝ)
+    (hB : ∀ t (h : Fin t → O), revelation (fun θ o => step t θ h o) ≤ B t) :
+    ∀ n, revelation (adaptiveKernel step n) ≤ ∏ t ∈ range n, B t
+\end{Verbatim}
+
+\paragraph{Decision trees (Theorem~\ref{thm:tree}) and sequences of actions (Theorem~\ref{thm:sequential}).}
+\begin{Verbatim}[fontsize=\footnotesize]
+inductive DTree (Θ : Type u) (O : Type v) : Type (max u v)
+  | leaf : DTree Θ O
+  | node : (Θ → O → ℝ) → (O → DTree Θ O) → DTree Θ O
+def Leaves : DTree Θ O → Type v
+  | leaf => PUnit
+  | node _ next => Σ o : O, Leaves (next o)
+def pathProb : (T : DTree Θ O) → Θ → Leaves T → ℝ
+  | leaf, _, _ => 1
+  | node P next, θ, l => P θ l.1 * pathProb (next l.1) θ l.2
+noncomputable def pathBound [Fintype O] [Nonempty O] (c : (Θ → O → ℝ) → ℝ) : DTree Θ O → ℝ
+  | leaf => 1
+  | node P next => c P * univ.sup' univ_nonempty (fun o => pathBound c (next o))
+
+theorem revelation_tree_le [Nonempty O] (c : (Θ → O → ℝ) → ℝ) :
+    ∀ T : DTree Θ O, AllNodes (fun P => (∀ θ o, 0 ≤ P θ o) ∧ revelation P ≤ c P) T →
+      revelation (pathProb T) ≤ pathBound c T
+theorem revelation_tree_le_pow [Nonempty O] (T : DTree Θ O) (m : ℝ) (hm : 1 ≤ m) (K : ℕ)
+    (hK : depth T ≤ K) (hT : AllNodes (fun P => (∀ θ o, 0 ≤ P θ o) ∧ revelation P ≤ m) T) :
+    revelation (pathProb T) ≤ m ^ K
+theorem sequential_experience_theorem {A : Type*} [Fintype A] [DecidableEq A] [Nonempty A]
+    {n : ℕ} (π : Θ → ℝ) (S : Θ → (Fin n → A) → ℝ) (T : DTree Θ O)
+    (act : Leaves T → (Fin n → A))
+    (hnn : AllNodes (fun P => ∀ θ o, 0 ≤ P θ o) T)
+    (hπ : ∀ θ, 0 ≤ π θ) (hS : ∀ θ a, 0 ≤ S θ a) :
+    ∑ θ, π θ * ∑ l, pathProb T θ l * S θ (act l) ≤ revelation (pathProb T) * blindValue π S
+\end{Verbatim}
+\lean{revelation\_tree\_le\_paths} is \lean{revelation\_tree\_le} with \lean{c = supportCard}, the number of outcomes a node's experiment can produce.
+
+\paragraph{Randomized agents, certificate, input--output, Shtarkov.}
+\begin{Verbatim}[fontsize=\footnotesize]
+def coinMix (ν : Rr → ℝ) (P : (r : Rr) → Θ → Ω r → ℝ) : Θ → (Σ r, Ω r) → ℝ :=
+  fun θ x => ν x.1 * P x.1 θ x.2
+theorem revelation_coinMix_le [Nonempty Rr] (ν : Rr → ℝ) (P : (r : Rr) → Θ → Ω r → ℝ)
+    (hν : ∀ r, 0 ≤ ν r) (hν1 : ∑ r, ν r = 1) :
+    revelation (coinMix ν P) ≤ univ.sup' univ_nonempty (fun r => revelation (P r))
+
+theorem certificate (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ → O → ℝ) (P' : Θ → O → O' → ℝ)
+    (Q : O × O' → A → ℝ) (hπ : ∀ θ, 0 ≤ π θ) (hS : ∀ θ a, 0 ≤ S θ a) (hP : ∀ θ o, 0 ≤ P θ o)
+    (hP' : ∀ θ o o', 0 ≤ P' θ o o') (hQ : ∀ x a, 0 ≤ Q x a) (hQ1 : ∀ x, ∑ a, Q x a = 1) (B : ℝ)
+    (h : revelation P * B * blindValue π S < success π S (adaptive2 P P') Q) :
+    ∃ o, B < revelation (fun θ o' => P' θ o o')
+
+def avgWorld (π : Θ → ℝ) (W : Θ → A → Y → ℝ) : A → Y → ℝ := fun a y => ∑ θ, π θ * W θ a y
+theorem input_output (π : Θ → ℝ) (P : Θ → O → ℝ) (W : Θ → A → Y → ℝ) (Q : O → Y → A → ℝ)
+    (G : Finset Y) (hπ : ∀ θ, 0 ≤ π θ) (hP : ∀ θ o, 0 ≤ P θ o) (hW : ∀ θ a y, 0 ≤ W θ a y)
+    (hQ : ∀ o y a, 0 ≤ Q o y a) (hQ1 : ∀ o y, ∑ a, Q o y a = 1) :
+    ∑ g ∈ G, ∑ θ, π θ * ∑ o, P θ o * ∑ a, Q o g a * W θ a g ≤
+      revelation P * ∑ y, rowMax (avgWorld π W) y
+
+theorem shtarkov_lower [Nonempty O] (P : Θ → O → ℝ) (hP : ∀ θ o, 0 ≤ P θ o) (q : O → ℝ)
+    (hq1 : ∑ o, q o ≤ 1) : ∃ o, revelation P * q o ≤ colMax P o
+\end{Verbatim}
+\lean{nml\_regret} states \lean{colMax P o = revelation P * nml P o} for every \lean{o}, where \lean{nml P o = colMax P o / revelation P}, and \lean{nml\_sum} that \lean{nml P} sums to 1 when $\Lambda(P)>0$.
+
+\paragraph{T4, T5, T5b.} \lean{control\_converse} states $\sum_{g\in G}\sum_aQ(a\mid g)W(g\mid a)\le\sum_y\max_aW(y\mid a)$ for nonnegative $W$ and any stochastic decoder $Q$; \lean{mixture\_dominance} states $\pi(\theta)P_\theta(x)\le\xi(x)$, and \lean{mixture\_regret\_bits} its logarithmic form in bits; \lean{learning\_converse} states that for any subprobability $q$ on a finite type and any $M\ge1$ distinct points $x_1,\dots,x_M$, some $x_i$ has $q(x_i)\le1/M$.
+
+\paragraph{Wordle ceiling.} \lean{solvedWithin fb guess w t θ} holds if some guess at a round $s\le t$, played after the history of rounds $<s$, names the answer $w(\theta)$.
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem wordle_ceiling {M : ℕ} [NeZero M] (w : Fin M → Word 5) (hw : Function.Injective w)
+    (guess : (t : ℕ) → (Fin t → (Fin 5 → Color)) → Word 5) (t : ℕ) :
+    (1 / (M : ℝ)) * (univ.filter fun θ =>
+        solvedWithin (fun g θ => feedback g (w θ)) guess w t θ).card ≤ (243 : ℝ) ^ t / M
+theorem wordle_ceiling_two {M : ℕ} [NeZero M] (w : Fin M → Word 5) (hw : Function.Injective w)
+    (guess : (t : ℕ) → (Fin t → (Fin 5 → Color)) → Word 5) :
+    (1 / (M : ℝ)) * (univ.filter fun θ =>
+        solvedWithin (fun g θ => feedback g (w θ)) guess w 1 θ).card ≤
+      (univ.image fun θ => feedback (guess 0 Fin.elim0) (w θ)).card / M
+\end{Verbatim}
+
+\paragraph{Wordle kernel.}
+\begin{Verbatim}[fontsize=\footnotesize]
+def rank (g a : Word n) (i : Fin n) : ℕ := #(univ.filter fun j => j < i ∧ g j = g i ∧ g j ≠ a j)
+def avail (g a : Word n) (c : Char) : ℕ := #(univ.filter fun j => a j = c ∧ g j ≠ a j)
+def feedback (g a : Word n) : Fin n → Color := fun i =>
+  if g i = a i then .green
+  else if rank g a i < avail g a (g i) then .yellow else .gray
+theorem twoPass_eq_feedback (g a : Word n) : twoPass g a = feedback g a
+\end{Verbatim}
+Here \lean{twoPass} folds \lean{pass2Step} over the positions $0,\dots,n-1$, starting from the counts computed by the fold \lean{pass1}, with \lean{Function.update} as the mutable map. \lean{nongray\_count} states $\#\{i:\text{feedback}_i\ne\text{gray},\ g_i=c\}=\min(\#_c(g),\#_c(a))$.

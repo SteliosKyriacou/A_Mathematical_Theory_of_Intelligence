@@ -1,0 +1,30 @@
+% Contributions (CRediT-style).
+% main.tex: three Claude agent roles listed as authors at the human author's direction.
+% main_submission.tex: venue-policy variant, sole human author; the same table is an AI contribution statement.
+\ifsubmission
+\section*{AI Contribution Statement}
+\addcontentsline{toc}{section}{AI Contribution Statement}
+This work was produced with substantial contributions from Claude, a large language model developed by Anthropic (model identifier \texttt{claude-opus-5-5}), acting as several cooperating agents. AI tools cannot be authors, because they cannot take responsibility for the work; this is the position of arXiv's policy on generative AI tools \citep{arxiv2023aipolicy} and of the Committee on Publication Ethics \citep{cope2023authorship}. We found no explicit AI-authorship clause in JMLR's information for authors; its sister journal TMLR states that authors are fully responsible for content produced with LLM assistance \citep{tmlr2026llmpolicy}. Table~\ref{tab:contrib} sets out the division of labour so that readers can weigh each part of the work accordingly.
+\else
+\section*{Author Contributions}
+\addcontentsline{toc}{section}{Author Contributions}
+Authors 2--4 are agents of Claude, a large language model developed by Anthropic (model identifier \texttt{claude-opus-5-5}). Table~\ref{tab:contrib} gives each author's contributions in CRediT terms.
+\fi
+\emph{Responsibility and verification.} The human author takes full responsibility for all content of this paper. He conceived and directed the project, made the editorial decisions and reviewed the agents' outputs. The correctness of the formalized results does not rest on any agent or on his reading: it rests on the Lean kernel (Section~\ref{sec:formal}). Every number in the paper is traced in \file{papers/p1\_theory/NUMBERS.md} to its source, so that each can be checked independently. The manuscript was also read by independent AI reviewer instances before submission; this is disclosed for transparency and is not peer review.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}@{}}
+\toprule
+contributor & CRediT roles & contribution\\
+\midrule
+Stylianos Kyriacou (Saisho.ai) & Conceptualization (lead), Supervision, Project administration, Writing -- review \& editing & Posed the research question and the framing (a Shannon-style mathematical theory of intelligence) and requested the full program; directed and supervised the work, including the split into three papers; made the editorial decisions; final responsibility.\\
+Claude, orchestrating agent & Conceptualization, Methodology, Formal analysis, Writing -- review \& editing & Formal framework (with the human author), definitions and theorem statements, attainable control and the acquisition--conversion decomposition, the reformulated open problem, integration of the agents' work.\\
+Claude, formal-proof agents (Lean) & Formal analysis, Software, Validation & Lean~4/Mathlib formalization of the theorems and of the Wordle feedback kernel, axiom audit and differential test (Section~\ref{sec:formal}, Appendix~\ref{app:lean}). Correctness rests on the Lean kernel, not on the agents.\\
+Claude, manuscript agents & Writing -- original draft, Writing -- review \& editing, Visualization, Validation & Drafting and revision, the paper proofs of the appendix, bibliography verification, provenance of every number (\file{NUMBERS.md}), and the split of the combined manuscript into this paper.\\
+\bottomrule
+\end{tabular}
+\caption{Contributions to this paper. Contributions to the empirical studies (data curation, experiments, engineering task families) are credited in the companion papers. The revision after the first round of review of the combined manuscript was carried out by further Claude agents in the same roles, under the human author's direction.}
+\label{tab:contrib}
+\end{table}

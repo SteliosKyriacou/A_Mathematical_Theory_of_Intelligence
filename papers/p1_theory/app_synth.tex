@@ -1,0 +1,23 @@
+\section{Synthetic Checks}
+\label{app:synth}
+
+We drew 100,000 random agent--world systems with $|\Theta|,|A|,|O|\in\{1,\dots,12\}$. Priors and channel rows were Dirichlet with concentration $10^{U(-1,1)}$, 20\% of channels were deterministic, and gains were uniform, Bernoulli, or identification. For each system we evaluated every theorem with both a random policy and the Bayes-optimal policy (Table~\ref{tab:synth}). No violation larger than $10^{-12}$ occurred; the largest ratios exceed 1 by floating-point roundoff ($\le7\times10^{-16}$). For the tight family of Theorem~\ref{thm:tight} with $k=0,\dots,10$, equality $s=\Lambda s_0$ held exactly. The checks also show how far from equality typical systems are: among the 83,564 systems with $R>0$, the Bayes-optimal policy, which attains $\Gamma^*$, has ceiling ratio $\Gamma^*/R$ (the channel relevance $\kappa$) with maximum $0.9985$ and median $0.041$, and in 34\% of them $\kappa=0$ exactly, because the channel reveals only information that is useless for the goal.
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+check (100,000 random systems) & max ratio (must be $\le1$) & violations ($>1+10^{-12}$)\\
+\midrule
+T1: $s\le\Lambda s_0$, random / Bayes-optimal policy & $1+2\times10^{-16}$ / $1+4\times10^{-16}$ & 0 / 0\\
+T1b: $\Lambda\le|O|$ & $1$ & 0\\
+T3: $\Lambda(P)\le\Lambda(P_1)\max_{o_1}\Lambda(P_2(\cdot\mid\cdot,o_1))$ & $1+4\times10^{-16}$ & 0\\
+T4: control converse, random / optimal policy & $1+4\times10^{-16}$ / $1+7\times10^{-16}$ & 0 / 0\\
+T5: $\pi(\theta)P_\theta(x)\le\xi(x)$; T5b: $\min_\theta q(x_\theta)\le1/M$ & $1$; $1$ & 0; 0\\
+\bottomrule
+\end{tabular}
+\caption{Numerical checks of the theorems (\file{exp/out/synth\_checks.json}). They complement the Lean proofs; they do not replace them.}
+\label{tab:synth}
+\end{table}
+

@@ -1,0 +1,61 @@
+\section{Introduction}
+\label{sec:intro}
+
+\begin{quote}
+\emph{The fundamental problem of communication is that of reproducing at one point either exactly or approximately a message selected at another point.} \hfill \citet{shannon1948}
+\end{quote}
+
+Shannon's theory of communication began by setting meaning aside: what matters is that the actual message is one \emph{selected from a set} of possible messages \citep{shannon1948}. This paper makes the analogous move for one part of intelligence. As a \emph{working definition}, not a claim about what intelligence is, we take an agent's problem to be that of producing, exactly or approximately, a future it has selected, through a world it does not fully know. A goal is any gain function $S:\Theta\times A\to[0,1]$, the probability that action $a$ achieves the goal in world $\theta$; the world is an unknown $\theta$ drawn from a reference prior $\pi$; the agent learns about it through an \emph{experience channel} $P(o\mid\theta)$ and acts through a policy $Q(a\mid o)$ (Figure~\ref{fig:diagram}). \emph{Control} is the logarithmic gain in success probability over the best blind action, and \emph{revealable information} is a worst-case measure of what experience can reveal:
+\[
+  \Gamma = \log_2\frac{s}{s_0},\quad s_0=\max_a\textstyle\sum_\theta\pi(\theta)S(\theta,a);\qquad
+  R(P) = \log_2\Lambda(P),\quad \Lambda(P)=\textstyle\sum_o\max_\theta P(o\mid\theta).
+\]
+$\Lambda$ is the multiplicative Bayes capacity of quantitative information flow (QIF), where $R$ is the maximal leakage, and the Shtarkov sum of universal coding (Section~\ref{sec:related}). The \emph{experience theorem} (Theorem~\ref{thm:experience}), the ``miracle theorem'' of \citet{alvim2012gain}, states that $\Gamma\le R(P)\le\log_2\min\{|O|,|\Theta|\}$ for every prior, goal and policy: \emph{no control without information}. Our aim is to make it, and the results around it, a tool for evaluating agents: a ceiling that holds for every agent, can be computed exactly in some tasks, and, when broken, certifies that the agent had information from outside the modelled channel.
+
+\paragraph{Scope.} The theory is deliberately narrow, and the title should be read with this scope. It concerns a \emph{single decision problem}: one goal and one reference prior over a finite (or, with sums replaced by suprema, standard Borel) set of worlds, a static world, and a terminal action after finitely many rounds of possibly adaptive experience. It prices \emph{information, not computation}: policies are arbitrary functions of the observations, and the pricing of computation is an open problem (Section~\ref{sec:computation}). Its measure of information is \emph{worst case} (R\'enyi order $\infty$). All accounting is \emph{relative to the analyst's reference prior}: knowledge of $\pi$ is free, and changing $\pi$ changes $s_0$, $\Gamma$ and every certificate. Generalization across tasks, learning dynamics and the choice of goals are outside the theory, and we identify no single number with intelligence: $\Gamma$, $\Gamma^*$, $R$ and their ratios are reported together as a profile of one agent on one task.
+
+\paragraph{How far the Shannon analogy goes.} Shannon's capacity is operational, with a coding theorem and a converse. The experience theorem is only a one-shot converse \citep{polyanskiy2010channel}; its tightness (Theorem~\ref{thm:tight}, Proposition~\ref{prop:tight-any}) holds for the most favourable goal, not for the agent's goal, for which it can be loose by orders of magnitude; there are no rates and no separation theorem; and $R$ can exceed the mutual information by a large factor (Section~\ref{sec:shannonbits}). The analogy guides the form of the results and is not a claim to a comparable theory, a stretch Shannon himself warned against \citep{shannon1956bandwagon}. In its direction we offer goal-relative \emph{attainable control} $\Gamma^*\le R$, which separates agent efficiency from the channel's relevance to the goal (Definition~\ref{def:attainable}, Theorem~\ref{thm:attainable}), and a joint input--output limit (Theorem~\ref{thm:io}).
+
+\paragraph{What is and is not new.}
+The mathematics of the central results is known, and each result is attributed in its statement. The experience theorem is the multiplicative $g$-leakage capacity bound \citep[Theorem~5.1]{alvim2012gain}; see also \citet{alvim2014additive,alvim2020qif}; for identification it is the min-entropy leakage capacity \citep{smith2009foundations,braun2009oneTry}, and $R$ is the maximal leakage of \citet{issa2016operational,issa2020operational}. Because $\Lambda$ is the Shtarkov sum, $R$ is also the minimax pointwise log-loss regret of $\{P(\cdot\mid\theta)\}$ \citep{shtarkov1987universal,grunwald2007mdl}: the value of information (the experience theorem) and the cost of not knowing the world (the learning theorem and its converse) are one quantity, an exact and known identity (Theorem~\ref{thm:shtarkov}). $I\le R$ (Proposition~\ref{prop:mi}) follows from the monotonicity of Sibson's information in its order \citep{verdu2015alpha,issa2020operational}; the action theorem is a one-shot converse \citep{polyanskiy2010channel} with the order-$\infty$ capacity \citep{sibson1969,arimoto1977,csiszar1995}; the adaptive chain rule is the adaptive composition of maximal leakage \citep{issa2020operational,esposito2019adaptive}, familiar also from max-information \citep{dwork2015generalization,rogers2016maxinfo}; the learning theorem is Bayes-mixture dominance \citep{solomonoff1978,cesabianchi2006prediction}; and the Wordle ceiling (Corollary~\ref{cor:wordle}) is the decision-tree counting bound familiar from Mastermind \citep{knuth1976mastermind,neuwirth1982mastermind,chvatal1983mastermind}, of which only the exact guess-2 value is new. \emph{Terminology.} Theorem headers give the standard names; we keep three glosses because here the ``secret'' is the world and revealing it is the point: \emph{experience theorem} (miracle theorem), \emph{revelation factor} $\Lambda$ (multiplicative Bayes capacity, Shtarkov sum) and \emph{revealable information} $R$ (maximal leakage).
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item \textbf{A model and a measurement vocabulary} (Section~\ref{sec:model}): revealable information $R$ and the revelation factor $\Lambda=2^R$ of an experience channel, control $\Gamma$ against a computationally unbounded blind baseline, and goal-relative \emph{attainable control} $\Gamma^*$, which factors the ceiling ratio $\Gamma/R$ into agent efficiency $\varepsilon=\Gamma/\Gamma^*$ and channel relevance $\kappa=\Gamma^*/R$, with an acquisition--conversion decomposition for agents that choose their own experiments.
+  \item \textbf{New results around the known bound} (Section~\ref{sec:theorems}): a variable-length, variable-alphabet chain rule for adaptive strategies (Theorem~\ref{thm:tree}); private randomness (Lemma~\ref{lem:random}); a version for whole action sequences against an open-loop baseline (Theorem~\ref{thm:sequential}); general measurable world spaces (Proposition~\ref{prop:general-theta}); attainable control (Theorem~\ref{thm:attainable}); a joint input--output limit (Theorem~\ref{thm:io}); and a certificate lemma for outside information with a Fano-type average-case counterpart (Lemma~\ref{lem:certificate}, Proposition~\ref{prop:fano}).
+  \item \textbf{Machine-checked proofs} (Section~\ref{sec:formal}, Appendix~\ref{app:lean}): every theorem and lemma of Section~\ref{sec:theorems} (for finite sets; the Wordle corollary and the certificate lemma in their deterministic forms) is proved in Lean~4 with Mathlib, together with a verified Wordle feedback kernel, while three propositions ($I\le R$, the Fano-type bound and general world spaces) have paper proofs; Section~\ref{sec:formal} lists exactly what is and is not checked.
+  \item \textbf{Exactly solvable instances} (Section~\ref{sec:examples}): in Wordle the ceilings are computable exactly (no agent solves within two guesses more than $150/2315$ of the time), and short examples show how the reference prior, worst-case versus Shannon bits and the certificate behave.
+  \item \textbf{A well-posed open problem} (Section~\ref{sec:computation}): a goal-relative, resource-bounded version of attainable control and the \emph{price of computation} $\Delta_T$, with a proof that the goal-uniform version is trivial and two examples bracketing its size.
+\end{enumerate}
+Empirical work is reported separately. A companion benchmark paper \citep{companionP2} applies the ceilings to hidden-world engineering design tasks for AI agents, and a second companion paper \citep{companionP3} compares humans and AI agents in Wordle and Battleship in bits of control; Section~\ref{sec:companions} summarizes them in one paragraph.
+Section~\ref{sec:related} reviews related work, Sections~\ref{sec:model}--\ref{sec:theorems} give the theory, Section~\ref{sec:examples} the worked examples, Section~\ref{sec:formal} the formalization, Section~\ref{sec:computation} the open problem and Section~\ref{sec:discussion} the discussion. Proofs are in Appendix~\ref{app:proofs}.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, thick, rounded corners=2pt, minimum height=12mm, minimum width=18mm, align=center, font=\small},
+  chan/.style={draw, thick, minimum height=10mm, minimum width=18mm, align=center, font=\small, fill=gray!10},
+  arr/.style={-{Latex[length=2.5mm]}, thick},
+  lab/.style={font=\footnotesize, midway, above}
+]
+\node[box] (world) {WORLD\\ $\theta\sim\pi$};
+\node[chan, right=7mm of world] (exp) {EXPERIENCE\\ CHANNEL\\ $P(o\mid\theta)$};
+\node[box, right=7mm of exp] (agent) {AGENT\\ policy\\ $Q(a\mid o)$};
+\node[chan, right=7mm of agent] (wch) {WORLD AS\\ CHANNEL\\ $W_\theta(y\mid a)$};
+\node[box, right=7mm of wch] (out) {OUTCOME\\ (the future)\\ $y$};
+\node[box, above=9mm of agent, minimum height=8mm] (goal) {GOAL $g$};
+\node[box, above=9mm of out, minimum height=8mm, fill=gray!5, font=\footnotesize] (eval) {EVALUATOR\\ success iff $y\in g$};
+\node[draw, dashed, thick, above=9mm of exp, minimum width=20mm, minimum height=8mm, font=\footnotesize, align=center] (nature) {innate design,\\ data, instruction};
+\draw[arr] (world) -- node[lab]{$\theta$} (exp);
+\draw[arr] (exp) -- node[lab]{$o$} (agent);
+\draw[arr] (agent) -- node[lab]{$a$} (wch);
+\draw[arr] (wch) -- node[lab]{$y$} (out);
+\draw[arr, dotted] (goal) -- node[left, font=\footnotesize]{known} (agent);
+\draw[arr] (out) -- (eval);
+\draw[arr, dashed, gray] (goal) -- (eval);
+\draw[arr, dashed] (world.south) |- ++(0,-16mm) -| (wch.south);
+\draw[thick, dotted] (nature) -- (exp);
+\end{tikzpicture}
+\caption{The agent--world system. The world $\theta$, unknown to the agent and drawn from a reference prior $\pi$, reaches the agent only through an experience channel $P$ (sensing, training data, instruction or innate design). The agent knows its goal $g$ and chooses an action $a$ from its observation $o$; the same world maps the action to an outcome $y$ through $W_\theta$, and an evaluator, not the agent, scores the outcome. The gain function $S(\theta,a)=\Pr[y\in g\mid\theta,a]$ folds the goal, the evaluator and the world-as-channel into one number. The layout follows Shannon's (1948) Figure~1, but the correspondence is structural only (see the text). The action theorem (Theorem~\ref{thm:action}) is stated for singleton goals $g=\{y\}$.}
+\label{fig:diagram}
+\end{figure}

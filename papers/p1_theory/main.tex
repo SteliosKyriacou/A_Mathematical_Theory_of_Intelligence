@@ -1,0 +1,115 @@
+\documentclass[twoside,11pt]{article}
+
+% JMLR style (jmlr2e.sty from https://github.com/JmlrOrg/jmlr-style-file, linked from jmlr.org/format).
+% 'preprint' removes the volume/issue header.
+\usepackage[preprint]{jmlr2e}
+
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.geometric}
+\usepackage{fancyvrb}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{lastpage}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage[htt]{hyphenat}
+\setlength{\emergencystretch}{2.5em}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 4pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+
+% Monospace font with the Unicode glyphs used in Lean source (Θ, π, ∑, ℝ, ≤, ∀, ∃, ₁, ...)
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.80, ItalicFont=DejaVuSansMono.ttf, ItalicFeatures={FakeSlant=0.2}, BoldFont=DejaVuSansMono-Bold.ttf]
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Th}{\Theta}
+\newcommand{\Lk}{\Lambda}
+\newcommand{\bits}{\ \text{bits}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\ind}[1]{[\![#1]\!]}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newtheorem{openproblem}{Open Problem}
+
+% ---- Build variants -------------------------------------------------------
+% main.tex            -> main.pdf            : author list chosen by the human author (human + three Claude agent roles)
+% main_submission.tex -> main_submission.pdf : venue-policy version for submission: sole human author + AI
+%                                              contribution statement (defines \submissionbuild before \input{main})
+\newif\ifsubmission
+\submissionfalse
+\ifdefined\submissionbuild \submissiontrue \fi
+
+\ifsubmission
+\ShortHeadings{A Mathematical Theory of Intelligence}{Kyriacou}
+\else
+\ShortHeadings{A Mathematical Theory of Intelligence}{Kyriacou and Claude}
+\fi
+\firstpageno{1}
+
+\newcommand{\aimark}{\textsuperscript{$\ast$}}
+
+\begin{document}
+
+\title{A Mathematical Theory of Intelligence}
+
+\ifsubmission
+\author{\name Stylianos Kyriacou \\
+       \addr Saisho.ai, Palo Alto, CA, USA}
+\else
+\author{\name Stylianos Kyriacou \\
+       \addr Saisho.ai, Palo Alto, CA, USA
+       \AND
+       \begin{tabular}{@{}l@{\hspace{1.6em}}l@{\hspace{1.6em}}l@{}}
+       \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark\\
+       \addr orchestrating agent & \addr formal-proof agents (Lean) & \addr manuscript agents
+       \end{tabular}}
+\fi
+
+\editor{}
+
+\maketitle
+
+\ifsubmission\else
+\begingroup\renewcommand{\thefootnote}{$\ast$}%
+\footnotetext{AI system (Claude, Anthropic). Listed as an author at the direction of the human author to reflect its contribution; the human author takes responsibility for the work. Contributions are itemized in Table~\ref{tab:contrib}.}%
+\endgroup
+\fi
+
+\begin{abstract}%
+We study one question: how much can an agent's experience of an unknown world raise its probability of achieving a goal? A goal is an arbitrary gain function $S:\Theta\times A\to[0,1]$; control is $\Gamma=\log_2(s/s_0)$, the log-ratio of the agent's success to the best blind success under a reference prior; and the revealable information of the experience channel is $R=\log_2\sum_o\max_\theta P(o\mid\theta)$, known as maximal leakage in quantitative information flow and as the logarithm of the Shtarkov sum in universal coding. The known bound $\Gamma\le R$, for every prior, goal and policy, says that there is no control without information. Our scope is narrow: single decision problems over finite or standard Borel world spaces, with information, not computation, priced. We collect, extend and formally verify (in Lean~4) the results needed to use this bound as a certified ceiling for evaluating agents: a variable-length adaptive chain rule, randomized agents, sequences of actions against an open-loop baseline, general world spaces, goal-relative attainable control $\Gamma^*$ that separates agent efficiency from channel relevance, a joint input--output limit, the Shtarkov identity linking the value of information to the regret of learning, and a certificate of outside information with a Fano-type Shannon counterpart. We state exactly which results are machine-checked. In Wordle every quantity is exactly computable: no agent can solve within two guesses more than $150/2315$ of the time. Because policies are unrestricted, the theory does not price computation; we formulate a well-posed, goal-relative version of this pricing problem, show by two cryptographic examples that its answer can range from one bit to a constant fraction of $R$, and leave it open. Empirical studies of humans, AI agents and engineering design tasks are reported in companion papers.
+\end{abstract}
+
+\begin{keywords}
+  quantitative information flow, maximal leakage, value of information, Shtarkov sum, control, agent evaluation, formal verification, Lean
+\end{keywords}
+
+\input{sec_intro}
+\input{sec_related}
+\input{sec_model}
+\input{sec_theorems}
+\input{sec_examples}
+\input{sec_formal}
+\input{sec_computation}
+\input{sec_discussion}
+
+\input{sec_ethics}
+\input{sec_contrib}
+
+\acks{We thank the independent AI reviewer instances (Claude, Anthropic) whose four referee reports on the combined manuscript from which this paper was split shaped the theory, in particular the goal-relative formulation of attainable control and of the open problem; their reading is disclosed for transparency and is not peer review. No external funding was received. \emph{Competing interests:} the human author is affiliated with Saisho.ai, which develops AI models for drug-development decision support; no Saisho.ai product is discussed in this paper, and the author declares no other competing interests.}
+
+\input{sec_repro}
+
+\appendix
+\input{app_proofs}
+\input{app_lean}
+\input{app_synth}
+
+\vskip 0.2in
+{\small\bibliography{refs}}
+
+\end{document}
