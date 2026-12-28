@@ -1,0 +1,104 @@
+% ---------------------------------------------------------------------------
+% DRAFT section for P1: "What singles out revealable information: the alpha-family"
+% Source of truth: theory/alpha_family.md (full proofs, numerics, prior art).
+% Uses P1 macros (\ind, \Lk, \lean, \citep/\citet). New bib keys are listed in
+% theory/HANDOFF_alpha.md; keys already in refs.bib: sibson1969, csiszar1995,
+% verdu2015alpha, issa2020operational, liao2019tunable, kurri2024operational,
+% alvim2012gain, alvim2014additive, alvim2016axioms, alvim2020qif, braun2009oneTry,
+% shannon1948.
+% ---------------------------------------------------------------------------
+\section{What singles out revealable information}
+\label{sec:alpha}
+
+Revealable information is one member of a classical family. For $\alpha\in(0,1)\cup(1,\infty)$ let
+$D_\alpha(p\|q)=\frac{1}{\alpha-1}\log\sum_y p(y)^\alpha q(y)^{1-\alpha}$ be the R\'enyi divergence, with $D_1$ the Kullback--Leibler divergence and $D_\infty(p\|q)=\log\max_y p(y)/q(y)$. Sibson's $\alpha$-mutual information and the $\alpha$-capacity of an experiment $P$ are \citep{sibson1969,verdu2015alpha}
+\begin{equation}\label{eq:sibson}
+I_\alpha(\pi,P)=\min_{Q}D_\alpha(\pi\otimes P\,\|\,\pi\times Q)=\tfrac{\alpha}{\alpha-1}\log\sum_y\Big(\sum_\theta\pi(\theta)P(y\mid\theta)^\alpha\Big)^{1/\alpha},
+\qquad C_\alpha(P)=\max_\pi I_\alpha(\pi,P).
+\end{equation}
+For finite alphabets, $C_\alpha(P)=\min_Q\max_\theta D_\alpha(P_\theta\|Q)$ is the R\'enyi radius \citep[Prop.~1]{csiszar1995}. $C_1$ is Shannon capacity and $C_\infty=\log\Lk=R$. The map $\alpha\mapsto C_\alpha$ is nondecreasing, and for finite experiments it is continuous on $(0,\infty]$ \citep[Lemma~15]{nakiboglu2019renyi}, so
+\begin{equation}\label{eq:alpha-order}
+C_1(P)\le C_\alpha(P)\le C_\beta(P)\le C_\infty(P)=R(P)\qquad(1\le\alpha\le\beta\le\infty).
+\end{equation}
+
+\subsection{The natural axioms do not single out $R$}
+
+Consider four properties of a functional $F$ of finite experiments.
+(A0) It is invariant under relabelling, and under adding or removing a world whose row duplicates another.
+(A1) It is additive over independent experiments, $F(P\otimes P')=F(P)+F(P')$.
+(A2) It is monotone under garbling, $F(PK)\le F(P)$.
+(A3) It is normalised: the noiseless yes/no question has $F=1$.
+
+\begin{theorem}[Non-uniqueness]\label{thm:nonunique}
+\begin{enumerate}
+\item[(i)] Every $C_\alpha$, $\alpha\in(0,\infty]$, satisfies (A0)--(A3). So does $U(P)=\log(\text{number of distinct rows of }P)$.
+\item[(ii)] The solution set is convex. Every solution satisfies $0\le F\le U$, so $U$ is the largest solution.
+\item[(iii)] The solutions differ. For the binary erasure experiment $\mathrm{BEC}_\beta$, $0<\beta<1$, $\alpha\mapsto C_\alpha$ is strictly increasing on $[1,\infty]$ and $U=1$.
+\item[(iv)] They do not order experiments alike. $C_1(\mathrm{BSC}_{0.1})<C_1(\mathrm{BEC}_{0.6})$ but $C_\infty(\mathrm{BSC}_{0.1})>C_\infty(\mathrm{BEC}_{0.6})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(i) Additivity: the closed form \eqref{eq:sibson} factorises over product priors, which gives $\ge$. For $\le$, use the radius with the product of the optimal centres and the additivity of $D_\alpha$ over products \citep{vanerven2014renyi}. This is classical \citep[Thm.~5]{gallager1965simple}; see \citet[Lemma~22]{nakiboglu2019renyi}. Garbling monotonicity follows from data processing for $D_\alpha$ applied to the radius. Normalisation: $D_\alpha(\delta_x\|Q)=-\log Q(x)$ for every $\alpha$.
+(ii) Let $f(m)=F(\mathrm{Id}_m)$. By (A0)--(A1), $f$ is completely additive. It is nondecreasing, because $\mathrm{Id}_m$ with a duplicated row is a garbling of $\mathrm{Id}_{m+1}$. With $f(2)=1$ this forces $f=\log_2$. A channel with $m$ distinct rows is, after deduplication, a garbling of $\mathrm{Id}_m$.
+(iii) By symmetry the uniform prior is optimal, so $C_\alpha(\mathrm{BEC}_\beta)=\frac1t\log(1-\beta+\beta2^t)$ with $t=\frac{\alpha-1}\alpha$. This is a cumulant generating function divided by $t$, which is strictly increasing in $t$.
+(iv) The values are $0.531<0.600$ and $0.848>0.678$; the crossover is at $\alpha^*\approx1.354$.
+Full proofs: \file{theory/alpha\_family.md}, Theorem~A.
+\end{proof}
+
+So the statement ``$\log\Lk$ is the only quantity satisfying additivity, garbling monotonicity and normalisation'' is false. It stays false if validity as a control bound ($F\ge R$) is added, because $U$ and every mixture $\lambda R+(1-\lambda)U$ also qualify. What selects $R$ is \emph{exactness} for the most favourable goal.
+
+\subsection{Operational characterisation}
+
+Let $G(P)$ be the supremum of the attainable control $\Gamma^*(S,P,\pi)$ over all finite action sets, goals $S\in[0,1]$ and priors with $s_0>0$. Let $G_k(P)$ be the same supremum over at most $k$ actions. Put $\Lk_k(P)=\max_{|T|\le k}\sum_y\max_{\theta\in T}P(y\mid\theta)$.
+
+\begin{theorem}[What $R$ is]\label{thm:charR}
+\begin{enumerate}
+\item[(i)] \emph{(Known.)} $G(P)=C_\infty(P)=R(P)$, attained by identification under the uniform prior \citep{braun2009oneTry,alvim2012gain}. For every full-support prior $\pi$ the supremum over goals alone is still $R(P)$ \citep{alvim2014additive}. In the guessing formulation this is maximal leakage \citep{issa2020operational}.
+\item[(ii)] For every policy $Q$, $s\le s_0\,\Lk(P\circ Q)$, where $P\circ Q$ is the world-to-action channel. Consequently $G_k(P)=\log\Lk_k(P)$. In particular $G_2(P)=\log\big(1+\max_{\theta,\theta'}\mathrm{TV}(P_\theta,P_{\theta'})\big)$ and $G_k\le\log k$.
+\item[(iii)] $C_\infty$ is the least functional that bounds $\Gamma^*$ for every system, and already the least one that bounds it for identification goals. Among $\{C_\alpha\}_{\alpha\in(0,\infty]}$ only $\alpha=\infty$ is valid. For each $\alpha\in[1,\infty)$ and all $\kappa,c\ge0$ there are an experiment and a goal with $\Gamma^*>\kappa\,C_\alpha(P)+c$.
+\item[(iv)] For $\alpha>1$ and $N$ distinct rows, $C_\infty-C_\alpha\le(\log N-C_\infty)/(\alpha-1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(ii) $s=\sum_a\sum_\theta\pi(\theta)S(\theta,a)(P\circ Q)(a\mid\theta)\le s_0\sum_a\max_\theta(P\circ Q)(a\mid\theta)$. If $\theta_a$ maximises column $a$, then $\Lk(P\circ Q)\le\sum_y\max_aP(y\mid\theta_a)$. Identification on the best $k$ rows attains the bound. For two rows, $\sum_y\max(p,q)=1+\mathrm{TV}(p,q)$.
+(iii) Use the $M$-ary erasure experiment, which reveals $\theta$ with probability $\beta$ and is otherwise blank. It has $C_\alpha=\frac{\alpha}{\alpha-1}\log(1-\beta+\beta M^{(\alpha-1)/\alpha})$ and $C_\infty=\log(1+\beta(M-1))$. With $\beta=M^{-(\alpha-1)/\alpha}$ (or $\beta=1/\log M$ if $\alpha=1$), $C_\alpha$ stays bounded while $C_\infty\to\infty$.
+(iv) Evaluate $I_\alpha$ at the uniform prior.
+Lean: \lean{revelation\_isGreatest}, \lean{prior\_uniform\_attains}, \lean{success\_le\_blind\_mul\_revelation\_garble}, \lean{kAction\_bound}, \lean{kAction\_attained}, \lean{revelation\_two\_rows}.
+\end{proof}
+
+\subsection{One family, two regimes}
+
+\begin{theorem}[$\alpha$-control bound]\label{thm:alphacontrol}
+For $\alpha\in(1,\infty]$, every system with $s_0>0$ and every policy with success $s>0$,
+\begin{equation}\label{eq:alphacontrol}
+\Gamma=\log\frac{s}{s_0}\le I_\alpha(\pi,P)+\frac{1}{\alpha-1}\log\frac1s\le C_\alpha(P)+\frac{1}{\alpha-1}\log\frac1s.
+\end{equation}
+If $s=1$, then $\log(1/s_0)\le I_\alpha(\pi,P)$ for every $\alpha\in(0,\infty]$.
+\end{theorem}
+
+\begin{proof}
+Push $\pi\otimes P$ and $\pi\times Q_Y$, where $Q_Y$ is optimal in \eqref{eq:sibson}, through the success indicator $Z$ with $\Pr(Z=1\mid\theta,y)=\sum_aQ(a\mid y)S(\theta,a)$. Under $\pi\otimes P$, $\Pr(Z=1)=s$. Under $\pi\times Q_Y$, $\Pr(Z=1)=q\le s_0$, because the action is independent of $\theta$. Data processing gives $I_\alpha\ge d_\alpha(s\|q)$. Dropping the failure term gives $d_\alpha(s\|q)\ge\frac{\alpha}{\alpha-1}\log s+\log\frac1q\ge\log\frac s{s_0}-\frac1{\alpha-1}\log\frac1s$.
+\end{proof}
+
+At $\alpha=\infty$ this is Theorem~\ref{thm:experience}. The technique is the R\'enyi-divergence derivation of Arimoto's converse \citep{arimoto1973converse,polyanskiy2010arimoto,sason2018arimoto}, here extended to arbitrary $[0,1]$ goals with the blind baseline $s_0$.
+
+\begin{theorem}[Two levels]\label{thm:twolevel}
+Let $P^{\otimes n}$ be $n$ independent uses of $P$ on independent world components, with arbitrary goals and priors on $\Theta^n$.
+\begin{enumerate}
+\item[(a)] The supremum of $\Gamma^*$ is exactly $n\,C_\infty(P)$.
+\item[(b)] For every $\sigma\in(0,1)$, the supremum of $\Gamma^*$ subject to $s^*\ge\sigma$, divided by $n$, tends to $C_1(P)$, the Shannon capacity.
+\item[(c)] If $s^*\ge2^{-n\delta}$, then $\Gamma^*/n\le\min\{C_\infty,\inf_{\alpha>1}[C_\alpha+\delta/(\alpha-1)]\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(a) $\Lk(P^{\otimes n})=\Lk(P)^n$ (\lean{revelation\_tensor}) together with Theorem~\ref{thm:charR}(i).
+(b) Converse: \eqref{eq:alphacontrol} and additivity give $\Gamma^*\le nC_\alpha+\frac{1}{\alpha-1}\log\frac1\sigma$. Then let $\alpha\downarrow1$ and use continuity. Achievability: take the prior uniform on a capacity-approaching code \citep{shannon1948} and the goal of identifying the codeword. Then $s_0=1/M$ and $s^*\ge\sigma$.
+(c) Substitute $\log(1/s)\le n\delta$ in \eqref{eq:alphacontrol}.
+\end{proof}
+
+The ``honest warning'' of the review becomes structure. $R=C_\infty$ governs control when no reliability is demanded, which includes one-shot control. Shannon's $C_1$ governs the rate of control at any fixed reliability. The reliability demanded selects the order $\alpha$ between them. The codebook enters only as the support of the analyst's prior; the agent still has no encoder.
+
+\paragraph{Battleship.} A noiseless yes/no question has $C_\alpha=1$ bit for all $\alpha$. A noiseless shot with outcomes miss, hit and sunk has $C_\alpha=\log_23$, since for a deterministic experiment $I_\alpha(\pi)$ is the R\'enyi entropy of order $1/\alpha$ of the outcome. Noiseless play thus collapses the family. A \emph{fogged} shot (hit, miss or unseen, with the splash seen with probability $\beta$) separates it: $C_\alpha=\frac{\alpha}{\alpha-1}\log(1-\beta+\beta2^{(\alpha-1)/\alpha})$, which for $\beta=0.6$ runs from $C_1=0.600$ to $C_\infty=0.678$. The single question ``ship here?'' under a 50/50 prior attains $\Gamma^*=\log_2(1+\beta)>C_1$, so Shannon capacity does not bound one-shot control (\lean{bec\_shannon\_lt\_R}). A \emph{lying spotter}, who misreports with probability $0.1$, is better for one decisive shot ($R=0.848$ against $0.678$). The fog is better for a long campaign that must locate the fleet reliably ($0.600$ against $0.531$ bits per shot). With two actions (fire or hold) the control factor is at most $1+\max\mathrm{TV}$.

@@ -7,3 +7,4 @@ import MTI.Guessing
 import MTI.Budget
 import MTI.Additions
 import MTI.Battleship
+import MTI.Alpha
