@@ -39,7 +39,7 @@ target ≤25), then Ethics and AI statement, Author Contributions (CRediT table)
 | app_protocol | prompts (verbatim excerpts), batches, audit, deviations | from app_data protocol + transcripts |
 
 ## Authors (main.pdf)
-Stylianos Kyriacou (Saisho.ai); Claude orchestrating agent; Claude engineering-tasks agents; Claude experiments
+Stylianos Kyriacou (https://stylianoskyriacou.ai/); Claude orchestrating agent; Claude engineering-tasks agents; Claude experiments
 and analysis agents; Claude formal-proof agent (circuit checker); Claude manuscript agents. AI-author footnote;
 CRediT table; the 16 engineering task-playing instances are acknowledged as blind subjects (not authors); reviewer
 agents acknowledged; competing interests (Saisho.ai; evaluated model from the same company as the AI contributors,

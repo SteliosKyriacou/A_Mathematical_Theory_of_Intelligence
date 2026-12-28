@@ -88,15 +88,15 @@
 % TODO (pending author decision; not rendered): JMLR requires the corresponding author's e-mail and full
 % postal address on the title page. Insert the e-mail with \email{...} directly after "\name Stylianos Kyriacou"
 % in BOTH author blocks below (e.g. \name Stylianos Kyriacou \email{<address>} \\), and complete the postal
-% address in \addr if a street address is to be given. Until then only "Saisho.ai, Palo Alto, CA, USA" is shown.
+% address in \addr if a street address is to be given. Until then only the web address and "Palo Alto, CA, USA" are shown.
 \ifanonymous
 \author{\name Anonymous}
 \else\ifsubmission
 \author{\name Stylianos Kyriacou \\
-       \addr Saisho.ai\\ Palo Alto, CA, USA}
+       \addr \url{https://stylianoskyriacou.ai/}\\ Palo Alto, CA, USA}
 \else
 \author{\name Stylianos Kyriacou \\
-       \addr Saisho.ai\\ Palo Alto, CA, USA
+       \addr \url{https://stylianoskyriacou.ai/}\\ Palo Alto, CA, USA
        \AND
        \begin{tabular}{@{}l@{\hspace{1.6em}}l@{\hspace{1.6em}}l@{}}
        \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark\\

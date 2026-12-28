@@ -8,7 +8,7 @@ outputs and the transcripts of the 16 pilot subjects.
 * **Purpose.** Evaluate how agents turn a small budget of chosen experiments on a hidden but precisely modelled
   system into a design that meets a specification, with quantities (blind value s0, worst-case information R_max,
   attainable control, acquisition/conversion split) computable from the rules.
-* **Creators.** Stylianos Kyriacou (Saisho.ai) with Claude (Anthropic) agents acting under his direction (see the
+* **Creators.** Stylianos Kyriacou (https://stylianoskyriacou.ai/) with Claude (Anthropic) agents acting under his direction (see the
   paper's contribution table). No external funding.
 
 ## Composition
