@@ -1,0 +1,34 @@
+\section{Family 4: Airfoil}
+\label{app:airfoil}
+
+\paragraph{Simulator.} MIT XFOIL~6.99 \citep{drela1989xfoil} (linear-vorticity panel method coupled to an integral boundary layer with $e^N$ transition; incompressible; free transition), built from the official source with a pinned SHA-256 and a one-file patch (\file{exp/eng/airfoil/build\_xfoil.sh}). Geometry is XFOIL's NACA 4-digit generator repanelled to 160 panels. A fixed solution protocol per (section, $Re$, $N_{\mathrm{crit}}$), stated in the rules, sweeps the angle from 0 to $13^\circ$ and from 0 to $-5^\circ$ in $0.25^\circ$ steps with one retry for unconverged angles; gaps of at most $0.5^\circ$ between converged points are filled by linear interpolation in angle, and everything else is ``not converged''. The results for 80 sections, 9 ($Re$, $N_{\mathrm{crit}}$) pairs and 73 angles were tabulated once and frozen (769 of 52,560 points failed to converge; 583 isolated ones were interpolated). A rebuild reproduces the table digit for digit.
+
+\paragraph{Validation.} Against the NACA~0012 wind-tunnel data of \citet{ladson1988naca0012} ($Re=2\times10^6$ and $3.94\times10^6$, $M=0.15$, XFOIL $N_{\mathrm{crit}}=9$): lift slope $+9\%$ (XFOIL's known slight over-prediction), RMS lift error 0.063, mean drag error 8.8\%. Against the NACA~2412 summary data of \citet{abbott1959theory} ($Re=9\times10^6$): zero-lift angle $-2.14^\circ$ against $-2.0^\circ$, quarter-chord moment $-0.053$ against $-0.047$, lift slope $+7\%$, minimum drag $-14.5\%$. Inside the game XFOIL is the ground truth, so validation concerns realism only.
+
+\paragraph{World and prior.} Uniform over 225 worlds: an installation angle offset $\delta$ from $-3^\circ$ to $3^\circ$ in steps of $0.25^\circ$ (25 values), $Re\in\{4\times10^5,10^6,2.5\times10^6\}$ and $N_{\mathrm{crit}}\in\{4,7,10\}$. The true angle of attack is the commanded angle plus $\delta$. $\Rmax=\min(6\log_262,\log_2225)=7.8$ bits.
+
+\paragraph{Experiments and design.} An experiment names a section (camber $m\in\{0,\dots,5\}\%$, camber position $p\in\{2,4,6\}$ tenths, thickness $t\in\{10,12,\dots,18\}\%$) and a commanded angle (a multiple of $0.25^\circ$ in $[-2,10]$) and returns $C_l$ rounded to 0.05 and clipped to $[-1,2]$, or ``not converged'' ($|O|=62$, 5.95 bits); repeats cost an experiment; $K=6$. The design is a section and commanded angle (80 sections $\times$ 49 angles $=3920$ designs). Success requires convergence at the true angle, $|C_l-C_l^*|\le0.05$, $C_d\le c_{d,\max}$, $|C_m|\le c_{m,\max}$ and $t\ge t_{\min}$, evaluated on unquantized values.
+
+\paragraph{Task specifications and blind value.} Per task, $C_l^*\in\{0.30,0.35,\dots,1.00\}$, $c_{m,\max}\in\{0.04,0.06,0.08,0.10\}$ and $t_{\min}\in\{0.10,0.12,0.14\}$ are drawn from the seed independently of $\theta$; $c_{d,\max}$ is set from the prior alone as a quantile (0.80, lowered in steps of 0.05 until $s_0\le0.10$) of the best achievable drag across worlds. $s_0$ is exact (all designs against all worlds): mean 0.0916 over the 20 tasks, range 0.062--0.098. Because $c_{d,\max}$ is a prior quantile, in 11--33\% of the worlds of a task (always low-$Re$, low-$N_{\mathrm{crit}}$ worlds) no design meets it; 6 of the 20 task worlds are of this kind, so the maximum achievable is 14/20 (prior expectation 0.794).
+
+\paragraph{Reference agents.} Exact decision-tree evaluation over all 225 worlds (Table~\ref{tab:airfoil-calib}). At $K\ge4$ the information- and decision-greedy agents reach the full-information value; all three references win the 14 winnable tasks at $K=6$. The live referee reproduced the offline predictions over HTTP (greedy 14/20, blind 1/20).
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+agent & $K=1$ & 2 & 3 & 4 & 6 & official tasks at $K=6$\\
+\midrule
+random + Bayes design & 0.608 & 0.678 & 0.721 & 0.747 & 0.773 & 14/20\\
+information-greedy + Bayes design & 0.648 & 0.745 & 0.788 & 0.794 & 0.794 & 14/20\\
+decision-greedy + Bayes design & 0.658 & 0.780 & 0.794 & 0.794 & 0.794 & 14/20\\
+\midrule
+blind ($K=0$) & \multicolumn{5}{c}{0.0916} & 1/20\\
+full information & \multicolumn{5}{c}{0.794} & 14/20\\
+\bottomrule
+\end{tabular}
+\caption{Airfoil family: exact prior expectations of success, averaged over the 20 task specifications (random: five query seeds). Source: \file{exp/eng/airfoil/out/calibration.json}, \file{exp/eng/airfoil/README.md}.}
+\label{tab:airfoil-calib}
+\end{table}
+
+\paragraph{AI players.} Reasoning only: w1 5/10, w2 5/10. Code scratchpad: w3 7/10, w4 6/10. Without XFOIL or internet access, the B instances wrote a panel method with a boundary-layer drag model, whose drag was biased by 15--25\% but ranked designs correctly. Every failure in both conditions (10 in A, 7 in B) violated the drag bound, and one A failure also the moment bound. Given each agent's own observations, the posterior-optimal design under the exact table (which the agents did not have) would have had posterior success 0.56, 0.68, 0.47 and 0.62 (w1--w4), against 0.46, 0.45, 0.42 and 0.58 for the submitted designs. In posterior expectation the conditions are close (A 0.46, B 0.50), and the binary outcomes (10 and 13 of 20; 10 and 13 of the 14 winnable tasks) do not differ significantly (McNemar, Holm-adjusted $p=0.38$).

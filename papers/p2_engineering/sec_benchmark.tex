@@ -1,0 +1,86 @@
+\section{The Benchmark}
+\label{sec:benchmark}
+
+\subsection{Common structure and interface}
+\label{sec:api}
+
+Every task maps one to one onto Definition~\ref{def:system}. The \emph{world} is a hidden parameter vector $\theta$ drawn from a prior stated exactly in the rules: a random-circuit generator, a distribution over plant parameters, or a finite set of network or flow conditions. The \emph{experience} is a sequence of at most $K$ experiments chosen by the agent, each answered by a deterministic simulator on the true world with an output quantized to a published alphabet $O_q$. The \emph{action} is one design, graded by the same simulator on the true world; the \emph{goal} is binary success against a specification.
+
+Each family is served by its own referee, a Python standard-library HTTP server bound to \texttt{127.0.0.1} (ports 8781--8784), with a uniform interface:
+\begin{itemize}
+  \item \texttt{GET /rules}: plain-text rules, which state the prior, the simulator and its numerics, the experiment types, their quantization and the budget, the design space, the success criterion and the request formats, with placeholders and no example of a good design or real answer;
+  \item \texttt{GET /tasks}, \texttt{GET /health}, and \texttt{GET /state?player=\&task=} (a player's own history; the hidden world only after submission);
+  \item \texttt{POST /query} with task, player and experiment parameters, which returns the quantized measurement and the remaining budget; invalid requests do not consume budget (in logic, repeated queries are also free; elsewhere a repeat returns the same answer and counts);
+  \item \texttt{POST /submit} with task, player and design, which returns the graded result and, after a valid submission, reveals the world. Each player has one graded submission per task; invalid designs are rejected without consuming it.
+\end{itemize}
+The state is rebuilt from an append-only request log, from which all analyses are computed; players whose identifier starts with \texttt{test} are our own end-to-end checks and are excluded. Each family has 20 tasks, generated from fixed seeds ($2027$ plus a family offset plus the task index) after the evaluated model's training cutoff.
+
+\begin{table}[!t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}cc>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.135\textwidth}c@{}}
+\toprule
+family & hidden world $\theta$ (prior) & experiment ($|O_q|$) & $K$ & $\Rmax$ & design (success) & $s_0$ (95\% CI) & $\log_2\frac1{s_0}$\\
+\midrule
+logic & 6-input Boolean function from a random-circuit generator & one truth-table row ($2$) & 16 & 16.0 & netlist of $\le8$ gates (exact equivalence) & 0.001397 (0.001396--0.001398) & 9.48\\
+control & stable plant: gain, 2 lags, delay, optional resonance and RHP zero (continuous) & frequency response ($2988$) or step sample ($243$) & 10 & 115.5 & PID + filter (overshoot, settling, GM, PM) & 0.0149 (0.0116--0.0192)$^{\dagger}$ & 6.07\\
+hydraulics & 163,800 network conditions: 2 blockages, roughness, demands, pump wear & one 4-m pressure bin under a chosen valve/pump setting ($16$) & 8 & 17.3 & $\le2$ pipe replacements + pump speed (pressure and tank-flow windows) & 0.0877 (0.0862--0.0894)$^{\dagger}$ & 3.51\\
+airfoil & 225 flow conditions: angle offset, Reynolds number, transition $N_{\mathrm{crit}}$ & quantized $C_l$ of a chosen NACA section and angle ($62$) & 6 & 7.8 & NACA 4-digit section + angle ($C_l$, $C_d$, $C_m$, thickness) & 0.0916 (mean; exact, 0.062--0.098 per task) & 3.45\\
+\bottomrule
+\end{tabular}
+\caption{The four families. $\Rmax=\min(K\log_2\max_q|O_q|,\log_2|\mathrm{supp}\,\pi|)$ is the worst-case revealable information of any strategy with budget $K$ (bits; Theorem~\ref{thm:tree}). Simulators: an exact netlist evaluator; a ZOH/Tustin closed-loop simulator with exact margins; a Global Gradient (EPANET-equivalent) network solver; XFOIL~6.99. $^{\dagger}$A maximum over a restricted design set, hence a lower bound on the true $s_0$, which biases $\Gamma$ upward (Section~\ref{sec:s0}). Sources: \file{exp/eng/*/out/s0.json}, \file{exp/eng/out/summary.json}, \file{exp/eng/out/r1\_analysis.json}.}
+\label{tab:families}
+\end{table}
+
+\subsection{The four families}
+\label{sec:families}
+
+Table~\ref{tab:families} summarizes the families; Appendices~\ref{app:logic}--\ref{app:airfoil} give the full specifications, and the rules served by each referee are reproduced verbatim in \file{exp/eng/<family>/README.md}.
+
+\paragraph{Digital logic: black-box circuit induction and synthesis.} The world is a Boolean function $f:\{0,1\}^6\to\{0,1\}$ produced by a random circuit of 5--7 gates whose generator is stated in the rules; constant functions and functions of fewer than three inputs are rejected. An experiment queries one truth-table row and returns one bit ($K=16$). The design is a netlist of at most 8 two-input gates and inverters, graded by exact equivalence on all 64 rows. The family is information-limited at small budgets: the ceiling $\min(1,2^Ks_0)$ binds for $K\le9$. The grader's notion of success is formally verified: a Lean~4 development proves that the exhaustive equivalence check is sound and complete with respect to the denotational semantics of netlists (Appendix~\ref{app:lean-circuit}), and the compiled Lean checker agrees with the Python grader on $2\times10^5$ differential test cases.
+
+\paragraph{Control: PID design for an unknown plant.} The world is a stable plant $G(s)=k\,N(s)\,e^{-\tau s}R(s)/((T_1s+1)(T_2s+1))$ with log-uniform gain, lags and delay, a lightly damped resonance $R$ with probability 0.3 and a right-half-plane zero $N$ with probability 0.25. An experiment is either a frequency test, returning gain (1-dB bins) and phase ($10^\circ$ bins) at a chosen frequency ($|O|=2988$), or an open-loop step-response sample at a chosen time ($|O|=243$); $K=10$. The design is a PID controller with derivative filter. Success requires overshoot $\le10\%$, gain margin $\ge6$~dB, phase margin $\ge45^\circ$ and 2\% settling within $1.5\,T^*$, where $T^*$ is the best settling time on the true plant over a published grid of 6364 designs; the settling bound is therefore achievable by construction but depends on the hidden plant. One experiment can carry more bits than $\log_2(1/s_0)$, so the ceiling never binds for $K\ge1$; this family tests conversion of rich measurements, not economy of information.
+
+\paragraph{Hydraulics: rehabilitation of a pipe network.} The world is the condition of a looped district network of 12 junctions and 15 pipes fed by a variable-speed pump and connected to an elevated tank: which two pipes are partially blocked and how severely, the roughness class, two large customers' demands, pump wear and a district demand factor, uniform over 163,800 combinations and conditioned on the existence of a successful design (66\% of worlds). An experiment closes up to two pipes, sets the pump speed and a throttle valve, and reads the pressure at one junction in 4-m bins ($|O|=16$, $K=8$). The design is up to two pipe replacements from a catalogue within a budget plus a pump speed (36,900 designs); success requires every junction pressure in $[22,32]$~m and a tank inflow of 12--16~L/s. Steady flow is solved by the Global Gradient Algorithm \citep{todini1988gradient} with the EPANET~2.2 friction model \citep{rossman2020epanet}. The narrow tank-flow window makes the design a computation: a pump-speed step of 0.01 moves the tank flow across the whole window.
+
+\paragraph{Airfoil: design under a hidden flow condition.} The world is a flow condition: an installation angle offset ($-3^\circ$ to $3^\circ$ in $0.25^\circ$ steps), the Reynolds number ($4\times10^5$, $10^6$ or $2.5\times10^6$) and the transition parameter $N_{\mathrm{crit}}\in\{4,7,10\}$, uniform over 225 combinations. An experiment tests a NACA 4-digit section at a commanded angle and returns the lift coefficient rounded to 0.05, or ``not converged'' ($|O|=62$, $K=6$). The design is a section and angle (3920 designs); success requires the target lift within 0.05, drag below a bound, a moment bound and a minimum thickness, with per-task specifications set from prior quantiles. The simulator is MIT XFOIL~6.99 \citep{drela1989xfoil}, tabulated once with a fixed solution protocol and then frozen. \label{sec:fam-airfoil}This family deliberately stresses the channel: experiments report lift, while the binding specification is drag, which depends on the Reynolds number and $N_{\mathrm{crit}}$ mainly through viscous corrections comparable to the quantization step. With the exact table, the hidden condition can be decoded in 3--4 experiments; without it, an agent must model viscous drag itself. Because the drag bounds are prior quantiles, 6 of the 20 task worlds admit no successful design, so the maximum achievable is 14/20.
+
+\subsection{Validation of the simulators}
+\label{sec:validation}
+
+\begin{itemize}
+  \item \textbf{Logic.} The Python grader is checked against the Lean-verified checker on $10^5$ random circuits (truth tables) and $10^5$ circuit pairs (rewrites, mutations and random pairs), with 0 mismatches.
+  \item \textbf{Control.} Numerics are specified in the rules: zero-order-hold plant with exact delay, Tustin controller, 0.01~s step, margins on 3000 frequencies. There is no external reference software; textbook tuning rules provide a sanity check of the plant class (Section~\ref{sec:refs}).
+  \item \textbf{Hydraulics.} Our solver agrees with EPANET~2.2 to at most 0.14~m of head in 300 random cases, and 3597 of 3600 quantized pressure readings are identical.
+  \item \textbf{Airfoil.} XFOIL is built from the official source with a pinned SHA-256; a rebuild reproduces the tabulated polars digit for digit. The lift slope of the NACA~0012 is within 9\% of the wind-tunnel data of \citet{ladson1988naca0012}, the zero-lift angle of the NACA~2412 within $0.15^\circ$ and its minimum drag within 15\% of \citet{abbott1959theory}.
+\end{itemize}
+
+\subsection{Blind values}
+\label{sec:s0}
+
+$s_0$ is the success of the best design chosen against the prior with no experiment. In \emph{logic} the prior was tabulated from $10^9$ generator draws (1,720,248 distinct accepted functions), and the blind design is a circuit for the most probable function, selected on one half of the sample and evaluated on the other (pooling the 720 input relabellings under which the generator is invariant): $s_0=0.001397$. In \emph{control}, 12,000 prior plants were evaluated against the reference grid, with the best design selected on two thirds and evaluated on the held-out third: $s_0=0.0149$ (95\% CI 0.0116--0.0192). In \emph{hydraulics}, the 30 best upgrade sets of a 6000-world screen against all designs were graded exactly on all worlds: $s_0=0.0877$. In \emph{airfoil}, $s_0$ is exact (all 3920 designs against all 225 worlds), with mean 0.0916 over the 20 task specifications.
+
+\paragraph{Direction of bias.} In control and hydraulics, $s_0$ is a maximum over a restricted design set, hence a lower bound on the true blind value, which biases every $\Gamma$ upward. The bias appears small. In control, coordinate refinement did not improve on the grid optimum, and the upper end of the CI would lower every $\Gamma$ by 0.37 bits. In hydraulics, the best excluded upgrade set reached 0.058 on the screen (Wilson upper bound 0.066), below $s_0$. In logic, $s_0$ is a held-out estimate whose CI is $\pm10^{-6}$.
+
+\subsection{Reference agents}
+\label{sec:refs}
+
+\begin{itemize}
+  \item \textbf{Blind}: the robust design that attains $s_0$.
+  \item \textbf{Random + posterior}: $K$ randomly drawn valid experiments, followed by the posterior-optimal design.
+  \item \textbf{Information-greedy + posterior}: each experiment maximizes the entropy of its quantized outcome under the current posterior; then the posterior-optimal design.
+  \item \textbf{Control only}: Ziegler--Nichols, Tyreus--Luyben and SIMC tuning \citep{ziegler1942optimum,tyreus1992tuning,skogestad2003simple} from the experiments they require, and a log-spaced frequency sweep with posterior design.
+  \item \textbf{Airfoil only}: a decision-greedy agent that chooses each experiment to maximize the expected posterior-optimal success after observing it (one-step lookahead).
+\end{itemize}
+These are greedy-experiment posterior agents, not Bayes-optimal policies. The posterior is exact in hydraulics and airfoil, a tabulation of $10^9$ draws in logic (designs are synthesized by an exact SAT-based minimum-circuit search), and a 64-particle tempered MCMC approximation in control, where the agents also design from the reference grid that defines the settling bound, a structural advantage over any other agent. In airfoil the references use the exact XFOIL table that grades the designs, which a player cannot obtain; for them, airfoil is not an instance in which only $\theta$ is unknown.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.49\textwidth]{figs/eng_logic_s_vs_K.pdf}\hfill
+\includegraphics[width=0.49\textwidth]{figs/eng_airfoil_s_vs_K.pdf}
+\caption{Reference agents against the experiment budget $K$. Left, logic: Monte Carlo over the prior (1000 fresh functions per point); dashed, the ceiling $\min(1,2^Ks_0)$ of Theorem~\ref{thm:experience}, which binds for $K\le9$ and is nearly attained by the information-greedy agent at $K=4$; stars, the four AI players at $K=16$ on their ten tasks each (e1, e2 reasoning only; e3, e4 code scratchpad). Right, airfoil: exact prior expectations over the 20 task specifications; dashed, the full-information value 0.794 (some worlds admit no successful design); dotted, $s_0$. Sources: \file{exp/eng/logic/analyze.py}, \file{exp/eng/airfoil/analyze.py}.}
+\label{fig:refs-K}
+\end{figure}
+
+\paragraph{Calibration.} Over the prior, the references behave as intended (Figure~\ref{fig:refs-K}; Appendices~\ref{app:logic}--\ref{app:airfoil}). In logic, information-greedy queries beat random ones at every budget, and at $K=4$ the greedy agent's control is 3.91 bits, 0.98 of the 4 revealable bits. In control, pooled over the 20 official and 60 calibration plants at $K=10$, the greedy agent succeeds on 0.963, the frequency sweep 0.938, random experiments 0.713, SIMC 0.037 and Ziegler--Nichols and Tyreus--Luyben on no plant: textbook tuning fails because the instance-specific settling bound is tight. In hydraulics the greedy agent reaches 0.20, 0.45, 0.80 and 0.95 on the official tasks at $K=2,4,6,8$ (0.975 on 40 more calibration tasks at $K=8$). In airfoil, information- and decision-greedy experiments reach the full-information value 0.794 from $K=4$, random experiments 0.773 at $K=6$. The ceiling is never violated, and at full budget it equals 1 in every family; it comes closest to binding in logic.

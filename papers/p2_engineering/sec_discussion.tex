@@ -1,0 +1,17 @@
+\section{Limitations and Conclusion}
+\label{sec:discussion}
+
+\paragraph{Limitations.}
+\begin{itemize}
+  \item \textbf{Small pilot, one model.} Each condition of each family was played by two instances of one model on 20 tasks, so per-family intervals are wide and the instance-level test rests on eight pairs. The results describe \texttt{claude-opus-5-5} in one harness at one reasoning setting on one day; they do not rank models.
+  \item \textbf{Post-hoc statistics.} The instance-level tests, the Holm adjustment, the cluster intervals and the loss decomposition were specified after the runs, in response to review. No new subjects were run for them.
+  \item \textbf{Instruction-only enforcement.} Tool restrictions were not sandboxed. The audit of the full transcripts found no violation that could reveal more than the permitted requests, but an audit of requests is weaker than a sandbox.
+  \item \textbf{Reference agents.} The references are greedy-experiment posterior agents, not Bayes-optimal policies, so $\Gamma_{\mathrm{ref}}\le\Gamma^*_K$ and $\eref$ is only an upper bound on efficiency. Their posteriors are exact in two families, a large tabulation in logic and a particle approximation in control; in control and airfoil they have structural advantages over players (the reference design grid; the exact simulator).
+  \item \textbf{Blind values.} In control and hydraulics $s_0$ is a maximum over a restricted design set, which biases $\Gamma$ upward; the sensitivity analyses of Section~\ref{sec:s0} bound the effect at about 0.37 bits in control and suggest it is negligible in hydraulics.
+  \item \textbf{What the A--B contrast measures.} The two conditions had the same channel and budget available but not the same information or resources: the agents chose their own experiments and spent different amounts of time. The gap is computation only under the premise that choosing experiments well is computation.
+  \item \textbf{Airfoil.} The players could not reproduce the grading simulator, so the family does not isolate the hidden world for them, and its 20 tasks include six unwinnable worlds by construction.
+  \item \textbf{Scope of the capability.} The simulators are fully specified in the rules. The scratchpad advantage measures what this model gains from computation on such tasks; it need not transfer to tasks with informal specifications, model misspecification, noisy or costly experiments, or long horizons.
+  \item \textbf{Public sets.} The task sets used here are public; future fresh tests need private, committed seeds.
+\end{itemize}
+
+\paragraph{Conclusion.} Hidden-world design tasks make it possible to evaluate an agent against what its experience could have bought rather than against a human baseline. The prior is published, the experiments are quantized and the simulator is fully specified, so the blind value, a ceiling on control that holds for every agent, reference agents and an acquisition--conversion split are all computable. In four engineering families the tasks are hard without experiments and solvable with them. One frontier model solved half of them by reasoning alone and nearly all with a private code scratchpad, at the level of hand-built information-greedy agents. The theory bounds what both conditions could achieve but does not price the computation that separated them. The benchmark, its referees and a protocol for fresh private task sets are released for future AI systems and human participants.

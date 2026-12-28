@@ -1,0 +1,139 @@
+\section{Results}
+\label{sec:results}
+
+\begin{table}[!t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{@{}llcccc|llcccc@{}}
+\toprule
+ & agent & succ. & $s$ & $\Gamma$ & $\eref$ & & agent & succ. & $s$ & $\Gamma$ & $\eref$\\
+\midrule
+\multirow{6}{*}{\rotatebox{90}{logic}} & blind & 0 & 0 & --- & --- & \multirow{8}{*}{\rotatebox{90}{control}} & blind & 0 & 0 & --- & ---\\
+ & random+post. & 17 & 0.85 & 9.25 & 0.98 & & Ziegler--Nichols & 0 & 0 & --- & ---\\
+ & \quad MC prior & & 0.54 & 8.59 & 0.91 & & Tyreus--Luyben & 0 & 0 & --- & ---\\
+ & greedy+post. & 19 & 0.95 & 9.41 & 1 & & SIMC & 2 & 0.10 & 2.75 & 0.45\\
+ & \quad MC prior & & 0.95 & 9.41 & 1.00 & & random+post. & 14 & 0.70 & 5.56 & 0.92\\
+ & & & & & & & greedy+post. & 20 & 1.00 & 6.07 & 1\\
+ & \textbf{A} (e1, e2) & \textbf{13} & 0.65 & 8.86 & 0.94 & & \textbf{A} (h1, h2) & \textbf{13} & 0.65 & 5.45 & 0.90\\
+ & & & {\scriptsize(0.43--0.82)} & {\scriptsize(8.28--9.20)} & & & & & {\scriptsize(0.43--0.82)} & {\scriptsize(4.86--5.78)} & \\
+ & \textbf{B} (e3, e4) & \textbf{20} & 1.00 & 9.48 & 1.01 & & \textbf{B} (h3, h4) & \textbf{20} & 1.00 & 6.07 & 1.00\\
+ & & & {\scriptsize(0.84--1.00)} & {\scriptsize(9.23--9.48)} & & & & & {\scriptsize(0.84--1.00)} & {\scriptsize(5.82--6.07)} & \\
+\midrule
+\multirow{6}{*}{\rotatebox{90}{hydraulics}} & blind & 3 & 0.15 & 0.77 & 0.22 & \multirow{8}{*}{\rotatebox{90}{airfoil}} & blind & 1 & 0.05 & $-0.87$ & $-0.30$\\
+ & random+post. & 5$^{a}$ & 0.25 & 1.51 & 0.44 & & random+post. & 14 & 0.70 & 2.93 & 1.00\\
+ & greedy+post. & 19 & 0.95 & 3.44 & 1 & & greedy+post. & 14 & 0.70 & 2.93 & 1\\
+ & & & & & & & decision-greedy & 14 & 0.70 & 2.93 & 1.00\\
+ & & & & & & & max achievable & 14 & 0.70 & 2.93 & \\
+ & \textbf{A} (v1, v2) & \textbf{4} & 0.20 & 1.19 & 0.35 & & \textbf{A} (w1, w2) & \textbf{10} & 0.50 & 2.45 & 0.83\\
+ & & & {\scriptsize(0.08--0.42)} & {\scriptsize($-0.12$--2.25)} & & & & & {\scriptsize(0.30--0.70)} & {\scriptsize(1.71--2.94)} & \\
+ & \textbf{B} (v3, v4) & \textbf{20} & 1.00 & 3.51 & 1.02 & & \textbf{B} (w3, w4) & \textbf{13} & 0.65 & 2.83 & 0.96\\
+ & & & {\scriptsize(0.84--1.00)} & {\scriptsize(3.26--3.51)} & & & & & {\scriptsize(0.43--0.82)} & {\scriptsize(2.24--3.16)} & \\
+\bottomrule
+\end{tabular}
+\caption{Successes out of the 20 tasks of each family (the same tasks for every agent), success rate $s$, control $\Gamma=\log_2(s/s_0)$ in bits with the $s_0$ of Table~\ref{tab:families}, and $\eref=\Gamma/\Gamma_{\mathrm{ref}}$, the control relative to the information-greedy reference on the same tasks (an upper bound on the efficiency $\varepsilon$; values above 1 mean the agent beat the reference). A: reasoning only; B: code scratchpad. Parentheses: Wilson 95\% CIs for $s$, mapped to $\Gamma$; these are task-level and ignore clustering within instances (Section~\ref{sec:ab}). MC prior: the same agent on 1000 fresh functions from the prior. ``---'': $s=0$. $^{a}$Random agent: 10 of 40 runs (two seeds per task). Sources: \file{exp/eng/out/summary.json}, \file{exp/eng/out/r1\_analysis.json}.}
+\label{tab:results}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{figs/eng_summary.pdf}
+\caption{Success on the 20 tasks of each family for the reference agents, the reasoning-only AI condition (A) and the same model with a private code scratchpad (B), with Wilson 95\% CIs. Dotted: blind value $s_0$. Dashed: the revealable-information ceiling $\min(1,2^{\Rmax}s_0)$, which equals 1 at full budget in logic, control and hydraulics; for airfoil, the maximum achievable 14/20, since six task worlds admit no design that meets the drag specification. Source: \file{exp/eng/summary\_fig.py}.}
+\label{fig:summary}
+\end{figure}
+
+Table~\ref{tab:results} and Figure~\ref{fig:summary} give the results on the 80 official tasks.
+
+\subsection{The tasks are hard blind and solvable with experiments}
+
+Blind robust designs succeed in 0.1--9\% of worlds, and textbook control tuning almost never: SIMC on 3 of 80 plants (2 of the 20 official ones), Ziegler--Nichols and Tyreus--Luyben on none. Random experiments followed by a posterior-optimal design reach 25--85\%, and information-greedy experiments 95--100\% (in airfoil, all 14 winnable tasks). No agent exceeded the ceiling; at full budget it equals 1 and does not bind. On these particular tasks the random logic agent was lucky (17/20 against 64/100 over five reseeded runs and 0.54 over the prior); the 20 logic tasks are otherwise typical of the prior (median surprisal 11.3 bits against 11.5).
+
+\subsection{Reasoning alone versus reasoning with computation}
+\label{sec:ab}
+
+The reasoning-only condition succeeded on 40 of 80 tasks (20--65\% per family) and the scratchpad condition on 73 of 80 (65--100\%): B solved 20/20 in logic, control and hydraulics and 13 of the 14 winnable airfoil tasks; A solved 13/20, 13/20, 4/20 and 10 of 14.
+
+\paragraph{Instance-level test (primary).} Each A instance played exactly the ten tasks of one B instance. B succeeded more often in all eight matched pairs (A: 7, 6, 6, 7, 3, 1, 5, 5 of 10; B: 10, 10, 10, 10, 10, 10, 7, 6; exact sign test $p=0.008$; Wilcoxon signed-rank $p=0.008$; exact Mann--Whitney $p=0.002$; paired $t$ $p=0.003$). The pooled difference of 41 percentage points has an instance-cluster bootstrap CI of 25--60 points. Without airfoil, where the references had a simulator the players lacked, B wins 6 of 6 pairs ($p=0.03$; A 30/60, B 60/60).
+
+\paragraph{Task-level tests (secondary).} McNemar tests on the 20 matched tasks per family, which ignore clustering, give Holm-adjusted $p=0.047$, $0.047$, $1.2\times10^{-4}$ and $0.38$ for logic, control, hydraulics and airfoil (discordant tasks: B only 7, 7, 16, 4; A only 0, 0, 0, 1).
+
+\paragraph{What the scratchpad agents did.} Every B instance built, from the rules alone, the machinery of the reference agents: a sampler or enumerator of the prior (a C Monte Carlo sampler of the circuit generator in logic; an enumeration of all 163,800 hydraulic worlds and of the design space), a simulator reproducing the grader's numerics (C closed-loop simulators in control, a hydraulic solver matching the grader in hydraulics), experiment selection by outcome entropy or by decision value, and a design robust across the worlds consistent with the observations. With this, B matched the information-greedy reference in every family ($\eref=0.96$--$1.02$); A did not ($\eref=0.35$--$0.94$).
+
+\subsection{Effort}
+\label{sec:effort}
+
+\begin{table}[!t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+family & instance (arm) & successes & active min & output tokens & mean $L_{\mathrm{used}}$ & $\Gamma/\Rmax$ & $\eref$ (arm)\\
+\midrule
+logic ($\Rmax=16$) & e1, e2 (A) & 7, 6 & 7.1, 7.1 & 32.3k, 31.6k & 16.0 & 0.554 & 0.94\\
+ & e3, e4 (B) & 10, 10 & 17.6, 72.5 & 12.1k, 13.4k & 16.0 & 0.593 & 1.01\\
+control ($\Rmax=115.5$) & h1, h2 (A) & 6, 7 & 11.6, 11.7 & 62.7k, 63.1k & 64.2 & 0.047 & 0.90\\
+ & h3, h4 (B) & 10, 10 & 25.4, 26.2 & 38.2k, 29.7k & 114.0 & 0.053 & 1.00\\
+hydraulics ($\Rmax=17.3$) & v1, v2 (A) & 3, 1 & 32.4, 33.8 & 187.3k, 195.1k & 31.4 & 0.069 & 0.35\\
+ & v3, v4 (B) & 10, 10 & 96.0, 79.0 & 34.8k, 35.4k & 27.6 & 0.203 & 1.02\\
+airfoil ($\Rmax=7.8$) & w1, w2 (A) & 5, 5 & 4.5, 3.2 & 22.6k, 17.1k & 15.8 & 0.313 & 0.83\\
+ & w3, w4 (B) & 7, 6 & 8.0, 4.4 & 28.0k, 21.0k & 13.4 & 0.362 & 0.96\\
+\bottomrule
+\end{tabular}}
+\caption{Per-instance effort and per-arm efficiency. Active minutes: first to last message of the transcript. Output tokens: as reported by the API (including code the model wrote; program output is not counted). $L_{\mathrm{used}}$: mean over tasks of $\sum_q\log_2|O_q|$ for the experiments actually run (descriptive; not a bound, and in hydraulics and airfoil larger than the world-count bound $\Rmax$). $\Gamma/\Rmax$: the ceiling ratio (Section~\ref{sec:attainable}); the reference agents reach 0.588, 0.053, 0.198 and 0.376. Sources: \file{exp/eng/out/r1\_analysis.json}, \file{exp/transcripts/sessions.json}.}
+\label{tab:effort}
+\end{table}
+
+The conditions had the same channel and budget available, not the same resources or the same information (Table~\ref{tab:effort}). B took longer: 2.5--10 times the active minutes of A in logic and 2.2--3 times in control and hydraulics, while emitting fewer output tokens in logic, control and hydraulics (A's arithmetic happened in its reasoning). In control B ran all 10 experiments per task against 5.7--5.8 for A, which raises its transcript's information but not the ceiling, since one frequency test already exceeds $\log_2(1/s_0)$. In logic both conditions used all 16 queries, but A's queries carried 81\% of the maximal expected information against 100\% for B. In hydraulics A ran more experiments than B (31.4 against 27.6 bits of nominal alphabet) and still learned less: its experiments left a median of 222--538 consistent worlds, B's 1--2.5.
+
+\subsection{Where the reasoning-only agent loses}
+\label{sec:losses}
+
+\begin{table}[!t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccccccc}
+\toprule
+family & arm & $p_{\mathrm{Bayes}}$ & $p_{\mathrm{sub}}$ & $s$ & $\Gamma_{\mathrm{ref}}$ & $\hat\Gamma^*(P_\tau)$ & acquisition loss & conversion loss\\
+\midrule
+logic & A & 0.674 & 0.674 & 0.65 & 9.41 & 8.92 & 0.49 & 0.05\\
+ & B & 0.989 & 0.989 & 1.00 & 9.41 & 9.47 & $-0.06$ & $-0.02$\\
+hydraulics & A & 0.489 & 0.377 & 0.20 & 3.44 & 2.48 & 0.96 & 1.29\\
+ & B & 0.892$^{b}$ & 0.942 & 1.00 & 3.44 & 3.35$^{b}$ & 0.09$^{b}$ & $-0.17^{b}$\\
+airfoil$^{c}$ & A & 0.623 & 0.459 & 0.50 & 2.93 & 2.77 & 0.17 & 0.32\\
+ & B & 0.549 & 0.497 & 0.65 & 2.93 & 2.58 & 0.35 & $-0.25$\\
+control & A, B & \multicolumn{7}{c}{not computed (continuous posterior; only a particle approximation exists)}\\
+\bottomrule
+\end{tabular}
+\caption{Posterior-expected decomposition of the control lost relative to the information-greedy reference (Equation~\ref{eq:decomp}, bits). $p_{\mathrm{Bayes}}$: mean over the arm's 20 tasks of the posterior success of the Bayes design given the agent's own transcript, an unbiased estimate of $s^*(P_\tau)$; $\hat\Gamma^*(P_\tau)=\log_2(p_{\mathrm{Bayes}}/s_0)$. $p_{\mathrm{sub}}$: posterior success of the submitted design. Acquisition loss $=\Gamma_{\mathrm{ref}}-\hat\Gamma^*(P_\tau)$; conversion loss $=\hat\Gamma^*(P_\tau)-\Gamma$, with $\Gamma$ from the realized $s$. Negative values reflect sampling noise of the realized outcomes or a reference below $\Gamma^*_K$. $^{b}$The Bayes design is computed by the reference agents' routine over a uniform posterior on the consistent worlds, a lower bound on the best attainable, which is why B's own designs score higher. $^{c}$Under the exact XFOIL table, which the players did not have. Source: \file{exp/eng/out/r1\_analysis.json}.}
+\label{tab:decomp}
+\end{table}
+
+Table~\ref{tab:decomp} splits the shortfall of each arm relative to the information-greedy reference into acquisition and conversion (Section~\ref{sec:attainable}).
+
+\paragraph{Logic: acquisition.} A's own data left posterior success 0.67 for the best design, and its designs had 0.67: almost all of A's loss is acquisition (0.49 of 0.55 bits). Its queries were less informative (81\% of the maximal expected information), and it then submitted the posterior mode correctly. The four failures of e2 in which the truth was the posterior mode but another consistent function was submitted were near-ties (posterior probabilities within 0.004). A's circuits averaged 2.1--2.4 gates against 6.3 for B, consistent with a preference for simple hypotheses that the prior does not share.
+
+\paragraph{Hydraulics: both steps.} A loses at both steps: its experiments left posterior success 0.49 for the best design (0.96 bits of acquisition loss), and its designs achieved 0.38 in posterior expectation and 0.20 in reality (1.29 bits of conversion loss). Re-solved with the posterior-optimal design, A's own data would have succeeded on 9 of its 20 tasks rather than 4. The design step requires computation that cannot be done reliably by hand: a pump-speed step of 0.01 moves the tank flow across the whole 4~L/s window.
+
+\paragraph{Airfoil: mostly conversion, under a simulator neither condition had.} A achieved 0.46 of 0.62 attainable (0.17 bits acquisition, 0.32 conversion) and B 0.50 of 0.55, both evaluated under the exact table. Every failure in both conditions (10 in A, 7 in B) violated the drag bound, one A failure also the moment bound. The conditions do not differ significantly in this family.
+
+\paragraph{Control: undetermined.} The posterior is only approximated, and we did not compute the split. Every A failure met both stability margins and narrowly missed either the overshoot bound (3 tasks, 12.6--17.6\% against 10\%) or the settling bound (5 tasks, 7--39\% over).
+
+\subsection{When the channel cannot reveal what the decision needs}
+
+The airfoil family shows a limitation that the ceiling alone does not reveal. Experiments report the lift coefficient, while the binding specification is drag. Drag depends on the Reynolds number and $N_{\mathrm{crit}}$ mainly through viscous corrections comparable to the lift quantization step. With the exact simulator these can be decoded: the references identify the world in 3--4 experiments and win all 14 winnable tasks. The B instances, without XFOIL, wrote a panel method with a boundary-layer drag model whose drag was biased by 15--25\% but ranked designs correctly; for them the decision-relevant information was effectively not revealable, because they could not map the observed lift to the flow condition precisely enough. Formally the channel is the same; what differs is the agent's model of it. A benchmark designer who wants the information ceiling to be the binding constraint must make sure the simulator in the rules is one the agent can actually reproduce, as in the other three families.
+
+\subsection{Disclosures}
+\label{sec:disclosures}
+
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Player-created skills.} After finishing, the two control B instances (h3, h4) saved their strategies as ``skills'' in the harness's shared skills directory. These were deleted before the next batch (hydraulics), whose instances were also told not to create skills. The logic batch had finished earlier, and the airfoil batch, which ran concurrently with control, had finished before the skills were saved.
+  \item \textbf{Study-describing skill.} A skill describing this study's methodology was present in the shared skills directory during all engineering runs, and the skill index shown to the subjects listed its one-line description. No subject loaded it or any other skill (audit: 0 skill-loading or memory calls).
+  \item \textbf{Ground-rule deviations.} Two A instances (e1, h2) each ran one empty shell loop before a single \texttt{curl}, and one (v1) made two \texttt{curl} calls in one command twice; none of these could reveal more than the permitted requests. B instances ran their own scripts as background processes through the harness's process tool, inside their scratch directories.
+  \item \textbf{Ordering.} Hydraulics instance v3 sent its first request to the referee after v4's last; neither accessed the other's directory or history.
+  \item \textbf{Reference-agent advantages.} In control the references design from the grid that defines the settling bound; in airfoil they use the exact simulator. Both advantages favour the references over any player.
+  \item \textbf{Sample.} Two instances per condition and family, 20 tasks per family, one model.
+\end{enumerate}
+
+\subsection{Interpretation}
+
+With the same experiment channel and budget available, the means to compute raised the model's success from 50\% to 91\% of tasks, to the level of greedy-experiment posterior agents built by hand for each family. The information-theoretic ceiling explains what both conditions respect, not the gap between them. Because each agent chose its own experiments, the gap is attributable to computation only under the premise that choosing experiments well is itself computation; with that premise, it is evidence that the price of computation $\Delta_T$ of Section~\ref{sec:hidden} is large for this model reasoning without tools, though not a measurement of it. The decomposition shows that the price is paid at different steps in different families: mostly at acquisition in logic, at both steps in hydraulics, more at conversion in airfoil (where the conditions do not differ significantly), and undetermined in control. A success rate alone would not have shown this.

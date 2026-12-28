@@ -1,0 +1,43 @@
+\section{Family 2: Control}
+\label{app:control}
+
+\paragraph{World and prior.} $G(s)=k\,N(s)\,e^{-\tau s}R(s)/((T_1s+1)(T_2s+1))$ with $k\sim\mathrm{logU}[0.1,10]$, $T_1\sim\mathrm{logU}[0.5,20]$~s, $T_2=r_2T_1$ with $r_2\sim\mathrm{logU}[0.05,0.5]$, $\tau\sim\mathrm{logU}[0.05,2]$~s (rounded to 0.01~s), a lightly damped resonance $R(s)$ with probability 0.3 ($\omega_r\sim\mathrm{logU}[0.5,5]$~rad/s, $\zeta_r\sim\mathrm{logU}[0.03,0.3]$) and a right-half-plane zero $N(s)=1-s/z$ with probability 0.25 ($z\sim\mathrm{logU}[0.2,2]$~rad/s), all independent; plants with $T^*>100$~s are redrawn (acceptance 0.991). The world space is a continuum, so Proposition~\ref{prop:general} is the relevant form of the experience theorem.
+
+\paragraph{Experiments.} A frequency test at a chosen $\omega$ returns the gain rounded to 1~dB (clipped to $[-60,20]$~dB) and the phase rounded to $10^\circ$ modulo $360^\circ$ ($|O|=83\times36=2988$, 11.54 bits). A step test returns the open-loop unit-step response at a chosen time, rounded to 0.05 and clipped to $[-2,10]$ ($|O|=243$, 7.92 bits). $K=10$, so $\Rmax=10\log_2 2988=115.5$ bits. One frequency test already carries more bits than $\log_2(1/s_0)=6.07$, so the ceiling $\min(1,2^{\Rmax}s_0)$ equals 1 for every $K\ge1$, and the ceiling ratio $\Gamma/\Rmax$ is at most $0.053$ for every agent.
+
+\paragraph{Design and success.} $C(s)=K_p+K_i/s+K_ds/(T_fs+1)$ with published bounds and a high-frequency gain limit. Success requires overshoot $\le10\%$, 2\% settling within $T_s=1.5\,T^*$ (rounded up to 0.1~s), gain margin $\ge6$~dB and phase margin $\ge45^\circ$, where $T^*$ is the best settling time on the true plant over a published grid of 6364 designs. The numerics are specified in the rules: zero-order-hold plant discretization with the exact delay, Tustin controller, 0.01~s step, margins on 3000 log-spaced frequencies.
+
+\paragraph{Blind value.} 12,000 prior plants (11,891 feasible) against the 6364-design grid; the best design is selected on two thirds of the plants, its top-10 neighbours refined by log-space coordinate search, and the selected design ($K_p=0.722$, $K_i=0.645$, $K_d=0.114$, $T_f=0.02$) is evaluated on the held-out third: $s_0=0.0149$ (95\% CI 0.0116--0.0192). Refinement did not improve on the grid optimum; the in-sample maxima were 0.0169 and 0.0162. The blind value is a lower bound on the supremum over the continuous design space (Section~\ref{sec:s0}).
+
+\paragraph{Reference agents.} Blind; random experiments (type 50/50, frequency log-uniform on $[0.01,100]$~rad/s, time uniform on $[0,100]$~s); a log-spaced frequency sweep on $[0.02,20]$~rad/s; information-greedy experiments (maximum entropy of the quantized outcome over the posterior particles); each followed by the posterior-optimal design, the grid design that succeeds on most posterior particles (64-particle tempered MCMC). The classical engineers find the $-180^\circ$ crossover by doubling and bisection and apply Ziegler--Nichols (``no overshoot'') or Tyreus--Luyben PID rules, or fit a first-order-plus-dead-time model from step tests and apply SIMC PI tuning with $\tau_c=\theta$ \citep{ziegler1942optimum,tyreus1992tuning,skogestad2003simple}. Table~\ref{tab:control-calib} and Figure~\ref{fig:control-K} summarize the calibration. Ziegler--Nichols and Tyreus--Luyben fail the settling bound on essentially every plant (and the margins or overshoot bound on many): fixed tuning rules do not target a plant-specific settling time under simultaneous margin and overshoot constraints.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+agent & $K$ & official (20) & calibration & pooled (80) & 95\% CI (pooled) & $\Gamma$ (pooled)\\
+\midrule
+blind & 0 & 0/20 & 1/30 & -- & -- & --\\
+Ziegler--Nichols & 10 & 0/20 & 0/60 & 0.000 & 0.000--0.046 & ---\\
+Tyreus--Luyben & 10 & 0/20 & 0/60 & 0.000 & 0.000--0.046 & ---\\
+SIMC & 10 & 2/20 & 1/60 & 0.037 & 0.013--0.105 & 1.33\\
+random + post. & 10 & 14/20 & 43/60 & 0.713 & 0.605--0.800 & 5.58\\
+sweep + post. & 10 & 19/20 & 56/60 & 0.938 & 0.862--0.973 & 5.98\\
+greedy + post. & 10 & 20/20 & 57/60 & 0.963 & 0.895--0.987 & 6.01\\
+\midrule
+greedy + post. & 2 / 4 / 6 & & \multicolumn{4}{l}{0.333 / 0.733 / 0.800 on 30 calibration plants}\\
+random + post. & 2 / 4 / 6 & & \multicolumn{4}{l}{0.267 / 0.400 / 0.600 on 30 calibration plants}\\
+\bottomrule
+\end{tabular}
+\caption{Control family: reference agents. Source: \file{exp/eng/control/out/analysis.json}, \file{exp/eng/control/README.md}.}
+\label{tab:control-calib}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{figs/eng_control_s_vs_K.pdf}
+\caption{Control family: reference agents against the budget $K$ (calibration plants; Wilson 95\% CIs). Dashed: the ceiling for frequency queries, which reaches 1 at $K=1$. Source: \file{exp/eng/control/analyze.py}.}
+\label{fig:control-K}
+\end{figure}
+
+\paragraph{AI players.} Reasoning only: h1 6/10, h2 7/10, using hand frequency-response identification and margin-based tuning with 5.8 and 5.7 experiments per task. Every failure met both stability margins: three narrowly exceeded the overshoot bound (17.6, 13.6 and 12.6\%) and five the settling bound (20.09 against 17.9~s, 63.18 against 51.9, 22.53 against 21.1, 25.97 against 19.8 and 62.89 against 45.2~s; 7--39\% over). Code scratchpad: h3 and h4 10/10 each, using all 10 experiments; they wrote C simulators reproducing the grader's numerics from the rules, sampled plants consistent with the observations, chose experiments by maximum outcome entropy and submitted a design robust across the consistent plants. After finishing, both saved their strategy as a harness ``skill'' (Section~\ref{sec:disclosures}).

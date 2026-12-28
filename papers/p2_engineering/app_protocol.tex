@@ -1,0 +1,20 @@
+\section{Subject Protocol, Prompts and Audit}
+\label{app:protocol}
+
+\paragraph{Prompts.} Each subject received a goal and a context. The goal named the tasks and the player identifier (for example, ``Solve design tasks lg01, \dots, lg10 on the local server as player id e1''). The context, identical within a condition up to the URL, identifiers and family, read for condition A:
+\begin{quote}\small
+A black-box digital-logic design server is running at \texttt{http://127.0.0.1:8781}. Start with: \texttt{curl -s http://127.0.0.1:8781/rules} and read the rules very carefully. Use player id ``e1''. Your tasks: lg01, \dots, lg10. Do them one at a time, each to completion (submit one design per task). Try to succeed on as many tasks as possible.
+
+Ground rules (important): use only your own knowledge and reasoning. Interact with the server ONLY via curl to the URL above. Do not read, search, or list any files on this computer, do not download anything, and do not write or run any program or script (no python, no loops, no shell tricks, no calculators beyond doing arithmetic in your head/in your reasoning) --- think everything through yourself, one request per curl call. Do not use /state for other player ids. Final answer: per task, number of queries/experiments used, the design you submitted, and the graded result.
+\end{quote}
+For condition B the ground rules were replaced by:
+\begin{quote}\small
+Ground rules (important): you may write and run your own Python code as a private scratchpad (python3 is available; work only inside the directory \texttt{\textasciitilde/.hermes/cache/scratch/e3/} --- create it). All interaction with the hidden tasks must go through the server URL above (curl or Python requests to that URL). Do NOT read, search or list any other files or directories on this computer (in particular nothing under \texttt{\textasciitilde/repos} or any referee/grader code or data), do not download anything from the internet, and do not use /state for other player ids.
+\end{quote}
+The hydraulics batch, the only one dispatched after the control B instances had created skills, also contained the instruction ``Do not create or edit any skills or memory entries'' (and, for B, ``no pip install, no git clone''). Verbatim prompts with dispatch times: \file{exp/transcripts/prompts.json}.
+
+\paragraph{Batches.} Logic (e1--e4) ran first; control (h1--h4) and airfoil (w1--w4) ran concurrently next; hydraulics (v1--v4) ran last, after the skills created by h3 and h4 had been deleted. Start and end times are in \file{exp/transcripts/sessions.json}.
+
+\paragraph{Audit.} \file{exp/transcripts/audit\_transcripts.py} scans every tool call's full arguments, including code written to files, and writes \file{audit.json} and \file{AUDIT.md}. Over the 16 engineering sessions: no reference to any host other than \texttt{127.0.0.1}/\texttt{localhost}; no \texttt{file://} URL; A instances used only the shell tool (68--171 calls) and accessed no file; B instances accessed only their own scratch directory (no path outside it and no \texttt{../}); B instances additionally used the harness's file-writing, patch and background-process tools, the latter only to manage their own scripts; no subject called a skill-loading or memory tool; h3 and h4 each made two skill-creation calls after finishing. A search of the transcripts for \texttt{/state} requests found only the subjects' own player identifiers. The skill index in the engineering subjects' system prompt listed the study-describing skill by its one-line description, ``Use when asked to produce a full research paper'' (system-prompt hash recorded in \file{sessions.json}). The harness's generic system prompt is not deposited; its hash is.
+
+\paragraph{Ground-rule deviations.} e1 and h2 each ran one empty shell loop before a single \texttt{curl}; v1 issued two commands containing two \texttt{curl} calls each. None of these could reveal more than the permitted requests, and all requests were counted by the referee against the budget.

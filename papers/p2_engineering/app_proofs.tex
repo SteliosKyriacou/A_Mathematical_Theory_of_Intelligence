@@ -1,0 +1,54 @@
+\section{Proofs of the Recapitulated Results}
+\label{app:proofs}
+
+These proofs are reproduced from the companion paper \citep{companionP1} so that this paper is self-contained. Table~\ref{tab:leanmap} gives the Lean names of the machine-checked statements (namespace \lean{MTI}; files under \file{lean/MTI/MTI/}: \file{Theory.lean} T, \file{Extensions.lean} E, \file{Adaptive.lean} D, \file{Circuit.lean} C). Every listed theorem depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, or a subset of them (\file{lean/axioms\_output.txt}). In Lean, kernels are real-valued functions with only the hypotheses each proof uses; $\Lambda(P)$ is \lean{revelation P}.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}@{}}
+\toprule
+result & Lean name & file:line\\
+\midrule
+Thm.~\ref{thm:experience} & \lean{experience\_theorem}, \lean{experience\_theorem\_det}, \lean{control\_le\_revelation\_log} & T:69, E:47, T:121\\
+\quad cardinality & \lean{one\_le\_revelation}, \lean{revelation\_le\_card}, \lean{revelation\_le\_card\_worlds}, \lean{revelation\_det} & T:108, 100; E:152, 184\\
+Thm.~\ref{thm:tree} & \lean{revelation\_tree\_le}, \lean{revelation\_tree\_le\_paths}, \lean{revelation\_tree\_le\_pow}, \lean{tree\_experience\_theorem} & D:89, 124, 148, 159\\
+\quad private randomness & \lean{revelation\_coinMix\_le}, \lean{randomized\_experience\_theorem} & E:265, 284\\
+Thm.~\ref{thm:attainable} & \lean{success\_le\_bayesValue}, \lean{bayesValue\_attained}, \lean{blindValue\_le\_bayesValue}, \lean{bayesValue\_le\_revelation\_mul} & E:61, 73, 84, 95\\
+Lemma~\ref{lem:certificate} & \lean{certificate} (deterministic part) & E:361\\
+circuit checker & \lean{equiv\_iff}, \lean{equiv\_iff\_denote}, \lean{truthTable\_eq\_denote}, \lean{length\_allAssign} & C:199, 222, 239, 182\\
+\midrule
+Props.~\ref{prop:general}, \ref{prop:unbiased}; statistical part of Lemma~\ref{lem:certificate} & not formalized (proofs below) & --\\
+\bottomrule
+\end{tabular}
+\caption{Machine-checked statements used in this paper. Logarithmic forms carry positivity hypotheses because $\log0=0$ in Lean; the tree chain rule assumes a nonempty ambient alphabet.}
+\label{tab:leanmap}
+\end{table}
+
+\paragraph{Theorem~\ref{thm:experience}.} Exchange the order of summation: $s=\sum_o\sum_aQ(a\mid o)\sum_\theta\pi(\theta)P(o\mid\theta)S(\theta,a)$. Bound $P(o\mid\theta)$ by $m(o)=\max_{\theta'}P(o\mid\theta')$; since $\pi,S\ge0$, the inner sum is at most $m(o)\sum_\theta\pi(\theta)S(\theta,a)\le m(o)s_0$. Since $\sum_aQ(a\mid o)=1$, summing over $a$ and then $o$ gives at most $\Lambda(P)s_0$. For the cardinality bounds: $\sum_o\max_\theta P(o\mid\theta)\ge\sum_oP(o\mid\theta')=1$; each column maximum is at most 1 and at most the column sum, and $\sum_o\sum_\theta P(o\mid\theta)=|\Theta|$. For $o=f(\theta)$ the column maximum is 1 on $f(\Theta)$ and 0 elsewhere.
+
+\begin{proposition}[Arbitrary measurable worlds and designs]\label{prop:general}
+Let $\Theta$ and $A$ be measurable spaces, $\pi$ a probability measure on $\Theta$, $O$ countable, $\theta\mapsto P(o\mid\theta)$ measurable and stochastic, $S:\Theta\times A\to[0,1]$ jointly measurable, and $Q(\cdot\mid o)$ a probability measure on $A$. Then $s\le\Lambda(P)s_0$, where
+\[\Lambda(P)=\sum_o\sup_\theta P(o\mid\theta),\qquad s_0=\sup_a\int S(\theta,a)\,\pi(d\theta).\] For a deterministic quantized simulator $o=f(\theta)$, $\Lambda(P)=|f(\Theta)|\le|O|$.
+\end{proposition}
+\begin{proof}
+Let $m(o)=\sup_\theta P(o\mid\theta)$. For fixed $o$ and $a$,
+\[\int P(o\mid\theta)S(\theta,a)\,\pi(d\theta)\le m(o)\int S(\theta,a)\,\pi(d\theta)\le m(o)s_0.\] The integrand is nonnegative and jointly measurable, so by Tonelli's theorem integrating over $Q(da\mid o)$ gives at most $m(o)s_0$, and summing over $o$ gives $\Lambda(P)s_0$.
+\end{proof}
+
+\paragraph{Theorem~\ref{thm:tree}.} Induction on the tree. A leaf has $\Lambda=1$. At a root with channel $P$ and subtrees $T_o$, the leaves are pairs $(o,\ell)$ with $\ell$ a leaf of $T_o$, and
+\[
+\Lambda(P_{\mathrm{tree}})=\sum_o\sum_\ell\max_\theta P(o\mid\theta)P_{T_o}(\ell\mid\theta)\le\sum_om(o)\Lambda(P_{T_o})\le\Lambda(P)\max_o\Lambda(P_{T_o}),
+\]
+so $\Lambda(P_{\mathrm{tree}})$ is at most the maximum over paths of the product of the node factors. The node factor is at most $|O_v|$ by the cardinality bound, and the depth is at most $K$. For private randomness $r\sim\nu$ independent of $\theta$ selecting strategy $P_r$, the observation is $(r,o)$ and $\sum_{r,o}\max_\theta\nu(r)P_r(o\mid\theta)=\sum_r\nu(r)\Lambda(P_r)\le\max_r\Lambda(P_r)$.
+
+\paragraph{Theorem~\ref{thm:attainable}.} Write $v_o(a)=\sum_\theta\pi(\theta)P(o\mid\theta)S(\theta,a)$. Then $s=\sum_o\sum_aQ(a\mid o)v_o(a)\le\sum_o\max_av_o(a)=s^*$, with equality for the Bayes choice; the second inequality is Theorem~\ref{thm:experience} for the Bayes policy. For $s_0\le s^*$ use $\sum_oP(o\mid\theta)=1$: $\sum_\theta\pi(\theta)S(\theta,a)=\sum_ov_o(a)\le\sum_o\max_{a'}v_o(a')$.
+
+\begin{proposition}[Posterior-expected success is unbiased]\label{prop:unbiased}
+Let tasks $\theta_1,\dots,\theta_n$ be drawn from $\pi$, let an agent with strategy $\tau$ (possibly randomized, independently of $\theta$) produce transcripts $o_i$ and designs $a_i$, and let $p_{\mathrm{Bayes},i}=\max_a\Pr_\pi[S(\theta,a)=1\mid o_i]$ and $p_{\mathrm{sub},i}=\Pr_\pi[S(\theta,a_i)=1\mid o_i]$, computed under the posterior of $\pi$ given $o_i$. Then $\E[\frac1n\sum_ip_{\mathrm{Bayes},i}]=s^*(P_\tau)$ and $\E[\frac1n\sum_ip_{\mathrm{sub},i}]=s$.
+\end{proposition}
+\begin{proof}
+For one task, $\E[\max_a\Pr[S(\theta,a)=1\mid o]]=\sum_o\Pr(o)\max_a\sum_\theta\pi(\theta\mid o)S(\theta,a)=\sum_o\max_av_o(a)=s^*(P_\tau)$, by the formula of Theorem~\ref{thm:attainable} with $P=P_\tau$ (for a randomized strategy, condition on the coin and include it in $o$). Similarly, $\E[\Pr[S(\theta,a)=1\mid o]]=\E[S(\theta,a)]=s$ by the tower property, because $a$ depends on $\theta$ only through $o$. Linearity over tasks completes the proof.
+\end{proof}
+The plug-in $\log_2(\bar p_{\mathrm{Bayes}}/s_0)$ is consistent for $\Gamma^*(P_\tau)$ but, being a concave transform, slightly biased downward in small samples. In hydraulics and logic the tasks are drawn from the stated (conditioned) prior; in airfoil the posterior is computed under the exact table, which the players did not have.
+
+\paragraph{Lemma~\ref{lem:certificate}.} The combined experience $(o,o')$ is a two-stage adaptive channel, so by the adaptive chain rule (the two-node case of Theorem~\ref{thm:tree} with general node factors) $\Lambda\le\Lambda(P)\max_o\Lambda(P'(\cdot\mid\cdot,o))$, and Theorem~\ref{thm:experience} gives $s\le\Lambda(P)\Lambda(P')s_0$. Take logarithms. Under the sampling model, $s\ge p_{\mathrm{lo}}$ with probability at least $1-\delta$, and $R(P)\le\Rmax$.
