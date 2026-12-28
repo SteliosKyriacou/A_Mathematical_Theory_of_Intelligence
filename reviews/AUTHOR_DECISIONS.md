@@ -1,0 +1,3 @@
+- 2026-12-28: P1 title stays "A Mathematical Theory of Intelligence"; P1 will be rewritten in stages (incl. the coding theorem) to earn it.
+- 2026-12-28: Affiliation under the author's name: https://stylianoskyriacou.ai/ (Palo Alto, CA, USA), replacing Saisho.ai.
+- 2026-12-28: Battleship replaces Wordle as P1's running example.

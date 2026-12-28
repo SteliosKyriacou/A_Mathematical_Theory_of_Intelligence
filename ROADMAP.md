@@ -71,7 +71,7 @@ Additional author instruction: "also I really dont like the wordl example, i muc
 
 ## 2. Response
 
-We agree with the diagnosis (the four properties: unique quantity, exact for every instance, surprising, changes design) and with the advice on ordering: the big title goes to the paper that has a coding theorem. Three corrections to the proposed route:
+We agree with the diagnosis (the four properties: unique quantity, exact for every instance, surprising, changes design) and with the advice on ordering: the big title should rest on a coding theorem; the author's decision is to keep the title on P1 and grow P1 until it has one. Three corrections to the proposed route:
 
 ### 2.1 Uniqueness: the stated axioms do not single out R
 Additivity over independent tasks, monotonicity under Blackwell garbling and the 1-bit normalisation are satisfied by Shannon capacity and by every Sibson/Rényi α-capacity, α ∈ [1, ∞]. So "log Λ is the only quantity satisfying them" is false as stated. The theorem to prove instead:
@@ -103,12 +103,12 @@ The general memory-bounded theorem R_M(P,S) is research-level (years). A clean f
 ## 3. Plan
 
 **Phase A — P1 becomes the one-shot theory (days)**
-1. Retitle P1 (candidates: "How Much Control Can Experience Buy? A One-Shot Theory"; "The One-Shot Limits of Control from Experience") — author's choice pending.
+1. Title: **kept as "A Mathematical Theory of Intelligence"** (author decision). Strategy: the paper is rewritten in stages until its content earns the title — the one-shot theory, the α-family characterisation, the uncooperative-world coding theorem and the memory-bounded results are folded into P1 as they are proved (P4 material may merge into P1 rather than appear separately).
 2. Replace Wordle with Battleship as the running example in P1, with a Battleship kernel formalised in Lean.
 3. Add the α-family theorem and the operational characterisation of R (§2.1), proved in Lean where feasible.
 4. Diminishing-returns test on existing ladders.
 
-**Phase B — P4 "A Mathematical Theory of Intelligence" (weeks)**
+**Phase B — coding theorem (developed in papers/p4_theory, to be folded into P1) (weeks)**
 1. Uncooperative-world coding theorem (achievability, converse, separation, the no-encoder gap) for i.i.d.-component worlds; Lean where feasible.
 2. Raz-parity instance: the first memory-binding example.
 3. Separation experiment with blind agents on the engineering tasks.
@@ -116,4 +116,4 @@ The general memory-bounded theorem R_M(P,S) is research-level (years). A clean f
 **Phase C — later**
 Memory-bounded experience theorem for natural goal classes; contamination-certificate toolkit.
 
-Open author decisions: P1 title; whether Wordle is also removed from P3 (Battleship-only, Wordle to an appendix).
+Open author decisions: whether Wordle is also removed from P3 (Battleship-only, Wordle to an appendix).
