@@ -210,7 +210,7 @@ try:
                 ax.plot([a["L_used_mean"]], [a["s"]], "r*", ms=10)
                 ax.annotate(p, (a["L_used_mean"], a["s"]), fontsize=7)
         ax.set_yscale("log")
-        ax.set_xlabel("queries K (bits of leakage)")
+        ax.set_xlabel("queries K (bits of revealable information)")
         ax.set_ylabel("success rate s")
         ax.set_title("Digital logic: black-box circuit synthesis")
         ax.legend(fontsize=7)

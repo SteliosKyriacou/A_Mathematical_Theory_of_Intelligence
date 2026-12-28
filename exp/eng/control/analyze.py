@@ -3,7 +3,7 @@
 Per agent/player (over the tasks it submitted):
   s = successes / tasks;  Wilson 95% CI
   Gamma = log2(s / s0)    (bits of control; s0 from out/s0.json)
-  L_used = mean over tasks of sum_q log2|O_q| (worst-case leakage of the queries actually used; |O_freq| = 2988,
+  L_used = mean over tasks of sum_q log2|O_q| (worst-case revealable information of the queries actually used; |O_freq| = 2988,
            |O_step| = 243; deterministic channel, so Lambda_task <= prod |O_q| and by T1/T3 s_task <= Lambda_task * s0)
   eta = Gamma / L_used
   T1 ceiling = mean over tasks of min(1, 2^{L_task} * s0)
@@ -191,8 +191,8 @@ def figures(res, s0):
             ax.scatter(m["L_used_bits"], m["Gamma_bits"], marker="o", color="C3")
             ax.annotate(p, (m["L_used_bits"], m["Gamma_bits"]), fontsize=7, color="C3")
     ax.axhline(math.log2(1 / s0), color="k", ls=":", lw=0.8, label="log2(1/s0)")
-    ax.set_xlabel("L_used (bits, worst-case leakage)"); ax.set_ylabel("Γ = log2(s/s0) (bits)")
-    ax.set_title("Control family: control gained vs leakage"); ax.legend(fontsize=7)
+    ax.set_xlabel("L_used (bits, worst-case revealable information)"); ax.set_ylabel("Γ = log2(s/s0) (bits)")
+    ax.set_title("Control family: control gained vs revealable information"); ax.legend(fontsize=7)
     fig.tight_layout()
     for ext in ("png", "pdf"):
         fig.savefig(os.path.join(FIGS, f"eng_control_gamma_vs_L.{ext}"), dpi=150)

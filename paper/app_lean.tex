@@ -1,7 +1,7 @@
 \section{Lean Formalization: Map and Exact Statements}
 \label{app:lean}
 
-Table~\ref{tab:leanmap} maps each result to its Lean name. All are in namespace \lean{MTI}, and line numbers refer to \file{lean/MTI/MTI/Theory.lean} (T) or \file{lean/MTI/MTI/Wordle.lean} (W). Every listed theorem depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} (output of \file{lean/MTI/Axioms.lean}). The Lean identifier \lean{leakage P} denotes the revelation factor $\Lambda(P)=2^{R(P)}$; Lean names containing \lean{leakage} refer to it.
+Table~\ref{tab:leanmap} maps each result to its Lean name. All are in namespace \lean{MTI}, and line numbers refer to \file{lean/MTI/MTI/Theory.lean} (T), \file{lean/MTI/MTI/Wordle.lean} (W) or \file{lean/MTI/MTI/Circuit.lean} (C). Every listed theorem depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} (output of \file{lean/MTI/Axioms.lean}; for the circuit checker, of \texttt{\#print axioms}~\lean{MTI.Circuit.equiv\_iff}). The Lean identifier \lean{leakage P} denotes the revelation factor $\Lambda(P)=2^{R(P)}$; Lean names containing \lean{leakage} refer to it.
 
 \begin{table}[h]
 \centering\footnotesize
@@ -24,6 +24,7 @@ rank lemma & \lean{Wordle.card\_rank\_lt} & W:63\\
 Wordle (c) & \lean{Wordle.nongray\_count} & W:117\\
 Wordle (d) & \lean{Wordle.answer\_consistent}, \lean{Wordle.consistent\_history\_iff} & W:171, 179\\
 Wordle (e) & \lean{Wordle.indistinguishable} & W:190\\
+circuit checker & \lean{Circuit.equiv\_iff}, \lean{Circuit.equiv\_iff\_denote}, \lean{Circuit.length\_allAssign}, \lean{Circuit.truthTable\_length} & C:199, 222, 182, 235\\
 \midrule
 Props.~\ref{prop:mi}, \ref{prop:tight-any}, \ref{prop:consistent}; Lemma~\ref{lem:random}; Cor.~\ref{cor:wordle} & not formalized (short proofs in the text) & --\\
 \bottomrule
@@ -85,3 +86,14 @@ def feedback (g a : Word n) : Fin n → Color := fun i =>
   else if rank g a i < avail g a (g i) then .yellow else .gray
 \end{Verbatim}
 Properties (c) and (e) are \lean{nongray\_count}, $\#\{i:\text{feedback}_i\ne\text{gray},\ g_i=c\}=\min(\#_c(g),\#_c(a))$, and \lean{indistinguishable}: answers with identical feedback on every guess have identical histories and candidate sets.
+
+\paragraph{Circuit checker.} The task's netlists, their evaluation, and the soundness and completeness of the exhaustive equivalence check (\file{lean/MTI/MTI/Circuit.lean}):
+\begin{Verbatim}[fontsize=\footnotesize]
+def equiv (n : ℕ) (c₁ c₂ : Netlist) : Bool :=
+  (allAssign n).all fun l => output n (fun i => l.getD i false) c₁ == output n (fun i => l.getD i false) c₂
+
+theorem equiv_iff (n : ℕ) (c₁ c₂ : Netlist) :
+    equiv n c₁ c₂ = true ↔ ∀ x : Fin n → Bool, output n (toInp x) c₁ = output n (toInp x) c₂
+
+theorem length_allAssign : ∀ k, (allAssign k).length = 2 ^ k
+\end{Verbatim}

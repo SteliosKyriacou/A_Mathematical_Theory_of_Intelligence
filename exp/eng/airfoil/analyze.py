@@ -108,7 +108,7 @@ def main():
                      f"{v['Gamma']:.2f} | {v['mean_L_used']:.1f} | {eta} | {v['mean_p_post']:.3f} | "
                      f"{v['Gamma_expected']:.2f} | {v['mean_p_bayes_given_own_data']:.3f} | {v['mean_I_acq']:.2f} | "
                      f"{v['mean_queries']:.1f} | {f['cl_ok']}/{f['cd_ok']}/{f['cm_ok']}/{f['t_ok']}/{f['converged']} |")
-    lines.append("\nGamma = log2(s / mean s0); L_used = n_queries * log2|O| (worst-case leakage, T1/T3); eta = Gamma / L_used. "
+    lines.append("\nGamma = log2(s / mean s0); L_used = n_queries * log2|O| (worst-case revealable information, T1/T3); eta = Gamma / L_used. "
                  "E[p_post] = posterior success probability of the submitted design given the player's own observations "
                  "(uniform prior, exact); p_bayes = the same for the Bayes-optimal design (gap = conversion loss). "
                  "I_acq = log2(225 / #consistent worlds).\n")

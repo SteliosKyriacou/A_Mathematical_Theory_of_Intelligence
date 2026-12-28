@@ -1,0 +1,95 @@
+\section{Hard Tasks: Hidden-World Engineering Design}
+\label{sec:eng}
+
+Wordle is exactly solvable, but it is easy for a strong agent and its answers circulate on the internet. We therefore built four families of engineering design tasks that instantiate the theory \emph{exactly} and cannot have been memorized: digital logic synthesis, feedback control, hydraulic network rehabilitation and airfoil design. All code, rules and analyses are in \file{exp/eng/}; Appendix~\ref{app:eng} gives the details of each family.
+
+\subsection{Design}
+\label{sec:eng-design}
+
+Every task has the same structure, which maps one to one onto Definition~\ref{def:system}.
+\begin{itemize}
+  \item \textbf{World.} A hidden parameter vector $\theta$ is drawn from a prior that is stated exactly in the rules served to the player (a random-circuit generator, a distribution over plant parameters, a finite set of network conditions, or a finite set of flow conditions).
+  \item \textbf{Experience.} The agent may run up to $K$ experiments of its choice on the true world. Every output is \emph{quantized} to a published finite alphabet $O_q$, and the simulator is deterministic. By Theorems~\ref{thm:experience} and~\ref{thm:chain}, the revealable information of any adaptive experiment sequence is at most $L=\sum_q\log_2|O_q|$ bits, whatever the agent does.
+  \item \textbf{Goal and action.} The agent submits one design, which is graded by the same simulator on the true $\theta$. Success is binary: the design meets every specification or it does not.
+  \item \textbf{Blind value.} $s_0$ is the success probability of the best \emph{robust} design chosen without experiments, computed by optimizing over the design space against the prior (exhaustively or on a large prior sample, with a held-out or exact estimate). Control is $\Gamma=\log_2(s/s_0)$, the ceiling is $s\le\min(1,2^Ls_0)$, and $\eta=\Gamma/L$ uses the information bound $L$ of the experiments actually run.
+\end{itemize}
+Each family has 20 tasks, generated from fixed seeds after the model's training cutoff. Their hidden parameters are stored outside every player-visible path and were never published, so they cannot be in any training data. A referee HTTP server per family serves the rules, answers experiments, grades one submission per player and task, and reveals $\theta$ afterwards. No human baseline exists, but none is needed to interpret the results: the ceiling is mathematical, and the referees remain available, so that future humans and AI systems can take the same tasks under the same rules (new task sets come from new seeds).
+
+\paragraph{Why the world must be hidden.} The simulator of every family is fully specified in its rules, with its numerics, so that the only thing an agent does not know is $\theta$. This is deliberate. In a \emph{fully specified} design problem (known physics, known parameters), the best blind design already succeeds whenever any design does, so $s_0$ equals the best achievable success, $\Gamma=0$ is the most any agent can gain, and the experience theorem is vacuous. Such problems can still be very hard, but their difficulty is entirely \emph{computation}: finding the design that the known physics already determines. The theory prices only the information about $\theta$. Hiding $\theta$ makes the information bound bite, and whatever difficulty remains once the information is available is computation, the resource that Open Problem~\ref{op:computation} asks to price. The experiments below separate the two resources by running the same model with and without the means to compute.
+
+\begin{table}[!t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\raggedright\arraybackslash}p{0.195\textwidth}c>{\raggedright\arraybackslash}p{0.165\textwidth}>{\raggedright\arraybackslash}p{0.135\textwidth}c@{}}
+\toprule
+family & hidden world $\theta$ (prior) & experiment ($|O_q|$) & $K$ & design (success) & $s_0$ (95\% CI) & $\log_2\frac1{s_0}$\\
+\midrule
+logic & 6-input Boolean function from a random-circuit generator ($\ge12.85$ bits) & one truth-table row ($2$) & 16 & netlist of $\le8$ gates (exact equivalence) & 0.001397 (0.001396--0.001398) & 9.48\\
+control & stable plant: gain, 2 lags, delay, optional resonance and RHP zero (continuous) & frequency response ($2988$) or step sample ($243$) & 10 & PID + filter (overshoot, settling, GM, PM) & 0.0149 (0.0116--0.0192) & 6.07\\
+hydraulics & 163,800 network conditions: 2 blockages, roughness, demands, pump wear & one 4-m pressure bin under a chosen valve/pump setting ($16$) & 8 & $\le2$ pipe replacements + pump speed (pressure and tank-flow windows) & 0.0877 (0.0862--0.0894) & 3.51\\
+airfoil & 225 flow conditions: angle offset, Reynolds number, transition $N_{\mathrm{crit}}$ & quantized $C_l$ of a chosen NACA section and angle ($62$) & 6 & NACA 4-digit section + angle ($C_l$, $C_d$, $C_m$, thickness) & 0.0916 (mean; exact, 0.062--0.098 per task) & 3.45\\
+\bottomrule
+\end{tabular}
+\caption{The four hidden-world design families (Appendix~\ref{app:eng}). The simulators are an exact netlist evaluator, a ZOH/Tustin closed-loop simulator with exact margins, a Global Gradient (EPANET-equivalent) hydraulic solver, and XFOIL~6.99. The ceiling $\min(1,2^Ls_0)$ is not binding at full budget in any family; in logic it binds for $K\le9$. Sources: \file{exp/eng/*/out/}, \file{exp/eng/out/summary.json}.}
+\label{tab:eng-families}
+\end{table}
+
+\paragraph{Agents.} Each family has the same reference agents: the \emph{blind} robust design; \emph{random} experiments followed by the posterior-optimal design; and \emph{information-greedy} experiments (maximum entropy of the quantized outcome under the posterior) followed by the posterior-optimal design. The posterior is exact where the prior is finite (hydraulics, airfoil), a $10^9$-draw tabulation of the generator in logic, and a particle approximation in control. Control adds the textbook tuning rules of an engineer, Ziegler--Nichols and Tyreus--Luyben from the ultimate gain and period, and SIMC from a step-test model \citep{ziegler1942optimum,tyreus1992tuning,skogestad2003simple}; airfoil adds a decision-greedy agent that chooses experiments by their expected effect on the decision. The AI agents were fresh Claude instances (the model family of Section~\ref{sec:ai}), blind to the study, in two conditions. In condition \textbf{A} (\emph{reasoning only}) the agent could use \texttt{curl} to talk to the referee and nothing else: no code, no files. In condition \textbf{B} (\emph{private code scratchpad}) it could also write and run its own code in a private scratch directory, without access to the repository, the grader or the internet. Each instance played 10 tasks; two instances per condition and family cover all 20 tasks once, so that A and B play identical tasks (16 instances in all).
+
+\subsection{Results}
+\label{sec:eng-results}
+
+\begin{table}[!t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}llcccc|llcccc@{}}
+\toprule
+ & agent & succ. & $s$ & $\Gamma$ & $\eta$ & & agent & succ. & $s$ & $\Gamma$ & $\eta$\\
+\midrule
+\multirow{6}{*}{\rotatebox{90}{logic}} & blind & 0 & 0 & --- & --- & \multirow{8}{*}{\rotatebox{90}{control}} & blind & 0 & 0 & --- & ---\\
+ & random+post. & 17 & 0.85 & 9.25 & 0.58 & & Ziegler--Nichols & 0 & 0 & --- & ---\\
+ & \quad MC prior & & 0.54 & 8.59 & 0.54 & & Tyreus--Luyben & 0 & 0 & --- & ---\\
+ & greedy+post. & 19 & 0.95 & 9.41 & 0.59 & & SIMC & 2 & 0.10 & 2.75 & 0.03\\
+ & \quad MC prior & & 0.95 & 9.41 & 0.59 & & random+post. & 14 & 0.70 & 5.56 & 0.06\\
+ & & & & & & & greedy+post. & 20 & 1.00 & 6.07 & 0.06\\
+ & \textbf{A} (e1, e2) & \textbf{13} & 0.65 & 8.86 & 0.55 & & \textbf{A} (h1, h2) & \textbf{13} & 0.65 & 5.45 & 0.085\\
+ & & & {\scriptsize(0.43--0.82)} & {\scriptsize(8.28--9.20)} & & & & & {\scriptsize(0.43--0.82)} & {\scriptsize(4.86--5.78)} & \\
+ & \textbf{B} (e3, e4) & \textbf{20} & 1.00 & 9.48 & 0.59 & & \textbf{B} (h3, h4) & \textbf{20} & 1.00 & 6.07 & 0.053\\
+ & & & {\scriptsize(0.84--1.00)} & {\scriptsize(9.23--9.48)} & & & & & {\scriptsize(0.84--1.00)} & {\scriptsize(5.82--6.07)} & \\
+\midrule
+\multirow{6}{*}{\rotatebox{90}{hydraulics}} & blind & 3 & 0.15 & 0.77 & --- & \multirow{8}{*}{\rotatebox{90}{airfoil}} & blind & 1 & 0.05 & $-0.87$ & ---\\
+ & random+post. & 5$^{a}$ & 0.25 & 1.51 & 0.05 & & random+post. & 14 & 0.70 & 2.93 & 0.08\\
+ & greedy+post. & 19 & 0.95 & 3.44 & 0.11 & & greedy+post. & 14 & 0.70 & 2.93 & 0.08\\
+ & & & & & & & decision-greedy & 14 & 0.70 & 2.93 & 0.08\\
+ & & & & & & & max achievable & 14 & 0.70 & 2.93 & \\
+ & \textbf{A} (v1, v2) & \textbf{4} & 0.20 & 1.19 & 0.04 & & \textbf{A} (w1, w2) & \textbf{10} & 0.50 & 2.45 & 0.16\\
+ & & & {\scriptsize(0.08--0.42)} & {\scriptsize($-0.12$--2.25)} & & & & & {\scriptsize(0.30--0.70)} & {\scriptsize(1.71--2.94)} & \\
+ & \textbf{B} (v3, v4) & \textbf{20} & 1.00 & 3.51 & 0.13 & & \textbf{B} (w3, w4) & \textbf{13} & 0.65 & 2.83 & 0.21\\
+ & & & {\scriptsize(0.84--1.00)} & {\scriptsize(3.26--3.51)} & & & & & {\scriptsize(0.43--0.82)} & {\scriptsize(2.24--3.16)} & \\
+\bottomrule
+\end{tabular}
+\caption{Successes out of the 20 tasks of each family (the same tasks for every agent), success rate $s$, control $\Gamma=\log_2(s/s_0)$ in bits with the $s_0$ of Table~\ref{tab:eng-families}, and $\eta=\Gamma/L$, where $L$ is the mean information bound of the experiments actually run (A and B: logic 16, 16; control 64, 114; hydraulics 31, 28; airfoil 16, 13 bits; references use the full budget). A: reasoning only; B: code scratchpad. Parentheses: Wilson 95\% CIs for $s$, mapped to $\Gamma$. MC prior: the same agent on 1000 fresh functions. ``---'': $s=0$ or no experiments. $^{a}$Random agent: 10 of 40 runs (two seeds per task). Sources: \file{exp/eng/out/summary.json} and the per-family analyses.}
+\label{tab:eng-results}
+\end{table}
+
+Table~\ref{tab:eng-results} and Figure~\ref{fig:eng-summary} give the results.
+
+\paragraph{The tasks are hard without experiments and solvable with them.} Blind robust designs succeed in 0.1--9\% of worlds, and textbook control tuning fails almost always (Ziegler--Nichols and Tyreus--Luyben 0 of 80 plants, SIMC 3 of 80 including calibration plants), because the instance-specific settling bound is tight. Random experiments with Bayes-optimal design reach 25--85\%, and information-greedy experiments with Bayes-optimal design 95--100\% (in airfoil, all 14 of the 14 winnable tasks). The ceiling of Theorem~\ref{thm:experience} is never violated, and at full budget it is never binding: in control a single experiment can already carry 7.9--11.5 bits against $\log_2(1/s_0)=6.07$ bits, so there $\eta$ is necessarily small and uninformative. Logic is the family in which $\eta$ is meaningful, because each experiment reveals at most one bit: at $K=4$ the greedy agent gains $\Gamma=3.91$ bits from at most 4 revealable bits, $\eta=0.98$, close to the bound of the theorem (random experiments: $0.86$; Appendix~\ref{app:eng-logic}). At $K=16$, $\eta\le\log_2(1/s_0)/16=0.593$ for every agent, a value that condition B attains.
+
+\paragraph{Reasoning alone versus reasoning with computation.} Across the four families, the reasoning-only agent succeeds on 20--65\% of tasks (40 of 80 in total), and the same model with a private code scratchpad on 65--100\% (73 of 80). Measured against what is achievable, condition B solves 20/20 in logic, control and hydraulics and 13 of the 14 winnable airfoil tasks; condition A solves 13/20, 13/20, 4/20 and 10 of the 14 winnable. On identical tasks, B succeeded where A failed 34 times and A succeeded where B failed once (exact McNemar test, $p=2\times10^{-9}$; per family $p=0.016$, $0.016$, $3\times10^{-5}$ and $0.38$ for airfoil). Each B instance independently re-derived the Bayes-optimal strategy from the rules: it wrote a sampler or enumerator of the stated prior (a C Monte Carlo sampler of the circuit generator; an exact enumeration of all 163,800 hydraulic worlds), a simulator reproducing the grader's numerics from the rules text (the hydraulic B agents' solvers matched the grader exactly), chose experiments by maximum outcome entropy or by their effect on the decision, and submitted the design that is robust across the worlds still consistent with the data. In the theory's terms, condition B reached the information-greedy reference, while condition A often acquired the information but failed to turn it into control.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{figs/eng_summary.pdf}
+\caption{Success on the 20 tasks of each family for reference agents, the reasoning-only AI agent (A) and the same model with a private code scratchpad (B), with Wilson 95\% CIs. Dotted: blind value $s_0$. Dashed: the revealable-information ceiling $\min(1,\Lambda s_0)$, which equals 1 at full budget in logic, control and hydraulics; for airfoil, the maximum achievable 14/20, since six task worlds admit no design that meets the drag specification. Source: \file{exp/eng/summary\_fig.py}.}
+\label{fig:eng-summary}
+\end{figure}
+
+\paragraph{Where the reasoning-only agent loses.} The acquisition/conversion decomposition of Section~\ref{sec:measure} locates the losses. In \emph{logic} we can check, for each failure, whether the true function was the posterior mode given the agent's own observations. All 3 failures of e1 are acquisition failures: the truth was not the mode, so even a Bayes agent with the same data would have failed, while e1 submitted the posterior mode every time. All 4 failures of e2 are conversion failures: the truth was the mode (posterior probability 0.21--0.29), but e2 submitted a different consistent function. In \emph{control}, every A failure met both stability margins and missed the overshoot bound (by 2.6--7.6 percentage points; 3 tasks) or the instance-specific settling bound (by 7--39\%; 5 tasks, one task missing both): hand-tuning from a frequency-response sketch gets close but cannot compute a closed-loop step response accurately. In \emph{hydraulics}, A did no better than the blind robust design (4/20 against 3/20, $\Gamma$ CI including 0). Re-solving the A agents' own experiment data with the posterior-optimal design succeeds on 9 of their 20 tasks. Of the 15 tasks lost relative to the greedy agent, 5 are therefore conversion losses and 10 acquisition losses: their experiments left a median of 222--538 consistent worlds, whereas the greedy agent identifies the world exactly in 18 of the 20 tasks. Choosing informative experiments also requires computation, since it requires tracking the posterior. A pump-speed change of $0.01$ moves the tank flow by about 4~L/s, the entire width of the flow window, so a design must be computed, not estimated. In \emph{airfoil}, both conditions lose some posterior success relative to the Bayes design given their own data (Appendix~\ref{app:eng-airfoil}), and the A--B difference is not significant.
+
+\paragraph{When the channel cannot reveal what the decision needs.} The airfoil family shows a limit of a different kind. Experiments report only the lift coefficient, while the binding specification is drag, which depends strongly on the Reynolds number and the transition parameter. These affect lift only through small viscous corrections, comparable to the $0.05$ quantization step. An agent holding the exact simulator can still decode them (the reference agents identify the world in 3--4 experiments), but the B agents had no XFOIL (downloading it was not permitted) and wrote their own panel method with a boundary-layer drag model, which ranked designs correctly but was biased by 15--25\% in drag. For them, the decision-relevant information was effectively not revealable through the channel, and no computation on their side could recover it. In addition, 6 of the 20 task worlds admit no design that meets the drag bound, so the maximum achievable is 14/20.
+
+\paragraph{Disclosures.} (i) After finishing, the two control B instances saved their strategies as reusable ``skills'' in the shared agent skills directory. These were deleted before any later batch; the only later batch played a different family (hydraulics), and its instances were instructed not to create skills or memory. (ii) Instances occasionally broke minor ground rules (an empty shell loop before a \texttt{curl}; two \texttt{curl} calls in one command), with no effect on the information they could obtain. (iii) The B instances' code stayed in their scratch directories; an audit of the transcripts found no attempt to read the referee's files, and the transcripts are available. (iv) The samples are small (20 tasks per condition and family, two instances per condition) and come from one model family. (v) The generators and seeds are in the repository, so the present task sets will not stay unmemorizable once published; fresh seeds yield fresh tasks.
+
+\paragraph{Interpretation.} With the information held fixed (same tasks, same experiment budget, same model), giving the agent the means to compute raised success from 50\% to 91\% of tasks and brought it to the level of a Bayes-optimal reference. The theory explains the ceiling that both conditions respect; it does not explain the gap between them, which is the price of computation in the sense of Section~\ref{sec:computation}. These experiments do not answer Open Problem~\ref{op:computation}, but they show that the price is large for a strong model that reasons without computing. It is paid at the conversion step in every family (wrong choices among candidates the agent had already narrowed down, designs that narrowly miss a specification) and, where choosing experiments itself requires posterior computation, as in hydraulics, also at the acquisition step.

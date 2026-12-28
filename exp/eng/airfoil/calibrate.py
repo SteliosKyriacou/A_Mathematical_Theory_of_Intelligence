@@ -141,7 +141,7 @@ def summarize(rows):
             lines.append(f"| {ag} | {K} | {s:.4f} | {g:.2f} | {L:.1f} | {g / L:.3f} | {min(1.0, fam['s0'] * N_OUT ** K):.3f} | "
                          f"{lam:.1f} | {min(1, lams0):.3f} | {inst:.1f} |")
     lines.append(f"| full information (oracle) | – | {fam['s_full']:.4f} | {math.log2(fam['s_full'] / fam['s0']):.2f} | – | – | – | – | – | – |")
-    lines.append("\nThe worst-case T1 ceiling |O|^K s0 is not binding for K >= 1 (|O| = 62). The exact leakage of a "
+    lines.append("\nThe worst-case T1 ceiling |O|^K s0 is not binding for K >= 1 (|O| = 62). The exact revelation factor of a "
                  "deterministic channel equals the number of distinct transcripts Lambda <= |Theta| = 225; "
                  "per-agent ceilings Lambda*s0 (per task, then averaged) are shown.\n")
     return fam, "\n".join(lines) + "\n"

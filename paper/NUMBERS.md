@@ -86,6 +86,41 @@ then `exp/analyze_ai.py`, `exp/analyze_ai_pooled.py`; second wave: `bash exp/v2/
 | memorization probe: 6/40 exact (comma, frame, mount, shame, solar, tangy), +6 same-set wrong-day; chance 0.017; 8.4 bits = log2(0.15·2315); recent 0/30; memory "~2024–early 2025" | `exp/v2/out/memorization_probe.md` |
 | 140 games = 40 + 40 + 30 + 30; 18 game-playing instances = 8 + 10; 2 probe instances | as above |
 
+## Certified contamination detection (Sec. Discussion "Certified contamination detection"; Sec. 5.3 probe paragraph)
+| number | source |
+|---|---|
+| 6/40 date-cued recall; one-sided 95% Clopper–Pearson lower bound 0.06740; log2(0.0674·2315) = 7.29 bits; point estimate log2(0.15·2315) = 8.44 bits | `exp/v2/out/memorization_probe.md` (6/40); recomputed `scipy.stats.beta.ppf(0.05, 6, 35)` = 0.067401 → 7.2857 bits |
+
+## Hidden-world engineering tasks (Sec. 6 "Hard Tasks", Tables 6–7, Fig. eng_summary, App. D)
+All per-family numbers re-computed on 2026-12-27 by `exp/eng/<family>/analyze.py` (outputs unchanged by the re-run);
+cross-family/condition numbers by `exp/eng/summary_fig.py` → `exp/eng/out/summary.{json,md}`.
+| number | source |
+|---|---|
+| spec: 20 tasks/family, seeds 2027 + 600/300/400/500 + i (logic/control/fluids/airfoil), referee ports 8781–8784 | `exp/eng/ENG_SPEC.md`, family READMEs |
+| logic: K=16, |O|=2, G=8; prior 10^9 draws, 374,143,642 accepted, 1,720,248 distinct, entropy ≥12.85 bits; s0=0.001397 [0.001396,0.001398]; log2 1/s0 = 9.48; ceiling binds K≤9; 720 relabellings | `exp/eng/logic/README.md`, `out/s0.json` |
+| logic MC calibration table (K=4..20, greedy/random s, η; greedy η=0.978 at K=4, random 0.856; blind 2/1000) | `exp/eng/logic/out/calibration.json`, README table |
+| logic official tasks: blind 0/20, random 17/20 (Γ 9.25, η 0.578), greedy 19/20 (Γ 9.41, η 0.588); MC random 0.537 (Γ 8.59), greedy 0.948 (Γ 9.41); reseeded random 64/100; median surprisal 11.3 vs 11.5 | `exp/eng/logic/out/ai_summary.json`, `ref_tasks.json`, README |
+| logic AI: e1 7/10, e2 6/10, e3 10/10, e4 10/10; I = 11.34/10.31/12.24/11.18 bits; query eff 0.81/0.81/1.00/1.00; gates 2.4/2.1/6.3/6.3 | `exp/eng/logic/out/ai_report.md`, `ai_per_game.csv` |
+| logic decomposition: e1 failures lg05, lg06, lg10 truth≠MAP, design=MAP; e2 failures lg14, lg15, lg17, lg20 truth=MAP (post. MAP prob 0.21–0.29), design≠MAP | `exp/eng/logic/out/ai_per_game.csv` |
+| Circuit.lean 238 lines; equiv_iff (C:199), equiv_iff_denote (222), length_allAssign (182), truthTable_length (235); axioms propext/Classical.choice/Quot.sound; lake build OK; no sorry | `lean/MTI/MTI/Circuit.lean`; `lake build` and `#print axioms MTI.Circuit.equiv_iff` run 2026-12-27 |
+| difftest 100,000 truth tables + 100,000 pairs (33,334 rewrite / 33,333 mutate / 33,333 random), 0 mismatches | `exp/eng/logic/out/difftest.json` |
+| control: K=10; |O_freq| = 83×36 = 2988 (11.54 bits), |O_step| = 243 (7.92 bits); s0 = 0.0149 [0.0116,0.0192] (12,000 plants, held-out third), log2 1/s0 = 6.07; reference grid 6364 designs | `exp/eng/control/README.md`, `out/s0.json` |
+| control refs official: blind 0/20, ZN 0/20, TL 0/20, SIMC 2/20 (Γ 2.75, L 79), random 14/20 (Γ 5.56, L 99), greedy 20/20 (Γ 6.07, L 107); pooled 80: greedy 0.963 (77/80), sweep 0.938, random 0.713, SIMC 0.037 (3/80), ZN/TL 0; calib greedy 57/60 = 0.95; K=2/4/6 greedy 0.33/0.73/0.80 | `exp/eng/control/out/analysis.json`, `analysis.md` |
+| control AI: h1 6/10, h2 7/10 (mean queries 5.8, 5.7), h3 10/10, h4 10/10 (10.0); η 0.085/0.085/0.053/0.054 | `exp/eng/control/out/analysis.md` |
+| control A failures: overshoot misses 17.6/13.6/12.6 % (c03, c04, c15), settling 20.09 vs 17.9, 63.18 vs 51.9, 22.53 vs 21.1, 25.97 vs 19.8, 62.89 vs 45.2 s (+7…+39 %); all margins met | `exp/eng/control/out/analysis.json` (players.*.per_task.grade) |
+| hydraulics: 163,800 worlds; feasible 0.6597; 36,900 designs; |O|=16; K=8; s0 = 0.0877 [0.0862,0.0894]; log2 1/s0 = 3.51; EPANET max 0.14 m, 3597/3600 readings identical | `exp/eng/fluids/README.md`, `out/s0.json`, `out/VALIDATION.md` |
+| hydraulics refs official: blind 3/20 (Γ 0.77), random K=8 10/40 = 0.25 (Γ 1.51), greedy K=2/4/6/8 0.20/0.45/0.80/0.95 (Γ 3.44 at K=8), identified 0.90 (18/20); calib greedy K=8 0.975 | `exp/eng/fluids/out/analysis.json`, `ANALYSIS.md` |
+| hydraulics AI: v1 3/10, v2 1/10, v3 10/10 (L 23.2 → 5.8 exps), v4 10/10 | `exp/eng/fluids/out/ANALYSIS.md` |
+| hydraulics conversion: Bayes design from own data succeeds 4 (v1) + 5 (v2) = 9/20; p_post submitted 0.40/0.35 vs Bayes 0.50/0.48; median consistent worlds 537.5 (v1), 222 (v2), 2.5 (v3), 1 (v4) | `exp/eng/fluids/out/player_conversion.json` (`player_conversion.py`) |
+| airfoil: 225 worlds; |O| = 62 (5.95 bits); K=6; 3920 designs; s0 mean 0.0916 (0.062–0.098), exact; log2(1/0.0916) = 3.45; 6/20 infeasible task worlds, max 14/20; prior full-information 0.794 | `exp/eng/airfoil/README.md`, `out/calibration.json`; winnable flags `exp/eng/out/summary.json` |
+| airfoil refs: K=1 random/info/decision 0.608/0.648/0.658; K=6 random 0.773, info/decision 0.794; instance successes 14/20 for all three at K=6; blind 1/20 | `exp/eng/airfoil/README.md` (family averages table) |
+| airfoil validation: 0012 slope +9 %, 2412 α_L0 −0.14°, cd_min −14.5 % | `exp/eng/airfoil/README.md` |
+| airfoil AI: w1 5/10, w2 5/10, w3 7/10, w4 6/10; fails all include cd (w1 5 incl. 1 cm, w2 5, w3 3, w4 4); p_post 0.464/0.454/0.418/0.576; p_bayes 0.564/0.682/0.474/0.623 | `exp/eng/airfoil/out/ai_analysis.md` |
+| condition table: logic A 13/20 s 0.65 [0.43,0.82] Γ 8.86 [8.28,9.20] η 0.554, B 20/20 Γ 9.48 [9.23,9.48] η 0.593; control A 13/20 Γ 5.45 [4.86,5.78] L 64.2 η 0.085, B 20/20 Γ 6.07 [5.82,6.07] L 114.0 η 0.053; hydraulics A 4/20 Γ 1.19 [−0.12,2.25] L 31.4 η 0.038, B 20/20 Γ 3.51 [3.26,3.51] L 27.6 η 0.127; airfoil A 10/20 Γ 2.45 [1.71,2.94] L 15.8 η 0.155, B 13/20 Γ 2.83 [2.24,3.16] L 13.4 η 0.211 | `exp/eng/out/summary.json`, `summary.md` |
+| pooled A 40/80 (50 %), B 73/80 (91 %); discordant B-only 34, A-only 1, McNemar p = 2.1e−9; per family p 0.0156/0.0156/3.05e−5/0.375; airfoil share of winnable A 0.714, B 0.929 | `exp/eng/out/summary.json` |
+| airfoil reference Γ = log2(0.70/0.0916) = 2.93; blind −0.87; η ref 2.93/35.7 = 0.08 | derived from README values |
+| 16 engineering instances (2 per condition × family); 36 subject instances total = 8 + 10 + 16 + 2 | player logs (`exp/eng/*/data/*log*.jsonl`, non-test players) |
+
 ## Not computed by the repo (from literature)
 - 3.421 average / salet (Bertsimas & Paskov).
 - Shannon quotations (Shannon 1948).

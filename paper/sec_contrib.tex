@@ -1,13 +1,13 @@
-% Contributions (CRediT-style). In main.pdf the five Claude agents are authors; in main_submission.pdf
+% Contributions (CRediT-style). In main.pdf the six Claude agents are authors; in main_submission.pdf
 % (venue-policy variant) the same table appears as an AI contribution statement.
 \ifsubmission
 \section*{AI Contribution Statement}
 \addcontentsline{toc}{section}{AI Contribution Statement}
-This work was produced with substantial contributions from Claude, an Opus-class large language model developed by Anthropic, acting as several cooperating agents. Under the policies of arXiv and JMLR, AI systems are not eligible for authorship, so this version lists the human author alone. Table~\ref{tab:contrib} sets out the division of labour so that readers can weigh each part of the work accordingly. A separate version of this paper lists the five Claude agents as authors at the human author's direction. \emph{The human author takes full responsibility for all content of this paper}.
+This work was produced with substantial contributions from Claude, an Opus-class large language model developed by Anthropic, acting as several cooperating agents. Under the policies of arXiv and JMLR, AI systems are not eligible for authorship, so this version lists the human author alone. Table~\ref{tab:contrib} sets out the division of labour so that readers can weigh each part of the work accordingly. A separate version of this paper lists the six Claude agents as authors at the human author's direction. \emph{The human author takes full responsibility for all content of this paper}.
 \else
 \section*{Author Contributions}
 \addcontentsline{toc}{section}{Author Contributions}
-Authors 2--6 are agents of Claude, an Opus-class large language model developed by Anthropic. Table~\ref{tab:contrib} gives each author's contributions in CRediT terms. \emph{The human author takes full responsibility for all content of this paper.}
+Authors 2--7 are agents of Claude, an Opus-class large language model developed by Anthropic. Table~\ref{tab:contrib} gives each author's contributions in CRediT terms. \emph{The human author takes full responsibility for all content of this paper.}
 \fi
 
 \begin{table}[!htbp]
@@ -23,8 +23,9 @@ Claude, formal-proof agent & Formal analysis, Software, Validation & Lean~4/Math
 Claude, experiments agent & Software, Data curation, Investigation, Formal analysis & Acquisition and cleaning of the MCM data, Wordle solvers, first referee server, human-data and synthetic analyses.\\
 Claude, unbiased-data and contamination agents & Data curation, Investigation, Software, Formal analysis & NYT WordleBot and Kaggle analyses, second referee server, recent-puzzle and abstract-alphabet game sets, memorization probe.\\
 Claude, manuscript agent & Writing -- original draft, Visualization, Validation & Drafting, figures, bibliography verification, provenance of every number (\file{paper/NUMBERS.md}).\\
+Claude, engineering-tasks agents & Methodology, Software, Investigation, Validation, Formal analysis & Design, implementation, validation and calibration of the four hidden-world engineering task families (logic, control, hydraulics, aerodynamics): priors, simulators, referees, blind values, reference agents, analyses, and the verified circuit checker (Section~\ref{sec:eng}, Appendix~\ref{app:eng}).\\
 \bottomrule
 \end{tabular}
-\caption{Contributions. The 18 Claude instances that played the Wordle games and the two that answered the memorization probe were experimental subjects, blind to the study; they are acknowledged, not credited here.}
+\caption{Contributions. The 18 Claude instances that played the Wordle games, the two that answered the memorization probe and the 16 that played the engineering tasks were experimental subjects, blind to the study; they are acknowledged, not credited here.}
 \label{tab:contrib}
 \end{table}

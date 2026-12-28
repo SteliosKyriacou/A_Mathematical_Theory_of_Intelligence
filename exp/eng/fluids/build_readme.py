@@ -60,6 +60,7 @@ roughness class, two large-customer demands, pump wear and the district demand f
 | test_client.py | end-to-end referee test (player `test*`, excluded from analysis) |
 | agents.py, run_refs.py, run_refs.sh | reference agents (blind / random + posterior design / info-greedy + posterior design) |
 | analyze.py | s, Gamma, L_used, eta, T1 ceiling for reference agents and for players in the referee log -> out/ANALYSIS.md |
+| player_conversion.py | acquisition/conversion decomposition of AI players (consistent set, posterior-optimal design from their own data) -> out/player_conversion.json |
 | build_readme.py, run_all.sh | this README; full pipeline |
 
 ## Rules text (verbatim, GET /rules)

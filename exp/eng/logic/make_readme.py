@@ -36,7 +36,7 @@ bc = s0j["blind_circuit"]
 txt = f"""# Engineering family: DIGITAL LOGIC (black-box circuit induction + synthesis)
 
 Hidden world θ = a 6-input Boolean function f drawn from a documented random-circuit prior; experiments =
-single-row evaluations f(x) ∈ {{0,1}} (|O_q| = 2, so each query leaks ≤ 1 bit; deterministic channel ⇒
+single-row evaluations f(x) ∈ {{0,1}} (|O_q| = 2, so each query can reveal ≤ 1 bit about the world; deterministic channel ⇒
 Λ ≤ 2^K); design = a netlist of ≤ G = 8 gates; success iff it equals f on all 64 rows.
 
 * Referee: `http://127.0.0.1:8781` (systemd user unit `mti-eng-logic`, `Restart=always`, enabled; state rebuilt
@@ -117,7 +117,7 @@ Full `lake build` passes.
 * s0 and the agents' prior are Monte-Carlo estimates (10^9 raw draws); functions never sampled have
   probability ≲ 10^-9 each but the unsampled tail has non-zero total mass (singletons: {s0j.get('singleton_functions', 'n/a')} of the
   distinct functions), so the reference agents are near- but not exactly Bayes-optimal.
-* L_used = K is the worst-case leakage bound (1 bit/query); actual information I = −log2 P(consistent set) is
+* L_used = K is the worst-case bound on revealable information (1 bit/query); actual information I = −log2 P(consistent set) is
   reported per game by `analyze.py` and is ≤ K.
 * An AI player that knows the generator can reproduce the prior table itself; this is intended (the prior is
   public, the draw is not). Truth tables are unmemorizable (fresh seeds).
