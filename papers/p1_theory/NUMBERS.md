@@ -60,6 +60,12 @@ P1 quotes no results from the companion papers (the Battleship prior marginals i
 | hedge example: s0 = 0.9, V(10/9) = 0.911, R = log2(10/9) = 0.152, Γ* = log2(0.9111/0.9) = 0.018 | value_bits.json hedge; *derived* `math.log2(10/9)`=0.152, `math.log2(0.91111/0.9)`=0.0177 |
 | Gaussian location Λ = 1 + 2B/(σ√(2π)) | App. A proof (closed form; Prop. general-theta) |
 
+## Pricing computation (Sec. 10.1 "Why computation is the open question")
+| number | source |
+|---|---|
+| greedy menu loses at most log2(e/(e−1)) ≈ 0.66 bits against D(k); under P ≠ NP worst-case loss ≥ log2(1/(1−1/e+δ)) (Feige 1998) | *derived* `math.log2(math.e/(math.e-1))` = 0.6617; greedy constant c_k ≥ 1−1/e (Thm. value (iv)) |
+| turbo codes 1993, LDPC 1962 / rediscovery 1996, polar codes 2009: "four to six decades" after Shannon 1948 | refs.bib (berrou1993turbo, gallager1962ldpc, mackay1996ldpc, arikan2009polar); 1993−1948 = 45, 2009−1948 = 61 |
+
 ## α-family (Sec. 7 "Why revealable information? The α-family"; proofs in supplement S3)
 Recompute with `.venv/bin/python papers/p1_theory/scripts/alpha_family.py` (seed 20261228, ~1 min; 28 checks, all PASS)
 → `papers/p1_theory/scripts/out/alpha_family.json` ("AF" below). Closed forms: C_α(BEC_β) = (α/(α−1)) log2(1−β+β·2^{(α−1)/α}),
