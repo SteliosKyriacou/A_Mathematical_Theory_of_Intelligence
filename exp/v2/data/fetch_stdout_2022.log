@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/stelios/repos/mti/exp/v2/fetch_wordlebot.py", line 80, in <module>
+    main()
+  File "/home/stelios/repos/mti/exp/v2/fetch_wordlebot.py", line 67, in main
+    sol = json.loads(pf.read_text())["solution"]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stelios/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stelios/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stelios/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+done 2023-01-01 2023-12-31

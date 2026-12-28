@@ -1,0 +1,30 @@
+{
+ "n_tt": 100000,
+ "n_eq": 100000,
+ "mismatches": 0,
+ "first_mismatches": [],
+ "by_kind": {
+  "TT": {
+   "n": 100000,
+   "agree": 100000,
+   "equal_pairs": 0
+  },
+  "EQ-rewrite": {
+   "n": 33334,
+   "agree": 33334,
+   "equal_pairs": 33334
+  },
+  "EQ-mutate": {
+   "n": 33333,
+   "agree": 33333,
+   "equal_pairs": 20267
+  },
+  "EQ-random": {
+   "n": 33333,
+   "agree": 33333,
+   "equal_pairs": 400
+  }
+ },
+ "exe": "/home/stelios/repos/mti/lean/MTI/.lake/build/bin/circuit_eval",
+ "seconds": 36.03368806838989
+}

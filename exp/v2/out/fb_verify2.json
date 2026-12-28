@@ -1,0 +1,16 @@
+{
+ "M": {
+  "pairs": 60466176,
+  "lean_vs_vectorised_mismatch": 0,
+  "lean_vs_python_mismatch": 0
+ },
+ "R_allowed_x_30": {
+  "pairs": 389160,
+  "lean_vs_vectorised_mismatch": 0,
+  "lean_vs_python_mismatch": 0
+ },
+ "R_allowed_x_allowed_random": {
+  "pairs": 2000000,
+  "lean_vs_vectorised_mismatch": 0
+ }
+}

@@ -1,0 +1,18 @@
+\section*{Reproducibility Statement}
+\label{sec:repro}
+
+All code, data, proofs and outputs are in one repository. \file{THEORY.md} states the definitions and theorems. \file{lean/MTI/MTI/Theory.lean} and \file{Wordle.lean} contain the Lean proofs and the verified feedback kernel; \file{lean/MTI/Axioms.lean} and \file{lean/check\_vectors.sh} audit axioms and test the kernel; \file{lean/REPORT.md} documents deviations. \file{exp/} holds the first-wave pipeline (data cleaning, reference agents, human analysis, synthetic checks, referee and AI-game analyses; summary in \file{exp/RESULTS.md}), and \file{exp/v2/} the second wave (NYT WordleBot and Kaggle pipelines, summarized in \file{exp/v2/RESULTS\_v2.md}; second referee, secrets, reference agents and analysis of sets O, R and M, documented in \file{exp/v2/REFEREE2.md}; memorization probe in \file{exp/v2/out/memorization\_probe.md}). \file{paper/NUMBERS.md} maps every number in this paper to its source file.
+\begin{Verbatim}[fontsize=\footnotesize]
+# Lean 4 proofs (toolchain leanprover/lean4:v4.38.0-rc2, Mathlib via lake cache)
+cd lean/MTI && lake build && lake build wordle_fb
+lake env lean Axioms.lean          # #print axioms for all 24 main theorems
+../check_vectors.sh                # 5,459,241 vectors, expect mismatches=0
+# First wave (~2 min on 16 cores; seeds fixed; --download re-fetches raw data); referee on :8777
+bash exp/run_all.sh && .venv/bin/python exp/analyze_ai.py && .venv/bin/python exp/analyze_ai_pooled.py
+# Second wave: human baselines and AI games (referee on :8778)
+bash exp/v2/run_v2.sh && .venv/bin/python exp/v2/fig_gamma_v2.py
+cd exp/v2 && ../../.venv/bin/python ref_agents2.py M R && ../../.venv/bin/python analyze_ai2.py
+# Paper: primary version (six authors) and venue-policy variant
+cd paper && ../tectonic main.tex && ../tectonic main_submission.tex
+\end{Verbatim}
+Raw data files are pinned by SHA-256 (\file{exp/data/SOURCES.sha256}, \file{exp/v2/data/raw\_wordlebot/SHA256SUMS}). The official COMAP archive is behind a member login, so the MCM data were taken from two public mirrors that agree cell for cell except for two hand-fixed misspellings in one of them. The LLM agents' games are logged request by request (\file{exp/data/ai\_games.jsonl}, \file{exp/v2/data/ai\_games2.jsonl}), and the analyses recompute every feedback string from the logged guesses and check it against the referee's response.

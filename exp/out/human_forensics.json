@@ -1,0 +1,175 @@
+{
+ "s0": 0.00043196544276457883,
+ "first_try_daymean": 0.004689409788826401,
+ "first_try_daymean_CI95": [
+  0.003906073868149221,
+  0.005541631085553508
+ ],
+ "first_try_reportweighted": 0.00731015666939355,
+ "first_try_rounding_bounds_daymean": [
+  0.0027793296089385477,
+  0.009692737430167598
+ ],
+ "implied_bits_daymean": 3.4404185494211035,
+ "implied_bits_CI95": [
+  3.176731425916792,
+  3.68132286519301
+ ],
+ "implied_bits_rounding_bounds": [
+  2.6857491316522664,
+  4.487916363686878
+ ],
+ "implied_bits_vs_norepeat_prior_daymean": 3.176626935262983,
+ "norepeat_prior_gain_bits_range": [
+  0.131719426212658,
+  0.3995411629556755
+ ],
+ "frac_days_p1_ge1pct": 0.38268156424581007,
+ "n_days_lower_rounding_bound_above_s0": 137,
+ "n_days": 358,
+ "max_day_p1": 6,
+ "max_day_implied_bits": 7.11790278909403,
+ "spearman_p1_vs_word_first_guess_entropy": [
+  0.3939319883870223,
+  9.725721618814246e-15
+ ],
+ "top_first_try_days": [
+  {
+   "date": "2022-05-04",
+   "contest": "319",
+   "word": "train",
+   "n_reported": "107750",
+   "p1": "6",
+   "word_entropy_rank_among_answers": "43.0"
+  },
+  {
+   "date": "2022-12-19",
+   "contest": "548",
+   "word": "slate",
+   "n_reported": "26010",
+   "p1": "6",
+   "word_entropy_rank_among_answers": "2.0"
+  },
+  {
+   "date": "2022-11-05",
+   "contest": "504",
+   "word": "dream",
+   "n_reported": "29743",
+   "p1": "5",
+   "word_entropy_rank_among_answers": "421.0"
+  },
+  {
+   "date": "2022-11-24",
+   "contest": "523",
+   "word": "feast",
+   "n_reported": "27705",
+   "p1": "5",
+   "word_entropy_rank_among_answers": "192.0"
+  },
+  {
+   "date": "2022-02-02",
+   "contest": "228",
+   "word": "moist",
+   "n_reported": "361908",
+   "p1": "3",
+   "word_entropy_rank_among_answers": "475.0"
+  },
+  {
+   "date": "2022-08-06",
+   "contest": "413",
+   "word": "alien",
+   "n_reported": "38841",
+   "p1": "3",
+   "word_entropy_rank_among_answers": "31.0"
+  },
+  {
+   "date": "2022-03-21",
+   "contest": "275",
+   "word": "their",
+   "n_reported": "173636",
+   "p1": "2",
+   "word_entropy_rank_among_answers": "157.0"
+  },
+  {
+   "date": "2022-04-09",
+   "contest": "294",
+   "word": "stair",
+   "n_reported": "134210",
+   "p1": "2",
+   "word_entropy_rank_among_answers": "57.0"
+  },
+  {
+   "date": "2022-04-22",
+   "contest": "307",
+   "word": "plant",
+   "n_reported": "119232",
+   "p1": "2",
+   "word_entropy_rank_among_answers": "280.0"
+  },
+  {
+   "date": "2022-04-29",
+   "contest": "314",
+   "word": "trash",
+   "n_reported": "106652",
+   "p1": "2",
+   "word_entropy_rank_among_answers": "165.0"
+  },
+  {
+   "date": "2022-06-14",
+   "contest": "360",
+   "word": "atone",
+   "n_reported": "59968",
+   "p1": "2",
+   "word_entropy_rank_among_answers": "39.0"
+  },
+  {
+   "date": "2022-07-24",
+   "contest": "400",
+   "word": "power",
+   "n_reported": "39813",
+   "p1": "2",
+   "word_entropy_rank_among_answers": "876.0"
+  }
+ ],
+ "trends": {
+  "p1": {
+   "spearman_vs_time": -0.4236583033107614,
+   "p": 5.020973794352572e-17
+  },
+  "mean_tries_7X": {
+   "spearman_vs_time": -0.08058565331060988,
+   "p": 0.12803519762537313
+  },
+  "hard_share": {
+   "spearman_vs_time": 0.9631778642032421,
+   "p": 1.3409097276892678e-204
+  },
+  "s2": {
+   "spearman_vs_time": 0.024568190519515264,
+   "p": 0.6431520562454037
+  },
+  "ols_mean_tries_on_[1,contest,bayes_n,consrand_mean_n]": [
+   1.9708603578793493,
+   -0.0003146840070336176,
+   0.1594253171756744,
+   0.4456699661969631
+  ],
+  "corr_human_mean_tries_vs_consrand_mean_n": 0.48582283989018066,
+  "corr_human_mean_tries_vs_bayes_n": 0.36028954156547105
+ },
+ "t1_exact_ceiling": {
+  "max_Lambda1": 150,
+  "argmax_first_guesses": [
+   "trace"
+  ],
+  "s1_ceiling": 0.06479481641468683,
+  "human_s1_daymean": 0.06325784107849375,
+  "human_s1_CI95": [
+   0.05863710372257825,
+   0.068185700292383
+  ],
+  "human_s1_over_ceiling": 0.9762793473114201,
+  "consrand_s1_same_words": 0.04790502793296089,
+  "bayes_s1_same_words": 0.025139664804469275
+ }
+}

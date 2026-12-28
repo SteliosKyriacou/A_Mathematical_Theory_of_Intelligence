@@ -1,0 +1,87 @@
+\section{Lean Formalization: Map and Exact Statements}
+\label{app:lean}
+
+Table~\ref{tab:leanmap} maps each result to its Lean name. All are in namespace \lean{MTI}, and line numbers refer to \file{lean/MTI/MTI/Theory.lean} (T) or \file{lean/MTI/MTI/Wordle.lean} (W). Every listed theorem depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} (output of \file{lean/MTI/Axioms.lean}).
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{p{0.25\textwidth}p{0.52\textwidth}p{0.12\textwidth}}
+\toprule
+paper & Lean name & file:line\\
+\midrule
+Thm.~\ref{thm:experience} (T1) & \lean{experience\_theorem} & T:67\\
+\quad log form & \lean{control\_le\_leakage\_log} & T:119\\
+Cor.~\ref{cor:card} (T1b) & \lean{one\_le\_leakage}, \lean{leakage\_le\_card}, \lean{experience\_theorem\_card} & T:106, 98, 111\\
+Thm.~\ref{thm:tight} (T2) & \lean{tightness} & T:174\\
+Thm.~\ref{thm:chain} (T3) & \lean{chain\_rule\_bound}, \lean{chain\_rule} & T:198, 214\\
+\quad $n$ rounds & \lean{chain\_rule\_rounds}, \lean{leakage\_rounds\_le\_card\_pow} & T:245, 262\\
+Thm.~\ref{thm:action} (T4) & \lean{control\_converse}, \lean{control\_converse\_avg} & T:282, 298\\
+Thm.~\ref{thm:learning} (T5) & \lean{mixture\_dominance}, \lean{mixture\_regret}, \lean{mixture\_regret\_bits} & T:316, 321, 332\\
+Thm.~\ref{thm:learning-converse} (T5b) & \lean{learning\_converse}, \lean{learning\_converse\_log} & T:343, 361\\
+Wordle (a) & \lean{Wordle.feedback\_self} & W:50\\
+Wordle (b) & \lean{Wordle.feedback\_green\_iff} & W:54\\
+rank lemma & \lean{Wordle.card\_rank\_lt} & W:63\\
+Wordle (c) & \lean{Wordle.nongray\_count} & W:117\\
+Wordle (d) & \lean{Wordle.answer\_consistent}, \lean{Wordle.consistent\_history\_iff} & W:171, 179\\
+Wordle (e) & \lean{Wordle.indistinguishable} & W:190\\
+\midrule
+Props.~\ref{prop:mi}, \ref{prop:tight-any}, \ref{prop:consistent}; Lemma~\ref{lem:random}; Cor.~\ref{cor:wordle} & not formalized (short proofs in the text) & --\\
+\bottomrule
+\end{tabular}
+\caption{Map from the paper's results to the Lean development.}
+\label{tab:leanmap}
+\end{table}
+
+\paragraph{Definitions.} Section variables: \lean{\{Θ A O : Type*\}}, \lean{[Fintype Θ] [Fintype A] [Fintype O]}, \lean{[Nonempty Θ] [Nonempty A]}.
+\begin{Verbatim}[fontsize=\footnotesize]
+def success (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ → O → ℝ) (Q : O → A → ℝ) : ℝ :=
+  ∑ θ, π θ * ∑ o, P θ o * ∑ a, Q o a * S θ a
+def blindValue [Nonempty A] (π : Θ → ℝ) (S : Θ → A → ℝ) : ℝ :=
+  univ.sup' univ_nonempty (fun a => ∑ θ, π θ * S θ a)
+def colMax [Nonempty Θ] (P : Θ → O → ℝ) (o : O) : ℝ :=
+  univ.sup' univ_nonempty (fun θ => P θ o)
+def leakage [Nonempty Θ] (P : Θ → O → ℝ) : ℝ := ∑ o, colMax P o
+def adaptive2 (P₁ : Θ → O₁ → ℝ) (P₂ : Θ → O₁ → O₂ → ℝ) : Θ → O₁ × O₂ → ℝ :=
+  fun θ p => P₁ θ p.1 * P₂ θ p.1 p.2
+def rowMax (W : A → Y → ℝ) (y : Y) : ℝ := univ.sup' univ_nonempty (fun a => W a y)
+def mixture (π : Θ → ℝ) (P : Θ → X → ℝ) (x : X) : ℝ := ∑ θ, π θ * P θ x
+\end{Verbatim}
+
+\paragraph{T1.} The log form \lean{control\_le\_leakage\_log} and the cardinality form \lean{experience\_theorem\_card} follow with positivity hypotheses and $\sum_oP(o\mid\theta)=1$, respectively.
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem experience_theorem (π : Θ → ℝ) (S : Θ → A → ℝ) (P : Θ → O → ℝ) (Q : O → A → ℝ)
+    (hπ : ∀ θ, 0 ≤ π θ) (hS : ∀ θ a, 0 ≤ S θ a) (hP : ∀ θ o, 0 ≤ P θ o)
+    (hQ : ∀ o a, 0 ≤ Q o a) (hQ1 : ∀ o, ∑ a, Q o a = 1) :
+    success π S P Q ≤ leakage P * blindValue π S
+\end{Verbatim}
+
+\paragraph{T2.} \lean{tightness} states, for the prior \lean{tPrior k θ = 1/2\^{}k} and the identity gain, channel and policy on \lean{Fin (2\^{}k)}, that success $=1$, blind value $=2^{-k}$, leakage $=2^k$, and success $=$ leakage $\times$ blind value.
+
+\paragraph{T3.} The $n$-round kernel \lean{adaptiveKernel step n θ h} multiplies the round-$t$ probabilities \lean{step t θ (history) o} along the history \lean{h : Fin n → O}.
+\begin{Verbatim}[fontsize=\footnotesize]
+theorem chain_rule [Nonempty O₁] (P₁ : Θ → O₁ → ℝ) (P₂ : Θ → O₁ → O₂ → ℝ)
+    (h₁ : ∀ θ o₁, 0 ≤ P₁ θ o₁) (h₂ : ∀ θ o₁ o₂, 0 ≤ P₂ θ o₁ o₂) :
+    leakage (adaptive2 P₁ P₂) ≤
+      leakage P₁ * univ.sup' univ_nonempty (fun o₁ => leakage (fun θ o₂ => P₂ θ o₁ o₂))
+
+theorem chain_rule_rounds [Nonempty O] (step : (t : ℕ) → Θ → (Fin t → O) → O → ℝ)
+    (hs : ∀ t θ h o, 0 ≤ step t θ h o) (B : ℕ → ℝ)
+    (hB : ∀ t (h : Fin t → O), leakage (fun θ o => step t θ h o) ≤ B t) :
+    ∀ n, leakage (adaptiveKernel step n) ≤ ∏ t ∈ range n, B t
+
+theorem leakage_rounds_le_card_pow [Nonempty O] (step : (t : ℕ) → Θ → (Fin t → O) → O → ℝ)
+    (hs : ∀ t θ h o, 0 ≤ step t θ h o) (hs1 : ∀ t θ h, ∑ o, step t θ h o = 1) (n : ℕ) :
+    leakage (adaptiveKernel step n) ≤ (Fintype.card O : ℝ) ^ n
+\end{Verbatim}
+
+\paragraph{T4, T5, T5b.} \lean{control\_converse} states $\sum_{g\in G}\sum_aQ(a\mid g)W(g\mid a)\le\sum_y\max_aW(y\mid a)$ for nonnegative $W$ and any stochastic decoder $Q$; \lean{mixture\_dominance} states $\pi(\theta)P_\theta(x)\le\xi(x)$, and \lean{mixture\_regret\_bits} its logarithmic form in bits; \lean{learning\_converse} states that for any subprobability $q$ on a finite type and any $M\ge1$ distinct points $x_1,\dots,x_M$, some $x_i$ has $q(x_i)\le1/M$. The full statements are in \file{lean/MTI/MTI/Theory.lean} and \file{lean/REPORT.md}.
+
+\paragraph{Wordle kernel.}
+\begin{Verbatim}[fontsize=\footnotesize]
+def rank (g a : Word n) (i : Fin n) : ℕ := #(univ.filter fun j => j < i ∧ g j = g i ∧ g j ≠ a j)
+def avail (g a : Word n) (c : Char) : ℕ := #(univ.filter fun j => a j = c ∧ g j ≠ a j)
+def feedback (g a : Word n) : Fin n → Color := fun i =>
+  if g i = a i then .green
+  else if rank g a i < avail g a (g i) then .yellow else .gray
+\end{Verbatim}
+Properties (c) and (e) are \lean{nongray\_count}, $\#\{i:\text{feedback}_i\ne\text{gray},\ g_i=c\}=\min(\#_c(g),\#_c(a))$, and \lean{indistinguishable}: answers with identical feedback on every guess have identical histories and candidate sets.

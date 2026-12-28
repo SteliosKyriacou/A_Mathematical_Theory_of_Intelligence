@@ -1,0 +1,94 @@
+{
+ "changes": [
+  {
+   "contest": 545,
+   "date": "2022-12-16",
+   "raw": "rprobe",
+   "action": "misspelling fixed 'rprobe'->'probe'"
+  },
+  {
+   "contest": 540,
+   "date": "2022-12-11",
+   "raw": "na\u00efve",
+   "action": "misspelling fixed 'na\u00efve'->'naive'"
+  },
+  {
+   "contest": 525,
+   "date": "2022-11-26",
+   "raw": "clen",
+   "action": "misspelling fixed 'clen'->'clean'"
+  },
+  {
+   "contest": 473,
+   "date": "2022-10-05",
+   "raw": "marxh",
+   "action": "misspelling fixed 'marxh'->'marsh'"
+  },
+  {
+   "contest": 314,
+   "date": "2022-04-29",
+   "raw": "tash",
+   "action": "misspelling fixed 'tash'->'trash'"
+  },
+  {
+   "contest": 281,
+   "date": "2022-03-27",
+   "raw": "nymph",
+   "action": "percent sum 126 (|dev|>2) -> DROPPED"
+  },
+  {
+   "contest": 207,
+   "date": "2022-01-12",
+   "raw": "favor ",
+   "action": "whitespace/case normalised 'favor '->'favor'"
+  },
+  {
+   "contest": 349,
+   "date": "2022-06-03",
+   "raw": "peach",
+   "action": "word label 'peach' contradicts both answer archives (wordle.today, fiveforks.com) for contest 349; relabelled to 'phase' ('peach' was the answer of an earlier, pre-dataset puzzle)"
+  },
+  {
+   "contest": 529,
+   "date": "2022-11-30",
+   "raw": "study",
+   "action": "n_reported=2569 implausible (neighbours ~20-25k; hard share would be 94%) -> kept percentages, flagged n_reported_suspect, hard_share set NaN"
+  }
+ ],
+ "mirror_diffs": [
+  {
+   "date": "2022-12-16",
+   "contest": "545",
+   "word": "rprobe",
+   "n_reported": "22853",
+   "n_hard": "2160",
+   "p1": "0",
+   "p2": "6",
+   "p3": "24",
+   "p4": "32",
+   "p5": "24",
+   "p6": "11",
+   "pX": "3"
+  },
+  {
+   "date": "2022-12-11",
+   "contest": "540",
+   "word": "na\u00efve",
+   "n_reported": "21947",
+   "n_hard": "2075",
+   "p1": "1",
+   "p2": "7",
+   "p3": "24",
+   "p4": "32",
+   "p5": "24",
+   "p6": "11",
+   "pX": "1"
+  }
+ ],
+ "duplicate_words": [],
+ "missing_contests": [
+  281
+ ],
+ "n_raw": 359,
+ "n_clean": 358
+}

@@ -1,0 +1,26 @@
+name = "MTI"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["MTI"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.38.0-rc2"
+
+[[lean_lib]]
+name = "MTI"
+
+[[lean_exe]]
+name = "wordle_fb"
+root = "WordleMain"
+
+[[lean_exe]]
+name = "circuit_eval"
+root = "CircuitMain"

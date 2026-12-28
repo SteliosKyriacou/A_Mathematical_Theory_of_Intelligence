@@ -1,0 +1,32 @@
+# environments / toolchains
+.venv/
+tectonic
+lean/MTI/.lake/
+__pycache__/
+*.pyc
+install_*.log
+.v0_backup/
+
+# hidden task answers (kept local; regenerable from seeded generators) — never publish answer keys
+**/secrets/
+
+# large / regenerable data (see exp/data/SOURCES.md, exp/v2/RESULTS_v2.md for sources & sha256)
+exp/data/fb_vectors.txt
+exp/out/*.npy
+exp/v2/out/*.npy
+exp/v2/data/raw_kaggle/
+exp/v2/data/kaggle_games.parquet
+exp/eng/*/tmp/
+exp/eng/*/scratch/
+exp/eng/*/logs/
+exp/eng/airfoil/xfoil_build/
+exp/eng/airfoil/bin/
+
+# LaTeX build artefacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.toc
+exp/eng/airfoil/validation/refs/*.pdf

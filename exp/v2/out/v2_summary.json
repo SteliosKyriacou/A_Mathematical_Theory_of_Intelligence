@@ -1,0 +1,90 @@
+{
+ "answer_history": {
+  "days": 2017,
+  "first": "2021-06-19",
+  "last": "2026-12-26",
+  "distinct_answers": 1982
+ },
+ "mcm_vs_nyt_answer_mismatches": [],
+ "population": {
+  "pre_launch_days": 292,
+  "pre_launch_median_n_all": 1126.5,
+  "post_launch_2022_days": 269,
+  "post_launch_2022_median_n_all": 98164.0,
+  "post_launch_2022_n_all_range": [
+   40.0,
+   314258.0
+  ],
+  "post_launch_2022_median_hard_share": 0.20275185521067976,
+  "w2026_median_n_all": 659884.5,
+  "w2026_median_hard_share": 0.2492605545661002,
+  "last_modified_values_2022": {
+   "Tue, 10 Feb 2026": 362,
+   "Wed, 11 Feb 2026": 1
+  },
+  "pre_launch_pooled_first_try": 0.0019526861859358968,
+  "pre_launch_pooled_s2": 0.03965216094855407
+ },
+ "post_launch_days_dropped_small_n": [
+  "2022-09-24"
+ ],
+ "corr_post_launch": {
+  "mean_tries_pearson": 0.954788721370802,
+  "first_try_spearman": 0.4826575361352446,
+  "s2_spearman": 0.9013275662517298
+ },
+ "priors_static": {
+  "orig_size": 2315,
+  "lambda1_orig": 150,
+  "ceiling_s2_orig": 0.06479481641468683,
+  "U_all_size": 2406,
+  "lambda1_U_all": 150,
+  "ceiling_s2_U_all": 0.06234413965087282,
+  "answers_outside_original_list": 91,
+  "examples_outside": [
+   "agave",
+   "aloha",
+   "aspic",
+   "aster",
+   "atlas",
+   "atria",
+   "balsa",
+   "beaut",
+   "beige",
+   "bumpy",
+   "capon",
+   "carom",
+   "clunk",
+   "colic",
+   "cubit"
+  ]
+ },
+ "w2026_prior_params": {
+  "unused_orig_range": [
+   424,
+   456
+  ],
+  "used_range": [
+   1932,
+   1982
+  ],
+  "r_repeat_range": [
+   0.1021671826625387,
+   0.10774410774410774
+  ],
+  "q_outside_range": [
+   0.03776513191929643,
+   0.04600606673407482
+  ],
+  "s0_policy_range": [
+   0.001885145147876084,
+   0.002016238437204822
+  ],
+  "ceil_s2_policy_range": [
+   0.18818158991840717,
+   0.1924641678749621
+  ],
+  "repeats_in_window": 6,
+  "answers_outside_orig_in_window": 18
+ }
+}

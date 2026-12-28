@@ -1,0 +1,145 @@
+\section{Experiments}
+\label{sec:experiments}
+
+The experiments show that the quantities of the theory can be computed exactly in a nontrivial interactive task, and they measure humans, solvers and LLM agents with the same instrument. A numerical check of every theorem on 100,000 random agent--world systems (no violation beyond floating-point roundoff) is in Appendix~\ref{app:synth}. All numbers come from the scripts in \file{exp/} and \file{exp/v2/} (Section~\ref{sec:repro}), and \file{paper/NUMBERS.md} maps each number to its source file.
+
+\subsection{Wordle as an exactly solvable instance}
+\label{sec:wordle}
+
+In Wordle the player must identify a hidden five-letter word within six guesses. Each guess returns a pattern of green, yellow and gray tiles. Every object in the theory is explicit in this game. The world $\theta$ is the answer. The prior is uniform over the original list of $M=2315$ answers (Appendix~\ref{app:data}), so $s_0=1/2315$ and $\log_2(1/s_0)=11.177$ bits. Guesses may be any of 12,972 allowed words. The goal is identification. The experience channel at round $t$ is the feedback function applied to the agent's current guess; because the guess depends on the history, the channel is adaptive in the sense of Theorem~\ref{thm:chain}. Each round has at most 243 outcomes ($\le7.925$ bits), of which 238 occur among answer--answer pairs. We write $s_k$ for the probability of solving within $k$ guesses, which by Corollary~\ref{cor:wordle} follows experience from $t=k-1$ rounds of feedback.
+
+\paragraph{Reference agents.} We ran three agents on all 2315 answers. The \emph{Bayes-greedy solver} plays, at each step, the allowed word that maximizes the expected information (entropy) of the next feedback under the uniform posterior on consistent answers, breaking ties in favour of candidates. It opens with \texttt{soare} (5.886 bits) and averages 3.464 guesses, with distribution $\{2{:}\,44,\ 3{:}\,1217,\ 4{:}\,990,\ 5{:}\,63,\ 6{:}\,1\}$. It maximizes information, not win probability, and is not optimal: the optimal policy averages $3.421$ guesses, opening with \texttt{salet} \citep{bertsimas2024wordle}. \emph{Consistent-random} guesses a uniformly random answer still consistent with the history (20 seeds; mean 4.024 guesses, more than six on 1.55\% of answers). \emph{Blind random} guesses a fixed random sequence of distinct answers, ignoring feedback, so $s_k=k/2315$. For every agent and every $t$ we computed the exact leakage $\Lambda_t$ of the agent's own $t$-round channel (the number of distinct feedback histories over the 2315 answers; for randomized agents, the average over seeds, which is the leakage of the seed-mixture channel by Lemma~\ref{lem:random}), the control $\Gamma_t$, the information acquired $I_t=\E\log_2(2315/|C_t|)$, and the conversion ratio $\rho_t=s_{t+1}/(\Lambda_ts_0)$ (Table~\ref{tab:agents}).
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{llrrrrrr}
+\toprule
+agent & $t$ & $s_{t+1}$ & $\Gamma_t$ & $I_t$ & $\Lambda_t$ & $\log_2\Lambda_t$ & $\rho_t$\\
+\midrule
+Bayes-greedy & 1 & 0.0190 & 5.459 & 5.886 & 127 & 6.989 & 0.346\\
+ & 2 & 0.5447 & 10.300 & 9.994 & 1342 & 10.390 & 0.940\\
+ & 3 & 0.9724 & 11.136 & 11.120 & 2257 & 11.140 & 0.997\\
+\midrule
+consistent-random & 1 & 0.0443 & 6.679 & 4.806 & 102.45 & 6.679 & 1\\
+ & 2 & 0.3088 & 9.481 & 8.419 & 714.85 & 9.481 & 1\\
+ & 3 & 0.7127 & 10.688 & 10.377 & 1649.85 & 10.688 & 1\\
+\midrule
+blind random & 1 & 0.00086 & 1.000 & 4.798 & 103.7 & 6.696 & 0.019\\
+ & 5 & 0.00259 & 2.585 & 10.441 & 1672.05 & 10.707 & 0.0036\\
+\bottomrule
+\end{tabular}
+\caption{Exact Wordle quantities for reference agents over all 2315 answers. $t$ is the number of feedback rounds; $\Gamma_t$, $I_t$ and $\log_2\Lambda_t$ are in bits; $\rho_t=s_{t+1}/(\Lambda_ts_0)$. Source: \file{exp/out/agent\_metrics.csv}.}
+\label{tab:agents}
+\end{table}
+
+\paragraph{Findings.} \emph{The bound holds exactly}: over all agents, seeds and $t$, the maximum of (answers solved within $t{+}1$ guesses) $-\ \Lambda_t$ is $0$. \emph{Consistent agents attain it}: consistent-random has $s=\Lambda_ts_0$ in every seed$\times t$ cell (Proposition~\ref{prop:consistent}). \emph{Acquisition and conversion trade off}: the Bayes opener \texttt{soare} is not a possible answer, so $\rho_1=0.35$, but it buys more leakage than consistent play ($\log_2\Lambda_1=6.99$ versus $6.68$), and from $t=2$ the solver converts almost perfectly ($\rho\ge0.94$). \emph{Information without conversion is not control}: blind random acquires about as much information ($I_5=10.44$ bits) but converts almost none of it ($\rho\le0.02$). Throughout, $I_t\le\log_2\Lambda_t$ (Proposition~\ref{prop:mi}).
+
+\paragraph{The exact guess-2 ceiling.} The number of distinct feedback patterns $n(g)$ of a first guess over the 2315 answers is maximized by \texttt{trace}, with $n=150$ (\texttt{slate}: 147, \texttt{crane}: 142, \texttt{soare}: 127). By Corollary~\ref{cor:wordle}, no agent whatsoever can exceed $s_2\le150/2315=0.0648$, or $\Gamma_1\le\log_2150=7.23$ bits, against the generic $7.925$ bits. Like every bound here, it holds in expectation over a uniformly drawn answer, not day by day.
+
+\subsection{Humans: an unbiased baseline, and what self-reporting adds}
+\label{sec:humans}
+
+\paragraph{Data.} We use three sources (Appendix~\ref{app:humandata}). (i) \emph{NYT WordleBot} daily summaries \citep{nytwordlebot} for all 2017 days from 19 June 2021 to 26 December 2026: counts of tracked games solved in $1,\dots,6$ guesses or failed, failures included, with no sharing decision by the player. Our human baseline is the 268 days of 2022 after the bot's launch on 7 April (median 98,164 plays per day). The population is engaged NYT players, most likely WordleBot users (20\% of plays in hard mode), not all players. (ii) The \emph{MCM tweets} \citep{comap2023}: for 358 days of 2022, the integer percentages of results \emph{reported on Twitter} by number of guesses. (iii) The \emph{Kaggle tweets} \citep{kagglewordle}: 6,877,012 individual results posted by 977,501 anonymized users from 1 January to 16 November 2022. Day-mean estimates come with 95\% bootstrap CIs over days ($B=10{,}000$).
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lccccc}
+\toprule
+ & \textbf{NYT WordleBot} & MCM tweets & Kaggle tweets & Kaggle regular & MCM tweets\\
+ & \textbf{(all plays)} & (self-reported) & (all users) & posters$^{a}$ & (pre-launch)\\
+\midrule
+days & 268 & 268 & 223 & 223 & 89\\
+first-try rate $s_1$ & \textbf{0.358\%} & 0.336\% & 0.94\% & 0.092\% & 0.864\%\\
+\quad 95\% CI & [0.268, 0.516] & [0.242, 0.441] & [0.73, 1.19] & [0.072, 0.115] & \\
+bits $\log_2(s_1/s_0)$ & \textbf{3.05} & 2.96 & 4.44 & 1.09 & 4.32\\
+\quad 95\% CI & [2.63, 3.58] & [2.49, 3.35] & & & \\
+\quad no-repeat prior & 2.75 & 2.66 & 4.04 & 0.98 & --\\
+$s_2$ (exact ceiling 0.0648) & \textbf{0.0489} & 0.0607 & 0.0999 & 0.0405 & 0.0698\\
+\quad share of ceiling & \textbf{75\%} & 94\% & \textbf{154\%} & 63\% & \textbf{108\%}\\
+mean tries (failure $=7$) & 4.01 & 4.19 & 4.20 & 4.24 & 4.21\\
+\bottomrule
+\end{tabular}
+\caption{Human Wordle play in 2022. Columns 1--4: the same post-launch days (7 April--31 December; Kaggle ends 16 November). Day-mean values with day-bootstrap CIs; Kaggle columns pool games. The no-repeat prior uses $s_{0,d}=1/(\text{number of unused answers})$. Ceiling shares above 100\% (bold) are impossible without out-of-game information or selective sharing. $^{a}$Users posting on $\ge70\%$ of days over $\ge60$ days, excluding the 3.5\% with $\ge3$ first-try wins (an outcome-dependent screen; see text). Source: \file{exp/v2/out/v2\_compare\_2022.csv}, \file{v2\_forensics.json}, \file{kaggle\_selection.csv}.}
+\label{tab:humans}
+\end{table}
+
+\paragraph{Forensics: information from outside the game.} Before the first guess an agent has received no feedback, so Theorem~\ref{thm:experience} gives $s_1\le s_0=1/2315=0.043\%$ for any agent whose experience is independent of the day's answer. In WordleBot's tracked plays the first-try rate is $0.358\%$ (95\% CI 0.268--0.516\%). By the contrapositive of the theorem, this population received information about the answer through some channel outside the game, with leakage at least
+\[
+\log_2\frac{0.00358}{1/2315}=\mathbf{3.05}\ \text{bits}\qquad(\text{95\% CI }2.63\text{--}3.58).
+\]
+The first-try rate exceeds $s_0$ on every one of the 268 days. The day-mean is heavy-tailed, because answers that are popular openers produce many first-try wins (\texttt{slate}, 19 December 2022: 19\%), but the excess is not confined to such days: dropping the top day gives 2.74 bits, dropping the top ten 2.55 bits, and the \emph{median} day ($0.23\%$) alone certifies 2.41 bits (2.10 under the no-repeat prior). Excluding the launch week gives 2.97 bits. The self-reported tweets agree on the same days (2.96 bits; ratio of first-try rates 0.94, CI 0.68--1.28). The 3.44 bits that an earlier version of this analysis obtained from all 358 MCM days were inflated by early-2022 tweets: before the launch (7 January--6 April) the tweets show a first-try rate of 0.86\%, or 4.32 bits (Figure~\ref{fig:timeseries}).
+
+The theorem measures the \emph{total} out-of-game leakage but cannot attribute it. Candidate sources are spoilers, cheating and repeat play, contextual hints (the answer on Thanksgiving Day 2022 was \texttt{feast}), and the exclusion of past answers, which accounts for about 0.3 bits. A non-uniform choice of first guess produces the opener days but cannot beat $s_0$ in expectation over a uniform answer. The bound concerns leakage, not mutual information: if a fraction $\varepsilon$ of players simply knew the answer, then $s_1\approx\varepsilon+(1-\varepsilon)s_0$, with leakage $\log_2(1+\varepsilon(M-1))=3.05$ bits at $\varepsilon\approx0.32\%$ but mutual information only $\varepsilon\log_2M\approx0.035$ bits. A small leak that fully reveals the answer to a few agents is exactly what a detector should catch.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figs/v2_wordle_gamma.pdf}
+\caption{Control $\Gamma_t=\log_2(s_{t+1}/s_0)$ against rounds of feedback: humans (NYT WordleBot, all tracked plays, and self-reported MCM tweets, on the same 268 days of 2022, with 95\% CIs) and the reference agents over all 2315 answers. Dashed: the ceiling $\min(\log_22315,\,t\log_2243)$ of Theorems~\ref{thm:experience} and~\ref{thm:chain}; star: the exact one-round ceiling $\log_2150$. Humans exceed the ceiling only at $t=0$, which is information from outside the game. Source: \file{exp/v2/fig\_gamma\_v2.py}.}
+\label{fig:wordle-gamma}
+\end{figure}
+
+\paragraph{Humans against the one-round ceiling.} WordleBot's players solve 4.89\% of games by guess~2 (CI 4.30--5.53\%), \textbf{75\%} of the exact ceiling (Table~\ref{tab:humans}, Figure~\ref{fig:wordle-gamma}). The tweets give 94\% on the same days and 108\% (CI for $s_2$: 0.062--0.078) before the launch. The claim of an earlier version, that humans reach 97.6\% of the ceiling, was therefore largely an artefact of reporting. Paired over days, the tweets exceed WordleBot at guess~2 by 1.19 percentage points (CI 0.88--1.47) and fall below it at guesses 3--6 (by 4.0, 8.5, 5.2 and 0.8 points). This is consistent with selective sharing of short games combined with WordleBot users being stronger players; the data cannot separate the two.
+
+\paragraph{Selective sharing, measured.} The Kaggle tweets show the selection directly (Figure~\ref{fig:selection}). A user who tweets a single result has a first-try rate of 10.1\% (234 times $s_0$) and solves 36.6\% of games within two guesses, 5.7 times a ceiling that no player can beat. The rate falls monotonically with posting frequency, to 0.32\% for users with 101--400 tweets. Out-of-game information is also concentrated: three accounts have 262--272 first-try wins each, a bot or cheating signature, and among 1,528 regular posters the 53 (3.5\%) with three or more first-try wins account for 85\% of the cohort's first-try wins. Over January--November, the other 1,475 have $s_1=0.120\%$ (CI 0.107--0.135\%), or 1.48 bits. Because this screen conditions on the outcome, it describes non-cheating regular posters, not a population; even they stay 1--1.5 bits above $s_0$. Reporting is a channel from the outcome to the dataset, and the theorem counts it as leakage.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.74\textwidth]{figs/v2_kaggle_selection.pdf}
+\caption{Selective sharing in 6.88 million tweeted results (Kaggle, 2022). First-try win rate against tweets per user (left) and posting regularity (right; span $\ge60$ days), all users and without users with $\ge3$ first-try wins; Clopper--Pearson 95\% CIs. Dotted: $s_0$; dashed: WordleBot 2022 mean. Source: \file{exp/v2/out/kaggle\_selection.csv}.}
+\label{fig:selection}
+\end{figure}
+
+\subsection{LLM agents, and three defenses against contamination}
+\label{sec:ai}
+
+\paragraph{Protocol.} Fresh instances of the same Claude model (Opus-class), blind to the study and with no tools other than \texttt{curl}, played through a referee HTTP server, one guess per request, instructed to play well from their own knowledge without files or scripts. The server rejects invalid guesses without counting them, refuses guesses after the game ends, and reveals the answer only at game over; normal mode was used throughout. Each instance played the 5 (first wave) or 10 (second wave) games of one set, and every feedback string is recomputed from the logged guesses (Appendix~\ref{app:protocol}). The \emph{first wave} (8 instances) played 40 answers from the 2022 MCM days, stratified by human difficulty; its rules page named the original answer list as the source of secrets, but it used the real word \texttt{crane} in its example request, and \texttt{speed} and \texttt{abide} to illustrate repeated letters. The \emph{second wave} (10 instances) used a second referee whose rules contain no example word, and three sets:
+\begin{itemize}
+  \item \textbf{O} (priming ablation; 4 instances): the same 40 answers, in a new order.
+  \item \textbf{R} (post-cutoff puzzles; 3 instances): the 30 NYT answers of 27 November--26 December 2026, after the model's training cutoff. The rules say only that the editors chose the words, so we take the uniform prior over the 12,972 allowed words, which contains all 30 answers ($s_0=1/12972$); 9 answers are outside the original 2315-word list.
+  \item \textbf{M} (language-free code game, a relative of Mastermind \citealp{knuth1976mastermind}; 3 instances): Wordle's feedback rule on strings of length 5 over $\{A,\dots,F\}$, 30 secrets drawn uniformly from all $6^5=7776$ strings by our own random generator, 10 guesses, any string valid. The secrets cannot be in any training data, and there is no vocabulary to exploit. We computed the exact Bayes-greedy solver over all 7776 secrets (mean 3.316 guesses) and the exact one-round ceiling: every opener with five distinct letters produces all 238 feasible patterns, so $s_2\le238/7776=0.0306$.
+\end{itemize}
+
+\begin{table}[!t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lcccc}
+\toprule
+ & wave 1 (primed) & O (de-primed) & R (recent NYT) & M (code game)\\
+\midrule
+instances $\times$ games & $8\times5$ & $4\times10$ & $3\times10$ & $3\times10$\\
+prior, $s_0$ & $1/2315$ & $1/2315$ & $1/12972$ & $1/7776$\\
+openers & \texttt{crane} 40 & \texttt{salet} 20, \texttt{crane} 20 & \texttt{slate} 20, \texttt{crane} 10 & \texttt{ABCDE} 30\\
+solved & 40/40 & 40/40 & 30/30 & 30/30\\
+\midrule
+mean guesses, agent & 3.375 & 3.675 & 3.933 & 3.433\\
+\quad 95\% CI & [3.175, 3.575] & [3.425, 3.925] & [3.633, 4.233] & [3.200, 3.667]\\
+Bayes-greedy, same secrets & 3.500 & 3.500 & 4.200 & 3.467\\
+\quad other prior / all secrets & & & 3.833 (2315 list) & 3.316 (all 7776)\\
+consistent-random, same secrets & 4.150 & 4.150 & 4.887$^{b}$ & 3.707\\
+agent $-$ Bayes & $-0.125$ & $+0.175$ & $-0.267$ & $-0.033$\\
+\quad 95\% CI & [$-0.35$, 0.10] & [$-0.075$, 0.425] & [$-0.50$, $-0.03$] & [$-0.30$, 0.23]\\
+\midrule
+agent $s_2/s_3/s_4$ & .050/.600/.975 & .050/.450/.825 & .033/.267/.800 & .033/.567/.967\\
+Bayes $s_2/s_3/s_4$ & .050/.475/.975 & .050/.475/.975 & .000/.100/.733 & .000/.533/1.00\\
+exact guess-2 ceiling & $150/2315$ & $150/2315$ & $212/12972$ & $238/7776$\\
+first-guess hits & 0/40 & 0/40 & 0/30 & 0/30\\
+consistent after opener & 84\% & 79\% & 82\% & 95\%\\
+acquisition efficiency & 92\% & 92\% & 83\% & 96\%\\
+\bottomrule
+\end{tabular}
+\caption{LLM agents in four game sets against the Bayes-greedy solver and consistent-random on the same secrets. CIs: bootstrap over games ($B=10{,}000$). ``Consistent after opener'': share of later guesses consistent with all previous feedback. ``Acquisition efficiency'': expected information of the agent's guess relative to the best available, over positions with more than one candidate. $^{b}$Without a guess limit; unsolved within 10 counted as 11. Sources: \file{exp/out/ai\_pooled.json}, \file{exp/v2/out/ai2\_summary.json}, \file{exp/v2/REFEREE2.md}.}
+\label{tab:ai}
+\end{table}
+
+\paragraph{Priming ablation.} In the first wave all 40 games opened with \texttt{crane}, the word in the rules page's example. With de-primed rules on the same 40 words, two of the four instances opened with \texttt{salet} and two with \texttt{crane}. The uniform opener of the first wave was therefore largely caused by the example, although \texttt{crane}, a widely publicized opener, remains a choice of the unprimed agent. The de-primed agent also needed more guesses on the same words (3.675 against 3.375; paired difference $+0.30$, CI 0.10--0.50 over words, with only four instances, so instance-to-instance variation is not controlled), and the first wave's advantage over the solver at guess~3 (0.600 against 0.475, not significant even then) did not recur (0.450). We therefore no longer claim that the agent matches or beats the solver on these words: it is within 0.2 guesses of it.
+
+\paragraph{Defense 1: puzzles after the training cutoff (set R).} All 30 recent puzzles were solved, in 3.93 guesses on average, with no first-guess win; the memorization probe below recalled none of these answers. The agent beats the Bayes-greedy solver that uses the uniform prior over allowed words (4.200 guesses; paired difference $-0.27$, CI $-0.50$ to $-0.03$; $s_3=0.267$ against 0.100). This violates nothing: the editors choose common words, so the agent's prior is better than uniform over 12,972 words, and the theorem counts that prior as information the solver lacks. A solver with the original 2315-word prior averages 3.833 guesses, slightly better than the agent, even though 9 answers are outside its list. The agent's single win at guess~2 ($s_2=1/30$) exceeds the population ceiling $212/12972=0.016$, which is no contradiction either: the ceiling bounds the expectation over a uniform secret, and at least one such win in 30 games has probability up to $1-(1-0.016)^{30}=0.39$.
+
+\paragraph{Defense 2: a language-free code game (set M).} Neither memorized answers nor word frequencies can help here, and the prior is known exactly. The agent solved all 30 games in 3.433 guesses on average, against 3.467 for the exact Bayes-greedy solver on the same secrets (difference $-0.03$, CI $-0.30$ to $0.23$), 3.316 for the solver over all 7776 secrets, and 3.725 for consistent-random. It opened every game with \texttt{ABCDE}, one of the 720 openers that attain the one-round ceiling, although the rules' examples deliberately used strings with repeated letters. After the opener 95\% of its guesses were consistent with all feedback, and with a single candidate left it played it every time (24 of 24). One lucky win at guess~2 gives $s_2=1/30=0.033$, slightly above the population ceiling 0.0306; such a win occurs among 30 games with probability up to 0.61. This is the cleanest measurement in the study: on a task it cannot have memorized, the agent converts information into control at about the rate of an exact Bayes-greedy solver.
+
+\paragraph{Defense 3: a memorization probe.} Two further fresh instances, without tools, were asked to recall NYT Wordle answers from contest number and date. For the 40 first-wave days, 6 answers were recalled exactly (0.017 expected by chance), and 6 more wrong-day answers were other words of the same 40-word set: the model has partial memory of the 2022 answer sequence. By Theorem~\ref{thm:experience}, with a date cue this memory supplies at least $\log_2(0.15\times2315)\approx8.4$ bits. The games gave no date or contest number, and first-guess hits were 0 of 40 in both waves. For the 30 recent answers recall was 0 of 30; the instance stated that its memory of answers ends around 2024 or early 2025.
+
+\paragraph{Acquisition and conversion.} The agents' guesses carried 83--96\% of the best available expected information, most later guesses were consistent with all previous feedback (79--95\%), and with a single candidate left the agents played it in 89 of 90 positions. In the first wave the 15 inconsistent guesses were all made with at least 5 candidates left (median 13) and carried more information than consistent guesses in comparable positions (3.26 against 3.18 bits); examples are \texttt{lymph} with 7 candidates left and \texttt{sloth} with 134. These are deliberate purchases of information at the cost of an immediate chance to win, the tradeoff the Bayes-greedy solver makes everywhere, made selectively. What the theorem forbids, success above the ceiling in expectation, occurred in no set beyond the sampling fluctuation discussed above.
+
+\paragraph{Caveats.} The samples are small (140 games, 18 instances, one model), and each second-wave set was played by three or four instances. Set R is post-cutoff as a sequence of daily puzzles, not as a word list: 21 of its 30 answers are in the original list, because the NYT has re-used past answers since February 2026. General Wordle strategy, such as good openers, is part of what the agent brings and cannot be separated from skill, except in set M. Normal mode permits informative non-candidate guesses that hard mode forbids.

@@ -1,0 +1,49 @@
+{
+ "rows_by_index": [
+  6877012,
+  6739667,
+  5959070,
+  4510523,
+  2966073,
+  1471721
+ ],
+ "mean_greens_by_row": [
+  0.6227,
+  1.6073,
+  2.6218,
+  3.3328,
+  3.9382,
+  4.5202
+ ],
+ "mean_yellows_by_row": [
+  1.0388,
+  0.9886,
+  0.6915,
+  0.4293,
+  0.2329,
+  0.0835
+ ],
+ "unrealizable_rows_by_index": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "games_with_unrealizable_row": 0,
+ "first_row_greens_hist": [
+  4110531,
+  1888899,
+  553286,
+  147410,
+  39541,
+  137345
+ ],
+ "first_row_info_bits_games": 6739667,
+ "first_row_info_LB_mean": 4.0722164684347035,
+ "first_row_info_UB_mean": 7.1017800113352765,
+ "first_row_info_LB_median": 3.6769505910643936,
+ "first_row_info_UB_median": 7.006871476705286,
+ "note": "first-row info: for a game with answer a and first pattern p (non-winning first row), the guess g is unknown but satisfies fb(g,a)=p; the row reduces the uniform 2315-answer prior to {a': fb(g,a')=p}; LB uses the largest such set over all allowed g with fb(g,a)=p, UB the smallest. Exact T1 ceiling: E[2^I] <= 150 for any first guess."
+}

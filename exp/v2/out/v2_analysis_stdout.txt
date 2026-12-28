@@ -1,0 +1,249 @@
+{
+ "answer_history": {
+  "days": 2017,
+  "first": "2021-06-19",
+  "last": "2026-12-26",
+  "distinct_answers": 1982
+ },
+ "mcm_vs_nyt_answer_mismatches": [],
+ "population": {
+  "pre_launch_days": 292,
+  "pre_launch_median_n_all": 1126.5,
+  "post_launch_2022_days": 269,
+  "post_launch_2022_median_n_all": 98164.0,
+  "post_launch_2022_n_all_range": [
+   40.0,
+   314258.0
+  ],
+  "post_launch_2022_median_hard_share": 0.20275185521067976,
+  "w2026_median_n_all": 659884.5,
+  "w2026_median_hard_share": 0.2492605545661002,
+  "last_modified_values_2022": {
+   "Tue, 10 Feb 2026": 362,
+   "Wed, 11 Feb 2026": 1
+  },
+  "pre_launch_pooled_first_try": 0.0019526861859358968,
+  "pre_launch_pooled_s2": 0.03965216094855407
+ },
+ "post_launch_days_dropped_small_n": [
+  "2022-09-24"
+ ],
+ "corr_post_launch": {
+  "mean_tries_pearson": 0.954788721370802,
+  "first_try_spearman": 0.4826575361352446,
+  "s2_spearman": 0.9013275662517298
+ },
+ "priors_static": {
+  "orig_size": 2315,
+  "lambda1_orig": 150,
+  "ceiling_s2_orig": 0.06479481641468683,
+  "U_all_size": 2406,
+  "lambda1_U_all": 150,
+  "ceiling_s2_U_all": 0.06234413965087282,
+  "answers_outside_original_list": 91,
+  "examples_outside": [
+   "agave",
+   "aloha",
+   "aspic",
+   "aster",
+   "atlas",
+   "atria",
+   "balsa",
+   "beaut",
+   "beige",
+   "bumpy",
+   "capon",
+   "carom",
+   "clunk",
+   "colic",
+   "cubit"
+  ]
+ },
+ "w2026_prior_params": {
+  "unused_orig_range": [
+   424,
+   456
+  ],
+  "used_range": [
+   1932,
+   1982
+  ],
+  "r_repeat_range": [
+   0.1021671826625387,
+   0.10774410774410774
+  ],
+  "q_outside_range": [
+   0.03776513191929643,
+   0.04600606673407482
+  ],
+  "s0_policy_range": [
+   0.001885145147876084,
+   0.002016238437204822
+  ],
+  "ceil_s2_policy_range": [
+   0.18818158991840717,
+   0.1924641678749621
+  ],
+  "repeats_in_window": 6,
+  "answers_outside_orig_in_window": 18
+ }
+}
+[
+ {
+  "label": "2022post_wordlebot_all",
+  "days": 268,
+  "top3_days": [
+   [
+    "2022-12-19",
+    0.18984
+   ],
+   [
+    "2022-04-07",
+    0.01943
+   ],
+   [
+    "2022-05-04",
+    0.01853
+   ]
+  ],
+  "median_s1": 0.0023005470315296556,
+  "bits_median": 2.4129891441501092,
+  "bits_drop_top1": 2.7394690753140045,
+  "bits_drop_top3": 2.677404171334511,
+  "bits_drop_top5": 2.625446916028445,
+  "bits_drop_top10": 2.5500211067242327,
+  "bits_median_dayprior": 2.0956019044786665
+ },
+ {
+  "label": "2022post_wordlebot_all_excl_launch_week",
+  "days": 261,
+  "top3_days": [
+   [
+    "2022-12-19",
+    0.18984
+   ],
+   [
+    "2022-05-04",
+    0.01853
+   ],
+   [
+    "2022-11-24",
+    0.01647
+   ]
+  ],
+  "median_s1": 0.0022732608622739315,
+  "bits_median": 2.3957754399443476,
+  "bits_drop_top1": 2.6327543781514917,
+  "bits_drop_top3": 2.5695225587427135,
+  "bits_drop_top5": 2.532955899354866,
+  "bits_drop_top10": 2.4865340164784073,
+  "bits_median_dayprior": 2.0891184268849474,
+  "mean_s1": 0.003396171007232045,
+  "bits_mean": 2.9749212981580304
+ },
+ {
+  "label": "2022post_mcm_tweets",
+  "days": 268,
+  "top3_days": [
+   [
+    "2022-05-04",
+    0.06061
+   ],
+   [
+    "2022-12-19",
+    0.06061
+   ],
+   [
+    "2022-11-05",
+    0.05051
+   ]
+  ],
+  "median_s1": 0.0,
+  "bits_median": null,
+  "bits_drop_top1": 2.862946067072734,
+  "bits_drop_top3": 2.6688565730670057,
+  "bits_drop_top5": 2.5122564169515607,
+  "bits_drop_top10": 2.298697943369183
+ },
+ {
+  "label": "2026_wordlebot_all_vsU",
+  "days": 56,
+  "top3_days": [
+   [
+    "2026-11-20",
+    0.01352
+   ],
+   [
+    "2026-11-17",
+    0.0109
+   ],
+   [
+    "2026-12-01",
+    0.00925
+   ]
+  ],
+  "median_s1": 0.004204067640233827,
+  "bits_median": 3.338422523860911,
+  "bits_drop_top1": 3.401171649354526,
+  "bits_drop_top3": 3.328939360505822,
+  "bits_drop_top5": 3.281337616886423,
+  "bits_drop_top10": 3.223463896364519,
+  "bits_median_dayprior": 1.1042010675779521
+ },
+ {
+  "label": "2026_wordlebot_botuser_all_vsU",
+  "days": 56,
+  "top3_days": [
+   [
+    "2026-11-20",
+    0.01217
+   ],
+   [
+    "2026-11-17",
+    0.00841
+   ],
+   [
+    "2026-12-18",
+    0.00642
+   ]
+  ],
+  "median_s1": 0.0016612635507102505,
+  "bits_median": 1.9989176099388386,
+  "bits_drop_top1": 2.2612581126873654,
+  "bits_drop_top3": 2.104978784110402,
+  "bits_drop_top5": 2.0163212430194766,
+  "bits_drop_top10": 1.8989613909248846,
+  "bits_median_dayprior": -0.22897961218341814
+ }
+]
+           set  days          guess  mcm_tweets  mcm_tweets_lo  mcm_tweets_hi  wordlebot_all  wordlebot_all_lo  wordlebot_all_hi  wordlebot_normal  wordlebot_normal_lo  wordlebot_normal_hi  wordlebot_hard  wordlebot_hard_lo  wordlebot_hard_hi  diff_mcm_minus_wb  diff_lo  diff_hi  ratio_mcm_over_wb  ratio_lo  ratio_hi  kaggle_all  kaggle_all_lo  kaggle_all_hi  kaggle_all_days  kaggle_all_games  kaggle_reg90_screened  kaggle_reg90_screened_lo  kaggle_reg90_screened_hi  kaggle_reg90_screened_days  kaggle_reg90_screened_games  kaggle_reg70_screened  kaggle_reg70_screened_lo  kaggle_reg70_screened_hi  kaggle_reg70_screened_days  kaggle_reg70_screened_games  kaggle_reg70_unscreened  kaggle_reg70_unscreened_lo  kaggle_reg70_unscreened_hi  kaggle_reg70_unscreened_days  kaggle_reg70_unscreened_games
+0  post_launch   268              1     0.00336        0.00242        0.00441        0.00358           0.00268           0.00516           0.00403              0.00300              0.00583         0.00177            0.00139            0.00232           -0.00023 -0.00152  0.00085            0.93708   0.68009   1.28023     0.00941        0.00730        0.01192            223.0         4313123.0                0.00097                   0.00041                   0.00160                       223.0                      10282.0                0.00092                   0.00072                   0.00115                       223.0                     221238.0                  0.00574                     0.00535                     0.00618                         223.0                       228904.0
+1  post_launch   268              2     0.06074        0.05516        0.06667        0.04888           0.04296           0.05532           0.04724              0.04141              0.05364         0.05518            0.04824            0.06258            0.01186  0.00875  0.01472            1.24270   1.16665   1.32290     0.09993        0.09097        0.10963            223.0         4313123.0                0.03676                   0.03087                   0.04289                       223.0                      10282.0                0.04050                   0.03640                   0.04498                       223.0                     221238.0                  0.05026                     0.04577                     0.05468                         223.0                       228904.0
+2  post_launch   268              3     0.28831        0.27422        0.30241        0.32847           0.31105           0.34577           0.32102              0.30353              0.33829         0.35723            0.33811            0.37630           -0.04016 -0.04645 -0.03383            0.87775   0.86245   0.89362     0.32786        0.31567        0.33995            223.0         4313123.0                0.25627                   0.24021                   0.27329                       223.0                      10282.0                0.26496                   0.25175                   0.27925                       223.0                     221238.0                  0.27604                     0.26304                     0.28961                         223.0                       228904.0
+3  post_launch   268              4     0.62435        0.60762        0.64025        0.70977           0.69190           0.72662           0.70177              0.68397              0.71858         0.74067            0.72167            0.75875           -0.08543 -0.09057 -0.08036            0.87964   0.87271   0.88652     0.57698        0.56499        0.58846            223.0         4313123.0                0.62682                   0.60405                   0.64897                       223.0                      10282.0                0.61396                   0.59603                   0.63186                       223.0                     221238.0                  0.62056                     0.60354                     0.63620                         223.0                       228904.0
+4  post_launch   268              5     0.86198        0.85009        0.87300        0.91366           0.90253           0.92374           0.90986              0.89876              0.91985         0.92829            0.91653            0.93893           -0.05168 -0.05552 -0.04801            0.94343   0.93910   0.94753     0.81573        0.80314        0.82788            223.0         4313123.0                0.87960                   0.86309                   0.89503                       223.0                      10282.0                0.86615                   0.85393                   0.87827                       223.0                     221238.0                  0.86832                     0.85567                     0.87982                         223.0                       228904.0
+5  post_launch   268              6     0.97298        0.96721        0.97779        0.98144           0.97549           0.98600           0.98045              0.97456              0.98492         0.98525            0.97900            0.99016           -0.00847 -0.01017 -0.00689            0.99137   0.98964   0.99298     0.96602        0.96007        0.97148            223.0         4313123.0                0.97559                   0.96883                   0.98172                       223.0                      10282.0                0.97290                   0.96765                   0.97722                       223.0                     221238.0                  0.97325                     0.96836                     0.97749                         223.0                       228904.0
+6  post_launch   268  mean_tries_X7     4.18828        4.14110        4.23709        4.01419           3.96523           4.06551           4.03563              3.98710              4.08707         3.93161            3.87912            3.98583            0.17410  0.15922  0.18931                NaN       NaN       NaN     4.20408            NaN            NaN              NaN               NaN                4.22398                       NaN                       NaN                         NaN                          NaN                4.24061                       NaN                       NaN                         NaN                          NaN                  4.20585                         NaN                         NaN                           NaN                            NaN
+0   pre_launch    89              1     0.00864        0.00773        0.00955        0.00195           0.00107           0.00306           0.00201              0.00109              0.00315         0.00142            0.00068            0.00239            0.00669  0.00503  0.00812            4.42071   2.68010   8.37690     0.03938        0.03477        0.04457             89.0         2420360.0                0.00245                   0.00000                   0.00839                        88.0                        408.0                0.00389                   0.00290                   0.00507                        89.0                      22893.0                  0.02675                     0.02416                     0.02962                          89.0                        24373.0
+1   pre_launch    89              2     0.06984        0.06220        0.07784        0.06033           0.04877           0.07296           0.05830              0.04595              0.07205         0.06456            0.05202            0.07861            0.00951 -0.00039  0.01849            1.15757   0.99447   1.36037     0.19539        0.18522        0.20441             89.0         2420360.0                0.05637                   0.02975                   0.08652                        88.0                        408.0                0.07950                   0.06824                   0.09170                        89.0                      22893.0                  0.10692                     0.09458                     0.12083                          89.0                        24373.0
+2   pre_launch    89              3     0.29681        0.27423        0.31949        0.40641           0.37219           0.44049           0.40185              0.36760              0.43565         0.41596            0.38030            0.45292           -0.10961 -0.12765 -0.09142            0.73031   0.70083   0.76220     0.37421        0.36542        0.38276             89.0         2420360.0                0.24265                   0.19942                   0.28922                        88.0                        408.0                0.29406                   0.27628                   0.31150                        89.0                      22893.0                  0.31892                     0.30198                     0.33718                          89.0                        24373.0
+3   pre_launch    89              4     0.60655        0.57987        0.63260        0.77492           0.74492           0.80284           0.77186              0.74169              0.80028         0.78331            0.75359            0.81123           -0.16837 -0.18212 -0.15428            0.78273   0.76591   0.79875     0.55311        0.54441        0.56152             89.0         2420360.0                0.50490                   0.44959                   0.55419                        88.0                        408.0                0.54956                   0.53216                   0.56769                        89.0                      22893.0                  0.56727                     0.54962                     0.58454                          89.0                        24373.0
+4   pre_launch    89              5     0.84082        0.82226        0.85810        0.93862           0.92316           0.95211           0.93819              0.92284              0.95125         0.94115            0.92420            0.95589           -0.09781 -0.10829 -0.08798            0.89580   0.88451   0.90637     0.73173        0.72269        0.74077             89.0         2420360.0                0.73284                   0.67910                   0.77619                        88.0                        408.0                0.79015                   0.77275                   0.80736                        89.0                      22893.0                  0.79949                     0.78252                     0.81644                          89.0                        24373.0
+5   pre_launch    89              6     0.96949        0.96247        0.97558        0.99028           0.98560           0.99407           0.99060              0.98630              0.99411         0.99013            0.98429            0.99474           -0.02078 -0.02510 -0.01674            0.97901   0.97462   0.98309     0.90920        0.89951        0.91929             89.0         2420360.0                0.85539                   0.81182                   0.89155                        88.0                        408.0                0.93928                   0.93014                   0.94787                        89.0                      22893.0                  0.94231                     0.93331                     0.94972                          89.0                        24373.0
+6   pre_launch    89  mean_tries_X7     4.20785        4.13288        4.28536        3.82748           3.74501           3.91305           3.83719              3.75513              3.92326         3.80346            3.71750            3.89369            0.38037  0.34046  0.42005                NaN       NaN       NaN     4.19698            NaN            NaN              NaN               NaN                4.60539                       NaN                       NaN                         NaN                          NaN                4.34355                       NaN                       NaN                         NaN                          NaN                  4.23834                         NaN                         NaN                           NaN                            NaN
+{'label': '2022post_wordlebot_all', 'days': 268, 's1_daymean': 0.00358, 's1_ci': [0.0026799410460923143, 0.005158405463701416], 's1_pooled': 0.00431, 'players_total': 39986025.0, 'bits_static': 3.05192, 'bits_static_ci': [2.6332134578082034, 3.5779373705445905], 'bits_static_pooled': 3.31912, 'days_s1_gt_s0_static': 268, 'max_day_bits_static': 8.77963, 's2_daymean': 0.04888, 's2_ci': [0.04298973874058644, 0.05541857140399292], 's2_pooled': 0.05198, 'mean_tries': 4.01419, 'ceil_s2_static': 0.06479, 's2_over_ceiling_static': 0.75438, 'days_s2_gt_ceiling_static': 58, 'bits_dayprior': 2.75026, 'bits_dayprior_ci': [2.3487455414121317, 3.2540893669354003], 's0_day_range': [0.0004943153732081067, 0.0005698005698005698], 's2_over_ceiling_day_mean': 0.65484, 'days_s2_gt_ceiling_day': 43, 'ceil_day_range': [0.071, 0.07977207977207977]}
+{'label': '2022post_wordlebot_normal', 'days': 268, 's1_daymean': 0.00403, 's1_ci': [0.003003495465578768, 0.005829584596551813], 's1_pooled': 0.00488, 'players_total': 31892279.0, 'bits_static': 3.22007, 'bits_static_ci': [2.797654679293639, 3.754405277280652], 'bits_static_pooled': 3.49822, 'days_s1_gt_s0_static': 268, 'max_day_bits_static': 8.99672, 's2_daymean': 0.04724, 's2_ci': [0.04136656533080541, 0.053505480144766034], 's2_pooled': 0.05051, 'mean_tries': 4.03563, 'ceil_s2_static': 0.06479, 's2_over_ceiling_static': 0.72913, 'days_s2_gt_ceiling_static': 55, 'bits_dayprior': 2.91862, 'bits_dayprior_ci': [2.51380219865864, 3.431146498478916], 's0_day_range': [0.0004943153732081067, 0.0005698005698005698], 's2_over_ceiling_day_mean': 0.63303, 'days_s2_gt_ceiling_day': 39, 'ceil_day_range': [0.071, 0.07977207977207977]}
+{'label': '2022post_wordlebot_hard', 'days': 268, 's1_daymean': 0.00177, 's1_ci': [0.0013965536960847185, 0.0023160411876175257], 's1_pooled': 0.00207, 'players_total': 8093746.0, 'bits_static': 2.03181, 'bits_static_ci': [1.6928832383427974, 2.4226731033943474], 'bits_static_pooled': 2.25771, 'days_s1_gt_s0_static': 263, 'max_day_bits_static': 7.09443, 's2_daymean': 0.05518, 's2_ci': [0.04846288754544241, 0.06257365495351982], 's2_pooled': 0.05779, 'mean_tries': 3.93161, 'ceil_s2_static': 0.06479, 's2_over_ceiling_static': 0.85156, 'days_s2_gt_ceiling_static': 72, 'bits_dayprior': 1.7267, 'bits_dayprior_ci': [1.4010477336376623, 2.098273063808232], 's0_day_range': [0.0004943153732081067, 0.0005698005698005698], 's2_over_ceiling_day_mean': 0.73856, 'days_s2_gt_ceiling_day': 58, 'ceil_day_range': [0.071, 0.07977207977207977]}
+{'label': '2022post_mcm_tweets', 'days': 268, 's1_daymean': 0.00336, 's1_ci': [0.0024232680072221444, 0.004399629970679247], 's1_pooled': 0.00336, 'players_total': 268.0, 'bits_static': 2.95817, 'bits_static_ci': [2.487966165467559, 3.3483943849821296], 'bits_static_pooled': 2.95817, 'days_s1_gt_s0_static': 62, 'max_day_bits_static': 7.1324, 's2_daymean': 0.06074, 's2_ci': [0.055115861897956295, 0.06659598325954418], 's2_pooled': 0.06074, 'mean_tries': 4.18828, 'ceil_s2_static': 0.06479, 's2_over_ceiling_static': 0.93747, 'days_s2_gt_ceiling_static': 86, 'bits_dayprior': 2.66495, 'bits_dayprior_ci': [2.2011413419427526, 3.050084054096209], 's0_day_range': [0.0004943153732081067, 0.0005698005698005698], 's2_over_ceiling_day_mean': 0.81283, 'days_s2_gt_ceiling_day': 64, 'ceil_day_range': [0.071, 0.07977207977207977]}
+{'label': '2022pre_wordlebot_all_RETRO', 'days': 89, 's1_daymean': 0.00195, 's1_ci': [0.0010590788744845026, 0.003058789068034602], 's1_pooled': 0.00283, 'players_total': 91563.0, 'bits_static': 2.17792, 'bits_static_ci': [1.2938222309651835, 2.8239728165657647], 'bits_static_pooled': 2.71113, 'days_s1_gt_s0_static': 41, 'max_day_bits_static': 6.01343, 's2_daymean': 0.06033, 's2_ci': [0.048603748772287, 0.07328695726883341], 's2_pooled': 0.06087, 'mean_tries': 3.82748, 'ceil_s2_static': 0.06479, 's2_over_ceiling_static': 0.93112, 'days_s2_gt_ceiling_static': 27, 'bits_dayprior': 2.00164, 'bits_dayprior_ci': [1.1285217888445755, 2.6416344743745888], 's0_day_range': [0.000473260766682442, 0.0004940711462450593], 's2_over_ceiling_day_mean': 0.86139, 'days_s2_gt_ceiling_day': 25, 'ceil_day_range': [0.06862281116895409, 0.07114624505928854]}
+{'label': '2022pre_mcm_tweets', 'days': 89, 's1_daymean': 0.00864, 's1_ci': [0.007737547333715527, 0.009549988607585146], 's1_pooled': 0.00864, 'players_total': 89.0, 'bits_static': 4.3222, 'bits_static_ci': [4.162888523390157, 4.466511205608745], 'bits_static_pooled': 4.3222, 'days_s1_gt_s0_static': 74, 'max_day_bits_static': 6.10355, 's2_daymean': 0.06984, 's2_ci': [0.06229441508126966, 0.07778590000710689], 's2_pooled': 0.06984, 'mean_tries': 4.20785, 'ceil_s2_static': 0.06479, 's2_over_ceiling_static': 1.07784, 'days_s2_gt_ceiling_static': 42, 'bits_dayprior': 4.16424, 'bits_dayprior_ci': [4.003655697453177, 4.310059010984354], 's0_day_range': [0.000473260766682442, 0.0004940711462450593], 's2_over_ceiling_day_mean': 0.99838, 'days_s2_gt_ceiling_day': 40, 'ceil_day_range': [0.06862281116895409, 0.07114624505928854]}
+{'label': '2022all358_wordlebot_all_MIXED', 'days': 358, 's1_daymean': 0.00317, 's1_ci': [0.0023994063311823847, 0.0044047408810316685], 's1_pooled': 0.00431, 'players_total': 40077628.0, 'bits_static': 2.87445, 'bits_static_ci': [2.4736896872329472, 3.350069345288161], 'bits_static_pooled': 3.31799, 'days_s1_gt_s0_static': 309, 'max_day_bits_static': 8.77963, 's2_daymean': 0.05194, 's2_ci': [0.04650315311139798, 0.057714614702464556], 's2_pooled': 0.052, 'mean_tries': 3.96731, 'ceil_s2_static': 0.06479, 's2_over_ceiling_static': 0.8016, 'days_s2_gt_ceiling_static': 86, 'bits_dayprior': 2.59274, 'bits_dayprior_ci': [2.208715333286928, 3.0453748942625585], 's0_day_range': [0.000473260766682442, 0.0005698005698005698], 's2_over_ceiling_day_mean': 0.70895, 'days_s2_gt_ceiling_day': 69, 'ceil_day_range': [0.06862281116895409, 0.07977207977207977]}
+{'label': '2022post_kaggle_all', 'days': 223, 's1_daymean': 0.00849, 's1_ci': [0.0067840921777145785, 0.010627149635615151], 's1_pooled': 0.00941, 'players_total': 4313123.0, 'bits_static': 4.29678, 'bits_static_ci': [3.973167965896684, 4.620694984207851], 'bits_static_pooled': 4.44448, 'days_s1_gt_s0_static': 223, 'max_day_bits_static': 8.59771, 's2_daymean': 0.09519, 's2_ci': [0.08662356504100387, 0.10421125270727156], 's2_pooled': 0.09993, 'mean_tries': 4.20264, 'ceil_s2_static': 0.06479, 's2_over_ceiling_static': 1.46906, 'days_s2_gt_ceiling_static': 132, 'bits_dayprior': 4.04468, 'bits_dayprior_ci': [3.715058896127656, 4.376988221753376], 's0_day_range': [0.0004943153732081067, 0.0005555555555555556], 's2_over_ceiling_day_mean': 1.29616, 'days_s2_gt_ceiling_day': 115, 'ceil_day_range': [0.071, 0.07777777777777778]}
+{'label': '2022post_kaggle_reg90_screened', 'days': 223, 's1_daymean': 0.00075, 's1_ci': [0.0003234322694759478, 0.001244491538186852], 's1_pooled': 0.00097, 'players_total': 10282.0, 'bits_static': 0.79407, 'bits_static_ci': [-0.41745227487722114, 1.526568614356997], 'bits_static_pooled': 1.17089, 'days_s1_gt_s0_static': 10, 'max_day_bits_static': 5.71736, 's2_daymean': 0.03937, 's2_ci': [0.032538030540781006, 0.0466931443053821], 's2_pooled': 0.03676, 'mean_tries': 4.20925, 'ceil_s2_static': 0.06479, 's2_over_ceiling_static': 0.60765, 'days_s2_gt_ceiling_static': 42, 'bits_dayprior': 0.48594, 'bits_dayprior_ci': [-0.7475200743933587, 1.222609374383419], 's0_day_range': [0.0004943153732081067, 0.0005555555555555556], 's2_over_ceiling_day_mean': 0.53414, 'days_s2_gt_ceiling_day': 38, 'ceil_day_range': [0.071, 0.07777777777777778]}
+{'label': '2022post_kaggle_reg70_screened', 'days': 223, 's1_daymean': 0.00102, 's1_ci': [0.0007736865004882031, 0.0013274101144374725], 's1_pooled': 0.00092, 'players_total': 221238.0, 'bits_static': 1.23785, 'bits_static_ci': [0.8408332000945758, 1.6196263657422396], 'bits_static_pooled': 1.09398, 'days_s1_gt_s0_static': 111, 'max_day_bits_static': 5.79525, 's2_daymean': 0.04245, 's2_ci': [0.03781303366231024, 0.04761576845755362], 's2_pooled': 0.0405, 'mean_tries': 4.23958, 'ceil_s2_static': 0.06479, 's2_over_ceiling_static': 0.65515, 'days_s2_gt_ceiling_static': 37, 'bits_dayprior': 0.98149, 'bits_dayprior_ci': [0.5788807733224486, 1.3710072806035776], 's0_day_range': [0.0004943153732081067, 0.0005555555555555556], 's2_over_ceiling_day_mean': 0.57664, 'days_s2_gt_ceiling_day': 31, 'ceil_day_range': [0.071, 0.07777777777777778]}
+{'label': '2022post_kaggle_reg70_unscreened', 'days': 223, 's1_daymean': 0.00621, 's1_ci': [0.005691667382397348, 0.0067962857529140315], 's1_pooled': 0.00574, 'players_total': 228904.0, 'bits_static': 3.84631, 'bits_static_ci': [3.7198635475868858, 3.9757587060496054], 'bits_static_pooled': 3.73106, 'days_s1_gt_s0_static': 223, 'max_day_bits_static': 6.26991, 's2_daymean': 0.05261, 's2_ci': [0.0477065044960542, 0.05786605846080588], 's2_pooled': 0.05026, 'mean_tries': 4.20313, 'ceil_s2_static': 0.06479, 's2_over_ceiling_static': 0.81188, 'days_s2_gt_ceiling_static': 50, 'bits_dayprior': 3.58665, 'bits_dayprior_ci': [3.4537580172583566, 3.722373552570414], 's0_day_range': [0.0004943153732081067, 0.0005555555555555556], 's2_over_ceiling_day_mean': 0.71476, 'days_s2_gt_ceiling_day': 38, 'ceil_day_range': [0.071, 0.07777777777777778]}
+{'label': '2026_wordlebot_all', 'days': 56, 's1_daymean': 0.00455, 's1_ci': [0.004086112548764437, 0.005118576853825086], 's1_pooled': 0.00461, 'players_total': 36706166.0, 'bits_static': 3.45378, 'bits_static_ci': [3.2973655850354637, 3.6223793880265522], 'bits_static_pooled': 3.47175, 'days_s1_gt_s0_static': 56, 'max_day_bits_static': 5.024, 's2_daymean': 0.04245, 's2_ci': [0.03403263483243728, 0.05173235769586338], 's2_pooled': 0.04368, 'mean_tries': 4.27521, 'ceil_s2_static': 0.06234, 's2_over_ceiling_static': 0.68093, 'days_s2_gt_ceiling_static': 11, 'bits_dayprior': 1.22836, 'bits_dayprior_ci': [1.0709516022255405, 1.3970179456443577], 's0_day_range': [0.001885145147876084, 0.002016238437204822], 's2_over_ceiling_day_mean': 0.22325, 'days_s2_gt_ceiling_day': 0, 'ceil_day_range': [0.18818158991840717, 0.1924641678749621], 'bits_orig2315': 3.39816, 'bits_unused_uniform_norepeat_assumption': 1.00594}
+{'label': '2026_wordlebot_normal', 'days': 56, 's1_daymean': 0.00511, 's1_ci': [0.0046282937889833555, 0.005676580099013656], 's1_pooled': 0.00518, 'players_total': 27559152.0, 'bits_static': 3.621, 'bits_static_ci': [3.477117087438396, 3.771658670814211], 'bits_static_pooled': 3.64016, 'days_s1_gt_s0_static': 56, 'max_day_bits_static': 5.04769, 's2_daymean': 0.04025, 's2_ci': [0.03233686014646447, 0.04889674247974381], 's2_pooled': 0.04156, 'mean_tries': 4.32901, 'ceil_s2_static': 0.06234, 's2_over_ceiling_static': 0.64563, 'days_s2_gt_ceiling_static': 11, 'bits_dayprior': 1.39559, 'bits_dayprior_ci': [1.251376894123893, 1.5482801259725871], 's0_day_range': [0.001885145147876084, 0.002016238437204822], 's2_over_ceiling_day_mean': 0.21168, 'days_s2_gt_ceiling_day': 0, 'ceil_day_range': [0.18818158991840717, 0.1924641678749621], 'bits_orig2315': 3.56537, 'bits_unused_uniform_norepeat_assumption': 1.17319}
+{'label': '2026_wordlebot_hard', 'days': 56, 's1_daymean': 0.00287, 's1_ci': [0.002416095919596129, 0.0034335834146839604], 's1_pooled': 0.00289, 'players_total': 9147014.0, 'bits_static': 2.78837, 'bits_static_ci': [2.539314373658235, 3.0463516550552328], 'bits_static_pooled': 2.79815, 'days_s1_gt_s0_static': 56, 'max_day_bits_static': 4.94512, 's2_daymean': 0.04924, 's2_ci': [0.0387440270181536, 0.06090090880074622], 's2_pooled': 0.05005, 'mean_tries': 4.11346, 'ceil_s2_static': 0.06234, 's2_over_ceiling_static': 0.78983, 'days_s2_gt_ceiling_static': 15, 'bits_dayprior': 0.56273, 'bits_dayprior_ci': [0.31385285532347723, 0.8236857006464885], 's0_day_range': [0.001885145147876084, 0.002016238437204822], 's2_over_ceiling_day_mean': 0.25896, 'days_s2_gt_ceiling_day': 0, 'ceil_day_range': [0.18818158991840717, 0.1924641678749621], 'bits_orig2315': 2.73275, 'bits_unused_uniform_norepeat_assumption': 0.34024}
+{'label': '2026_wordlebot_botuser_all', 'days': 56, 's1_daymean': 0.00217, 's1_ci': [0.001747963184851897, 0.00272405069117355], 's1_pooled': 0.00222, 'players_total': 36706175.0, 'bits_static': 2.38719, 'bits_static_ci': [2.072311442003004, 2.7123901928625958], 'bits_static_pooled': 2.41816, 'days_s1_gt_s0_static': 56, 'max_day_bits_static': 4.8719, 's2_daymean': 0.05417, 's2_ci': [0.04215601843826978, 0.06720836190111239], 's2_pooled': 0.05598, 'mean_tries': 3.93251, 'ceil_s2_static': 0.06234, 's2_over_ceiling_static': 0.86892, 'days_s2_gt_ceiling_static': 16, 'bits_dayprior': 0.16241, 'bits_dayprior_ci': [-0.15385545861758443, 0.48991881480022453], 's0_day_range': [0.001885145147876084, 0.002016238437204822], 's2_over_ceiling_day_mean': 0.28491, 'days_s2_gt_ceiling_day': 1, 'ceil_day_range': [0.18818158991840717, 0.1924641678749621], 'bits_orig2315': 2.33156, 'bits_unused_uniform_norepeat_assumption': -0.06005}
+{'label': '2026_wordlebot_ps_all', 'days': 56, 's1_daymean': 0.00154, 's1_ci': [0.001094759161517956, 0.002116178783261841], 's1_pooled': 0.00157, 'players_total': 489774.0, 'bits_static': 1.89001, 'bits_static_ci': [1.3972501655826695, 2.348098159771919], 'bits_static_pooled': 1.92125, 'days_s1_gt_s0_static': 52, 'max_day_bits_static': 4.91844, 's2_daymean': 0.06098, 's2_ci': [0.04718401539569822, 0.0762183673517625], 's2_pooled': 0.0625, 'mean_tries': 3.88303, 'ceil_s2_static': 0.06234, 's2_over_ceiling_static': 0.9782, 'days_s2_gt_ceiling_static': 18, 'bits_dayprior': -0.33336, 'bits_dayprior_ci': [-0.8281706432941058, 0.12731538850611807], 's0_day_range': [0.001885145147876084, 0.002016238437204822], 's2_over_ceiling_day_mean': 0.32079, 'days_s2_gt_ceiling_day': 3, 'ceil_day_range': [0.18818158991840717, 0.1924641678749621], 'bits_orig2315': 1.83439, 'bits_unused_uniform_norepeat_assumption': -0.55578}

@@ -1,0 +1,26 @@
+import MTI
+open MTI MTI.Wordle
+#print axioms experience_theorem
+#print axioms leakage_le_card
+#print axioms one_le_leakage
+#print axioms experience_theorem_card
+#print axioms control_le_leakage_log
+#print axioms tightness
+#print axioms chain_rule_bound
+#print axioms chain_rule
+#print axioms chain_rule_rounds
+#print axioms leakage_rounds_le_card_pow
+#print axioms control_converse
+#print axioms control_converse_avg
+#print axioms mixture_dominance
+#print axioms mixture_regret
+#print axioms mixture_regret_bits
+#print axioms learning_converse
+#print axioms learning_converse_log
+#print axioms feedback_self
+#print axioms feedback_green_iff
+#print axioms card_rank_lt
+#print axioms nongray_count
+#print axioms answer_consistent
+#print axioms consistent_history_iff
+#print axioms indistinguishable

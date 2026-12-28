@@ -1,0 +1,157 @@
+\section{Theorems}
+\label{sec:theorems}
+
+Each result is stated as in the paper's notation, followed by a human-readable proof and the name of the corresponding Lean theorem. The Lean statements are listed in Appendix~\ref{app:lean}. In several cases the Lean versions need fewer hypotheses than the paper's statements (for instance, T1 does not need the prior or the channel to be normalized), so the formal results are slightly stronger.
+
+\subsection{The experience theorem}
+
+\begin{theorem}[Experience theorem; T1]\label{thm:experience}
+For every prior $\pi$, goal $S$, experience channel $P$ and policy $Q$,
+\[
+  s(P,Q)\;\le\;\Lambda(P)\,s_0 .
+\]
+Equivalently, whenever $s>0$, $\Gamma\le L(P)$: the control achieved never exceeds the leakage of the experience channel.
+\end{theorem}
+
+\begin{proof}
+Exchange the order of summation in \eqref{eq:success}:
+\[
+s(P,Q)=\sum_o\sum_aQ(a\mid o)\sum_\theta\pi(\theta)P(o\mid\theta)S(\theta,a).
+\]
+For fixed $o$ and $a$, bound $P(o\mid\theta)$ by its column maximum $m(o)=\max_{\theta'}P(o\mid\theta')$. Because $\pi,S\ge0$,
+\[
+\sum_\theta\pi(\theta)P(o\mid\theta)S(\theta,a)\le m(o)\sum_\theta\pi(\theta)S(\theta,a)\le m(o)\,s_0 .
+\]
+Since $\sum_aQ(a\mid o)=1$, summing over $a$ gives at most $m(o)s_0$, and summing over $o$ gives at most $\Lambda(P)s_0$. Taking logarithms gives $\Gamma\le L(P)$.
+\end{proof}
+
+The proof uses only nonnegativity of $\pi$, $S$, $P$ and $Q$ and the normalization $\sum_aQ(a\mid o)=1$. The prior need not be normalized, the channel need not be stochastic, and the gain need not be bounded by 1. This is the form proved in Lean (\lean{MTI.experience\_theorem}). The logarithmic form, with natural logarithms and the hypotheses $s>0$, $s_0>0$, is \lean{MTI.control\_le\_leakage\_log}.
+
+\begin{corollary}[Cardinality form; T1b]\label{cor:card}
+For a stochastic channel, $1\le\Lambda(P)\le|O|$. Hence $s\le|O|\,s_0$ and $\Gamma\le\log|O|$: an agent that receives one of $|O|$ possible observations gains at most $\log|O|$ bits of control.
+\end{corollary}
+(Lean: \lean{MTI.one\_le\_leakage}, \lean{MTI.leakage\_le\_card}, \lean{MTI.experience\_theorem\_card}.)
+
+\paragraph{Interpretation.} The theorem holds uniformly over goals. Whatever the agent wants, and however it uses its experience, the multiplicative advantage over blind action is bounded by one number that depends only on the channel. Information about the world is necessary for control. It is not sufficient: the bound can be far from attained if the information is irrelevant to the goal, or if the agent does not use it. The synthetic experiments in Appendix~\ref{app:synth} show that, for random goals, the median Bayes-optimal agent converts only $4\%$ of its leakage into control.
+
+\subsection{Tightness}
+
+\begin{theorem}[Tightness; T2]\label{thm:tight}
+For every $k\in\mathbb N$, let $\Theta=A=O=\{1,\dots,2^k\}$, $\pi$ uniform, $P(o\mid\theta)=\ind{o=\theta}$, $S(\theta,a)=\ind{a=\theta}$ and $Q(a\mid o)=\ind{a=o}$. Then $s=1$, $s_0=2^{-k}$, $\Lambda(P)=2^k$, and $s=\Lambda(P)s_0$. Every bit of experience buys exactly one bit of control.
+\end{theorem}
+\begin{proof}
+The policy always names the world, so $s=1$. Every blind action succeeds in exactly one world, so $s_0=2^{-k}$. Every column of the identity channel has maximum 1, so $\Lambda=2^k$.
+\end{proof}
+(Lean: \lean{MTI.tightness}.) Tightness holds far more generally than for this example: every channel attains the bound for a suitable goal.
+
+\begin{proposition}[Leakage is the worst case over goals]\label{prop:tight-any}
+For every channel $P$, with $\pi$ uniform on $\Theta$, $A=\Theta$, $S(\theta,a)=\ind{a=\theta}$ and the maximum-likelihood policy $Q(a\mid o)=\ind{a=\argmax_\theta P(o\mid\theta)}$, one has $s=\Lambda(P)\,s_0$. Consequently
+\[
+\Lambda(P)=\max_{\pi,\,S}\ \max_Q\ \frac{s(P,Q)}{s_0},
+\]
+and $L(P)$ is exactly the largest control that $P$ can confer for any goal.
+\end{proposition}
+\begin{proof}
+Here $s_0=1/|\Theta|$ and $s=\frac{1}{|\Theta|}\sum_o\max_\theta P(o\mid\theta)=\Lambda(P)/|\Theta|$. The displayed identity follows by combining this with Theorem~\ref{thm:experience}.
+\end{proof}
+Proposition~\ref{prop:tight-any} is the information-flow fact that a uniform prior attains the min-entropy leakage capacity \citep{braun2009oneTry}, extended to gain functions by \citet{alvim2012gain}. It is not separately formalized in Lean. It justifies taking $L$, rather than some other functional of $P$, as the measure of information for an agent whose goals are not fixed in advance.
+
+\subsection{Interaction: the adaptive chain rule}
+
+Real agents do not receive their experience in one shot. They act, observe, and choose what to observe next. We model a two-stage interaction as a channel whose second stage may depend on the first observation:
+\[
+  P\big((o_1,o_2)\mid\theta\big)=P_1(o_1\mid\theta)\,P_2(o_2\mid\theta,o_1).
+\]
+The dependence of $P_2$ on $o_1$ captures the agent's choice of its next experiment as a function of what it has seen.
+
+\begin{theorem}[Adaptive chain rule; T3]\label{thm:chain}
+$\displaystyle\Lambda(P)\le\Lambda(P_1)\cdot\max_{o_1}\Lambda\big(P_2(\cdot\mid\cdot,o_1)\big)$. More generally, if the round-$t$ channel $P_t(\cdot\mid\theta,h)$ given history $h\in O^t$ satisfies $\Lambda(P_t(\cdot\mid\cdot,h))\le B_t$ for every $h$, then the $n$-round channel satisfies $\Lambda\le\prod_{t<n}B_t$. In particular, for stochastic rounds, $\Lambda\le|O|^n$, and
+\[
+\Gamma\;\le\;\sum_{t<n}\max_h L\big(P_t(\cdot\mid\cdot,h)\big)\;\le\;n\log|O| .
+\]
+\end{theorem}
+\begin{proof}
+For each $(o_1,o_2)$, $\max_\theta P_1(o_1\mid\theta)P_2(o_2\mid\theta,o_1)\le\max_\theta P_1(o_1\mid\theta)\cdot\max_\theta P_2(o_2\mid\theta,o_1)$. Summing over $o_2$ gives at most $\max_\theta P_1(o_1\mid\theta)\,\Lambda(P_2(\cdot\mid\cdot,o_1))\le\max_\theta P_1(o_1\mid\theta)\,B$, and summing over $o_1$ gives at most $\Lambda(P_1)B$. The $n$-round statement follows by induction on $n$: the $(n{+}1)$-round channel is the two-stage composition of the $n$-round channel with round $n$. The final display follows from Theorem~\ref{thm:experience} and Corollary~\ref{cor:card}.
+\end{proof}
+(Lean: \lean{MTI.chain\_rule\_bound}, \lean{MTI.chain\_rule}, \lean{MTI.chain\_rule\_rounds}, \lean{MTI.leakage\_rounds\_le\_card\_pow}. The $n$-round versions assume the observation alphabet is nonempty. Without that assumption the product form is false in a degenerate case, as explained in Section~\ref{sec:formal}.)
+
+\begin{lemma}[Private randomness is free and useless]\label{lem:random}
+If $R$ is a distribution on a set $\mathcal R$ that does not depend on $\theta$, then $\Lambda(P\otimes R)=\Lambda(P)$, where $(P\otimes R)((o,r)\mid\theta)=P(o\mid\theta)R(r)$.
+\end{lemma}
+\begin{proof}
+$\sum_{o,r}\max_\theta P(o\mid\theta)R(r)=\sum_rR(r)\sum_o\max_\theta P(o\mid\theta)=\Lambda(P)$.
+\end{proof}
+Lemma~\ref{lem:random} allows randomized agents, whose choice of experiments depends on internal coin flips, to be treated as deterministic agents that observe their coins. Coins cost no leakage, and they provide none.
+
+\begin{corollary}[Wordle ceiling]\label{cor:wordle}
+In Wordle with the uniform prior over $M$ possible answers, every agent, possibly randomized, solves the puzzle within $k$ guesses with probability at most $\min\big(1,\,243^{\,k-1}/M\big)$. For $k=2$ the exact bound is $\max_g n(g)/M$, where $n(g)$ is the number of distinct feedback patterns produced by first guess $g$ over the $M$ answers.
+\end{corollary}
+\begin{proof}
+Each guess returns one of $3^5=243$ colour patterns. Modify the agent so that, once it has seen the all-green pattern, it repeats the solved word. This does not change the event ``solved within $k$ guesses'', which is now the event that the $k$-th guess equals $\theta$. The $k$-th guess is a function of $k-1$ rounds of feedback (and private coins, which are free by Lemma~\ref{lem:random}). Apply Theorem~\ref{thm:experience} with identification gain ($s_0=1/M$) and Theorem~\ref{thm:chain} with $|O|=243$. For $k=2$, the one-round channel of a deterministic first guess $g$ is deterministic with $n(g)$ distinct outputs. A randomized first guess observed by the agent has leakage $\sum_gq(g)n(g)\le\max_gn(g)$.
+\end{proof}
+For the original answer list ($M=2315$) the first-guess maximum is $n(\texttt{trace})=150$ (Section~\ref{sec:wordle}), so no agent of any kind can solve Wordle within two guesses more than $150/2315=6.48\%$ of the time.
+
+\subsection{Nature and nurture in one currency}
+\label{sec:nature-nurture}
+
+Suppose an agent's policy conditions on three things: its innate structure $o_0$, produced from the world by a design or evolutionary channel $P_0$; the data $o_1$ it has learned from, drawn from $P_1(\cdot\mid\theta,o_0)$, which may depend on what the agent was built to attend to; and instructions $o_2$ from a teacher, drawn from $P_2(\cdot\mid\theta,o_0,o_1)$. The composite is an adaptive channel, so Theorems~\ref{thm:experience} and~\ref{thm:chain} give
+\[
+\Gamma\;\le\;L(P_0)+\max L(P_1)+\max L(P_2).
+\]
+Bits placed in an agent by design and bits learned from data are interchangeable in the bound, and neither can be replaced by anything other than information. A prior that is ``good for the world'' is, in this accounting, a channel from the world to the agent's design that operated before the agent's lifetime. The accounting applies to the ensemble of worlds that the design process could have faced, which is what $\pi$ represents.
+
+\subsection{The action theorem}
+
+Theorems~\ref{thm:experience}--\ref{thm:chain} concern the input side of the agent: what it can know. The world also limits the output side, because even an agent that knows the world exactly can act on it only through a noisy channel. Let $W:A\to\Delta(Y)$ be the known world-as-channel from actions to outcomes. The agent is given a goal $g$ drawn uniformly from a set $G\subseteq Y$ of $M$ target outcomes, chooses $a\sim Q(\cdot\mid g)$, and succeeds if the outcome equals $g$.
+
+\begin{theorem}[Action theorem; T4]\label{thm:action}
+For every policy $Q$,
+\[
+\frac1M\sum_{g\in G}\sum_aQ(a\mid g)\,W(g\mid a)\;\le\;\frac1M\sum_{y\in Y}\max_aW(y\mid a)=\frac{2^{C_\infty(W)}}{M},
+\]
+where $C_\infty(W)=\log\sum_y\max_aW(y\mid a)$.
+An agent cannot reliably steer the world to more than $2^{C_\infty(W)}$ distinct futures.
+\end{theorem}
+\begin{proof}
+For each $g$, $\sum_aQ(a\mid g)W(g\mid a)\le\max_aW(g\mid a)$. Sum over $g\in G$ and enlarge the sum to all $y\in Y$, which is allowed because every term is nonnegative.
+\end{proof}
+(Lean: \lean{MTI.control\_converse}, \lean{MTI.control\_converse\_avg}. The Lean version needs no assumption $M\ge1$.)
+
+Theorem~\ref{thm:action} is the one-shot converse for communication over $W$ with $M$ messages and a trivial decoder. The agent \emph{transmits its goal to the future} through the world. $C_\infty(W)$ is the Rényi capacity of order $\infty$ (Sibson's and Arimoto's capacities coincide for $\alpha=\infty$; \citealp{csiszar1995}). For a deterministic world, $2^{C_\infty}$ is the number of reachable outcomes, which is at most $|A|$. In that case the theorem reduces to Ashby's law of requisite variety: the variety of outcomes an agent can enforce is bounded by the variety of its actions \citep{ashby1956}. Theorem~\ref{thm:experience} is the same law on the input side, where the variety of situations an agent can tell apart is bounded by the leakage of its experience. Together they bound intelligence from both ends: what the agent can learn about the world, and what it can do to the world.
+
+\subsection{The learning theorem}
+
+The experience theorem prices information. The learning theorem prices ignorance, for an agent that must predict a sequence without knowing which world generates it. Let $\{P_\theta\}_{\theta\in\Theta}$ be a finite class of sequence models on a set $X$ of sequences, $\pi$ a prior with $\pi(\theta)>0$, and $\xi(x)=\sum_\theta\pi(\theta)P_\theta(x)$ the Bayes mixture.
+
+\begin{theorem}[Learning theorem; T5]\label{thm:learning}
+For every $\theta$ and every sequence $x$, $\xi(x)\ge\pi(\theta)P_\theta(x)$, hence
+\[
+-\log\xi(x)\;\le\;-\log P_\theta(x)+\log\frac1{\pi(\theta)} .
+\]
+The cumulative log-loss of the mixture exceeds that of the true world by at most the world's description length $\log(1/\pi(\theta))$ under the prior.
+\end{theorem}
+\begin{proof}
+$\xi(x)$ is a sum of nonnegative terms, one of which is $\pi(\theta)P_\theta(x)$. Take $-\log$.
+\end{proof}
+(Lean: \lean{MTI.mixture\_dominance}, \lean{MTI.mixture\_regret} in natural log, and \lean{MTI.mixture\_regret\_bits} in bits. Sequences may range over any type.)
+
+\begin{theorem}[Learning converse; T5b]\label{thm:learning-converse}
+Let $x_1,\dots,x_M$ be distinct sequences, $M\ge1$, the outputs of $M$ deterministic worlds. For every predictor $q$ (a nonnegative function on sequences with $\sum_xq(x)\le1$) there is a world $i$ with $q(x_i)\le1/M$, so its regret is $-\log q(x_i)\ge\log M$.
+\end{theorem}
+\begin{proof}
+If $q(x_i)>1/M$ for all $i$, then $\sum_xq(x)\ge\sum_iq(x_i)>1$, a contradiction.
+\end{proof}
+(Lean: \lean{MTI.learning\_converse}, \lean{MTI.learning\_converse\_log}.)
+
+With the uniform prior the two theorems match exactly. The price of not knowing which of $M$ worlds one is in is $\log M$ bits of regret, and it is both achievable and unavoidable. This is the same quantity that bounds control in Theorem~\ref{thm:experience}: an experience channel that identifies the world has $L=\log M$, and it converts a blind agent ($s_0=1/M$ for identification) into a perfect one. The cost of ignorance and the value of information are measured in the same bits.
+
+\subsection{When the bound is attained}
+
+\begin{proposition}[Consistent agents convert perfectly]\label{prop:consistent}
+Consider a deterministic interactive game with a uniform prior over $M$ worlds and identification gain, and a deterministic agent whose $k$-th guess, at every history, is a world consistent with that history. Let $\Lambda_{k-1}$ be the leakage of its $(k{-}1)$-round experience channel, that is, the number of distinct feedback histories. The agent's probability of solving within $k$ guesses is exactly $\Lambda_{k-1}/M$, so $\rho=1$.
+\end{proposition}
+\begin{proof}
+The histories partition the worlds into $\Lambda_{k-1}$ nonempty classes. In each class the $k$-th guess is a fixed member of the class, so exactly one world per class is solved by guess $k$ (worlds solved earlier are, by the padding convention of Corollary~\ref{cor:wordle}, those whose class is the singleton reached after an all-green answer). The success probability is therefore $\Lambda_{k-1}/M=\Lambda_{k-1}s_0$.
+\end{proof}
+
+In deterministic identification games, then, the only way to lose control relative to one's own leakage is to guess outside the consistent set. An agent may do this on purpose, to buy more leakage for later rounds. The Bayes-greedy solver in Section~\ref{sec:wordle} does so, as do the LLM agents in Section~\ref{sec:ai}.

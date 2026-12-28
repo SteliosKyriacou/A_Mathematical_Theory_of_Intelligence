@@ -1,0 +1,13 @@
+{
+ "rows_raw": 6877046,
+ "rows_unparseable": 0,
+ "rows_inconsistent_trial_vs_grid": 34,
+ "rows_duplicate_user_game": 0,
+ "rows_clean": 6877012,
+ "games_with_multiple_targets": 0,
+ "n_games": 320,
+ "n_users": 977501,
+ "date_min": "2022-01-01",
+ "date_max": "2022-11-16",
+ "targets_not_in_answers": []
+}

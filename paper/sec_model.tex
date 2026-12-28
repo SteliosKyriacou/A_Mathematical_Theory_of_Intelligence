@@ -1,0 +1,75 @@
+\section{The Agent--World System}
+\label{sec:model}
+
+All sets are finite and nonempty. Logarithms are to base 2 unless stated otherwise, so that information and control are measured in bits.
+
+\begin{definition}[Agent--world system]\label{def:system}
+An \emph{agent--world system} consists of
+\begin{itemize}
+  \item a set $\Theta$ of world states with a prior $\pi$ on $\Theta$;
+  \item a set $A$ of actions;
+  \item a \emph{goal}, or gain function, $S:\Theta\times A\to[0,1]$, where $S(\theta,a)$ is the probability that action $a$ achieves the goal when the world is $\theta$;
+  \item an \emph{experience channel} $P:\Theta\to\Delta(O)$, written $P(o\mid\theta)$, from world states to a set $O$ of observations;
+  \item a \emph{policy} $Q:O\to\Delta(A)$, written $Q(a\mid o)$, possibly randomized.
+\end{itemize}
+The \emph{success} of the agent is
+\begin{equation}\label{eq:success}
+  s(P,Q)=\sum_{\theta}\pi(\theta)\sum_{o}P(o\mid\theta)\sum_{a}Q(a\mid o)\,S(\theta,a).
+\end{equation}
+\end{definition}
+
+The gain function is the only place where the goal enters, and it enters only through numbers. Identification of the world (``guess the secret word'') is $S(\theta,a)=\ind{a=\theta}$. Reaching a set of target outcomes through a stochastic world is $S(\theta,a)=\sum_{y\in g}W_\theta(y\mid a)$, as in Figure~\ref{fig:diagram}. Prediction, classification, navigation, persuasion and so on are all of this form. Nothing below depends on which goal is chosen.
+
+\begin{definition}[Blind value, leakage, control]\label{def:quantities}
+The \emph{blind value} is the best success achievable without experience,
+\begin{equation}\label{eq:blind}
+  s_0=\max_{a\in A}\sum_\theta\pi(\theta)S(\theta,a).
+\end{equation}
+The \emph{leakage} of the experience channel is
+\begin{equation}\label{eq:leakage}
+  \Lambda(P)=\sum_{o\in O}\max_{\theta\in\Theta}P(o\mid\theta),\qquad L(P)=\log\Lambda(P)\ \text{bits}.
+\end{equation}
+When $s,s_0>0$, the \emph{control} achieved by the agent is
+\begin{equation}\label{eq:control}
+  \Gamma=\log\frac{s(P,Q)}{s_0}\ \text{bits},
+\end{equation}
+and, when $L(P)>0$, its \emph{conversion efficiency} is $\eta=\Gamma/L(P)$.
+\end{definition}
+
+Several remarks fix the interpretation.
+
+\emph{The blind value is a fair baseline.} A randomized blind policy cannot beat $s_0$, because its success is an average of the values of individual actions. Likewise, a channel whose output does not depend on $\theta$ yields success at most $s_0$. Control therefore measures exactly what experience adds.
+
+\emph{Leakage depends on neither the prior nor the goal.} $\Lambda(P)$ is a property of the channel alone. For a stochastic channel $1\le\Lambda(P)\le|O|$: the lower bound holds because $\sum_o\max_\theta P(o\mid\theta)\ge\sum_oP(o\mid\theta')=1$ for any $\theta'$, and the upper bound because each column maximum is at most 1. A channel that ignores $\theta$ has $\Lambda=1$ and $L=0$. For a deterministic channel, $\Lambda(P)$ is the number of distinct observations that can occur, so $L(P)$ is the logarithm of the number of distinguishable classes of worlds. $L$ coincides with the maximal leakage of \citet{issa2020operational} and with the multiplicative Bayes capacity of \citet{alvim2020qif}. It is also the Sibson mutual information of order $\infty$ maximized over priors, that is, the Rényi capacity of order $\infty$ \citep{sibson1969,csiszar1995}.
+
+\emph{Control is relative.} $\Gamma$ compares the agent with the best blind agent facing the same goal and prior. An easy goal (large $s_0$) leaves little room for control, and $\Gamma\le\log(1/s_0)$ always, since $s\le1$. Control can be negative: an agent that misuses its experience can do worse than the blind optimum.
+
+\emph{Experience is anything that depends on the world.} The theory does not distinguish observations made during a task, data seen during training, instructions received from a teacher, and structure placed in the agent by design or evolution. Each is a channel from $\theta$ to something the policy can condition on. This is the sense in which the theory unifies nature and nurture (Section~\ref{sec:nature-nurture}).
+
+\subsection{Acquisition and conversion}
+\label{sec:measure}
+
+An agent may fall short of the bound in two ways. It may gather experience that leaks little about the world (poor \emph{acquisition}), or it may fail to turn the leakage it has into success (poor \emph{conversion}). We make this precise with the \emph{conversion ratio}
+\begin{equation}\label{eq:rho}
+  \rho=\frac{s}{\Lambda(P)\,s_0}\in[0,1],\qquad\text{so that}\qquad \Gamma=L(P)+\log\rho .
+\end{equation}
+The identity in \eqref{eq:rho} is immediate from the definitions, and $\rho\le1$ is Theorem~\ref{thm:experience}. Control is leakage acquired minus a conversion loss $-\log\rho\ge0$. In interactive tasks, where the agent chooses its experiments (for example, which word to guess in Wordle), $\Lambda(P)$ itself depends on the agent's behaviour. Acquisition and conversion are then both attributes of the agent, and they can trade off against each other: an action may be good for learning and useless for winning, or the reverse. Section~\ref{sec:wordle} shows this tradeoff explicitly.
+
+Leakage is a worst-case quantity. The average-case analogue is Shannon's mutual information, which never exceeds it.
+
+\begin{proposition}\label{prop:mi}
+For every prior $\pi$ and channel $P$, $I(\theta;O)\le L(P)$.
+\end{proposition}
+\begin{proof}
+Let $p(o)=\sum_\theta\pi(\theta)P(o\mid\theta)$. By Jensen's inequality,
+\[
+\begin{aligned}
+I(\theta;O)&=\E\log\frac{P(O\mid\theta)}{p(O)}\le\log\E\frac{P(O\mid\theta)}{p(O)}\\
+&=\log\sum_o\frac{\sum_\theta\pi(\theta)P(o\mid\theta)^2}{p(o)}
+\le\log\sum_o\max_\theta P(o\mid\theta),
+\end{aligned}
+\]
+where the last step uses $\sum_\theta\pi(\theta)P(o\mid\theta)^2\le\max_\theta P(o\mid\theta)\,p(o)$.
+\end{proof}
+
+For a deterministic channel and a uniform prior over $M$ worlds, $I(\theta;O)=\E\log(M/|C(O)|)$, where $C(o)$ is the set of worlds consistent with $o$. We call this average the \emph{information acquired}, $I$. The gap between $I$ and $L$ can be large. A channel that reveals $\theta$ completely with probability $\varepsilon$ and otherwise reveals nothing has $L=\log(1+\varepsilon(M-1))$ but $I=\varepsilon\log M$. This difference matters in the forensic application (Section~\ref{sec:humans}).

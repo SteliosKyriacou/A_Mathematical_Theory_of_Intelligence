@@ -1,0 +1,157 @@
+{
+ "n_instances": 100000,
+ "max_sizes": 12,
+ "tol": 1e-12,
+ "T1_rand": {
+  "max_ratio": 1.0000000000000002,
+  "violations(>1+tol)": 0
+ },
+ "T1_opt": {
+  "max_ratio": 1.0000000000000004,
+  "violations(>1+tol)": 0
+ },
+ "T1b": {
+  "max_ratio": 1.0,
+  "violations(>1+tol)": 0
+ },
+ "T3": {
+  "max_ratio": 1.0000000000000004,
+  "violations(>1+tol)": 0
+ },
+ "T4_rand": {
+  "max_ratio": 1.0000000000000004,
+  "violations(>1+tol)": 0
+ },
+ "T4_opt": {
+  "max_ratio": 1.0000000000000007,
+  "violations(>1+tol)": 0
+ },
+ "T5": {
+  "max_ratio": 1.0,
+  "violations(>1+tol)": 0
+ },
+ "T5b": {
+  "max_ratio": 1.0,
+  "violations(>1+tol)": 0
+ },
+ "Gamma_over_L_optimal_policy": {
+  "n": 83564,
+  "max": 0.9984651423224505,
+  "median": 0.04107537563940472,
+  "frac_ge_0.99": 0.00023933751376190704,
+  "frac_zero(|eta|<1e-9)": 0.34428701354650326,
+  "min_Gamma_opt (must be >= 0 up to roundoff)": -8.008566259537297e-16
+ },
+ "T2": [
+  {
+   "k": 0,
+   "s": 1.0,
+   "Lambda": 1.0,
+   "s0": 1.0,
+   "Lambda_s0": 1.0,
+   "Gamma": 0.0,
+   "L": 0.0,
+   "equality": true
+  },
+  {
+   "k": 1,
+   "s": 1.0,
+   "Lambda": 2.0,
+   "s0": 0.5,
+   "Lambda_s0": 1.0,
+   "Gamma": 1.0,
+   "L": 1.0,
+   "equality": true
+  },
+  {
+   "k": 2,
+   "s": 1.0,
+   "Lambda": 4.0,
+   "s0": 0.25,
+   "Lambda_s0": 1.0,
+   "Gamma": 2.0,
+   "L": 2.0,
+   "equality": true
+  },
+  {
+   "k": 3,
+   "s": 1.0,
+   "Lambda": 8.0,
+   "s0": 0.125,
+   "Lambda_s0": 1.0,
+   "Gamma": 3.0,
+   "L": 3.0,
+   "equality": true
+  },
+  {
+   "k": 4,
+   "s": 1.0,
+   "Lambda": 16.0,
+   "s0": 0.0625,
+   "Lambda_s0": 1.0,
+   "Gamma": 4.0,
+   "L": 4.0,
+   "equality": true
+  },
+  {
+   "k": 5,
+   "s": 1.0,
+   "Lambda": 32.0,
+   "s0": 0.03125,
+   "Lambda_s0": 1.0,
+   "Gamma": 5.0,
+   "L": 5.0,
+   "equality": true
+  },
+  {
+   "k": 6,
+   "s": 1.0,
+   "Lambda": 64.0,
+   "s0": 0.015625,
+   "Lambda_s0": 1.0,
+   "Gamma": 6.0,
+   "L": 6.0,
+   "equality": true
+  },
+  {
+   "k": 7,
+   "s": 1.0,
+   "Lambda": 128.0,
+   "s0": 0.0078125,
+   "Lambda_s0": 1.0,
+   "Gamma": 7.0,
+   "L": 7.0,
+   "equality": true
+  },
+  {
+   "k": 8,
+   "s": 1.0,
+   "Lambda": 256.0,
+   "s0": 0.00390625,
+   "Lambda_s0": 1.0,
+   "Gamma": 8.0,
+   "L": 8.0,
+   "equality": true
+  },
+  {
+   "k": 9,
+   "s": 1.0,
+   "Lambda": 512.0,
+   "s0": 0.001953125,
+   "Lambda_s0": 1.0,
+   "Gamma": 9.0,
+   "L": 9.0,
+   "equality": true
+  },
+  {
+   "k": 10,
+   "s": 1.0,
+   "Lambda": 1024.0,
+   "s0": 0.0009765625,
+   "Lambda_s0": 1.0,
+   "Gamma": 10.0,
+   "L": 10.0,
+   "equality": true
+  }
+ ]
+}
