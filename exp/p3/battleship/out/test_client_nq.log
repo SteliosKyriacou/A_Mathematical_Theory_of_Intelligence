@@ -1,0 +1,14 @@
+PASS rules?set=N: no question API
+PASS rules?set=Q states noise model
+PASS default /rules unchanged (H/T/F)
+PASS games?set=N lists n01..n18
+PASS games?set=Q lists q01..q18
+PASS default /games unchanged (54 H/T/F)
+PASS question refused on N (questions are disabled in this game (shots only))
+PASS N state: 0 questions, rules pointer
+PASS Q noise rate 20/270 = 0.074 (expected 0.075)
+PASS Q responses do not leak the true answer
+PASS Q state hides truth; 15-question budget
+PASS test_ngreedy on set N reproduces offline greedy trajectories (18/18; ref available: True)
+PASS test_qbayes finished 3/3 noisy-question games
+failures: 0

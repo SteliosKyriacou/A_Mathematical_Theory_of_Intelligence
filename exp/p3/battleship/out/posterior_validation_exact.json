@@ -1,0 +1,2028 @@
+{
+"prior_marginals": [
+{
+"L": [
+2,
+3,
+4,
+5
+],
+"max_abs_dmarg": 2.0539125955565396e-15,
+"rel_dZ": 4.053307303656021e-15,
+"n_match": true
+},
+{
+"L": [
+2,
+2,
+3,
+3
+],
+"max_abs_dmarg": 6.938893903907228e-16,
+"rel_dZ": 2.909567152709478e-15,
+"n_match": true
+},
+{
+"L": [
+3,
+3,
+4,
+4
+],
+"max_abs_dmarg": 1.1102230246251565e-15,
+"rel_dZ": 2.7409615736850004e-15,
+"n_match": true
+},
+{
+"L": [
+2,
+2,
+2,
+2
+],
+"max_abs_dmarg": 3.608224830031759e-16,
+"rel_dZ": 6.915166441474515e-16,
+"n_match": true
+},
+{
+"L": [
+5,
+5,
+4,
+4
+],
+"max_abs_dmarg": 1.6653345369377348e-15,
+"rel_dZ": 3.4495890769048816e-15,
+"n_match": true
+},
+{
+"L": [
+2,
+3,
+3,
+5
+],
+"max_abs_dmarg": 1.3322676295501878e-15,
+"rel_dZ": 3.161514046539366e-15,
+"n_match": true
+}
+],
+"vs_explicit_enumeration": {
+"n_states": 38,
+"all_counts_match": true,
+"max_abs_dP": 4.629630012686903e-14
+},
+"vs_IS_on_AI_question_states": {
+"n_states": 216,
+"is_ok": 182,
+"is_no_consistent_draw": 1,
+"is_low_ess": 33,
+"max_abs_dp_where_ok": 0.024863665330037477,
+"median_abs_dp_where_ok": 0.0036193095324167646,
+"max_abs_dEIG_where_ok": 0.08012533798882204,
+"median_n_exact": 243.0
+},
+"states_IS": [
+{
+"player": "a1",
+"game": "h01",
+"n_exact": 12681480,
+"ess": 50317.89432792338,
+"is_status": "ok",
+"max_abs_dp": 0.00413858752208876,
+"max_abs_dEIG": 0.014537673762620829
+},
+{
+"player": "a1",
+"game": "h01",
+"n_exact": 381,
+"ess": 11610.364335858134,
+"is_status": "ok",
+"max_abs_dp": 0.008975889148764515,
+"max_abs_dEIG": 0.025563161284230307
+},
+{
+"player": "a1",
+"game": "h01",
+"n_exact": 2,
+"ess": 133485.00000000003,
+"is_status": "ok",
+"max_abs_dp": 0.0005206577519600852,
+"max_abs_dEIG": 7.821846534916688e-07
+},
+{
+"player": "a1",
+"game": "h01",
+"n_exact": 8,
+"ess": 24853.000000000007,
+"is_status": "ok",
+"max_abs_dp": 0.0016195227940436763,
+"max_abs_dEIG": 0.004319109355457873
+},
+{
+"player": "a3",
+"game": "h13",
+"n_exact": 335400,
+"ess": 35874.19203808525,
+"is_status": "ok",
+"max_abs_dp": 0.0034786268856680513,
+"max_abs_dEIG": 0.015135114247124326
+},
+{
+"player": "a3",
+"game": "h13",
+"n_exact": 205272384,
+"ess": 48163.38426686684,
+"is_status": "ok",
+"max_abs_dp": 0.004707104452228772,
+"max_abs_dEIG": 0.018921695612451384
+},
+{
+"player": "a3",
+"game": "h13",
+"n_exact": 8566,
+"ess": 83792.96212104576,
+"is_status": "ok",
+"max_abs_dp": 0.003197367161111672,
+"max_abs_dEIG": 0.012368771730475348
+},
+{
+"player": "a3",
+"game": "h13",
+"n_exact": 42482,
+"ess": 59896.09141307215,
+"is_status": "ok",
+"max_abs_dp": 0.002639739469825264,
+"max_abs_dEIG": 0.010119968385673639
+},
+{
+"player": "a2",
+"game": "h07",
+"n_exact": 1,
+"ess": 100083.0,
+"is_status": "ok",
+"max_abs_dp": 0.0,
+"max_abs_dEIG": 0.0
+},
+{
+"player": "a2",
+"game": "h07",
+"n_exact": 44588,
+"ess": 104657.02879046928,
+"is_status": "ok",
+"max_abs_dp": 0.0032306817176330216,
+"max_abs_dEIG": 0.010453070368541262
+},
+{
+"player": "a2",
+"game": "h07",
+"n_exact": 5884,
+"ess": 80507.19511560578,
+"is_status": "ok",
+"max_abs_dp": 0.002002345381574233,
+"max_abs_dEIG": 0.007755348387893268
+},
+{
+"player": "a2",
+"game": "h07",
+"n_exact": 33,
+"ess": 30542.99999999999,
+"is_status": "ok",
+"max_abs_dp": 0.0030032175204573464,
+"max_abs_dEIG": 0.01028405215495834
+},
+{
+"player": "b1",
+"game": "h01",
+"n_exact": 10756,
+"ess": 63264.59271523373,
+"is_status": "ok",
+"max_abs_dp": 0.003121864426305354,
+"max_abs_dEIG": 0.009717299910885047
+},
+{
+"player": "b1",
+"game": "h01",
+"n_exact": 28,
+"ess": 80501.00000000001,
+"is_status": "ok",
+"max_abs_dp": 0.0020257068678825596,
+"max_abs_dEIG": 0.0075410295494702795
+},
+{
+"player": "b1",
+"game": "h01",
+"n_exact": 25,
+"ess": 75462.0,
+"is_status": "ok",
+"max_abs_dp": 0.0020476531234285764,
+"max_abs_dEIG": 0.009310905047653112
+},
+{
+"player": "b1",
+"game": "h01",
+"n_exact": 40216896,
+"ess": 10029.016002551873,
+"is_status": "ok",
+"max_abs_dp": 0.011524213690850882,
+"max_abs_dEIG": 0.03372072865254627
+},
+{
+"player": "a3",
+"game": "h14",
+"n_exact": 94,
+"ess": 58577.916315608636,
+"is_status": "ok",
+"max_abs_dp": 0.0034526230926404944,
+"max_abs_dEIG": 0.008733049393505277
+},
+{
+"player": "a3",
+"game": "h14",
+"n_exact": 1,
+"ess": 3600.999999999999,
+"is_status": "ok",
+"max_abs_dp": 1.1546319456101628e-14,
+"max_abs_dEIG": 5.512473315112152e-13
+},
+{
+"player": "a3",
+"game": "h14",
+"n_exact": 23,
+"ess": 38910.589786290635,
+"is_status": "ok",
+"max_abs_dp": 0.0031753569857610603,
+"max_abs_dEIG": 0.01074620161319817
+},
+{
+"player": "a3",
+"game": "h14",
+"n_exact": 1376,
+"ess": 53830.63262880546,
+"is_status": "ok",
+"max_abs_dp": 0.005016334758886187,
+"max_abs_dEIG": 0.01707457852009253
+},
+{
+"player": "a1",
+"game": "h02",
+"n_exact": 501,
+"ess": 7903.659407898225,
+"is_status": "ok",
+"max_abs_dp": 0.013483728393593353,
+"max_abs_dEIG": 0.0267434862774954
+},
+{
+"player": "a1",
+"game": "h02",
+"n_exact": 131,
+"ess": 2246.8649785508296,
+"is_status": "ok",
+"max_abs_dp": 0.012263268903900199,
+"max_abs_dEIG": 0.04366670885942303
+},
+{
+"player": "a1",
+"game": "h02",
+"n_exact": 6,
+"ess": 21666.0,
+"is_status": "ok",
+"max_abs_dp": 0.005492476691595249,
+"max_abs_dEIG": 0.0073389265415980676
+},
+{
+"player": "a1",
+"game": "h02",
+"n_exact": 35654,
+"ess": 79151.97855943593,
+"is_status": "ok",
+"max_abs_dp": 0.0031015433767065254,
+"max_abs_dEIG": 0.012090997789806157
+},
+{
+"player": "a2",
+"game": "h08",
+"n_exact": 149246,
+"ess": 14044.123218660205,
+"is_status": "ok",
+"max_abs_dp": 0.007731423590312814,
+"max_abs_dEIG": 0.029046659288595067
+},
+{
+"player": "a2",
+"game": "h08",
+"n_exact": 2876,
+"ess": 4733.397211586128,
+"is_status": "ok",
+"max_abs_dp": 0.0076341857573273345,
+"max_abs_dEIG": 0.033102547285539796
+},
+{
+"player": "a2",
+"game": "h08",
+"n_exact": 65,
+"ess": 49290.579151764345,
+"is_status": "ok",
+"max_abs_dp": 0.0023489689613113776,
+"max_abs_dEIG": 0.009327854656547174
+},
+{
+"player": "a2",
+"game": "h08",
+"n_exact": 5602248,
+"ess": 56180.57859104688,
+"is_status": "ok",
+"max_abs_dp": 0.003981363391665743,
+"max_abs_dEIG": 0.015951440675198714
+},
+{
+"player": "b1",
+"game": "h02",
+"n_exact": 13986,
+"ess": 90691.47663546914,
+"is_status": "ok",
+"max_abs_dp": 0.0028647132178852286,
+"max_abs_dEIG": 0.01202469152062674
+},
+{
+"player": "b1",
+"game": "h02",
+"n_exact": 93060144,
+"ess": 26455.903228514988,
+"is_status": "ok",
+"max_abs_dp": 0.004691844995551531,
+"max_abs_dEIG": 0.019908499404033164
+},
+{
+"player": "b1",
+"game": "h02",
+"n_exact": 4,
+"ess": 11802.3578654659,
+"is_status": "ok",
+"max_abs_dp": 0.003895703167789033,
+"max_abs_dEIG": 0.0060764443591042605
+},
+{
+"player": "b1",
+"game": "h02",
+"n_exact": 429396,
+"ess": 35596.381711056056,
+"is_status": "ok",
+"max_abs_dp": 0.0038700475522282507,
+"max_abs_dEIG": 0.015043297626202934
+},
+{
+"player": "a2",
+"game": "h09",
+"n_exact": 23,
+"ess": 104487.00000000001,
+"is_status": "ok",
+"max_abs_dp": 0.0034957542045169487,
+"max_abs_dEIG": 0.009490621528452148
+},
+{
+"player": "a2",
+"game": "h09",
+"n_exact": 55420,
+"ess": 5236.830106791773,
+"is_status": "ok",
+"max_abs_dp": 0.01642521403857322,
+"max_abs_dEIG": 0.04258592002533346
+},
+{
+"player": "a2",
+"game": "h09",
+"n_exact": 125,
+"ess": 195344.88217598532,
+"is_status": "ok",
+"max_abs_dp": 0.0011207771513193632,
+"max_abs_dEIG": 0.004339602610879595
+},
+{
+"player": "a2",
+"game": "h09",
+"n_exact": 3,
+"ess": 25224.000000000004,
+"is_status": "ok",
+"max_abs_dp": 0.0030526482714642866,
+"max_abs_dEIG": 0.003082943729825427
+},
+{
+"player": "a3",
+"game": "h15",
+"n_exact": 8943996,
+"ess": 29688.695898463884,
+"is_status": "ok",
+"max_abs_dp": 0.004489284403662863,
+"max_abs_dEIG": 0.020554361017906864
+},
+{
+"player": "a3",
+"game": "h15",
+"n_exact": 3,
+"ess": 7399.185233501866,
+"is_status": "ok",
+"max_abs_dp": 0.01150930847959264,
+"max_abs_dEIG": 0.01222345153130111
+},
+{
+"player": "a3",
+"game": "h15",
+"n_exact": 1,
+"ess": 49854.000000000015,
+"is_status": "ok",
+"max_abs_dp": 0.0,
+"max_abs_dEIG": 0.0
+},
+{
+"player": "a3",
+"game": "h15",
+"n_exact": 274674,
+"ess": 30830.78121556243,
+"is_status": "ok",
+"max_abs_dp": 0.0041696863796925054,
+"max_abs_dEIG": 0.013945961026677112
+},
+{
+"player": "b1",
+"game": "h03",
+"n_exact": 8618,
+"ess": 116746.94421915749,
+"is_status": "ok",
+"max_abs_dp": 0.0022631969615323905,
+"max_abs_dEIG": 0.010089171127181551
+},
+{
+"player": "b1",
+"game": "h03",
+"n_exact": 4,
+"ess": 9460.999999999998,
+"is_status": "ok",
+"max_abs_dp": 0.007160976640950278,
+"max_abs_dEIG": 0.01115383241455048
+},
+{
+"player": "b1",
+"game": "h03",
+"n_exact": 11874,
+"ess": 27773.708581568368,
+"is_status": "ok",
+"max_abs_dp": 0.005870419148275005,
+"max_abs_dEIG": 0.022967584159418686
+},
+{
+"player": "b1",
+"game": "h03",
+"n_exact": 254,
+"ess": 60152.79393423343,
+"is_status": "ok",
+"max_abs_dp": 0.0017035760542820633,
+"max_abs_dEIG": 0.0073134701887415665
+},
+{
+"player": "a1",
+"game": "h03",
+"n_exact": 1,
+"ess": 2906.0000000000005,
+"is_status": "ok",
+"max_abs_dp": 0.0,
+"max_abs_dEIG": 0.0
+},
+{
+"player": "a1",
+"game": "h03",
+"n_exact": 5474,
+"ess": 164707.53893131964,
+"is_status": "ok",
+"max_abs_dp": 0.0015795105805926912,
+"max_abs_dEIG": 0.005538459596225009
+},
+{
+"player": "a1",
+"game": "h03",
+"n_exact": 272,
+"ess": 146552.57969636197,
+"is_status": "ok",
+"max_abs_dp": 0.0014475204177685497,
+"max_abs_dEIG": 0.005527433710074081
+},
+{
+"player": "a1",
+"game": "h03",
+"n_exact": 5474,
+"ess": 39349.939450437945,
+"is_status": "ok",
+"max_abs_dp": 0.003769170209960232,
+"max_abs_dEIG": 0.014248526528719663
+},
+{
+"player": "b1",
+"game": "h04",
+"n_exact": 304122,
+"ess": 21154.187055025937,
+"is_status": "ok",
+"max_abs_dp": 0.00935020299850095,
+"max_abs_dEIG": 0.03426724629833622
+},
+{
+"player": "b1",
+"game": "h04",
+"n_exact": 115,
+"ess": 141319.69336643847,
+"is_status": "ok",
+"max_abs_dp": 0.001194627467475673,
+"max_abs_dEIG": 0.005401257509962953
+},
+{
+"player": "b1",
+"game": "h04",
+"n_exact": 56,
+"ess": 69577.27699487857,
+"is_status": "ok",
+"max_abs_dp": 0.0015674465362709583,
+"max_abs_dEIG": 0.006647565700872771
+},
+{
+"player": "b1",
+"game": "h04",
+"n_exact": 1,
+"ess": 66812.00000000003,
+"is_status": "ok",
+"max_abs_dp": 0.0,
+"max_abs_dEIG": 0.0
+},
+{
+"player": "b1",
+"game": "h05",
+"n_exact": 38778024,
+"ess": 18351.89698037004,
+"is_status": "ok",
+"max_abs_dp": 0.007778055963682334,
+"max_abs_dEIG": 0.033873180471377884
+},
+{
+"player": "b1",
+"game": "h05",
+"n_exact": 92289000,
+"ess": 31769.121244229158,
+"is_status": "ok",
+"max_abs_dp": 0.005030904764518951,
+"max_abs_dEIG": 0.019993545856058947
+},
+{
+"player": "b1",
+"game": "h05",
+"n_exact": 15318,
+"ess": 107009.99818827181,
+"is_status": "ok",
+"max_abs_dp": 0.002249223300189618,
+"max_abs_dEIG": 0.007363206618046014
+},
+{
+"player": "b1",
+"game": "h05",
+"n_exact": 2,
+"ess": 8263.708348904624,
+"is_status": "ok",
+"max_abs_dp": 0.003809392162256564,
+"max_abs_dEIG": 0.0001774892517969473
+},
+{
+"player": "b1",
+"game": "h06",
+"n_exact": 192,
+"ess": 35280.73772064171,
+"is_status": "ok",
+"max_abs_dp": 0.0030964720458313,
+"max_abs_dEIG": 0.010464363986103287
+},
+{
+"player": "b1",
+"game": "h06",
+"n_exact": 3048126,
+"ess": 30631.919241007665,
+"is_status": "ok",
+"max_abs_dp": 0.004837158757829002,
+"max_abs_dEIG": 0.020545672454246433
+},
+{
+"player": "b1",
+"game": "h06",
+"n_exact": 1232,
+"ess": 9144.92789976239,
+"is_status": "ok",
+"max_abs_dp": 0.01098538715602726,
+"max_abs_dEIG": 0.030737923986812854
+},
+{
+"player": "b1",
+"game": "h06",
+"n_exact": 2,
+"ess": 133188.00000000003,
+"is_status": "ok",
+"max_abs_dp": 0.0005931465299527927,
+"max_abs_dEIG": 1.0151462730423333e-06
+},
+{
+"player": "b1",
+"game": "h07",
+"n_exact": 1032,
+"ess": 29741.918969248985,
+"is_status": "ok",
+"max_abs_dp": 0.003562307566159495,
+"max_abs_dEIG": 0.013111874059049122
+},
+{
+"player": "b1",
+"game": "h07",
+"n_exact": 1,
+"ess": 66812.00000000003,
+"is_status": "ok",
+"max_abs_dp": 0.0,
+"max_abs_dEIG": 0.0
+},
+{
+"player": "b1",
+"game": "h07",
+"n_exact": 13102,
+"ess": 28452.20191551756,
+"is_status": "ok",
+"max_abs_dp": 0.0038749697689102885,
+"max_abs_dEIG": 0.015583300518236864
+},
+{
+"player": "b1",
+"game": "h07",
+"n_exact": 3,
+"ess": 199980.30115303874,
+"is_status": "ok",
+"max_abs_dp": 0.0007604683886484054,
+"max_abs_dEIG": 0.0007651477068928436
+},
+{
+"player": "a3",
+"game": "h16",
+"n_exact": 2984,
+"ess": 4074.0770021955564,
+"is_status": "ok",
+"max_abs_dp": 0.011528778549886765,
+"max_abs_dEIG": 0.04454320773896592
+},
+{
+"player": "a3",
+"game": "h16",
+"n_exact": 5554056,
+"ess": 2275.139059513287,
+"is_status": "ok",
+"max_abs_dp": 0.024863665330037477,
+"max_abs_dEIG": 0.08012533798882204
+},
+{
+"player": "a3",
+"game": "h16",
+"n_exact": 23,
+"ess": 17945.301872296033,
+"is_status": "ok",
+"max_abs_dp": 0.005187441104125792,
+"max_abs_dEIG": 0.018443574200351642
+},
+{
+"player": "a3",
+"game": "h16",
+"n_exact": 3,
+"ess": 7308.300865558643,
+"is_status": "ok",
+"max_abs_dp": 0.0050870670140020224,
+"max_abs_dEIG": 0.0053223160086561805
+},
+{
+"player": "b1",
+"game": "h08",
+"n_exact": 48,
+"ess": 69339.02057476426,
+"is_status": "ok",
+"max_abs_dp": 0.002335798007700035,
+"max_abs_dEIG": 0.009105265522600159
+},
+{
+"player": "b1",
+"game": "h08",
+"n_exact": 51038688,
+"ess": 25338.58123092613,
+"is_status": "ok",
+"max_abs_dp": 0.0070627012914880605,
+"max_abs_dEIG": 0.029680861675129178
+},
+{
+"player": "b1",
+"game": "h08",
+"n_exact": 6,
+"ess": 18060.659780204896,
+"is_status": "ok",
+"max_abs_dp": 0.00613714955377237,
+"max_abs_dEIG": 0.006063615387336352
+},
+{
+"player": "b1",
+"game": "h08",
+"n_exact": 2,
+"ess": 199996.49870012735,
+"is_status": "ok",
+"max_abs_dp": 0.00041499417600410204,
+"max_abs_dEIG": 4.513225127178444e-06
+},
+{
+"player": "a1",
+"game": "h04",
+"n_exact": 37100,
+"ess": 8042.95581461584,
+"is_status": "ok",
+"max_abs_dp": 0.010031030574354727,
+"max_abs_dEIG": 0.03762748992860532
+},
+{
+"player": "a1",
+"game": "h04",
+"n_exact": 59688,
+"ess": 11843.25308887919,
+"is_status": "ok",
+"max_abs_dp": 0.009449511339056693,
+"max_abs_dEIG": 0.033501994382262534
+},
+{
+"player": "a1",
+"game": "h04",
+"n_exact": 2,
+"ess": 15436.000000000004,
+"is_status": "ok",
+"max_abs_dp": 0.0006478362270053717,
+"max_abs_dEIG": 1.2109748296351697e-06
+},
+{
+"player": "a1",
+"game": "h04",
+"n_exact": 8,
+"ess": 47118.0,
+"is_status": "ok",
+"max_abs_dp": 0.002244365210755203,
+"max_abs_dEIG": 0.006334122791721186
+},
+{
+"player": "a2",
+"game": "h10",
+"n_exact": 8602,
+"ess": 129234.41668149861,
+"is_status": "ok",
+"max_abs_dp": 0.0027347103873926193,
+"max_abs_dEIG": 0.008374287615421028
+},
+{
+"player": "a2",
+"game": "h10",
+"n_exact": 11524,
+"ess": 1742.8780955320317,
+"is_status": "low_ess",
+"max_abs_dp": 0.015141320085994447,
+"max_abs_dEIG": 0.058822537034911915
+},
+{
+"player": "a2",
+"game": "h10",
+"n_exact": 536,
+"ess": 26523.7117605696,
+"is_status": "ok",
+"max_abs_dp": 0.006618840108684632,
+"max_abs_dEIG": 0.012185558142753516
+},
+{
+"player": "a2",
+"game": "h10",
+"n_exact": 49,
+"ess": 95893.99999999999,
+"is_status": "ok",
+"max_abs_dp": 0.002241633300032825,
+"max_abs_dEIG": 0.010118713163236842
+},
+{
+"player": "b1",
+"game": "h09",
+"n_exact": 1,
+"ess": 199999.99999999988,
+"is_status": "ok",
+"max_abs_dp": 0.0,
+"max_abs_dEIG": 0.0
+},
+{
+"player": "b1",
+"game": "h09",
+"n_exact": 4155168,
+"ess": 142677.747695126,
+"is_status": "ok",
+"max_abs_dp": 0.001812866898914578,
+"max_abs_dEIG": 0.0076900076746914126
+},
+{
+"player": "b1",
+"game": "h09",
+"n_exact": 7748724,
+"ess": 58113.5027255371,
+"is_status": "ok",
+"max_abs_dp": 0.0037216839902772525,
+"max_abs_dEIG": 0.015389528565270538
+},
+{
+"player": "b1",
+"game": "h09",
+"n_exact": 7,
+"ess": 16187.991125958324,
+"is_status": "ok",
+"max_abs_dp": 0.0071345201236687195,
+"max_abs_dEIG": 0.012088030820875173
+},
+{
+"player": "b1",
+"game": "h10",
+"n_exact": 48016560,
+"ess": 16267.780351048874,
+"is_status": "ok",
+"max_abs_dp": 0.008749396036743629,
+"max_abs_dEIG": 0.03700553664286921
+},
+{
+"player": "b1",
+"game": "h10",
+"n_exact": 1,
+"ess": 99916.99999999996,
+"is_status": "ok",
+"max_abs_dp": 5.879741138414829e-13,
+"max_abs_dEIG": 2.4737251406181068e-11
+},
+{
+"player": "b1",
+"game": "h10",
+"n_exact": 32574,
+"ess": 9385.029985889554,
+"is_status": "ok",
+"max_abs_dp": 0.009088218574820839,
+"max_abs_dEIG": 0.029498833878095265
+},
+{
+"player": "b1",
+"game": "h10",
+"n_exact": 7326,
+"ess": 29515.695717144827,
+"is_status": "ok",
+"max_abs_dp": 0.0037679527601173213,
+"max_abs_dEIG": 0.012274943516932368
+},
+{
+"player": "b1",
+"game": "h11",
+"n_exact": 9,
+"ess": 21673.1037638074,
+"is_status": "ok",
+"max_abs_dp": 0.004570688347559401,
+"max_abs_dEIG": 0.013647152606865887
+},
+{
+"player": "b1",
+"game": "h11",
+"n_exact": 34,
+"ess": 26151.571712842007,
+"is_status": "ok",
+"max_abs_dp": 0.004276316801598901,
+"max_abs_dEIG": 0.01257094123559016
+},
+{
+"player": "b1",
+"game": "h11",
+"n_exact": 739014,
+"ess": 7049.653540408123,
+"is_status": "ok",
+"max_abs_dp": 0.012104698120311896,
+"max_abs_dEIG": 0.04739009701183783
+},
+{
+"player": "b1",
+"game": "h11",
+"n_exact": 331668,
+"ess": 28672.154715403383,
+"is_status": "ok",
+"max_abs_dp": 0.004427930937151131,
+"max_abs_dEIG": 0.018314752887213404
+},
+{
+"player": "b1",
+"game": "h12",
+"n_exact": 604848,
+"ess": 57960.6972140003,
+"is_status": "ok",
+"max_abs_dp": 0.0037242190144959886,
+"max_abs_dEIG": 0.013534779539532638
+},
+{
+"player": "b1",
+"game": "h12",
+"n_exact": 91,
+"ess": 46856.51420711173,
+"is_status": "ok",
+"max_abs_dp": 0.0022195177986648676,
+"max_abs_dEIG": 0.009625147874841145
+},
+{
+"player": "b1",
+"game": "h12",
+"n_exact": 19020,
+"ess": 95673.52373544135,
+"is_status": "ok",
+"max_abs_dp": 0.002537326561918629,
+"max_abs_dEIG": 0.008867747631185585
+},
+{
+"player": "b1",
+"game": "h12",
+"n_exact": 23004,
+"ess": 32436.816687115923,
+"is_status": "ok",
+"max_abs_dp": 0.005476906846976826,
+"max_abs_dEIG": 0.01789090758682066
+},
+{
+"player": "a3",
+"game": "h17",
+"n_exact": 1,
+"ess": 66672.99999999999,
+"is_status": "ok",
+"max_abs_dp": 0.0,
+"max_abs_dEIG": 0.0
+},
+{
+"player": "a3",
+"game": "h17",
+"n_exact": 172722,
+"ess": 26990.65698091251,
+"is_status": "ok",
+"max_abs_dp": 0.004781171163558001,
+"max_abs_dEIG": 0.020613835481753884
+},
+{
+"player": "a3",
+"game": "h17",
+"n_exact": 38498,
+"ess": 130378.99486916218,
+"is_status": "ok",
+"max_abs_dp": 0.002446717325288672,
+"max_abs_dEIG": 0.007244426591911601
+},
+{
+"player": "a3",
+"game": "h17",
+"n_exact": 1,
+"ess": 2795.9999999999995,
+"is_status": "ok",
+"max_abs_dp": 1.3322676295501878e-14,
+"max_abs_dEIG": 6.333041350707505e-13
+},
+{
+"player": "b1",
+"game": "h13",
+"n_exact": 2,
+"ess": 100023.99907121742,
+"is_status": "ok",
+"max_abs_dp": 0.001654039645667238,
+"max_abs_dEIG": 6.634736187383083e-05
+},
+{
+"player": "b1",
+"game": "h13",
+"n_exact": 92950128,
+"ess": 21760.970881605874,
+"is_status": "ok",
+"max_abs_dp": 0.007113485471049064,
+"max_abs_dEIG": 0.021384475360181954
+},
+{
+"player": "b1",
+"game": "h13",
+"n_exact": 278,
+"ess": 75779.1682366222,
+"is_status": "ok",
+"max_abs_dp": 0.00204977148693819,
+"max_abs_dEIG": 0.008394923762795548
+},
+{
+"player": "b1",
+"game": "h13",
+"n_exact": 1062,
+"ess": 19378.76773743924,
+"is_status": "ok",
+"max_abs_dp": 0.005279791548111923,
+"max_abs_dEIG": 0.017464743505019864
+},
+{
+"player": "a2",
+"game": "h11",
+"n_exact": 9702864,
+"ess": 3502.9406840483825,
+"is_status": "ok",
+"max_abs_dp": 0.017918234313486603,
+"max_abs_dEIG": 0.0549414529702138
+},
+{
+"player": "a2",
+"game": "h11",
+"n_exact": 7307904,
+"ess": 71974.9504627884,
+"is_status": "ok",
+"max_abs_dp": 0.0035079014262850705,
+"max_abs_dEIG": 0.015299851212427718
+},
+{
+"player": "a2",
+"game": "h11",
+"n_exact": 160,
+"ess": 4422.746023996212,
+"is_status": "ok",
+"max_abs_dp": 0.011697954897416651,
+"max_abs_dEIG": 0.02959188900464957
+},
+{
+"player": "a2",
+"game": "h11",
+"n_exact": 10,
+"ess": 31886.000000000004,
+"is_status": "ok",
+"max_abs_dp": 0.0038198582449941454,
+"max_abs_dEIG": 0.007574243567874395
+},
+{
+"player": "a1",
+"game": "h05",
+"n_exact": 1,
+"ess": 4030.000000000002,
+"is_status": "ok",
+"max_abs_dp": 0.0,
+"max_abs_dEIG": 0.0
+},
+{
+"player": "a1",
+"game": "h05",
+"n_exact": 1217,
+"ess": 4598.266221282509,
+"is_status": "ok",
+"max_abs_dp": 0.009027216170988936,
+"max_abs_dEIG": 0.029180957784259443
+},
+{
+"player": "a1",
+"game": "h05",
+"n_exact": 1,
+"ess": 99916.99999999996,
+"is_status": "ok",
+"max_abs_dp": 5.879741138414829e-13,
+"max_abs_dEIG": 2.4737251406181068e-11
+},
+{
+"player": "a1",
+"game": "h05",
+"n_exact": 948,
+"ess": 6708.5775391706175,
+"is_status": "ok",
+"max_abs_dp": 0.008582969178214661,
+"max_abs_dEIG": 0.030799797846106924
+},
+{
+"player": "b1",
+"game": "h14",
+"n_exact": 45,
+"ess": 67937.83818365389,
+"is_status": "ok",
+"max_abs_dp": 0.0018235073221580245,
+"max_abs_dEIG": 0.006750356042175387
+},
+{
+"player": "b1",
+"game": "h14",
+"n_exact": 5507088,
+"ess": 12610.988403959898,
+"is_status": "ok",
+"max_abs_dp": 0.011673152039044565,
+"max_abs_dEIG": 0.04127286470027358
+},
+{
+"player": "b1",
+"game": "h14",
+"n_exact": 6,
+"ess": 18570.720163404505,
+"is_status": "ok",
+"max_abs_dp": 0.004460645882683162,
+"max_abs_dEIG": 0.010491817333004083
+},
+{
+"player": "b1",
+"game": "h14",
+"n_exact": 2,
+"ess": 199887.1787519469,
+"is_status": "ok",
+"max_abs_dp": 0.0004147575760000688,
+"max_abs_dEIG": 2.8934200074326455e-05
+},
+{
+"player": "b1",
+"game": "h15",
+"n_exact": 2,
+"ess": 4943.64796438865,
+"is_status": "ok",
+"max_abs_dp": 0.0014157229461994048,
+"max_abs_dEIG": 4.025627426695877e-05
+},
+{
+"player": "b1",
+"game": "h15",
+"n_exact": 1,
+"ess": 49854.000000000015,
+"is_status": "ok",
+"max_abs_dp": 0.0,
+"max_abs_dEIG": 0.0
+},
+{
+"player": "b1",
+"game": "h15",
+"n_exact": 26,
+"ess": 29597.762097327657,
+"is_status": "ok",
+"max_abs_dp": 0.003670916555260223,
+"max_abs_dEIG": 0.01301066915864657
+},
+{
+"player": "b1",
+"game": "h15",
+"n_exact": 175740,
+"ess": 9371.2880007556,
+"is_status": "ok",
+"max_abs_dp": 0.009270228293246585,
+"max_abs_dEIG": 0.03793845349407421
+},
+{
+"player": "a3",
+"game": "h18",
+"n_exact": 68,
+"ess": 60836.88508804163,
+"is_status": "ok",
+"max_abs_dp": 0.0026252805688296577,
+"max_abs_dEIG": 0.006400065041962555
+},
+{
+"player": "a3",
+"game": "h18",
+"n_exact": 6,
+"ess": 35313.551607834226,
+"is_status": "ok",
+"max_abs_dp": 0.0056692133697493485,
+"max_abs_dEIG": 0.007036713007843476
+},
+{
+"player": "a3",
+"game": "h18",
+"n_exact": 22086048,
+"ess": 27369.27786521926,
+"is_status": "ok",
+"max_abs_dp": 0.006940306418267178,
+"max_abs_dEIG": 0.02933659752426121
+},
+{
+"player": "a3",
+"game": "h18",
+"n_exact": 1093812,
+"ess": 25401.758499164815,
+"is_status": "ok",
+"max_abs_dp": 0.007449555098222149,
+"max_abs_dEIG": 0.019328636221351392
+},
+{
+"player": "b1",
+"game": "h16",
+"n_exact": 17,
+"ess": 40961.31595142459,
+"is_status": "ok",
+"max_abs_dp": 0.0032797020276770783,
+"max_abs_dEIG": 0.009080304573344744
+},
+{
+"player": "b1",
+"game": "h16",
+"n_exact": 20,
+"ess": 45912.16857912561,
+"is_status": "ok",
+"max_abs_dp": 0.003620145345770376,
+"max_abs_dEIG": 0.008801445886882031
+},
+{
+"player": "b1",
+"game": "h16",
+"n_exact": 137814,
+"ess": 12034.444540926888,
+"is_status": "ok",
+"max_abs_dp": 0.007261191849113072,
+"max_abs_dEIG": 0.037588657331918296
+},
+{
+"player": "b1",
+"game": "h16",
+"n_exact": 3,
+"ess": 199777.86226120123,
+"is_status": "ok",
+"max_abs_dp": 0.0007376726192144245,
+"max_abs_dEIG": 0.0008047891292960463
+},
+{
+"player": "a1",
+"game": "h06",
+"n_exact": 8671974,
+"ess": 3119.0203229828403,
+"is_status": "ok",
+"max_abs_dp": 0.011701137236425213,
+"max_abs_dEIG": 0.057051366175909
+},
+{
+"player": "a1",
+"game": "h06",
+"n_exact": 76950,
+"ess": 5277.433087098213,
+"is_status": "ok",
+"max_abs_dp": 0.009309764669788168,
+"max_abs_dEIG": 0.03232966190990416
+},
+{
+"player": "a1",
+"game": "h06",
+"n_exact": 21,
+"ess": 48618.00000000002,
+"is_status": "ok",
+"max_abs_dp": 0.0031587360354254634,
+"max_abs_dEIG": 0.006640619960168959
+},
+{
+"player": "a1",
+"game": "h06",
+"n_exact": 259,
+"ess": 196231.91658677653,
+"is_status": "ok",
+"max_abs_dp": 0.0011042590285931173,
+"max_abs_dEIG": 0.00592244680949211
+},
+{
+"player": "b1",
+"game": "h17",
+"n_exact": 14436,
+"ess": 24573.70815642413,
+"is_status": "ok",
+"max_abs_dp": 0.005520830862023818,
+"max_abs_dEIG": 0.016707246663615116
+},
+{
+"player": "b1",
+"game": "h17",
+"n_exact": 69,
+"ess": 58546.46066087895,
+"is_status": "ok",
+"max_abs_dp": 0.0034291530164386463,
+"max_abs_dEIG": 0.00996209128703307
+},
+{
+"player": "b1",
+"game": "h17",
+"n_exact": 7151664,
+"ess": 33297.14615863871,
+"is_status": "ok",
+"max_abs_dp": 0.0041232674236725,
+"max_abs_dEIG": 0.018059704500583362
+},
+{
+"player": "b1",
+"game": "h17",
+"n_exact": 8070,
+"ess": 33118.621603747844,
+"is_status": "ok",
+"max_abs_dp": 0.005101266990294728,
+"max_abs_dEIG": 0.017067053172690416
+},
+{
+"player": "b1",
+"game": "h18",
+"n_exact": 26,
+"ess": 123476.6562060652,
+"is_status": "ok",
+"max_abs_dp": 0.0018728371279277262,
+"max_abs_dEIG": 0.005498121466721129
+},
+{
+"player": "b1",
+"game": "h18",
+"n_exact": 9940,
+"ess": 76655.87479823582,
+"is_status": "ok",
+"max_abs_dp": 0.0036184737190631533,
+"max_abs_dEIG": 0.011874570997028044
+},
+{
+"player": "b1",
+"game": "h18",
+"n_exact": 930,
+"ess": 50096.89680414681,
+"is_status": "ok",
+"max_abs_dp": 0.003910911106034032,
+"max_abs_dEIG": 0.011299951761802762
+},
+{
+"player": "b1",
+"game": "h18",
+"n_exact": 6890,
+"ess": 74730.13076514506,
+"is_status": "ok",
+"max_abs_dp": 0.003303372894995271,
+"max_abs_dEIG": 0.010887726401355158
+},
+{
+"player": "a2",
+"game": "h12",
+"n_exact": 40192,
+"ess": 4756.551386413432,
+"is_status": "ok",
+"max_abs_dp": 0.0142143356546931,
+"max_abs_dEIG": 0.04770581192846124
+},
+{
+"player": "a2",
+"game": "h12",
+"n_exact": 222,
+"ess": 68264.99743588368,
+"is_status": "ok",
+"max_abs_dp": 0.002101437667883732,
+"max_abs_dEIG": 0.00705644605574185
+},
+{
+"player": "a2",
+"game": "h12",
+"n_exact": 16,
+"ess": 62824.99999999999,
+"is_status": "ok",
+"max_abs_dp": 0.0028352566653402356,
+"max_abs_dEIG": 0.008012935899615492
+},
+{
+"player": "a2",
+"game": "h12",
+"n_exact": 51,
+"ess": 83639.0,
+"is_status": "ok",
+"max_abs_dp": 0.002487815867862425,
+"max_abs_dEIG": 0.008781982683841838
+},
+{
+"player": "b2",
+"game": "f01",
+"n_exact": 36341,
+"ess": 14560.31924517775,
+"is_status": "ok",
+"max_abs_dp": 0.0065760732999508575,
+"max_abs_dEIG": 0.01991712129144907
+},
+{
+"player": "b2",
+"game": "f01",
+"n_exact": 18,
+"ess": 22412.85295799006,
+"is_status": "ok",
+"max_abs_dp": 0.00350107086121898,
+"max_abs_dEIG": 0.00987149943932919
+},
+{
+"player": "b2",
+"game": "f01",
+"n_exact": 51338,
+"ess": 9870.030527221685,
+"is_status": "ok",
+"max_abs_dp": 0.011423905010923607,
+"max_abs_dEIG": 0.024282048920790333
+},
+{
+"player": "b2",
+"game": "f01",
+"n_exact": 1,
+"ess": 100083.0,
+"is_status": "ok",
+"max_abs_dp": 0.0,
+"max_abs_dEIG": 0.0
+},
+{
+"player": "b2",
+"game": "f02",
+"n_exact": 219,
+"ess": 509.94915402613475,
+"is_status": "low_ess",
+"max_abs_dp": 0.04273600122664556,
+"max_abs_dEIG": 0.07836320995327939
+},
+{
+"player": "b2",
+"game": "f02",
+"n_exact": 35,
+"ess": 454.5889833755247,
+"is_status": "low_ess",
+"max_abs_dp": 0.027946798771799522,
+"max_abs_dEIG": 0.08888800806104696
+},
+{
+"player": "b2",
+"game": "f02",
+"n_exact": 5,
+"ess": 13184.972707745352,
+"is_status": "ok",
+"max_abs_dp": 0.005557169634420905,
+"max_abs_dEIG": 0.01106480386763442
+},
+{
+"player": "b2",
+"game": "f02",
+"n_exact": 534,
+"ess": 72.24331650150292,
+"is_status": "low_ess",
+"max_abs_dp": 0.1288205653242345,
+"max_abs_dEIG": 0.2857353748605591
+},
+{
+"player": "b2",
+"game": "f03",
+"n_exact": 296,
+"ess": 99.3526954502612,
+"is_status": "low_ess",
+"max_abs_dp": 0.11113936622367065,
+"max_abs_dEIG": 0.19368942236679865
+},
+{
+"player": "b2",
+"game": "f03",
+"n_exact": 4,
+"ess": 199987.79388046009,
+"is_status": "ok",
+"max_abs_dp": 0.0006079648077871869,
+"max_abs_dEIG": 9.851436071350861e-06
+},
+{
+"player": "b2",
+"game": "f03",
+"n_exact": 296,
+"ess": 13.90533436134402,
+"is_status": "low_ess",
+"max_abs_dp": 0.2604218238258282,
+"max_abs_dEIG": 0.5024477458265836
+},
+{
+"player": "b2",
+"game": "f03",
+"n_exact": 296,
+"ess": 7.955220138117108,
+"is_status": "low_ess",
+"max_abs_dp": 0.29940975069912484,
+"max_abs_dEIG": 0.7985034921418486
+},
+{
+"player": "b2",
+"game": "f04",
+"n_exact": 8,
+"ess": 18584.68828196617,
+"is_status": "ok",
+"max_abs_dp": 0.004285252846667698,
+"max_abs_dEIG": 0.00986522816386226
+},
+{
+"player": "b2",
+"game": "f04",
+"n_exact": 2370,
+"ess": 24.20599733068743,
+"is_status": "low_ess",
+"max_abs_dp": 0.21305787424811606,
+"max_abs_dEIG": 0.9273205021172748
+},
+{
+"player": "b2",
+"game": "f04",
+"n_exact": 20,
+"ess": 14217.600217842575,
+"is_status": "ok",
+"max_abs_dp": 0.0036352098852699966,
+"max_abs_dEIG": 0.010048339468526957
+},
+{
+"player": "b2",
+"game": "f04",
+"n_exact": 10,
+"ess": 22784.5592951434,
+"is_status": "ok",
+"max_abs_dp": 0.0028934669997738582,
+"max_abs_dEIG": 0.0077857165559209185
+},
+{
+"player": "b2",
+"game": "f05",
+"n_exact": 2,
+"ess": 133485.00000000003,
+"is_status": "ok",
+"max_abs_dp": 0.0005206577519600852,
+"max_abs_dEIG": 7.821846534916688e-07
+},
+{
+"player": "b2",
+"game": "f05",
+"n_exact": 5,
+"ess": 13634.999999999996,
+"is_status": "ok",
+"max_abs_dp": 0.00234690135679666,
+"max_abs_dEIG": 0.002923944354296326
+},
+{
+"player": "b2",
+"game": "f05",
+"n_exact": 40689,
+"ess": 119.00139949298627,
+"is_status": "low_ess",
+"max_abs_dp": 0.09684388024608293,
+"max_abs_dEIG": 0.3104808924047694
+},
+{
+"player": "b2",
+"game": "f05",
+"n_exact": 180,
+"ess": 347.0309314133447,
+"is_status": "low_ess",
+"max_abs_dp": 0.06135232799741647,
+"max_abs_dEIG": 0.10225972782800741
+},
+{
+"player": "b2",
+"game": "f06",
+"n_exact": 3,
+"ess": 3818.7310571263943,
+"is_status": "ok",
+"max_abs_dp": 0.007022250923435169,
+"max_abs_dEIG": 0.0069933526413777924
+},
+{
+"player": "b2",
+"game": "f06",
+"n_exact": 17569,
+"ess": 776.9381193844104,
+"is_status": "low_ess",
+"max_abs_dp": 0.03454310439585334,
+"max_abs_dEIG": 0.12802655872409385
+},
+{
+"player": "b2",
+"game": "f06",
+"n_exact": 1105409,
+"ess": 793.9197596887965,
+"is_status": "low_ess",
+"max_abs_dp": 0.03344558734200298,
+"max_abs_dEIG": 0.12817411628529496
+},
+{
+"player": "b2",
+"game": "f06",
+"n_exact": 3,
+"ess": 199932.6251200831,
+"is_status": "ok",
+"max_abs_dp": 0.0007556852001114334,
+"max_abs_dEIG": 0.0007852913277659468
+},
+{
+"player": "b2",
+"game": "f07",
+"n_exact": 1,
+"ess": 99916.99999999996,
+"is_status": "ok",
+"max_abs_dp": 5.879741138414829e-13,
+"max_abs_dEIG": 2.4737251406181068e-11
+},
+{
+"player": "b2",
+"game": "f07",
+"n_exact": 10,
+"ess": 29806.727402178076,
+"is_status": "ok",
+"max_abs_dp": 0.0033476524154277126,
+"max_abs_dEIG": 0.010409653844076217
+},
+{
+"player": "b2",
+"game": "f07",
+"n_exact": 3385,
+"is_status": "no_consistent_draw"
+},
+{
+"player": "b2",
+"game": "f07",
+"n_exact": 40,
+"ess": 26776.230403744143,
+"is_status": "ok",
+"max_abs_dp": 0.00549617386382939,
+"max_abs_dEIG": 0.011517182468214426
+},
+{
+"player": "b2",
+"game": "f08",
+"n_exact": 2729,
+"ess": 311.6413085365957,
+"is_status": "low_ess",
+"max_abs_dp": 0.06019624247918387,
+"max_abs_dEIG": 0.14492628200434132
+},
+{
+"player": "b2",
+"game": "f08",
+"n_exact": 10875,
+"ess": 298.68740217795323,
+"is_status": "low_ess",
+"max_abs_dp": 0.05784693474725036,
+"max_abs_dEIG": 0.16718119147070243
+},
+{
+"player": "b2",
+"game": "f08",
+"n_exact": 12,
+"ess": 200.43734522800892,
+"is_status": "low_ess",
+"max_abs_dp": 0.053285266946687226,
+"max_abs_dEIG": 0.06651971833537673
+},
+{
+"player": "b2",
+"game": "f08",
+"n_exact": 282,
+"ess": 1616.6289561060282,
+"is_status": "low_ess",
+"max_abs_dp": 0.013854733732897584,
+"max_abs_dEIG": 0.05017567822888691
+},
+{
+"player": "b2",
+"game": "f09",
+"n_exact": 822,
+"ess": 1391.1267863573576,
+"is_status": "low_ess",
+"max_abs_dp": 0.013205814170922814,
+"max_abs_dEIG": 0.04441093136206675
+},
+{
+"player": "b2",
+"game": "f09",
+"n_exact": 5,
+"ess": 15016.0,
+"is_status": "ok",
+"max_abs_dp": 0.0031033564198253427,
+"max_abs_dEIG": 0.006061250120848238
+},
+{
+"player": "b2",
+"game": "f09",
+"n_exact": 280,
+"ess": 2490.705781599163,
+"is_status": "ok",
+"max_abs_dp": 0.022924496570413122,
+"max_abs_dEIG": 0.04443987722627285
+},
+{
+"player": "b2",
+"game": "f09",
+"n_exact": 28637,
+"ess": 10.910844070309548,
+"is_status": "low_ess",
+"max_abs_dp": 0.25835864388592433,
+"max_abs_dEIG": 0.7599991328147586
+},
+{
+"player": "b2",
+"game": "f10",
+"n_exact": 2406,
+"ess": 205.65060601288556,
+"is_status": "low_ess",
+"max_abs_dp": 0.05347550555915309,
+"max_abs_dEIG": 0.13393902567205274
+},
+{
+"player": "b2",
+"game": "f10",
+"n_exact": 50,
+"ess": 11449.466792513744,
+"is_status": "ok",
+"max_abs_dp": 0.005788566908565995,
+"max_abs_dEIG": 0.01381895319477311
+},
+{
+"player": "b2",
+"game": "f10",
+"n_exact": 2,
+"ess": 133455.53155679806,
+"is_status": "ok",
+"max_abs_dp": 0.0005205347266223903,
+"max_abs_dEIG": 2.3102472971991972e-05
+},
+{
+"player": "b2",
+"game": "f10",
+"n_exact": 80,
+"ess": 2683.8211795525804,
+"is_status": "ok",
+"max_abs_dp": 0.011239590341358602,
+"max_abs_dEIG": 0.0345782676260637
+},
+{
+"player": "b2",
+"game": "f11",
+"n_exact": 5,
+"ess": 17089.999999999996,
+"is_status": "ok",
+"max_abs_dp": 0.0057928613224093595,
+"max_abs_dEIG": 0.010658343355413491
+},
+{
+"player": "b2",
+"game": "f11",
+"n_exact": 232,
+"ess": 1149.9551133831362,
+"is_status": "low_ess",
+"max_abs_dp": 0.01880240885907558,
+"max_abs_dEIG": 0.04789017346351421
+},
+{
+"player": "b2",
+"game": "f11",
+"n_exact": 3,
+"ess": 11174.999999999998,
+"is_status": "ok",
+"max_abs_dp": 0.005637583892606601,
+"max_abs_dEIG": 0.0057410459649203105
+},
+{
+"player": "b2",
+"game": "f11",
+"n_exact": 422,
+"ess": 1168.2568844691968,
+"is_status": "low_ess",
+"max_abs_dp": 0.026800637394012505,
+"max_abs_dEIG": 0.06839099016292505
+},
+{
+"player": "b2",
+"game": "f12",
+"n_exact": 573522,
+"ess": 380.14978610727366,
+"is_status": "low_ess",
+"max_abs_dp": 0.05679451672294378,
+"max_abs_dEIG": 0.17810331340268548
+},
+{
+"player": "b2",
+"game": "f12",
+"n_exact": 1052827,
+"ess": 592.3563600417201,
+"is_status": "low_ess",
+"max_abs_dp": 0.04124864590392918,
+"max_abs_dEIG": 0.09808755086564647
+},
+{
+"player": "b2",
+"game": "f12",
+"n_exact": 306432,
+"ess": 229.3464088592412,
+"is_status": "low_ess",
+"max_abs_dp": 0.08663973267288394,
+"max_abs_dEIG": 0.2634035173580118
+},
+{
+"player": "b2",
+"game": "f12",
+"n_exact": 45,
+"ess": 768.8911815638295,
+"is_status": "low_ess",
+"max_abs_dp": 0.023580732855713882,
+"max_abs_dEIG": 0.0589847221294828
+},
+{
+"player": "b2",
+"game": "f13",
+"n_exact": 6102,
+"ess": 1.0,
+"is_status": "low_ess",
+"max_abs_dp": 0.8554575456230735,
+"max_abs_dEIG": 1.3490535636640648
+},
+{
+"player": "b2",
+"game": "f13",
+"n_exact": 28,
+"ess": 524.8034628060483,
+"is_status": "low_ess",
+"max_abs_dp": 0.034063149962229256,
+"max_abs_dEIG": 0.08235616554815484
+},
+{
+"player": "b2",
+"game": "f13",
+"n_exact": 10661,
+"ess": 2.9806470541634327,
+"is_status": "low_ess",
+"max_abs_dp": 0.5575267522102447,
+"max_abs_dEIG": 1.2606244081823001
+},
+{
+"player": "b2",
+"game": "f13",
+"n_exact": 390,
+"ess": 44.90650604785021,
+"is_status": "low_ess",
+"max_abs_dp": 0.15288485670917118,
+"max_abs_dEIG": 0.6236030582634962
+},
+{
+"player": "b2",
+"game": "f14",
+"n_exact": 228,
+"ess": 69620.83363563418,
+"is_status": "ok",
+"max_abs_dp": 0.0032121465571352537,
+"max_abs_dEIG": 0.009175020834930603
+},
+{
+"player": "b2",
+"game": "f14",
+"n_exact": 4499400,
+"ess": 5593.817523726815,
+"is_status": "ok",
+"max_abs_dp": 0.017544356636302327,
+"max_abs_dEIG": 0.055098758110138535
+},
+{
+"player": "b2",
+"game": "f14",
+"n_exact": 5870,
+"ess": 45530.54655329442,
+"is_status": "ok",
+"max_abs_dp": 0.003778679818206565,
+"max_abs_dEIG": 0.010549422482297732
+},
+{
+"player": "b2",
+"game": "f14",
+"n_exact": 180,
+"ess": 73812.38052063576,
+"is_status": "ok",
+"max_abs_dp": 0.0035892131946152483,
+"max_abs_dEIG": 0.00470981621582478
+},
+{
+"player": "b2",
+"game": "f15",
+"n_exact": 1,
+"ess": 99916.99999999996,
+"is_status": "ok",
+"max_abs_dp": 5.879741138414829e-13,
+"max_abs_dEIG": 2.4737251406181068e-11
+},
+{
+"player": "b2",
+"game": "f15",
+"n_exact": 77,
+"ess": 1787.7137675230229,
+"is_status": "low_ess",
+"max_abs_dp": 0.0247579407166576,
+"max_abs_dEIG": 0.04370223895749198
+},
+{
+"player": "b2",
+"game": "f15",
+"n_exact": 57208,
+"ess": 20.80667624656454,
+"is_status": "low_ess",
+"max_abs_dp": 0.21479366932294,
+"max_abs_dEIG": 0.6637591031409869
+},
+{
+"player": "b2",
+"game": "f15",
+"n_exact": 4,
+"ess": 11259.000000000002,
+"is_status": "ok",
+"max_abs_dp": 0.006372679634063849,
+"max_abs_dEIG": 0.01025759491019207
+},
+{
+"player": "b2",
+"game": "f16",
+"n_exact": 59,
+"ess": 18585.266361270482,
+"is_status": "ok",
+"max_abs_dp": 0.006078954411660176,
+"max_abs_dEIG": 0.014004030654649446
+},
+{
+"player": "b2",
+"game": "f16",
+"n_exact": 349,
+"ess": 3010.585085615001,
+"is_status": "ok",
+"max_abs_dp": 0.010908270215453708,
+"max_abs_dEIG": 0.033475953302169514
+},
+{
+"player": "b2",
+"game": "f16",
+"n_exact": 13,
+"ess": 33784.05957931712,
+"is_status": "ok",
+"max_abs_dp": 0.004083419119186138,
+"max_abs_dEIG": 0.010006128397335057
+},
+{
+"player": "b2",
+"game": "f16",
+"n_exact": 147,
+"ess": 2366.0971414103838,
+"is_status": "ok",
+"max_abs_dp": 0.020375079006685115,
+"max_abs_dEIG": 0.0419341933523979
+},
+{
+"player": "b2",
+"game": "f17",
+"n_exact": 2,
+"ess": 199999.99999999988,
+"is_status": "ok",
+"max_abs_dp": 0.00041500000007299587,
+"max_abs_dEIG": 4.969363640583424e-07
+},
+{
+"player": "b2",
+"game": "f17",
+"n_exact": 3,
+"ess": 99999.99999999994,
+"is_status": "ok",
+"max_abs_dp": 0.0007866666667359357,
+"max_abs_dEIG": 0.0007846586468949202
+},
+{
+"player": "b2",
+"game": "f17",
+"n_exact": 3,
+"ess": 199999.99999999988,
+"is_status": "ok",
+"max_abs_dp": 0.0007583333333388009,
+"max_abs_dEIG": 0.0007602007544732503
+},
+{
+"player": "b2",
+"game": "f17",
+"n_exact": 3,
+"ess": 199999.99999999988,
+"is_status": "ok",
+"max_abs_dp": 0.0007583333333388009,
+"max_abs_dEIG": 0.0007602007544732503
+},
+{
+"player": "b2",
+"game": "f18",
+"n_exact": 8,
+"ess": 100055.19508629547,
+"is_status": "ok",
+"max_abs_dp": 0.0026200626674312,
+"max_abs_dEIG": 3.9655340539956896e-05
+},
+{
+"player": "b2",
+"game": "f18",
+"n_exact": 3790,
+"ess": 12.942880788298504,
+"is_status": "low_ess",
+"max_abs_dp": 0.22389377238258157,
+"max_abs_dEIG": 0.7350678394431381
+},
+{
+"player": "b2",
+"game": "f18",
+"n_exact": 32,
+"ess": 159.25325452897005,
+"is_status": "low_ess",
+"max_abs_dp": 0.047421076336446655,
+"max_abs_dEIG": 0.04933643841176549
+},
+{
+"player": "b2",
+"game": "f18",
+"n_exact": 16,
+"ess": 5821.046742863016,
+"is_status": "ok",
+"max_abs_dp": 0.003491004745659332,
+"max_abs_dEIG": 0.00010113421886925877
+}
+]
+}

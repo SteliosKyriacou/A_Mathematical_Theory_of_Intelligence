@@ -1,0 +1,40 @@
+\section{Measuring Humans and Agents in Bits of Control}
+\label{sec:framework}
+
+We use the definitions and results of \citet{companionP1}; this section restates what the experiments need. Logarithms are to base~2.
+
+\paragraph{Quantities.} A world $\theta$ is drawn from a prior $\pi$; a goal is a gain function $S(\theta,a)\in[0,1]$; the agent observes $o$ through an experience channel $P(o\mid\theta)$ and acts with a policy $Q(a\mid o)$, with success $s=\E\,S(\theta,a)$. The \emph{blind value} is $s_0=\max_a\sum_\theta\pi(\theta)S(\theta,a)$, the \emph{revelation factor} $\Lambda(P)=\sum_o\max_\theta P(o\mid\theta)$, the \emph{revealable information} $R(P)=\log\Lambda(P)$ (worst-case, or maximal-leakage, bits), and the \emph{control} $\Gamma=\log(s/s_0)$. The experience theorem \citep[Theorem~5.1]{alvim2012gain} states
+\begin{equation}\label{eq:T1}
+s\le\Lambda(P)\,s_0,\qquad\text{i.e.}\qquad\Gamma\le R(P),
+\end{equation}
+for every prior, goal, channel and policy. For a deterministic channel $\Lambda$ is the number of distinguishable classes of worlds; over $t$ rounds of an adaptive experiment it is at most the product of the per-round alphabet sizes along the worst path (the chain rule). Because $S\le1$, also $\Gamma\le\log(1/s_0)$.
+
+\paragraph{Attainable control and efficiency.} The \emph{Bayes value} $s^*(S,P)=\sum_o\max_a\sum_\theta\pi(\theta)P(o\mid\theta)S(\theta,a)$ is attained by the Bayes policy; the \emph{attainable control} is $\Gamma^*=\log(s^*/s_0)$, with $\Gamma\le\Gamma^*\le R$, and the \emph{agent efficiency} is $\varepsilon=\Gamma/\Gamma^*$. When the agent chooses its experiments under a budget $K$, its strategy $\tau$ induces a channel $P_\tau$, and with $\Gamma^*_K$ the best attainable control over all strategies with budget $K$,
+\begin{equation}\label{eq:decomp}
+\Gamma=\Gamma^*_K-\underbrace{\big(\Gamma^*_K-\Gamma^*(S,P_\tau)\big)}_{\text{acquisition loss}}-\underbrace{\big(\Gamma^*(S,P_\tau)-\Gamma\big)}_{\text{conversion loss}}.
+\end{equation}
+The mean, over tasks drawn from the prior, of the posterior-expected success of the Bayes action given the agent's own observations is an unbiased estimate of $s^*(S,P_\tau)$, so the conversion term is measurable whenever the posterior is computable. $\Gamma^*_K$ is rarely computable; a reference agent with budget $K$ gives $\Gamma_{\mathrm{ref}}\le\Gamma^*_K$, hence $\eref=\Gamma/\Gamma_{\mathrm{ref}}$ is an upper bound on $\varepsilon_K=\Gamma/\Gamma^*_K$, and $\eref>1$ means only that the agent beat that reference. For identification under a uniform prior (Wordle), $\Gamma^*(S,P_\tau)=R(P_\tau)$ \citep{companionP1}.
+
+\paragraph{Certificates of outside information.} Suppose the agent's action may also depend on an input $o'$ that does not come through the modelled channel. If $o'$ arrives after the modelled experience, $o'\sim P'(\cdot\mid\theta,o)$, then
+\begin{equation}\label{eq:cert-a}
+R(P')\ \ge\ \log(s/s_0)-R(P),\qquad R(P'):=\max_oR\big(P'(\cdot\mid\cdot,o)\big);
+\end{equation}
+if it arrives first and may change which experiments are run, $o'\sim P'(\cdot\mid\theta)$ and then $o\sim P(\cdot\mid\theta,o')$, then
+\begin{equation}\label{eq:cert-b}
+R(P')\ \ge\ \log(s/s_0)-\max_{o'}R\big(P(\cdot\mid\cdot,o')\big)
+\end{equation}
+(the certificate lemma of \citealp{companionP1}). In both orders any bound on the modelled channel that holds uniformly over strategies may replace the maximum. If items are drawn i.i.d.\ from $\pi$ and $p_{\mathrm{lo}}$ is a one-sided $(1-\delta)$ lower confidence bound for $s$, then with confidence $1-\delta$, $R(P')\ge\log(p_{\mathrm{lo}}/s_0)-\log\Lambda$. The certified quantity is in worst-case bits; its Shannon counterpart, $I(\theta;O'\mid O)\ge d(s\|s_0)-I(\theta;O)$ with $d$ the binary relative entropy, is typically far smaller. A channel that reveals the answer completely in a small fraction of plays has large worst-case and small Shannon information. Outside information in our data arrives first (spoilers, training data), which is order~\eqref{eq:cert-b}; at the first Wordle guess the modelled channel is empty and the two orders coincide.
+
+A version relative to the Bayes value is useful when the attainable control of the modelled channel is known. If the outside input arrives after the modelled experience, applying \eqref{eq:T1} conditionally on each $o$, with the posterior as prior, gives $s\le\Lambda(P')\,s^*(S,P)$, that is,
+\begin{equation}\label{eq:cert-star}
+R(P')\ \ge\ \log\big(s/s^*(S,P)\big)=\Gamma-\Gamma^*(S,P):
+\end{equation}
+an agent that does better than the Bayes-optimal use of its own experience must have had outside information. When the outside information precedes the task and may steer the experiments (training data), the strategy-uniform form~\eqref{eq:cert-b} applies; in Battleship we then use a test instead of a bound, the residual of~\eqref{eq:bs-identity} below, which has expectation zero for every player without outside information.
+
+\paragraph{Per-decision accounting in Battleship.} A Battleship game is a sequence of decisions; we score each shot with the goal ``this shot hits'' (goal~G1 of Section~\ref{sec:bs-method}). For shot $t$ of a game, the experience is the history of shot outcomes and question answers; $p_t(x)$ denotes the exact posterior probability that tile $x$ is occupied. Pooling over shots (ratios of sums, which are unbiased under the stop-at-last-hit rule, unlike per-game ratios), let $s$ be the hit rate, $s_0$ the shot-weighted blind value, $s_{\mathrm{pred}}$ the mean of $p_t(x_t)$ at the chosen tiles and $s_{\mathrm{conv}}$ the mean of $\max_xp_t(x)$. Then $s_{\mathrm{conv}}$ estimates the per-shot Bayes value of the player's own experience, $\Gamma^*_{\mathrm{conv}}=\log(s_{\mathrm{conv}}/s_0)$ is the myopic attainable control of that experience, and $\econv=\Gamma/\Gamma^*_{\mathrm{conv}}$ is the conversion efficiency in pooled per-shot form. With $p$ computed twice, once from shot outcomes only ($p^{\mathrm{board}}$, the posterior available to every analysis, including the humans') and once also from the formal question answers ($p^{\mathrm{full}}$), control splits exactly into
+\begin{equation}\label{eq:bs-identity}
+\Gamma=\underbrace{\log\frac{s^{\mathrm{board}}_{\mathrm{pred}}}{s_0}}_{\Gsh}+\underbrace{\log\frac{s^{\mathrm{full}}_{\mathrm{pred}}}{s^{\mathrm{board}}_{\mathrm{pred}}}}_{\Gq}+\underbrace{\log\frac{s}{s^{\mathrm{full}}_{\mathrm{pred}}}}_{\text{residual}},
+\end{equation}
+the control predicted from shot information, the gain from question answers, and a residual that has expectation zero for a player without outside information. For humans, whose questions were free text, $\Gq$ is not observable and appears in the residual together with board luck. The conversion loss is $\log(s^{\mathrm{full}}_{\mathrm{pred}}/s^{\mathrm{full}}_{\mathrm{conv}})\le0$. As a descriptive (Shannon) acquisition measure we report the ratio of the expected information of the chosen shot to the largest available. Questions are scored by the information they carried: $-\log P(\text{answer})$ under the posterior just before the question (realized) and, for noisy answers, the mutual information between answer and board (expected), at most $1-h_2(0.075)=0.62$ bits at the human partner's accuracy.
+
+\paragraph{Statistics.} Confidence intervals are 95\% cluster-bootstrap intervals ($B=10{,}000$): Wordle human data by day; Wordle agents by instance; Battleship humans by participant (captain) and agents and reference agents by board. Comparisons of humans and agents on the same Battleship boards resample boards jointly. Unless stated otherwise analyses are post hoc, without pre-registration or power analysis; for the Wordle agent contrasts we report Holm-adjusted instance-level tests.

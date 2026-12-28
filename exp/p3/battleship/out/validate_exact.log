@@ -1,0 +1,85 @@
+{
+ "prior_marginals": [
+  {
+   "L": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "max_abs_dmarg": 2.0539125955565396e-15,
+   "rel_dZ": 4.053307303656021e-15,
+   "n_match": true
+  },
+  {
+   "L": [
+    2,
+    2,
+    3,
+    3
+   ],
+   "max_abs_dmarg": 6.938893903907228e-16,
+   "rel_dZ": 2.909567152709478e-15,
+   "n_match": true
+  },
+  {
+   "L": [
+    3,
+    3,
+    4,
+    4
+   ],
+   "max_abs_dmarg": 1.1102230246251565e-15,
+   "rel_dZ": 2.7409615736850004e-15,
+   "n_match": true
+  },
+  {
+   "L": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "max_abs_dmarg": 3.608224830031759e-16,
+   "rel_dZ": 6.915166441474515e-16,
+   "n_match": true
+  },
+  {
+   "L": [
+    5,
+    5,
+    4,
+    4
+   ],
+   "max_abs_dmarg": 1.6653345369377348e-15,
+   "rel_dZ": 3.4495890769048816e-15,
+   "n_match": true
+  },
+  {
+   "L": [
+    2,
+    3,
+    3,
+    5
+   ],
+   "max_abs_dmarg": 1.3322676295501878e-15,
+   "rel_dZ": 3.161514046539366e-15,
+   "n_match": true
+  }
+ ],
+ "vs_explicit_enumeration": {
+  "n_states": 38,
+  "all_counts_match": true,
+  "max_abs_dP": 4.629630012686903e-14
+ },
+ "vs_IS_on_AI_question_states": {
+  "n_states": 216,
+  "is_ok": 182,
+  "is_no_consistent_draw": 1,
+  "is_low_ess": 33,
+  "max_abs_dp_where_ok": 0.024863665330037477,
+  "median_abs_dp_where_ok": 0.0036193095324167646,
+  "max_abs_dEIG_where_ok": 0.08012533798882204,
+  "median_n_exact": 243.0
+ }
+}

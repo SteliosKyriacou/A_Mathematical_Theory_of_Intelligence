@@ -1,0 +1,18 @@
+                    player game set  n_shots  hits  n_questions  q_bits_realized  q_bits_expected     Gamma  s_pred_full
+0  test_ngreedy_1228023730  n01   N       28    18            0         0.000000         0.000000  0.884354     0.616718
+1  test_ngreedy_1228023730  n02   N       22    15            0         0.000000         0.000000  1.141604     0.630985
+2   test_qbayes_1228023730  q01   Q       16    13           15        14.789354         7.955583  1.568351     0.728916
+3   test_qbayes_1228023730  q02   Q       16     9           15        12.549399         7.374121  1.713949     0.458780
+  game   kind    ship  answer     p_yes  bits_realized  bits_expected
+0  q01  tiles     any       0  0.275006       0.532732       0.507420
+1  q01  tiles     any       1  0.301203       1.594997       0.531656
+2  q01  tiles     any       1  0.459716       1.102345       0.612303
+3  q01  tiles  orange       1  0.627122       0.717729       0.581732
+4  q01  tiles  orange       0  0.491484       0.979263       0.615537
+5  q01  tiles     any       0  0.232804       0.459741       0.461260
+6  q01  tiles     any       0  0.232208       0.458737       0.460544
+7  q01  tiles     any       1  0.228409       1.893530       0.455927
+                     method             method_full
+set                                                
+N    {'exact': 44, 'IS': 6}  {'exact': 44, 'IS': 6}
+Q    {'exact': 30, 'IS': 2}  {'exact': 26, 'IS': 6}

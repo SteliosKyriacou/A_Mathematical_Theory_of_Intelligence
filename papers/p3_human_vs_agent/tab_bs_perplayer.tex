@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllrrrrrrrcrr}
+\toprule
+player & set & cond. & games & won & shots & misses & questions & bits/q & $s$ & $\Gamma$ [95\% CI, boards] & residual & conv.\ loss\\
+\midrule
+a1 & H & A & 6 & 6 & 102 & 31 & 90 & 1.00 & 0.696 & 1.51 [1.29, 1.79] & 0.034 & -0.004\\
+a2 & H & A & 6 & 6 & 112 & 37 & 89 & 1.00 & 0.670 & 1.42 [1.25, 1.63] & 0.008 & -0.003\\
+a3 & H & A & 6 & 6 & 97 & 16 & 85 & 1.00 & 0.835 & 1.57 [1.41, 1.77] & 0.046 & -0.007\\
+b1 & H & B & 18 & 18 & 267 & 40 & 256 & 1.00 & 0.850 & 1.69 [1.58, 1.83] & 0.090 & -0.002\\
+b2 & F & B & 18 & 18 & 308 & 81 & 264 & 1.00 & 0.737 & 1.49 [1.39, 1.60] & 0.032 & -0.012\\
+nA1 & N & A & 9 & 9 & 259 & 136 & 0 & -- & 0.475 & 0.78 [0.67, 0.90] & 0.024 & -0.092\\
+nA2 & N & A & 9 & 9 & 274 & 170 & 0 & -- & 0.380 & 0.70 [0.48, 0.96] & -0.100 & -0.054\\
+nB1 & N & B & 18 & 18 & 524 & 297 & 0 & -- & 0.433 & 0.78 [0.68, 0.90] & -0.009 & -0.011\\
+qA1 & Q & A & 9 & 9 & 226 & 117 & 132 & 0.91 & 0.482 & 1.02 [0.77, 1.31] & -0.127 & -0.058\\
+qA2 & Q & A & 9 & 9 & 197 & 79 & 135 & 0.97 & 0.599 & 1.16 [0.89, 1.38] & 0.013 & -0.021\\
+qB1 & Q & B & 18 & 18 & 378 & 151 & 266 & 0.95 & 0.601 & 1.23 [1.03, 1.44] & -0.014 & -0.002\\
+tB1 & H & B & 18 & 18 & 334 & 107 & 270 & 0.99 & 0.680 & 1.40 [1.30, 1.50] & -0.051 & -0.003\\
+tB1 & T & B & 18 & 18 & 316 & 89 & 270 & 1.00 & 0.718 & 1.47 [1.39, 1.57] & 0.010 & -0.004\\
+\bottomrule
+\end{tabular}}
+\caption{Battleship results per player identity (resumed sessions are merged with their player). Bits per question: realized. Source: \file{exp/p3/battleship/out/ai\_summary.json} (\texttt{per\_player}).}
+\label{tab:bs-perplayer}
+\end{table}

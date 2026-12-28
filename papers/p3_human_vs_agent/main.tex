@@ -1,0 +1,137 @@
+% ---- Build variants -------------------------------------------------------
+% main.tex            -> main.pdf            : full, non-anonymous version (JMLR style; author list chosen by the
+%                                              human author: human + four Claude agent roles)
+% main_submission.tex -> main_submission.pdf : ANONYMIZED TMLR submission (official tmlr.sty from
+%                                              https://github.com/JmlrOrg/tmlr-style-file, commit 7bf90ef, used without
+%                                              the [accepted]/[preprint] options, i.e. in its anonymous submission
+%                                              mode); defines \submissionbuild before \input{main}. Venue choice: VENUE.md.
+\newif\ifsubmission
+\submissionfalse
+\ifdefined\submissionbuild \submissiontrue \fi
+
+\ifsubmission
+\documentclass[10pt]{article}
+\usepackage{tmlr}
+\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{corollary}[theorem]{Corollary}
+\else
+\documentclass[twoside,11pt]{article}
+% JMLR style (jmlr2e.sty from https://github.com/JmlrOrg/jmlr-style-file, linked from jmlr.org/format).
+% 'preprint' removes the volume/issue header.
+\usepackage[preprint]{jmlr2e}
+\fi
+
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{makecell}
+\usepackage{url}
+\usepackage[htt]{hyphenat}
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 4pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.80, ItalicFont=DejaVuSansMono.ttf, ItalicFeatures={FakeSlant=0.2}, BoldFont=DejaVuSansMono-Bold.ttf]
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\ind}[1]{[\![#1]\!]}
+\newcommand{\eref}{\varepsilon_{\mathrm{ref}}}
+\newcommand{\econv}{\varepsilon_{\mathrm{conv}}}
+\newcommand{\Gq}{\Gamma_{\mathrm{q}}}
+\newcommand{\Gsh}{\Gamma_{\mathrm{shots}}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+\ifsubmission
+\newcommand{\repo}{the anonymized code and data archive supplied as supplementary material (a public repository will be linked on acceptance)}
+\else
+\newcommand{\repo}{the public repository \url{https://github.com/SteliosKyriacou/A_Mathematical_Theory_of_Intelligence}}
+\ShortHeadings{Human and Agentic Intelligence in Bits of Control}{Kyriacou and Claude}
+\firstpageno{1}
+\fi
+
+\newcommand{\aimark}{\textsuperscript{$\ast$}}
+
+\begin{document}
+
+\title{Human and Agentic Intelligence Measured in Bits of Control:\\ Humans and a Language-Model Agent on the Same Wordle and Battleship Instances}
+
+\ifsubmission
+\author{}
+\else
+% TODO(author decision pending): contact e-mail address -- intentionally not rendered.
+\author{\name Stylianos Kyriacou \\
+       \addr Saisho.ai, Palo Alto, CA, USA
+       \AND
+       \begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+       \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark\\
+       \addr orchestrating agent & \addr experiments and data agents (Wordle human\\
+        & \addr data, WordleBot/Kaggle, contamination)\\[5pt]
+       \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark\\
+       \addr P3 groundwork agent (BattleshipQA & \addr manuscript agent\\
+       \addr processing, exact posterior, referee) &
+       \end{tabular}}
+\fi
+
+\ifsubmission\else\editor{}\fi
+
+\maketitle
+
+\ifsubmission\else
+\begingroup\renewcommand{\thefootnote}{$\ast$}%
+\footnotetext{AI system (Claude, Anthropic). Listed as an author at the direction of the human author to reflect its contribution; the human author takes responsibility for the work. Contributions are itemized in Table~\ref{tab:contrib}.}%
+\endgroup
+\fi
+
+\begin{abstract}%
+Comparisons between people and AI agents usually report win rates or scores, which do not say how much of a success the player's experience could have bought. We measure humans and one language-model agent (\texttt{claude-opus-5-5}) in the same units on identical instances of two hidden-world games whose priors are known exactly. Control is $\Gamma=\log_2(s/s_0)$ bits, the success rate $s$ relative to the best blind success $s_0$; it is bounded by the revealable information of the player's experience and is compared with the attainable control $\Gamma^*$ of the same channel \citep{companionP1}. In \emph{Wordle}, an outcome-inclusive sample of human play (NYT WordleBot, 2022) solves 4.9\% of games within two guesses, 75\% of the exact ceiling $150/2315$, and wins on the first guess $0.36\%$ of the time, which certifies at least 2.66 worst-case bits (one-sided 95\%) of information about the answer from outside the game. On the same 40 answers the agent needed 3.38 to 3.68 guesses against 3.94 for the human sample; it showed no detectable difference from an information-greedy solver, and a memorization probe certifies 7.29 worst-case bits of recall per date-cued answer in one transcript. In \emph{Battleship} (BattleshipQA, 126 human games on 18 boards), humans reach $\Gamma=0.76$ bits per shot; the agent with exact yes/no questions reaches 1.40--1.69, extracting about 1.00 bit per question and converting with almost no loss. When the channel is matched, the gap shrinks: without questions the agent (0.74--0.79) is indistinguishable from a Bayes-greedy shooter (0.79) and from the humans with questions, and with questions answered at the human partner's 92.5\% accuracy it leads by 0.33--0.47 bits per shot, about half of the unmatched gap. A same-session test on symmetry-transformed copies of the public boards finds no advantage on the published boards ($-0.07$ bits per shot, CI $-0.17$ to $0.02$). All AI results concern one model, 18 boards and small numbers of instances.
+\end{abstract}
+
+\ifsubmission\else
+\begin{keywords}
+  human--AI comparison, information and control, maximal leakage, Bayesian experimental design, question asking, Wordle, Battleship, data contamination, large language models, agent evaluation
+\end{keywords}
+\fi
+
+\input{sec_intro}
+\input{sec_related}
+\input{sec_framework}
+\input{sec_wordle}
+\input{sec_battleship}
+\input{sec_discussion}
+
+\input{sec_ethics}
+\input{sec_contrib}
+
+\ifsubmission\else
+\acks{The Claude instances that played the games and answered the memorization probe were experimental subjects: they were blind to the study, its hypotheses, this paper and the repository, and they are not authors. They comprise 20 Wordle sessions (18 game-playing instances in two waves and 2 memorization-probe instances) and 16 Battleship sessions (12 player identities, of which three were continued in four resumed sessions after an interruption), 36 subject sessions in total. We thank the independent Claude instances that critically read an earlier combined manuscript from which the Wordle part of this paper was taken; their reading is disclosed for transparency and is not peer review. We thank G.~Grand, V.~Pepe, J.~B.~Tenenbaum and J.~Andreas for releasing the BattleshipQA data and code under the MIT licence. No external funding was received. \emph{Competing interests:} the human author is affiliated with Saisho.ai, which develops AI models for drug-development decision support; no Saisho.ai product is evaluated in this paper, and the author declares no other competing interests. The evaluated model is a product of Anthropic, whose model Claude also contributed to this work (Table~\ref{tab:contrib}); Anthropic had no role in the design, analysis or reporting.}
+\fi
+
+\input{sec_repro}
+
+\appendix
+\input{app_wordle}
+\input{app_battleship}
+\input{app_contrib}
+
+\vskip 0.2in
+\ifsubmission
+\bibliographystyle{tmlr}
+{\small\bibliography{refs,companions_anon}}
+\else
+{\small\bibliography{refs,companions_full}}
+\fi
+
+\end{document}

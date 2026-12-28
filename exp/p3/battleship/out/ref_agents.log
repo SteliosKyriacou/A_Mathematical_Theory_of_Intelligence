@@ -1,0 +1,44 @@
+{
+ "greedy_hit/human_boards": {
+  "n": 90,
+  "won": 1.0,
+  "mean_shots_won": 27.68888888888889,
+  "precision": 0.4806283241479128,
+  "Gamma_G1": 0.8758966760658279
+ },
+ "greedy_hit/population": {
+  "n": 300,
+  "won": 0.98,
+  "mean_shots_won": 29.03061224489796,
+  "precision": 0.45257690955956853,
+  "Gamma_G1": 0.7615736651268173
+ },
+ "greedy_eig/human_boards": {
+  "n": 90,
+  "won": 1.0,
+  "mean_shots_won": 27.677777777777777,
+  "precision": 0.47525560717570314,
+  "Gamma_G1": 0.8701661301761897
+ },
+ "greedy_eig/population": {
+  "n": 300,
+  "won": 0.97,
+  "mean_shots_won": 29.075601374570446,
+  "precision": 0.44932010902221303,
+  "Gamma_G1": 0.7478582691108937
+ },
+ "random/human_boards": {
+  "n": 360,
+  "won": 0.0,
+  "mean_shots_won": null,
+  "precision": 0.1966666666666667,
+  "Gamma_G1": -0.4059965861733337
+ },
+ "random/population": {
+  "n": 300,
+  "won": 0.0,
+  "mean_shots_won": null,
+  "precision": 0.20099999999999998,
+  "Gamma_G1": -0.40889617315007043
+ }
+}

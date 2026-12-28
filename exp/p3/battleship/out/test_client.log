@@ -1,0 +1,16 @@
+PASS bad tile refused ({'valid': False, 'error': "bad tile 'Z9': use a row letter A-H followed by a column number 1-8"})
+PASS lowercase tile accepted
+PASS repeat shot refused
+PASS bad kind refused
+PASS bad colour refused
+PASS empty tile list refused
+PASS 15 questions used
+PASS 16th question refused
+PASS unknown endpoint 404
+PASS state hides board mid-game
+PASS game over reveals board (won=False, shots=40)
+PASS shot after game over refused
+PASS question answers match bs_core.question_truth (270 questions, 0 mismatches)
+PASS q_player finished 6/6 games (won 5; myopic greedy can run out of shots)
+PASS test_bayes on set H reproduces offline greedy_hit trajectories (18/18)
+failures: 0

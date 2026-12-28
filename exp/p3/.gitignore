@@ -1,0 +1,7 @@
+# third-party raw data: re-fetch (see README "Reproduce"); not redistributed here (BattleshipQA clone has its own .git)
+raw/
+# regenerable per-game analysis cache of analyze_ai.py
+battleship/out/ai_cache/
+__pycache__/
+# NOTE: battleship/secrets/ (answer keys of sets H/T/F/N/Q and the set-Q noise salt) is PUBLISHED now that the
+# AI study is complete (reproducibility of every statistic and of the noisy answers). These sets are no longer fresh.

@@ -40,4 +40,18 @@ paper/*.bbl
 paper/*.blg
 paper/*.toc
 exp/eng/airfoil/validation/refs/*.pdf
-exp/p3/
+# Paper 3: everything under exp/p3 is tracked except third-party raw downloads (provenance in exp/p3/DATASETS.md,
+# exp/p3/README.md) and the regenerable analysis cache (see exp/p3/.gitignore)
+exp/p3/raw/
+exp/p3/battleship/out/ai_cache/
+# LaTeX build artefacts of the split papers
+papers/*/*.aux
+papers/*/*.log
+papers/*/*.out
+papers/*/*.bbl
+papers/*/*.blg
+papers/p3_human_vs_agent/main.txt
+papers/p3_human_vs_agent/sub.txt
+papers/P1_*.pdf
+papers/P2_*.pdf
+papers/P3_*.pdf

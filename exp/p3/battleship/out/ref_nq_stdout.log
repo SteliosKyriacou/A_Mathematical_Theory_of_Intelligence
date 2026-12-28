@@ -1,0 +1,9 @@
+468 jobs, 18 already done, 450 to run
+('greedy', 'F') 90 won 0.9222222222222223 shots 30.955555555555556 q 0.0 prec(pooled) 0.40416367552045945
+('greedy', 'HB') 90 won 0.9777777777777777 shots 28.7 q 0.0 prec(pooled) 0.43825009678668214
+('qa_exact', 'F') 54 won 1.0 shots 20.666666666666668 q 15.0 prec(pooled) 0.6102150537634409
+('qa_exact', 'HB') 54 won 1.0 shots 18.333333333333332 q 14.962962962962964 prec(pooled) 0.6878787878787879
+('qa_exact_info', 'F') 54 won 1.0 shots 18.64814814814815 q 15.0 prec(pooled) 0.676266137040715
+('qa_exact_info', 'HB') 54 won 1.0 shots 18.055555555555557 q 15.0 prec(pooled) 0.6984615384615385
+('qa_noisy', 'HB') 54 won 1.0 shots 20.796296296296298 q 15.0 prec(pooled) 0.6064113980409617
+('qa_noisy_info', 'HB') 18 won 1.0 shots 20.166666666666668 q 15.0 prec(pooled) 0.6253443526170799

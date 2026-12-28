@@ -1,0 +1,33 @@
+\begin{table}[!t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+group & games & win & shots/game & misses/game & questions/game & bits/question & at $\argmax p^{\mathrm{board}}$\\
+ & & & & & & (realized / expected) & \\
+\midrule
+Humans (42 captains) & 126 & 0.71 & 27.5 [26.0, 29.1] & 15.6 [13.8, 17.3] & 8.2 (free text) & -- & 0.29\\
+\multicolumn{8}{l}{\emph{shots only (set N)}}\\
+AI-A (nA1, nA2) & 18 & 1.00 & 29.6 [26.8, 32.4] & 17.0 [13.9, 20.2] & 0.0 & -- & 0.54\\
+AI-B (nB1) & 18 & 1.00 & 29.1 [26.7, 31.6] & 16.5 [13.6, 19.7] & 0.0 & -- & 0.65\\
+Bayes-greedy ref. & 90 & 0.98 & 28.7 [26.7, 30.7] & 16.1 [13.6, 18.8] & 0.0 & -- & 0.94\\
+\multicolumn{8}{l}{\emph{noisy yes/no questions, $p=0.925$ (set Q)}}\\
+AI-A (qA1, qA2) & 18 & 1.00 & 23.5 [20.2, 27.2] & 10.9 [7.2, 15.1] & 14.8 & 0.94 / 0.56 & 0.45\\
+AI-B (qB1) & 18 & 1.00 & 21.0 [18.0, 24.2] & 8.4 [5.3, 11.8] & 14.8 & 0.95 / 0.54 & 0.38\\
+noisy-q ref. (max-info) & 18 & 1.00 & 20.2 [18.2, 22.2] & 7.6 [5.6, 9.7] & 15.0 & 1.00 / 0.62 & 0.49\\
+noisy-q ref. (myopic VOI) & 54 & 1.00 & 20.8 [19.0, 22.5] & 8.2 [6.4, 10.0] & 15.0 & 0.91 / 0.51 & 0.40\\
+\multicolumn{8}{l}{\emph{exact yes/no questions (sets H, T, F)}}\\
+AI-A, H (a1--a3) & 18 & 1.00 & 17.3 [15.7, 18.8] & 4.7 [3.1, 6.4] & 14.7 & 1.00 / 0.97 & 0.43\\
+AI-B, H (b1) & 18 & 1.00 & 14.8 [13.5, 16.1] & 2.2 [1.4, 3.2] & 14.2 & 1.00 / 1.00 & 0.46\\
+AI-B, H (tB1) & 18 & 1.00 & 18.6 [17.3, 19.9] & 5.9 [4.7, 7.4] & 15.0 & 0.99 / 1.00 & 0.44\\
+AI-B, T (tB1) & 18 & 1.00 & 17.6 [16.4, 18.7] & 4.9 [3.9, 6.1] & 15.0 & 1.00 / 1.00 & 0.43\\
+AI-B, F (b2) & 18 & 1.00 & 17.1 [15.9, 18.4] & 4.5 [3.6, 5.5] & 14.7 & 1.00 / 1.00 & 0.38\\
+exact-q ref., H (max-info) & 54 & 1.00 & 18.1 [17.1, 19.1] & 5.4 [4.5, 6.4] & 15.0 & 1.00 / 1.00 & 0.44\\
+exact-q ref., F (max-info) & 54 & 1.00 & 18.6 [17.7, 19.7] & 6.0 [5.1, 7.0] & 15.0 & 1.00 / 1.00 & 0.42\\
+Bayes-greedy ref., F & 90 & 0.92 & 31.0 [28.9, 33.1] & 18.4 [15.6, 21.3] & 0.0 & -- & 0.95\\
+\bottomrule
+\end{tabular}}
+\caption{Battleship outcomes per game (means; 95\% cluster-bootstrap CIs as in Table~\ref{tab:bs-control}). A game is won when all four ships are sunk within 40 shots. Bits per question: realized $-\log P(\text{answer})$ and expected information about the board (for noisy answers the mutual information, at most $1-h_2(0.075)=0.62$). Source: \file{exp/p3/battleship/out/ai\_summary.json}.}
+\label{tab:bs-outcomes}
+\end{table}
