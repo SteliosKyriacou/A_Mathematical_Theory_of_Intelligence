@@ -1,0 +1,9 @@
+# 2026-12-28T10:19:54
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m4pB1/m4pB1.prompt.txt -m claude-opus-5-6 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m4pB1
+
+Those notices are just the two tuning runs and the p02-p18 run exiting normally. I'd already used their output, so the results above stand: 18 of 18 won, 350 shots. The npm/nvm lines are shell startup warnings unrelated to the games.
+
+Nothing is left to do.
+
+session_id: 20261228_101957_1168b0

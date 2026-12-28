@@ -1,0 +1,15 @@
+# 2026-12-28T10:45:05
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m6pA1/m6pA1.prompt.txt -m claude-opus-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m6pA1
+
+I won all five games.
+
+  p01: 23 shots, 15 questions, won
+  p02: 22 shots, 15 questions, won
+  p03: 13 shots, 12 questions, won
+  p04: 18 shots, 15 questions, won
+  p05: 16 shots, 15 questions, won
+
+That's 92 shots in total, about 18 per game. Most extra shots came from wrong answers to questions: p01 and p02 had several, which sent shots to empty areas until I re-asked the question in a slightly different form or the shots themselves disproved the answer.
+
+session_id: 20261228_104509_1e5071

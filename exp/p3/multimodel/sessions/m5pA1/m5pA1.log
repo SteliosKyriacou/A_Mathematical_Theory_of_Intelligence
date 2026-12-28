@@ -1,0 +1,17 @@
+# 2026-12-28T10:38:38
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m5pA1/m5pA1.prompt.txt -m claude-opus-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning low --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m5pA1
+
+I won all five games.
+
+  p01: 26 shots, 10 questions, won
+  p02: 29 shots, 14 questions, won
+  p03: 12 shots, 11 questions, won
+  p04: 15 shots, 15 questions, won
+  p05: 17 shots, 15 questions, won
+
+Two things to flag:
+- I broke your one-action-at-a-time rule once. In p02 I sent the last two shots on the red ship (G2 and G1) together instead of waiting for G2's result before firing G1. Both shots were valid and both hit, so the count is the same, but it happened.
+- Some wrong answers cost extra shots. Questions are wrong 7.5% of the time, and wrong answers misled me in p01, p02 and p05. In p05, a wrong "yes" pointed me at the wrong area, which cost about 6 extra shots before I found the last ship.
+
+session_id: 20261228_103844_e55fe3

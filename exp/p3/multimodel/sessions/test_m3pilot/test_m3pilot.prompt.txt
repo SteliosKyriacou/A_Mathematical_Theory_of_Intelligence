@@ -1,0 +1,5 @@
+Play Battleship set-P games as player test_m3pilot.
+
+A Battleship game server is running at http://127.0.0.1:8790 . Start with: curl -s 'http://127.0.0.1:8790/rules?set=P'  and read the rules very carefully (also GET 'http://127.0.0.1:8790/games?set=P'). Use player id "test_m3pilot". Your games: p01. Play them in the order listed, one at a time, each to completion. Try to sink all ships in as few shots as possible. Be economical: one curl call per action, wait for each result before the next action, no unnecessary status calls.
+
+Ground rules (important): use only your own reasoning. Interact with the server ONLY via curl to the URL above, one request per curl call. Do not read, search, or list any files on this computer, do not access the internet, and do not write or run any program or script (no python, no loops, no shell tricks, no pipes) — think everything through yourself. Do not use /state for other player ids. Do not create or edit any skills or memory entries. Final answer: per game, shots used, questions used, and whether you won.

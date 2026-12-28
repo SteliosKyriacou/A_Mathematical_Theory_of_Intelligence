@@ -1,0 +1,12 @@
+# 2026-12-28T10:14:33
+# cmd: hermes -p mti-subject chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/test_m2pilot/test_m2pilot.prompt.txt -m claude-haiku-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/test_m2pilot
+
+Game p01: won. All four ships sunk.
+
+- Shots used: 18 of 40
+- Questions used: 11 of 15
+
+Final board: red C1–C5, green A5–A6, purple D4–D8, orange G1–G3.
+
+session_id: 20261228_101435_f5ee58

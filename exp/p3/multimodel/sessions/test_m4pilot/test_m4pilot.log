@@ -1,0 +1,7 @@
+# 2026-12-28T10:14:33
+# cmd: hermes -p mti-subject chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/test_m4pilot/test_m4pilot.prompt.txt -m claude-opus-5-6 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/test_m4pilot
+
+p01: won, with 21 shots and 15 questions used (15 of the shots were hits, 6 were misses).
+
+session_id: 20261228_101435_b4a54c

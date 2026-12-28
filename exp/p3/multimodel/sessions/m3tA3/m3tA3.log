@@ -1,0 +1,15 @@
+# 2026-12-28T11:35:27
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m3tA3/m3tA3.prompt.txt -m claude-sonnet-5-6 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m3tA3
+
+All four games were won.
+
+    Game   Shots used   Questions used   Result
+    t11    17           15               won
+    t12    20           15               won
+    t13    26           15               won
+    t14    20           15               won
+
+One request in t11 was refused (a repeat shot at C8) and did not count.
+
+session_id: 20261228_113533_8062b1

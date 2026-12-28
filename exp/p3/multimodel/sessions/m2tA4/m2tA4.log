@@ -1,0 +1,14 @@
+# 2026-12-28T11:44:12
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m2tA4/m2tA4.prompt.txt -m claude-haiku-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m2tA4
+
+All four games are won.
+
+- t15: 16 shots, 7 questions, won
+- t16: 27 shots, 11 questions, won
+- t17: 14 shots, 12 questions, won
+- t18: 17 shots, 14 questions, won
+
+Player id m2tA4 was used throughout. Each game was played to completion, with no /state calls and no scripts.
+
+session_id: 20261228_114430_7012c7

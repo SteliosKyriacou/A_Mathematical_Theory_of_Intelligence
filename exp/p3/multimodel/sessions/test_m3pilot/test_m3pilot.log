@@ -1,0 +1,7 @@
+# 2026-12-28T10:14:33
+# cmd: hermes -p mti-subject chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/test_m3pilot/test_m3pilot.prompt.txt -m claude-sonnet-5-6 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/test_m3pilot
+
+p01: won, all four ships sunk in 20 shots (of 40), using 14 questions (of 15).
+
+session_id: 20261228_101435_4ee255

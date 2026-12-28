@@ -1,0 +1,14 @@
+# 2026-12-28T11:24:34
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m1tA2/m1tA2.prompt.txt -m claude-haiku-4-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m1tA2
+
+Game t10 failed - ran out of shots. 40 shots, 3 questions. Lost.
+
+Summary:
+- t06: 36 shots, 0 questions. WON
+- t07: 35 shots, 0 questions. WON
+- t08: 40 shots, 0 questions. LOST
+- t09: 34 shots, 0 questions. WON
+- t10: 40 shots, 3 questions. LOST
+
+session_id: 20261228_112436_b42765

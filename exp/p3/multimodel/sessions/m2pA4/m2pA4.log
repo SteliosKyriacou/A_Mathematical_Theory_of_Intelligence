@@ -1,0 +1,14 @@
+# 2026-12-28T11:09:06
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m2pA4/m2pA4.prompt.txt -m claude-haiku-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m2pA4
+
+All four games are won.
+
+- p15: 31 shots, 15 questions, won
+- p16: 15 shots, 12 questions, won
+- p17: 31 shots, 15 questions, won
+- p18: 17 shots, 15 questions, won
+
+Total: 94 shots, 57 questions.
+
+session_id: 20261228_110910_ae6966

@@ -1,0 +1,30 @@
+# 2026-12-28T11:31:45
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m1tA3/m1tA3.prompt.txt -m claude-haiku-4-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m1tA3
+
+Out of shots again. I found red at D7-E7-F7, but I only hit D7 once. And green was actually A3-B3-C3-D3 (4-ship), not the 3-ship I thought.
+
+**Game t14 result: LOST - 40 shots used, 1 question used**
+
+## Summary
+
+I completed all four games:
+
+**t11**: LOST - 40 shots used, 1 question used
+- Found: red (2), orange (4), purple (4)  
+- Missed: green (5)
+
+**t12**: LOST - 40 shots used, 1 question used
+- Found: green (2), purple (4), orange (4)
+- Missed: red (2)
+
+**t13**: WON - 40 shots used, 0 questions used
+- Found all: red (5), green (2), purple (5), orange (3)
+
+**t14**: LOST - 40 shots used, 1 question used
+- Found: purple (3), orange (5)
+- Missed: red (3), green (4)
+
+Overall: 1 win, 3 losses. The main issue was running out of my 40-shot budget on most games—I needed to be more efficient with the initial scanning to find all ships before exhausting my shots.
+
+session_id: 20261228_113146_d66427

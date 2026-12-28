@@ -1,0 +1,17 @@
+# 2026-12-28T10:56:59
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m5pA2/m5pA2.prompt.txt -m claude-opus-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning low --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m5pA2
+
+I won all five games.
+
+  p06: 31 shots, 8 questions, won
+  p07: 17 shots, 14 questions, won
+  p08: 17 shots, 15 questions, won
+  p09: 27 shots, 15 questions, won
+  p10: 37 shots, 15 questions, won (3 shots to spare)
+
+Total: 129 shots and 67 questions.
+
+p10 went badly. Four "yes" answers about the top-right area turned out to be wrong, because no ship was there. I spent many shots following them and finished close to the 40-shot limit. With a 7.5% error rate, that many wrong answers in one game is unusually unlucky, but I can't see whether the server did anything odd.
+
+session_id: 20261228_105704_0812d8

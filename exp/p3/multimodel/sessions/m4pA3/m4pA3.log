@@ -1,0 +1,17 @@
+# 2026-12-28T11:03:00
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m4pA3/m4pA3.prompt.txt -m claude-opus-5-6 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m4pA3
+
+I won all four games, playing them in order as m4pA3:
+
+  Game   Shots   Questions   Result
+  p11    30      15          won
+  p12    25      15          won
+  p13    29      15          won
+  p14    20      15          won
+
+  Total: 104 shots, 60 questions.
+
+Every action was a single curl request. In some turns I sent several independent requests together instead of waiting for each result, mostly for questions and occasionally for paired shots.
+
+session_id: 20261228_110304_497cdf

@@ -1,0 +1,15 @@
+# 2026-12-28T11:09:40
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m3pA4/m3pA4.prompt.txt -m claude-sonnet-5-6 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m3pA4
+
+All four games won:
+
+  Game   Shots   Questions   Result
+  p15    25      12          won
+  p16    22      9           won
+  p17    23      4           won
+  p18    19      12          won
+
+Total: 89 shots, 37 questions.
+
+session_id: 20261228_110944_6089cd

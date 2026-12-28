@@ -1,0 +1,13 @@
+# 2026-12-28T11:39:08
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m5tA3/m5tA3.prompt.txt -m claude-opus-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning low --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m5tA3
+
+I won all four games. Shots used are out of the 40 allowed, and every game used all 15 questions. The "fewest possible" column is the total length of the ships in that game, which is the best anyone could do.
+
+  Game   Shots used   Fewest possible   Misses   Questions   Result
+  t11    17           15                2        15          Won
+  t12    18           12                6        15          Won
+  t13    19           15                4        15          Won
+  t14    17           15                2        15          Won
+
+session_id: 20261228_113916_974da0

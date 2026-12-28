@@ -1,0 +1,16 @@
+# 2026-12-28T10:52:16
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m3pA2/m3pA2.prompt.txt -m claude-sonnet-5-6 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m3pA2
+
+I won all five games.
+
+  Game   Shots   Questions   Result
+  p06    32      5           won
+  p07    21      12          won
+  p08    18      7           won
+  p09    22      12          won
+  p10    12      12          won
+
+Total: 105 shots and 48 questions.
+
+session_id: 20261228_105220_e9b9cc

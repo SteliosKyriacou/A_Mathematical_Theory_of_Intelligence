@@ -1,0 +1,37 @@
+# 2026-12-28T10:19:54
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m2pB1/m2pB1.prompt.txt -m claude-haiku-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m2pB1
+
+All 18 games (p01 to p18) were won. Every game ended with all four ships sunk, and none reached the 40-shot limit.
+
+| Game | Shots | Questions | Won |
+|---|---|---|---|
+| p01 | 30 | 0 | yes |
+| p02 | 28 | 0 | yes |
+| p03 | 22 | 0 | yes |
+| p04 | 37 | 0 | yes |
+| p05 | 26 | 15 | yes |
+| p06 | 27 | 5 | yes |
+| p07 | 21 | 5 | yes |
+| p08 | 19 | 5 | yes |
+| p09 | 27 | 5 | yes |
+| p10 | 17 | 5 | yes |
+| p11 | 21 | 5 | yes |
+| p12 | 27 | 5 | yes |
+| p13 | 23 | 5 | yes |
+| p14 | 24 | 5 | yes |
+| p15 | 24 | 5 | yes |
+| p16 | 20 | 2 | yes |
+| p17 | 22 | 5 | yes |
+| p18 | 25 | 5 | yes |
+
+Totals: 440 shots and 77 questions.
+
+Method: I used a private Python sampler over ship placements that were consistent with the hits, misses, sunk ships and any noisy answers (weighted 0.925/0.075). It picked the highest-probability tile each turn. Questions were "any ship on this set of tiles" queries, asked only when the set had at least 3 tiles and the answer was close to a coin flip.
+
+Caveats:
+- p01 to p04 were played shots-only. I then added the question step, which initially spent all 15 questions in p05 (on sets that were too small to help much). I capped it at 5 per game with a 3-tile minimum from p06 on, and p16 used 2 because it fell under the 0.3 to 0.7 probability band less often.
+- I did not use the colour-specific questions (horizontal/length).
+- The noisy answers were not checked against the boards beyond the final reveal, which was consistent with the hits in every game.
+
+session_id: 20261228_101957_b1176f

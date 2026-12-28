@@ -1,0 +1,15 @@
+# 2026-12-28T11:31:44
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m5tA2/m5tA2.prompt.txt -m claude-opus-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning low --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m5tA2
+
+I won all five games, playing them in order (t06 to t10) as player m5tA2:
+
+  t06: 18 shots, 15 questions, won
+  t07: 21 shots, 15 questions, won
+  t08: 17 shots, 15 questions, won
+  t09: 15 shots, 15 questions, won
+  t10: 14 shots, 15 questions, won
+
+That's 85 shots in total, out of a 40-per-game limit. Each game used all 15 questions, which don't count as shots. I sent one curl call per action, made no /state calls, and used no files or scripts.
+
+session_id: 20261228_113145_6788a7

@@ -1,0 +1,31 @@
+# 2026-12-28T10:19:54
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m5pB1/m5pB1.prompt.txt -m claude-opus-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning low --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m5pB1
+
+I won all 18 games, playing them in order as player m5pB1. Every game used all 15 questions.
+
+    game  shots  questions  result
+    p01   20     15         won
+    p02   35     15         won
+    p03   16     15         won
+    p04   19     15         won
+    p05   14     15         won
+    p06   22     15         won
+    p07   21     15         won
+    p08   19     15         won
+    p09   25     15         won
+    p10   13     15         won
+    p11   21     15         won
+    p12   20     15         won
+    p13   21     15         won
+    p14   18     15         won
+    p15   20     15         won
+    p16   22     15         won
+    p17   26     15         won
+    p18   31     15         won
+
+That's 383 shots in total, about 21.3 per game. The worst games were p02 (35) and p18 (31), both still under the 40-shot limit.
+
+A Python script I wrote made the requests: one HTTP call per shot or question, each waiting for the previous result, and no /state calls. It guessed the likely hidden boards from the shot results so far, and allowed for the 7.5% chance that any question answer was wrong. Before each shot it asked a question if one was informative enough, then fired at the tile most likely to be a hit. The script is <HOME>/.hermes/cache/scratch/subjects/m5pB1/p.py.
+
+session_id: 20261228_101957_b93013

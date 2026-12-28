@@ -1,0 +1,7 @@
+queue: ['test_m1pilot', 'test_m2pilot', 'test_m3pilot', 'test_m4pilot', 'test_m5pilot']
+10:15:31 test_m1pilot attempt 1 complete
+10:15:41 test_m3pilot attempt 1 complete
+10:15:49 test_m2pilot attempt 1 complete
+10:16:34 test_m4pilot attempt 1 complete
+10:16:35 test_m5pilot attempt 1 complete
+all done

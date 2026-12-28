@@ -1,0 +1,17 @@
+# 2026-12-28T11:31:55
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m2tA3/m2tA3.prompt.txt -m claude-haiku-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m2tA3
+
+All four games are won, each sunk completely.
+
+- t11: won, 24 shots, 13 questions.
+- t12: won, 23 shots, 15 questions.
+- t13: won, 26 shots, 15 questions.
+- t14: won, 22 shots, 15 questions.
+
+Three mistakes on my side, none of which changed the outcome:
+- Two curl calls had typos in the hostname and were refused before reaching the server, so they cost nothing.
+- In t13 I wrongly concluded green was in row C, which cost about five extra shots in the sweep that found it.
+- In t13 and t14 I spent questions on region checks that were only partly useful.
+
+session_id: 20261228_113159_be6aed

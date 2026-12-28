@@ -1,0 +1,16 @@
+# 2026-12-28T10:33:03
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m4pA1/m4pA1.prompt.txt -m claude-opus-5-6 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m4pA1
+
+I won all five games, using 96 shots in total.
+
+  Game   Shots   Questions   Result
+  p01    20      15          won
+  p02    23      15          won
+  p03    13      14          won
+  p04    13      15          won
+  p05    27      15          won
+
+p05 took the most shots because a wrong answer (no ship on B4 or B7) steered me away from the red ship, which was at B4-D4.
+
+session_id: 20261228_103310_44705b

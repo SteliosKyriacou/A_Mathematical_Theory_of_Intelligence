@@ -1,0 +1,18 @@
+# 2026-12-28T11:39:53
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m1tA4/m1tA4.prompt.txt -m claude-haiku-4-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m1tA4
+
+**Game t18 complete**: 40 shots, 5 questions, **LOST** (missed green at F1-G1)
+
+---
+
+## Summary
+
+- **t15**: 31 shots, 0 questions, **WON**
+- **t16**: 40 shots, 0 questions, **LOST**
+- **t17**: 40 shots, 3 questions, **LOST**
+- **t18**: 40 shots, 5 questions, **LOST**
+
+Overall: 1 win, 3 losses. Games t16, t17, and t18 all exhausted the 40-shot limit before finding all ships.
+
+session_id: 20261228_114002_1de25a

@@ -59,10 +59,31 @@ CONDITION = {"a1": "AI-A", "a2": "AI-A", "a3": "AI-A", "b1": "AI-B", "b2": "AI-B
              "pA1": "AI-A", "pA2": "AI-A", "pA3": "AI-A", "pA4": "AI-A", "pB1": "AI-B"}
 CACHE = HERE / "out" / "ai_cache"
 BOOT = 10000
+# Multi-model runs (exp/p3/multimodel, uniform Hermes-CLI harness): player ids m<config><set><cond><k>, e.g. m3pA2.
+# They are EXCLUDED from the default run (so the paper outputs in out/ are unchanged) and included with --multimodel,
+# which writes to exp/p3/multimodel/out/ instead. Condition label: AI-<cond>[<model label>], e.g. AI-A[sonnet-5.6].
+import re as _re
+MM_DIR = HERE.parent / "multimodel"
+MM_RE = _re.compile(r"^m(\d)([pt])([AB])\d+$")
+MM_ANY = _re.compile(r"^m\d[pt][AB]\d+")   # also catches ids a subject invented itself (e.g. m1pB1_v2: never analysed)
+MM_LABELS = ({c: v["label"] for c, v in json.load(open(MM_DIR / "models.json"))["configs"].items()}
+             if (MM_DIR / "models.json").exists() else {})
+OUTW = OUT   # where this run writes its AI outputs (OUT, or MM_DIR/out with --multimodel)
+
+
+def is_mm(p):
+    return bool(MM_RE.match(p))
+
+
+def condition_of(p):
+    m = MM_RE.match(p)
+    if m:
+        return f"AI-{m.group(3)}[{MM_LABELS.get(m.group(1), 'cfg' + m.group(1))}]"
+    return CONDITION.get(p, p)
 
 
 # ------------------------------------------------------------------------------------------------ loading
-def load_attempts(include_test=False):
+def load_attempts(include_test=False, multimodel=False):
     S = json.load(open(SEC))
     att = defaultdict(list)
     for line in open(LOG):
@@ -70,6 +91,8 @@ def load_attempts(include_test=False):
         if not e.get("valid"):
             continue
         if not include_test and e["player"].lower().startswith("test"):
+            continue
+        if MM_ANY.match(e["player"]) and not (multimodel and is_mm(e["player"])):
             continue
         att[(e["player"], e["game"])].append(e)
     out = []
@@ -114,7 +137,7 @@ def load_attempts(include_test=False):
                 obs.add_shot(x, B.shot_outcome(cfg, obs.hits, x)); n_sh += 1
         out.append({"player": p, "game": g, "set": v["set"], "source": v["source"], "cfg": cfg,
                     "lengths": B.config_lengths(cfg), "steps": steps, "complete": all(obs.sunk) or n_sh >= 40,
-                    "condition": CONDITION.get(p, p), "t0": evs[0]["ts"], "t1": evs[-1]["ts"]})
+                    "condition": condition_of(p), "t0": evs[0]["ts"], "t1": evs[-1]["ts"]})
     return out
 
 
@@ -292,16 +315,22 @@ def main():
     ap.add_argument("--procs", type=int, default=8)
     ap.add_argument("--refresh-refs", action="store_true")
     ap.add_argument("--reuse-ai", action="store_true", help="reuse out/ai_*.csv instead of re-analysing AI games")
+    ap.add_argument("--multimodel", action="store_true",
+                    help="include the multi-model players m<c><set><cond><k>; write AI outputs to exp/p3/multimodel/out/")
     a = ap.parse_args()
-    att = load_attempts(a.include_test)
+    global OUTW
+    if a.multimodel:
+        OUTW = MM_DIR / "out"
+        OUTW.mkdir(exist_ok=True)
+    att = load_attempts(a.include_test, a.multimodel)
     inc = [x for x in att if not x["complete"]]
     att = [x for x in att if x["complete"]]
-    if a.reuse_ai and (OUT / "ai_games.csv").exists():
-        M = pd.read_csv(OUT / "ai_moves.csv"); Q = pd.read_csv(OUT / "ai_questions.csv"); G = pd.read_csv(OUT / "ai_games.csv")
+    if a.reuse_ai and (OUTW / "ai_games.csv").exists():
+        M = pd.read_csv(OUTW / "ai_moves.csv"); Q = pd.read_csv(OUTW / "ai_questions.csv"); G = pd.read_csv(OUTW / "ai_games.csv")
     else:
         M, Q, G = analyse(att, a.procs, cache=True)
-        M.to_csv(OUT / "ai_moves.csv", index=False); Q.to_csv(OUT / "ai_questions.csv", index=False)
-        G.to_csv(OUT / "ai_games.csv", index=False)
+        M.to_csv(OUTW / "ai_moves.csv", index=False); Q.to_csv(OUTW / "ai_questions.csv", index=False)
+        G.to_csv(OUTW / "ai_games.csv", index=False)
     # reference agents (cached)
     rp = OUT / "ref_nq_moves.csv"
     refs = sorted(load_refs(), key=lambda r: (r["agent"] != "qa_noisy_info", r["agent"] != "qa_noisy"))  # slow first
@@ -411,6 +440,11 @@ def main():
              ("AI-Bss", "T", "AI-B", "F"), ("AI-Bss", "H", "AI-A", "H"),
              ("AI-A", "P", "AI-A", "Q"), ("AI-B", "P", "AI-B", "Q"), ("AI-A", "H", "AI-A", "P"),
              ("AI-B", "H", "AI-B", "P"), ("AI-B", "P", "AI-A", "P"), ("AI-A", "T", "AI-A", "H")]
+    if a.multimodel:   # per model: B vs A on P, T vs P (contamination, channel-confounded), each vs the opus-5-5 subagent runs
+        for lab in sorted(set(MM_LABELS.values())):
+            pairs += [(f"AI-B[{lab}]", "P", f"AI-A[{lab}]", "P"), (f"AI-A[{lab}]", "T", f"AI-A[{lab}]", "P"),
+                      (f"AI-A[{lab}]", "P", "AI-A", "P"), (f"AI-B[{lab}]", "P", "AI-B", "P"), (f"AI-A[{lab}]", "T", "AI-A", "T"),
+                      (f"AI-A[{lab}]", "T", "AI-A", "H")]
     for c1, s1, c2, s2 in pairs:
         if f"{c1}/{s1}" not in summ["groups"] or f"{c2}/{s2}" not in summ["groups"]:
             continue
@@ -519,9 +553,9 @@ def main():
                 "analogue directly."}
     summ["posterior_methods"] = {"ai_board": M.method.value_counts().to_dict(), "ai_full": M.method_full.value_counts().to_dict(),
                                  "human": HM.method.value_counts().to_dict() if "method" in HM else None}
-    json.dump(summ, open(OUT / "ai_summary.json", "w"), indent=1, default=float)
+    json.dump(summ, open(OUTW / "ai_summary.json", "w"), indent=1, default=float)
     write_tables(summ)
-    print(open(OUT / "ai_tables.md").read())
+    print(open(OUTW / "ai_tables.md").read())
 
 
 def f(d, p=3):
@@ -618,7 +652,7 @@ def write_tables(S):
           f"* luck-adjusted human shots-only estimate = {hb['Gamma_shots_luck_adjusted_est']:.3f}" if hb["Gamma_shots_luck_adjusted_est"] is not None else "",
           "", f"Gamma*_ref (best reference per channel/board set): {json.dumps(S['Gamma_star_ref'])}",
           f"Posterior methods (shots): {json.dumps(S['posterior_methods'])}"]
-    open(OUT / "ai_tables.md", "w").write("\n".join(L) + "\n")
+    open(OUTW / "ai_tables.md", "w").write("\n".join(L) + "\n")
 
 
 if __name__ == "__main__":

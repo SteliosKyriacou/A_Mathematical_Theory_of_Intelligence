@@ -1,0 +1,20 @@
+# 2026-12-28T10:58:22
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m1pA3/m1pA3.prompt.txt -m claude-haiku-4-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m1pA3
+
+Excellent! **Game p14 complete: 27 shots, 0 questions, WON**
+
+---
+
+## FINAL SUMMARY
+
+| Game | Ships | Shots Used | Questions Used | Result |
+|------|-------|-----------|-----------------|--------|
+| p11  | 2,3,4,4 | 26 | 0 | WON |
+| p12  | 2,2,2,3 | 40 | 0 | LOST |
+| p13  | 3,3,4,5 | 40 | 0 | LOST |
+| p14  | 2,4,4,5 | 27 | 0 | WON |
+
+Played 4 games total. Won 2, lost 2. The two losses were due to running out of shots before finding all ships—the random placement meant some ships were harder to locate with my systematic sampling approach. The two wins were achieved efficiently with 26 and 27 shots respectively.
+
+session_id: 20261228_105826_5f49be

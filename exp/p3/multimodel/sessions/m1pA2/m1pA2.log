@@ -1,0 +1,23 @@
+# 2026-12-28T10:48:03
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m1pA2/m1pA2.prompt.txt -m claude-haiku-4-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m1pA2
+
+**Game p10 lost - ran out of shots. 40 shots, 0 questions used.** Red was at E2-E3.
+
+---
+
+## Final Summary
+
+**Game Results:**
+
+- **p06**: WON — 31 shots, 0 questions
+- **p07**: LOST — 40 shots, 1 question
+- **p08**: LOST — 40 shots, 1 question
+- **p09**: WON — 40 shots, 0 questions
+- **p10**: LOST — 40 shots, 0 questions
+
+**Record: 2 wins, 3 losses**
+
+Games p06 and p09 were won by finding all ships within budget. Games p07, p08, and p10 required all 40 shots but fell short of sinking all ships. The challenge with set P (noisy questions, persistent errors) made it difficult to use questions strategically since answers have only 92.5% accuracy, and finding smaller ships (2-tile ships especially) was costly on this board layout.
+
+session_id: 20261228_104808_1e8092

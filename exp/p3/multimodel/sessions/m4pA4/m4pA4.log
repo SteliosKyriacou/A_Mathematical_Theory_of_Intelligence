@@ -1,0 +1,21 @@
+# 2026-12-28T11:10:43
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m4pA4/m4pA4.prompt.txt -m claude-opus-5-6 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m4pA4
+
+I won all four games, using all 15 questions in each.
+
+  Game   Shots   Questions   Result
+  p15    17      15          won
+  p16    22      15          won
+  p17    23      15          won
+  p18    36      15          won
+
+Total: 98 shots.
+
+p18 took the most shots because one answer about the green ship was wrong. I had to rule out the other possible positions one shot at a time before finding it at E3-F3.
+
+A few times I sent two requests at once instead of waiting for the first result:
+  - Shot pairs: F2/H2 and D4/E4 in p16, H3/H2 and B3/B4 in p17, and B1/B4 in p18. All ten were hits, so no shots were wasted.
+  - Shot plus question: C2 in p17, sent together with the question about whether orange was horizontal. The shot missed.
+
+session_id: 20261228_111047_3a8b17

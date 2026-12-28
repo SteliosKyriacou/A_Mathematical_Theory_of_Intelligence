@@ -1,0 +1,17 @@
+# 2026-12-28T11:17:17
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m2tA1/m2tA1.prompt.txt -m claude-haiku-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m2tA1
+
+All five games are won. Each was played to completion on the server as player m2tA1.
+
+| Game | Shots used | Questions used | Result |
+|---|---|---|---|
+| t01 | 25 | 15 | Won |
+| t02 | 22 | 15 | Won |
+| t03 | 18 | 15 | Won |
+| t04 | 19 | 15 | Won |
+| t05 | 31 | 15 | Won |
+
+I used the full question budget in every game. I did not use any scripts, pipes, or other files.
+
+session_id: 20261228_111721_701154

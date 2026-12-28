@@ -1,0 +1,15 @@
+# 2026-12-28T10:49:00
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m2pA2/m2pA2.prompt.txt -m claude-haiku-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m2pA2
+
+All five games are won. Shots and questions per game:
+
+- p06: 31 shots, 6 questions. Won.
+- p07: 28 shots, 10 questions. Won.
+- p08: 30 shots, 15 questions. Won.
+- p09: 21 shots, 13 questions. Won.
+- p10: 19 shots, 14 questions. Won.
+
+Totals: 129 shots and 58 questions across the five games. The shot counts were higher than they needed to be. Several of my questions were noisy, and I spent shots chasing a few wrong inferences in p08 and p10.
+
+session_id: 20261228_104905_0c188f

@@ -1,0 +1,21 @@
+# 2026-12-28T11:14:29
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m1tA1/m1tA1.prompt.txt -m claude-haiku-4-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m1tA1
+
+Perfect! **t05 complete: 35 shots, 0 questions, WON**
+
+---
+
+## Final Results
+
+All five games completed successfully:
+
+**t01**: 35 shots, 0 questions, WON
+**t02**: 29 shots, 0 questions, WON
+**t03**: 31 shots, 0 questions, WON
+**t04**: 36 shots, 0 questions, WON
+**t05**: 35 shots, 0 questions, WON
+
+Total: 166 shots used across all 5 games, 0 questions asked.
+
+session_id: 20261228_111434_5d1a51

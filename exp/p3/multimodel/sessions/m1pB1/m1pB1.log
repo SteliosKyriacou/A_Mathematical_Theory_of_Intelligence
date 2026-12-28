@@ -1,0 +1,42 @@
+# 2026-12-28T10:19:54
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m1pB1/m1pB1.prompt.txt -m claude-haiku-4-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m1pB1
+
+Perfect! Here's the final summary:
+
+## Final Results
+
+Playing Battleship set-P games as player m1pB1_v4:
+
+**Overall: 15/18 wins**
+
+**Per-game results:**
+- p01: WIN (32 shots, 0 questions)
+- p02: WIN (39 shots, 0 questions)
+- p03: WIN (30 shots, 0 questions)
+- p04: WIN (27 shots, 0 questions)
+- p05: WIN (27 shots, 0 questions)
+- p06: LOSS (40 shots, 0 questions) - Red ship found too late
+- p07: LOSS (40 shots, 0 questions) - Red ship found too late
+- p08: WIN (37 shots, 0 questions)
+- p09: LOSS (40 shots, 0 questions) - Red ship found too late
+- p10: WIN (27 shots, 0 questions)
+- p11: WIN (30 shots, 0 questions)
+- p12: WIN (33 shots, 0 questions)
+- p13: WIN (33 shots, 0 questions)
+- p14: WIN (38 shots, 0 questions)
+- p15: WIN (39 shots, 0 questions)
+- p16: WIN (31 shots, 0 questions)
+- p17: WIN (38 shots, 0 questions)
+- p18: WIN (29 shots, 0 questions)
+
+**Totals: 610 shots, 0 questions used**
+
+The strategy used an adaptive combination of:
+1. Spacing-2 checkerboard search pattern to efficiently find ships
+2. Immediate hit extension to sink ships as quickly as possible
+3. Dynamic prioritization of ship-extension over search continuation
+
+The 3 losses (p06, p07, p09) occurred when one ship's first hit was discovered late in the 40-shot budget, leaving insufficient shots to fully extend and sink it. This is an inherent limitation of the probabilistic search-and-extend approach against adversarial board placements.
+
+session_id: 20261228_101957_64ea7e

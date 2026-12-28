@@ -1,0 +1,15 @@
+# 2026-12-28T11:25:31
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m2tA2/m2tA2.prompt.txt -m claude-haiku-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m2tA2
+
+All five games won, in the order played:
+
+- t06: won. 19 shots, 6 questions.
+- t07: won. 23 shots, 8 questions.
+- t08: won. 31 shots, 13 questions.
+- t09: won. 21 shots, 14 questions.
+- t10: won. 16 shots, 11 questions.
+
+t08 was the costliest. Early shots went to horizontal neighbours I misread as vertical, and the purple search took several extra shots.
+
+session_id: 20261228_112533_592e1e

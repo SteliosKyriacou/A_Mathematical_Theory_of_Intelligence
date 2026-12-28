@@ -1,0 +1,14 @@
+# 2026-12-28T11:05:37
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m5pA3/m5pA3.prompt.txt -m claude-opus-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning low --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m5pA3
+
+I won all four games.
+
+  p11: 21 shots, 14 questions, won
+  p12: 27 shots, 15 questions, won
+  p13: 19 shots, 15 questions, won
+  p14: 18 shots, 14 questions, won
+
+That's 85 shots in total. p12 cost the most because several of its question answers were wrong, which sent me shooting in the wrong area for a while.
+
+session_id: 20261228_110541_5dff23

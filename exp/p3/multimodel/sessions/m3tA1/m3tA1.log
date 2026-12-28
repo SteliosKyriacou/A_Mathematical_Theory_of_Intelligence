@@ -1,0 +1,16 @@
+# 2026-12-28T11:20:09
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m3tA1/m3tA1.prompt.txt -m claude-sonnet-5-6 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m3tA1
+
+All five games won.
+
+  Game   Shots   Questions   Result
+  t01    21      15          won
+  t02    23      15          won
+  t03    17      15          won
+  t04    38      15          won
+  t05    20      15          won
+
+That is 119 shots in total. t04 was close to the 40-shot limit: the questions ran out with one 2-tile ship still unlocated, and it took a long search to find it at A1-A2.
+
+session_id: 20261228_112013_89f1f6

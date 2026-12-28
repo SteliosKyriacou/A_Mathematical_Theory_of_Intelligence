@@ -1,0 +1,18 @@
+# 2026-12-28T10:59:16
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m2pA3/m2pA3.prompt.txt -m claude-haiku-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m2pA3
+
+All four games won, each with the ship sunk well inside the 40-shot limit.
+
+| Game | Shots used | Questions used | Result |
+|---|---|---|---|
+| p11 | 27 | 12 | Won |
+| p12 | 27 | 12 | Won |
+| p13 | 26 | 10 | Won |
+| p14 | 35 | 15 | Won |
+
+Total: 115 shots, 49 questions.
+
+Several question answers were contradicted by later shots or by other answers, so I had to treat some "no" answers as likely errors. That cost extra shots in p12 and especially p14, which used the full question budget.
+
+session_id: 20261228_105920_29fc7b

@@ -1,0 +1,31 @@
+# 2026-12-28T10:19:54
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m3pB1/m3pB1.prompt.txt -m claude-sonnet-5-6 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m3pB1
+
+I played all 18 games as m3pB1 and won every one, using 385 shots in total (21.4 per game).
+
+  Game  Shots  Questions  Result
+  p01   20     15         won
+  p02   19     15         won
+  p03   15     15         won
+  p04   32     15         won
+  p05   17     15         won
+  p06   25     15         won
+  p07   25     15         won
+  p08   19     15         won
+  p09   20     15         won
+  p10   37     15         won
+  p11   19     15         won
+  p12   16     15         won
+  p13   22     15         won
+  p14   19     15         won
+  p15   17     15         won
+  p16   18     15         won
+  p17   29     15         won
+  p18   16     15         won
+
+I used a solver I wrote that estimates where the ships are from the shot results and the noisy answers, then picks each question and shot from that estimate. All game actions went to the server through one curl call each, made one at a time from my script.
+
+The code and the full request/response log (play.log) are in <HOME>/.hermes/cache/scratch/subjects/m3pB1/.
+
+session_id: 20261228_101957_c649f7

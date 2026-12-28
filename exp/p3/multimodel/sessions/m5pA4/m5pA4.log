@@ -1,0 +1,15 @@
+# 2026-12-28T11:12:51
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m5pA4/m5pA4.prompt.txt -m claude-opus-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning low --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m5pA4
+
+I won all four games.
+
+    Game   Shots   Questions   Won
+    p15    28      11          yes
+    p16    34      14          yes
+    p17    22      5           yes
+    p18    17      12          yes
+
+p15 and p16 took the most shots because several question answers were wrong, which is a risk the rules allow for. In p15 I was told wrong where red was and that green wasn't in the top half. In p16 I got bad answers on red's location and on where orange was, and I spent about 10 shots in an empty corner before I stopped trusting them.
+
+session_id: 20261228_111255_ab25d7

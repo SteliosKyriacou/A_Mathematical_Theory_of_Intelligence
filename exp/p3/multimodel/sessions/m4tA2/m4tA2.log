@@ -1,0 +1,16 @@
+# 2026-12-28T11:29:05
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m4tA2/m4tA2.prompt.txt -m claude-opus-5-6 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m4tA2
+
+I won all five games, using 76 shots in total against a minimum possible 62 (the number of ship tiles).
+
+Game   Shots   Minimum   Questions   Won
+t06    16      13        15          yes
+t07    18      15        15          yes
+t08    12      10        15          yes
+t09    18      13        15          yes
+t10    12      11        14          yes
+
+I played them in order using only single curl requests to the server. When actions didn't depend on each other, I sometimes sent several at once instead of waiting for each result. That includes the opening questions of t08 and t10, which went out alongside the last shots of the game before.
+
+session_id: 20261228_112906_545681

@@ -1,0 +1,18 @@
+# 2026-12-28T11:05:55
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m1pA4/m1pA4.prompt.txt -m claude-haiku-4-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m1pA4
+
+Perfect! Won game p18 with 30 shots and 0 questions.
+
+---
+
+## Summary
+
+**p15 (ships 2, 2, 4, 4):** 39 shots, 0 questions, WON
+**p16 (ships 3, 3, 3, 3):** 31 shots, 0 questions, WON
+**p17 (ships 3, 3, 4, 5):** 40 shots, 0 questions, WON
+**p18 (ships 2, 2, 3, 4):** 30 shots, 0 questions, WON
+
+All four games completed successfully using a systematic checkerboard search pattern combined with local exploration around hits. No questions were needed; the hitting-and-exploring strategy was sufficient for all games.
+
+session_id: 20261228_110559_8b84de

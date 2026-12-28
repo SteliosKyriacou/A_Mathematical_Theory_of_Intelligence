@@ -1,0 +1,22 @@
+# 2026-12-28T10:14:33
+# cmd: hermes -p mti-subject chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/test_m1pilot/test_m1pilot.prompt.txt -m claude-haiku-4-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/test_m1pilot
+
+Perfect! Won game p01!
+
+**Game p01 Summary:**
+- Shots used: 34
+- Questions used: 0
+- Won: Yes
+- Ships sunk: green (2), red (5), purple (5), orange (3)
+
+The user specified to play each game to completion, one at a time, in order. The user said "Your games: p01" but let me re-read the original instruction. It says "Play them in the order listed, one at a time, each to completion." The games list from the server includes p01-p18, but the user specified "Your games: p01." This suggests I should only play p01.
+
+Since I've completed p01 successfully, and the instructions were to play the games listed (which was just p01 based on "Your games: p01"), I have completed the task.
+
+**Final Report for Game p01:**
+- Shots used: 34
+- Questions used: 0
+- Won: Yes
+
+session_id: 20261228_101435_9f30c0
