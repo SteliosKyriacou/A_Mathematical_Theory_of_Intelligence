@@ -44,4 +44,4 @@ I(\theta;O)=\E\log\frac{P(O\mid\theta)}{p(O)}\le\log\sum_o\frac{\sum_\theta\pi(\
 using $\sum_\theta\pi(\theta)P(o\mid\theta)^2\le\max_\theta P(o\mid\theta)\,p(o)$.
 
 \paragraph{Proposition~\ref{prop:fano}.} Let $a\sim Q(\cdot\mid O)$ and, given $(\theta,a)$, $Z\sim\mathrm{Bernoulli}(S(\theta,a))$. Under the joint law $\Pr[Z=1]=s$. Under the product law, with $\theta\sim\pi$ independent of $a$ and the same kernel for $Z$, $\Pr[Z=1]=\sum_a\Pr[a]\sum_\theta\pi(\theta)S(\theta,a)=:q\le s_0$. By data processing for relative entropy, $I(\theta;a)\ge d(s\|q)\ge d(s\|s_0)$, since $q\le s_0\le s$ and $d(s\|\cdot)$ is nonincreasing on $[0,s]$; this is the argument of \citet{chen2016bayes} for $0/1$ losses, with the Bernoulli randomization extending it to $[0,1]$ gains. Finally $I(\theta;O)\ge I(\theta;a)$, because $a$ depends on $\theta$ only through $O$ and independent coins.
-\input{app_proofs_value}
+\paragraph{Theorem~\ref{thm:value} and Proposition~\ref{prop:value-cases}.} The full proofs are in \supp{4}; the steps listed in Section~\ref{sec:formal} are machine-checked, and the statements are checked numerically on random instances (Section~\ref{sec:value}).

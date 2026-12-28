@@ -1,9 +1,9 @@
 # Lean formalisation report — A Mathematical Theory of Intelligence
 
 **Status (final submission version): `lake build` succeeds; no `sorry`, `admit`, new `axiom` or `native_decide`.
-`Axioms.lean` audits 91 theorems (83 for the paper's results and its Battleship running example — Theory,
-Extensions, Adaptive, Guessing, Budget, Additions, Battleship — and 8 for the circuit checker of the companion
-benchmark);
+`Axioms.lean` audits 109 theorems (101 for the paper's results and its Battleship running example — Theory,
+Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Alpha — and 8 for the circuit checker of the
+companion benchmark);
 every one depends only on `propext`, `Classical.choice`, `Quot.sound` (or a subset).**
 
 Machine-checked paper results (finite sets): T1 (+ deterministic-policy form, log form `control_le_revelation_log'`
@@ -27,6 +27,18 @@ V(L) = L/|Θ| for every real 1 ≤ L ≤ |Θ| (`ident_value`, attainment by `lea
 deterministic channels are menus (`det_channel_menu`); the K₄ gap instance (`subset_gap`: a stochastic channel
 with Λ = 2 attains s* = 1 = Λ·s₀, every deterministic channel with ≤ 2 outputs has s* ≤ 5/6).
 
+**Why revealable information: the α-family** (`Alpha.lean`, paper Sec. "Why revealable information? The
+α-family"): for R = C_∞ the axioms of Thm "the axioms admit a continuum of solutions" — additivity
+(`revelation_tensor`, `R_tensor`), garbling monotonicity (`R_garble_le`), normalisation (`revelation_id_bool`);
+Thm "what singles out R" (i) — Λ is the greatest value of s/s₀ over priors, goals and policies
+(`revelation_isGreatest`), attained under every full-support prior (`prior_uniform_attains`); (ii) — the
+action-channel bound s ≤ s₀·Λ(PQ) (`success_le_blind_mul_revelation_garble`), its reduction to ≤ |A| rows
+(`revelation_garble_le_sub`, `kAction_bound`, `revelation_sub_le`), the bound s ≤ |A|·s₀ (`kAction_card`), its
+attainment by identification on the chosen rows (`kAction_attained`) and Λ of two rows = 1 + TV
+(`revelation_two_rows`); the fogged-shot example — Λ(BEC_β) = 1 + β (`revelation_bec`), I(π; BEC_β) = β·h(π)
+(`mutualInfo_bec`, in nats), I ≤ β bits < log₂(1+β) = R for every prior (`bec_shannon_lt_R`), and I = R = 1 bit
+for the noiseless question (`noiseless_shannon_eq_R`).
+
 NOT machine-checked (same list as the paper, Sec. "Machine-Checked Formalization"): Prop. I ≤ R (known),
 Prop. Fano-type I ≥ d(s‖s₀) (known), Prop. measurable Θ / densities; the statistical (confidence) part of the
 certificate lemma; the randomized extension of the Battleship corollary and its adaptive-order extension (by the
@@ -41,7 +53,10 @@ identification proposition, the rounding bound and its tightness, the general m-
 statements; all numerical values of the 8×8 game (computed in `papers/p1_theory/scripts/battleship_example.py`
 from the exact prior enumeration), the random-instance checks of
 `papers/p1_theory/scripts/value_bits.py`); the cryptographic examples of the pricing-computation section;
-the synthetic checks.
+the synthetic checks; in the α-family section: everything about C_α for finite α (Rényi divergences are not
+defined in Lean), the functional U and the convexity and maximality statements, the order reversal and all its
+numbers, Thm "what singles out R" (iii)–(iv), Thm "α-control bound", Thm "two levels" except the identity
+Λ(P⊗P′) = Λ(P)Λ(P′) used in (a), and the numerical checks of `papers/p1_theory/scripts/alpha_family.py`.
 
 Naming: the revelation factor Λ(P) = Σ_o max_θ P(o|θ) is `MTI.revelation` (formerly `leakage`; all
 identifiers were renamed, e.g. `control_le_revelation_log`, `revelation_le_card`, `one_le_revelation`,
@@ -52,15 +67,15 @@ identifiers were renamed, e.g. `control_le_revelation_log`, `revelation_le_card`
 ```bash
 export PATH=$HOME/.local/mamba/root/envs/git/bin:$HOME/.elan/bin:$PATH
 cd lean/MTI
-lake build                      # library MTI: Theory, Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Circuit
+lake build                      # library MTI: Theory, Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Alpha, Circuit
 lake build circuit_eval         # executable
-lake env lean Axioms.lean > ../axioms_output.txt   # #print axioms for 91 theorems
+lake env lean Axioms.lean > ../axioms_output.txt   # #print axioms for 109 theorems
 grep -rnwE 'sorry|admit|axiom|native_decide' MTI/*.lean *.lean   # no output
 ```
 
 Toolchain: Lean `v4.38.0-rc2`, Mathlib `v4.38.0-rc2` (lake cache). Files: `MTI/Theory.lean` (T1–T5b),
 `MTI/Extensions.lean`, `MTI/Adaptive.lean`, `MTI/Guessing.lean`, `MTI/Budget.lean`,
-`MTI/Additions.lean`, `MTI/Battleship.lean`, `MTI/Circuit.lean`, `CircuitMain.lean` (executable), `Axioms.lean`.
+`MTI/Additions.lean`, `MTI/Battleship.lean`, `MTI/Alpha.lean`, `MTI/Circuit.lean`, `CircuitMain.lean` (executable), `Axioms.lean`.
 The Wordle kernel (`Wordle.lean`, `WordleMain.lean`, `check_vectors.sh`) is no longer part of the development
 (it remains in the git history).
 
@@ -444,6 +459,24 @@ table (`shot_strip`, `mem_occupied_strip`) and `norm_num` on the resulting ratio
 'MTI.Battleship.strip_question' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Battleship.strip_value_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Battleship.strip_shot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.colMax_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.R_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.R_garble_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_id_bool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.success_le_blind_mul_revelation_garble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_garble_le_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.kAction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.kAction_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.kAction_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_two_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.prior_uniform_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.revelation_bec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.mutualInfo_bec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.bec_shannon_lt_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.noiseless_shannon_eq_R' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Circuit.equiv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Circuit.equiv_iff_denote' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Circuit.evalAll_getD' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -505,6 +538,35 @@ The supremum V(L) is not defined in Lean; its concavity is assembled on paper fr
   `pathProb T`; `act` may depend on the whole leaf, so non-anticipation is not enforced (a harmless
   generalization). Its content is the reduction; the modelling step that ties each node's experiment to the
   action chosen there is on paper.
+
+### `Alpha.lean` — the α-family (why revealable information)
+
+| paper | Lean | line |
+|---|---|---|
+| Λ of a product channel: column maxima multiply (helper) | `colMax_tensor` | Alpha.lean:51 |
+| Λ(P⊗P′) = Λ(P)·Λ(P′) (A1 for R; Thm "two levels"(a)) | `revelation_tensor` | Alpha.lean:63 |
+| R(P⊗P′) = R(P) + R(P′) (bits, Λ > 0) | `R_tensor` | Alpha.lean:72 |
+| R(PK) ≤ R(P) for stochastic K (A2 for R) | `R_garble_le` | Alpha.lean:87 |
+| Λ(Id₂) = 2 (A3 for R) | `revelation_id_bool` | Alpha.lean:98 |
+| s ≤ s₀·Λ(PQ), world-to-action channel | `success_le_blind_mul_revelation_garble` | Alpha.lean:114 |
+| Λ(PQ) ≤ Λ of the rows f(A) for some f : A → Θ | `revelation_garble_le_sub` | Alpha.lean:147 |
+| k-action bound: s ≤ s₀·Λ(P restricted to f(A)) | `kAction_bound` | Alpha.lean:165 |
+| Λ of a row selection ≤ Λ(P) | `revelation_sub_le` | Alpha.lean:174 |
+| s ≤ \|A\|·s₀ | `kAction_card` | Alpha.lean:179 |
+| identification on injective f(A), uniform prior on it, attains Λ(P∘f)·s₀ | `kAction_attained` | Alpha.lean:191 |
+| Λ of two rows = 1 + TV | `revelation_two_rows` | Alpha.lean:238 |
+| Λ = greatest s/s₀ over (π, S, Q) | `revelation_isGreatest` | Alpha.lean:265 |
+| every full-support prior: weighted identification attains Λ·π_min | `prior_uniform_attains` | Alpha.lean:285 |
+| fogged shot: Λ(BEC_β) = 1 + β | `revelation_bec` | Alpha.lean:347 |
+| I(π; BEC_β) = β·h(π) (nats) | `mutualInfo_bec` | Alpha.lean:359 |
+| I(π; BEC_β) ≤ β bits < log₂(1+β) = R, every prior | `bec_shannon_lt_R` | Alpha.lean:377 |
+| noiseless question: I = R = 1 bit | `noiseless_shannon_eq_R` | Alpha.lean:396 |
+
+Definitions: `tensorChan` (product channel), `idBool` (noiseless yes/no question), `mutualInfo` (Shannon mutual
+information in nats, with Lean's log 0 = 0 and x/0 = 0 conventions), `bec` (binary erasure channel on
+`Bool → Option Bool`). Deviations: `revelation_isGreatest` uses action set Θ and allows gains S ≥ 0 without
+S ≤ 1 (identification satisfies both); `R_tensor`, `R_garble_le` carry the positivity hypotheses needed for
+`Real.logb`; mutual information is in nats and converted to bits by dividing by `Real.log 2`.
 
 ## Repository
 

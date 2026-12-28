@@ -3,7 +3,7 @@
 *Phase A, item 3 of `ROADMAP.md` (§2.1). Status: all statements proved below; the finite ones are
 also proved in Lean (`lean/MTI/MTI/Alpha.lean`); every claim was first tested numerically
 (`papers/p1_theory/scripts/alpha_family.py`, output in `papers/p1_theory/scripts/out/alpha_family.json`,
-all 34 checks pass).*
+all 28 checks pass).*
 
 **Summary.**
 
@@ -366,7 +366,7 @@ Theorem D (needs Shannon's coding theorem), and B(iv)–(v). These are paper pro
 
 ---
 
-## 9. Numerics (`alpha_family.py`; ~1 min; 34/34 checks pass)
+## 9. Numerics (`alpha_family.py`; ~1 min; 28/28 checks pass)
 
 * A: C_α(Id₂) = 1 for α ∈ {1, 1.5, 2, 4, 10, ∞}. Optimiser duality gap (radius − max-Sibson) ≤ 2e−6.
   Additivity on 150 random product pairs, max error 2.2e−5. Garbling monotonicity on 240 random

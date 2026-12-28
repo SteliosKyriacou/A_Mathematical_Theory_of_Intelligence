@@ -90,6 +90,25 @@ open MTI MTI.DTree MTI.Circuit
 #print axioms MTI.Battleship.strip_question
 #print axioms MTI.Battleship.strip_value_le
 #print axioms MTI.Battleship.strip_shot
+-- Alpha.lean (alpha-family: why revealable information)
+#print axioms MTI.colMax_tensor
+#print axioms MTI.revelation_tensor
+#print axioms MTI.R_tensor
+#print axioms MTI.R_garble_le
+#print axioms MTI.revelation_id_bool
+#print axioms MTI.success_le_blind_mul_revelation_garble
+#print axioms MTI.revelation_garble_le_sub
+#print axioms MTI.kAction_bound
+#print axioms MTI.revelation_sub_le
+#print axioms MTI.kAction_card
+#print axioms MTI.kAction_attained
+#print axioms MTI.revelation_two_rows
+#print axioms MTI.revelation_isGreatest
+#print axioms MTI.prior_uniform_attains
+#print axioms MTI.revelation_bec
+#print axioms MTI.mutualInfo_bec
+#print axioms MTI.bec_shannon_lt_R
+#print axioms MTI.noiseless_shannon_eq_R
 -- Circuit.lean
 #print axioms equiv_iff
 #print axioms equiv_iff_denote

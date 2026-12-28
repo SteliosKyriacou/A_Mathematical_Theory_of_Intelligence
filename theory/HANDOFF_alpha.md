@@ -3,7 +3,7 @@
 **Deliverables**
 - `theory/alpha_family.md` contains the definitions, Theorems A–D with full proofs, the Battleship examples, prior art and what is new, the numerics and the references (all verified by web search).
 - `theory/sec_alpha_draft.tex` is a LaTeX section draft for P1 (proof sketches; full proofs are in the .md). It has **not been compiled**, because there is no TeX on this host. Braces and environments were checked by script.
-- `papers/p1_theory/scripts/alpha_family.py` runs in about 1 min and passes 34/34 checks. It writes `scripts/out/alpha_family.json`.
+- `papers/p1_theory/scripts/alpha_family.py` runs in about 1 min and passes 28/28 checks. It writes `scripts/out/alpha_family.json`.
 - `lean/MTI/MTI/Alpha.lean`, imported from `lean/MTI/MTI.lean`, builds with `lake build`. It contains no `sorry` and no `native_decide`. The word appears only in the docstring.
 
 ## Theorem names for `Axioms.lean` (all in `namespace MTI`, file `MTI/Alpha.lean`)

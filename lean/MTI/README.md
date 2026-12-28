@@ -15,9 +15,10 @@ the paper, is in [`../REPORT.md`](../REPORT.md).
 | `MTI/Budget.lean` | the value of r worst-case bits for a fixed goal: data processing for Λ, revelation principle, upper bound, mixing (concavity), identification V(L) = L/|Θ|, deterministic channels are menus, the K₄ deterministic-vs-noisy gap |
 | `MTI/Additions.lean` | certificate with outside input first, chain rule with nonnegative bounds, consistent agents end to end, per-goal input–output bound, T1 log form under s > 0 |
 | `MTI/Battleship.lean` | the running example: finite Battleship kernel (boards, shot outcomes, yes/no questions), one question ≤ 1 bit, one shot ≤ log₂(2k+1) bits, the Battleship ceiling (2k+1)^t 2^q s₀, and the exact 1×5 strip instance |
+| `MTI/Alpha.lean` | why revealable information (the α-family): R is additive, garbling-monotone and normalised; Λ is the greatest s/s₀ over priors, goals and policies, attained under every full-support prior; the action-channel bound s ≤ s₀·Λ(PQ) and the exact k-action bound; Λ of two rows = 1 + TV; the fogged shot (binary erasure channel), whose Shannon information is < R |
 | `MTI/Circuit.lean` | verified netlist evaluator and sound/complete equivalence checker for the logic tasks |
 | `CircuitMain.lean` | executable `circuit_eval` used by the companion benchmark |
-| `Axioms.lean` | `#print axioms` for 91 theorems (output: `../axioms_output.txt`) |
+| `Axioms.lean` | `#print axioms` for 109 theorems (output: `../axioms_output.txt`) |
 
 ## Build
 

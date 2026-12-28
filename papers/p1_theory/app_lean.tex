@@ -1,7 +1,7 @@
 \section{Lean Formalization: Map and Exact Statements}
 \label{app:lean}
 
-Table~\ref{tab:leanmap} maps each result to its Lean name. All are in namespace \lean{MTI}. File letters: \file{Theory.lean} (T), \file{Extensions.lean} (E), \file{Adaptive.lean} (D; namespace \lean{MTI.DTree}), \file{Guessing.lean} (G), \file{Budget.lean} (B), \file{Additions.lean} (R) and \file{Battleship.lean} (S; namespace \lean{MTI.Battleship}); \file{Circuit.lean} (namespace \lean{MTI.Circuit}) serves a companion paper and is not listed here, all under \file{lean/MTI/MTI/}. Every listed theorem depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, or a subset of them (output of \file{lean/MTI/Axioms.lean}, stored in \file{lean/axioms\_output.txt}). The Lean identifier \lean{revelation P} denotes the revelation factor $\Lambda(P)=2^{R(P)}$.
+Table~\ref{tab:leanmap} maps each result to its Lean name. All are in namespace \lean{MTI}. File letters: \file{Theory.lean} (T), \file{Extensions.lean} (E), \file{Adaptive.lean} (D; namespace \lean{MTI.DTree}), \file{Guessing.lean} (G), \file{Budget.lean} (B), \file{Additions.lean} (R), \file{Battleship.lean} (S; namespace \lean{MTI.Battleship}) and \file{Alpha.lean} (L); \file{Circuit.lean} (namespace \lean{MTI.Circuit}) serves a companion paper and is not listed here, all under \file{lean/MTI/MTI/}. Every listed theorem depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, or a subset of them (output of \file{lean/MTI/Axioms.lean}, stored in \file{lean/axioms\_output.txt}). The Lean identifier \lean{revelation P} denotes the revelation factor $\Lambda(P)=2^{R(P)}$.
 
 \begin{table}[!htbp]
 \centering\scriptsize
@@ -33,6 +33,11 @@ Thm.~\ref{thm:value}(i) & \lean{revelation\_garble\_le}, \lean{bayes\_recommenda
 Thm.~\ref{thm:value}(ii) & \lean{bayesValue\_le\_full}, \lean{budget\_value\_le}; mixing: \lean{revelation\_mix\_le}, \lean{budget\_mix} & B:84, 99; 108, 119\\
 Thm.~\ref{thm:value}(iv) & \lean{det\_channel\_menu} (deterministic channels are menus) & B:244\\
 Prop.~\ref{prop:value-cases}(a), (b) & \lean{ident\_value}, \lean{revelation\_leak}; \lean{subset\_gap} ($K_4$) & B:192, 180; 285\\
+Thm.~\ref{thm:nonunique}(i), $\alpha=\infty$ & (A1) \lean{revelation\_tensor}, \lean{R\_tensor}, helper \lean{colMax\_tensor}; (A2) \lean{R\_garble\_le}; (A3) \lean{revelation\_id\_bool} & L:63, 72, 51; 87; 98\\
+Thm.~\ref{thm:charR}(i) & \lean{revelation\_isGreatest}, \lean{prior\_uniform\_attains} & L:265, 285\\
+Thm.~\ref{thm:charR}(ii) & \lean{success\_le\_blind\_mul\_revelation\_garble}, \lean{revelation\_garble\_le\_sub}, \lean{kAction\_bound}, \lean{revelation\_sub\_le}, \lean{kAction\_card}, \lean{kAction\_attained}, \lean{revelation\_two\_rows} & L:114, 147, 165, 174, 179, 191, 238\\
+Thm.~\ref{thm:twolevel}(a) & \lean{revelation\_tensor} ($\Lambda(P\otimes P')=\Lambda(P)\Lambda(P')$) & L:63\\
+Sec.~\ref{sec:alpha} (fogged shot) & \lean{revelation\_bec}, \lean{mutualInfo\_bec}, \lean{bec\_shannon\_lt\_R}, \lean{noiseless\_shannon\_eq\_R} & L:347, 359, 377, 396\\
 \midrule
 Not formalized & see the list in Section~\ref{sec:formal} of the main paper & --\\
 \bottomrule
@@ -52,6 +57,7 @@ Not formalized & see the list in Section~\ref{sec:formal} of the main paper & --
   \item \emph{Trees.} All nodes share an ambient finite alphabet; a node whose experiment has fewer outcomes puts no mass on the others, and \lean{supportCard} counts its possible outcomes.
   \item \emph{Sequential theorem.} \lean{sequential\_experience\_theorem} is T1 with action set \lean{Fin n → A} and channel \lean{pathProb T}; the action map \lean{act} may depend on the whole leaf, so non-anticipation (each action depends only on earlier outcomes) is not enforced. This is a harmless generalization; the modelling step that ties the experiment at each node to the action chosen there is on paper.
   \item \emph{Value of $r$ bits.} The Lean statements are about recommendation channels \lean{x : Θ → A → ℝ} and their value \lean{recValue}; the supremum $V(L)$ itself is not defined in Lean, and its concavity is assembled on paper from \lean{bayes\_recommendation}, \lean{recValue\_le\_bayesValue} and \lean{budget\_mix}. \lean{subset\_gap} is the instance $n=4$, $k=2$, with menus enumerated by \lean{decide}; it bounds \emph{deterministic} channels with at most two outputs, and \lean{det\_channel\_menu} proves only that a deterministic channel is worth at most some menu. The extension to stochastic channels with at most $k$ outputs (convexity of $s^*$ in $P$) and the realization of a menu by a deterministic channel are on paper.
+  \item \emph{The $\alpha$-family.} Only order $\infty$ is formalized: R\'enyi divergences and $C_\alpha$ for finite $\alpha$ are not defined. \lean{revelation\_isGreatest} takes the action set to be $\Theta$ and allows gains $S\ge0$ without $S\le1$ (identification satisfies both); \lean{kAction\_bound} states the $k$-action bound as $s\le s_0\Lambda$ of the rows $f(A)$ for some $f:A\to\Theta$, and \lean{kAction\_attained} attains it for injective $f$; \lean{R\_tensor} and \lean{R\_garble\_le} carry positivity hypotheses for \lean{Real.logb}. \lean{mutualInfo} is Shannon mutual information in nats (with $\log0=0$ and $x/0=0$), converted to bits in \lean{bec\_shannon\_lt\_R} by dividing by \lean{Real.log 2}; \lean{bec} is the erasure channel \lean{Bool → Option Bool → ℝ}.
 \end{enumerate}
 T1 needs neither $\sum_\theta\pi(\theta)=1$ nor $\sum_oP(o\mid\theta)=1$ nor $S\le1$; T5 in multiplicative form needs nonnegativity but not strict positivity of the prior; \lean{one\_le\_revelation} needs only $\sum_oP(o\mid\theta)=1$.
 
