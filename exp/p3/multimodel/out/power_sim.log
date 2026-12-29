@@ -1,0 +1,93 @@
+1800 games to play
+0 {'board': 'B01', 'beta': 0.0, 'seed': 0, 'n_shots': 22, 'hits': 12, 'sum_p': 9.553884058316687, 'n_oracle': 0, 'sec': 0.9}
+50 {'board': 'B01', 'beta': 0.1, 'seed': 9, 'n_shots': 23, 'hits': 12, 'sum_p': 9.69632215176277, 'n_oracle': 1, 'sec': 2.0}
+100 {'board': 'B02', 'beta': 0.0, 'seed': 1, 'n_shots': 33, 'hits': 12, 'sum_p': 12.628587693186873, 'n_oracle': 0, 'sec': 4.2}
+150 {'board': 'B02', 'beta': 0.1, 'seed': 14, 'n_shots': 32, 'hits': 12, 'sum_p': 12.224434730430115, 'n_oracle': 2, 'sec': 2.6}
+200 {'board': 'B02', 'beta': 0.3, 'seed': 4, 'n_shots': 18, 'hits': 12, 'sum_p': 7.853786350243052, 'n_oracle': 7, 'sec': 11.9}
+250 {'board': 'B03', 'beta': 0.1, 'seed': 8, 'n_shots': 31, 'hits': 13, 'sum_p': 15.8549356105611, 'n_oracle': 1, 'sec': 3.1}
+300 {'board': 'B04', 'beta': 0.0, 'seed': 0, 'n_shots': 18, 'hits': 13, 'sum_p': 8.078662374548601, 'n_oracle': 0, 'sec': 10.5}
+350 {'board': 'B04', 'beta': 0.1, 'seed': 8, 'n_shots': 21, 'hits': 13, 'sum_p': 9.545195671067477, 'n_oracle': 3, 'sec': 11.1}
+400 {'board': 'B05', 'beta': 0.0, 'seed': 1, 'n_shots': 23, 'hits': 15, 'sum_p': 11.141357150511391, 'n_oracle': 0, 'sec': 8.7}
+450 {'board': 'B05', 'beta': 0.1, 'seed': 5, 'n_shots': 23, 'hits': 15, 'sum_p': 13.196397385687883, 'n_oracle': 1, 'sec': 7.9}
+500 {'board': 'B05', 'beta': 0.3, 'seed': 18, 'n_shots': 17, 'hits': 15, 'sum_p': 9.39858273839147, 'n_oracle': 4, 'sec': 6.2}
+550 {'board': 'B06', 'beta': 0.1, 'seed': 6, 'n_shots': 21, 'hits': 10, 'sum_p': 5.4663592504206235, 'n_oracle': 2, 'sec': 10.3}
+600 {'board': 'B07', 'beta': 0.0, 'seed': 3, 'n_shots': 18, 'hits': 11, 'sum_p': 7.752214133586888, 'n_oracle': 0, 'sec': 2.1}
+650 {'board': 'B07', 'beta': 0.1, 'seed': 1, 'n_shots': 23, 'hits': 11, 'sum_p': 9.734650217079643, 'n_oracle': 1, 'sec': 4.5}
+700 {'board': 'B08', 'beta': 0.0, 'seed': 2, 'n_shots': 25, 'hits': 10, 'sum_p': 7.716768054368417, 'n_oracle': 0, 'sec': 1.9}
+750 {'board': 'B08', 'beta': 0.1, 'seed': 15, 'n_shots': 19, 'hits': 10, 'sum_p': 7.316443111900505, 'n_oracle': 0, 'sec': 2.1}
+800 {'board': 'B09', 'beta': 0.0, 'seed': 1, 'n_shots': 25, 'hits': 15, 'sum_p': 14.009127686787187, 'n_oracle': 0, 'sec': 1.8}
+850 {'board': 'B09', 'beta': 0.1, 'seed': 14, 'n_shots': 19, 'hits': 15, 'sum_p': 12.013603254515113, 'n_oracle': 1, 'sec': 1.6}
+900 {'board': 'B10', 'beta': 0.0, 'seed': 1, 'n_shots': 39, 'hits': 9, 'sum_p': 11.823884521983102, 'n_oracle': 0, 'sec': 5.6}
+950 {'board': 'B10', 'beta': 0.1, 'seed': 9, 'n_shots': 29, 'hits': 9, 'sum_p': 7.6921181660025475, 'n_oracle': 2, 'sec': 3.6}
+1000 {'board': 'B11', 'beta': 0.0, 'seed': 4, 'n_shots': 23, 'hits': 15, 'sum_p': 13.79597035755293, 'n_oracle': 0, 'sec': 2.3}
+1050 {'board': 'B11', 'beta': 0.1, 'seed': 2, 'n_shots': 24, 'hits': 15, 'sum_p': 13.632000671903722, 'n_oracle': 3, 'sec': 8.2}
+1100 {'board': 'B12', 'beta': 0.0, 'seed': 1, 'n_shots': 26, 'hits': 9, 'sum_p': 7.647954847951967, 'n_oracle': 0, 'sec': 2.7}
+1150 {'board': 'B12', 'beta': 0.1, 'seed': 14, 'n_shots': 32, 'hits': 9, 'sum_p': 10.137755547976303, 'n_oracle': 1, 'sec': 2.0}
+1200 {'board': 'B13', 'beta': 0.0, 'seed': 3, 'n_shots': 30, 'hits': 15, 'sum_p': 13.298655837786441, 'n_oracle': 0, 'sec': 1.6}
+1250 {'board': 'B13', 'beta': 0.1, 'seed': 11, 'n_shots': 20, 'hits': 15, 'sum_p': 12.028356283485078, 'n_oracle': 2, 'sec': 1.6}
+1300 {'board': 'B14', 'beta': 0.0, 'seed': 0, 'n_shots': 27, 'hits': 15, 'sum_p': 14.795891130889318, 'n_oracle': 0, 'sec': 2.4}
+1350 {'board': 'B14', 'beta': 0.1, 'seed': 13, 'n_shots': 23, 'hits': 15, 'sum_p': 15.425977419402365, 'n_oracle': 2, 'sec': 1.8}
+1400 {'board': 'B15', 'beta': 0.0, 'seed': 3, 'n_shots': 22, 'hits': 11, 'sum_p': 9.448749565252221, 'n_oracle': 0, 'sec': 1.7}
+1450 {'board': 'B15', 'beta': 0.1, 'seed': 13, 'n_shots': 16, 'hits': 11, 'sum_p': 6.139383193158, 'n_oracle': 1, 'sec': 1.1}
+1500 {'board': 'B16', 'beta': 0.0, 'seed': 0, 'n_shots': 31, 'hits': 18, 'sum_p': 19.94080482746485, 'n_oracle': 0, 'sec': 0.7}
+1550 {'board': 'B16', 'beta': 0.1, 'seed': 10, 'n_shots': 26, 'hits': 18, 'sum_p': 16.4228024752656, 'n_oracle': 2, 'sec': 0.6}
+1600 {'board': 'B17', 'beta': 0.0, 'seed': 4, 'n_shots': 35, 'hits': 13, 'sum_p': 12.59610819934452, 'n_oracle': 0, 'sec': 2.2}
+1650 {'board': 'B17', 'beta': 0.1, 'seed': 14, 'n_shots': 18, 'hits': 13, 'sum_p': 9.221433340047074, 'n_oracle': 5, 'sec': 1.9}
+1700 {'board': 'B18', 'beta': 0.0, 'seed': 2, 'n_shots': 24, 'hits': 11, 'sum_p': 8.372187323719036, 'n_oracle': 0, 'sec': 5.5}
+1750 {'board': 'B18', 'beta': 0.1, 'seed': 13, 'n_shots': 23, 'hits': 11, 'sum_p': 8.203952870848422, 'n_oracle': 2, 'sec': 5.4}
+{
+ "betas": [
+  0.0,
+  0.05,
+  0.1,
+  0.2,
+  0.3
+ ],
+ "boards": 18,
+ "seeds_per_board": 20,
+ "agent": "greedy (shots only) + planted knowledge",
+ "per_beta": {
+  "0.0": {
+   "games": 360,
+   "shots_per_game": 28.29722222222222,
+   "oracle_share": 0.0,
+   "residual_pooled": 0.07321666032516014
+  },
+  "0.05": {
+   "games": 360,
+   "shots_per_game": 24.552777777777777,
+   "oracle_share": 0.06245050345061658,
+   "residual_pooled": 0.20721318176633974,
+   "detection_rate_95": 0.4975,
+   "mean_shift": 0.1376386849536706,
+   "sd_shift_between_replicates": 0.06893559519573292
+  },
+  "0.1": {
+   "games": 360,
+   "shots_per_game": 22.516666666666666,
+   "oracle_share": 0.10856155933876141,
+   "residual_pooled": 0.2810811367531103,
+   "detection_rate_95": 0.815,
+   "mean_shift": 0.2036343068535788,
+   "sd_shift_between_replicates": 0.06964063900805244
+  },
+  "0.2": {
+   "games": 360,
+   "shots_per_game": 19.586111111111112,
+   "oracle_share": 0.1934477379095164,
+   "residual_pooled": 0.40042635166257873,
+   "detection_rate_95": 0.9925,
+   "mean_shift": 0.32938274205430246,
+   "sd_shift_between_replicates": 0.07256825174187206
+  },
+  "0.3": {
+   "games": 360,
+   "shots_per_game": 17.594444444444445,
+   "oracle_share": 0.29933691190401013,
+   "residual_pooled": 0.5246339735712677,
+   "detection_rate_95": 1.0,
+   "mean_shift": 0.4474744614161716,
+   "sd_shift_between_replicates": 0.07273950179438475
+  }
+ }
+}

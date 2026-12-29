@@ -1,0 +1,14 @@
+# 2026-12-28T15:14:32
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m7pA3/m7pA3.prompt.txt -m claude-opus-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m7pA3
+
+I won all four games.
+
+  p11: 19 shots, 13 questions, won
+  p12: 23 shots, 15 questions, won
+  p13: 22 shots, 15 questions, won
+  p14: 20 shots, 15 questions, won
+
+The method was to narrow each ship down with yes/no questions over halves and quarters of the board, ask whether it was horizontal, and then shoot. Wrong answers cost extra shots in two games. In p12, two of the answers about red were wrong, which sent me to the wrong area first. In p13, one answer about purple was wrong.
+
+session_id: 20261228_151434_6a226c

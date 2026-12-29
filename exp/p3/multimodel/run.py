@@ -45,7 +45,8 @@ CONFIGS = {
     '4': ('claude-opus-5-6', 'medium'),
     '5': ('claude-opus-5-5', 'low'),
     '6': ('claude-opus-5-5', 'medium'),    # harness check vs the earlier subagent runs: 5 P games, condition A only
-}
+    '7': ('claude-opus-5-5', 'medium'),    # round-4 addition: medium effort, full condition-A design on P and T
+}                                          # (new player ids m7pA1-4 / m7tA1-4; within-harness effort and harness contrasts)
 SPLIT = [range(1, 6), range(6, 11), range(11, 15), range(15, 19)]   # as pA1-pA4 / tA1-tA4
 
 
@@ -54,6 +55,11 @@ def plan():
     for c in CONFIGS:
         if c == '6':
             S['m6pA1'] = dict(config=c, set='P', cond='A', games=['p%02d' % i for i in SPLIT[0]])
+            continue
+        if c == '7':
+            for k, r in enumerate(SPLIT, 1):
+                S['m7pA%d' % k] = dict(config=c, set='P', cond='A', games=['p%02d' % i for i in r])
+                S['m7tA%d' % k] = dict(config=c, set='T', cond='A', games=['t%02d' % i for i in r])
             continue
         for k, r in enumerate(SPLIT, 1):
             S['m%spA%d' % (c, k)] = dict(config=c, set='P', cond='A', games=['p%02d' % i for i in r])
@@ -64,7 +70,7 @@ def plan():
 
 
 def pilot_plan():
-    return {'test_m%spilot' % c: dict(config=c, set='P', cond='A', games=['p01']) for c in CONFIGS if c != '6'}
+    return {'test_m%spilot' % c: dict(config=c, set='P', cond='A', games=['p01']) for c in CONFIGS if c not in ('6', '7')}
 
 
 def _sub(text, old_pid, pid, old_games, games):

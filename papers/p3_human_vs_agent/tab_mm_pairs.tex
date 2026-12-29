@@ -1,0 +1,44 @@
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{l}{\emph{A/P, luck-adjusted}}\\
+ & Haiku 4.5 & Haiku 5.5 & Sonnet 5.6 & Opus 5.6 & Opus 5.5 low & Opus 5.5 med.\\
+Haiku 5.5 & 0.59$^{\ast}$ &  &  &  &  & \\
+Sonnet 5.6 & 0.80$^{\ast}$ & 0.21$^{\ast}$ &  &  &  & \\
+Opus 5.6 & 0.80$^{\ast}$ & 0.22$^{\dagger}$ & 0.01 &  &  & \\
+Opus 5.5 low & 0.80$^{\ast}$ & 0.21$^{\dagger}$ & 0.00 & $-$0.00 &  & \\
+Opus 5.5 med. & 0.72$^{\ast}$ & 0.14 & $-$0.07 & $-$0.08 & $-$0.08 & \\
+Opus 5.5 med.\ (earlier) & 0.72$^{\ast}$ & 0.13 & $-$0.08 & $-$0.09 & $-$0.08 & $-$0.01\\
+\midrule
+\multicolumn{7}{l}{\emph{A/P, unadjusted}}\\
+ & Haiku 4.5 & Haiku 5.5 & Sonnet 5.6 & Opus 5.6 & Opus 5.5 low & Opus 5.5 med.\\
+Haiku 5.5 & 0.55$^{\ast}$ &  &  &  &  & \\
+Sonnet 5.6 & 0.77$^{\ast}$ & 0.21$^{\dagger}$ &  &  &  & \\
+Opus 5.6 & 0.70$^{\ast}$ & 0.14 & $-$0.07 &  &  & \\
+Opus 5.5 low & 0.67$^{\ast}$ & 0.12 & $-$0.09 & $-$0.02 &  & \\
+Opus 5.5 med. & 0.72$^{\ast}$ & 0.16 & $-$0.05 & 0.02 & 0.04 & \\
+Opus 5.5 med.\ (earlier) & 0.66$^{\ast}$ & 0.11 & $-$0.11 & $-$0.03 & $-$0.01 & $-$0.05\\
+\midrule
+\multicolumn{7}{l}{\emph{A/T (exact answers)}}\\
+ & Haiku 4.5 & Haiku 5.5 & Sonnet 5.6 & Opus 5.6 & Opus 5.5 low & Opus 5.5 med.\\
+Haiku 5.5 & 0.88$^{\ast}$ &  &  &  &  & \\
+Sonnet 5.6 & 1.03$^{\ast}$ & 0.15 &  &  &  & \\
+Opus 5.6 & 1.27$^{\ast}$ & 0.39$^{\ast}$ & 0.24$^{\ast}$ &  &  & \\
+Opus 5.5 low & 1.14$^{\ast}$ & 0.25$^{\ast}$ & 0.11 & $-$0.14$^{\dagger}$ &  & \\
+Opus 5.5 med. & 1.29$^{\ast}$ & 0.40$^{\ast}$ & 0.26$^{\ast}$ & 0.01 & 0.15$^{\ast}$ & \\
+Opus 5.5 med.\ (earlier) & 1.16$^{\ast}$ & 0.28$^{\ast}$ & 0.13 & $-$0.11$^{\dagger}$ & 0.02 & $-$0.12$^{\dagger}$\\
+\midrule
+\multicolumn{6}{l}{\emph{B/P (one program each)}}\\
+ & Haiku 4.5 & Haiku 5.5 & Sonnet 5.6 & Opus 5.6 & Opus 5.5 low & \\
+Haiku 5.5 & 0.93$^{\ast}$ &  &  &  & \\
+Sonnet 5.6 & 1.14$^{\ast}$ & 0.20 &  &  & \\
+Opus 5.6 & 1.27$^{\ast}$ & 0.33$^{\ast}$ & 0.13 &  & \\
+Opus 5.5 low & 1.12$^{\ast}$ & 0.18$^{\dagger}$ & $-$0.02 & $-$0.15 & \\
+Opus 5.5 med.\ (earlier) & 1.19$^{\ast}$ & 0.26$^{\dagger}$ & 0.05 & $-$0.08 & 0.07\\
+\bottomrule
+\end{tabular}
+\caption{Pairwise differences in control between configurations (row minus column, bits per shot; paired board bootstrap). $^{\ast}$: significant after Holm adjustment across the family of 57 model contrasts (A/P luck-adjusted, A/T and B/P); $^{\dagger}$: unadjusted $p<0.05$ only. The unadjusted A/P panel is adjusted within its own family (with A/T and B/P). Intervals, $p$-values and the versions with session variance are in \file{exp/p3/multimodel/out/r4\_tables.md}.}
+\label{tab:mm-pairs}
+\end{table}

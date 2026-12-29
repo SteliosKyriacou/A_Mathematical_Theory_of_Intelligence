@@ -17,15 +17,23 @@ Paths relative to the repository root. Battleship outputs: `exp/p3/battleship/ou
   control, two-way bootstraps against humans, session-variance plug-in, paired contrasts (effort/harness anchor, B − A),
   contamination P − T. **MM/paper_mm.json** — `paper_mm.py`: ε_ref against the reference agents of BS/ai_summary.json and
   the ranges quoted in the text; `paper_mm.py` also writes `tab_mm.tex`, `tab_mm_contam.tex`, `tab_mm_sessions.tex` and
-  `figs/mm_scaling.pdf`. Session facts: `exp/p3/multimodel/RESULTS.md`, `models.json`, `out/sessions_table.md`,
-  `transcripts/{sessions.json,audit.json,AUDIT.md}`.
+  `figs/mm_scaling.pdf`, `tab_mm_acq.tex`, `tab_mm_pairs.tex`. Session facts: `exp/p3/multimodel/RESULTS.md`, `models.json`,
+  `out/sessions_table.md` (written by `export_audit.py`), `transcripts/{sessions.json,audit.json,AUDIT.md}`.
+* Round-4 analyses: **MM/session_var.json** — `session_var.py` (REML mixed model, per-game Γ and residual, session random,
+  configuration and board fixed; one-sided profile-likelihood 95 % upper limits; F-tests). **MM/r4_summary.json** (rendered
+  as **MM/r4_tables.md**) — `mm_r4.py`: realised answer-error rates (exact binomial), within-board regression on wrong
+  answers, luck-adjusted Γ and residual, all pairwise configuration contrasts with Holm adjustment, effort/harness contrasts
+  with TOST, acquisition/conversion against the references (BS/ref_nq_moves.csv), contamination P − T raw and adjusted with
+  Holm and power, parallel-shot exclusion, Section-4 statements with σ_A. **MM/power_sim.json** — `power_sim.py`
+  (planted-knowledge reference agent; games in MM/power_sim_games.jsonl). Run order: `analyze_ai.py --multimodel` →
+  `session_var.py` → `analyze_mm.py` → `power_sim.py` → `mm_r4.py` → `paper_mm.py`.
 
 ## Abstract and Introduction
 | number | source |
 |---|---|
 | BattleshipQA 126 games, 18 boards, 42 participants | BS/parse_report.json, BS/human_summary.json |
 | humans 0.76 bits/shot | BS/ai_summary.json groups["Human/…"].pooled.Gamma 0.761 |
-| without questions: differences −0.02 / +0.02; beyond ±0.2 excluded (TOST, board+captain); with session variance 90% CIs [−0.30, 0.27], [−0.34, 0.39] → ±0.3 (A) / ±0.4 (B) | BS/bs_checks.json session.N_equivalence |
+| without questions: differences −0.02 / +0.02; beyond ±0.2 excluded (TOST, board+captain); with session variance: A 90% CI [−0.20, 0.17] (σ_A incl. earlier-harness sessions, UL 0.085) → about ±0.2 (largest excluded 0.204); B [−0.34, 0.39] (plug-in) → ±0.4 | MM/r4_summary.json section4_with_sigma_A.N_A_equivalence_90.sigma_A_all_upper95; BS/bs_checks.json session.N_equivalence["AI-B/N"] |
 | without questions equivalent within ±0.2 (TOST); +0.24 / +0.29 vs shots-only proxy (≈0.25) | BS/bs_analysis.json d_f_human_vs_agent.agent_minus_human["AI-A/N","AI-B/N"] (TOST_margin0.2_equivalent, minus_human_Gamma_shots 0.244 / 0.287) |
 | noisy questions lead 0.32–0.50 (Q 0.330 / 0.466; P 0.316 / 0.505) | same, ["AI-A/Q","AI-B/Q","AI-A/P","AI-B/P"].diff_two-way.est |
 | exact questions lead 0.64–0.93 (tB1/H 0.636, A/H 0.738, b1 0.931) | same, ["AI-Bss/H","AI-A/H","AI-B/H"] |
@@ -36,7 +44,8 @@ Paths relative to the repository root. Battleship outputs: `exp/p3/battleship/ou
 | humans lose 29% (win 0.71); agent never loses | BS/bs_analysis.json c_sink_all.humans.win_rate 0.706; all agent groups 1.0 |
 | reasoning-only residual difference H − T 0.05, upper 95% limit 0.13 (board bootstrap) | BS/bs_analysis.json g_contamination.reasoning_only_T_vs_H.luck_full.diff_H_minus_T (0.050 [−0.019, 0.127]) |
 | with residual session SD 0.09 (b1 − tB1 residual 0.141 on H): about −0.11 to 0.21 | BS/bs_checks.json session.residual_session |
-| P leads survive session variance only for σ ≤ 0.22 (A), ≤ 0.24 (B) | BS/bs_checks.json session.P_lead_tipping_point (0.224, 0.239) |
+| P leads: A tipping σ 0.22 ≈ 3× the direct upper limit 0.07–0.08; B tipping 0.24 vs plug-in 0.20 | BS/bs_checks.json session.P_lead_tipping_point (0.224, 0.239); MM/session_var.json sigma_A.upper95 0.068, fits.thinking_all_PT.Gamma.sigma_session_upper95 0.085 |
+| direct reasoning-only session SD: estimate 0.00, UL 0.07 from 41 sessions | MM/session_var.json fits.thinking_new_PT (41 sessions, 185 games) |
 | question-answer residual: A/H +0.088 (z 2.9), surprisal +0.028; A/T +0.016 (z 0.5), +0.003; H − T +0.071 [−0.025, 0.166] p 0.15, +0.024 [−0.030, 0.081] p 0.39; b1 +0.082 (z 2.6); tB1/H +0.004; refs +0.004 / +0.006 | BS/bs_checks.json questions_residual |
 | humans' shots: argmax share 0.30 (translated-answer posterior), EIG ratio 0.66 [0.63, 0.68], off-argmax 0.68, 8.7% at max-info; Bayes-greedy 0.94 / 0.99; agent N 0.54–0.64, off-argmax 0.92–0.97 | BS/bs_checks.json shots_argmax_eig |
 | 60-second limit per stage | `exp/p3/raw/battleship/data/battleship-qa.csv` column `duration` (60 in 10,444 of 10,475 rows); BS/bs_analysis.md "Other" |
@@ -53,7 +62,8 @@ Paths relative to the repository root. Battleship outputs: `exp/p3/battleship/ou
 | noisy capacity 1 − h2(0.075) = 0.62 (Shannon); log2(2·0.925) = 0.888 worst-case | derived |
 | human per-game mean Γ 0.81 vs pooled 0.76 | BS/human_report.md (per-game mean 0.807) |
 | 27.7 bits identification; per-shot ceiling ≈ 1.95 | BS/ai_summary.json groups[*].R_bits / info_split_won.R_bits (27.67); Gamma_ceiling |
-| σ_session = 0.20 (one df) | BS/bs_analysis.json session_sd_B.sigma_session_est 0.203 |
+| σ_session = 0.20 (one df; B cells) | BS/bs_analysis.json session_sd_B.sigma_session_est 0.203 |
+| σ_A: 41 reasoning-only sessions; estimate 0.00, 95% UL 0.07 (0.08 incl. Section-4 sessions) | MM/session_var.json sigma_A (est 0.0, upper95 0.0678); fits.thinking_all_PT.Gamma.sigma_session_upper95 0.0846 |
 | B = 10,000; TOST margin 0.2 (post hoc; ≈ a quarter of human Γ and the size of the proxy lead) | `bs_analysis.py` (NB), `analyze_ai.py` (BOOT) |
 | one-df upper limit ≈ 30× the σ estimate | χ²₁ 2.5% quantile 0.00098: sqrt(1/0.00098) = 31.9 |
 
@@ -80,7 +90,7 @@ Paths relative to the repository root. Battleship outputs: `exp/p3/battleship/ou
 | captains: median 0.80, 90% 1.15, max 1.33, min 0.03; 28/42 ≥ 0.70; none ≥ 1.40 | BS/bs_analysis.json captain_heterogeneity |
 | Table matched (all entries) | BS/bs_analysis.json d_f_human_vs_agent.agent_minus_human (diff_two-way, diff_two-way_90, TOST, minus_human_Gamma_shots) |
 | N: 0.74 / 0.78; εref 0.94 / 0.99; greedy 0.79; 90% CIs [−0.17, 0.14], [−0.12, 0.16]; proxy 0.50 [0.39, 0.61]; +0.24 [0.08, 0.42], +0.29 [0.16, 0.42]; luck-adjusted 0.535 → +0.21 / +0.25; upper bracket log2(0.543/0.256) = 1.08 | groups["AI-A/N","AI-B/N","REF-greedy/H"]; d_f_human_vs_agent; human_Gamma_shots_luck_adjusted_est 0.535 |
-| Q / P: 1.09 / 1.23 and 1.08 / 1.27; εref 0.85–1.00 vs 1.27; expected bits 0.54–0.62; leads 0.33 [0.09, 0.57], 0.47 [0.22, 0.73], 0.32 [0.09, 0.54], 0.50 [0.32, 0.70]; P with session var [0.02, 0.62], [0.07, 0.94]; 12.6–14.9 questions | groups["AI-*/Q","AI-*/P"] (pooled.Gamma, eps_ref, exp_bits_per_question, n_questions); d_f_human_vs_agent; h_set_P[*].P_minus_humans_with_session_var |
+| Q / P: 1.09 / 1.23 and 1.08 / 1.27; εref 0.85–1.00 vs 1.27; expected bits 0.54–0.62; leads 0.33 [0.09, 0.57], 0.47 [0.22, 0.73], 0.32 [0.09, 0.54], 0.50 [0.32, 0.70]; P with session var A [0.07, 0.56] (σ_A incl. earlier sessions 0.085), B [0.07, 0.94] (plug-in); 12.6–14.9 questions | groups["AI-*/Q","AI-*/P"] (pooled.Gamma, eps_ref, exp_bits_per_question, n_questions); d_f_human_vs_agent; MM/r4_summary.json section4_with_sigma_A.P_A_lead.sigma_A_all_upper95 [0.074, 0.558]; BS/bs_analysis.json h_set_P["AI-B"].P_minus_humans_with_session_var |
 | P − Q: A −0.01 [−0.28, 0.26], B +0.04 [−0.19, 0.25]; shots per board −0.17, −0.33; B Γq −0.17, Γsh +0.26; questions 12.6 vs 14.8 | BS/bs_analysis.json h_set_P["AI-A","AI-B"] |
 | repeats: none in P; Q 5 of 533 (qA1 2/132, qA2 2/135, qB1 1/266) | BS/bs_set_p_noise.json per_player.repeats, set_Q_repeats |
 | realised P error 45/495 = 9.1% [6.7, 12.0]; per player 4.0–13.6%, p ≥ 0.08; salt 7.6%; pA3 7/60 = 11.7% [4.8, 22.6] | BS/bs_set_p_noise.json |
@@ -101,45 +111,59 @@ Paths relative to the repository root. Battleship outputs: `exp/p3/battleship/ou
 ## Abstract and Introduction — multi-model numbers
 | number | source |
 |---|---|
-| five configurations; Haiku 4.5 without extended thinking (harness sends no reasoning parameter) | `exp/p3/multimodel/models.json`; RESULTS.md §1 |
+| six configurations; Haiku 4.5 without extended thinking (harness sends no reasoning parameter; model supports it) | `exp/p3/multimodel/models.json`; RESULTS.md §1 |
 | Haiku 4.5 A/P 0.41, below humans | MM/mm_summary.json groups["AI-A[haiku-4.5]/P"].pooled.Gamma 0.413 |
-| thinking configurations A/P 0.97–1.18; B/P 1.01–1.34 | MM/paper_mm.json ranges.thinking_AP_Gamma [0.968, 1.182], thinking_BP_Gamma [1.010, 1.342] (incl. earlier opus-5.5) |
-| convert 85–93% (A/P) / 85–98% (A and B on P) | ranges.thinking_AP_eps_conv [0.851, 0.934], thinking_BP_eps_conv [0.899, 0.981] |
-| Haiku 4.5 shots 0.53 short | groups["AI-A[haiku-4.5]/P"].pooled.conv_loss_full −0.532 |
-| low effort ≈ medium: +0.01 [−0.22, 0.26] | MM/mm_summary.json anchor["AI-A[opus-5.5-low]/P - AI-A/P"] |
-| contamination: largest |residual P − T| 0.11; all CIs include 0 | MM/paper_mm.json contamination_max_abs_residual_diff 0.113; contamination[*].residual_P_minus_T |
-| BattleshipQA appeared 2025-10; Haiku 4.5 cutoff 2025-02, released 2025-10 | models.json (battleshipqa_release, configs.1) |
+| thinking configurations A/P 0.97–1.18; B/P 1.01–1.34 | MM/paper_mm.json ranges.thinking_AP_Gamma [0.968, 1.182], thinking_BP_Gamma [1.010, 1.342] |
+| 0.19 bits/shot per wrong answer (Γ); residual 0.12 | MM/r4_summary.json luck_regression.Gamma.per_wrong_answer −0.193 [−0.249, −0.140]; resid −0.122 [−0.167, −0.075] |
+| four above Haiku 5.5 within 1.14–1.22 luck-adjusted, not distinguishable | MM/r4_summary.json luck_adjusted[*].Gamma_adj (sonnet 1.209, opus-5.6 1.215, low 1.212, med 1.135); pairwise (A/P luck-adjusted) |
+| T: Opus 5.6 / Opus 5.5 medium lead Sonnet 5.6 by 0.24 / 0.26, Holm over 57 | MM/r4_summary.json pairwise (A/T, sonnet-5.6 − opus-5.6 −0.244, Holm 0.006; sonnet-5.6 − opus-5.5-med −0.258, Holm 0.006); pairwise_family_size 57 |
+| effort: equivalent within ±0.2 on P; T +0.15 [0.06, 0.23] | MM/r4_summary.json effort_harness.effort_medium_minus_low_P (tost), effort_medium_minus_low_T |
+| contamination: every interval includes 0; mean +0.01, equivalent within ±0.1; power 80% at knowledge on ≈4–7% of shots (≈5%) | MM/r4_summary.json contamination[*] (raw, adjusted), pooled_thinking_adjusted (0.011 [−0.044, 0.070], 90% [−0.034, 0.060]); contamination[*].power.beta_at_mde80 0.043–0.065 |
+| boards public since 2024-11-21 (commit bec4f5b); Haiku 4.5 training data to 2025-07 (reliable knowledge 2025-02) | GitHub API (gabegrand/battleship, read 2026-12-28); Anthropic support article 8114494; models.json |
 
 ## Section 5 (many models)
 | number | source |
 |---|---|
-| release dates / cutoffs (Haiku 4.5 2025-10 / 2025-02; Opus 5.5 2026-09; Haiku 5.5 2026-10; Sonnet 5.6, Opus 5.6 2026-12) | `models.json` (models.dev catalogue cached by the harness) |
-| 46 sessions, 275 games, all completed first attempt; 4 A on P (5/5/4/4), 1 B on P, 4 A on T per config; m6pA1 5 games; 6 pilots excluded; 10:19–12:47 PST | RESULTS.md §1–2; `sessions.jsonl` (52 records = 46 + 6 pilots); `transcripts/sessions.json` n_sessions 52 |
-| system prompt one hash per model; reasoning setting verified in all records | RESULTS.md §1; `transcripts/system_prompts/` |
-| audit: no other host etc.; m1pB1 replayed 18 games under 8 invented ids (4,701 requests), /tmp files; parallel shot turns sonnet ≤16, opus-5.6 ≤13, opus-5.5 ≤21, haiku 0; m5tA4 compound curl + head; m1tA3 malformed flag; m2tA3 mistyped host ×3; m5pB1 process tool | `transcripts/AUDIT.md`, `audit.json`; RESULTS.md §5 |
-| Table tab_mm (all entries) | MM/mm_summary.json groups[*] (pooled Γ, Γ_shots, Γ_q, luck_full, eps_conv_full; won, shots/questions per game, exp_bits_per_question; minus_humans_two_way, minus_humans_two_way_session_var); ε_ref = Γ / REF (MM/paper_mm.json groups[*].eps_ref) |
-| reference denominators 1.27 (noisy max-info, H) and 1.43 (exact max-info, H) | BS/ai_summary.json groups["REF-qa_noisy_info/H"] 1.272, ["REF-qa_exact_info/H"] 1.428 |
-| humans 0.76 [0.62, 0.89]; σ_session plug-in 0.20 | MM/mm_summary.json humans.Gamma; sigma_session_plugin 0.203 |
-| Haiku 4.5: 12/18 won, −0.35 [−0.58, −0.12], q/game 0.1 (P) / 0.8 (T), deficit −0.53, ε_conv 0.47, B 1/18 won, Γ 0.08; Γ*_conv 0.87 (P) | groups["AI-A[haiku-4.5]/P"], ["AI-A[haiku-4.5]/T"], ["AI-B[haiku-4.5]/P"] (Gamma_conv_star_full 0.871) |
-| thinking leads 0.21–0.42 (A/P), 0.25–0.58 (B/P) | ranges.thinking_AP_minus_humans, thinking_BP_minus_humans |
-| with session var: lower limits 0.03–0.13 (sonnet 0.128, opus-5.6 0.039, opus-5.5-low 0.036, earlier opus 0.025); Haiku 5.5 [−0.08, 0.51]; B: opus-5.6 [0.14, 1.03], earlier opus [0.06, 0.94] | groups[*].minus_humans_two_way_session_var |
-| step Haiku 4.5 → Haiku 5.5 +0.56 (A/P) | 0.968 − 0.413 |
-| Haiku 5.5: 0.97 (P), 1.16 (T); 11.3 q/game at 0.40 bits vs 11.5–14.9 at 0.55–0.60 | groups["AI-A[haiku-5.5]/*"]; others' questions_per_game / exp_bits_per_question |
-| top within 1.08–1.18 (A/P), 1.19–1.34 (B/P); largest A/P gap ≈ 0.10 (1.182 − 1.077); session SD for 4 sessions 0.20/√4 | ranges.top_AP_Gamma, top_BP_Gamma |
-| effort: A/P +0.01 [−0.22, 0.26], A/T −0.02 [−0.11, 0.08], B/P −0.07 [−0.31, 0.16]; harness check +0.31 [0.06, 0.54], session var [−0.19, 0.82]; vs low +0.14 [−0.17, 0.31] | MM/mm_summary.json anchor (MM/mm_tables.md Table MM3) |
-| B − A: opus-5.6 +0.23 [0.09, 0.39], session var [−0.24, 0.71]; others +0.03 to +0.19 (CIs include 0); haiku-4.5 −0.34 [−0.52, −0.15] | MM/mm_summary.json B_minus_A (MM/mm_tables.md Table MM4) |
-| ε_conv 0.85–0.93 (A/P), 0.90–0.98 (B/P), 0.92–1.00 (A/T); deficits 0.00–0.18 (P), 0.01–0.11 (T) | ranges.thinking_{AP,BP,AT}_eps_conv, *_greedy_hit_deficit |
-| T: Γ 1.16–1.55, Γ*_conv 1.26–1.60 | ranges.thinking_AT_Gamma, thinking_AT_Gamma_conv_star |
-| ε_ref P 0.76–0.93 (A), 0.79–1.06 (B); T Opus 0.99–1.08, Sonnet 0.91, Haiku 5.5 0.81 | ranges.thinking_AP_eps_ref, thinking_BP_eps_ref; groups[*].eps_ref |
-| Table tab_mm_contam (all entries); Γ P − T −0.12 to −0.44 (thinking); Γ_q P 0.29–0.55 vs T 0.43–0.68; Haiku 4.5 residual +0.09 [−0.09, 0.30]; largest |Δ residual| 0.11 (opus-5.6) | MM/mm_summary.json contamination[*]; groups[*].pooled.Gamma_q |
-| residual session SD 0.09 | BS/bs_checks.json session.residual_session |
-| Table tab_mm_sessions (all entries) | `out/sessions_table.md` (from the session records) |
+| release dates / cutoffs | `models.json` (release/knowledge: models.dev catalogue; training_data_cutoff: Anthropic) |
+| 54 sessions, 419 games, all completed first attempt (46 at 10:19–12:47; 8 Opus 5.5 medium at 15:14–15:49 PST); 4 A on P (5/5/4/4), 4 A on T per config; 1 B on P for configs 1–5; m6pA1 5 games; 6 pilots excluded | `sessions.jsonl` (60 records = 54 + 6 pilots); `transcripts/sessions.json` n_sessions 60; `r4_driver.log`; `out/sessions_table.md` |
+| system prompt one hash per model; reasoning setting verified in all records | RESULTS.md §1; `transcripts/system_prompts/`; sessions.json reasoning_config_recorded |
+| audit (as before) + m7 sessions: no findings besides parallel-shot turns (0–10 per session) | `transcripts/AUDIT.md`, `audit.json` |
+| realised error rates A/P 7.7–12.5%; Opus 5.6 30/267 11.2% p 0.027; Opus 5.5 low 29/232 12.5% p 0.008; others p ≥ 0.25 | MM/r4_summary.json error_rates |
+| excess wrong answers per game: Opus 5.6 +0.55, Opus 5.5 low +0.64, others +0.02 to +0.27 | error_rates[*].excess_wrong_per_game |
+| regression 234 games; position slope +0.001 [−0.008, 0.011] | luck_regression (games, resid.per_position) |
+| σ_A 0.00 / UL 0.07; residual 0.00 / 0.07; F 0.61 (25, 116); UL 0.08 incl. earlier harness | MM/session_var.json fits.thinking_new_PT, thinking_all_PT |
+| family of 57 contrasts | r4_summary.json pairwise_family_size |
+| Table tab_mm (all entries) | MM/mm_summary.json groups[*]; err. % MM/r4_summary.json error_rates[*].rate; Γ*_conv, deficit = −conv_loss_full; ε_ref MM/paper_mm.json groups[*].eps_ref; session var column σ_A 0.068 (A) / 0.203 (B) |
+| Table tab_mm_pairs (all entries) | MM/r4_summary.json pairwise[*].diff.est, holm |
+| Table tab_mm_acq (all entries) | MM/r4_summary.json acq_conv[*] |
+| Table tab_mm_contam (all entries) | MM/mm_summary.json contamination[*]; MM/r4_summary.json contamination[*].adjusted (lo90, hi90), pooled_thinking_adjusted; training_data_cutoff from models.json |
+| reference denominators 1.27 / 1.43 | BS/ai_summary.json groups["REF-qa_noisy_info/H"] 1.272, ["REF-qa_exact_info/H"] 1.428; reproduced from BS/ref_nq_moves.csv (r4_summary.json reference_check) |
+| humans 0.76 [0.62, 0.89] | MM/mm_summary.json humans.Gamma |
+| Haiku 4.5: 12/18 won, −0.35 [−0.58, −0.12], q/game 0.1 (P) / 0.8 (T), deficit 0.53, B 1/18 won, Γ 0.08; Γ*_conv 0.87 (P) | groups["AI-A[haiku-4.5]/P"], ["AI-A[haiku-4.5]/T"], ["AI-B[haiku-4.5]/P"] |
+| thinking leads 0.21–0.42 (A/P), 0.25–0.58 (B/P); with σ_A all A leads > 0 except Haiku 5.5 [−0.01, 0.46]; B: Opus 5.6 [0.14, 1.01], Sonnet 5.6 [0.01, 0.90], earlier Opus 5.5 [0.05, 0.94] | ranges.thinking_AP_minus_humans, thinking_BP_minus_humans; groups[*].minus_humans_two_way_session_var |
+| Haiku step +0.55 [0.33, 0.78] (A/P), +0.88 [0.70, 1.09] (A/T); Haiku 4.5 below all, Holm 0.006 (17 contrasts), ≤ 0.08 with session var | r4_summary.json haiku_step; pairwise (haiku-4.5 rows) |
+| Haiku 5.5 − Sonnet 5.6 adj. −0.21 [−0.34, −0.08] Holm 0.04 (sv Holm 0.36); vs Opus 5.6 −0.22, vs low −0.21 (raw p < 0.05) | pairwise (A/P luck-adjusted) |
+| Haiku 5.5: 11.3 q/game at 0.40 bits vs 11.5–14.9 at 0.54–0.60 | groups[*].questions_per_game / exp_bits_per_question (opus-5.5-low 0.545, opus-5.6 0.604) |
+| four top A/P 1.14–1.22 adj. (1.09–1.18 raw), max |diff| 0.09; earlier 1.13 adj.; Sonnet − Opus 5.6 raw +0.07, adj. −0.01 | luck_adjusted; pairwise |
+| T: +0.24 / +0.26 over Sonnet (Holm 0.006; sv Holm 0.09 / 0.03); over Haiku 5.5 0.39–0.40; med − low +0.15 [0.06, 0.23] Holm 0.03 | pairwise (A/T) |
+| SD of a 4-vs-4 session difference σ√(2/4): 0.05 (σ_A UL), 0.14 (plug-in) | r4_summary.json sd_diff_two_4session_arms |
+| effort P +0.04 [−0.11, 0.18], 90% [−0.08, 0.16], sv [−0.10, 0.18]; adj. −0.08 [−0.22, 0.05], 90% [−0.19, 0.03], sv [−0.22, 0.05]; T +0.15 [0.06, 0.23] | effort_harness.effort_medium_minus_low_* |
+| harness P +0.05 [−0.14, 0.26]; adj. +0.01, 90% [−0.11, 0.13]; T +0.12 [0.03, 0.23] (Holm 0.17); confounded low-new − medium-old +0.01 (P), −0.02 (T) | effort_harness.harness_new_minus_old_medium_*, confounded_*; pairwise (A/T opus-5.5-med − opus-5.5 (subagent)) |
+| five-board check +0.31 [0.06, 0.54]; replicate m6pA1 − m7pA1 +0.04 [−0.18, 0.15]; ε_conv 1.03 / 1.06; check residual +0.07 | MM/mm_summary.json anchor; r4_summary.json effort_harness.replicate_m6pA1_minus_m7pA1; groups["AI-A[opus-5.5]/P"].pooled.luck_full 0.073 |
+| B − A: Opus 5.6 +0.23 [0.09, 0.39], sv [−0.23, 0.72], p 0.02; others +0.03 to +0.19; Haiku 4.5 −0.34 [−0.52, −0.15] | MM/mm_summary.json B_minus_A |
+| acquisition/conversion: T deficits 0.01–0.11, gaps −0.01 to 0.10, Γ*_conv 1.26–1.60, Γ 1.16–1.56, SDs 0.12 / 0.15 / 0.04; Opus 5.6 − Sonnet ΔΓ*_conv +0.23 [0.10, 0.38]; acq. shortfall Opus 5.6 −0.17, med −0.12 | r4_summary.json acq_conv, acq_conv_spread, acq_conv_contrasts |
+| P: acq. shortfall −0.03 to +0.09 (all CIs incl. 0), gaps 0.05–0.19, deficits 0.04–0.12; SDs 0.07 / 0.06; Haiku 5.5 − Sonnet ΔΓ*_conv −0.14 [−0.24, −0.05]; Opus 5.6 +0.04 ΔΓ*_conv, gap +0.11 [−0.02, 0.26] | same |
+| ε_conv 0.85–0.96 (A/P), 0.92–1.01 (A/T) | paper_mm.json ranges.thinking_AP_eps_conv [0.851, 0.955], thinking_AT_eps_conv [0.921, 1.008] |
+| parallel shots: up to 54 per cell; Γ ≤ 0.05, deficit ≤ 0.03 (Opus 5.6 P 0.067 → 0.036), ε_conv ≤ 0.02 | r4_summary.json parallel_shots |
+| contamination: Γ P − T −0.12 to −0.44; Γ_q P 0.29–0.55, T 0.43–0.73; raw max |Δ| 0.11 (Opus 5.6); adj. max 0.10 (Sonnet 5.6 [−0.00, 0.22], p 0.052, Holm 0.37); mean +0.01 [−0.04, 0.07], 90% [−0.03, 0.06]; 90% exclude 0.08–0.20 (thinking), 0.26 (Haiku 4.5) | MM/mm_summary.json contamination[*]; r4_summary.json contamination |
+| power: β 0.05 → 6.2% oracle shots, shift 0.14, detection 50%; β 0.10 → 10.9%, 0.20, 82%; β 0.20 → 19.3%, 0.33, 99%; MDE80 0.12–0.16 (Haiku 4.5 0.28) at β 0.04–0.07; pooled β 0.03; 20 games per board and β | MM/power_sim.json; r4_summary.json contamination[*].power |
+| Table tab_mm_sessions (all entries) | `out/sessions_table.md` (export_audit.py, from transcripts/sessions.json) |
 | Figure mm_scaling | `paper_mm.py` → `figs/mm_scaling.pdf` |
 
 ## Discussion, statements, appendices
 | number | source |
 |---|---|
-| 77 subject sessions = 25 (claude-opus-5-5, Section 4; 21 player ids) + 52 (multi-model: 46 analysed + 6 pilots) | `exp/p3/transcripts/sessions.json` (n_sessions 25); `exp/p3/multimodel/transcripts/sessions.json` (n_sessions 52) |
+| 85 subject sessions = 25 (claude-opus-5-5, Section 4; 21 player ids) + 60 (multi-model: 54 analysed incl. the five-game check + 6 pilots) | `exp/p3/transcripts/sessions.json` (n_sessions 25); `exp/p3/multimodel/transcripts/sessions.json` (n_sessions 60) |
 | 68% of answered human questions translated | b_question_measures.translation (686/1,011) |
 | per-captain 0.03–1.33 | captain_heterogeneity quantiles |
 | greedy engine/estimand: 48.1% (IS, per game, H), 45.3% (IS, 300 fresh boards), 43.8% (exact pooled, H), 40.4% (F); ≈0.09 bits | BS/ref_summary.json; BS/ai_summary.json groups["REF-greedy/H","REF-greedy/F"].pooled.s |

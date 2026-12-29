@@ -16,3 +16,5 @@
 | opus-5.5-low | claude-opus-5-5 | effort low | A | T | 4 (4) | 18 | 41 / 12 | 607 | 549 | 20.3 | 105 |
 | opus-5.5-low | claude-opus-5-5 | effort low | B | P | 1 (1) | 18 | 40 / 40 | 12 | 10 | 0.1 | 5 |
 | opus-5.5 | claude-opus-5-5 | effort medium | A | P | 1 (1) | 5 | 12 / 12 | 166 | 166 | 6.8 | 37 |
+| opus-5.5-med | claude-opus-5-5 | effort medium | A | P | 4 (4) | 18 | 47 / 14 | 669 | 668 | 28.8 | 170 |
+| opus-5.5-med | claude-opus-5-5 | effort medium | A | T | 4 (4) | 18 | 67 / 34 | 572 | 543 | 24.3 | 185 |

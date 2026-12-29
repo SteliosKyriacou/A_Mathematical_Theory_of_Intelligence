@@ -1,0 +1,249 @@
+{
+ "model": "per-game y ~ config + board (fixed, crossed) + (1|session); REML; 95% UL = one-sided profile likelihood",
+ "fits": {
+  "thinking_new_P": {
+   "games": 95,
+   "sessions": 21,
+   "configs": [
+    "haiku-5.5",
+    "opus-5.5-low",
+    "opus-5.5-med",
+    "opus-5.6",
+    "sonnet-5.6"
+   ],
+   "sets": [
+    "P"
+   ],
+   "Gamma": {
+    "lambda_hat": 0.0,
+    "sigma_e": 0.31871163621526727,
+    "sigma_session": 0.0,
+    "sigma_session_upper95": 0.1016514201883092,
+    "loglik_reml_max": 83.47320391090261,
+    "lrt_vs_zero": 0.0,
+    "F_test": {
+     "F": 0.5294949404500015,
+     "df": [
+      13,
+      60
+     ],
+     "p": 0.8970883098256689
+    }
+   },
+   "resid": {
+    "lambda_hat": 0.0,
+    "sigma_e": 0.25226324383478377,
+    "sigma_session": 0.0,
+    "sigma_session_upper95": 0.08527360842069162,
+    "loglik_reml_max": 100.54159463683678,
+    "lrt_vs_zero": 0.0,
+    "F_test": {
+     "F": 0.5587356449704235,
+     "df": [
+      13,
+      60
+     ],
+     "p": 0.8765132490272871
+    }
+   }
+  },
+  "thinking_new_T": {
+   "games": 90,
+   "sessions": 20,
+   "configs": [
+    "haiku-5.5",
+    "opus-5.5-low",
+    "opus-5.5-med",
+    "opus-5.6",
+    "sonnet-5.6"
+   ],
+   "sets": [
+    "T"
+   ],
+   "Gamma": {
+    "lambda_hat": 0.0,
+    "sigma_e": 0.2178494875957117,
+    "sigma_session": 0.0,
+    "sigma_session_upper95": 0.09149838702602917,
+    "loglik_reml_max": 103.62865973924127,
+    "lrt_vs_zero": 0.0,
+    "F_test": {
+     "F": 0.8038946140238191,
+     "df": [
+      12,
+      56
+     ],
+     "p": 0.6449424217374662
+    }
+   },
+   "resid": {
+    "lambda_hat": 0.08909087993958735,
+    "sigma_e": 0.17436848410122976,
+    "sigma_session": 0.052045671493412986,
+    "sigma_session_upper95": 0.11674143641382015,
+    "loglik_reml_max": 116.75411973012297,
+    "lrt_vs_zero": 0.5300352658603344,
+    "F_test": {
+     "F": 1.4462820547190651,
+     "df": [
+      12,
+      56
+     ],
+     "p": 0.17310230606708582
+    }
+   }
+  },
+  "thinking_new_PT": {
+   "games": 185,
+   "sessions": 41,
+   "configs": [
+    "haiku-5.5",
+    "opus-5.5-low",
+    "opus-5.5-med",
+    "opus-5.6",
+    "sonnet-5.6"
+   ],
+   "sets": [
+    "P",
+    "T"
+   ],
+   "Gamma": {
+    "lambda_hat": 0.0,
+    "sigma_e": 0.27473133186685655,
+    "sigma_session": 0.0,
+    "sigma_session_upper95": 0.06779741039466355,
+    "loglik_reml_max": 182.16659037938462,
+    "lrt_vs_zero": 0.0,
+    "F_test": {
+     "F": 0.6104679151115872,
+     "df": [
+      25,
+      116
+     ],
+     "p": 0.9229239148506682
+    }
+   },
+   "resid": {
+    "lambda_hat": 0.0,
+    "sigma_e": 0.22051341455808654,
+    "sigma_session": 0.0,
+    "sigma_session_upper95": 0.06887698618645159,
+    "loglik_reml_max": 213.16334160161253,
+    "lrt_vs_zero": 0.0,
+    "F_test": {
+     "F": 0.8153303851386161,
+     "df": [
+      25,
+      116
+     ],
+     "p": 0.7156959729507297
+    }
+   }
+  },
+  "thinking_all_PT": {
+   "games": 221,
+   "sessions": 49,
+   "configs": [
+    "haiku-5.5",
+    "opus-5.5 (subagent)",
+    "opus-5.5-low",
+    "opus-5.5-med",
+    "opus-5.6",
+    "sonnet-5.6"
+   ],
+   "sets": [
+    "P",
+    "T"
+   ],
+   "Gamma": {
+    "lambda_hat": 0.0,
+    "sigma_e": 0.28205269712054587,
+    "sigma_session": 0.0,
+    "sigma_session_upper95": 0.08458183110202734,
+    "loglik_reml_max": 221.49073734901887,
+    "lrt_vs_zero": 0.0,
+    "F_test": {
+     "F": 0.8580920981616158,
+     "df": [
+      31,
+      144
+     ],
+     "p": 0.6826593383128259
+    }
+   },
+   "resid": {
+    "lambda_hat": 0.0,
+    "sigma_e": 0.21050253099115118,
+    "sigma_session": 0.0,
+    "sigma_session_upper95": 0.06592429211701817,
+    "loglik_reml_max": 272.69508038868435,
+    "lrt_vs_zero": 0.0,
+    "F_test": {
+     "F": 0.8844854527899524,
+     "df": [
+      31,
+      144
+     ],
+     "p": 0.6445157923583418
+    }
+   }
+  },
+  "all_PT": {
+   "games": 257,
+   "sessions": 57,
+   "configs": [
+    "haiku-4.5",
+    "haiku-5.5",
+    "opus-5.5 (subagent)",
+    "opus-5.5-low",
+    "opus-5.5-med",
+    "opus-5.6",
+    "sonnet-5.6"
+   ],
+   "sets": [
+    "P",
+    "T"
+   ],
+   "Gamma": {
+    "lambda_hat": 0.03442774247385538,
+    "sigma_e": 0.3002226244324857,
+    "sigma_session": 0.05570545038791353,
+    "sigma_session_upper95": 0.12173759510156869,
+    "loglik_reml_max": 248.81565186526717,
+    "lrt_vs_zero": 0.3382143185339146,
+    "F_test": {
+     "F": 1.1397123789206622,
+     "df": [
+      37,
+      172
+     ],
+     "p": 0.2839622890646468
+    }
+   },
+   "resid": {
+    "lambda_hat": 0.03474883040015305,
+    "sigma_e": 0.22114506864957792,
+    "sigma_session": 0.04122373665484534,
+    "sigma_session_upper95": 0.08946175838572326,
+    "loglik_reml_max": 312.6849968631908,
+    "lrt_vs_zero": 0.35189043923514873,
+    "F_test": {
+     "F": 1.1307788689455829,
+     "df": [
+      37,
+      172
+     ],
+     "p": 0.2947127320626492
+    }
+   }
+  }
+ },
+ "sigma_A": {
+  "source": "thinking_new_PT, per-game Gamma",
+  "est": 0.0,
+  "upper95": 0.06779741039466355,
+  "residual_est": 0.0,
+  "residual_upper95": 0.06887698618645159,
+  "used_in_paper": "upper95 (conservative) for condition-A cells; the B plug-in (0.20, 1 df) only for B cells"
+ }
+}

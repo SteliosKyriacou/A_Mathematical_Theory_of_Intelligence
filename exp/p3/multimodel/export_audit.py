@@ -29,8 +29,12 @@ A_OK = re.compile(r"""^\s*curl\s+(-s\s+|-sS\s+|--silent\s+|-X\s*(GET|POST)\s+|-H
                   r"""--data\s+('[^']*'|"[^"]*")\s+)*('[^']*'|"[^"]*"|\S+)(\s+(-s|-X\s*(GET|POST)|-H\s+('[^']*'|"[^"]*")|-d\s+('[^']*'|"[^"]*")))*\s*$""")
 
 
+USER_RE = re.compile(r'\b%s\b' % re.escape(os.path.basename(HOME)))
+
+
 def scrub(t):
-    return t.replace(HOME, '<HOME>') if isinstance(t, str) else t
+    """Home directory -> <HOME>; the account name (e.g. in `ls -l` owner columns) -> <user>."""
+    return USER_RE.sub('<user>', t.replace(HOME, '<HOME>')) if isinstance(t, str) else t
 
 
 def iso(ts):
@@ -173,7 +177,32 @@ def audit():
     print('\n'.join(L))
 
 
+def sessions_table():
+    """out/sessions_table.md: per configuration x condition x set totals from transcripts/sessions.json (pilots excluded)."""
+    S = json.load(open(os.path.join(TR, 'sessions.json')))['sessions']
+    M = json.load(open(os.path.join(HERE, 'models.json')))['configs']
+    agg = collections.OrderedDict()
+    for lab, m in S.items():
+        if lab.startswith('test'):
+            continue
+        agg.setdefault((m['config'], m['condition'], m['set']), []).append(m)
+    order = {('A', 'P'): 0, ('A', 'T'): 1, ('B', 'P'): 2}
+    L = ['| config | model | reasoning (recorded) | cond | set | sessions (completed) | games | wall min (sum / max session) | '
+         'tool calls | API calls | input tokens incl. cache (M) | output tokens (k) |', '|' + '---|' * 12]
+    for (c, cond, st), ms in sorted(agg.items(), key=lambda kv: (int(kv[0][0]), order[(kv[0][1], kv[0][2])])):
+        cfg = M[c]
+        reas = ('effort %s (no thinking sent)' % ms[0]['reasoning_flag']) if c == '1' else 'effort %s' % ms[0]['reasoning_config_recorded']['effort']
+        walls = [x['driver_wall_s'] / 60 for x in ms]
+        inp = sum(x['input_tokens'] + x['cache_read_tokens'] + x['cache_write_tokens'] for x in ms) / 1e6
+        L.append('| %s | %s | %s | %s | %s | %d (%d) | %d | %.0f / %.0f | %d | %d | %.1f | %.0f |' % (
+            cfg['label'], cfg['model'], reas, cond, st, len(ms), sum(x['games_complete_after'] for x in ms),
+            sum(len(x['games']) for x in ms), sum(walls), max(walls), sum(x['tool_calls'] for x in ms),
+            sum(x['api_calls'] for x in ms), inp, sum(x['output_tokens'] for x in ms) / 1e3))
+    open(os.path.join(HERE, 'out', 'sessions_table.md'), 'w').write('\n'.join(L) + '\n')
+
+
 if __name__ == '__main__':
     if os.path.exists(DB) and '--audit-only' not in sys.argv:
         export()
     audit()
+    sessions_table()

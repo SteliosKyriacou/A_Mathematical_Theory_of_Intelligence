@@ -1,21 +1,23 @@
 \begin{table}[!t]
 \centering\footnotesize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.5pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccccc}
+\begin{tabular}{lccccccccc}
 \toprule
-model (reasoning only, A) & knowledge cutoff & $\Gamma$ P & $\Gamma$ T & $\Gamma$ P$-$T [95\% CI] & residual P & residual T & residual P$-$T [95\% CI]\\
+model (reasoning only, A) & training data to & $\Gamma$ P & $\Gamma$ T & $\Gamma$ P$-$T [95\% CI] & resid.\ P & resid.\ T & resid.\ P$-$T [95\% CI] & luck-adjusted [95\% CI] & 90\% CI\\
 \midrule
-Haiku 4.5 & 2025-02 & 0.41 & 0.27 & 0.14 [$-$0.05, 0.33] & 0.07 & $-$0.02 & 0.09 [$-$0.09, 0.30]\\
-Haiku 5.5 & 2026-06 & 0.97 & 1.16 & $-$0.19 [$-$0.34, $-$0.02] & 0.02 & 0.01 & 0.01 [$-$0.12, 0.15]\\
-Sonnet 5.6 & 2026-10 & 1.18 & 1.30 & $-$0.12 [$-$0.31, 0.09] & 0.04 & $-$0.05 & 0.09 [$-$0.02, 0.22]\\
-Opus 5.6 & 2026-10 & 1.11 & 1.55 & $-$0.44 [$-$0.65, $-$0.24] & $-$0.13 & $-$0.01 & $-$0.11 [$-$0.27, 0.04]\\
-Opus 5.5 (low) & 2026-06 & 1.09 & 1.41 & $-$0.33 [$-$0.54, $-$0.11] & $-$0.04 & 0.01 & $-$0.05 [$-$0.20, 0.09]\\
-Opus 5.5 (medium, earlier) & 2026-06 & 1.08 & 1.44 & $-$0.36 [$-$0.54, $-$0.19] & $-$0.07 & $-$0.02 & $-$0.05 [$-$0.14, 0.04]\\
+Haiku 4.5 (no ext.\ thinking) & 2025-07 & 0.41 & 0.27 & 0.14 [$-$0.05, 0.33] & 0.07 & $-$0.02 & 0.09 [$-$0.09, 0.30] & 0.09 [$-$0.09, 0.30] & [$-$0.07, 0.26]\\
+Haiku 5.5 & 2026-06 & 0.97 & 1.16 & $-$0.19 [$-$0.34, $-$0.02] & 0.02 & 0.01 & 0.01 [$-$0.12, 0.15] & 0.03 [$-$0.08, 0.14] & [$-$0.06, 0.12]\\
+Sonnet 5.6 & 2026-10 & 1.18 & 1.30 & $-$0.12 [$-$0.31, 0.09] & 0.04 & $-$0.05 & 0.09 [$-$0.02, 0.22] & 0.10 [$-$0.00, 0.22] & [0.01, 0.20]\\
+Opus 5.6 & 2026-10 & 1.11 & 1.55 & $-$0.44 [$-$0.65, $-$0.24] & $-$0.13 & $-$0.01 & $-$0.11 [$-$0.27, 0.04] & $-$0.05 [$-$0.15, 0.06] & [$-$0.13, 0.04]\\
+Opus 5.5 (low) & 2026-06 & 1.09 & 1.41 & $-$0.33 [$-$0.54, $-$0.11] & $-$0.04 & 0.01 & $-$0.05 [$-$0.20, 0.09] & 0.03 [$-$0.08, 0.14] & [$-$0.06, 0.12]\\
+Opus 5.5 (medium) & 2026-06 & 1.13 & 1.56 & $-$0.43 [$-$0.57, $-$0.29] & $-$0.01 & 0.02 & $-$0.03 [$-$0.15, 0.08] & $-$0.03 [$-$0.12, 0.07] & [$-$0.11, 0.05]\\
+Opus 5.5 (medium, earlier harness) & 2026-06 & 1.08 & 1.44 & $-$0.36 [$-$0.54, $-$0.19] & $-$0.07 & $-$0.02 & $-$0.05 [$-$0.14, 0.04] & $-$0.02 [$-$0.09, 0.07] & [$-$0.08, 0.06]\\
+thinking configurations, mean & & & & & & & & 0.01 [$-$0.04, 0.07] & [$-$0.03, 0.06]\\
 \midrule
-Opus 5.5, H$-$T (exact answers on both) & 2026-06 & 1.50 & 1.44 & 0.06 [$-$0.06, 0.20] & 0.03 & $-$0.02 & 0.05 [$-$0.02, 0.13]\\
+Opus 5.5, H$-$T (exact answers on both) & 2026-06 & 1.50 & 1.44 & 0.06 [$-$0.06, 0.20] & 0.03 & $-$0.02 & 0.05 [$-$0.02, 0.13] & -- & --\\
 \bottomrule
 \end{tabular}}
-\caption{Contamination check per model, paired by source board (board bootstrap). P: the published boards (noisy persistent answers); T: symmetry-transformed copies (exact answers). $\Gamma$ differs between P and T mostly through the answer channel, so the test statistic is the residual $\log(s/s^{\mathrm{full}}_{\mathrm{pred}})$, the hits beyond what the exact posterior given everything the player saw predicts (the noisy answers enter as likelihoods); it has mean zero for a player without outside information. Haiku 4.5's knowledge cutoff precedes the release of BattleshipQA (October 2025), so it is a negative control. Knowledge cutoffs as listed in the model catalogue used by the harness. Source: \file{exp/p3/multimodel/out/mm\_summary.json}.}
+\caption{Contamination check per model, paired by source board (board bootstrap). P: the published boards (noisy persistent answers); T: symmetry-transformed copies (exact answers). $\Gamma$ differs between P and T mostly through the answer channel, so the test statistic is the residual $\log(s/s^{\mathrm{full}}_{\mathrm{pred}})$, the hits beyond what the exact posterior given everything the player saw predicts; it has mean zero over answer-noise realisations for a player without outside information. On P each model drew its own fixed set of wrong answers, which shifts its residual (Section~\ref{sec:mm-luck}); the luck-adjusted column removes the shift predicted by the model's excess of wrong answers (within-board regression, re-estimated in every bootstrap replicate). The mean over the six thinking configurations is resampled with shared board weights. The boards have been public on GitHub since November 2024, before every listed training-data cutoff (Anthropic's published dates), so no configuration is a negative control. Source: \file{exp/p3/multimodel/out/mm\_summary.json}, \file{r4\_summary.json}.}
 \label{tab:mm-contam}
 \end{table}

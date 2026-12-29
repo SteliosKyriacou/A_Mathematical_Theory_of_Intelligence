@@ -1,12 +1,98 @@
 {
- "_source": "release_date / knowledge cutoff / list price (USD per Mtok in/out) from the models.dev catalogue cached by Hermes (~/.hermes/models_dev_cache.json, read 2026-12-28). BattleshipQA (boards public on GitHub, arXiv:2510.20886) appeared in 2025-10.",
+ "_source": "release_date / reliable knowledge cutoff / list price (USD per Mtok in/out) from the models.dev catalogue cached by Hermes (~/.hermes/models_dev_cache.json, read 2026-12-28). training_data_cutoff from Anthropic's 'How up-to-date is Claude's training data?' (support.claude.com/en/articles/8114494, read 2026-12-28). BattleshipQA boards: battleship-full-v1-boards.json committed to the public GitHub repository gabegrand/battleship on 2024-11-21 (commit bec4f5b; repository public, created 2023-11-01; GitHub API, read 2026-12-28); human data and paper (arXiv:2510.20886) released 2025-10.",
  "configs": {
-  "1": {"label": "haiku-4.5", "model": "claude-haiku-4-5", "reasoning": "medium (flag); Hermes sends NO thinking parameter to Haiku <= 4.5, so effectively no extended thinking", "tier": "haiku", "release_date": "2025-10-15", "knowledge_cutoff": "2025-02-28", "price_in_out": [1, 5]},
-  "2": {"label": "haiku-5.5", "model": "claude-haiku-5-5", "reasoning": "medium (adaptive thinking, effort medium)", "tier": "haiku", "release_date": "2026-10-07", "knowledge_cutoff": "2026-06", "price_in_out": [0.1, 0.5]},
-  "3": {"label": "sonnet-5.6", "model": "claude-sonnet-5-6", "reasoning": "medium (adaptive thinking, effort medium)", "tier": "sonnet", "release_date": "2026-12-21", "knowledge_cutoff": "2026-10", "price_in_out": [2, 10]},
-  "4": {"label": "opus-5.6", "model": "claude-opus-5-6", "reasoning": "medium (adaptive thinking, effort medium)", "tier": "opus", "release_date": "2026-12-21", "knowledge_cutoff": "2026-10", "price_in_out": [4, 20]},
-  "5": {"label": "opus-5.5-low", "model": "claude-opus-5-5", "reasoning": "low (adaptive thinking, effort low)", "tier": "opus", "release_date": "2026-09-22", "knowledge_cutoff": "2026-06", "price_in_out": [4, 20]},
-  "6": {"label": "opus-5.5", "model": "claude-opus-5-5", "reasoning": "medium (adaptive thinking, effort medium) = setting of the earlier subagent runs", "tier": "opus", "release_date": "2026-09-22", "knowledge_cutoff": "2026-06", "price_in_out": [4, 20]}
+  "1": {
+   "label": "haiku-4.5",
+   "model": "claude-haiku-4-5",
+   "reasoning": "medium (flag); the harness adapter sends NO thinking parameter to Haiku <= 4.5, so no extended thinking (harness limitation; the model supports extended thinking)",
+   "tier": "haiku",
+   "release_date": "2025-10-15",
+   "knowledge_cutoff": "2025-02-28",
+   "price_in_out": [
+    1,
+    5
+   ],
+   "training_data_cutoff": "2025-07"
+  },
+  "2": {
+   "label": "haiku-5.5",
+   "model": "claude-haiku-5-5",
+   "reasoning": "medium (adaptive thinking, effort medium)",
+   "tier": "haiku",
+   "release_date": "2026-10-07",
+   "knowledge_cutoff": "2026-06",
+   "price_in_out": [
+    0.1,
+    0.5
+   ],
+   "training_data_cutoff": "2026-06"
+  },
+  "3": {
+   "label": "sonnet-5.6",
+   "model": "claude-sonnet-5-6",
+   "reasoning": "medium (adaptive thinking, effort medium)",
+   "tier": "sonnet",
+   "release_date": "2026-12-21",
+   "knowledge_cutoff": "2026-10",
+   "price_in_out": [
+    2,
+    10
+   ],
+   "training_data_cutoff": "2026-10"
+  },
+  "4": {
+   "label": "opus-5.6",
+   "model": "claude-opus-5-6",
+   "reasoning": "medium (adaptive thinking, effort medium)",
+   "tier": "opus",
+   "release_date": "2026-12-21",
+   "knowledge_cutoff": "2026-10",
+   "price_in_out": [
+    4,
+    20
+   ],
+   "training_data_cutoff": "2026-10"
+  },
+  "5": {
+   "label": "opus-5.5-low",
+   "model": "claude-opus-5-5",
+   "reasoning": "low (adaptive thinking, effort low)",
+   "tier": "opus",
+   "release_date": "2026-09-22",
+   "knowledge_cutoff": "2026-06",
+   "price_in_out": [
+    4,
+    20
+   ],
+   "training_data_cutoff": "2026-06"
+  },
+  "6": {
+   "label": "opus-5.5",
+   "model": "claude-opus-5-5",
+   "reasoning": "medium (adaptive thinking, effort medium) = setting of the earlier subagent runs",
+   "tier": "opus",
+   "release_date": "2026-09-22",
+   "knowledge_cutoff": "2026-06",
+   "price_in_out": [
+    4,
+    20
+   ],
+   "training_data_cutoff": "2026-06"
+  },
+  "7": {
+   "label": "opus-5.5-med",
+   "model": "claude-opus-5-5",
+   "reasoning": "medium (adaptive thinking, effort medium); round-4 addition, full condition-A design on P and T in the new harness",
+   "tier": "opus",
+   "release_date": "2026-09-22",
+   "knowledge_cutoff": "2026-06",
+   "training_data_cutoff": "2026-06",
+   "price_in_out": [
+    4,
+    20
+   ]
+  }
  },
- "battleshipqa_release": "2025-10"
+ "battleshipqa_release": "2025-10",
+ "battleshipqa_boards_public": "2024-11-21"
 }

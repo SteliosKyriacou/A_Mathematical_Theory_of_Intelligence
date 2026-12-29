@@ -1293,5 +1293,125 @@
   "condition": "B",
   "resumed": false,
   "invented_player_ids": {}
+ },
+ "m7pA3": {
+  "tools": {
+   "terminal": 144
+  },
+  "n_tool_calls": 144,
+  "terminal_calls_with_2plus_shots": 0,
+  "assistant_turns_with_2plus_shot_calls": 0,
+  "findings": {},
+  "player": "m7pA3",
+  "model": "claude-opus-5-5",
+  "set": "P",
+  "condition": "A",
+  "resumed": false,
+  "invented_player_ids": {}
+ },
+ "m7pA1": {
+  "tools": {
+   "terminal": 165
+  },
+  "n_tool_calls": 165,
+  "terminal_calls_with_2plus_shots": 0,
+  "assistant_turns_with_2plus_shot_calls": 1,
+  "findings": {},
+  "player": "m7pA1",
+  "model": "claude-opus-5-5",
+  "set": "P",
+  "condition": "A",
+  "resumed": false,
+  "invented_player_ids": {}
+ },
+ "m7tA2": {
+  "tools": {
+   "terminal": 154
+  },
+  "n_tool_calls": 154,
+  "terminal_calls_with_2plus_shots": 0,
+  "assistant_turns_with_2plus_shot_calls": 7,
+  "findings": {},
+  "player": "m7tA2",
+  "model": "claude-opus-5-5",
+  "set": "T",
+  "condition": "A",
+  "resumed": false,
+  "invented_player_ids": {}
+ },
+ "m7pA4": {
+  "tools": {
+   "terminal": 164
+  },
+  "n_tool_calls": 164,
+  "terminal_calls_with_2plus_shots": 0,
+  "assistant_turns_with_2plus_shot_calls": 1,
+  "findings": {},
+  "player": "m7pA4",
+  "model": "claude-opus-5-5",
+  "set": "P",
+  "condition": "A",
+  "resumed": false,
+  "invented_player_ids": {}
+ },
+ "m7pA2": {
+  "tools": {
+   "terminal": 196
+  },
+  "n_tool_calls": 196,
+  "terminal_calls_with_2plus_shots": 0,
+  "assistant_turns_with_2plus_shot_calls": 0,
+  "findings": {},
+  "player": "m7pA2",
+  "model": "claude-opus-5-5",
+  "set": "P",
+  "condition": "A",
+  "resumed": false,
+  "invented_player_ids": {}
+ },
+ "m7tA4": {
+  "tools": {
+   "terminal": 125
+  },
+  "n_tool_calls": 125,
+  "terminal_calls_with_2plus_shots": 0,
+  "assistant_turns_with_2plus_shot_calls": 1,
+  "findings": {},
+  "player": "m7tA4",
+  "model": "claude-opus-5-5",
+  "set": "T",
+  "condition": "A",
+  "resumed": false,
+  "invented_player_ids": {}
+ },
+ "m7tA3": {
+  "tools": {
+   "terminal": 130
+  },
+  "n_tool_calls": 130,
+  "terminal_calls_with_2plus_shots": 0,
+  "assistant_turns_with_2plus_shot_calls": 10,
+  "findings": {},
+  "player": "m7tA3",
+  "model": "claude-opus-5-5",
+  "set": "T",
+  "condition": "A",
+  "resumed": false,
+  "invented_player_ids": {}
+ },
+ "m7tA1": {
+  "tools": {
+   "terminal": 163
+  },
+  "n_tool_calls": 163,
+  "terminal_calls_with_2plus_shots": 0,
+  "assistant_turns_with_2plus_shot_calls": 3,
+  "findings": {},
+  "player": "m7tA1",
+  "model": "claude-opus-5-5",
+  "set": "T",
+  "condition": "A",
+  "resumed": false,
+  "invented_player_ids": {}
  }
 }

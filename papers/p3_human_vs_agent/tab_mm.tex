@@ -1,38 +1,41 @@
 \begin{table}[!t]
 \centering\footnotesize
-\setlength{\tabcolsep}{2.2pt}
+\setlength{\tabcolsep}{2.0pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccccccccc}
+\begin{tabular}{lcccccccccccccccc}
 \toprule
-model (reasoning) & cond./set & sess. & won & shots/g & q/g & EIG/q & $\Gamma$ [95\% CI] & $\Gsh$ & $\Gq$ & resid. & $\econv$ & $\eref$ & $\Gamma-$humans [CI] & + session var.\\
+model (reasoning) & cond./set & sess. & won & q/g & EIG/q & err.\,\% & $\Gamma$ [95\% CI] & $\Gsh$ & $\Gq$ & resid. & $\Gamma^*_{\mathrm{conv}}$ & deficit & $\econv$ & $\eref$ & $\Gamma-$humans [CI] & + session var.\\
 \midrule
-Haiku 4.5 (none$^{a}$) & A/P & 4 & 12/18 & 34.5 & 0.1 & -- & \textbf{0.41 [0.24, 0.58]} & 0.34 & 0.00 & 0.07 & 0.47 & 0.32 & $-$0.35 [$-$0.58, $-$0.12] & [$-$0.65, $-$0.05]\\
- & B/P & 1 & 1/18 & 39.7 & 0.0 & -- & \textbf{0.08 [$-$0.00, 0.16]} & 0.02 & 0.00 & 0.05 & 0.05 & 0.06 & $-$0.68 [$-$0.83, $-$0.53] & [$-$1.12, $-$0.26]\\
- & A/T & 4 & 10/18 & 36.8 & 0.8 & 0.52 & \textbf{0.27 [0.12, 0.42]} & 0.28 & 0.01 & $-$0.02 & 0.27 & 0.19 & -- & --\\
+Haiku 4.5 (no ext.\ thinking$^{a}$) & A/P & 4 & 12/18 & 0.1 & -- & -- & \textbf{0.41 [0.24, 0.58]} & 0.34 & 0.00 & 0.07 & 0.87 & 0.53 & 0.47 & 0.32 & $-$0.35 [$-$0.58, $-$0.12] & [$-$0.59, $-$0.11]\\
+ & B/P & 1 & 1/18 & 0.0 & -- & -- & \textbf{0.08 [$-$0.00, 0.16]} & 0.02 & 0.00 & 0.05 & 1.45 & 1.43 & 0.05 & 0.06 & $-$0.68 [$-$0.83, $-$0.53] & [$-$1.11, $-$0.26]\\
+ & A/T & 4 & 10/18 & 0.8 & 0.52 & -- & \textbf{0.27 [0.12, 0.42]} & 0.28 & 0.01 & $-$0.02 & 1.00 & 0.71 & 0.27 & 0.19 & -- & --\\
 \addlinespace[2pt]
-Haiku 5.5 (medium) & A/P & 4 & 18/18 & 24.6 & 11.3 & 0.40 & \textbf{0.97 [0.81, 1.16]} & 0.66 & 0.29 & 0.02 & 0.86 & 0.76 & 0.21 [0.01, 0.44] & [$-$0.08, 0.51]\\
- & B/P & 1 & 18/18 & 24.4 & 4.2 & 0.58 & \textbf{1.01 [0.90, 1.12]} & 0.83 & 0.19 & $-$0.01 & 0.90 & 0.79 & 0.25 [0.08, 0.42] & [$-$0.19, 0.68]\\
- & A/T & 4 & 18/18 & 21.9 & 12.7 & 0.73 & \textbf{1.16 [1.03, 1.31]} & 0.72 & 0.43 & 0.01 & 0.92 & 0.81 & -- & --\\
+Haiku 5.5 (medium) & A/P & 4 & 18/18 & 11.3 & 0.40 & 8.9 & \textbf{0.97 [0.81, 1.16]} & 0.66 & 0.29 & 0.02 & 1.12 & 0.18 & 0.86 & 0.76 & 0.21 [0.01, 0.44] & [$-$0.01, 0.45]\\
+ & B/P & 1 & 18/18 & 4.2 & 0.58 & 6.6 & \textbf{1.01 [0.90, 1.12]} & 0.83 & 0.19 & $-$0.01 & 1.12 & 0.09 & 0.90 & 0.79 & 0.25 [0.08, 0.42] & [$-$0.20, 0.68]\\
+ & A/T & 4 & 18/18 & 12.7 & 0.73 & -- & \textbf{1.16 [1.03, 1.31]} & 0.72 & 0.43 & 0.01 & 1.26 & 0.11 & 0.92 & 0.81 & -- & --\\
 \addlinespace[2pt]
-Sonnet 5.6 (medium) & A/P & 4 & 18/18 & 21.2 & 11.5 & 0.56 & \textbf{1.18 [1.03, 1.36]} & 0.77 & 0.38 & 0.04 & 0.93 & 0.93 & 0.42 [0.20, 0.65] & [0.13, 0.73]\\
- & B/P & 1 & 18/18 & 21.4 & 15.0 & 0.60 & \textbf{1.21 [1.06, 1.36]} & 0.74 & 0.49 & $-$0.02 & 0.98 & 0.95 & 0.45 [0.24, 0.67] & [$-$0.00, 0.91]\\
- & A/T & 4 & 18/18 & 20.2 & 14.9 & 0.95 & \textbf{1.30 [1.16, 1.44]} & 0.72 & 0.63 & $-$0.05 & 0.95 & 0.91 & -- & --\\
+Sonnet 5.6 (medium) & A/P & 4 & 18/18 & 11.5 & 0.56 & 8.7 & \textbf{1.18 [1.03, 1.36]} & 0.77 & 0.38 & 0.04 & 1.27 & 0.12 & 0.93 & 0.93 & 0.42 [0.20, 0.65] & [0.19, 0.66]\\
+ & B/P & 1 & 18/18 & 15.0 & 0.60 & 8.1 & \textbf{1.21 [1.06, 1.36]} & 0.74 & 0.49 & $-$0.02 & 1.24 & 0.01 & 0.98 & 0.95 & 0.45 [0.24, 0.67] & [0.01, 0.90]\\
+ & A/T & 4 & 18/18 & 14.9 & 0.95 & -- & \textbf{1.30 [1.16, 1.44]} & 0.72 & 0.63 & $-$0.05 & 1.37 & 0.02 & 0.95 & 0.91 & -- & --\\
 \addlinespace[2pt]
-Opus 5.6 (medium) & A/P & 4 & 18/18 & 22.9 & 14.8 & 0.60 & \textbf{1.11 [0.95, 1.27]} & 0.68 & 0.55 & $-$0.13 & 0.85 & 0.87 & 0.35 [0.12, 0.59] & [0.04, 0.66]\\
- & B/P & 1 & 18/18 & 19.4 & 15.0 & 0.58 & \textbf{1.34 [1.22, 1.47]} & 0.84 & 0.49 & 0.01 & 0.90 & 1.06 & 0.58 [0.40, 0.78] & [0.14, 1.03]\\
- & A/T & 4 & 18/18 & 16.5 & 14.6 & 0.98 & \textbf{1.55 [1.45, 1.67]} & 0.88 & 0.68 & $-$0.01 & 0.97 & 1.08 & -- & --\\
+Opus 5.6 (medium) & A/P & 4 & 18/18 & 14.8 & 0.60 & 11.2 & \textbf{1.11 [0.95, 1.27]} & 0.68 & 0.55 & $-$0.13 & 1.30 & 0.07 & 0.85 & 0.87 & 0.35 [0.12, 0.59] & [0.11, 0.60]\\
+ & B/P & 1 & 18/18 & 15.0 & 0.58 & 7.8 & \textbf{1.34 [1.22, 1.47]} & 0.84 & 0.49 & 0.01 & 1.49 & 0.16 & 0.90 & 1.06 & 0.58 [0.40, 0.78] & [0.14, 1.01]\\
+ & A/T & 4 & 18/18 & 14.6 & 0.98 & -- & \textbf{1.55 [1.45, 1.67]} & 0.88 & 0.68 & $-$0.01 & 1.60 & 0.04 & 0.97 & 1.08 & -- & --\\
 \addlinespace[2pt]
-Opus 5.5 (low) & A/P & 4 & 18/18 & 23.0 & 12.9 & 0.55 & \textbf{1.09 [0.92, 1.28]} & 0.66 & 0.46 & $-$0.04 & 0.87 & 0.85 & 0.33 [0.11, 0.56] & [0.04, 0.63]\\
- & B/P & 1 & 18/18 & 21.3 & 15.0 & 0.59 & \textbf{1.19 [1.03, 1.37]} & 0.68 & 0.55 & $-$0.04 & 0.93 & 0.94 & 0.43 [0.23, 0.65] & [$-$0.02, 0.89]\\
- & A/T & 4 & 18/18 & 18.4 & 14.8 & 0.96 & \textbf{1.41 [1.32, 1.52]} & 0.76 & 0.64 & 0.01 & 1.00 & 0.99 & -- & --\\
+Opus 5.5 (low) & A/P & 4 & 18/18 & 12.9 & 0.55 & 12.5 & \textbf{1.09 [0.92, 1.28]} & 0.66 & 0.46 & $-$0.04 & 1.24 & 0.12 & 0.87 & 0.85 & 0.33 [0.11, 0.56] & [0.10, 0.57]\\
+ & B/P & 1 & 18/18 & 15.0 & 0.59 & 5.6 & \textbf{1.19 [1.03, 1.37]} & 0.68 & 0.55 & $-$0.04 & 1.28 & 0.05 & 0.93 & 0.94 & 0.43 [0.23, 0.65] & [$-$0.02, 0.89]\\
+ & A/T & 4 & 18/18 & 14.8 & 0.96 & -- & \textbf{1.41 [1.32, 1.52]} & 0.76 & 0.64 & 0.01 & 1.42 & 0.02 & 1.00 & 0.99 & -- & --\\
 \addlinespace[2pt]
-Opus 5.5 (medium$^{b}$) & A/P & 1 & 5/5 & 18.4 & 14.4 & 0.56 & \textbf{1.39 [1.10, 1.80]} & 0.76 & 0.56 & 0.07 & 1.03 & 1.09 & 0.63 [0.33, 1.03] & [0.14, 1.18]\\
+Opus 5.5 (medium) & A/P & 4 & 18/18 & 14.5 & 0.57 & 7.7 & \textbf{1.13 [0.98, 1.30]} & 0.62 & 0.53 & $-$0.01 & 1.18 & 0.04 & 0.96 & 0.89 & 0.37 [0.16, 0.59] & [0.16, 0.60]\\
+ & A/T & 4 & 18/18 & 14.9 & 0.95 & -- & \textbf{1.56 [1.47, 1.67]} & 0.81 & 0.73 & 0.02 & 1.55 & 0.01 & 1.01 & 1.09 & -- & --\\
 \addlinespace[2pt]
-Opus 5.5 (medium$^{c}$) & A/P & 4 & 18/18 & 23.3 & 14.9 & 0.58 & \textbf{1.08 [0.91, 1.25]} & 0.64 & 0.51 & $-$0.07 & 0.91 & 0.85 & 0.32 [0.09, 0.54] & [0.03, 0.62]\\
- & B/P & 1 & 18/18 & 20.7 & 12.6 & 0.62 & \textbf{1.27 [1.13, 1.41]} & 0.86 & 0.47 & $-$0.06 & 0.96 & 1.00 & 0.50 [0.32, 0.70] & [0.06, 0.94]\\
- & A/T & 4 & 18/18 & 18.2 & 14.9 & 0.98 & \textbf{1.44 [1.34, 1.55]} & 0.80 & 0.65 & $-$0.02 & 0.98 & 1.01 & -- & --\\
+Opus 5.5 (medium, check$^{b}$) & A/P & 1 & 5/5 & 14.4 & 0.56 & 9.7 & \textbf{1.39 [1.10, 1.80]} & 0.76 & 0.56 & 0.07 & 1.34 & 0.03 & 1.03 & 1.09 & 0.63 [0.33, 1.03] & [0.30, 1.06]\\
+\addlinespace[2pt]
+Opus 5.5 (medium, earlier$^{c}$) & A/P & 4 & 18/18 & 14.9 & 0.58 & 9.3 & \textbf{1.08 [0.91, 1.25]} & 0.64 & 0.51 & $-$0.07 & 1.18 & 0.03 & 0.91 & 0.85 & 0.32 [0.09, 0.54] & [0.08, 0.55]\\
+ & B/P & 1 & 18/18 & 12.6 & 0.62 & 8.8 & \textbf{1.27 [1.13, 1.41]} & 0.86 & 0.47 & $-$0.06 & 1.32 & 0.00 & 0.96 & 1.00 & 0.50 [0.32, 0.70] & [0.05, 0.94]\\
+ & A/T & 4 & 18/18 & 14.9 & 0.98 & -- & \textbf{1.44 [1.34, 1.55]} & 0.80 & 0.65 & $-$0.02 & 1.46 & 0.01 & 0.98 & 1.01 & -- & --\\
 \bottomrule
 \end{tabular}}
-\caption{Five model configurations and \texttt{claude-opus-5-5} at medium effort on the 18 BattleshipQA boards: control per shot (goal G1, shot-pooled) with the exact split $\Gamma=\Gsh+\Gq+\text{residual}$. Set P: the human boards as published, answers correct with probability 0.925 and errors persistent (the closest match to the human channel); set T: the same boards under a grid symmetry, exact answers. A: reasoning only; B: private code scratchpad (one session; the games were played by an agent-written program). EIG/q: expected Shannon information per question under the exact (noise-aware) posterior. $\eref=\Gamma/\Gamma_{\mathrm{ref}}$ against the myopic max-information reference with the same answer accuracy on the same boards (1.27 noisy, 1.43 exact); references are greedy, so $\eref>1$ is possible. CIs by board; $\Gamma-$humans uses the two-way (captain $\times$ board) bootstrap with humans at 0.76; the last column adds the between-session variance plug-in ($\sigma_{\mathrm{session}}=0.20$, one degree of freedom) divided by the number of sessions. Contrasts with humans are given for set P only (T has exact answers). $^{a}$The harness sends no reasoning parameter to Haiku 4.5, so it ran without extended thinking. $^{b}$Harness check: five P games in the new harness ($\eref$ against the 18-board reference). $^{c}$The earlier subagent sessions of Section~\ref{sec:battleship} (rows AI-A/P, AI-B/P, AI-A/T of Table~\ref{tab:bs-control}). Sources: \file{exp/p3/multimodel/out/mm\_summary.json}, \file{out/paper\_mm.json}.}
+\caption{Model configurations on the 18 BattleshipQA boards: control per shot (goal G1, shot-pooled) with the exact split $\Gamma=\Gsh+\Gq+\text{residual}$. Set P: the human boards as published, answers correct with probability 0.925 and errors persistent (the closest match to the human channel); set T: the same boards under a grid symmetry, exact answers. A: reasoning only; B: private code scratchpad (one session, so one agent-written program per row). EIG/q: expected Shannon information per question under the exact (noise-aware) posterior. err.\,\%: realised share of wrong answers on P (nominal 7.5\%; Section~\ref{sec:mm-luck}). $\Gamma^*_{\mathrm{conv}}$: attainable control of the player's own observations; deficit: greedy-hit deficit $\log_2(s_{\mathrm{conv}}/s_{\mathrm{pred}})$, the conversion loss free of answer and board luck; $\econv=\Gamma/\Gamma^*_{\mathrm{conv}}$ also contains the residual. $\eref=\Gamma/\Gamma_{\mathrm{ref}}$ against the myopic max-information reference with the same answer accuracy on the same boards (1.27 noisy, 1.43 exact); the reference is greedy, so $\eref>1$ is possible and says nothing about $\Gamma^*_K$. CIs by board; $\Gamma-$humans uses the two-way (captain $\times$ board) bootstrap with humans at 0.76; the last column adds between-session variance divided by the number of sessions ($\sigma_{\mathrm{session}}=0.07$ for A, the 95\% upper limit of the direct estimate; 0.20 for B, one degree of freedom). Contrasts with humans are given for set P only. $^{a}$The harness sends no reasoning parameter to Haiku 4.5, so it ran without extended thinking, which the model supports (harness limitation). $^{b}$Harness check: one session on five P boards ($\eref$ against the 18-board reference). $^{c}$The earlier subagent harness of Section~\ref{sec:battleship} (rows AI-A/P, AI-B/P, AI-A/T of Table~\ref{tab:bs-control}). Sources: \file{exp/p3/multimodel/out/mm\_summary.json}, \file{r4\_summary.json}, \file{paper\_mm.json}.}
 \label{tab:mm}
 \end{table}

@@ -1,0 +1,14 @@
+# 2026-12-28T15:25:04
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m7tA3/m7tA3.prompt.txt -m claude-opus-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m7tA3
+
+I won all four games.
+
+  t11 (ships 2,4,4,5): 19 shots, 15 questions. 4 misses.
+  t12 (ships 2,2,4,4): 16 shots, 15 questions. 4 misses.
+  t13 (ships 2,3,5,5): 18 shots, 15 questions. 3 misses.
+  t14 (ships 3,3,4,5): 15 shots, 15 questions. No misses, so every shot hit.
+
+The lowest possible in each game is one shot per ship tile (15, 12, 15 and 15). I used all 15 questions in every game to narrow down where ships could be before shooting. Most of the misses came on the last ship in each game, after the questions had run out. I used one curl call per action and only my own player id, and never called /state.
+
+session_id: 20261228_152508_cfb2e8

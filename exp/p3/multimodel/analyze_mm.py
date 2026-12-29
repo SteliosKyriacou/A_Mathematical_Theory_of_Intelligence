@@ -57,8 +57,11 @@ def main():
     boot = BA.Boot(len(caps))
     eh, bh = BA.est_h(Hc), boot.human(Hc, "two-way")
     bsa = json.load(open(BS / "out" / "bs_analysis.json"))
-    sigma_s = bsa["session_sd_B"]["sigma_session_est"]
-    res = {"sigma_session_plugin": sigma_s, "humans": {k: BA.ci(bh[k], eh[k]) for k in ("s", "Gamma", "Gamma_shots", "luck_full",
+    sigma_s = bsa["session_sd_B"]["sigma_session_est"]          # B plug-in (b1 vs tB1, 1 df): used for B cells only
+    sv = json.load(open(OUT / "session_var.json"))["sigma_A"]   # direct REML estimate for A (session_var.py)
+    sigma_A = sv["upper95"]                                     # conservative: 95% upper limit
+    SIG = {"A": sigma_A, "B": sigma_s}
+    res = {"sigma_session_plugin": sigma_s, "sigma_session_A_upper95": sigma_A, "sigma_session_A_est": sv["est"], "humans": {k: BA.ci(bh[k], eh[k]) for k in ("s", "Gamma", "Gamma_shots", "luck_full",
                                                                                      "eps_conv_full", "conv_loss_full")},
            "groups": {}, "contamination": {}, "anchor": {}}
     groups = sorted(g for g in G.grp.unique() if g.split("/")[1] in ("P", "T", "H") and label_of(g.split("/")[0])[0])
@@ -84,7 +87,8 @@ def main():
             d["exp_bits_per_question_ci"] = AI.boot_mean(qq.bits_expected.values, qq.source.values)
         if st in ("P", "H"):   # same boards as humans (T: rotated, metrics invariant, also comparable)
             pass
-        nz = boot.rng.normal(0, sigma_s / math.sqrt(max(1, nsess)), BA.NB)
+        d["sigma_session_used"] = SIG[arm]
+        nz = boot.rng.normal(0, SIG[arm] / math.sqrt(max(1, nsess)), BA.NB)
         d["minus_humans_two_way"] = BA.ci(ba["Gamma"] - bh["Gamma"], ea["Gamma"] - eh["Gamma"])
         d["minus_humans_two_way_session_var"] = BA.ci(ba["Gamma"] - bh["Gamma"] + nz, ea["Gamma"] - eh["Gamma"])
         d["ratio_to_humans"] = BA.ci(ba["Gamma"] / bh["Gamma"], ea["Gamma"] / eh["Gamma"])
@@ -93,6 +97,7 @@ def main():
         res["groups"][g] = d
     # ---------------------------------------------------------------- contamination: T vs P (same model, condition A)
     def paired(ga, gb, nsa, nsb):
+        sig = SIG["A"] if (ga.startswith("AI-A") and gb.startswith("AI-A")) else sigma_s
         A_, B_ = AbG[ga], AbG[gb]
         have = (A_[:, 0] > 0) & (B_[:, 0] > 0)
         A_, B_ = A_ * have[:, None], B_ * have[:, None]
@@ -103,7 +108,8 @@ def main():
             out[k] = {"a": float(ea_[k]), "b": float(eb_[k]), "diff_a_minus_b": BA.ci(ba_[k] - bb_[k], ea_[k] - eb_[k])}
         out["luck_full_a"] = BA.ci(ba_["luck_full"], ea_["luck_full"])
         out["luck_full_b"] = BA.ci(bb_["luck_full"], eb_["luck_full"])
-        v = sigma_s ** 2 * (1 / nsa + 1 / nsb)
+        v = sig ** 2 * (1 / nsa + 1 / nsb)
+        out["session_sd_used"] = sig
         out["Gamma_diff_with_session_var"] = BA.ci(ba_["Gamma"] - bb_["Gamma"] + boot.rng.normal(0, math.sqrt(v), BA.NB),
                                                    ea_["Gamma"] - eb_["Gamma"])
         # per-board shots (game-level), exact sign-flip test
@@ -131,7 +137,11 @@ def main():
                                                           note="same channel (exact questions); H = published boards")
     # ---------------------------------------------------------------- harness anchor: new harness vs subagent runs (opus-5-5)
     for new, old in (("AI-A[opus-5.5]/P", "AI-A/P"), ("AI-A[opus-5.5-low]/P", "AI-A/P"), ("AI-A[opus-5.5-low]/T", "AI-A/T"),
-                     ("AI-B[opus-5.5-low]/P", "AI-B/P"), ("AI-A[opus-5.5]/P", "AI-A[opus-5.5-low]/P")):
+                     ("AI-B[opus-5.5-low]/P", "AI-B/P"), ("AI-A[opus-5.5]/P", "AI-A[opus-5.5-low]/P"),
+                     # round 4: medium effort in the new harness (config 7), full design
+                     ("AI-A[opus-5.5-med]/P", "AI-A[opus-5.5-low]/P"), ("AI-A[opus-5.5-med]/T", "AI-A[opus-5.5-low]/T"),
+                     ("AI-A[opus-5.5-med]/P", "AI-A/P"), ("AI-A[opus-5.5-med]/T", "AI-A/T"),
+                     ("AI-A[opus-5.5]/P", "AI-A[opus-5.5-med]/P")):
         if new in AbG and old in AbG:
             res["anchor"][f"{new} - {old}"] = dict(paired(new, old, nses[new], nses[old]), a=new, b=old)
     # ---------------------------------------------------------------- B - A within model on P
@@ -147,7 +157,7 @@ def main():
     plot(res)
 
 
-ORDER = ["haiku-4.5", "haiku-5.5", "sonnet-5.6", "opus-5.6", "opus-5.5-low", "opus-5.5", OLD]
+ORDER = ["haiku-4.5", "haiku-5.5", "sonnet-5.6", "opus-5.6", "opus-5.5-low", "opus-5.5-med", "opus-5.5", OLD]
 
 
 def gkey(d):
@@ -168,8 +178,9 @@ def write_tables(res):
                  f"{d['misses_per_game']:.1f} | {d['questions_per_game']:.1f} | {eig} | {P['s']['est']:.3f} | **{fmt(P['Gamma'])}** | "
                  f"{fmt(P['Gamma_shots'])} | {fmt(P['Gamma_q'])} | {fmt(P['luck_full'])} | {fmt(P['eps_conv_full'], 2)} | "
                  f"{fmt(d['minus_humans_two_way'])} | {fmt(d['minus_humans_two_way_session_var'])} | {fmt(d['ratio_to_humans'], 2)} |")
-    L += ["", f"Session-variance plug-in sigma_s = {res['sigma_session_plugin']:.3f} bits/shot (bs_analysis.py, b1 vs tB1, 1 df), "
-          "added as N(0, sigma_s^2/n_sessions) to the 'session var' column.", "",
+    L += ["", f"Session variance added as N(0, sigma^2/n_sessions) in the 'session var' column: condition A sigma_A = "
+          f"{res['sigma_session_A_upper95']:.3f} (95% upper limit of the REML estimate {res['sigma_session_A_est']:.3f}, session_var.py); "
+          f"condition B plug-in sigma_s = {res['sigma_session_plugin']:.3f} bits/shot (bs_analysis.py, b1 vs tB1, 1 df).", "",
           "## Table MM2 — contamination: published-orientation boards vs rotated twins (paired by source board)", "",
           "Residual = log2(s / s_pred,full): hits beyond what the exact posterior given everything the player saw predicts. "
           "An uncontaminated player has residual ~ 0 on both (board luck cancels in the paired difference).", "",
@@ -196,7 +207,7 @@ def plot(res):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    cats = ["haiku-4.5", "haiku-5.5", "opus-5.5-low", "opus-5.5", OLD, "sonnet-5.6", "opus-5.6"]   # by release date
+    cats = ["haiku-4.5", "haiku-5.5", "opus-5.5-low", "opus-5.5-med", OLD, "sonnet-5.6", "opus-5.6"]   # by release date
     fig, axs = plt.subplots(1, 2, figsize=(12, 4.4), sharey=True)
     tiers = {"haiku": "o", "sonnet": "s", "opus": "^"}
     for ax, arm in zip(axs, ("A", "B")):

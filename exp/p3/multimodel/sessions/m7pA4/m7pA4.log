@@ -1,0 +1,17 @@
+# 2026-12-28T15:14:32
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m7pA4/m7pA4.prompt.txt -m claude-opus-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m7pA4
+
+I won all four games.
+
+    Game   Shots   Questions   Result
+    p15    25      15          won
+    p16    24      15          won
+    p17    33      15          won
+    p18    20      15          won
+
+Total: 102 shots, 60 questions.
+
+The noisy answers cost the most shots. In p15, p16 and p17, at least one answer turned out wrong when the shots came back, and I had to spend more shots and questions to find out which. p17 was the most expensive because I had used up all 15 questions before the last ship (orange, length 3). I had to find it by plain search, which took 17 more shots.
+
+session_id: 20261228_151434_a4d4a4

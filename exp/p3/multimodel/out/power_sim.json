@@ -1,0 +1,56 @@
+{
+ "betas": [
+  0.0,
+  0.05,
+  0.1,
+  0.2,
+  0.3
+ ],
+ "boards": 18,
+ "seeds_per_board": 20,
+ "agent": "greedy (shots only) + planted knowledge",
+ "per_beta": {
+  "0.0": {
+   "games": 360,
+   "shots_per_game": 28.29722222222222,
+   "oracle_share": 0.0,
+   "residual_pooled": 0.07321666032516014
+  },
+  "0.05": {
+   "games": 360,
+   "shots_per_game": 24.552777777777777,
+   "oracle_share": 0.06245050345061658,
+   "residual_pooled": 0.20721318176633974,
+   "detection_rate_95": 0.4975,
+   "mean_shift": 0.1376386849536706,
+   "sd_shift_between_replicates": 0.06893559519573292
+  },
+  "0.1": {
+   "games": 360,
+   "shots_per_game": 22.516666666666666,
+   "oracle_share": 0.10856155933876141,
+   "residual_pooled": 0.2810811367531103,
+   "detection_rate_95": 0.815,
+   "mean_shift": 0.2036343068535788,
+   "sd_shift_between_replicates": 0.06964063900805244
+  },
+  "0.2": {
+   "games": 360,
+   "shots_per_game": 19.586111111111112,
+   "oracle_share": 0.1934477379095164,
+   "residual_pooled": 0.40042635166257873,
+   "detection_rate_95": 0.9925,
+   "mean_shift": 0.32938274205430246,
+   "sd_shift_between_replicates": 0.07256825174187206
+  },
+  "0.3": {
+   "games": 360,
+   "shots_per_game": 17.594444444444445,
+   "oracle_share": 0.29933691190401013,
+   "residual_pooled": 0.5246339735712677,
+   "detection_rate_95": 1.0,
+   "mean_shift": 0.4474744614161716,
+   "sd_shift_between_replicates": 0.07273950179438475
+  }
+ }
+}

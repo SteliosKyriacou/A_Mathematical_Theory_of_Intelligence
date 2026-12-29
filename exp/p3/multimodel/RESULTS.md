@@ -12,6 +12,7 @@ five-game check of the earlier anchor:
 | 4 | opus-5.6 | claude-opus-5-6 | medium |
 | 5 | opus-5.5-low | claude-opus-5-5 | **low** (the thinking-level contrast to the earlier medium-effort runs) |
 | 6 | opus-5.5 | claude-opus-5-5 | medium = the setting of the earlier subagent runs; 5 P games (condition A) only, harness check |
+| 7 | opus-5.5-med | claude-opus-5-5 | medium; **round-4 addition**: full condition-A design on P (m7pA1–4) and T (m7tA1–4), new player ids |
 
 "medium" is the effort the earlier opus-5-5 subagents ran with (their session records: `{"enabled": true, "effort": "medium"}`);
 a fresh Hermes profile would otherwise send *no* thinking parameter, so the flag is passed explicitly and the recorded
@@ -76,10 +77,13 @@ thinking (the API reports no separate reasoning-token count). Wall time 10:19–
 
 Humans (126 BattleshipQA games; two-way captain × board bootstrap): Γ = 0.761 [0.621, 0.894] bits/shot.
 
+*(Round 4: the '+ session var' column below is the round-3 version with the 0.20 plug-in for every cell; the current
+values, with the direct estimate σ_A = 0.068 for A cells, are in `out/mm_tables.md` and the paper's Table tab_mm.)*
+
 | model | cond | set | games won | shots/game | misses/game | q/game | EIG/question (bits) | Γ [board CI] | Γ_shots | Γ_q | residual | ε_conv | Γ − humans (two-way) | + session var |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| haiku-4.5 | A | P | 12/18 | 34.5 | 22.8 | 0.1 | ~0 | **0.41 [0.24, 0.59]** | 0.34 | 0.00 | +0.08 | 0.47 | −0.35 [−0.58, −0.12] | [−0.65, −0.05] |
-| haiku-4.5 | B | P | 1/18 | 39.7 | 29.0 | 0.0 | – | **0.08 [−0.00, 0.16]** | 0.03 | 0.00 | +0.05 | 0.05 | −0.69 [−0.84, −0.53] | [−1.12, −0.26] |
+| haiku-4.5 | A | P | 12/18 | 34.5 | 22.8 | 0.1 | ~0 | **0.41 [0.24, 0.58]** | 0.34 | 0.00 | +0.07 | 0.47 | −0.35 [−0.58, −0.12] | [−0.65, −0.05] |
+| haiku-4.5 | B | P | 1/18 | 39.7 | 29.0 | 0.0 | – | **0.08 [−0.00, 0.16]** | 0.03 | 0.00 | +0.05 | 0.05 | −0.68 [−0.84, −0.53] | [−1.12, −0.26] |
 | haiku-4.5 | A | T | 10/18 | 36.8 | 25.4 | 0.8 | 0.52 | **0.27 [0.12, 0.42]** | 0.28 | 0.01 | −0.02 | 0.27 | −0.49 [−0.71, −0.27] | [−0.79, −0.19] |
 | haiku-5.5 | A | P | 18/18 | 24.6 | 11.9 | 11.3 | 0.40 | **0.97 [0.81, 1.16]** | 0.66 | 0.29 | +0.03 | 0.86 | +0.21 [0.01, 0.44] | [−0.08, 0.51] |
 | haiku-5.5 | B | P | 18/18 | 24.4 | 11.8 | 4.2 | 0.58 | **1.01 [0.90, 1.12]** | 0.83 | 0.19 | −0.01 | 0.90 | +0.25 [0.08, 0.42] | [−0.19, 0.68] |
@@ -87,7 +91,7 @@ Humans (126 BattleshipQA games; two-way captain × board bootstrap): Γ = 0.761 
 | sonnet-5.6 | A | P | 18/18 | 21.2 | 8.6 | 11.5 | 0.56 | **1.18 [1.03, 1.36]** | 0.77 | 0.38 | +0.04 | 0.93 | +0.42 [0.20, 0.66] | [0.13, 0.73] |
 | sonnet-5.6 | B | P | 18/18 | 21.4 | 8.8 | 15.0 | 0.60 | **1.21 [1.06, 1.37]** | 0.74 | 0.49 | −0.02 | 0.98 | +0.45 [0.24, 0.67] | [−0.00, 0.91] |
 | sonnet-5.6 | A | T | 18/18 | 20.2 | 7.6 | 14.9 | 0.95 | **1.30 [1.16, 1.44]** | 0.72 | 0.63 | −0.05 | 0.95 | +0.54 [0.35, 0.74] | [0.26, 0.82] |
-| opus-5.6 | A | P | 18/18 | 22.9 | 10.3 | 14.8 | 0.60 | **1.11 [0.95, 1.27]** | 0.69 | 0.55 | −0.13 | 0.85 | +0.35 [0.12, 0.59] | [0.04, 0.66] |
+| opus-5.6 | A | P | 18/18 | 22.9 | 10.3 | 14.8 | 0.60 | **1.11 [0.95, 1.27]** | 0.68 | 0.55 | −0.13 | 0.85 | +0.35 [0.12, 0.59] | [0.04, 0.66] |
 | opus-5.6 | B | P | 18/18 | 19.4 | 6.8 | 15.0 | 0.58 | **1.34 [1.23, 1.47]** | 0.84 | 0.49 | +0.01 | 0.90 | +0.58 [0.40, 0.78] | [0.14, 1.03] |
 | opus-5.6 | A | T | 18/18 | 16.5 | 3.9 | 14.6 | 0.98 | **1.55 [1.45, 1.67]** | 0.88 | 0.68 | −0.01 | 0.97 | +0.79 [0.63, 0.95] | [0.53, 1.05] |
 | opus-5.5-low | A | P | 18/18 | 23.0 | 10.4 | 12.9 | 0.55 | **1.09 [0.92, 1.28]** | 0.66 | 0.46 | −0.04 | 0.87 | +0.33 [0.11, 0.56] | [0.04, 0.63] |
@@ -95,7 +99,7 @@ Humans (126 BattleshipQA games; two-way captain × board bootstrap): Γ = 0.761 
 | opus-5.5-low | A | T | 18/18 | 18.4 | 5.8 | 14.8 | 0.96 | **1.41 [1.32, 1.52]** | 0.76 | 0.64 | +0.01 | 1.00 | +0.65 [0.48, 0.84] | [0.39, 0.92] |
 | opus-5.5 (new harness) | A | P | 5/5 | 18.4 | 6.4 | 14.4 | 0.56 | **1.39 [1.10, 1.80]** | 0.76 | 0.56 | +0.08 | 1.03 | +0.63 [0.33, 1.03] | [0.14, 1.18] |
 | *opus-5.5 subagent (earlier)* | A | P | 18/18 | 23.3 | 10.7 | 14.9 | 0.58 | *1.08 [0.91, 1.25]* | 0.64 | 0.51 | −0.07 | 0.91 | +0.32 [0.09, 0.54] | [0.03, 0.62] |
-| *opus-5.5 subagent (earlier)* | B | P | 18/18 | 20.7 | 8.1 | 12.6 | 0.62 | *1.27 [1.13, 1.42]* | 0.86 | 0.47 | −0.06 | 0.96 | +0.51 [0.32, 0.70] | [0.06, 0.95] |
+| *opus-5.5 subagent (earlier)* | B | P | 18/18 | 20.7 | 8.1 | 12.6 | 0.62 | *1.27 [1.13, 1.42]* | 0.86 | 0.47 | −0.06 | 0.96 | +0.51 [0.32, 0.70] | [0.05, 0.94] |
 | *opus-5.5 subagent (earlier)* | A | T | 18/18 | 18.2 | 5.6 | 14.9 | 0.98 | *1.44 [1.34, 1.55]* | 0.80 | 0.66 | −0.02 | 0.98 | +0.68 [0.52, 0.84] | [0.42, 0.94] |
 
 Γ = Γ_shots + Γ_q + residual (exact identity); EIG/question = expected information of each question under the exact
@@ -192,3 +196,34 @@ unchanged (verified: 216 attempts, same as before).
 
 Files: `run.py`, `export_audit.py`, `analyze_mm.py`, `models.json`, `sessions.jsonl` (driver records), `sessions/<player>/`
 (prompt + CLI log per session), `driver.log`, `pilot_driver.log`, `system_prompt_example.txt`, `transcripts/`, `out/`.
+
+
+## Round 4 (2026-12-28, afternoon): claude-opus-5-5 at medium effort, full design; re-analysis
+
+**New runs.** Config 7 (`claude-opus-5-5`, `--reasoning medium`, recorded `{"enabled": true, "effort": "medium"}` in all
+8 records), same harness, profile, prompts and driver (`run.py run --configs 7 --jobs 6`; log `r4_driver.log`):
+m7pA1–m7pA4 (P, A; 5/5/4/4 games) and m7tA1–m7tA4 (T, A). All 8 sessions completed at the first attempt (exit code 0;
+15:14–15:49 PST; 47 / 67 wall minutes summed for P / T). Audit (`export_audit.py`): no findings except parallel-shot turns
+(0–10 per session). Transcripts exported and scrubbed (home directory → `<HOME>`, account name → `<user>`; the new
+`sessions/m7*` prompt and log files were scrubbed likewise). Totals now: 54 analysed sessions (60 with pilots), 419 games.
+
+Results (shot-pooled; board CIs): A/P Γ = 1.131 [0.980, 1.301], 18/18 won, 14.5 q/game, realised error rate 20/261 = 7.7 %;
+A/T Γ = 1.561 [1.469, 1.675].
+
+**Re-analysis** (scripts: `session_var.py`, `mm_r4.py`, `power_sim.py`; outputs `out/session_var.json`,
+`out/r4_summary.json` / `out/r4_tables.md`, `out/power_sim.json`):
+* answer luck on P (fixed noise key): realised error rates per configuration and session with exact binomial tests; each
+  wrong answer lowers per-game Γ by 0.19 [0.14, 0.25] and the residual by 0.12 [0.08, 0.17] (board + group FE);
+  luck-adjusted Γ and residual per P cell;
+* session variance for condition A: REML mixed model, 41 sessions: estimate 0.00, 95 % UL 0.068 (0.085 with the earlier
+  harness); used (UL) for A cells in `analyze_mm.py`; the 0.20 plug-in only for B;
+* 57 pairwise configuration contrasts (A/P luck-adjusted, A/T, B/P) with Holm adjustment;
+* effort (medium − low, same harness) and harness (new − old, medium) on P and T with TOST;
+* acquisition/conversion against the reference agents with the same channel (paired bootstrap incl. the reference games);
+* contamination P − T raw and luck-adjusted, Holm over configurations, pooled thinking mean, power from the
+  planted-knowledge simulation (`power_sim.py`: Bayes-greedy + board knowledge with probability β per shot, 18 boards ×
+  20 games × β ∈ {0, 0.05, 0.1, 0.2, 0.3});
+* parallel-shot exclusion per group (M8).
+Run order: `../battleship/analyze_ai.py --multimodel` → `session_var.py` → `analyze_mm.py` → `power_sim.py` → `mm_r4.py`
+→ `paper_mm.py`. All pre-existing groups of `ai_summary.json` and `mm_summary.json` (Γ, ε_conv, residual, human
+contrasts) were reproduced exactly; only the A-cell session-variance columns changed (σ_A replaces the plug-in).

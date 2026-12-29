@@ -1,0 +1,21 @@
+# 2026-12-28T15:14:32
+# cmd: hermes -p sandbox chat --oneshot -Q --query-file <HOME>/repos/mti/exp/p3/multimodel/sessions/m7pA1/m7pA1.prompt.txt -m claude-opus-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning medium --source tool
+# cwd: <HOME>/.hermes/cache/scratch/subjects/m7pA1
+
+I won all five games.
+
+  p01: 26 shots, 14 questions, won
+  p02: 24 shots, 15 questions, won
+  p03: 13 shots, 11 questions, won
+  p04: 15 shots, 15 questions, won
+  p05: 15 shots, 15 questions, won
+
+Total: 93 shots and 70 questions.
+
+The 7.5% wrong answers cost the most shots in p01 and p02:
+- In p01, two wrong answers about where the red ship was sent me hunting in the wrong area for several shots.
+- In p02, a wrong "is green 4 long?" answer led me to treat orange as the 4-long ship.
+
+Two rule breaks on my part: in p01 I sent two shots at the same time (C1 and C4) instead of waiting for each result. Neither shot was wasted. I also made two unnecessary /rules and /games requests at the start, and those ran in parallel too.
+
+session_id: 20261228_151434_51e156
