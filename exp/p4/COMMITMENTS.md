@@ -23,9 +23,19 @@ PUBLISH: mti-fresh-v2 family=logic tag=p4e tasks_sha256=b09a1ed78defb9c693e47e77
 * Reveal after the sweep: `python exp/eng/fresh_set.py reveal --family logic --tag p4e`, then anyone can run `verify`
   with `--beacon-spec 'drand quicknet round 35235007' --beacon-value <value> --tasks-sha256 b09a1ed7...`.
 
-## airfoil_sim
+## airfoil_sim / p4a (simulator-budget evaluation)
 
-No fresh set yet.  Pilot sessions use the public pilot set as01..as24 (seeds 2027 + 900 + i; key in
+```
+PUBLISH: mti-fresh-v2 family=airfoil_sim tag=p4a git=6b78318e4ee73fb5e30f5dfc0583369be0b6543c beacon='drand quicknet round 35236057' committed=2026-12-29T02:26:17.720459+00:00 sha256=b2075619a2d3cdd9b8e1d94e271935487d7ed80b513f2bea48c638342e4e8990
+```
+
+* This line was committed and pushed to git BEFORE the beacon round (02:32:15 UTC) and before generation
+  (protocol followed; the generate wrapper allows HEAD to differ from the committed commit only outside the
+  generator paths, i.e. by this publish commit).  Generation details and tasks_sha256 are appended below.
+
+## airfoil_sim pilot set
+
+Pilot sessions use the public pilot set as01..as24 (seeds 2027 + 900 + i; key in
 exp/eng/airfoil_sim/secrets/tasks.json, git-ignored but regenerable by `make_tasks.py`, hence NOT a fresh test).
 For the evaluation: commit exp/eng/airfoil_sim, then
 `python exp/eng/airfoil_sim/fresh_set.py commit --family airfoil_sim --tag <tag> --beacon 'drand quicknet round R'`,
