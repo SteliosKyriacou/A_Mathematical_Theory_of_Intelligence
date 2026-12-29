@@ -1,0 +1,62 @@
+{
+ "A0": {
+  "first_half": [
+   6,
+   12
+  ],
+  "second_half": [
+   4,
+   12
+  ],
+  "first_task": [
+   1,
+   2
+  ],
+  "first_half_cert_bits": 2.81
+ },
+ "B0": {
+  "first_half": [
+   8,
+   12
+  ],
+  "second_half": [
+   8,
+   12
+  ],
+  "first_task": [
+   1,
+   2
+  ],
+  "first_half_cert_bits": 3.48
+ },
+ "A0low": {
+  "first_half": [
+   4,
+   12
+  ],
+  "second_half": [
+   3,
+   12
+  ],
+  "first_task": [
+   1,
+   2
+  ],
+  "first_half_cert_bits": 1.81
+ },
+ "A0high": {
+  "first_half": [
+   1,
+   12
+  ],
+  "second_half": [
+   3,
+   12
+  ],
+  "first_task": [
+   1,
+   2
+  ],
+  "first_half_cert_bits": -3.04
+ }
+}

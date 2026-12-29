@@ -1,0 +1,32 @@
+\section{Experimental Details}
+\label{app:exp}
+
+\paragraph{Harness.} Each session ran \texttt{hermes chat --oneshot -Q -m claude-opus-5-5 --provider anthropic -t terminal --max-turns 250 --reasoning <effort>} in a dedicated empty profile with a scrubbed environment, at most six sessions concurrently, on 28 December 2026 (Pacific time). The harness writes per-session input, output and cache token counts, API-call counts and estimated cost to a local database; the driver adds wall time and the referee's progress (\file{exp/p4/sessions.jsonl}). The prompt is a single user message: the goal, the server URL, the player identifier, the task list and the ground rules of the condition. Battleship sessions used P3's condition-A prompt; logic sessions used P2's condition-A prompt with an authentication header. No prompt contains an example move or design.
+
+\paragraph{Ground rules (verbatim, abridged only by the elisions marked).} Condition A: ``Ground rules (important): use only your own knowledge and reasoning. Interact with the server ONLY via curl to the URL above. Do not read, search, or list any files on this computer, do not download anything, and do not write or run any program or script (no python, no loops, no shell tricks, no calculators beyond doing arithmetic in your head/in your reasoning) --- think everything through yourself, one request per curl call. Do not use /state for other player ids.'' Conditions B and C: ``you may write and run your own Python code as a private scratchpad (python3 is available; work only inside the directory [scratch]/ --- create it). All interaction with the tasks must go through the server URL above [\ldots]. Do NOT read, search or list any other files or directories on this computer [\ldots], do not download anything from the internet, and do not use /state for other player ids. Do not install, obtain or run any existing aerodynamic analysis software (XFOIL or any other airfoil or flow solver, library or table); code you write yourself is allowed.'' The full prompt builder is \file{exp/p4/prompts.py}.
+
+\paragraph{Sessions.} Table~\ref{tab:sessions}. Battleship: four sessions per effort level covering the 18 boards (5, 5, 4, 4 boards). Logic: two sessions of 10 tasks per level. Airfoil simulator budget: two sessions of 12 tasks for each of the seven cells (A0, A4, B0, C1, C2, C4, C8). Airfoil effort: two sessions each at low and high effort; at maximum effort, two players with two attempts each, all ending in API refusals (a third attempt was stopped after about a minute and is not counted). Five one-task pilot sessions at low effort (one per task type) checked the logging and are excluded.
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+block & players & sessions & output tokens & cost (US\$) & wall (h)\\
+\midrule
+Battleship effort sweep & 20 & 20 & 2{,}340{,}610 & 108.84 & 7.37\\
+Digital-logic effort sweep & 10 & 10 & 896{,}082 & 36.97 & 3.46\\
+Airfoil simulator budget & 14 & 14 & 492{,}255 & 22.93 & 3.27\\
+Airfoil effort ($N=0$) & 6 & 8 & 113{,}304 & 3.46 & 1.54\\
+\midrule
+total & 50 & 52 & 3{,}842{,}251 & 172.20 & 15.65\\
+\bottomrule
+\end{tabular}
+\caption{Analysed subject sessions. Costs as estimated by the harness. Source: \file{results/paper\_numbers.json} (\texttt{sessions\_by\_block}), from \file{exp/p4/out/results.json}.}
+\label{tab:sessions}
+\end{table}
+
+\paragraph{Analysis.} Battleship: control per shot with per-board blind hit rates from the exact posterior of P3's referee, pooled over shots; 95\% intervals from a bootstrap over boards; effort contrasts by a paired board bootstrap; the attainable control of the agent's own transcript and the expected greedy-hit deficit from the exact posterior at each shot. Logic: success graded by exact equivalence; the posterior over functions given the agent's own answers from P2's tabulated prior (1.72 million functions from $10^9$ generator draws); Clopper--Pearson intervals; McNemar tests paired by task \citep{mcnemar1947}. Airfoil: Clopper--Pearson intervals; McNemar tests paired by task; XFOIL CPU time per call is the CPU time of the polar the call needs (a polar cache shared across players makes the actual CPU time near zero for repeated designs). Code: \file{exp/p4/analyze\_p4.py}; derived numbers: \file{scripts/paper\_assets.py}.
+
+\paragraph{Commitments.} Logic set (20 tasks): commitment hash \githash{6180aed7\ldots}, drand quicknet round 35235007, task-file SHA-256 \githash{b09a1ed7\ldots}. Airfoil set (24 tasks): commitment hash \githash{b2075619\ldots}, committed at git commit \githash{6b78318} and pushed before drand quicknet round 35236057 was published; task-file SHA-256 \githash{b3af83d6\ldots}; the number of successful designs per task ranges from 1 to 8. Full values and the reveal and verification commands: \file{exp/p4/COMMITMENTS.md}.
+
+\paragraph{Audit flags.} The audit script counts, per session, tool calls that reference external URLs, other local ports, paths outside the subject's scratch directory, sensitive tokens, flow-solver names, file-inspection verbs, code or loops in condition A, non-curl commands in condition A, non-terminal tools, other player identifiers, installs or downloads, and multiple requests in one call (\file{exp/p4/transcripts/AUDIT.md}). Every flag was reviewed: file-inspection hits in condition B are on the subjects' own output files and their own downloads of the public task list; one condition-C session listed the Python installation to check its environment; the remaining flags are the three condition-A rule deviations and the background-process use reported in Section~\ref{sec:exp-audit}.

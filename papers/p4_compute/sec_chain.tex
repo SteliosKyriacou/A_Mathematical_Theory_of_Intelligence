@@ -1,0 +1,43 @@
+\section{The Resource Chain Rule and Exchange Rates}
+\label{sec:chain}
+
+Let $s^*(m,k)$ be the best success of strategies with at most $m$ experiments and $k$ calls on every path, in any interleaving, $s^*_{\mathrm{exp}}(m)=s^*(m,0)$, $s^*_{\mathrm{sim}}(k)=s^*(0,k)$, and $\Gs(m,k)$, $\Gs_{\mathrm{exp}}(m)$, $\Gs_{\mathrm{sim}}(k)$ the corresponding attainable controls. Let $\bar\Lambda_{\mathrm{exp}}(m)=\max_\tau\Bexp(\tau)$ over trees with at most $m$ experiments per path and $\Rexp(m)=\log_2\bar\Lambda_{\mathrm{exp}}(m)$; with a menu of experiments of revelation factor at most $b$, $\Rexp(m)\le m\log_2b$.
+
+\begin{theorem}[Resource chain rule]\label{thm:chain}
+(i) $s^*(m,k)\le\bar\Lambda_{\mathrm{exp}}(m)\,s^*_{\mathrm{sim}}(k)$. (ii) For deterministic calls, $s^*(m,k)\le N_\cF(k)\,s^*_{\mathrm{exp}}(m)$. Equivalently,
+\[
+\Gs(m,k)\le\min\bigl\{\Gs_{\mathrm{sim}}(k)+\Rexp(m),\ \Gs_{\mathrm{exp}}(m)+\Rsim(k)\bigr\}.
+\]
+\end{theorem}
+
+The proof (Appendix~\ref{app:proofs}) is an induction over the strategy tree on unnormalised Bayes values under sub-priors; it uses only that the single-resource values are monotone and positively homogeneous in the sub-prior. The Lean development proves the two-block case (a first block, then a second block that may adapt to the first outcome) for every policy class closed under hard-wiring. Theorem~\ref{thm:chain} is goal-specific, which Theorem~\ref{thm:simpriced} is not: it bounds what one resource adds to the \emph{attainable} control of the other for the goal at hand. The non-adaptive two-channel case is a composition bound for multiplicative $g$-leakage of the kind studied in quantitative information flow \citep{alvim2020qif}; we have not located the interleaved two-resource statement and treat the non-adaptive case as folklore.
+
+\begin{corollary}[Irreducible experiments]\label{cor:irreducible}
+Let $\Gs_{\mathrm{sim}}(\infty)=\sup_k\Gs_{\mathrm{sim}}(k)$. Then $\Gs(m,k)\le\Gs_{\mathrm{sim}}(\infty)+\Rexp(m)$ for every $k$. If the discrepancy between simulator and reality leaves $\Gs_{\mathrm{sim}}(\infty)$ below a target $\gamma$, every strategy whose attainable control reaches $\gamma$ uses at least $(\gamma-\Gs_{\mathrm{sim}}(\infty))/r_{\mathrm{exp}}$ real experiments on some path, where $r_{\mathrm{exp}}=\log_2\max_vb_v$, however many calls it makes.
+\end{corollary}
+
+\begin{corollary}[Exchange rates]\label{cor:exchange}
+Let $e(m)=\min\{k:\Gs_{\mathrm{sim}}(k)\ge\Gs_{\mathrm{exp}}(m)\}$ be the number of calls that buy the control of $m$ experiments ($\infty$ if none does). Then $\Rsim(e(m))\ge\Gs_{\mathrm{exp}}(m)$, hence $e(m)\ge\Gs_{\mathrm{exp}}(m)/\log_2m_{\mathrm{lev}}$ for calls with $m_{\mathrm{lev}}$ answer levels, and $e(m)=\infty$ whenever $\Gs_{\mathrm{exp}}(m)>\Gs_{\mathrm{sim}}(\infty)$. With prices $c_{\mathrm{exp}}$ and $c_{\mathrm{sim}}$, any $(m,k)$ with $\Gs(m,k)\ge\gamma$ costs at least $\min_k\bigl\{c_{\mathrm{sim}}k+c_{\mathrm{exp}}\lceil\max(\gamma-\Rsim(k),\gamma-\Gs_{\mathrm{sim}}(\infty),0)/r_{\mathrm{exp}}\rceil\bigr\}$.
+\end{corollary}
+
+Both corollaries follow from Theorem~\ref{thm:chain}(i) and Theorem~\ref{thm:simpriced}. Average and marginal control per call, $\Gs_{\mathrm{sim}}(k)/k$ and $\Gs_{\mathrm{sim}}(k+1)-\Gs_{\mathrm{sim}}(k)$, obey $\Gs_{\mathrm{sim}}(k)/k\le\Rsim(k)/k\le(d/k)\log_2(ek(m-1)/d)\to0$ on every class of finite Littlestone dimension (diminishing returns), with $\log_2(k+1)/k$ exactly for needle classes. Multi-fidelity methods allocate cheap and expensive evaluations by cost-weighted information heuristics \citep{kennedy2000predicting,kandasamy2016gaussian,peherstorfer2018survey}; Corollary~\ref{cor:exchange} is a worst-case lower bound on any such allocation, not an algorithm.
+
+\paragraph{A multi-fidelity example.} Four designs; reality $f$ has a unique maximiser, and the simulator is $g=f+b$, where $b$ shifts at most one design by $\pm2$, so the simulator can miss or invent an optimum (324 worlds, uniform prior, goal ``pick a true maximiser'', $s_0=0.318$, ceiling $\log_2(1/s_0)=1.65$ bits). A real experiment reads $f$ at one design, a call reads $g$. Table~\ref{tab:mf} gives the exact $\Gs(m,k)$. The simulator saturates at $\Gs_{\mathrm{sim}}(\infty)=\Gs_{\mathrm{sim}}(4)=1.171$ bits. One experiment ($0.731$ bits) is matched by two calls, two experiments ($1.165$) by four, and three experiments ($1.488$) by no number of calls, as Corollary~\ref{cor:exchange} requires. The revealable terms are loose for this single goal ($\Rexp(1)=2.81$, $\Rsim(2)=3.00$ bits), as P1 predicts for goals that use a small part of what the experience can reveal. On 150 random instances (12 worlds, 3 designs, $m,k\le2$) all 1{,}350 checks of Theorem~\ref{thm:simpriced} and both forms of Theorem~\ref{thm:chain} passed, as did 360 checks with stochastic experiments (\file{scripts/sim\_priced.py}).
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}l|rrrrr|r@{}}
+\toprule
+$m$ \textbackslash{} $k$ & 0 & 1 & 2 & 3 & 4 & $\Rexp(m)$\\
+\midrule
+0 & 0.000 & 0.473 & 0.829 & 1.114 & 1.171 & 0\\
+1 & 0.731 & 1.007 & 1.262 & 1.358 & 1.358 & 2.81\\
+2 & 1.165 & 1.385 & 1.498 & 1.523 & 1.523 & 4.95\\
+3 & 1.488 & 1.580 & 1.604 & 1.617 & 1.617 & 6.78\\
+\midrule
+$\Rsim(k)$ & 0 & 1.58 & 3.00 & 4.32 & 5.17 & \\
+\bottomrule
+\end{tabular}
+\caption{Attainable control $\Gs(m,k)$ (bits) with $m$ real experiments and $k$ simulator calls in the multi-fidelity example; exact dynamic programming over all 324 worlds. Source: \file{results/sim\_priced.json}.}
+\label{tab:mf}
+\end{table}

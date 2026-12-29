@@ -1,0 +1,33 @@
+\section{Diagnosing the Binding Resource}
+\label{sec:diagnostic}
+
+For a task with an experiment or call budget $k$ and an agent family indexed by effort $T$ (thinking tokens, posterior samples, CPU time), let $\Gamma(k,T)$ be the agent's control, $\Gs_k$ the information ceiling (the attainable control of the best $k$-experiment strategy, computed from the exact posterior), and $\Gs(S,P_\tau)$ the attainable control of the agent's own experience (P1's per-game estimator: the Bayes value given the transcript the agent actually collected).
+
+\begin{definition}[Binding resource]\label{def:binding}
+At $(k,T)$ the agent is \emph{information-limited} if $\Gamma(k,T)\ge\Gs_k-\epsilon$; \emph{computation-limited} if $\Gamma(k,T)<\Gs_k-\epsilon$ and $\Gamma(k,T')>\Gamma(k,T)+\epsilon$ for some $T'>T$; and \emph{plateaued} if it is below the ceiling and flat in $T$, i.e.\ limited by something that more effort of this kind does not buy (representation, habits of query choice or of conversion).
+\end{definition}
+
+\begin{proposition}[What each observable certifies]\label{prop:diag}
+(a) $\Gamma(k,T)\le\Gs_{T,k}\le\Gs_k$. An observed $\Gamma(k,T)<\Gs_k$ certifies that \emph{this agent} is not at the information limit; it certifies $\Gs_{T,k}<\Gs_k$ for the \emph{task} only if no agent with budget $T$ does better: lower bounds on $\Gs_{T,k}$ come from better agents, upper bounds only from theorems such as those of Section~\ref{sec:instances}.
+(b) Per game $i$, let $D_i=\max_a\E[S\mid\text{transcript}_i]-S_i$. Under a fixed strategy with recorded coins, $\E D=s^*(S,P_\tau)-s\ge0$, with equality if and only if the agent's actions are Bayes given its own information almost surely; a significant $\E D>0$ certifies \emph{conversion} loss, a computation-type loss that no additional experiment removes.
+(c) If $\Gamma(k,T)$ follows $\Gs_k$ as $k$ varies at fixed $T$ and the conversion loss is near zero, the binding resource is information, or the choice of experiments (acquisition).
+\end{proposition}
+
+\paragraph{Test design.} At an operating point $(k,T_0)$ and a higher effort $T_{\max}$, with $n$ games per cell and one-sided level $0.05$: (T1) \emph{ceiling}, $H_0:s(k,T_0)\ge s^*_k$, by an exact binomial test (a two-sample test if $s^*_k$ is a Monte Carlo estimate); (T2) \emph{effort trend}, $H_0:s(k,T_{\max})\le s(k,T_0)$, by a two-proportion or paired test; (T3) \emph{conversion}, $H_0:\E D=0$, by a paired $t$-test. Not rejecting T1 labels the cell information-limited; rejecting T1 and T2 labels it computation-limited; rejecting T1 but not T2 labels it a plateau, reported with T3's conversion loss in bits. In a simulation with a needle-search task ($N=20$ cells, $k=6$ probes, $s^*_k=0.35$) and synthetic agents of each type (100 replications), correct classification at $n=50$, 100, 200, 400 and 800 games per cell was 0.97, 0.94, 0.94, 0.96, 0.97 for information-limited agents (about $1-\alpha$ by design), 0.26, 0.60, 0.86, 0.99, 1.00 for computation-limited agents and 0.37, 0.62, 0.90, 0.95, 0.95 for plateaued agents (\file{scripts/diagnostic\_power.py}). About 400 games per cell are needed for reliable labels; the experiments of Section~\ref{sec:experiments} have 18--24 per cell and are pilot-scale.
+
+\paragraph{Posterior samples as the computation budget.} On a $5\times5$ Battleship board with ships of lengths 2 and 3 (956 boards, $s_0=0.280$, goal ``the fifth shot hits''), an agent shoots at the most likely tile estimated from $s$ posterior samples. Table~\ref{tab:bscompute} shows control rising from 0.02 to 0.70 bits as $s$ goes from 1 to exact, and the conversion loss falling from 0.82 to 0.01 bits: computation-limited up to about 16 samples, information-limited from about 64. The attainable control of the agent's own experience \emph{falls} as computation grows (0.84 to 0.71 bits): the noisier agent explores more and collects information more relevant to the fifth shot, but converts it badly. Acquisition and conversion, the two terms of P1's decomposition, can move in opposite directions as computation grows.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+posterior samples & 1 & 2 & 4 & 8 & 16 & 64 & exact\\
+\midrule
+$\Gamma$ (bits) & 0.02 & 0.27 & 0.46 & 0.49 & 0.61 & 0.66 & 0.70\\
+$\Gs(S,P_\tau)$ of own experience (bits) & 0.84 & 0.81 & 0.78 & 0.74 & 0.70 & 0.69 & 0.71\\
+conversion loss (bits) & 0.82 & 0.54 & 0.32 & 0.25 & 0.10 & 0.03 & 0.01\\
+\bottomrule
+\end{tabular}
+\caption{Battleship ($5\times5$, ships of lengths 2 and 3) with posterior samples as the computation budget; 5{,}000 games per column. Source: \file{results/battleship\_compute.json}.}
+\label{tab:bscompute}
+\end{table}

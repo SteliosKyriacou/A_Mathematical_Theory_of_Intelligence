@@ -1,0 +1,88 @@
+\section{Experiments with a Language-Model Agent}
+\label{sec:experiments}
+
+\subsection{Subjects, harness and the predictions we made}
+\label{sec:exp-setup}
+
+All subjects were fresh instances of \texttt{claude-opus-5-5}, run headless from the Hermes agent harness with a clean, empty profile, a scrubbed environment, a terminal tool, at most 250 turns and one of five thinking-effort levels (\emph{low}, \emph{medium}, \emph{high}, \emph{xhigh}, \emph{max}; the harness maps them to Anthropic's adaptive-thinking effort). They were told only that a design or game server was running locally, and were blind to the study. The effort measure is \emph{output tokens}: the API bills thinking inside output tokens and returns only a summarised thinking text, so thinking cannot be separated from visible text and tool arguments. We ran 52 analysed sessions (50 player identities; 15.6 session-hours, 3.84 million output tokens, US\$172 recorded by the harness) and five one-task pilots that are excluded. Appendix~\ref{app:exp} gives the prompts, the session table and the audit.
+
+Three families instantiate the three resources.
+\emph{Battleship} (set T of P3: the 18 BattleshipQA boards of \citealp{grand2026battleship} under grid symmetries, with exact answers to up to 15 formal yes/no questions and up to 40 shots per game; P3's referee and exact posterior). Shots and questions are experiments; using their answers is computation. Goal: hit with the current shot, $\Gamma$ in bits per shot against the per-board blind hit rate.
+\emph{Digital logic} (P2's family 1, on a fresh set of 20 tasks): a hidden Boolean function of six inputs from a random circuit of 5--7 gates whose generator is stated in the rules; 16 one-bit truth-table queries; success if the submitted netlist of at most 8 gates is equivalent to the hidden function ($s_0=0.0014$, $\log_2(1/s_0)=9.48$ bits).
+\emph{Airfoil with a simulator budget} (Section~\ref{sec:exp-airfoil}): everything about the world is stated; what the agent lacks is computation, which it may buy as XFOIL calls.
+
+\emph{Predictions.} Before the sweep we designated Battleship set T as the \emph{information-limited candidate}, where more thinking should not raise control, and digital logic as the \emph{computation-limited candidate}, where it should raise success; the designation is in the header of the sweep driver, committed before the first session (\file{exp/p4/run\_effort.py}, commit \githash{2cb0696}). The predictions were qualitative and were not registered with a third party.
+
+\subsection{Effort sweep}
+\label{sec:exp-effort}
+
+\input{tab_effort}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_effort.pdf}
+\caption{Control or success against output tokens per game or task, five effort levels (reasoning only). Left: Battleship control per shot (95\% board-bootstrap CIs), the attainable control of the agent's own transcript, and the best Bayes reference with questions. Middle: digital-logic success (Clopper--Pearson), the posterior-MAP rate of the agent's own queries, and greedy Bayes queries. Right: airfoil success without simulator calls; at maximum effort all four attempts ended in an API refusal. Source: \file{results/paper\_numbers.json}.}
+\label{fig:effort}
+\end{figure}
+
+\paragraph{Battleship: a gain from low to medium, then flat.} All 90 games were won (Table~\ref{tab:effort}, Figure~\ref{fig:effort}). Control rose from 1.37 bits per shot at low effort to 1.60 at medium (paired board bootstrap $+0.23$, 95\% CI $[0.07,0.44]$) and then stayed flat: maximum effort reached 1.62, $+0.02$ over medium for 7.3 times the output tokens and 5.7 times the cost per game. The low-to-medium gain is \emph{acquisition}, not conversion. The attainable control of the agent's own transcript rose from 1.35 to 1.59 bits (better questions and fewer wasted shots: 19.3 to 15.8 shots per game), while the conversion loss, the expected deficit of the chosen shot against the posterior's best, was at most 0.025 bits per shot at every level and 0.002 at maximum (T3 never rejected, $p\ge0.19$). From medium effort on, the agent's control is above that of the best Bayes reference agent with the same channel (1.43 bits per shot; bootstrap probability of being above it $\ge0.98$), so the exact ceiling $\Gs_k$ is not known and the ceiling test cannot reject: by Definition~\ref{def:binding} the agent is information-limited, relative to the best agent we know, from medium effort on. At low effort it was computation-limited: more thinking raised control, and it did so by buying better choices of questions and shots, which is itself computation, rather than better use of the answers. The prediction for Battleship therefore held from medium effort on, but not between low and medium effort.
+
+\paragraph{Digital logic: the computation-limited prediction failed.} Success was 15/20 at low effort, 17/20 at medium, high and xhigh, and 15/20 at maximum; maximum against low gave two discordant tasks each way (McNemar $p=0.69$). Seven times the output tokens of medium effort (9.4 times those of low) bought nothing. Success was below the information ceiling: pooled over levels 81/100 against 0.948 for greedy Bayes queries with the same budget (exact binomial $p<10^{-6}$; per level $p=0.003$ at low and maximum, $0.08$ at medium to xhigh). So the agent is not information-limited, and it is not computation-limited in the sense of Definition~\ref{def:binding} either, because more thinking did not help: it is on a \emph{plateau}. The loss is in \emph{query choice}. Given its own 16 answers, the exact posterior's most likely function has mean probability 0.67--0.85 across levels, against 0.948 for greedy queries; and the agent's success was at or above this posterior-MAP rate of its own queries at every level except maximum ($+0.17$ bits conversion loss at maximum, $p=0.07$). In words: the agent used the answers it got about as well as an exact Bayesian would, but asked for less informative rows, and more thinking did not change how it chose them. We had predicted the opposite.
+
+\paragraph{Airfoil without calls: no gain from thinking.} With no simulator calls and no code (condition A, $N=0$), success was 7/24 at low effort, 10/24 at medium and 4/24 at high (high against low: McNemar one-sided $p=0.94$). At maximum effort we have no data: all four attempts (two players, two attempts each) ended with an API refusal (\texttt{stop\_reason=refusal}) after about 18 minutes of thinking on the first design, and a third attempt was stopped after about a minute. We do not know why the requests were refused; the harness recorded about US\$0.05 per attempt, so any billing of the refused thinking is not in our cost total.
+
+\subsection{Airfoil design with a simulator budget}
+\label{sec:exp-airfoil}
+
+\paragraph{Task family.} A task states a flow condition, chord Reynolds number $Re\in\{4\times10^5,10^6,2.5\times10^6\}$ and XFOIL transition parameter $N_{\mathrm{crit}}\in\{4,7,10\}$ (Mach 0), and a specification: a lift window ($|C_l-c_l^{\mathrm{target}}|\le0.025$, target uniform on $[0.25,1.25]$), a moment cap, a minimum thickness, and a drag cap $C_d\le1.03\,C_d^*$, where $C_d^*$ is the least drag among designs that meet the other constraints. A design is a NACA four-digit section (80 shapes) at an angle of attack in $[-5^\circ,13^\circ]$ in steps of $0.25^\circ$ (5{,}840 designs); a task has a median of 3 successful designs among about 4{,}100 admissible ones. Success is graded by XFOIL~6.99 \citep{drela1989xfoil} at the stated flow, with P2's fixed solution protocol (a live run reproduces P2's frozen table exactly). Nothing about the world is hidden: the task is known physics, and the agent lacks only the solver's response. A \emph{simulator call} (\texttt{POST /simulate}) returns the fine-model $C_l$, $C_d$, $C_m$ of one design, up to a per-task budget $N$; the referee runs XFOIL live and logs the CPU seconds of every polar. The agent then submits one design and learns only whether it succeeded and which criteria failed.
+
+\paragraph{Baseline and references.} The blind baseline is the \emph{textbook design}: thin-airfoil lift and moment with flat-plate drag, no calls; it succeeds on $s_0=0.035$ of 400 prior tasks (1 of the 24 evaluation tasks), so $\Gamma=\log_2(s/0.035)$ and the ceiling is $\log_2(1/0.035)=4.84$ bits. This $s_0$ is the success of a reference design rule, not a proven Bayes-optimal blind design (the prior over XFOIL's response is not defined independently of the solver), so control here is measured against the textbook model. Reference agents with the same budgets are random search, textbook-ranked enumeration, and Gaussian-process Bayesian optimisation \citep{shahriari2016bo} with a constant or a textbook prior mean (hyperparameters fitted on the other flows). The exact optimum needs on average 4{,}108 calls (about 129 CPU-seconds of XFOIL) per task.
+
+\paragraph{Fresh committed task set.} The 24 evaluation tasks were generated after the experiment design was fixed, by the commit--reveal protocol of P2: a commitment naming a future round of the public drand randomness beacon (quicknet, round 35236057; \citealp{drand2023quicknet}) and the SHA-256 of a private seed was committed and pushed to the public repository \emph{before} that round was published and before generation, and the task seed is the SHA-256 of the seed and the beacon value, so the evaluator could not choose the set. The set was served by a second referee process on a separate port, with live XFOIL. The digital-logic set of the effort sweep used the same protocol (round 35235007), with one deviation: its commitment line was published only after generation; because the beacon round did not exist when the seed was fixed, this does not allow seed choice, but the record of the commitment's timing rests on our logs. Neither set has been revealed yet; the reveal and verification commands are in \file{exp/p4/COMMITMENTS.md}.
+
+\paragraph{Conditions.} At medium effort, two sessions of 12 tasks per cell: (A) reasoning only, interaction by \texttt{curl}, with $N=0$ or $N=4$; (B) a private Python scratchpad with $N=0$ and an explicit ban on obtaining or running any existing flow solver (code written by the subject is allowed); (C) as B with $N\in\{1,2,4,8\}$. Numpy and scipy were not available to the subjects.
+
+\input{tab_airfoil}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\linewidth]{figs/fig_airfoil.pdf}
+\caption{Airfoil success against the simulator budget $N$ on the 24 fresh tasks (95\% Clopper--Pearson intervals; $N=0$ plotted at the left edge, conditions A and B offset for legibility), with the reference agents on the same tasks. Source: \file{results/paper\_numbers.json}, \file{exp/p4/out/airfoil\_p4a\_refs.json}.}
+\label{fig:airfoil}
+\end{figure}
+
+\paragraph{Results.} Table~\ref{tab:airfoil} and Figure~\ref{fig:airfoil}. Without calls the agent already succeeded on 10/24 tasks by reasoning (3.57 bits) and on 16/24 with its own code (4.25 bits): the condition-B subjects wrote panel-method and integral boundary-layer codes (about five minutes and four times the output tokens of condition A per task), which is computation by the subject, and it bought $+0.68$ bits over condition A (8 tasks gained, 2 lost; McNemar $p=0.11$). With calls, success reached 21/24 at $N=1$, 23/24 at $N=4$ and 24/24 at $N=8$. The agent dominates every reference curve at small budgets: at $N=1$, 0.875 against 0.25 for Bayesian optimisation with the textbook mean; it never needed more than 2.67 calls on average (budget 8). Most failures without calls were on the drag cap (13 of 14 failures in condition A), the criterion that built-in knowledge cannot pin down to 3\% without computation. Simulator calls helped significantly over own code from $N=4$ (B0 against C4: 8 tasks gained, 1 lost, $p=0.04$; against C8: 8 to 0, $p=0.008$) and over reasoning alone at $N=4$ (A0 against A4: 13 to 0, $p=0.0002$).
+
+\paragraph{What a call is worth.} Relative to the same condition without calls, a call was worth $0.60$ bits in condition A ($N=4$; 0.27 bits per CPU-second of XFOIL) and $0.39$, $0.28$, $0.31$ and $0.22$ bits in condition C at $N=1,2,4,8$ (0.09--0.16 bits per CPU-second). These are small per call because the agent starts at 3.6--4.3 bits without any call and the ceiling is 4.84 bits: most of the control comes from what the model brings. Bayesian optimisation, which starts near $s=0$, earns 0.57--2.58 bits per call at the same budgets. Theorem~\ref{thm:simpriced} does not bind here: a call returns three real numbers reported to four or five decimals, whose range has far more than $2^5$ levels, so even $\Rsim(1)$ can exceed the 4.84-bit ceiling; the airfoil tier measures efficiency in the theory's units, not a test of the bound.
+
+\subsection{A certificate of built-in knowledge}
+\label{sec:exp-cert}
+
+With no calls the agent has no experience about XFOIL's response ($\Lambda=1$), so P1's certificate lemma applies: if items are drawn from the reference prior and $p_{\mathrm{lo}}$ is a one-sided $(1-\delta)$ lower confidence bound on success, then with confidence $1-\delta$ the agent has a channel outside the modelled one with revealable information at least $\log_2(p_{\mathrm{lo}}/s_0)$ bits. With $p_{\mathrm{lo}}$ the 95\% Clopper--Pearson bound \citep{clopper1934}, condition A at medium effort (10/24, $p_{\mathrm{lo}}=0.246$) certifies at least \textbf{2.82 bits} of the 4.84 available, beyond the textbook model (exact binomial $p=3\times10^{-9}$ against $s_0$); condition B (16/24, $p_{\mathrm{lo}}=0.479$) certifies 3.77 bits, which include the subject's own computation. Against the best single fixed design ($s_0=0.008$) the certificates would be 4.94 and 5.90 bits; we report the textbook figures because the textbook design is the natural blind engineer. At low and high effort, condition A certifies 2.06 and 0.75 bits.
+
+Two assumptions need comment. First, the lemma assumes that the agent carries no state across items, but the referee's pass/fail feedback after each submission allows learning within a session. The data show no sign of it: in condition A the first six tasks of each session succeeded 6/12 times and the last six 4/12 times (condition B: 8/12 and 8/12), and the first halves alone certify 2.81 bits in condition A. Second, the tasks were drawn from the reference prior by the committed protocol, so the confidence statement is not heuristic; but the certificate is relative to the textbook baseline, not to a Bayes-optimal blind design, so it measures knowledge of XFOIL's behaviour beyond the textbook model. Where that knowledge comes from (aerodynamics in training data, experience with XFOIL outputs, or general reasoning) the certificate cannot say.
+
+\subsection{Diagnostic verdicts}
+\label{sec:exp-verdicts}
+
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+\toprule
+family & T1 ceiling & T2 effort & T3 conversion & verdict\\
+\midrule
+Battleship & low: at the best reference; medium--max: above it (exact ceiling unknown) & $+0.25$ low$\to$max ($p=10^{-4}$), all of it low$\to$medium & loss $\le0.025$ bits per shot & low: computation-limited (more effort bought better experiment choices); medium--max: information-limited relative to the best known agent (prediction held from medium on)\\
+Digital logic & below (pooled $p<10^{-6}$) & none ($p=0.69$) & none, except $+0.17$ bits at max ($p=0.07$) & plateau; loss in query choice (\emph{prediction failed})\\
+Airfoil & no hidden information; ceiling 4.84 bits & thinking: none; own code $+0.68$; calls significant from $N=4$ & not applicable & limited by external computation (code, calls), flat in thinking tokens\\
+\bottomrule
+\end{tabular}
+\caption{Diagnostic of Section~\ref{sec:diagnostic} applied to the three families. With 18--24 tasks per cell the tests have low power (Section~\ref{sec:diagnostic}); the verdicts are descriptive.}
+\label{tab:verdicts}
+\end{table}
+
+Table~\ref{tab:verdicts} summarises. In none of the three families did internal thinking above medium effort raise control; external computation (the subject's own code, solver calls) did, in the one family where everything is computation. In the family we expected to be computation-limited, the shortfall was in the choice of experiments, a form of acquisition loss.
+
+\subsection{Audit}
+\label{sec:exp-audit}
+
+A script flagged every tool call that matched a pattern of concern (paths outside the subject's scratch directory, other ports, internet access, solver names, installs, file inspection, loops or code in condition A), and we reviewed every flag by hand (\file{exp/p4/transcripts/AUDIT.md}). No session read files outside its own scratch directory, touched the repository, referee code, secrets or other ports, used the internet, or installed or ran XFOIL or any other solver or library; the only mention of XFOIL in a command is a comment in a subject-written boundary-layer code. Condition-A rules (data collection only, no code) were bent three times: one logic session wrapped \texttt{curl} in a shell function, another issued one \texttt{for} loop of seven queries, and one airfoil session wrapped its submit call in a shell function. One condition-B session used the harness's background-process tool to wait for its own computation. Transcripts are deposited with the home directory, account name and access tokens replaced by placeholders.

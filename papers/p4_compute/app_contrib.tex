@@ -1,0 +1,20 @@
+\section{Contributions}
+\label{app:contrib}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}@{}}
+\toprule
+contributor & CRediT roles & contribution\\
+\midrule
+\ifsubmission Human author(s)\else Stylianos Kyriacou (\url{https://stylianoskyriacou.ai/})\fi & Conceptualization (lead), Supervision, Project administration, Writing -- review \& editing & Posed the question of pricing computation in the units of the information theory, including the decision to treat it as a separate paper; directed and supervised the work; made the editorial decisions; final responsibility.\\
+Claude, orchestrating agent & Conceptualization, Methodology, Writing -- review \& editing & Framing of the three priced resources (\ifsubmission with the human author(s)\else with the human author\fi), the experiment plan and the predictions, direction and integration of the agents' work.\\
+Claude, theory and formal-proof agent & Formal analysis, Methodology, Software, Validation & The theory notes (simulator-priced control, resource chain rule, computation models, memory and conditional instances, diagnostic), the proofs, the Lean formalization (\file{Compute.lean}) and the numerical checks (\file{scripts/}).\\
+Claude, simulator-benchmark and experiments agent & Investigation, Software, Data curation, Formal analysis, Visualization & The airfoil simulator-budget referee with live XFOIL, its reference agents and fresh-set protocol, the effort-sweep driver, the subject sessions, their transcript export and audit, and the experimental analysis.\\
+Claude, manuscript agent & Writing -- original draft, Formal analysis, Validation, Visualization & Drafting of this paper, the paper tables and figures and the derived-numbers script, bibliography verification, the provenance of every number (\file{NUMBERS.md}), and the internal review pass.\\
+\bottomrule
+\end{tabular}
+\caption{Contributions (CRediT terms). The Claude instances of the 52 analysed subject sessions and five pilots were experimental subjects, blind to the study; they are not credited here.\ifsubmission\else{} Independent Claude instances that read drafts are acknowledged separately.\fi}
+\label{tab:contrib}
+\end{table}
