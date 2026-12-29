@@ -1,0 +1,914 @@
+{
+ "K": 16,
+ "G": 8,
+ "tasks": {
+  "lg01": {
+   "seed": 8832095822802068980,
+   "tt": "ffaa0055cc990055",
+   "gen_size": 5,
+   "deps": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "NOR",
+      "x3",
+      "x0"
+     ],
+     [
+      "OR",
+      "x1",
+      "x5"
+     ],
+     [
+      "AND",
+      "g2",
+      "x4"
+     ],
+     [
+      "OR",
+      "x0",
+      "g3"
+     ],
+     [
+      "XOR",
+      "g3",
+      "g1"
+     ]
+    ],
+    "output": "g5"
+   },
+   "rejection_tries": 5
+  },
+  "lg02": {
+   "seed": 15306526894121472303,
+   "tt": "0f0f0f000f0f0f00",
+   "gen_size": 5,
+   "deps": [
+    2,
+    3,
+    4
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "NOR",
+      "x2",
+      "x5"
+     ],
+     [
+      "NOR",
+      "x4",
+      "x3"
+     ],
+     [
+      "NOR",
+      "x5",
+      "x4"
+     ],
+     [
+      "XOR",
+      "x0",
+      "x5"
+     ],
+     [
+      "NOR",
+      "x2",
+      "g2"
+     ]
+    ],
+    "output": "g5"
+   },
+   "rejection_tries": 1
+  },
+  "lg03": {
+   "seed": 16368347531003621320,
+   "tt": "fcfcfcfccccccccc",
+   "gen_size": 5,
+   "deps": [
+    1,
+    2,
+    5
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "AND",
+      "x2",
+      "x5"
+     ],
+     [
+      "OR",
+      "x2",
+      "x5"
+     ],
+     [
+      "XOR",
+      "g2",
+      "x5"
+     ],
+     [
+      "NOT",
+      "x0"
+     ],
+     [
+      "OR",
+      "g1",
+      "x1"
+     ]
+    ],
+    "output": "g5"
+   },
+   "rejection_tries": 1
+  },
+  "lg04": {
+   "seed": 8304902574711664520,
+   "tt": "0fffffff0fffffff",
+   "gen_size": 5,
+   "deps": [
+    2,
+    3,
+    4
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "NOT",
+      "x3"
+     ],
+     [
+      "AND",
+      "x2",
+      "x4"
+     ],
+     [
+      "OR",
+      "g1",
+      "x3"
+     ],
+     [
+      "NAND",
+      "g2",
+      "x2"
+     ],
+     [
+      "NAND",
+      "g2",
+      "x3"
+     ]
+    ],
+    "output": "g5"
+   },
+   "rejection_tries": 1
+  },
+  "lg05": {
+   "seed": 15178019327943006456,
+   "tt": "fcfcfcfccccccccc",
+   "gen_size": 7,
+   "deps": [
+    1,
+    2,
+    5
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "AND",
+      "x3",
+      "x4"
+     ],
+     [
+      "NOT",
+      "x3"
+     ],
+     [
+      "NOR",
+      "x4",
+      "x0"
+     ],
+     [
+      "AND",
+      "g3",
+      "x5"
+     ],
+     [
+      "NOR",
+      "x1",
+      "x5"
+     ],
+     [
+      "AND",
+      "x2",
+      "x5"
+     ],
+     [
+      "OR",
+      "g6",
+      "x1"
+     ]
+    ],
+    "output": "g7"
+   },
+   "rejection_tries": 1
+  },
+  "lg06": {
+   "seed": 10787992022627254390,
+   "tt": "ffff0000ffff5555",
+   "gen_size": 7,
+   "deps": [
+    0,
+    4,
+    5
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "XOR",
+      "x0",
+      "x5"
+     ],
+     [
+      "AND",
+      "x1",
+      "g1"
+     ],
+     [
+      "NOR",
+      "x0",
+      "x2"
+     ],
+     [
+      "NOR",
+      "x5",
+      "x0"
+     ],
+     [
+      "NOR",
+      "x2",
+      "g2"
+     ],
+     [
+      "OR",
+      "g4",
+      "g5"
+     ],
+     [
+      "OR",
+      "x4",
+      "g4"
+     ]
+    ],
+    "output": "g7"
+   },
+   "rejection_tries": 3
+  },
+  "lg07": {
+   "seed": 11677444090651712407,
+   "tt": "00aa00aaff00ff00",
+   "gen_size": 5,
+   "deps": [
+    0,
+    3,
+    5
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "NOR",
+      "x4",
+      "x0"
+     ],
+     [
+      "NOR",
+      "x1",
+      "x3"
+     ],
+     [
+      "OR",
+      "x0",
+      "x3"
+     ],
+     [
+      "XOR",
+      "x3",
+      "x5"
+     ],
+     [
+      "AND",
+      "g3",
+      "g4"
+     ]
+    ],
+    "output": "g5"
+   },
+   "rejection_tries": 1
+  },
+  "lg08": {
+   "seed": 3384597362136727562,
+   "tt": "000f000f333f000f",
+   "gen_size": 7,
+   "deps": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "OR",
+      "x1",
+      "x2"
+     ],
+     [
+      "OR",
+      "x2",
+      "x3"
+     ],
+     [
+      "NOR",
+      "x5",
+      "x1"
+     ],
+     [
+      "AND",
+      "g3",
+      "x0"
+     ],
+     [
+      "NOT",
+      "g3"
+     ],
+     [
+      "NAND",
+      "g3",
+      "x4"
+     ],
+     [
+      "NAND",
+      "g2",
+      "g6"
+     ]
+    ],
+    "output": "g7"
+   },
+   "rejection_tries": 3
+  },
+  "lg09": {
+   "seed": 10730049700371859313,
+   "tt": "eeaaeeaaeeaaeeaa",
+   "gen_size": 7,
+   "deps": [
+    0,
+    1,
+    3
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "XOR",
+      "x1",
+      "x3"
+     ],
+     [
+      "XOR",
+      "x4",
+      "x0"
+     ],
+     [
+      "AND",
+      "x1",
+      "x3"
+     ],
+     [
+      "XOR",
+      "x3",
+      "x5"
+     ],
+     [
+      "AND",
+      "g3",
+      "x2"
+     ],
+     [
+      "NOR",
+      "g1",
+      "g3"
+     ],
+     [
+      "OR",
+      "g3",
+      "x0"
+     ]
+    ],
+    "output": "g7"
+   },
+   "rejection_tries": 6
+  },
+  "lg10": {
+   "seed": 19899431385637182,
+   "tt": "f0ff00fff0ff00ff",
+   "gen_size": 6,
+   "deps": [
+    2,
+    3,
+    4
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "XOR",
+      "x3",
+      "x0"
+     ],
+     [
+      "NAND",
+      "x4",
+      "x1"
+     ],
+     [
+      "NAND",
+      "x4",
+      "x2"
+     ],
+     [
+      "NOT",
+      "x3"
+     ],
+     [
+      "XOR",
+      "x3",
+      "x2"
+     ],
+     [
+      "NAND",
+      "x3",
+      "g3"
+     ]
+    ],
+    "output": "g6"
+   },
+   "rejection_tries": 1
+  },
+  "lg11": {
+   "seed": 13909204776932347383,
+   "tt": "0000fcfc0000fcfc",
+   "gen_size": 5,
+   "deps": [
+    1,
+    2,
+    4
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "NOT",
+      "x4"
+     ],
+     [
+      "OR",
+      "x1",
+      "x2"
+     ],
+     [
+      "NAND",
+      "x1",
+      "x5"
+     ],
+     [
+      "NOT",
+      "x4"
+     ],
+     [
+      "AND",
+      "g2",
+      "g1"
+     ]
+    ],
+    "output": "g5"
+   },
+   "rejection_tries": 1
+  },
+  "lg12": {
+   "seed": 17954352724580464449,
+   "tt": "0000131300003333",
+   "gen_size": 5,
+   "deps": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "AND",
+      "x0",
+      "x2"
+     ],
+     [
+      "AND",
+      "x5",
+      "g1"
+     ],
+     [
+      "AND",
+      "x2",
+      "x3"
+     ],
+     [
+      "OR",
+      "x4",
+      "g2"
+     ],
+     [
+      "NOR",
+      "x1",
+      "g4"
+     ]
+    ],
+    "output": "g5"
+   },
+   "rejection_tries": 3
+  },
+  "lg13": {
+   "seed": 16537102232121440205,
+   "tt": "3373337333733373",
+   "gen_size": 6,
+   "deps": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "NAND",
+      "x0",
+      "x2"
+     ],
+     [
+      "NOR",
+      "x0",
+      "x3"
+     ],
+     [
+      "XOR",
+      "x3",
+      "g2"
+     ],
+     [
+      "NAND",
+      "g2",
+      "x2"
+     ],
+     [
+      "OR",
+      "g2",
+      "g1"
+     ],
+     [
+      "NAND",
+      "x1",
+      "g4"
+     ]
+    ],
+    "output": "g6"
+   },
+   "rejection_tries": 1
+  },
+  "lg14": {
+   "seed": 11106217531651578499,
+   "tt": "003300ff003300ff",
+   "gen_size": 6,
+   "deps": [
+    1,
+    3,
+    4
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "NAND",
+      "x4",
+      "x1"
+     ],
+     [
+      "OR",
+      "x5",
+      "x0"
+     ],
+     [
+      "NOR",
+      "x3",
+      "x0"
+     ],
+     [
+      "OR",
+      "x4",
+      "x5"
+     ],
+     [
+      "NOT",
+      "g1"
+     ],
+     [
+      "NOR",
+      "g5",
+      "x3"
+     ]
+    ],
+    "output": "g6"
+   },
+   "rejection_tries": 1
+  },
+  "lg15": {
+   "seed": 3422187990113663069,
+   "tt": "aa00aa0000000000",
+   "gen_size": 6,
+   "deps": [
+    0,
+    3,
+    5
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "AND",
+      "x5",
+      "x1"
+     ],
+     [
+      "NAND",
+      "x4",
+      "x3"
+     ],
+     [
+      "AND",
+      "x5",
+      "x0"
+     ],
+     [
+      "OR",
+      "g3",
+      "x5"
+     ],
+     [
+      "NAND",
+      "x4",
+      "x2"
+     ],
+     [
+      "AND",
+      "x3",
+      "g3"
+     ]
+    ],
+    "output": "g6"
+   },
+   "rejection_tries": 3
+  },
+  "lg16": {
+   "seed": 5222916403269850574,
+   "tt": "ffaa0055ffaa0055",
+   "gen_size": 6,
+   "deps": [
+    0,
+    3,
+    4
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "NOR",
+      "x2",
+      "x1"
+     ],
+     [
+      "NOR",
+      "x3",
+      "x0"
+     ],
+     [
+      "OR",
+      "g2",
+      "x0"
+     ],
+     [
+      "XOR",
+      "g1",
+      "x2"
+     ],
+     [
+      "NOT",
+      "x5"
+     ],
+     [
+      "XOR",
+      "x4",
+      "g2"
+     ]
+    ],
+    "output": "g6"
+   },
+   "rejection_tries": 1
+  },
+  "lg17": {
+   "seed": 15515520878105663531,
+   "tt": "c33cc33cc33cc33c",
+   "gen_size": 6,
+   "deps": [
+    1,
+    2,
+    3
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "XOR",
+      "x1",
+      "x0"
+     ],
+     [
+      "XOR",
+      "x3",
+      "x2"
+     ],
+     [
+      "AND",
+      "x3",
+      "g2"
+     ],
+     [
+      "NOT",
+      "x4"
+     ],
+     [
+      "AND",
+      "x1",
+      "g1"
+     ],
+     [
+      "XOR",
+      "x1",
+      "g2"
+     ]
+    ],
+    "output": "g6"
+   },
+   "rejection_tries": 8
+  },
+  "lg18": {
+   "seed": 17481655916140103995,
+   "tt": "ffff333333333333",
+   "gen_size": 6,
+   "deps": [
+    1,
+    4,
+    5
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "NAND",
+      "x1",
+      "x2"
+     ],
+     [
+      "NAND",
+      "x5",
+      "x4"
+     ],
+     [
+      "XOR",
+      "x1",
+      "x5"
+     ],
+     [
+      "NOR",
+      "x1",
+      "x0"
+     ],
+     [
+      "AND",
+      "x1",
+      "g3"
+     ],
+     [
+      "NAND",
+      "x1",
+      "g2"
+     ]
+    ],
+    "output": "g6"
+   },
+   "rejection_tries": 3
+  },
+  "lg19": {
+   "seed": 12293973589378202469,
+   "tt": "f3f3fcfcf3f3fcfc",
+   "gen_size": 6,
+   "deps": [
+    1,
+    2,
+    4
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "NOR",
+      "x5",
+      "x0"
+     ],
+     [
+      "OR",
+      "x3",
+      "g1"
+     ],
+     [
+      "XOR",
+      "x1",
+      "x4"
+     ],
+     [
+      "NOT",
+      "x1"
+     ],
+     [
+      "AND",
+      "x4",
+      "x1"
+     ],
+     [
+      "OR",
+      "x2",
+      "g3"
+     ]
+    ],
+    "output": "g6"
+   },
+   "rejection_tries": 3
+  },
+  "lg20": {
+   "seed": 4157520372000711666,
+   "tt": "0fffffff0fffffff",
+   "gen_size": 7,
+   "deps": [
+    2,
+    3,
+    4
+   ],
+   "circuit": {
+    "gates": [
+     [
+      "NOT",
+      "x1"
+     ],
+     [
+      "NAND",
+      "x2",
+      "x3"
+     ],
+     [
+      "NOT",
+      "g2"
+     ],
+     [
+      "NOR",
+      "x3",
+      "x4"
+     ],
+     [
+      "OR",
+      "x3",
+      "g3"
+     ],
+     [
+      "XOR",
+      "x5",
+      "x2"
+     ],
+     [
+      "NAND",
+      "x4",
+      "g3"
+     ]
+    ],
+    "output": "g7"
+   },
+   "rejection_tries": 1
+  }
+ },
+ "provenance": {
+  "fresh": true,
+  "seed_scheme": "mti-task-v2"
+ }
+}

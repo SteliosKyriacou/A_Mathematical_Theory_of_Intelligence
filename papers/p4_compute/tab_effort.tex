@@ -5,24 +5,24 @@
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
 \multicolumn{8}{@{}l}{\emph{Battleship, set T, exact answers, goal: hit with this shot (18 games per level)}}\\
-effort & \shortstack[r]{output\\tokens/game} & \shortstack[r]{USD/\\game} & \shortstack[r]{$\Gamma$ (bits/shot)\\{}[95\% CI]} & shots & \shortstack[r]{$\Gamma^*$ own\\transcript} & \shortstack[r]{conversion\\loss} & \shortstack[r]{$\Delta\Gamma$ vs low\\{}[95\% CI]}\\
+effort & \shortstack[r]{output\\tokens/game} & \shortstack[r]{USD/\\game} & \shortstack[r]{$\Gamma$ (bits/shot)\\{}[95\% CI]} & shots & \shortstack[r]{$\Gamma^*$ own\\transcript} & \shortstack[r]{posterior gap\\per shot} & \shortstack[r]{$\Delta\Gamma$ vs low\\{}[95\% CI]}\\
 \midrule
-low & 5,932 & 0.43 & 1.37 [1.22, 1.52] & 19.3 & 1.35 & 0.025 & --\\
-medium & 9,464 & 0.53 & 1.60 [1.50, 1.73] & 15.8 & 1.59 & 0.005 & $+0.23$ [$0.07$, $0.44$]\\
-high & 14,394 & 0.73 & 1.53 [1.43, 1.64] & 16.8 & 1.57 & 0.008 & $+0.16$ [$-0.00$, $0.34$]\\
-xhigh & 30,812 & 1.34 & 1.59 [1.48, 1.73] & 15.9 & 1.57 & 0.013 & $+0.21$ [$0.06$, $0.42$]\\
-max & 69,432 & 3.01 & 1.62 [1.53, 1.74] & 15.6 & 1.61 & 0.002 & $+0.25$ [$0.10$, $0.43$]\\
+low & 5,932 & 0.43 & 1.37 [1.22, 1.52] & 19.3 & 1.35 & 0.0108 & --\\
+medium & 9,464 & 0.53 & 1.60 [1.50, 1.73] & 15.8 & 1.59 & 0.0025 & $+0.23$ [$0.07$, $0.44$]\\
+high & 14,394 & 0.73 & 1.53 [1.43, 1.64] & 16.8 & 1.57 & 0.0040 & $+0.16$ [$-0.00$, $0.34$]\\
+xhigh & 30,812 & 1.34 & 1.59 [1.48, 1.73] & 15.9 & 1.57 & 0.0070 & $+0.21$ [$0.06$, $0.42$]\\
+max & 69,432 & 3.01 & 1.63 [1.53, 1.74] & 15.6 & 1.61 & 0.0010 & $+0.25$ [$0.11$, $0.43$]\\
 \midrule
 \multicolumn{8}{@{}l}{\emph{Digital logic, fresh set, $K=16$ one-bit queries, $s_0=0.0014$ (20 tasks per level)}}\\
-effort & \shortstack[r]{output\\tokens/task} & \shortstack[r]{USD/\\task} & \shortstack[r]{success\\{}[95\% CI]} & \shortstack[r]{$\Gamma$\\(bits)} & \shortstack[r]{MAP rate of\\own queries} & \shortstack[r]{conversion\\loss} & \shortstack[r]{$p$ (below\\ceiling)}\\
+effort & \shortstack[r]{output\\tokens/task} & \shortstack[r]{USD/\\task} & \shortstack[r]{success\\{}[95\% CI]} & \shortstack[r]{$\Gamma$\\(bits)} & \shortstack[r]{MAP rate of\\own queries} & \shortstack[r]{conversion\\loss (bits)} & \shortstack[r]{failures (also\\failed by greedy)}\\
 \midrule
-low & 2,898 & 0.12 & 15/20 [0.51, 0.91] & 9.07 & 0.67 & $-0.15$ & 0.003\\
-medium & 3,911 & 0.18 & 17/20 [0.62, 0.97] & 9.25 & 0.84 & $-0.02$ & 0.083\\
-high & 4,308 & 0.17 & 17/20 [0.62, 0.97] & 9.25 & 0.80 & $-0.09$ & 0.083\\
-xhigh & 6,339 & 0.26 & 17/20 [0.62, 0.97] & 9.25 & 0.81 & $-0.07$ & 0.083\\
-max & 27,348 & 1.12 & 15/20 [0.51, 0.91] & 9.07 & 0.85 & $+0.17$ & 0.003\\
+low & 2,898 & 0.12 & 15/20 [0.51, 0.91] & 9.07 & 0.67 & $-0.15$ & 5 (2)\\
+medium & 3,911 & 0.18 & 17/20 [0.62, 0.97] & 9.25 & 0.84 & $-0.02$ & 3 (3)\\
+high & 4,308 & 0.17 & 17/20 [0.62, 0.97] & 9.25 & 0.80 & $-0.09$ & 3 (3)\\
+xhigh & 6,339 & 0.26 & 17/20 [0.62, 0.97] & 9.25 & 0.81 & $-0.07$ & 3 (3)\\
+max & 27,348 & 1.12 & 15/20 [0.51, 0.91] & 9.07 & 0.85 & $+0.17$ & 5 (3)\\
 \bottomrule
 \end{tabular}}
-\caption{Effort sweep (\texttt{claude-opus-5-5}, reasoning only). Tokens are output tokens (thinking, visible text and tool arguments). Battleship: $\Gamma=\log_2(s/s_0)$ pooled over shots with per-board $s_0$, cluster bootstrap over boards; ``$\Gamma^*$ own transcript'' is the control of the greedy shot under the exact posterior given the agent's own observations, and the conversion loss is the expected greedy-hit deficit $\log_2(s_{\mathrm{greedy}}/s_{\mathrm{pred}})$; $\Delta\Gamma$ is a paired board bootstrap. Best Bayes reference with questions: 1.43 bits per shot. Logic: Clopper--Pearson intervals; the MAP rate is the posterior probability of the most likely function given the agent's own 16 answers, averaged over tasks; conversion loss $\log_2(\text{MAP rate}/s)$ (negative: success above it, sampling noise); $p$: exact binomial test of $s<0.948$, the success of greedy Bayes queries. Source: \file{results/paper\_numbers.json}.}
+\caption{Effort sweep (\texttt{claude-opus-5-5}, reasoning only). Tokens are output tokens (thinking, visible text and tool arguments); costs are the harness's estimates. Battleship: $\Gamma=\log_2(s/s_0)$ pooled over shots with per-board $s_0$, cluster bootstrap over boards; ``$\Gamma^*$ own transcript'' is the control of the greedy shot under the exact posterior given the agent's own observations; the posterior gap is the mean of $p_{\max}-p_{\mathrm{chosen}}$ per shot under the exact posterior (the exact conversion loss, deterministic given the transcript); $\Delta\Gamma$ is a paired board bootstrap. Myopic max-information reference (P3): 1.43 bits per shot. Logic: Clopper--Pearson intervals; the MAP rate is the posterior probability of the most likely function given the agent's own 16 answers, averaged over tasks; conversion loss $\log_2(\text{MAP rate}/s)$ (negative: success above it, by sampling noise). Greedy Bayes queries on the same 20 tasks: 17/20 (mean MAP rate 0.86), failing the same three tasks for every tie-break seed. Source: \file{results/paper\_numbers.json}.}
 \label{tab:effort}
 \end{table}

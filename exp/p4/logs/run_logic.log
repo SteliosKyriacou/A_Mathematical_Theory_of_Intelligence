@@ -1,0 +1,21 @@
+cumulative sweep cost so far: 0.00 USD (cap 240)
+18:33:57 x1lA1 attempt 1 complete
+18:33:57 x1lA1 complete {'input_tokens': 130, 'output_tokens': 30865, 'cache_read_tokens': 2027151, 'cache_write_tokens': 56595, 'reasoning_tokens': 0, 'estimated_cost_usd': 1.3062251999999996, 'visible_thinking_chars': 10786} 399.5
+18:39:31 x1lA2 attempt 1 complete
+18:39:31 x1lA2 complete {'input_tokens': 110, 'output_tokens': 27096, 'cache_read_tokens': 1524586, 'cache_write_tokens': 51009, 'reasoning_tokens': 0, 'estimated_cost_usd': 1.1023222, 'visible_thinking_chars': 7332} 333.4
+18:50:52 x2lA1 attempt 1 complete
+18:50:52 x2lA1 complete {'input_tokens': 280, 'output_tokens': 41827, 'cache_read_tokens': 5052240, 'cache_write_tokens': 64661, 'reasoning_tokens': 0, 'estimated_cost_usd': 2.1714129999999994, 'visible_thinking_chars': 19542} 681.2
+18:58:43 x2lA2 attempt 1 complete
+18:58:43 x2lA2 complete {'input_tokens': 128, 'output_tokens': 36386, 'cache_read_tokens': 1989500, 'cache_write_tokens': 60757, 'reasoning_tokens': 0, 'estimated_cost_usd': 1.4299169999999997, 'visible_thinking_chars': 11883} 470.1
+19:09:29 x3lA1 attempt 1 complete
+19:09:29 x3lA1 complete {'input_tokens': 138, 'output_tokens': 45363, 'cache_read_tokens': 2436793, 'cache_write_tokens': 70151, 'reasoning_tokens': 0, 'estimated_cost_usd': 1.7459256, 'visible_thinking_chars': 22210} 646.3
+19:19:23 x3lA2 attempt 1 complete
+19:19:23 x3lA2 complete {'input_tokens': 146, 'output_tokens': 40798, 'cache_read_tokens': 2333786, 'cache_write_tokens': 65016, 'reasoning_tokens': 0, 'estimated_cost_usd': 1.6083811999999993, 'visible_thinking_chars': 18165} 594.2
+19:35:17 x4lA1 attempt 1 complete
+19:35:17 x4lA1 complete {'input_tokens': 212, 'output_tokens': 74978, 'cache_read_tokens': 5380271, 'cache_write_tokens': 98677, 'reasoning_tokens': 0, 'estimated_cost_usd': 3.0698471999999994, 'visible_thinking_chars': 50056} 953.1
+19:47:15 x4lA2 attempt 1 complete
+19:47:15 x4lA2 complete {'input_tokens': 156, 'output_tokens': 51810, 'cache_read_tokens': 3276371, 'cache_write_tokens': 76856, 'reasoning_tokens': 0, 'estimated_cost_usd': 2.0763782, 'visible_thinking_chars': 27098} 718.3
+20:26:17 x5lA1 attempt 1 complete
+20:26:17 x5lA1 complete {'input_tokens': 176, 'output_tokens': 239700, 'cache_read_tokens': 12768240, 'cache_write_tokens': 300281, 'reasoning_tokens': 0, 'estimated_cost_usd': 8.849756999999997, 'visible_thinking_chars': 199569} 2341.5
+21:54:58 x5lA2 attempt 1 complete
+21:54:58 x5lA2 complete {'input_tokens': 282, 'output_tokens': 307259, 'cache_read_tokens': 29042241, 'cache_write_tokens': 329456, 'reasoning_tokens': 0, 'estimated_cost_usd': 13.602036200000004, 'visible_thinking_chars': 271402} 5321.6

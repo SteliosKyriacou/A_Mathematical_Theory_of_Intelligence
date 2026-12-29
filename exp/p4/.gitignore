@@ -1,3 +1,3 @@
 secrets/
 sessions/
-logs/
+# driver logs are deposited (round-1 revision; no secrets inside)

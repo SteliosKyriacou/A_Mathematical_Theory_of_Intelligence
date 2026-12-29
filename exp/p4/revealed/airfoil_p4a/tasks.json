@@ -1,0 +1,993 @@
+{
+ "family": "airfoil_sim",
+ "variant": "known",
+ "eps": 0.03,
+ "n_designs": 5840,
+ "tasks": {
+  "as01": {
+   "seed": 12987117866927253723,
+   "spec": {
+    "flow_index": 6,
+    "re": 2500000.0,
+    "ncrit": 4.0,
+    "mach": 0.0,
+    "cl_target": 0.97,
+    "cl_tol": 0.025,
+    "cm_max": 0.105,
+    "t_min": 0.12,
+    "cd_star": 0.00727,
+    "cd_max": 0.00749
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 3,
+   "successful_designs": [
+    {
+     "m": 3,
+     "p": 2,
+     "t": 12,
+     "naca": "3212",
+     "alpha": 5.75
+    },
+    {
+     "m": 4,
+     "p": 2,
+     "t": 12,
+     "naca": "4212",
+     "alpha": 4.75
+    },
+    {
+     "m": 4,
+     "p": 4,
+     "t": 12,
+     "naca": "4412",
+     "alpha": 4.5
+    }
+   ]
+  },
+  "as02": {
+   "seed": 13806137904947166041,
+   "spec": {
+    "flow_index": 5,
+    "re": 1000000.0,
+    "ncrit": 10.0,
+    "mach": 0.0,
+    "cl_target": 0.34,
+    "cl_tol": 0.025,
+    "cm_max": 0.065,
+    "t_min": 0.12,
+    "cd_star": 0.00531,
+    "cd_max": 0.00547
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 2,
+   "successful_designs": [
+    {
+     "m": 2,
+     "p": 4,
+     "t": 12,
+     "naca": "2412",
+     "alpha": 1.0
+    },
+    {
+     "m": 2,
+     "p": 4,
+     "t": 12,
+     "naca": "2412",
+     "alpha": 1.25
+    }
+   ]
+  },
+  "as03": {
+   "seed": 97685901519466902,
+   "spec": {
+    "flow_index": 1,
+    "re": 400000.0,
+    "ncrit": 7.0,
+    "mach": 0.0,
+    "cl_target": 0.55,
+    "cl_tol": 0.025,
+    "cm_max": 0.11,
+    "t_min": 0.1,
+    "cd_star": 0.00665,
+    "cd_max": 0.00685
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 1,
+   "successful_designs": [
+    {
+     "m": 2,
+     "p": 6,
+     "t": 10,
+     "naca": "2610",
+     "alpha": 2.25
+    }
+   ]
+  },
+  "as04": {
+   "seed": 13099882730418310213,
+   "spec": {
+    "flow_index": 3,
+    "re": 1000000.0,
+    "ncrit": 4.0,
+    "mach": 0.0,
+    "cl_target": 0.43,
+    "cl_tol": 0.025,
+    "cm_max": 0.04,
+    "t_min": 0.14,
+    "cd_star": 0.00782,
+    "cd_max": 0.00806
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 3,
+   "successful_designs": [
+    {
+     "m": 1,
+     "p": 2,
+     "t": 14,
+     "naca": "1214",
+     "alpha": 3.0
+    },
+    {
+     "m": 1,
+     "p": 4,
+     "t": 14,
+     "naca": "1414",
+     "alpha": 2.75
+    },
+    {
+     "m": 1,
+     "p": 4,
+     "t": 14,
+     "naca": "1414",
+     "alpha": 3.0
+    }
+   ]
+  },
+  "as05": {
+   "seed": 15283632503588967862,
+   "spec": {
+    "flow_index": 8,
+    "re": 2500000.0,
+    "ncrit": 10.0,
+    "mach": 0.0,
+    "cl_target": 0.58,
+    "cl_tol": 0.025,
+    "cm_max": 0.06,
+    "t_min": 0.1,
+    "cd_star": 0.00494,
+    "cd_max": 0.00509
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 2,
+   "successful_designs": [
+    {
+     "m": 2,
+     "p": 4,
+     "t": 10,
+     "naca": "2410",
+     "alpha": 3.0
+    },
+    {
+     "m": 2,
+     "p": 4,
+     "t": 12,
+     "naca": "2412",
+     "alpha": 3.0
+    }
+   ]
+  },
+  "as06": {
+   "seed": 13318368181692551549,
+   "spec": {
+    "flow_index": 3,
+    "re": 1000000.0,
+    "ncrit": 4.0,
+    "mach": 0.0,
+    "cl_target": 0.75,
+    "cl_tol": 0.025,
+    "cm_max": 0.11,
+    "t_min": 0.12,
+    "cd_star": 0.00726,
+    "cd_max": 0.00748
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 3,
+   "successful_designs": [
+    {
+     "m": 3,
+     "p": 4,
+     "t": 12,
+     "naca": "3412",
+     "alpha": 3.5
+    },
+    {
+     "m": 3,
+     "p": 4,
+     "t": 12,
+     "naca": "3412",
+     "alpha": 3.75
+    },
+    {
+     "m": 4,
+     "p": 4,
+     "t": 12,
+     "naca": "4412",
+     "alpha": 2.75
+    }
+   ]
+  },
+  "as07": {
+   "seed": 12115038453186360237,
+   "spec": {
+    "flow_index": 5,
+    "re": 1000000.0,
+    "ncrit": 10.0,
+    "mach": 0.0,
+    "cl_target": 0.4,
+    "cl_tol": 0.025,
+    "cm_max": 0.11,
+    "t_min": 0.1,
+    "cd_star": 0.00465,
+    "cd_max": 0.00479
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 2,
+   "successful_designs": [
+    {
+     "m": 2,
+     "p": 6,
+     "t": 10,
+     "naca": "2610",
+     "alpha": 0.75
+    },
+    {
+     "m": 2,
+     "p": 6,
+     "t": 10,
+     "naca": "2610",
+     "alpha": 1.0
+    }
+   ]
+  },
+  "as08": {
+   "seed": 7915105715892644959,
+   "spec": {
+    "flow_index": 7,
+    "re": 2500000.0,
+    "ncrit": 7.0,
+    "mach": 0.0,
+    "cl_target": 0.63,
+    "cl_tol": 0.025,
+    "cm_max": 0.095,
+    "t_min": 0.16,
+    "cd_star": 0.00652,
+    "cd_max": 0.00672
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 3,
+   "successful_designs": [
+    {
+     "m": 2,
+     "p": 4,
+     "t": 16,
+     "naca": "2416",
+     "alpha": 3.5
+    },
+    {
+     "m": 3,
+     "p": 4,
+     "t": 16,
+     "naca": "3416",
+     "alpha": 2.25
+    },
+    {
+     "m": 3,
+     "p": 4,
+     "t": 16,
+     "naca": "3416",
+     "alpha": 2.5
+    }
+   ]
+  },
+  "as09": {
+   "seed": 906728809464110017,
+   "spec": {
+    "flow_index": 2,
+    "re": 400000.0,
+    "ncrit": 10.0,
+    "mach": 0.0,
+    "cl_target": 0.91,
+    "cl_tol": 0.025,
+    "cm_max": 0.075,
+    "t_min": 0.12,
+    "cd_star": 0.00981,
+    "cd_max": 0.01011
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 2,
+   "successful_designs": [
+    {
+     "m": 3,
+     "p": 4,
+     "t": 12,
+     "naca": "3412",
+     "alpha": 5.0
+    },
+    {
+     "m": 3,
+     "p": 4,
+     "t": 12,
+     "naca": "3412",
+     "alpha": 5.25
+    }
+   ]
+  },
+  "as10": {
+   "seed": 13602356350983017995,
+   "spec": {
+    "flow_index": 8,
+    "re": 2500000.0,
+    "ncrit": 10.0,
+    "mach": 0.0,
+    "cl_target": 1.02,
+    "cl_tol": 0.025,
+    "cm_max": 0.06,
+    "t_min": 0.1,
+    "cd_star": 0.0073,
+    "cd_max": 0.00752
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 2,
+   "successful_designs": [
+    {
+     "m": 3,
+     "p": 2,
+     "t": 10,
+     "naca": "3210",
+     "alpha": 6.25
+    },
+    {
+     "m": 3,
+     "p": 2,
+     "t": 10,
+     "naca": "3210",
+     "alpha": 6.5
+    }
+   ]
+  },
+  "as11": {
+   "seed": 5862191234760470403,
+   "spec": {
+    "flow_index": 8,
+    "re": 2500000.0,
+    "ncrit": 10.0,
+    "mach": 0.0,
+    "cl_target": 0.31,
+    "cl_tol": 0.025,
+    "cm_max": 0.115,
+    "t_min": 0.14,
+    "cd_star": 0.00499,
+    "cd_max": 0.00514
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 2,
+   "successful_designs": [
+    {
+     "m": 3,
+     "p": 6,
+     "t": 14,
+     "naca": "3614",
+     "alpha": -1.25
+    },
+    {
+     "m": 3,
+     "p": 6,
+     "t": 14,
+     "naca": "3614",
+     "alpha": -1.0
+    }
+   ]
+  },
+  "as12": {
+   "seed": 706010679357547413,
+   "spec": {
+    "flow_index": 4,
+    "re": 1000000.0,
+    "ncrit": 7.0,
+    "mach": 0.0,
+    "cl_target": 0.73,
+    "cl_tol": 0.025,
+    "cm_max": 0.025,
+    "t_min": 0.16,
+    "cd_star": 0.00874,
+    "cd_max": 0.00901
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 2,
+   "successful_designs": [
+    {
+     "m": 1,
+     "p": 4,
+     "t": 16,
+     "naca": "1416",
+     "alpha": 5.5
+    },
+    {
+     "m": 1,
+     "p": 4,
+     "t": 16,
+     "naca": "1416",
+     "alpha": 5.75
+    }
+   ]
+  },
+  "as13": {
+   "seed": 11016598403346186568,
+   "spec": {
+    "flow_index": 1,
+    "re": 400000.0,
+    "ncrit": 7.0,
+    "mach": 0.0,
+    "cl_target": 0.25,
+    "cl_tol": 0.025,
+    "cm_max": 0.06,
+    "t_min": 0.16,
+    "cd_star": 0.00857,
+    "cd_max": 0.00883
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 7,
+   "successful_designs": [
+    {
+     "m": 1,
+     "p": 2,
+     "t": 16,
+     "naca": "1216",
+     "alpha": 1.25
+    },
+    {
+     "m": 1,
+     "p": 2,
+     "t": 16,
+     "naca": "1216",
+     "alpha": 1.5
+    },
+    {
+     "m": 1,
+     "p": 4,
+     "t": 16,
+     "naca": "1416",
+     "alpha": 1.25
+    },
+    {
+     "m": 1,
+     "p": 4,
+     "t": 16,
+     "naca": "1416",
+     "alpha": 1.5
+    },
+    {
+     "m": 1,
+     "p": 6,
+     "t": 16,
+     "naca": "1616",
+     "alpha": 1.0
+    },
+    {
+     "m": 2,
+     "p": 4,
+     "t": 16,
+     "naca": "2416",
+     "alpha": 0.0
+    },
+    {
+     "m": 2,
+     "p": 4,
+     "t": 16,
+     "naca": "2416",
+     "alpha": 0.25
+    }
+   ]
+  },
+  "as14": {
+   "seed": 1012613096658795197,
+   "spec": {
+    "flow_index": 6,
+    "re": 2500000.0,
+    "ncrit": 4.0,
+    "mach": 0.0,
+    "cl_target": 1.04,
+    "cl_tol": 0.025,
+    "cm_max": 0.08,
+    "t_min": 0.1,
+    "cd_star": 0.00746,
+    "cd_max": 0.00769
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 3,
+   "successful_designs": [
+    {
+     "m": 3,
+     "p": 2,
+     "t": 12,
+     "naca": "3212",
+     "alpha": 6.25
+    },
+    {
+     "m": 4,
+     "p": 2,
+     "t": 10,
+     "naca": "4210",
+     "alpha": 5.5
+    },
+    {
+     "m": 4,
+     "p": 2,
+     "t": 10,
+     "naca": "4210",
+     "alpha": 5.75
+    }
+   ]
+  },
+  "as15": {
+   "seed": 568450974528235532,
+   "spec": {
+    "flow_index": 8,
+    "re": 2500000.0,
+    "ncrit": 10.0,
+    "mach": 0.0,
+    "cl_target": 0.7,
+    "cl_tol": 0.025,
+    "cm_max": 0.04,
+    "t_min": 0.14,
+    "cd_star": 0.00667,
+    "cd_max": 0.00688
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 4,
+   "successful_designs": [
+    {
+     "m": 1,
+     "p": 2,
+     "t": 14,
+     "naca": "1214",
+     "alpha": 5.25
+    },
+    {
+     "m": 1,
+     "p": 2,
+     "t": 14,
+     "naca": "1214",
+     "alpha": 5.5
+    },
+    {
+     "m": 1,
+     "p": 4,
+     "t": 14,
+     "naca": "1414",
+     "alpha": 5.25
+    },
+    {
+     "m": 2,
+     "p": 2,
+     "t": 14,
+     "naca": "2214",
+     "alpha": 4.5
+    }
+   ]
+  },
+  "as16": {
+   "seed": 15442253702464663790,
+   "spec": {
+    "flow_index": 3,
+    "re": 1000000.0,
+    "ncrit": 4.0,
+    "mach": 0.0,
+    "cl_target": 0.63,
+    "cl_tol": 0.025,
+    "cm_max": 0.06,
+    "t_min": 0.1,
+    "cd_star": 0.00742,
+    "cd_max": 0.00765
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 4,
+   "successful_designs": [
+    {
+     "m": 2,
+     "p": 2,
+     "t": 10,
+     "naca": "2210",
+     "alpha": 3.75
+    },
+    {
+     "m": 2,
+     "p": 4,
+     "t": 10,
+     "naca": "2410",
+     "alpha": 3.5
+    },
+    {
+     "m": 2,
+     "p": 4,
+     "t": 12,
+     "naca": "2412",
+     "alpha": 3.5
+    },
+    {
+     "m": 2,
+     "p": 4,
+     "t": 12,
+     "naca": "2412",
+     "alpha": 3.75
+    }
+   ]
+  },
+  "as17": {
+   "seed": 13830242071878526345,
+   "spec": {
+    "flow_index": 0,
+    "re": 400000.0,
+    "ncrit": 4.0,
+    "mach": 0.0,
+    "cl_target": 0.26,
+    "cl_tol": 0.025,
+    "cm_max": 0.09,
+    "t_min": 0.12,
+    "cd_star": 0.0079,
+    "cd_max": 0.00814
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 4,
+   "successful_designs": [
+    {
+     "m": 1,
+     "p": 4,
+     "t": 12,
+     "naca": "1412",
+     "alpha": 1.25
+    },
+    {
+     "m": 1,
+     "p": 4,
+     "t": 12,
+     "naca": "1412",
+     "alpha": 1.5
+    },
+    {
+     "m": 1,
+     "p": 6,
+     "t": 12,
+     "naca": "1612",
+     "alpha": 1.0
+    },
+    {
+     "m": 2,
+     "p": 6,
+     "t": 12,
+     "naca": "2612",
+     "alpha": -0.25
+    }
+   ]
+  },
+  "as18": {
+   "seed": 1501910542193458557,
+   "spec": {
+    "flow_index": 0,
+    "re": 400000.0,
+    "ncrit": 4.0,
+    "mach": 0.0,
+    "cl_target": 0.74,
+    "cl_tol": 0.025,
+    "cm_max": 0.02,
+    "t_min": 0.14,
+    "cd_star": 0.01178,
+    "cd_max": 0.01214
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 2,
+   "successful_designs": [
+    {
+     "m": 1,
+     "p": 2,
+     "t": 14,
+     "naca": "1214",
+     "alpha": 5.75
+    },
+    {
+     "m": 1,
+     "p": 4,
+     "t": 16,
+     "naca": "1416",
+     "alpha": 5.75
+    }
+   ]
+  },
+  "as19": {
+   "seed": 972010817872044832,
+   "spec": {
+    "flow_index": 4,
+    "re": 1000000.0,
+    "ncrit": 7.0,
+    "mach": 0.0,
+    "cl_target": 0.8,
+    "cl_tol": 0.025,
+    "cm_max": 0.08,
+    "t_min": 0.12,
+    "cd_star": 0.00697,
+    "cd_max": 0.00718
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 2,
+   "successful_designs": [
+    {
+     "m": 3,
+     "p": 4,
+     "t": 12,
+     "naca": "3412",
+     "alpha": 3.75
+    },
+    {
+     "m": 3,
+     "p": 4,
+     "t": 12,
+     "naca": "3412",
+     "alpha": 4.0
+    }
+   ]
+  },
+  "as20": {
+   "seed": 16316021198471302601,
+   "spec": {
+    "flow_index": 5,
+    "re": 1000000.0,
+    "ncrit": 10.0,
+    "mach": 0.0,
+    "cl_target": 0.32,
+    "cl_tol": 0.025,
+    "cm_max": 0.08,
+    "t_min": 0.12,
+    "cd_star": 0.00529,
+    "cd_max": 0.00545
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 5,
+   "successful_designs": [
+    {
+     "m": 1,
+     "p": 6,
+     "t": 12,
+     "naca": "1612",
+     "alpha": 1.5
+    },
+    {
+     "m": 2,
+     "p": 4,
+     "t": 12,
+     "naca": "2412",
+     "alpha": 0.75
+    },
+    {
+     "m": 2,
+     "p": 4,
+     "t": 12,
+     "naca": "2412",
+     "alpha": 1.0
+    },
+    {
+     "m": 2,
+     "p": 6,
+     "t": 12,
+     "naca": "2612",
+     "alpha": 0.0
+    },
+    {
+     "m": 2,
+     "p": 6,
+     "t": 12,
+     "naca": "2612",
+     "alpha": 0.25
+    }
+   ]
+  },
+  "as21": {
+   "seed": 15061317667273230217,
+   "spec": {
+    "flow_index": 7,
+    "re": 2500000.0,
+    "ncrit": 7.0,
+    "mach": 0.0,
+    "cl_target": 0.55,
+    "cl_tol": 0.025,
+    "cm_max": 0.115,
+    "t_min": 0.14,
+    "cd_star": 0.00608,
+    "cd_max": 0.00627
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 4,
+   "successful_designs": [
+    {
+     "m": 2,
+     "p": 4,
+     "t": 14,
+     "naca": "2414",
+     "alpha": 2.75
+    },
+    {
+     "m": 3,
+     "p": 4,
+     "t": 14,
+     "naca": "3414",
+     "alpha": 1.75
+    },
+    {
+     "m": 3,
+     "p": 6,
+     "t": 14,
+     "naca": "3614",
+     "alpha": 1.0
+    },
+    {
+     "m": 3,
+     "p": 6,
+     "t": 14,
+     "naca": "3614",
+     "alpha": 1.25
+    }
+   ]
+  },
+  "as22": {
+   "seed": 4741931838861342264,
+   "spec": {
+    "flow_index": 7,
+    "re": 2500000.0,
+    "ncrit": 7.0,
+    "mach": 0.0,
+    "cl_target": 1.1,
+    "cl_tol": 0.025,
+    "cm_max": 0.11,
+    "t_min": 0.12,
+    "cd_star": 0.00724,
+    "cd_max": 0.00746
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 3,
+   "successful_designs": [
+    {
+     "m": 4,
+     "p": 4,
+     "t": 12,
+     "naca": "4412",
+     "alpha": 5.5
+    },
+    {
+     "m": 4,
+     "p": 4,
+     "t": 14,
+     "naca": "4414",
+     "alpha": 5.5
+    },
+    {
+     "m": 4,
+     "p": 4,
+     "t": 16,
+     "naca": "4416",
+     "alpha": 5.5
+    }
+   ]
+  },
+  "as23": {
+   "seed": 14050212570798691047,
+   "spec": {
+    "flow_index": 6,
+    "re": 2500000.0,
+    "ncrit": 4.0,
+    "mach": 0.0,
+    "cl_target": 0.51,
+    "cl_tol": 0.025,
+    "cm_max": 0.09,
+    "t_min": 0.12,
+    "cd_star": 0.00671,
+    "cd_max": 0.00692
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 8,
+   "successful_designs": [
+    {
+     "m": 1,
+     "p": 2,
+     "t": 12,
+     "naca": "1212",
+     "alpha": 3.5
+    },
+    {
+     "m": 1,
+     "p": 2,
+     "t": 12,
+     "naca": "1212",
+     "alpha": 3.75
+    },
+    {
+     "m": 2,
+     "p": 2,
+     "t": 12,
+     "naca": "2212",
+     "alpha": 2.5
+    },
+    {
+     "m": 2,
+     "p": 2,
+     "t": 12,
+     "naca": "2212",
+     "alpha": 2.75
+    },
+    {
+     "m": 2,
+     "p": 4,
+     "t": 12,
+     "naca": "2412",
+     "alpha": 2.25
+    },
+    {
+     "m": 2,
+     "p": 4,
+     "t": 12,
+     "naca": "2412",
+     "alpha": 2.5
+    },
+    {
+     "m": 3,
+     "p": 4,
+     "t": 12,
+     "naca": "3412",
+     "alpha": 1.25
+    },
+    {
+     "m": 3,
+     "p": 4,
+     "t": 12,
+     "naca": "3412",
+     "alpha": 1.5
+    }
+   ]
+  },
+  "as24": {
+   "seed": 4036272056644574053,
+   "spec": {
+    "flow_index": 0,
+    "re": 400000.0,
+    "ncrit": 4.0,
+    "mach": 0.0,
+    "cl_target": 1.1,
+    "cl_tol": 0.025,
+    "cm_max": 0.115,
+    "t_min": 0.12,
+    "cd_star": 0.01156,
+    "cd_max": 0.01191
+   },
+   "rejection_tries": 1,
+   "n_successful_designs": 2,
+   "successful_designs": [
+    {
+     "m": 4,
+     "p": 4,
+     "t": 12,
+     "naca": "4412",
+     "alpha": 6.0
+    },
+    {
+     "m": 4,
+     "p": 4,
+     "t": 14,
+     "naca": "4414",
+     "alpha": 6.0
+    }
+   ]
+  }
+ },
+ "provenance": {
+  "fresh": true,
+  "seed_scheme": "mti-task-v2"
+ }
+}

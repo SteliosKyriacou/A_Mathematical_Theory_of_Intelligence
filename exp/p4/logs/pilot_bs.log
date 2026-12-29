@@ -1,0 +1,1 @@
+17:43:55 test_p4bs_low complete {'input_tokens': 52, 'output_tokens': 5248, 'cache_read_tokens': 319063, 'cache_write_tokens': 19811, 'reasoning_tokens': 0, 'estimated_cost_usd': 0.2680356, 'visible_thinking_chars': 3622} 88.8

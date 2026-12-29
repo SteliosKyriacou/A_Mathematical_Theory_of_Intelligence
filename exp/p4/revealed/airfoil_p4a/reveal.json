@@ -1,0 +1,11 @@
+{
+ "family": "airfoil_sim",
+ "tag": "p4a",
+ "git_commit": "6b78318e4ee73fb5e30f5dfc0583369be0b6543c",
+ "beacon": "drand quicknet round 35236057",
+ "seed": "804dbc14d7ddd58576d41d6a138e02705c131b355b4555d7e001d0326a297e33",
+ "committed_utc": "2026-12-29T02:26:17.720459+00:00",
+ "commitment": "b2075619a2d3cdd9b8e1d94e271935487d7ed80b513f2bea48c638342e4e8990",
+ "beacon_value": "0c7cc70f46bd33d6994c923a069f860cf8b6d6feef5a3b73596d4c6ecb52a616",
+ "tasks_sha256": "b3af83d60a67c60e77d2bb4a6ec6dbdec20984d2ea493c794e2975838a2601e5"
+}

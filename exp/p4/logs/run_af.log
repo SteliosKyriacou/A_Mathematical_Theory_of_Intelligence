@@ -1,0 +1,29 @@
+cumulative sweep cost so far: 0.00 USD (cap 240)
+18:36:29 yA0s2 attempt 1 complete
+18:38:43 yA0s1 attempt 1 complete
+18:38:43 yA0s1 complete {'input_tokens': 32, 'output_tokens': 31265, 'cache_read_tokens': 430906, 'cache_write_tokens': 39710, 'reasoning_tokens': 0, 'estimated_cost_usd': 0.9101592, 'visible_thinking_chars': 29899} 346.4
+18:38:43 yA0s2 complete {'input_tokens': 32, 'output_tokens': 17265, 'cache_read_tokens': 312321, 'cache_write_tokens': 25947, 'reasoning_tokens': 0, 'estimated_cost_usd': 0.5376272000000001, 'visible_thinking_chars': 13841} 211.5
+18:41:43 yA4s2 attempt 1 complete
+18:41:51 yA4s1 attempt 1 complete
+18:41:51 yA4s1 complete {'input_tokens': 90, 'output_tokens': 22417, 'cache_read_tokens': 1039573, 'cache_write_tokens': 35834, 'reasoning_tokens': 0, 'estimated_cost_usd': 0.8357845999999999, 'visible_thinking_chars': 23764} 322.3
+18:41:51 yA4s2 complete {'input_tokens': 70, 'output_tokens': 9941, 'cache_read_tokens': 552867, 'cache_write_tokens': 21797, 'reasoning_tokens': 0, 'estimated_cost_usd': 0.41865839999999993, 'visible_thinking_chars': 10544} 179.3
+19:35:59 yB0s2 attempt 1 complete
+19:47:20 yB0s1 attempt 1 complete
+19:47:20 yB0s1 complete {'input_tokens': 250, 'output_tokens': 117673, 'cache_read_tokens': 14250862, 'cache_write_tokens': 311982, 'reasoning_tokens': 0, 'estimated_cost_usd': 6.764542399999999, 'visible_thinking_chars': 93043} 3937.0
+19:47:20 yB0s2 complete {'input_tokens': 178, 'output_tokens': 82973, 'cache_read_tokens': 7040258, 'cache_write_tokens': 284200, 'reasoning_tokens': 0, 'estimated_cost_usd': 4.4892236, 'visible_thinking_chars': 67590} 3248.3
+19:48:00 yC1s1 attempt 1 complete
+19:48:00 yC1s1 complete {'input_tokens': 118, 'output_tokens': 43728, 'cache_read_tokens': 2825188, 'cache_write_tokens': 89806, 'reasoning_tokens': 0, 'estimated_cost_usd': 1.8890996, 'visible_thinking_chars': 34511} 720.7
+19:56:40 yC2s1 attempt 1 complete
+20:00:27 yC2s2 attempt 1 complete
+20:00:35 yC1s2 attempt 1 complete
+20:00:35 yC1s2 complete {'input_tokens': 124, 'output_tokens': 44830, 'cache_read_tokens': 2849514, 'cache_write_tokens': 80936, 'reasoning_tokens': 0, 'estimated_cost_usd': 1.8716787999999995, 'visible_thinking_chars': 35783} 794.9
+20:00:35 yC2s1 complete {'input_tokens': 110, 'output_tokens': 32143, 'cache_read_tokens': 2389399, 'cache_write_tokens': 71520, 'reasoning_tokens': 0, 'estimated_cost_usd': 1.4787798000000003, 'visible_thinking_chars': 24683} 519.9
+20:00:35 yC2s2 complete {'input_tokens': 82, 'output_tokens': 16859, 'cache_read_tokens': 811784, 'cache_write_tokens': 29612, 'reasoning_tokens': 0, 'estimated_cost_usd': 0.6479248, 'visible_thinking_chars': 15155} 227.4
+20:04:35 yC4s2 attempt 1 complete
+20:07:58 yC8s1 attempt 1 complete
+20:10:49 yC8s2 attempt 1 complete
+20:11:04 yC4s1 attempt 1 complete
+20:11:04 yC4s1 complete {'input_tokens': 108, 'output_tokens': 32287, 'cache_read_tokens': 2106502, 'cache_write_tokens': 64766, 'reasoning_tokens': 0, 'estimated_cost_usd': 1.3913024000000005, 'visible_thinking_chars': 25091} 637.1
+20:11:04 yC4s2 complete {'input_tokens': 76, 'output_tokens': 18340, 'cache_read_tokens': 775354, 'cache_write_tokens': 30902, 'reasoning_tokens': 0, 'estimated_cost_usd': 0.6766848, 'visible_thinking_chars': 17167} 240.7
+20:11:04 yC8s1 complete {'input_tokens': 76, 'output_tokens': 12158, 'cache_read_tokens': 755821, 'cache_write_tokens': 28599, 'reasoning_tokens': 0, 'estimated_cost_usd': 0.5376232000000001, 'visible_thinking_chars': 11932} 202.4
+20:11:04 yC8s2 complete {'input_tokens': 84, 'output_tokens': 10376, 'cache_read_tokens': 719775, 'cache_write_tokens': 23435, 'reasoning_tokens': 0, 'estimated_cost_usd': 0.4689859999999998, 'visible_thinking_chars': 10070} 171.4

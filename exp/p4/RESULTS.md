@@ -68,7 +68,7 @@ on 20 tasks; E D ≥ 0 in expectation). The max-effort session reached a 282 k-t
 
 High vs low: discordant 2/5 (McNemar one-sided p = 0.94): no gain from more thinking.
 
-## 2. §5 diagnostic verdicts
+## 2. §5 diagnostic verdicts (FIRST DRAFT — superseded by §6 below)
 
 | family | T1 ceiling (below Γ\*?) | T2 effort trend | T3 conversion | verdict |
 |---|---|---|---|---|
@@ -147,4 +147,48 @@ baseline, not a proven Bayes-optimal blind design, so the certificate is "knowle
   (same in every cell); the same 24 tasks are reused across cells (paired comparisons by McNemar); polar CPU uses
   `polar_cpu_s` because a polar cache shared across players makes actual CPU (`cpu_s`) near zero for repeated designs.
 * The airfoil evaluation ran on a second referee process (port 8798) instead of restarting unit `mti-eng-airfoil-sim`.
-* Fresh sets p4e and p4a are not yet revealed (reveal + verify commands in `COMMITMENTS.md`).
+* Fresh sets p4e and p4a were REVEALED in the round-1 revision (verified: commitments and answer keys MATCH); copies
+  with referee logs in `revealed/`.
+
+
+## 6. Round-1 re-analysis (`reanalysis_r1.py` -> `out/reanalysis_r1.json`; no new subject runs)
+
+Supersedes the verdicts of §2 and the airfoil baseline/certificate of §3. Decision rule of the revised diagnostic:
+margin eps = 0.25 bits; C1a (non-inferiority) needs an UPPER bound on Γ*_k, C1b may use any lower bound; neither
+rejects => unresolved.
+
+* **Logic.** Greedy Bayes queries on the ACTUAL 20 p4e tasks: 17/20 for each of 5 tie-break seeds (mean post-MAP
+  0.857; fails lg01, lg08, lg13 always). Agent at medium/high/xhigh fails exactly those three; low fails lg08, lg13
+  + 3 others; max fails all three + 2 others. Pooled 81/100 vs 0.85: p = 0.16 (per level 0.17 / 0.60). The first
+  draft's "below the ceiling (p < 1e-6), plateau, loss in query choice" compared with greedy on PRIOR draws (0.948)
+  and is withdrawn. Verdict: unresolved at every level (C1b p >= 0.72), no detectable effort effect
+  (max-low 0.00 [-0.20, 0.20], max-medium -0.10 [-0.26, 0.05], Newcombe 95%). All 20 functions are in the prior table.
+* **Battleship.** Exact conversion gap (p_max - p_chosen per shot) 0.011 / 0.0025 / 0.004 / 0.007 / 0.001; share at
+  argmax 0.74-0.86. Contamination: excess hits +0.009 [-0.011, 0.031] (first 3 shots +0.001); excess question
+  information -0.010 bits/question [-0.023, 0.005]. Session bootstrap low->medium [0.06, 0.42]; per-session gains
+  0.48/0.09/0.02/0.31. medium->max +0.02 [-0.04, 0.08]. Verdict: no upper bound on Γ*_k => C1a not testable;
+  every level unresolved at eps = 0.25 (low vs max-effort agent: Δ 0.25, C1b p = 0.52; rejects for eps <= 0.12).
+  Max Γ = 1.6254 -> 1.63 (was printed 1.62 by double rounding); max-low CI [0.105, 0.431].
+* **Airfoil baselines.** Seven zero-call rules (`exp/eng/airfoil_sim/blind_rules.py`): best = untuned thin-airfoil
+  window rule, s0_R = 67/400 = 0.1675 (one-sided 95% upper 0.201), 4/24 fresh. Ceiling 2.58 bits; every Γ 2.26 bits
+  below the first draft. The cd_max spec field = ceil(1.03 Cd*) is a function of XFOIL (300 distinct values over
+  400 prior tasks, <= 8.2 bits), so Λ = 1 is false; a rule that uses cd_max chose the same designs as the window rule.
+* **"Certificate" -> comparison with rule R (knowledge or internal computation beyond R).** A0 medium: 0.56 bits
+  (0.29 with s0 upper bound, 0.09 joint 97.5/97.5; binomial p = 0.0035, Holm 0.055; paired 8 vs 2, p = 0.055).
+  B0: 1.51 (1.25, 1.10) bits. A0 low/high: 0. Vs textbook argmax: 2.82 -> 2.19 with s0 upper bound.
+* **GP-BO references** on p4a (N = 0,1,2,4,8): textbook mean 0/.25/.42/.83/1.0; seeded with the window rule
+  .17/.375/.58/.83/.96; seeded with the agent's own B0 design .67/.875/.875/.96/1.0; agent C .67/.875/.92/.96/1.0.
+  The agent beats textbook-mean BO only at N = 1-2; BO started from the agent's own design matches it.
+* **Grading robustness.** Median drag margin of successful designs 1.7-2.9 % of the cap; cap 1 %: A0 10 -> 4,
+  C1 21 -> 9; cap 5 %: A0 10 -> 13. XFOIL with 200/120 panel nodes: Cd* shifts -1.0 % .. +0.8 %, A0/B0 unchanged,
+  <= 1 flip per cell. 2 of 150 successful submissions on interpolated polar points. (ITER 300, Ncrit +-0.5: see
+  `out/reanalysis_r1.json` -> robust.)
+* **Effort sweep statistics.** Effort levels ran in sequence (low 18:27 -> max 19:40-20:36 PST): time confound.
+  Holm over the 20 quoted tests: survivors = Battleship medium>low and max>low, airfoil A0 vs A4, B0 above rule R.
+  Airfoil A0 effort non-monotone: medium 10 vs high 4 (7 vs 1 discordant, two-sided p = 0.07).
+* **Max-effort airfoil.** Each of 4 attempts: 3 short calls with usage, one ~18-min call WITHOUT usage that the
+  harness treated as truncated at the 128k output limit (continuation prompt inserted), then the continuation call
+  returned stop_reason=refusal in 1-3 s. Unrecorded usage up to 512k output tokens / US$10.24 (totals are lower
+  bounds: 3.84-4.35 M tokens, US$172.14-182.38). Cell missing not at random.
+* **Reproducibility.** Battleship sweep log (exp/p3/battleship/data/ai_games.jsonl, 2,869 P4 lines incl. 34 pilot)
+  and driver logs (logs/) committed; logic/airfoil referee logs and answer keys in revealed/.

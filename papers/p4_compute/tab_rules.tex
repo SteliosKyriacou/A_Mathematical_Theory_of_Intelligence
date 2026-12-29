@@ -1,0 +1,18 @@
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+zero-call rule & prior (of 400) & 95\% upper bound & fresh (of 24)\\
+\midrule
+textbook argmax (first draft's $s_0$) & 14 (0.0350) & 0.054 & 1\\
+window rule, least textbook drag ($R$) & 67 (0.1675) & 0.201 & 4\\
+window rule, aim at window centre & 57 (0.1425) & 0.174 & 5\\
+window rule, prefer drag below stated cap & 67 (0.1675) & 0.201 & 4\\
+window rule, handbook slope 0.1/deg & 9 (0.0225) & 0.039 & 0\\
+handbook slope, aim at centre & 1 (0.0025) & 0.012 & 0\\
+handbook slope, prefer drag below cap & 9 (0.0225) & 0.039 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Zero-call design rules for the airfoil family, fixed in the revision before they were evaluated (textbook aerodynamics and the stated specification only; nothing fitted to XFOIL). Prior tasks: the 400 tasks (seed 11) of the reference study. Code: \anonpath{exp/eng/airfoil\_sim/blind\_rules.py}{experiments/airfoil/blind\_rules.py}.}
+\label{tab:rules}
+\end{table}

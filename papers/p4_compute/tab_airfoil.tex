@@ -2,19 +2,19 @@
 \centering\footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}llrrrrrrrr@{}}
+\begin{tabular}{@{}llrrrrrrrrr@{}}
 \toprule
-condition & $N$ & \shortstack[r]{success\\{}[95\% CI]} & \shortstack[r]{$\Gamma$\\(bits)} & \shortstack[r]{calls\\used} & \shortstack[r]{XFOIL\\CPU-s} & \shortstack[r]{GP-BO\\(textbook)} & \shortstack[r]{GP-BO\\(const.)} & \shortstack[r]{output\\tokens/task} & \shortstack[r]{USD\\(cell)}\\
+condition & $N$ & \shortstack[r]{success\\{}[95\% CI]} & \shortstack[r]{$\Gamma$ vs\\rule (bits)} & \shortstack[r]{calls\\used} & \shortstack[r]{XFOIL\\CPU-s} & \shortstack[r]{GP-BO\\(textbook)} & \shortstack[r]{GP-BO\\(rule seed)} & \shortstack[r]{GP-BO\\(agent seed)} & \shortstack[r]{output\\tokens/task} & \shortstack[r]{USD\\(cell)}\\
 \midrule
-A reasoning & 0 & 10/24 [0.22, 0.63] & 3.57 & 0.00 & 0.0 & 0.00 & 0.00 & 2,022 & 1.45\\
-A reasoning & 4 & 23/24 [0.79, 1.00] & 4.78 & 2.00 & 4.4 & 0.83 & 0.04 & 1,348 & 1.25\\
-B own code & 0 & 16/24 [0.45, 0.84] & 4.25 & 0.00 & 0.0 & 0.00 & 0.00 & 8,360 & 11.25\\
-C code + sim. & 1 & 21/24 [0.68, 0.97] & 4.64 & 1.00 & 2.4 & 0.25 & 0.00 & 3,690 & 3.76\\
-C code + sim. & 2 & 22/24 [0.73, 0.99] & 4.71 & 1.62 & 4.0 & 0.42 & 0.00 & 2,042 & 2.13\\
-C code + sim. & 4 & 23/24 [0.79, 1.00] & 4.78 & 1.67 & 3.5 & 0.83 & 0.04 & 2,109 & 2.07\\
-C code + sim. & 8 & 24/24 [0.86, 1.00] & 4.84 & 2.67 & 6.2 & 1.00 & 0.92 & 939 & 1.01\\
+A reasoning & 0 & 10/24 [0.22, 0.63] & 1.31 & 0.00 & 0.0 & 0.00 & 0.17 & -- & 2,022 & 1.45\\
+A reasoning & 4 & 23/24 [0.79, 1.00] & 2.52 & 2.00 & 4.4 & 0.83 & 0.83 & -- & 1,348 & 1.25\\
+B own code & 0 & 16/24 [0.45, 0.84] & 1.99 & 0.00 & 0.0 & 0.00 & 0.17 & -- & 8,360 & 11.25\\
+C code + sim. & 1 & 21/24 [0.68, 0.97] & 2.39 & 1.00 & 2.4 & 0.25 & 0.38 & 0.88 & 3,690 & 3.76\\
+C code + sim. & 2 & 22/24 [0.73, 0.99] & 2.45 & 1.62 & 4.0 & 0.42 & 0.58 & 0.88 & 2,042 & 2.13\\
+C code + sim. & 4 & 23/24 [0.79, 1.00] & 2.52 & 1.67 & 3.5 & 0.83 & 0.83 & 0.96 & 2,109 & 2.07\\
+C code + sim. & 8 & 24/24 [0.86, 1.00] & 2.58 & 2.67 & 6.2 & 1.00 & 0.96 & 1.00 & 939 & 1.01\\
 \bottomrule
 \end{tabular}}
-\caption{Airfoil with a simulator budget (fresh committed set of 24 tasks, \texttt{claude-opus-5-5} at medium effort, two sessions of 12 tasks per cell). $\Gamma=\log_2(s/s_0)$ against the textbook design ($s_0=0.035$ on 400 prior tasks; ceiling 4.84 bits). XFOIL CPU-s: CPU seconds of the polars the calls required, per task. GP-BO columns: success of the Bayesian-optimisation reference agents with the same budget $N$ on the same tasks. Source: \file{results/paper\_numbers.json}.}
+\caption{Airfoil with a simulator budget (fresh committed set of 24 tasks, \texttt{claude-opus-5-5} at medium effort, two sessions of 12 tasks per cell). $\Gamma=\log_2(s/s_0)$ against the untuned thin-airfoil window rule ($s_0=0.1675$ on 400 prior tasks; ceiling 2.58 bits); against the textbook argmax design of the first draft ($s_0=0.035$) every $\Gamma$ is 2.26 bits larger. XFOIL CPU-s: CPU seconds of the polars the calls required, per task. GP-BO columns: success of Bayesian-optimisation reference agents with the same budget $N$ on the same tasks, with the textbook model as prior mean, and with that prior but the window rule's design (rule seed) or the agent's own condition-B design (agent seed, condition C only) as zero-call submission and first query. Source: \file{results/paper\_numbers.json}.}
 \label{tab:airfoil}
 \end{table}

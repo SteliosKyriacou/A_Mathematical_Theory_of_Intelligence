@@ -1,0 +1,1 @@
+17:42:49 test_p4afC_low complete {'input_tokens': 14, 'output_tokens': 1130, 'cache_read_tokens': 31781, 'cache_write_tokens': 7872, 'reasoning_tokens': 0, 'estimated_cost_usd': 0.06837220000000001, 'visible_thinking_chars': 485} 23.5

@@ -1,0 +1,1 @@
+17:43:08 test_p4lg_low complete {'input_tokens': 20, 'output_tokens': 3462, 'cache_read_tokens': 65788, 'cache_write_tokens': 11468, 'reasoning_tokens': 0, 'estimated_cost_usd': 0.13981760000000001, 'visible_thinking_chars': 1160} 42.6

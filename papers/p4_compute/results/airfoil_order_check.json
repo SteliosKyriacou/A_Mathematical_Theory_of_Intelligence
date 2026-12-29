@@ -12,7 +12,8 @@
    1,
    2
   ],
-  "first_half_cert_bits": 2.81
+  "first_half_cert_bits_textbook": 2.81,
+  "first_half_cert_bits_R": 0.55
  },
  "B0": {
   "first_half": [
@@ -27,7 +28,8 @@
    1,
    2
   ],
-  "first_half_cert_bits": 3.48
+  "first_half_cert_bits_textbook": 3.48,
+  "first_half_cert_bits_R": 1.22
  },
  "A0low": {
   "first_half": [
@@ -42,7 +44,8 @@
    1,
    2
   ],
-  "first_half_cert_bits": 1.81
+  "first_half_cert_bits_textbook": 1.81,
+  "first_half_cert_bits_R": 0.0
  },
  "A0high": {
   "first_half": [
@@ -57,6 +60,7 @@
    1,
    2
   ],
-  "first_half_cert_bits": -3.04
+  "first_half_cert_bits_textbook": -3.04,
+  "first_half_cert_bits_R": 0.0
  }
 }

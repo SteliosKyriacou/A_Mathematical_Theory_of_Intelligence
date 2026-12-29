@@ -29,10 +29,14 @@ OUT = os.path.join(HERE, "out")
 EFF = ["low", "medium", "high", "xhigh", "max"]
 ECODE = {str(i + 1): e for i, e in enumerate(EFF)}
 LOGIC_LOG = os.path.join(REPO, "exp/eng/logic/secrets/private/p4e/referee_log.jsonl")
+if not os.path.exists(LOGIC_LOG):          # revealed copy (round-1 revision): exp/p4/revealed/
+    LOGIC_LOG = os.path.join(HERE, "revealed/logic_p4e/referee_log.jsonl")
 LOGIC_TABLE = os.path.join(REPO, "exp/eng/logic/out/prior_table.npz")
 LOGIC_S0 = json.load(open(os.path.join(REPO, "exp/eng/logic/out/s0.json")))["s0"]
 LOGIC_CAL = json.load(open(os.path.join(REPO, "exp/eng/logic/out/calibration.json")))
 AF_LOG = os.path.join(REPO, "exp/eng/airfoil_sim/secrets/private/p4a/referee_log.jsonl")
+if not os.path.exists(AF_LOG):
+    AF_LOG = os.path.join(HERE, "revealed/airfoil_p4a/referee_log.jsonl")
 AF_REFS_SET = json.load(open(os.path.join(OUT, "airfoil_p4a_refs.json")))["summary"]
 AF_REFS_PRIOR = json.load(open(os.path.join(REPO, "exp/eng/airfoil_sim/out/references.json")))
 S0_TAT_PRIOR = AF_REFS_PRIOR["prior"]["tat_rank"]["s"][0]          # 0.035 on 400 prior tasks

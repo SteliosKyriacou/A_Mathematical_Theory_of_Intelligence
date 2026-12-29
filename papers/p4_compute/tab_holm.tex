@@ -1,0 +1,31 @@
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+test & raw $p$ & Holm-adjusted $p$\\
+\midrule
+Airfoil B0 $>$ window rule (binomial, one-sided) & $<10^{-4}$ & $<0.001$ $\ast$\\
+Battleship: max $>$ low (board bootstrap, one-sided) & 0.0001 & 0.002 $\ast$\\
+Airfoil A0 vs A4 (McNemar, two-sided) & 0.0002 & 0.004 $\ast$\\
+Battleship: medium $>$ low (board bootstrap, one-sided) & 0.0009 & 0.015 $\ast$\\
+Airfoil A0 $>$ window rule (binomial, one-sided) & 0.0035 & 0.056\\
+Airfoil B0 vs C8 (McNemar, two-sided) & 0.0078 & 0.117\\
+Airfoil B0 vs C4 (McNemar, two-sided) & 0.039 & 0.547\\
+Airfoil B0 vs C2 (McNemar, two-sided) & 0.070 & 0.914\\
+Airfoil A0: medium vs high (McNemar, two-sided) & 0.070 & 0.914\\
+Airfoil A0 vs B0 (McNemar, two-sided) & 0.109 & 1.000\\
+Logic: pooled success $<$ greedy on the tasks (one-sided) & 0.163 & 1.000\\
+Battleship: excess question information $\ne0$ & 0.190 & 1.000\\
+Airfoil B0 vs C1 (McNemar, two-sided) & 0.227 & 1.000\\
+Airfoil C1 vs C8 (McNemar, two-sided) & 0.250 & 1.000\\
+Battleship: excess hits $\ne0$ (contamination) & 0.381 & 1.000\\
+Battleship: max vs medium (two-sided) & 0.480 & 1.000\\
+Logic: max vs medium (McNemar, two-sided) & 0.500 & 1.000\\
+Logic: max $>$ low (McNemar, one-sided) & 0.688 & 1.000\\
+Airfoil A0: high $>$ low (McNemar, one-sided) & 0.938 & 1.000\\
+Airfoil A4 vs C4 (McNemar, two-sided) & 1.000 & 1.000\\
+\bottomrule
+\end{tabular}
+\caption{The family of 20 inferential tests quoted in Section~\ref{sec:experiments}, with Holm's step-down adjustment ($\ast$: below 0.05 after adjustment). Bootstrap $p$-values have resolution $10^{-4}$. Source: \file{results/paper\_numbers.json} (\texttt{holm}).}
+\label{tab:holm}
+\end{table}
