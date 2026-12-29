@@ -1,4 +1,7 @@
-# P4 experiments: the price of computation (infrastructure; no full sweep run yet)
+# P4 experiments: the price of computation
+
+**Results of the full sweep (28 Dec 2026): `RESULTS.md`** (effort sweep on Battleship T / logic p4e / airfoil A0,
+airfoil simulator-budget cells A/B/C on the fresh set p4a, §5 diagnostic, N = 0 certificate; 172 USD).
 
 ## Components
 

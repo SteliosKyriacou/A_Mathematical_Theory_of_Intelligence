@@ -86,6 +86,13 @@ def plan(family=None):
                 for k, r in enumerate([range(1, 13), range(13, 25)], 1):
                     S[f"y{cond}{N}s{k}"] = dict(family="airfoil", effort="medium", cond=cond, N=N,
                                                 games=["as%02d" % i for i in r])
+    if family in (None, "afeff"):
+        # added after the medium-effort airfoil cells: condition A (N = 0) at the other effort levels, for the
+        # airfoil effort trend (diagnostic T2 for the computation-limited-by-construction family)
+        for e in ("low", "high", "max"):
+            for k, r in enumerate([range(1, 13), range(13, 25)], 1):
+                S[f"z{ECODE[e]}A0s{k}"] = dict(family="airfoil", effort=e, cond="A", N=0,
+                                              games=["as%02d" % i for i in r])
     return S
 
 
@@ -135,14 +142,12 @@ def resume_prompt(pid, s, inprog, remaining):
 
 
 def cumulative_cost(pids):
-    """USD of all sandbox sessions of the sweep players (state.db; includes sessions still running)."""
+    """USD of all sandbox-profile sessions started since MTI_P4_T0 (state.db, updated live, so sessions still running
+    are included).  state.db does not record the cwd, so every sandbox session after T0 counts (conservative: the
+    sandbox profile is used only by this sweep while it runs).  `pids` is kept for the interface."""
     c = sqlite3.connect("file:%s?mode=ro" % P3.PROFILE_DB, uri=True)
-    tot = 0.0
-    for cwd, cost, st in c.execute("select cwd, estimated_cost_usd, started_at from sessions where started_at >= ?",
-                                   (SWEEP_T0,)):
-        if cwd and os.path.basename(cwd.rstrip("/")) in pids:
-            tot += cost or 0.0
-    return tot
+    r = c.execute("select sum(coalesce(estimated_cost_usd,0)) from sessions where started_at >= ?", (SWEEP_T0,)).fetchone()
+    return r[0] or 0.0
 
 
 def _get(url, headers=None):
@@ -281,7 +286,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["plan", "pilot", "run", "tokens", "status", "cost"])
     ap.add_argument("arg", nargs="?")
-    ap.add_argument("--family", choices=["bs", "logic", "airfoil"])
+    ap.add_argument("--family", choices=["bs", "logic", "airfoil", "afeff"])
     ap.add_argument("--cond", default="A")
     ap.add_argument("--effort", default="low")
     ap.add_argument("--efforts", default="")

@@ -32,6 +32,21 @@ PUBLISH: mti-fresh-v2 family=airfoil_sim tag=p4a git=6b78318e4ee73fb5e30f5dfc058
 * This line was committed and pushed to git BEFORE the beacon round (02:32:15 UTC) and before generation
   (protocol followed; the generate wrapper allows HEAD to differ from the committed commit only outside the
   generator paths, i.e. by this publish commit).  Generation details and tasks_sha256 are appended below.
+* Beacon: drand quicknet round 35236057 (published 02:32:15 UTC), randomness
+  `0c7cc70f46bd33d6994c923a069f860cf8b6d6feef5a3b73596d4c6ecb52a616`; set generated at ~02:32:40 UTC
+  (successful designs per task: 3 2 1 3 2 3 2 3 2 2 2 2 7 3 4 4 4 2 2 5 4 3 8 2):
+
+```
+PUBLISH: mti-fresh-v2 family=airfoil_sim tag=p4a tasks_sha256=b3af83d60a67c60e77d2bb4a6ec6dbdec20984d2ea493c794e2975838a2601e5
+```
+
+* Served by a SECOND referee process on 127.0.0.1:8798 (`secrets/private/p4a/start_referee.sh`: MTI_TASKS /
+  MTI_LOG / MTI_PLAYERS / MTI_POLAR_CACHE in the private dir, live XFOIL, feedback withheld); the pilot unit
+  `mti-eng-airfoil-sim` on 8796 was not restarted or modified.  Players y<cond><N>s<j> (14) and z<k>A0s<j> (6),
+  registered with `players.py add --file secrets/private/p4a/players.json`.
+* Reveal after the evaluation: `python exp/eng/airfoil_sim/fresh_set.py reveal --family airfoil_sim --tag p4a`, then
+  `verify ... --git-commit 6b78318e... --beacon-spec 'drand quicknet round 35236057' --beacon-value 0c7cc70f...
+  --tasks-sha256 b3af83d6...`.
 
 ## airfoil_sim pilot set
 
