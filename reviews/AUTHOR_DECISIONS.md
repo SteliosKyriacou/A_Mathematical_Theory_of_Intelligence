@@ -4,3 +4,4 @@
 - 2026-12-28: No Wordle anywhere in the series (P1, P3, Lean); replace with Battleship plus another game of similar quality with clean human data.
 - 2026-12-28: Compare several Anthropic models, not only claude-opus-5-5.
 - 2026-12-28: No second human-data game: Battleship (P3) and the P2 engineering tasks are the empirical program for now. Multi-model comparison trimmed to 5 configurations (Haiku 4.5, Haiku 5.5, Sonnet 5.6, Opus 5.6, Opus 5.5 low reasoning).
+- 2026-12-28: P1-P3 treated as final after round 4 (snapshot branch v1). Pricing of computation becomes a new paper P4 (papers/p4_compute).
