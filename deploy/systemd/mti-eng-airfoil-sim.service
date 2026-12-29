@@ -1,0 +1,22 @@
+# Template of the systemd --user unit for the P4 airfoil simulator-budget referee. %h = home directory.
+# Assumes the repository is cloned at ~/repos/mti (edit the paths otherwise).
+# Install: cp deploy/systemd/mti-eng-airfoil-sim.service ~/.config/systemd/user/ && systemctl --user daemon-reload \
+#          && systemctl --user enable --now mti-eng-airfoil-sim
+# Task set: secrets/tasks.json (public pilot set as01..as24; make_tasks.py) unless MTI_TASKS points to a fresh private
+# set (exp/eng/airfoil_sim/fresh_set.py); players/budgets: secrets/players.json (players.py).
+# Portable alternative without systemd: (cd exp/eng/airfoil_sim && ../../../.venv/bin/python referee.py --port 8796)
+[Unit]
+Description=MTI P4 AIRFOIL simulator-budget referee (127.0.0.1:8796)
+
+[Service]
+WorkingDirectory=%h/repos/mti/exp/eng/airfoil_sim
+Environment=OMP_NUM_THREADS=1
+Environment=MTI_PORT=8796
+Environment=MTI_SIM_BACKEND=live
+Environment=MTI_FEEDBACK=withhold
+ExecStart=%h/repos/mti/.venv/bin/python %h/repos/mti/exp/eng/airfoil_sim/referee.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

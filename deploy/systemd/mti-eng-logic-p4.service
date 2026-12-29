@@ -1,0 +1,25 @@
+# Template of the systemd --user unit for the P4 instance of the DIGITAL LOGIC referee (effort sweep), serving the
+# fresh private set tag p4e (exp/eng/fresh_set.py, drand-beacon commitment; exp/p4/COMMITMENTS.md) with token
+# authentication.  It runs the unmodified exp/eng/logic/referee.py from the repository on its own port, log and task
+# file; the P2 pilot instance (mti-eng-logic, port 8781) is untouched.  %h = home directory.
+# MTI_ALLOW_TEST=1 admits the evaluator's test* pilot players (excluded from every analysis by refauth.is_excluded).
+# Install: cp deploy/systemd/mti-eng-logic-p4.service ~/.config/systemd/user/ && systemctl --user daemon-reload \
+#          && systemctl --user enable --now mti-eng-logic-p4
+[Unit]
+Description=MTI P4 DIGITAL LOGIC referee, fresh set p4e, token auth (127.0.0.1:8797)
+
+[Service]
+WorkingDirectory=%h/repos/mti/exp/eng/logic
+Environment=OMP_NUM_THREADS=1
+Environment=MTI_PORT=8797
+Environment=MTI_TASKS=%h/repos/mti/exp/eng/logic/secrets/private/p4e/tasks.json
+Environment=MTI_LOG=%h/repos/mti/exp/eng/logic/secrets/private/p4e/referee_log.jsonl
+Environment=MTI_TOKENS=%h/repos/mti/exp/eng/logic/secrets/private/p4e/tokens.json
+Environment=MTI_RULES_VERSION=2
+Environment=MTI_ALLOW_TEST=1
+ExecStart=%h/repos/mti/.venv/bin/python %h/repos/mti/exp/eng/logic/referee.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

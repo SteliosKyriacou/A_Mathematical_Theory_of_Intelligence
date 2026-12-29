@@ -1,0 +1,171 @@
+{
+ "n": 8,
+ "seed": 0,
+ "all_identical": true,
+ "fine_cpu_s_per_polar_mean": 2.288875,
+ "coarse_cpu_s_per_polar_mean": 0.214375,
+ "fine": [
+  {
+   "code": "3618",
+   "flow": [
+    2500000.0,
+    4.0
+   ],
+   "cpu_s": 1.33,
+   "points": 73,
+   "identical": true
+  },
+  {
+   "code": "1210",
+   "flow": [
+    1000000.0,
+    7.0
+   ],
+   "cpu_s": 0.896,
+   "points": 73,
+   "identical": true
+  },
+  {
+   "code": "5210",
+   "flow": [
+    2500000.0,
+    7.0
+   ],
+   "cpu_s": 3.1,
+   "points": 73,
+   "identical": true
+  },
+  {
+   "code": "4212",
+   "flow": [
+    1000000.0,
+    7.0
+   ],
+   "cpu_s": 0.962,
+   "points": 73,
+   "identical": true
+  },
+  {
+   "code": "4612",
+   "flow": [
+    1000000.0,
+    10.0
+   ],
+   "cpu_s": 3.424,
+   "points": 73,
+   "identical": true
+  },
+  {
+   "code": "5418",
+   "flow": [
+    1000000.0,
+    4.0
+   ],
+   "cpu_s": 2.284,
+   "points": 73,
+   "identical": true
+  },
+  {
+   "code": "4618",
+   "flow": [
+    400000.0,
+    10.0
+   ],
+   "cpu_s": 5.207,
+   "points": 73,
+   "identical": true
+  },
+  {
+   "code": "3212",
+   "flow": [
+    400000.0,
+    10.0
+   ],
+   "cpu_s": 1.108,
+   "points": 73,
+   "identical": true
+  }
+ ],
+ "coarse": [
+  {
+   "code": "3618",
+   "flow": [
+    2500000.0,
+    4.0
+   ],
+   "cpu_s": 0.188,
+   "points": 72,
+   "identical": true
+  },
+  {
+   "code": "1210",
+   "flow": [
+    1000000.0,
+    7.0
+   ],
+   "cpu_s": 0.193,
+   "points": 72,
+   "identical": true
+  },
+  {
+   "code": "5210",
+   "flow": [
+    2500000.0,
+    7.0
+   ],
+   "cpu_s": 0.339,
+   "points": 52,
+   "identical": true
+  },
+  {
+   "code": "4212",
+   "flow": [
+    1000000.0,
+    7.0
+   ],
+   "cpu_s": 0.222,
+   "points": 71,
+   "identical": true
+  },
+  {
+   "code": "4612",
+   "flow": [
+    1000000.0,
+    10.0
+   ],
+   "cpu_s": 0.177,
+   "points": 73,
+   "identical": true
+  },
+  {
+   "code": "5418",
+   "flow": [
+    1000000.0,
+    4.0
+   ],
+   "cpu_s": 0.187,
+   "points": 72,
+   "identical": true
+  },
+  {
+   "code": "4618",
+   "flow": [
+    400000.0,
+    10.0
+   ],
+   "cpu_s": 0.195,
+   "points": 72,
+   "identical": true
+  },
+  {
+   "code": "3212",
+   "flow": [
+    400000.0,
+    10.0
+   ],
+   "cpu_s": 0.214,
+   "points": 72,
+   "identical": true
+  }
+ ]
+}

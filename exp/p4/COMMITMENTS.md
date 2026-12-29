@@ -1,0 +1,32 @@
+# P4 task-set commitments (exp/eng/fresh_set.py protocol, mti-fresh-v2)
+
+Every commitment made for P4 is listed here (rule against seed shopping: one commitment per tag, all reported).
+
+## logic / p4e (effort sweep, referee 127.0.0.1:8797, unit mti-eng-logic-p4)
+
+```
+PUBLISH: mti-fresh-v2 family=logic tag=p4e git=846635b38a5dabb24e3a3a2edf5f0b3ec4a461a0 beacon='drand quicknet round 35235007' committed=2026-12-29T01:38:16.334299+00:00 sha256=6180aed75597bf8281307aa77bca28e63144dc2b74edd31ca21c6be5a0c9f6f6
+PUBLISH: mti-fresh-v2 family=logic tag=p4e tasks_sha256=b09a1ed78defb9c693e47e77460b0bffdad2308ed24eacabfd467377f00312bb
+```
+
+* The commitment names a FUTURE drand quicknet round (chain hash
+  52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971), about 90 s after the commit; the round was
+  published at ~01:39:50 UTC with randomness
+  `b7a86113b5fcc1a9748835a9b50a7e1c4def55910d13c905cec4833558fb6db3`; the set was generated at
+  2026-12-29T01:40:03 UTC.  Task seed = SHA-256(seed | beacon value), so the evaluator could not choose the set even
+  though the commitment line was published (this file, git) only after generation.
+* Deviation from the protocol text: the commitment was not posted publicly before generation; the beacon makes this
+  immaterial for seed choice (the seed was fixed, in a mode-600 file, before the beacon round existed).
+* Players: 10 sweep players x1lA1 .. x5lA2 (two per effort level) and 5 test players test_p4lg_<effort>, tokens issued
+  with `exp/eng/refauth.py issue` (hashes in the private tokens.json; plaintexts for the driver in
+  exp/p4/secrets/logic_tokens.json, git-ignored).
+* Reveal after the sweep: `python exp/eng/fresh_set.py reveal --family logic --tag p4e`, then anyone can run `verify`
+  with `--beacon-spec 'drand quicknet round 35235007' --beacon-value <value> --tasks-sha256 b09a1ed7...`.
+
+## airfoil_sim
+
+No fresh set yet.  Pilot sessions use the public pilot set as01..as24 (seeds 2027 + 900 + i; key in
+exp/eng/airfoil_sim/secrets/tasks.json, git-ignored but regenerable by `make_tasks.py`, hence NOT a fresh test).
+For the evaluation: commit exp/eng/airfoil_sim, then
+`python exp/eng/airfoil_sim/fresh_set.py commit --family airfoil_sim --tag <tag> --beacon 'drand quicknet round R'`,
+generate after round R, and start the referee with MTI_TASKS / MTI_LOG / MTI_PLAYERS pointing into the private dir.
