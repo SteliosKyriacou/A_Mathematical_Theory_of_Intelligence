@@ -432,7 +432,7 @@ for c in ["A0", "A4", "B0", "C1", "C2", "C4", "C8"]:
         "{:,}".format(v["tok"]), f(v["usd_cell"])))
 ta += [r"\bottomrule", r"\end{tabular}}",
        (r"\caption{Airfoil with a simulator budget (fresh committed set of 24 tasks, \texttt{claude-opus-5-5} at medium effort, two sessions of 12 tasks per cell). "
-        r"$\Gamma=\log_2(s/s_0)$ against the untuned thin-airfoil window rule ($s_0=%s$ on 400 prior tasks; ceiling %s bits); against the textbook argmax design of the first draft ($s_0=0.035$) every $\Gamma$ is %s bits larger. "
+        r"$\Gamma=\log_2(s/s_0)$ against the untuned thin-airfoil window rule ($s_0=%s$ on 400 prior tasks; ceiling %s bits); against the textbook argmax design ($s_0=0.035$) every $\Gamma$ is %s bits larger. "
         r"XFOIL CPU-s: CPU seconds of the polars the calls required, per task. GP-BO columns: success of Bayesian-optimisation reference agents with the same budget $N$ on the same tasks, with the textbook model as prior mean, and with that prior but the window rule's design (rule seed) or the agent's own condition-B design (agent seed, condition C only) as zero-call submission and first query. Source: \file{results/paper\_numbers.json}.}") % (
            f(S0R, 4), f(RA["ceiling_R"]), f(l2(S0R / A["s0_tat_prior"]))),
        r"\label{tab:airfoil}", r"\end{table}"]
@@ -466,7 +466,7 @@ th = [r"\begin{table}[h]", r"\centering\footnotesize", r"\begin{tabular}{@{}lrr@
 open(os.path.join(P4, "tab_holm.tex"), "w").write("\n".join(th) + "\n")
 
 # blind rules (appendix)
-RN = {"textbook_argmax": "textbook argmax (first draft's $s_0$)", "window_fp": "window rule, least textbook drag ($R$)",
+RN = {"textbook_argmax": "textbook argmax design", "window_fp": "window rule, least textbook drag ($R$)",
       "window_centre": "window rule, aim at window centre", "window_fp_cd": "window rule, prefer drag below stated cap",
       "window_a0": "window rule, handbook slope 0.1/deg", "window_a0_centre": "handbook slope, aim at centre",
       "window_a0_cd": "handbook slope, prefer drag below cap"}

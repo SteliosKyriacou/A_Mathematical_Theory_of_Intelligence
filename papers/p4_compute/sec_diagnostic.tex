@@ -1,33 +1,61 @@
 \section{Diagnosing the Binding Resource}
 \label{sec:diagnostic}
 
-For a task with an experiment or call budget $k$ and an agent family indexed by effort $T$ (thinking tokens, posterior samples, CPU time), let $\Gamma(k,T)$ be the agent's control, $\Gs_k$ the information ceiling (the attainable control of the best $k$-experiment strategy, computed from the exact posterior), and $\Gs(S,P_\tau)$ the attainable control of the agent's own experience (P1's per-game estimator: the Bayes value given the transcript the agent actually collected).
+For a task with an experiment or call budget $k$ and an agent family indexed by effort $T$ (thinking tokens, posterior samples, CPU time), let $\Gamma(k,T)$ be the agent's control, $\Gs_k$ the information ceiling (the attainable control of the best $k$-experiment strategy, computed from the exact posterior), $\Gs_{T,k}$ the attainable control of the best $k$-experiment strategy and policy within $\cQ_T$, and $\Gs(S,P_\tau)$ the attainable control of the agent's own experience (the Bayes value given the transcript the agent actually collected, estimated per game; Lemma~\ref{lem:p1-acq}).
 
-\begin{definition}[Binding resource]\label{def:binding}
-At $(k,T)$ the agent is \emph{information-limited} if $\Gamma(k,T)\ge\Gs_k-\epsilon$; \emph{computation-limited} if $\Gamma(k,T)<\Gs_k-\epsilon$ and $\Gamma(k,T')>\Gamma(k,T)+\epsilon$ for some $T'>T$; and \emph{plateaued} if it is below the ceiling and flat in $T$, i.e.\ limited by something that more effort of this kind does not buy (representation, habits of query choice or of conversion).
+\begin{definition}[Binding resource, with margin $\epsilon$]\label{def:binding}
+Fix a margin $\epsilon>0$ in bits. At $(k,T)$ the agent is \emph{information-limited} if $\Gamma(k,T)\ge\Gs_k-\epsilon$, and \emph{computation-limited} if $\Gamma(k,T)<\Gs_k-\epsilon$. A computation-limited agent is \emph{effort-responsive} if $\Gamma(k,T')>\Gamma(k,T)+\epsilon$ for some $T'>T$ in the effort dimension studied, and \emph{flat in effort} otherwise.
 \end{definition}
 
+Because $\Gs_k$ is attainable with the same experiment budget, an agent more than $\epsilon$ below it is limited by computation in the broad sense: in choosing its experiments (acquisition) or in using their answers (conversion). Choosing better questions is computation. ``Flat in effort'' means that the shortfall is not bought by the effort knob under study (for a language model, more thinking tokens); it may still be removed by other computation, such as code or a better algorithm.
+
 \begin{proposition}[What each observable certifies]\label{prop:diag}
-(a) $\Gamma(k,T)\le\Gs_{T,k}\le\Gs_k$. An observed $\Gamma(k,T)<\Gs_k$ certifies that \emph{this agent} is not at the information limit; it certifies $\Gs_{T,k}<\Gs_k$ for the \emph{task} only if no agent with budget $T$ does better: lower bounds on $\Gs_{T,k}$ come from better agents, upper bounds only from theorems such as those of Section~\ref{sec:instances}.
-(b) Per game $i$, let $D_i=\max_a\E[S\mid\text{transcript}_i]-S_i$. Under a fixed strategy with recorded coins, $\E D=s^*(S,P_\tau)-s\ge0$, with equality if and only if the agent's actions are Bayes given its own information almost surely; a significant $\E D>0$ certifies \emph{conversion} loss, a computation-type loss that no additional experiment removes.
-(c) If $\Gamma(k,T)$ follows $\Gs_k$ as $k$ varies at fixed $T$ and the conversion loss is near zero, the binding resource is information, or the choice of experiments (acquisition).
+(a) $\Gamma(k,T)\le\Gs_{T,k}\le\Gs_k$. An observed $\Gamma(k,T)<\Gs_k$ certifies that \emph{this agent} is not at the information limit; it certifies $\Gs_{T,k}<\Gs_k$ for the \emph{task} only if no agent with budget $T$ does better. Lower bounds on $\Gs_k$ come from better agents with the same channel; upper bounds only from theorems or exact computation.
+(b) Assume the strategy is \emph{non-anticipating}: queries and actions depend on $\theta$ only through the transcript and recorded private coins. Per game $i$, let $D_i=\max_a\E[S\mid\text{transcript}_i]-S_i$. Then $\E D=s^*(S,P_\tau)-s\ge0$, with equality if and only if the agent's actions are Bayes given its own information almost surely; a significant $\E D>0$ certifies \emph{conversion} loss, which no additional experiment removes. Side information correlated with $\theta$ (for example memorised public boards) breaks non-anticipation and can make $\E D<0$; a significantly negative $\E D$ is therefore a contamination signal.
 \end{proposition}
 
-\paragraph{Test design.} At an operating point $(k,T_0)$ and a higher effort $T_{\max}$, with $n$ games per cell and one-sided level $0.05$: (T1) \emph{ceiling}, $H_0:s(k,T_0)\ge s^*_k$, by an exact binomial test (a two-sample test if $s^*_k$ is a Monte Carlo estimate); (T2) \emph{effort trend}, $H_0:s(k,T_{\max})\le s(k,T_0)$, by a two-proportion or paired test; (T3) \emph{conversion}, $H_0:\E D=0$, by a paired $t$-test. Not rejecting T1 labels the cell information-limited; rejecting T1 and T2 labels it computation-limited; rejecting T1 but not T2 labels it a plateau, reported with T3's conversion loss in bits. In a simulation with a needle-search task ($N=20$ cells, $k=6$ probes, $s^*_k=0.35$) and synthetic agents of each type (100 replications), correct classification at $n=50$, 100, 200, 400 and 800 games per cell was 0.97, 0.94, 0.94, 0.96, 0.97 for information-limited agents (about $1-\alpha$ by design), 0.26, 0.60, 0.86, 0.99, 1.00 for computation-limited agents and 0.37, 0.62, 0.90, 0.95, 0.95 for plateaued agents (\file{scripts/diagnostic\_power.py}). About 400 games per cell are needed for reliable labels; the experiments of Section~\ref{sec:experiments} have 18--24 per cell and are pilot-scale.
+\paragraph{Test design.} At an operating point $(k,T_0)$ and a higher effort $T_{\max}$, with $n$ games per cell, one-sided level $\alpha=0.05$ and $s_\epsilon=s^*_k2^{-\epsilon}$:
+(C1a) \emph{at the ceiling} (non-inferiority), $H_0:s(k,T_0)\le s_\epsilon$; rejection labels the cell information-limited.
+(C1b) \emph{below the ceiling by more than $\epsilon$}, $H_0:s(k,T_0)\ge s_\epsilon$; rejection labels it computation-limited.
+If neither rejects, the cell is \emph{unresolved}.
+(C2) \emph{effort gain larger than $\epsilon$}, $H_0:s(k,T_{\max})\le2^\epsilon s(k,T_0)$; rejection labels a computation-limited cell effort-responsive.
+(C3) \emph{conversion}, $H_0:\E D=0$, by a paired test on the exact posterior gap where the posterior is available.
+C1a and C1b use an exact binomial test when $s^*_k$ is known and a two-sample test when it is a Monte Carlo estimate. When only a lower bound on $\Gs_k$ is available (a reference agent), C1a cannot be run, so no cell can be labelled information-limited; C1b can be run against the lower bound. ``Information-limited'' is thus a rejection, never a default.
 
-\paragraph{Posterior samples as the computation budget.} On a $5\times5$ Battleship board with ships of lengths 2 and 3 (956 boards, $s_0=0.280$, goal ``the fifth shot hits''), an agent shoots at the most likely tile estimated from $s$ posterior samples. Table~\ref{tab:bscompute} shows control rising from 0.02 to 0.70 bits as $s$ goes from 1 to exact, and the conversion loss falling from 0.82 to 0.01 bits: computation-limited up to about 16 samples, information-limited from about 64. The attainable control of the agent's own experience \emph{falls} as computation grows (0.84 to 0.71 bits): the noisier agent explores more and collects information more relevant to the fifth shot, but converts it badly. Acquisition and conversion, the two terms of P1's decomposition, can move in opposite directions as computation grows.
+\paragraph{Power and errors.} We simulated a needle-search task ($N=20$ cells, $k=6$ exact probes, $s^*_k=0.35$) with five synthetic agents: one at the ceiling, one 0.13 bits below and flat, a large-effect effort-responsive agent (0.62 bits below at $T_0$, at the ceiling at $T_{\max}$), a small-effect one (0.37 bits below, $\Delta s=0.08$, comparable to the effects in Section~\ref{sec:experiments}), and a flat agent 0.53 bits below (4{,}000 replications per cell; Table~\ref{tab:power}). With $\epsilon=0.25$ bits and $n=20$ games per cell, 86--91\% of cells of every type are unresolved, and the probability of a label on the wrong side of the margin is at most 2.3\%; over all margins and sample sizes it never exceeded 4.5\%, below $\alpha$. Every agent is classified correctly with probability at least 0.8 from $n=3{,}200$ (agents at least 0.25 bits from the margin from $n=400$--$800$); the margin-free rule we used before labelled 68--84\% of the below-ceiling agents information-limited at $n=20$. Agents within a few hundredths of a bit of the margin are unresolvable at any practical $n$, by design. The experiments of Section~\ref{sec:experiments} have 18--24 tasks per cell: the diagnostic can screen them, not classify them.
 
 \begin{table}[t]
 \centering\small
-\begin{tabular}{@{}lrrrrrrr@{}}
+\begin{tabular}{@{}lr|rrr|rrr@{}}
 \toprule
-posterior samples & 1 & 2 & 4 & 8 & 16 & 64 & exact\\
+& & \multicolumn{3}{c|}{$n=20$} & \multicolumn{3}{c}{$n=3{,}200$}\\
+agent (gap at $T_0$) & true label & info & comp & unres. & info & comp & unres.\\
 \midrule
-$\Gamma$ (bits) & 0.02 & 0.27 & 0.46 & 0.49 & 0.61 & 0.66 & 0.70\\
-$\Gs(S,P_\tau)$ of own experience (bits) & 0.84 & 0.81 & 0.78 & 0.74 & 0.70 & 0.69 & 0.71\\
-conversion loss (bits) & 0.82 & 0.54 & 0.32 & 0.25 & 0.10 & 0.03 & 0.01\\
+at ceiling (0) & info & 0.12 & 0.01 & 0.87 & 1.00 & 0.00 & 0.00\\
+near (0.13 bits, flat) & info & 0.08 & 0.02 & 0.90 & 0.94 & 0.00 & 0.06\\
+large effect (0.62) & comp, resp. & 0.01 & 0.13 & 0.86 & 0.00 & 1.00 & 0.00\\
+small effect (0.37) & comp, resp. & 0.02 & 0.07 & 0.91 & 0.00 & 0.93 & 0.07\\
+flat (0.53) & comp, flat & 0.01 & 0.10 & 0.88 & 0.00 & 1.00 & 0.00\\
 \bottomrule
 \end{tabular}
-\caption{Battleship ($5\times5$, ships of lengths 2 and 3) with posterior samples as the computation budget; 5{,}000 games per column. Source: \file{results/battleship\_compute.json}.}
+\caption{Confusion matrices of the diagnostic at margin $\epsilon=0.25$ bits (needle task, $s^*_k=0.35$, 4{,}000 replications). ``comp'' pools effort-responsive and gain-not-shown labels; at $n=3{,}200$ the small-effect agent is labelled effort-responsive in 0.72 of cells (C2 must show a gain larger than $\epsilon$ for a true gain of 0.37 bits). Margins 0.1 and 0.5 bits and $n$ from 20 to 12{,}800: \file{results/diagnostic\_power.json} (\file{scripts/diagnostic\_power.py}).}
+\label{tab:power}
+\end{table}
+
+\paragraph{Posterior samples as the computation budget.} On a $5\times5$ Battleship board with ships of lengths 2 and 3 (956 boards, $s_0=0.280$, goal ``the fifth shot hits''), an agent shoots greedily at the most likely unshot tile, estimated from $s$ posterior samples. The exact ceiling, from dynamic programming over all adaptive four-shot strategies, is $\Gs_k=1.22$ bits ($s^*_k=0.652$). Table~\ref{tab:bscompute} shows control rising from 0.02 to 0.70 bits as $s$ goes from 1 to exact, and the conversion loss falling from 0.82 to 0.01 bits. Every budget is computation-limited at $\epsilon=0.25$: up to about 16 samples the shortfall is mostly conversion, and from about 64 samples conversion is exhausted and the remaining 0.51-bit gap to $\Gs_k$ is acquisition, because greedy shooting does not set up the fifth shot. Only the planning strategy is information-limited. The attainable control of the agent's own experience \emph{falls} as the sample budget grows (0.84 to 0.71 bits): the noisier agent explores more and collects information more relevant to the fifth shot, but converts it badly. Acquisition and conversion (Lemma~\ref{lem:p1-acq}) can move in opposite directions as computation grows, and a myopic exact-posterior agent can sit well below the ceiling.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrrrr|r@{}}
+\toprule
+posterior samples & 1 & 2 & 4 & 8 & 16 & 64 & exact & DP-optimal\\
+\midrule
+$\Gamma$ (bits) & 0.02 & 0.27 & 0.46 & 0.49 & 0.61 & 0.66 & 0.70 & 1.22\\
+$\Gs(S,P_\tau)$ of own experience (bits) & 0.84 & 0.81 & 0.78 & 0.74 & 0.70 & 0.69 & 0.71 & 1.22\\
+conversion loss (bits) & 0.82 & 0.54 & 0.32 & 0.25 & 0.10 & 0.03 & 0.01 & 0\\
+acquisition gap to $\Gs_k$ (bits) & 0.38 & 0.40 & 0.44 & 0.48 & 0.52 & 0.53 & 0.51 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Battleship ($5\times5$, ships of lengths 2 and 3) with posterior samples as the computation budget of a greedy shooter; 5{,}000 games per column. DP-optimal: the best adaptive four-shot strategy followed by the Bayes fifth shot, computed exactly ($\Gs_k=1.22$ bits). Source: \file{results/battleship\_compute.json}.}
 \label{tab:bscompute}
 \end{table}

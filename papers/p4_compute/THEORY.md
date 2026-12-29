@@ -1,5 +1,19 @@
 # P4 theory notes: the price of computation
 
+> **Round-1 revision notes (authoritative over the text below where they differ).**
+> (1) The Lipschitz log(k+1) bound holds for priors supported on the bump (needle) family only; for general Lipschitz
+> priors one exact evaluation can reveal log N bits (f_j = −L|x−c_j|, call at 0). See paper Remark `rem:lipcounter`.
+> (2) The diagnostic (§5) now uses a margin ε in both the ceiling and effort tests: C1a non-inferiority (rejection ⇒
+> information-limited), C1b below-ceiling-by-more-than-ε (rejection ⇒ computation-limited), otherwise *unresolved*;
+> C2 effort gain > ε; C3 conversion. Power: `scripts/diagnostic_power.py` (full confusion matrices).
+> (3) The 5×5 Battleship posterior-sample example has exact Γ*_k = 1.22 bits (DP); every sample budget is
+> computation-limited (acquisition gap 0.51 bits for the exact greedy agent).
+> (4) Prediction corollary of Raz = Garg–Raz–Tal 2018 §4.4 (weak learning); Blackwell example illustrates Xu et al.
+> 2020; m-ary count = Rakhlin–Sridharan–Tewari; adaptive deterministic leakage by blocks = Köpf–Basin 2007.
+> (5) Tight instance of the irreducible-experiment / exchange-rate counts: erasure experiments
+> (`scripts/noisy_irreducible.py`).
+
+
 Status: research notes, 28 Dec 2026. Builds on P1 (`papers/p1_theory`, final): its model
 ("The Agent–World System"), one-shot bounds, the section "Pricing Computation: an Open Problem"
 and supplement S7 (P vs NP essay); ROADMAP.md §2.3. Labels, as in `papers/p4_theory/THEORY_P4.md`:

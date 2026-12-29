@@ -1,0 +1,76 @@
+\section{Results Used from the Companion Theory}
+\label{app:p1}
+
+This appendix states, with short proofs, every result of P1 \citep{companionP1} that the paper uses, so that it can be read without P1. Notation is that of Section~\ref{sec:model}: worlds $\theta\in\Theta$ with prior $\pi$, experience channel $P(o\mid\theta)$, policy $Q(a\mid o)$, goal $S(\theta,a)\ge0$, success $s=\sum_\theta\pi(\theta)\sum_oP(o\mid\theta)\sum_aQ(a\mid o)S(\theta,a)$, blind value $s_0=\max_a\sum_\theta\pi(\theta)S(\theta,a)$, Bayes value $s^*(S,P)=\sum_o\max_a\sum_\theta\pi(\theta)P(o\mid\theta)S(\theta,a)$ and revelation factor $\Lambda(P)=\sum_o\max_{\theta\in\mathrm{supp}\,\pi}P(o\mid\theta)$ (an integral of the maximised density for continuous outputs). Sums over $o$ may be replaced by integrals throughout.
+
+\begin{lemma}[Experience theorem, T1]\label{lem:p1-T1}
+For every goal $S\ge0$ and every policy $Q$, $s\le\Lambda(P)\,s_0$; hence $\Gamma\le\Gs\le R(P)$.
+\end{lemma}
+\begin{proof}
+For each $o$ and $\theta\in\mathrm{supp}\,\pi$, $P(o\mid\theta)\le c_o:=\max_{\theta'\in\mathrm{supp}\,\pi}P(o\mid\theta')$ (the column maximum). So $s\le\sum_oc_o\sum_aQ(a\mid o)\sum_\theta\pi(\theta)S(\theta,a)\le\sum_oc_o\,s_0=\Lambda(P)s_0$, because $\sum_aQ(a\mid o)=1$ and each $\sum_\theta\pi(\theta)S(\theta,a)\le s_0$. Taking $Q$ Bayes gives $s^*\le\Lambda(P)s_0$.
+\end{proof}
+
+\begin{lemma}[Cardinality form]\label{lem:p1-card}
+If $P$ is deterministic, $o=g(\theta)$, then $\Lambda(P)=|g(\mathrm{supp}\,\pi)|$, the number of distinct outputs on the support; $\Lambda$ of a deterministic quantiser is the number of output values reachable.
+\end{lemma}
+\begin{proof}
+Each column maximum is 1 if $o$ is reached from the support and 0 otherwise.
+\end{proof}
+
+\begin{lemma}[Identification attains revealable information]\label{lem:p1-ident}
+Let $\pi_u$ be uniform on $\mathrm{supp}\,\pi$ and $S_{\mathrm{id}}(\theta,a)=\ind{a=\theta}$. Then $s^*(S_{\mathrm{id}},P)=\Lambda(P)\,s_0$ under $\pi_u$. Consequently, the maximum of $s^*/s_0$ over goals $S\ge0$ and over priors with the same support is $\Lambda(P)$.
+\end{lemma}
+\begin{proof}
+Under $\pi_u$, $s_0=1/|\mathrm{supp}\,\pi|$ and $s^*=\sum_o\max_\theta\pi_u(\theta)P(o\mid\theta)=\Lambda(P)/|\mathrm{supp}\,\pi|$. Lemma~\ref{lem:p1-T1} gives the matching upper bound for every goal and prior with that support.
+\end{proof}
+
+\begin{lemma}[Tensor rule]\label{lem:p1-tensor}
+If $\theta=(\theta_1,\theta_2)$ with $\mathrm{supp}\,\pi=\Theta_1'\times\Theta_2'$ and $P(o_1,o_2\mid\theta)=P_1(o_1\mid\theta_1)P_2(o_2\mid\theta_2)$, then $\Lambda(P)=\Lambda(P_1)\Lambda(P_2)$.
+\end{lemma}
+\begin{proof}
+$\sum_{o_1,o_2}\max_{\theta_1,\theta_2}P_1(o_1\mid\theta_1)P_2(o_2\mid\theta_2)=\sum_{o_1}\max_{\theta_1}P_1(o_1\mid\theta_1)\sum_{o_2}\max_{\theta_2}P_2(o_2\mid\theta_2)$, since the maximum of a product of nonnegative functions of separate variables over a product set is the product of the maxima. (In P1 this is part (i) of the proposition on non-uniqueness of the revelation functional.)
+\end{proof}
+
+\begin{lemma}[Variable-length adaptive chain rule]\label{lem:p1-chain}
+Let an adaptive experiment tree run at node $v$ a channel $P_v$ with $\Lambda(P_v)\le b_v$, the next node depending on past outcomes, and stop at leaves that may depend on the outcomes. Then $\Lambda$ of the channel from $\theta$ to the leaf reached (with its outcomes) is at most $\max_{\text{paths}}\prod_vb_v$.
+\end{lemma}
+\begin{proof}
+Induction on the tree: at a leaf $\Lambda=1$. At a root with channel $P$ and subtrees $\tau_o$, $\Lambda(\tau)=\sum_o\sum_{\ell\in\tau_o}\max_\theta P(o\mid\theta)p^{\tau_o}_\ell(\theta)\le\sum_o\max_\theta P(o\mid\theta)\,\Lambda(\tau_o)\le\Lambda(P)\max_o\Lambda(\tau_o)$. This is the experiment-node step of Appendix~\ref{app:proofs}.
+\end{proof}
+
+\begin{lemma}[Private randomness cannot buy revelation]\label{lem:p1-coins}
+If a strategy draws private coins $c$ independent of $\theta$ and then runs a deterministic-coin strategy $\tau_c$, its success is at most $\max_c\Lambda(\tau_c)\,s_0$, and $\Lambda$ of the channel from $\theta$ to $(c,\text{transcript})$ is $\sum_cp(c)\Lambda(\tau_c)\le\max_c\Lambda(\tau_c)$.
+\end{lemma}
+\begin{proof}
+$\sum_{c,t}\max_\theta p(c)P_{\tau_c}(t\mid\theta)=\sum_cp(c)\Lambda(\tau_c)$; apply Lemma~\ref{lem:p1-T1}.
+\end{proof}
+
+\begin{lemma}[Acquisition and conversion]\label{lem:p1-acq}
+For an agent whose strategy $\tau$ yields transcript channel $P_\tau$ and success $s>0$, and the best success $s^*_k$ of strategies within the experiment budget, $\log_2(s^*_k/s)=\underbrace{\log_2(s^*_k/s^*(S,P_\tau))}_{\text{acquisition loss}}+\underbrace{\log_2(s^*(S,P_\tau)/s)}_{\text{conversion loss}}$, both terms nonnegative. If games are independent and the per-game posterior given the transcript is computable, $\max_a\E[S(\theta,a)\mid t_i]$ is an unbiased estimator of $s^*(S,P_\tau)$ (``per-game estimator'').
+\end{lemma}
+\begin{proof}
+The identity is algebra; $s\le s^*(S,P_\tau)$ because the Bayes policy is optimal for the channel, and $s^*(S,P_\tau)\le s^*_k$ because $\tau$ is within the budget. Unbiasedness: $s^*(S,P_\tau)=\sum_t\Pr(t)\max_a\E[S\mid t]$.
+\end{proof}
+
+\begin{lemma}[Certificate of outside information]\label{lem:p1-cert}
+Let items $\theta_1,\dots,\theta_n$ be drawn i.i.d.\ from $\pi$, let the agent carry no state across items, let its modelled experience about each item have revelation factor $\Lambda$, and let $s_0$ be the \emph{Bayes} blind value under $\pi$. If $p_{\mathrm{lo}}$ is a one-sided $(1-\delta)$ lower confidence bound for the agent's success, then with confidence $1-\delta$ the agent's total experience channel (modelled plus any outside channel) has revealable information at least $\log_2(p_{\mathrm{lo}}/s_0)$ bits; if $\Lambda=1$, all of it comes from outside the modelled channel.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:p1-T1} to the agent's actual channel $P_{\mathrm{tot}}$, whatever it is: its success satisfies $s\le\Lambda(P_{\mathrm{tot}})s_0$. With probability at least $1-\delta$, $s\ge p_{\mathrm{lo}}$. If $s_0$ is replaced by the success of a fixed reference rule, which can be below the Bayes blind value, the conclusion holds only relative to that rule.
+\end{proof}
+
+\begin{lemma}[Inversion goal]\label{lem:p1-inversion}
+Let $f$ be a permutation of $\{0,1\}^n$, $\theta=x$ uniform, $o=f(x)$ and $S(x,a)=\ind{a=x}$. Then $\Gs=R=n$ bits; with circuits of size $T$, $\Gs_T=n-\log_2(1/s^*_T)$, so if $f$ is one-way, $\Gs_T=n-\omega(\log n)$ for polynomial $T$, and under exponential hardness ($s^*_T\le2^{-cn}$) the computation shortfall is at least $cn$.
+\end{lemma}
+\begin{proof}
+$o$ determines $x$, so $s^*=1$ and $\Lambda=2^n$ (Lemma~\ref{lem:p1-card}); $s_0=2^{-n}$. A size-$T$ circuit succeeds with probability $s^*_T$, so $\Gs_T=\log_2(s^*_T2^n)$.
+\end{proof}
+
+\begin{lemma}[Fano-type bound]\label{lem:p1-fano}
+For every goal with values in $[0,1]$ and every policy, $\mathrm{kl}(s\,\|\,s_0)\le I(\theta;o)$ when $s\ge s_0$, where $\mathrm{kl}$ is the binary divergence.
+\end{lemma}
+\begin{proof}
+Let $Z\in\{0,1\}$ be a success indicator with $\Pr(Z=1\mid\theta,a)=S(\theta,a)$. Under the joint law of $(\theta,o)$, $\Pr(Z=1)=s$; under the product of the marginals, the policy is blind and $\Pr(Z=1)=s'\le s_0$. By data processing, $\mathrm{kl}(s\|s')\le D(P_{\theta o}\|P_\theta\otimes P_o)=I(\theta;o)$, and $\mathrm{kl}(s\|s')\ge\mathrm{kl}(s\|s_0)$ for $s'\le s_0\le s$.
+\end{proof}
+
+\paragraph{Two further notions.} P1's \emph{resource-bounded attainable control} is $\Gs_T$ of Section~\ref{sec:model} with Boolean circuits of size $T$ as the computation model. P1 also distinguishes \emph{using} the observation from \emph{optimising under the prior}: in a non-uniform model the best action for each observation can be hard-wired (axiom (M3)), whereas a uniform algorithm that receives the task as input must compute the prior-optimal action itself, a cost that hard-wiring hides.

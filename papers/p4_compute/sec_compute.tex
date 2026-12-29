@@ -5,24 +5,24 @@
 Let $(\cQ_T)$ be a computation model (Section~\ref{sec:model}).
 \begin{enumerate}[label=(\roman*),leftmargin=*]
 \item $s^*_T$ is nondecreasing in $T$ (M1).
-\item $s^*_T\le s^*\le\Lambda(P)\,s_0$, so $\Gs_T\le\Gs\le R(P)$ (P1, ``Attainable control'' and T1).
+\item $s^*_T\le s^*\le\Lambda(P)\,s_0$, so $\Gs_T\le\Gs\le R(P)$ (Lemma~\ref{lem:p1-T1}).
 \item $\Gs_T\ge0$ for $T\ge T_0$ (M2).
 \item \emph{Chain rule with experiments.} If (M3) holds, then for a first block $P_1$ followed by a second block $P_2$ that may adapt to the first outcome,
 \[
 \Gs_T(P_1\text{ then }P_2)\le\Gs_T(P_1)+\bar R(P_2),\qquad\bar R(P_2)=\log_2\sum_{o_2}\max_{\theta,o_1}P_2(o_2\mid\theta,o_1),
 \]
 with $\bar R(P_2)=R(P_2)$ if $P_2$ does not adapt.
-\item \emph{Computational garbling.} If (M4) holds and $K$ is a deterministic map computable at cost $c(K)$, then $\Gs_T(K\circ P)\le\Gs_{T+c(K)}(P)$. The converse fails: two channels that are Blackwell-equivalent \citep{blackwell1953} can have different $\Gs_T$ (Example~\ref{ex:blackwell}).
+\item \emph{Computational garbling.} If (M4) holds and $K$ is a deterministic map computable at cost $c(K)$, then $\Gs_T(K\circ P)\le\Gs_{T+c(K)}(P)$. Blackwell's order does not imply the order of $\Gs_T$: two channels that are Blackwell-equivalent \citep{blackwell1953} can have different $\Gs_T$ (Example~\ref{ex:blackwell}).
 \item \emph{Decomposition (an identity).} If the agent's policy lies in $\cQ_T$, $s>0$, and $s_{\mathrm{full}}=\sum_\theta\pi(\theta)\max_aS(\theta,a)$ is the full-information value, then
 \[
 \log_2\frac{s_{\mathrm{full}}}{s_0}-\Gamma=\underbrace{\log_2\frac{s_{\mathrm{full}}}{s^*}}_{\text{information shortfall}}+\underbrace{(\Gs-\Gs_T)}_{\text{computation shortfall}}+\underbrace{(\Gs_T-\Gamma)}_{\text{agent residual}},
 \]
-with each term nonnegative. With an experiment budget, the information term splits further into P1's acquisition and conversion losses.
+with each term nonnegative. P1's conversion loss (an agent that does not use its own transcript optimally) is an agent-side loss and belongs to the computation shortfall or the agent residual, not to the information shortfall; with an experiment budget, P1's acquisition loss (collecting a less informative transcript than the best strategy) likewise sits in the last two terms when the strategy class is computation-bounded.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(i)--(iii) are immediate. (iv): fix $Q\in\cQ_T$ acting on $(o_1,o_2)$. By (M3), $Q(\cdot,o_2)\in\cQ_T$ for each $o_2$, so its success on $P_1$ alone is at most $s^*_T(P_1)$; the two-block chain rule (Lean \lean{chain\_value\_later}, Appendix~\ref{app:proofs}) gives $s\le\bar\Lambda(P_2)\,s^*_T(P_1)$. (v): a policy $Q\in\cQ_T$ on the output of $K\circ P$ induces $Q\circ K\in\cQ_{T+c(K)}$ on $P$ with the same success. (vi) is an identity (Lean \lean{control\_decomposition}); nonnegativity follows from $s\le s^*_T\le s^*\le s_{\mathrm{full}}$.
+(i)--(iii) are immediate. (iv): fix $Q\in\cQ_T$ acting on $(o_1,o_2)$. By (M3), $Q(\cdot,o_2)\in\cQ_T$ for each $o_2$, so its success on $P_1$ alone is at most $s^*_T(P_1)$; the two-block chain rule (Lean \leanref{chain\_value\_later}{L9}, Appendix~\ref{app:proofs}) gives $s\le\bar\Lambda(P_2)\,s^*_T(P_1)$. (v): a policy $Q\in\cQ_T$ on the output of $K\circ P$ induces $Q\circ K\in\cQ_{T+c(K)}$ on $P$ with the same success. (vi) is an identity (Lean \leanref{control\_decomposition}{L12}); nonnegativity follows from $s\le s^*_T\le s^*\le s_{\mathrm{full}}$.
 \end{proof}
 
 Thinking cannot buy more control than computation buys on the first block, plus what the additional experiment can reveal. The decomposition is the bookkeeping of the experiments in Section~\ref{sec:experiments}: an agent below the full-information value is short of information, of computation, or of neither, and the three terms are separately measurable when $s^*$ and $s^*_T$ are known.
@@ -31,21 +31,25 @@ Thinking cannot buy more control than computation buys on the first block, plus 
 Let $x$ be uniform on $\{0,1\}^3$, the goal ``output $x_1$'' ($s_0=\frac12$), and policies De Morgan formulas whose size $T$ is the number of literal leaves. The channel $o=x$ gives $\Gs_1=1$ bit (read $x_1$). The channel $o'=(x_1\oplus x_2\oplus x_3,x_2,x_3)$ is injective, so it is Blackwell-equivalent to $o$, with the same $\Gs=1$ and $R=3$ bits; but recovering $x_1=o'_1\oplus o'_2\oplus o'_3$ needs a formula for three-bit parity. Exhaustive search over formulas gives $\Gs_T=0,0,0.32,0.32,0.58,0.58,0.58,0.81,0.81,1$ bits for $T=1,\dots,10$ (Figure~\ref{fig:circuit}); the minimum De Morgan formula size of three-bit parity is 10 (\file{scripts/circuit\_budget.py}). The cryptographic version is P1's inversion goal, with $o=f(x)$ for a one-way permutation instead of $o=x$.
 \end{example}
 
+Example~\ref{ex:blackwell} is an illustration, not a new phenomenon: that computation can create usable information, so that processing need not reduce it, is the headline property of $\mathcal V$-information \citep{xu2020usable}, whose example is decryption (also a bijection), and the motivation of epiplexity \citep{finzi2026epiplexity}. What the example adds is a worst-case, goal-specific instance in control units with an exact curve over formula size.
+
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.62\linewidth]{figs/fig_circuit.pdf}
-\caption{Computation-bounded control $\Gs_T$ against formula size $T$ (exhaustive search over De Morgan formulas on 3-bit observations). Solid and dashed: the two Blackwell-equivalent channels of Example~\ref{ex:blackwell}. Dash-dotted and dotted: observations with each bit flipped with probability 0.1, for the parity goal (saturating at $\Gs=0.596$ bit at $T=10$) and the majority goal (saturating at $\Gs=0.789$ bit at $T=5$). Source: \file{results/circuit\_budget.json}.}
+\includegraphics[width=0.85\linewidth]{figs/fig_circuit_theory.pdf}
+\caption{Computation-bounded control $\Gs_T$ against formula size $T$ (exhaustive search over De Morgan formulas on 3-bit observations). Solid and dashed: the two Blackwell-equivalent channels of Example~\ref{ex:blackwell}. Dash-dotted and dotted: observations with each bit flipped with probability 0.1, for the parity goal (saturating at $\Gs=0.596$ bit at $T=10$) and the majority goal (saturating at $\Gs=0.789$ bit at $T=5$). Source: \file{results/circuit\_budget.json} (\file{scripts/fig\_circuit.py}).}
 \label{fig:circuit}
 \end{figure}
 
 On the noisy observations of Figure~\ref{fig:circuit} the same budget can be the binding resource or not: parity is computation-limited until $T=10$ and information-limited above, majority is information-limited from $T=5$. On clean observations with the parity goal, $\Gs_T$ rises from 0 to 1 bit and saturates at $T=10$.
 
 \begin{remark}[What $\Gs_T$ does not price]\label{rem:nonuniform}
-Under (M3) an answer that does not depend on the observation can be hard-wired. In circuit models a \emph{known} simulator called non-adaptively is therefore worthless (its answers are constants), and adaptive calls to a known $f$ are bounded by $\bar R$ of the call block by Proposition~\ref{prop:gT}(iv). Pricing a known simulator as computation needs uniform models, which lack (M3); this is P1's ``price of optimising under the prior''.
+Under (M3) an answer that does not depend on the observation can be hard-wired. In circuit models a \emph{known} simulator called non-adaptively is therefore worthless (its answers are constants), and adaptive calls to a known $f$ are bounded by $\bar R$ of the call block by Proposition~\ref{prop:gT}(iv). Pricing a known simulator as computation needs uniform models, which lack (M3) and must pay for optimising under the prior (Appendix~\ref{app:p1}).
 \end{remark}
 
 \begin{proposition}[Calls priced in computation]\label{prop:callcost}
-In a uniform model with (M4), if $f$ is computable at cost $c_f$ per evaluation, an agent with budget $T$ and $k$ calls is emulated by an agent with budget $T+kc_f$ and no calls, so $\Gamma^{*,\mathrm u}_{T+kc_f}(0\text{ calls})\ge\Gamma^{*,\mathrm u}_T(k\text{ calls})$: one call is worth at most $c_f$ steps.
+Suppose that $f$ is known to the agent ($\cF=\{f\}$, so its code is available) and computable at cost $c_f$ per evaluation, and that the computation model satisfies, in place of (M4), \emph{oracle substitution}: replacing each of at most $k$ adaptively placed oracle calls by an evaluation of $f$ costs at most $kc_f$ additional steps. Then an agent with budget $T$ and $k$ calls is emulated by an agent with budget $T+kc_f$ and no calls, so $\Gamma^{*}_{T+kc_f}(0\text{ calls})\ge\Gamma^{*}_T(k\text{ calls})$: one call is worth at most $c_f$ steps.
 \end{proposition}
+
+Oracle substitution holds for uniform RAM and Turing-machine models with $f$ given as a subroutine (up to the model's simulation overhead); it is stronger than (M4), which covers composition with a fixed map of the observation, not an oracle interleaved with adaptive computation.
 
 The converse exchange rate can be super-polynomial (Proposition~\ref{prop:oracle} below).

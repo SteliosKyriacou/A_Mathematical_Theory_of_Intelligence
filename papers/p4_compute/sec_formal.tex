@@ -1,27 +1,27 @@
 \section{Formal Verification and Numerical Checks}
 \label{sec:formal}
 
-The finite, deterministic-query core of Sections~\ref{sec:sim}--\ref{sec:compute} is machine-checked in Lean~4 with Mathlib, in the file \file{lean/MTI/MTI/Compute.lean} (namespace \lean{MTI.Compute}, 449 lines, commit \repohash), which builds on the definitions of success, blind value and revelation used for P1's formalization. Table~\ref{tab:lean} lists the 12 audited statements. Every one depends only on the standard axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} (output of \lean{\#print axioms} in \file{lean/axioms\_output.txt}); there is no \lean{sorry} and no \lean{native\_decide}. Strategies are an inductive type of interleaved trees with experiment nodes (outcomes in a finite type) and binary simulator nodes; the Littlestone condition is the recursive characterisation of Section~\ref{sec:sim} restricted to two answer levels.
+The finite, deterministic-query core of Sections~\ref{sec:sim}--\ref{sec:compute} is machine-checked in Lean~4 with Mathlib, in one file of 449 lines (\leanfile, commit \repohash), which builds on the definitions of success, blind value and revelation used for P1's formalization. Table~\ref{tab:lean} lists the 12 audited statements\ifsubmission{} under neutral labels L1--L12 (the Lean identifiers and module path are withheld for review; the supplementary archive maps the labels to the identifiers)\fi. Every one depends only on the standard axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} (output of \lean{\#print axioms}, deposited with the code); there is no \lean{sorry} and no \lean{native\_decide}. Strategies are an inductive type of interleaved trees with deterministic experiment nodes (outcomes in a finite type) and binary simulator nodes; the Littlestone condition is the recursion on $d$ of Section~\ref{sec:sim} with two answer levels, imposed on the whole world set rather than on $\mathrm{supp}\,\pi$ (harmless, since a larger set only weakens the hypothesis).
 
 \begin{table}[t]
 \centering\footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}r@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}r@{}}
 \toprule
-statement in this paper & Lean name & line\\
+statement in this paper & Lean statement & line\\
 \midrule
-T1 for deterministic experience into any type (used in Thm.~\ref{thm:simpriced}) & \lean{det\_experience} & 44\\
-Pascal step for $g_2(k,d)$ & \lean{lsum\_succ} & 83\\
-Littlestone condition: monotone in the class, in $d$ & \lean{LdimLe.mono}, \lean{LdimLe.succ} & 139, 146\\
-Theorem~\ref{thm:count}, binary calls, deterministic experiments, interleaved & \lean{card\_image\_run\_le} & 173\\
-Theorem~\ref{thm:simpriced}, same case & \lean{sim\_priced\_control} & 305\\
-Corollary~\ref{cor:lip}, finite core: needle class has $\Ldim\le1$; $s\le(k+1)s_0$ & \lean{needle\_ldim}, \lean{needle\_control} & 316, 330\\
-Theorem~\ref{thm:chain}, two-block form; Proposition~\ref{prop:gT}(iv) & \lean{chain\_value\_later}, \lean{chain\_value\_earlier} & 357, 388\\
-Two-block chain rule for unbounded agents, $s\le\bar\Lambda(P_2)\,s^*(P_1)$ & \lean{chain\_bayes\_later} & 418\\
-Proposition~\ref{prop:gT}(vi) (identity) & \lean{control\_decomposition} & 435\\
+T1 for deterministic experience into any type (used in Thm.~\ref{thm:simpriced}) & \leanref{det\_experience}{L1} & 44\\
+Pascal step for $g_2(k,d)$ & \leanref{lsum\_succ}{L2} & 83\\
+Littlestone condition: monotone in the class, in $d$ & \leanref{LdimLe.mono}{L3}, \leanref{LdimLe.succ}{L4} & 139, 146\\
+Theorem~\ref{thm:count}, binary calls, deterministic experiments, interleaved: $|E|^{e(\tau)}g_2(k(\tau),d)$ & \leanref{card\_image\_run\_le}{L5} & 173\\
+Theorem~\ref{thm:simpriced} for deterministic experiments and binary calls, with $|E|^{e(\tau)}$ in place of $\Bexp$ & \leanref{sim\_priced\_control}{L6} & 305\\
+Corollary~\ref{cor:lip}, finite core: needle class has $\Ldim\le1$; $s\le(k+1)s_0$ & \leanref{needle\_ldim}{L7}, \leanref{needle\_control}{L8} & 316, 330\\
+Two-block chain rule: later block priced by $\bar\Lambda$ (Theorem~\ref{thm:chain}(i) for two blocks; Proposition~\ref{prop:gT}(iv)); earlier block priced by $\Lambda$ & \leanref{chain\_value\_later}{L9}, \leanref{chain\_value\_earlier}{L10} & 357, 388\\
+Two-block chain rule for unbounded agents, $s\le\bar\Lambda(P_2)\,s^*(P_1)$ & \leanref{chain\_bayes\_later}{L11} & 418\\
+Proposition~\ref{prop:gT}(vi) (identity) & \leanref{control\_decomposition}{L12} & 435\\
 \bottomrule
 \end{tabular}
-\caption{Lean coverage: the 12 audited statements of \file{lean/MTI/MTI/Compute.lean} (line numbers at commit \repohash).}
+\caption{Lean coverage: the 12 audited statements (line numbers at commit \repohash). $\bar\Lambda$ of an adaptive second block is a union over its adaptations and can exceed $N_\cF(k)$, so the Lean chain rules cover form (i) of Theorem~\ref{thm:chain} for two blocks, not form (ii).}
 \label{tab:lean}
 \end{table}
 
-\paragraph{What is not machine-checked.} Stochastic experiments and noisy calls in Theorem~\ref{thm:simpriced}; calls with $m>2$ answer levels; the interleaved (more than two blocks) form of Theorem~\ref{thm:chain}; Proposition~\ref{prop:exact}; Corollary~\ref{cor:lip} beyond the finite needle core; Proposition~\ref{prop:noise}; Section~\ref{sec:instances}; and Section~\ref{sec:diagnostic}. These have paper proofs (Appendix~\ref{app:proofs}), and every clause with a numerical content is checked by a script that prints PASS or FAIL: \file{littlestone.py} (2{,}300 random-class checks of Theorem~\ref{thm:count} and the exact cases of Proposition~\ref{prop:exact}), \file{sim\_priced.py} (1{,}350 random checks of Theorems~\ref{thm:simpriced} and~\ref{thm:chain}, 360 with stochastic experiments, and Table~\ref{tab:mf}), \file{noise\_lambda.py}, \file{circuit\_budget.py} (Example~\ref{ex:blackwell}), \file{parity\_memory.py} (Section~\ref{sec:memory} and Lemma~\ref{lem:fourier}), \file{diagnostic\_power.py} and \file{battleship\_compute.py}, all in \file{papers/p4\_compute/scripts/}. Such checks validate the code and the algebra; they are not predictions and cannot fail except by error.
+\paragraph{What is not machine-checked.} Stochastic experiments and noisy calls in Theorem~\ref{thm:simpriced} (Lean has deterministic experiments and the factor $|E|^{e(\tau)}$, not $\Bexp$); calls with $\ell>2$ answer levels; the interleaved (more than two blocks) form of Theorem~\ref{thm:chain} and its form (ii); Proposition~\ref{prop:exact}; Corollary~\ref{cor:lip} beyond the finite needle core; Proposition~\ref{prop:noise}; Section~\ref{sec:instances}; and Section~\ref{sec:diagnostic}. These have paper proofs (Appendices~\ref{app:p1} and~\ref{app:proofs}), and every clause with a numerical content is checked by a script that prints PASS or FAIL: \file{littlestone.py} (2{,}300 random-class checks of Theorem~\ref{thm:count} and the exact cases of Proposition~\ref{prop:exact}), \file{sim\_priced.py} (1{,}350 random checks of Theorems~\ref{thm:simpriced} and~\ref{thm:chain}, 360 with stochastic experiments, and Table~\ref{tab:mf}), \file{noisy\_irreducible.py} (the noisy-experiment and erasure instances of Section~\ref{sec:chain}), \file{noise\_lambda.py}, \file{circuit\_budget.py} (Example~\ref{ex:blackwell}), \file{parity\_memory.py} (Section~\ref{sec:memory} and Lemma~\ref{lem:fourier}), \file{diagnostic\_power.py} and \file{battleship\_compute.py}, all in the \file{scripts/} directory of the code archive. Such checks validate the code and the algebra; they are not predictions and cannot fail except by error.

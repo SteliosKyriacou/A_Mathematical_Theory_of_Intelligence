@@ -60,5 +60,8 @@
    "conversion_loss_bits": 0.006188458900424624
   }
  ],
+ "s_star_k_exact": 0.6516736401673641,
+ "Gamma_star_k_exact": 1.2169991625662295,
+ "acquisition_gap_exact_agent_bits": 0.5063985303294356,
  "PASS": true
 }

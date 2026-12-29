@@ -350,10 +350,10 @@ first outcome. -/
 def seq2 (P₁ : Θ → O₁ → ℝ) (P₂ : Θ × O₁ → O₂ → ℝ) : Θ → O₁ × O₂ → ℝ :=
   fun θ o => P₁ θ o.1 * P₂ (θ, o.1) o.2
 
-/-- **Resource chain rule, value of the earlier block.** If every policy class member, with the
-second-block outcome hard-wired, has success `≤ B₁` on the first block alone, then
-`s ≤ Λ̄(P₂) · B₁`, `Λ̄(P₂) = Σ_{o₂} max_{θ,o₁} P₂(o₂|θ,o₁)`. With `B₁ = s*_T(P₁)` this is the
-chain rule for computation-bounded control (classes closed under hard-wiring). -/
+/-- **Two-block chain rule, later block priced by `Λ̄`.** If every policy class member, with the
+second-block outcome hard-wired, has success `≤ B₁` on the first block alone, then `s ≤ Λ̄(P₂)·B₁`,
+`Λ̄(P₂) = Σ_{o₂} max_{θ,o₁} P₂(o₂|θ,o₁)` (a union over adaptations: may exceed `N_F(k)` for calls).
+With `B₁ = s*_T(P₁)`: chain rule for computation-bounded control (classes closed under hard-wiring). -/
 theorem chain_value_later [Nonempty O₁] (π : Θ → ℝ) (S : Θ → A → ℝ) (P₁ : Θ → O₁ → ℝ)
     (P₂ : Θ × O₁ → O₂ → ℝ)
     (Q : O₁ × O₂ → A → ℝ) (B₁ : ℝ) (hπ : ∀ θ, 0 ≤ π θ) (hS : ∀ θ a, 0 ≤ S θ a)
@@ -383,7 +383,7 @@ theorem chain_value_later [Nonempty O₁] (π : Θ → ℝ) (S : Θ → A → �
         rw [← mul_sum]; ring
     _ ≤ colMax P₂ o₂ * B₁ := mul_le_mul_of_nonneg_left (hB o₂) (colMax_nonneg hP₂ o₂)
 
-/-- **Resource chain rule, value of the later block.** If, for every first outcome `o₁`, the
+/-- **Two-block chain rule, earlier block priced by `Λ`.** If, for every first outcome `o₁`, the
 second block alone (with `o₁` hard-wired) gives success `≤ B₂`, then `s ≤ Λ(P₁) · B₂`. -/
 theorem chain_value_earlier (π : Θ → ℝ) (S : Θ → A → ℝ) (P₁ : Θ → O₁ → ℝ)
     (P₂ : Θ × O₁ → O₂ → ℝ) (Q : O₁ × O₂ → A → ℝ) (B₂ : ℝ) (hπ : ∀ θ, 0 ≤ π θ)

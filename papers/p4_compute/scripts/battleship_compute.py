@@ -72,8 +72,42 @@ def play(s_budget, t_target=5, games=5000):
     return hits / games, spost / games
 
 
+def exact_ceiling(t_target=5):
+    """Exact s*_k: best adaptive strategy of t_target-1 shots, then the best unshot tile (DP over histories).
+    Unnormalised values: counts of boards; returns (s*_k, first shot of an optimal strategy)."""
+    from functools import lru_cache
+    occT = occ.T.copy()  # tiles x boards
+
+    @lru_cache(maxsize=None)
+    def V(hist):
+        alive = np.ones(B, dtype=bool)
+        shot = set()
+        for (x, o) in hist:
+            alive &= occT[x] == o
+            shot.add(x)
+        if not alive.any():
+            return 0
+        cnt = occT[:, alive].sum(axis=1)
+        if len(hist) == t_target - 1:
+            return int(max(cnt[x] for x in range(R * C) if x not in shot))
+        best = 0
+        for x in range(R * C):
+            if x in shot:
+                continue
+            v = sum(V(tuple(sorted(hist + ((x, o),)))) for o in (False, True))
+            best = max(best, v)
+        return best
+
+    top = V(())
+    return top / B
+
+
 if __name__ == "__main__":
     out = dict(n_boards=B, s0=s0, log2_inv_s0=math.log2(1 / s0), rows=[])
+    s_ex = exact_ceiling()
+    out["s_star_k_exact"] = s_ex
+    out["Gamma_star_k_exact"] = math.log2(s_ex / s0)
+    print("exact ceiling: s*_k", round(s_ex, 4), "Gamma*_k", round(math.log2(s_ex / s0), 3))
     for s in (1, 2, 4, 8, 16, 64, None):
         sa, sp = play(s)
         row = dict(samples=s if s is not None else "exact", s_agent=sa, s_star_post=sp,
@@ -84,6 +118,9 @@ if __name__ == "__main__":
     ex = out["rows"][-1]
     small = out["rows"][0]
     ok = small["conversion_loss_bits"] > 0.1 and abs(ex["conversion_loss_bits"]) < 0.1
+    # the exact ceiling dominates every agent's own-experience value (up to Monte Carlo error, 3 s.e.)
+    ok = ok and all(r["s_star_post"] <= s_ex + 3 * 0.5 / math.sqrt(5000) for r in out["rows"])
+    out["acquisition_gap_exact_agent_bits"] = out["Gamma_star_k_exact"] - ex["Gamma_star_own"]
     out["PASS"] = bool(ok)
     print("boards", B, "s0", round(s0, 4), "PASS" if ok else "FAIL")
     json.dump(out, open("../results/battleship_compute.json", "w"), indent=1, default=float)

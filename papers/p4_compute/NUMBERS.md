@@ -19,7 +19,8 @@ log2(s_conv_full / s_pred_full) ≥ 0, i.e. **minus** RJ `battleship.per_effort.
 ## Abstract and Introduction
 | number | source |
 |---|---|
-| Γ ≤ log2(k+1) for Lipschitz optimisation; d log2(ek(m−1)/d) | Corollary `cor:lip`, Theorem `thm:simpriced` (proofs, App. A) |
+| Γ ≤ log2(k+1) on bump (needle) priors; d log2(ek(ℓ−1)/d) | Corollary `cor:lip`, Theorem `thm:simpriced` (proofs, App. B) |
+| one exact call reveals log2 N bits on general Lipschitz priors | Remark `rem:lipcounter` (f_j = −L\|x−c_j\|; analytic) |
 | n²/20 memory (c < 1/20) | Raz 2019 Thm 1 (`raz2019fast`) |
 | "about 7 times the output tokens" medium→max | PN `bs_tok_ratio_max_over_med` 7.3; `logic_tok_ratio_max_over_med` 7.0 |
 | XFOIL calls worth 0.2–0.6 bits per call used (ceiling-bounded) | PN `af_eff_own_baseline.<cell>.bits_per_call` (0.22–0.60) |
@@ -35,6 +36,8 @@ log2(s_conv_full / s_pred_full) ≥ 0, i.e. **minus** RJ `battleship.per_effort.
 | table entries Γ*(m,k), R_exp(m) 0/2.81/4.95/6.78, R_sim(k) 0/1.58/3.00/4.32/5.17 | TH/sim_priced `toy.table["m,k"].Gamma/R_exp/R_sim`; PN `theory.toy_*` |
 | Γ*_sim(∞) = 1.171; 1 exp (0.731) ↔ 2 calls; 2 exp (1.165) ↔ 4 calls; 3 exp (1.488) none | same table |
 | 150 random instances, 1,350 checks; 360 stochastic checks (40×9) | TH/sim_priced `random.n` 1350; THEORY.md §2 numerics (2) |
+| noisy (BSC 0.25) experiments: r_exp = 0.585; γ = 1.4 needs exactly 4 experiments vs bound 1 | TH/noisy_irreducible `runs[1].r_exp`, `runs[1].rows[3]` |
+| erasure instance: n = 8, 5 modelled bits, β = 0.25, r_exp = 0.322; γ = 5.5/6/6.5/7 → exact 2/4/5/8 vs bound 2/4/5/7; κ(m) = bound for m ≤ 8; Γ*_exp(m) = 0.322 m | TH/noisy_irreducible `erasure.rows`, `erasure.exchange`, `erasure.Gamma_exp_m`; brute-force check `erasure.bruteforce_max_abs_diff` = 0 |
 
 ## Section 3 (simulator), Section 8 (formal)
 | number | source |
@@ -57,14 +60,20 @@ log2(s_conv_full / s_pred_full) ≥ 0, i.e. **minus** RJ `battleship.per_effort.
 |---|---|
 | n = 12: R = 11.29, 11.82, 11.99 (m = 12, 14, 18); Γ*_pred 0.69, 0.91, 0.99 | TH/parity_memory `table_n12[*]` (R, Gamma_star_pred) |
 | 900 random checks of the Fourier-sampling lemma (n = 3,4,5), min slack ≥ 0 | TH/parity_memory `fourier` (3 × 300 trials) |
-| P2 logic class: 5–7 gates, 16 queries, ≥ 8 Ldim remark | P2 `app_logic.tex`; THEORY.md §4.2 (conjectural remark, not a number we measured) |
+| P2 logic class: 5–7 gates, 16 queries | P2 `app_logic.tex` |
+| log2 g_2(16,8) = 15.26 bits; 15.98 at d = 12 | Σ_{i≤8} C(16,i) = 39,203; Σ_{i≤12} C(16,i) = 64,839 (direct computation) |
+| keep-r learner Γ_pred = log2((1+2^{r−n})/(1+2^{−n})) | analytic (s = ½+½·2^{r−n}, s0 = ½+2^{−n−1}) |
 
-## Section 7 (diagnostic), Table 3
+## Section 7 (diagnostic), Tables 3–4
 | number | source |
 |---|---|
-| needle N = 20, k = 6, s*_k = 0.35, 100 replications | `scripts/diagnostic_power.py`; TH/diagnostic_power `example_plateau_n400.s_star` 0.35 |
-| power table 0.97/0.94/0.94/0.96/0.97; 0.26/0.60/0.86/0.99/1.00; 0.37/0.62/0.90/0.95/0.95 | TH/diagnostic_power `"50".."800"` (info / compute / plateau) |
-| 5×5 Battleship, 956 boards, s0 = 0.280; table rows; 5,000 games per column | TH/battleship_compute `n_boards`, `s0`, `rows`; THEORY.md §5 (5,000 games per row) |
+| needle N = 20, k = 6, s*_k = 0.35, 4,000 replications; agents' gaps 0 / 0.13 / 0.62 / 0.37 / 0.53 bits; Δs = 0.08 | TH/diagnostic_power `design`, `agents.*.gap_bits`, `agents.small.s_T0/s_Tmax` |
+| Table `tab:power` (ε = 0.25; n = 20 and 3,200) | TH/diagnostic_power `confusion["0.25"]["20"]`, `["3200"]` (info; comp = comp-responsive + comp-gain-not-shown; unresolved) |
+| 86–91% unresolved at n = 20; wrong side ≤ 2.3% at ε = 0.25, n = 20; ≤ 4.5% overall | same, `wrong_side`; `max_wrong_side` 0.0445 |
+| n = 3,200 for every agent ≥ 0.8; n = 400–800 for agents ≥ 0.25 bits from the margin | TH/diagnostic_power `n_needed["0.25"]` |
+| margin-free rule: 68–84% of below-ceiling agents labelled info at n = 20 | TH/diagnostic_power `old_rule["20"]` (compute 0.68, plateau 0.75, small 0.84) |
+| 5×5 Battleship, 956 boards, s0 = 0.280; table rows; 5,000 games per column | TH/battleship_compute `n_boards`, `s0`, `rows` |
+| exact Γ*_k = 1.22 bits (s*_k = 0.652); acquisition gaps 0.38…0.51; exact agent gap 0.51 | TH/battleship_compute `Gamma_star_k_exact`, `s_star_k_exact`, `acquisition_gap_exact_agent_bits`; gap = Γ*_k − rows[i].Gamma_star_own |
 
 ## Section 9.1 (setup)
 | number | source |
