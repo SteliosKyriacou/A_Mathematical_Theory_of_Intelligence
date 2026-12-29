@@ -4,7 +4,7 @@ and the P3 Battleship prompts via exp/p3/multimodel/run.py).  Only server URL, p
 goal, blank line, context.
 
 Airfoil simulator-budget conditions:
-  A  reasoning only, curl only (P2 condition A ground rules); simulator budget N = 0.
+  A  reasoning only, curl only (P2 condition A ground rules); simulator budget N = 0 (or N > 0: calls by curl only).
   B  private code scratchpad (P2 condition B ground rules) + an explicit ban on obtaining or running existing
      flow-analysis software (no XFOIL locally); N = 0.
   C  as B, with a per-task budget N > 0 of /simulate calls (the budget itself is stated by the server: /budget, /state).
@@ -55,8 +55,7 @@ def airfoil_prompt(pid, tasks, cond, N, url):
     head = ("An airfoil design server is running at %s . Start with: curl -s %s/rules  and read the rules very "
             "carefully. Use player id \"%s\". Your tasks: %s. Do them one at a time, each to completion (submit one "
             "design per task). Try to succeed on as many tasks as possible.\n\n" % (url, url, pid, tl))
-    if cond == "A":
-        assert N == 0
+    if cond == "A":            # N = 0 (reasoning only) or N > 0 (reasoning + /simulate by curl, no code)
         rules = _A_RULES
     elif cond == "B":
         assert N == 0

@@ -22,7 +22,9 @@ Per session the driver records (sessions.jsonl):
 Usage:
   run_effort.py plan [--family bs|logic|airfoil]
   run_effort.py pilot --family bs|logic|airfoil [--cond A|B|C] [--effort low]   one short test* session
-  run_effort.py run [--family ...] [--efforts low,medium] [--only ID,...] [--jobs 4]   (the sweep; not run yet)
+  run_effort.py run [--family ...] [--efforts low,medium] [--only ID,...] [--jobs 4]   (the sweep; resumes
+         interrupted sessions with the same player id, up to 3 attempts; stops launching above MTI_P4_COST_CAP)
+  run_effort.py cost                                                           cumulative USD of sweep sessions
   run_effort.py tokens SESSION_ID                                              token record of any sandbox session
 """
 import argparse
@@ -49,7 +51,13 @@ HOME = os.path.expanduser("~")
 MODEL = "claude-opus-5-5"
 EFFORTS = ["low", "medium", "high", "xhigh", "max"]   # Hermes ladder; Anthropic adaptive thinking accepts all five
 ECODE = {"low": "1", "medium": "2", "high": "3", "xhigh": "4", "max": "5"}
-BS_REF, LOGIC_REF, AF_REF = "http://127.0.0.1:8790", "http://127.0.0.1:8797", "http://127.0.0.1:8796"
+BS_REF, LOGIC_REF = "http://127.0.0.1:8790", "http://127.0.0.1:8797"
+# airfoil referee: the evaluation runs on a fresh private set served by a second referee process (env MTI_P4_AF_REF,
+# registry MTI_P4_AF_PLAYERS); the defaults are the pilot unit mti-eng-airfoil-sim and its registry.
+AF_REF = os.environ.get("MTI_P4_AF_REF", "http://127.0.0.1:8796")
+AF_PLAYERS = os.environ.get("MTI_P4_AF_PLAYERS", os.path.join(REPO, "exp", "eng", "airfoil_sim", "secrets", "players.json"))
+COST_CAP = float(os.environ.get("MTI_P4_COST_CAP", "240"))   # stop launching sessions above this cumulative cost (USD)
+SWEEP_T0 = float(os.environ.get("MTI_P4_T0", "0"))           # count sweep sessions started after this epoch
 SESS_DIR = os.path.join(HERE, "sessions")
 RECORDS = os.path.join(HERE, "sessions.jsonl")
 SECRETS = os.path.join(HERE, "secrets")
@@ -71,7 +79,9 @@ def plan(family=None):
                 S[f"x{c}lA{k}"] = dict(family="logic", effort=e, cond="A", games=["lg%02d" % i for i in r])
     if family in (None, "airfoil"):
         # airfoil_sim conditions at medium effort: A (N=0, reasoning only), B (N=0, scratchpad), C (scratchpad + N)
-        for cond, Ns in (("A", [0]), ("B", [0]), ("C", [1, 4, 16])):
+        # evaluation design (fresh set, 24 tasks, every cell = 2 sessions x 12 tasks): A N in {0, 4}; B N = 0;
+        # C N in {1, 2, 4, 8}.  A0 and B0 give the N = 0 certificate of built-in aerodynamic knowledge.
+        for cond, Ns in (("A", [0, 4]), ("B", [0]), ("C", [1, 2, 4, 8])):
             for N in Ns:
                 for k, r in enumerate([range(1, 13), range(13, 25)], 1):
                     S[f"y{cond}{N}s{k}"] = dict(family="airfoil", effort="medium", cond=cond, N=N,
@@ -93,12 +103,46 @@ def tokens():
     return json.load(open(LOGIC_TOKENS)) if os.path.exists(LOGIC_TOKENS) else {}
 
 
-def prompt(pid, s):
+def prompt(pid, s, pr=None):
+    """Fresh prompt; with progress pr containing started/finished tasks, a resume prompt for the same player id."""
+    if pr and any(v != "new" for v in pr.values()):
+        inprog = next((g for g, v in pr.items() if v == "inprog"), None)
+        remaining = [g for g, v in pr.items() if v != "done"]
+        if s["family"] == "bs":
+            return P3.resume_prompt(pid, dict(set="T", cond="A", games=s["games"]), inprog, remaining)
+        return resume_prompt(pid, s, inprog, remaining)
     if s["family"] == "bs":
         return P3.fresh_prompt(pid, dict(set="T", cond="A", games=s["games"]))
     if s["family"] == "logic":
         return PR.logic_prompt(pid, s["games"], tokens()[pid], LOGIC_REF)
     return PR.airfoil_prompt(pid, s["games"], s["cond"], s["N"], AF_REF)
+
+
+def resume_prompt(pid, s, inprog, remaining):
+    """Logic / airfoil resume: the fresh prompt for the remaining tasks plus a note that a previous session of the
+    same player was interrupted (the in-progress task's history is available from /state)."""
+    if s["family"] == "logic":
+        base, url = PR.logic_prompt(pid, remaining, tokens()[pid], LOGIC_REF), LOGIC_REF
+    else:
+        base, url = PR.airfoil_prompt(pid, remaining, s["cond"], s["N"], AF_REF), AF_REF
+    note = ("You are continuing as player id \"%s\": a previous session of this player was interrupted, and the "
+            "tasks listed here are the ones not yet submitted. " % pid)
+    if inprog:
+        note += ("Task %s is already in progress: first GET '%s/state?player=%s&task=%s' to see its full history "
+                 "(your earlier requests and their answers), then continue it to completion. " % (inprog, url, pid, inprog))
+    goal, ctx = base.split("\n\n", 1)
+    return goal + "\n\n" + note + ctx
+
+
+def cumulative_cost(pids):
+    """USD of all sandbox sessions of the sweep players (state.db; includes sessions still running)."""
+    c = sqlite3.connect("file:%s?mode=ro" % P3.PROFILE_DB, uri=True)
+    tot = 0.0
+    for cwd, cost, st in c.execute("select cwd, estimated_cost_usd, started_at from sessions where started_at >= ?",
+                                   (SWEEP_T0,)):
+        if cwd and os.path.basename(cwd.rstrip("/")) in pids:
+            tot += cost or 0.0
+    return tot
 
 
 def _get(url, headers=None):
@@ -156,13 +200,13 @@ def append(rec):
 
 def ensure_airfoil_player(pid, N):
     """Register an airfoil_sim player with fine budget N in the live referee's registry (re-read on change)."""
-    reg = os.path.join(REPO, "exp", "eng", "airfoil_sim", "secrets", "players.json")
+    reg = AF_PLAYERS
     d = json.load(open(reg)) if os.path.exists(reg) else {"players": {}}
     if pid in d["players"]:
         assert d["players"][pid].get("N") == N, (pid, d["players"][pid], N)
         return
     subprocess.run([sys.executable, os.path.join(REPO, "exp", "eng", "airfoil_sim", "players.py"), "add",
-                    "--player", pid, "--N", str(N)], check=True, capture_output=True)
+                    "--player", pid, "--N", str(N), "--file", reg], check=True, capture_output=True)
 
 
 def run_one(pid, s, attempt=1, dry=False):
@@ -175,17 +219,19 @@ def run_one(pid, s, attempt=1, dry=False):
     pr = progress(pid, s)
     if all(v == "done" for v in pr.values()):
         return pid, "already_complete", None
-    if any(v != "new" for v in pr.values()):
-        return pid, "needs_resume (not implemented for P4: inspect manually)", None
-    qf = os.path.join(d, pid + ".prompt.txt")
-    open(qf, "w").write(prompt(pid, s))
+    if ALLPIDS and cumulative_cost(ALLPIDS) > COST_CAP:
+        return pid, "skipped_cost_cap", None
+    resumed = any(v != "new" for v in pr.values())
+    label = "%s_res%d" % (pid, attempt) if resumed else pid
+    qf = os.path.join(d, label + ".prompt.txt")
+    open(qf, "w").write(prompt(pid, s, pr))
     cmd = ["hermes", "-p", P3.PROFILE, "chat", "--oneshot", "-Q", "--query-file", qf, "-m", MODEL, "--provider",
            "anthropic", "-t", "terminal", "--max-turns", str(P3.MAX_TURNS), "--reasoning", s["effort"], "--source", "tool"]
     if dry:
         print(" ".join(cmd))
         return pid, "dry", None
     t0 = time.time()
-    log = open(os.path.join(d, pid + ".log"), "w")
+    log = open(os.path.join(d, label + ".log"), "w")
     log.write("# %s\n# cmd: %s\n# cwd: %s\n\n" % (datetime.datetime.now().isoformat(timespec="seconds"), " ".join(cmd), scratch))
     log.flush()
     status = "exited"
@@ -202,7 +248,7 @@ def run_one(pid, s, attempt=1, dry=False):
     m = re.findall(r"session_id:\s*(\S+)", out)
     sid = m[-1] if m else None
     pr2 = progress(pid, s)
-    rec = dict(player=pid, family=s["family"], cond=s["cond"], N=s.get("N"), effort=s["effort"], model=MODEL,
+    rec = dict(label=label, resumed=resumed, player=pid, family=s["family"], cond=s["cond"], N=s.get("N"), effort=s["effort"], model=MODEL,
                games=s["games"], attempt=attempt, session_id=sid, rc=rc, status=status, wall_s=round(wall, 1),
                progress_before=pr, progress_after=pr2, complete=all(v == "done" for v in pr2.values()),
                finished=datetime.datetime.now().isoformat(timespec="seconds"))
@@ -217,9 +263,23 @@ def run_one(pid, s, attempt=1, dry=False):
     return pid, "complete" if rec["complete"] else "incomplete", rec
 
 
+def run_session(pid, s, dry=False, max_attempts=3):
+    res, rec = None, None
+    for a in range(1, max_attempts + 1):
+        pid, res, rec = run_one(pid, s, a, dry=dry)
+        print(time.strftime("%H:%M:%S"), pid, "attempt", a, res, flush=True)
+        if res in ("complete", "already_complete", "skipped_cost_cap", "dry"):
+            break
+        time.sleep(30)
+    return pid, res, rec
+
+
+ALLPIDS = set()
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["plan", "pilot", "run", "tokens", "status"])
+    ap.add_argument("cmd", choices=["plan", "pilot", "run", "tokens", "status", "cost"])
     ap.add_argument("arg", nargs="?")
     ap.add_argument("--family", choices=["bs", "logic", "airfoil"])
     ap.add_argument("--cond", default="A")
@@ -242,6 +302,9 @@ def main():
             print(k, v)
         print(len(P), "sessions")
         return
+    if a.cmd == "cost":
+        print("%.3f" % cumulative_cost(set(plan())))
+        return
     if a.cmd == "status":
         for k, v in P.items():
             try:
@@ -250,8 +313,10 @@ def main():
                 print(k, "?", e)
         return
     assert a.jobs <= 6
+    ALLPIDS.update(plan())
+    print("cumulative sweep cost so far: %.2f USD (cap %.0f)" % (cumulative_cost(ALLPIDS), COST_CAP), flush=True)
     with cf.ThreadPoolExecutor(a.jobs) as ex:
-        for pid, res, rec in ex.map(lambda k: run_one(k, P[k], dry=a.dry), list(P)):
+        for pid, res, rec in ex.map(lambda k: run_session(k, P[k], dry=a.dry), list(P)):
             h = (rec or {}).get("hermes", {})
             print(time.strftime("%H:%M:%S"), pid, res, {k: h.get(k) for k in ("input_tokens", "output_tokens",
                   "cache_read_tokens", "cache_write_tokens", "reasoning_tokens", "estimated_cost_usd",
