@@ -1,0 +1,75 @@
+{
+ "B=1.0,delta=0.05": {
+  "uniform_num": 11.000010000000001,
+  "uniform_formula": 11.0,
+  "gauss_num": 8.978845608028648,
+  "gauss_formula": 8.978845608028653,
+  "R_uniform_bits": 3.4594316186372973,
+  "R_gauss_bits": 3.166529972513354
+ },
+ "B=1.0,delta=0.25": {
+  "uniform_num": 3.0000000000000004,
+  "uniform_formula": 3.0,
+  "gauss_num": 2.5957691216057297,
+  "gauss_formula": 2.5957691216057306,
+  "R_uniform_bits": 1.584962500721156,
+  "R_gauss_bits": 1.3761620698058143
+ },
+ "B=1.0,delta=1.0": {
+  "uniform_num": 1.5000062500000002,
+  "uniform_formula": 1.5,
+  "gauss_num": 1.3989422804014329,
+  "gauss_formula": 1.3989422804014326,
+  "R_uniform_bits": 0.5849625007211562,
+  "R_gauss_bits": 0.4843364389169152
+ },
+ "B=4.0,delta=0.05": {
+  "uniform_num": 41.000085,
+  "uniform_formula": 41.0,
+  "gauss_num": 32.915382432114505,
+  "gauss_formula": 32.91538243211461,
+  "R_uniform_bits": 5.357552004618084,
+  "R_gauss_bits": 5.040690054901396
+ },
+ "B=4.0,delta=0.25": {
+  "uniform_num": 9.000025,
+  "uniform_formula": 9.0,
+  "gauss_num": 7.383076486422922,
+  "gauss_formula": 7.383076486422923,
+  "R_uniform_bits": 3.169925001442312,
+  "R_gauss_bits": 2.88422210447571
+ },
+ "B=4.0,delta=1.0": {
+  "uniform_num": 3.0000000000000004,
+  "uniform_formula": 3.0,
+  "gauss_num": 2.5957691216057297,
+  "gauss_formula": 2.5957691216057306,
+  "R_uniform_bits": 1.584962500721156,
+  "R_gauss_bits": 1.3761620698058143
+ },
+ "B=10.0,delta=0.05": {
+  "uniform_num": 101.000145,
+  "uniform_formula": 101.0,
+  "gauss_num": 80.78845608028612,
+  "gauss_formula": 80.78845608028654,
+  "R_uniform_bits": 6.658211482751795,
+  "R_gauss_bits": 6.336077254875042
+ },
+ "B=10.0,delta=0.25": {
+  "uniform_num": 21.000045,
+  "uniform_formula": 21.0,
+  "gauss_num": 16.95769121605731,
+  "gauss_formula": 16.95769121605731,
+  "R_uniform_bits": 4.392317422778761,
+  "R_gauss_bits": 4.083867855715196
+ },
+ "B=10.0,delta=1.0": {
+  "uniform_num": 5.999997499999999,
+  "uniform_formula": 6.0,
+  "gauss_num": 4.989422804014328,
+  "gauss_formula": 4.989422804014327,
+  "R_uniform_bits": 2.584962500721156,
+  "R_gauss_bits": 2.318872928598543
+ },
+ "PASS": true
+}

@@ -133,6 +133,19 @@ open MTI MTI.DTree MTI.Circuit
 #print axioms MTI.Coding.bsc_weight_bound
 #print axioms MTI.Coding.bsc_potential
 #print axioms MTI.Coding.bsc_chord_lower_bound
+-- Compute.lean (price of computation, P4)
+#print axioms MTI.Compute.det_experience
+#print axioms MTI.Compute.lsum_succ
+#print axioms MTI.Compute.LdimLe.mono
+#print axioms MTI.Compute.LdimLe.succ
+#print axioms MTI.Compute.card_image_run_le
+#print axioms MTI.Compute.sim_priced_control
+#print axioms MTI.Compute.needle_ldim
+#print axioms MTI.Compute.needle_control
+#print axioms MTI.Compute.chain_value_later
+#print axioms MTI.Compute.chain_value_earlier
+#print axioms MTI.Compute.chain_bayes_later
+#print axioms MTI.Compute.control_decomposition
 -- Circuit.lean
 #print axioms equiv_iff
 #print axioms equiv_iff_denote

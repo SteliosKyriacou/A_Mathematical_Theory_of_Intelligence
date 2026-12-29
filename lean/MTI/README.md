@@ -17,9 +17,10 @@ the paper, is in [`../REPORT.md`](../REPORT.md).
 | `MTI/Battleship.lean` | the running example: finite Battleship kernel (boards, shot outcomes, yes/no questions), one question ≤ 1 bit, one shot ≤ log₂(2k+1) bits, the Battleship ceiling (2k+1)^t 2^q s₀, and the exact 1×5 strip instance |
 | `MTI/Alpha.lean` | why revealable information (the α-family): R is additive, garbling-monotone and normalised; Λ is the greatest s/s₀ over priors, goals and policies, attained under every full-support prior; the action-channel bound s ≤ s₀·Λ(PQ) and the exact k-action bound; Λ of two rows = 1 + TV; the fogged shot (binary erasure channel), whose Shannon information is < R |
 | `MTI/Coding.lean` | rates in an uncooperative world: single- and n-component strategy trees, exact private simulation and the every-n Lagrangian converse of the coding theorem, the expected-budget counterexample, the (trivial, `by ring`) three-term price identity, strict garbling off the matched point (binary and M-ary), the erasure converse and repeat-until-revealed tightness, the BSC chord lower bound (adaptivity cannot help below one look; achievability on paper) |
+| `MTI/Compute.lean` | the price of computation (P4): T1 for deterministic experience into any type, interleaved experiment/simulator strategy trees, recursive Littlestone dimension, the transcript count \|E\|^e·Σ_{i≤d}C(k,i), the simulator-priced control theorem and the needle (Lipschitz optimisation) bound, two-block resource chain rules (also for computation-bounded policy classes closed under hard-wiring), the four-term decomposition (identity) |
 | `MTI/Circuit.lean` | verified netlist evaluator and sound/complete equivalence checker for the logic tasks |
 | `CircuitMain.lean` | executable `circuit_eval` used by the companion benchmark |
-| `Axioms.lean` | `#print axioms` for 132 theorems (output: `../axioms_output.txt`) |
+| `Axioms.lean` | `#print axioms` for 144 theorems (output: `../axioms_output.txt`) |
 
 ## Build
 

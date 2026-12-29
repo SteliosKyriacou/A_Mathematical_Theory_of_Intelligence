@@ -1,0 +1,64 @@
+{
+ "n_boards": 956,
+ "s0": 0.2803347280334728,
+ "log2_inv_s0": 1.834777617522976,
+ "rows": [
+  {
+   "samples": 1,
+   "s_agent": 0.284,
+   "s_star_post": 0.5024750745923907,
+   "Gamma": 0.018740452365571116,
+   "Gamma_star_own": 0.8419015554369671,
+   "conversion_loss_bits": 0.823161103071396
+  },
+  {
+   "samples": 2,
+   "s_agent": 0.338,
+   "s_star_post": 0.4929561083330489,
+   "Gamma": 0.2698727691430735,
+   "Gamma_star_own": 0.8143087207414419,
+   "conversion_loss_bits": 0.5444359515983686
+  },
+  {
+   "samples": 4,
+   "s_agent": 0.3856,
+   "s_star_post": 0.4815988529736449,
+   "Gamma": 0.45995457420348823,
+   "Gamma_star_own": 0.7806814786634512,
+   "conversion_loss_bits": 0.3207269044599629
+  },
+  {
+   "samples": 8,
+   "s_agent": 0.3938,
+   "s_star_post": 0.4672075726543926,
+   "Gamma": 0.4903126338750802,
+   "Gamma_star_own": 0.736913180719982,
+   "conversion_loss_bits": 0.2466005468449017
+  },
+  {
+   "samples": 16,
+   "s_agent": 0.4264,
+   "s_star_post": 0.4557155065233238,
+   "Gamma": 0.6050569607327025,
+   "Gamma_star_own": 0.7009829842735424,
+   "conversion_loss_bits": 0.09592602354083986
+  },
+  {
+   "samples": 64,
+   "s_agent": 0.4424,
+   "s_star_post": 0.45265274596002647,
+   "Gamma": 0.6582009082082337,
+   "Gamma_star_own": 0.6912542289840601,
+   "conversion_loss_bits": 0.03305332077582607
+  },
+  {
+   "samples": "exact",
+   "s_agent": 0.4568,
+   "s_star_post": 0.45876365802200214,
+   "Gamma": 0.7044121733363695,
+   "Gamma_star_own": 0.7106006322367939,
+   "conversion_loss_bits": 0.006188458900424624
+  }
+ ],
+ "PASS": true
+}

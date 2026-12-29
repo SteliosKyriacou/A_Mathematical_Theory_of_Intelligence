@@ -1,9 +1,9 @@
 # Lean formalisation report — A Mathematical Theory of Intelligence
 
 **Status (final submission version): `lake build` succeeds; no `sorry`, `admit`, new `axiom` or `native_decide`.
-`Axioms.lean` audits 132 theorems (124 for the paper's results and its Battleship running example — Theory,
-Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Alpha, Coding — and 8 for the circuit checker of the
-companion benchmark);
+`Axioms.lean` audits 144 theorems (124 for the paper's results and its Battleship running example — Theory,
+Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Alpha, Coding —, 12 for the P4 price-of-computation
+core — Compute — and 8 for the circuit checker of the companion benchmark);
 every one depends only on `propext`, `Classical.choice`, `Quot.sound` (or a subset).**
 
 Machine-checked paper results (finite sets): T1 (+ deterministic-policy form, log form `control_le_revelation_log'`
@@ -53,6 +53,17 @@ through BSC(p), E d + (½−p) E N ≥ ½ for every finite adaptive strategy (th
 achievability by mixing is on paper) (`bsc_risk_step`, `bsc_risk_chord`,
 `bsc_weight_bound`, `bsc_potential`, `bsc_chord_lower_bound`).
 
+**The price of computation** (`Compute.lean`, namespace `MTI.Compute`, P4 `papers/p4_compute/THEORY.md`): T1 for a
+deterministic experience map into an arbitrary type (`det_experience`); interleaved adaptive strategies with real
+experiments (outcomes in a finite type E) and binary simulator calls (`MTree`, `run`), the recursive Littlestone
+dimension (`LdimLe`, `LdimLe.mono`, `LdimLe.succ`) and the transcript count ≤ |E|^{e(τ)}·Σ_{i≤d} C(k(τ), i)
+(`card_image_run_le`, with `lsum_succ`); the simulator-priced control theorem s ≤ |E|^{e}·Σ_{i≤d}C(k,i)·s₀
+(`sim_priced_control`) and the needle (Lipschitz global optimisation) bound s ≤ (k+1)·s₀ (`needle_ldim`,
+`needle_control`); the two resource chain rules for a two-block strategy whose second block adapts to the first,
+s ≤ Λ̄(P₂)·B₁ and s ≤ Λ(P₁)·B₂ for any bounds B on the single-block problems — hence for every policy class closed
+under hard-wiring (`chain_value_later`, `chain_value_earlier`), and s ≤ Λ̄(P₂)·s*(P₁) (`chain_bayes_later`); the
+four-term decomposition of the full-information ceiling (`control_decomposition`, an identity).
+
 NOT machine-checked (same list as the paper, Sec. "Machine-Checked Formalization"): Prop. I ≤ R (known),
 Prop. Fano-type I ≥ d(s‖s₀) (known), Prop. measurable Θ / densities; the statistical (confidence) part of the
 certificate lemma; the randomized extension of the Battleship corollary and its adaptive-order extension (by the
@@ -74,7 +85,11 @@ numbers, Thm "what singles out R" (iii)–(iv), Thm "α-control bound", Thm "two
 other properties of D*, achievability and the strong converse, every mutual-information statement (the single-letter
 cooperative bound and the information content of the anatomy; the chain rule over strategy trees is not formalised)
 and the results resting on it, the noisy-probe, universal-menu, adaptivity (ii)–(iii), goal-dependence and one-shot
-propositions, the exponent theorem, and all numbers (scripts in `papers/p1_theory/scripts/rates/`).
+propositions, the exponent theorem, and all numbers (scripts in `papers/p1_theory/scripts/rates/`); in the P4
+price-of-computation core: stochastic experiments and noisy simulator calls in the interleaved theorem (paper proof
+by the same induction with Λ-weights), m-ary simulator outputs, the general interleaved (non-two-block) resource
+chain rule, tightness (d-sparse class) and every IBC / Raz / cryptographic instance, the noise formulas for Λ, the
+diagnostic and all numbers (scripts in `papers/p4_compute/scripts/`).
 
 Naming: the revelation factor Λ(P) = Σ_o max_θ P(o|θ) is `MTI.revelation` (formerly `leakage`; all
 identifiers were renamed, e.g. `control_le_revelation_log`, `revelation_le_card`, `one_le_revelation`,
@@ -85,15 +100,15 @@ identifiers were renamed, e.g. `control_le_revelation_log`, `revelation_le_card`
 ```bash
 export PATH=$HOME/.local/mamba/root/envs/git/bin:$HOME/.elan/bin:$PATH
 cd lean/MTI
-lake build                      # library MTI: Theory, Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Alpha, Coding, Circuit
+lake build                      # library MTI: Theory, Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Alpha, Coding, Compute, Circuit
 lake build circuit_eval         # executable
-lake env lean Axioms.lean > ../axioms_output.txt   # #print axioms for 132 theorems
+lake env lean Axioms.lean > ../axioms_output.txt   # #print axioms for 144 theorems
 grep -rnwE 'sorry|admit|axiom|native_decide' MTI/*.lean *.lean   # no output
 ```
 
 Toolchain: Lean `v4.38.0-rc2`, Mathlib `v4.38.0-rc2` (lake cache). Files: `MTI/Theory.lean` (T1–T5b),
 `MTI/Extensions.lean`, `MTI/Adaptive.lean`, `MTI/Guessing.lean`, `MTI/Budget.lean`,
-`MTI/Additions.lean`, `MTI/Battleship.lean`, `MTI/Alpha.lean`, `MTI/Coding.lean`, `MTI/Circuit.lean`, `CircuitMain.lean` (executable), `Axioms.lean`.
+`MTI/Additions.lean`, `MTI/Battleship.lean`, `MTI/Alpha.lean`, `MTI/Coding.lean`, `MTI/Compute.lean`, `MTI/Circuit.lean`, `CircuitMain.lean` (executable), `Axioms.lean`.
 
 ## Definitions (Theory.lean)
 
@@ -516,6 +531,18 @@ table (`shot_strip`, `mem_occupied_strip`) and `norm_num` on the resulting ratio
 'MTI.Coding.bsc_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Coding.bsc_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Coding.bsc_chord_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Compute.det_experience' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Compute.lsum_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Compute.LdimLe.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Compute.LdimLe.succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Compute.card_image_run_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Compute.sim_priced_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Compute.needle_ldim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Compute.needle_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Compute.chain_value_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Compute.chain_value_earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Compute.chain_bayes_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Compute.control_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Circuit.equiv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Circuit.equiv_iff_denote' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Circuit.evalAll_getD' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -628,6 +655,24 @@ statements are linear), `MStrat.mval`, `MStrat.mcount`, `MStrat.sim`; `prodW`, `
 bound W on every single-component Lagrangian value (the identification W = inf, and D*(k) = sup_λ(W_λ − λk), are on
 paper); `converse_convexity` is for an abstract convex antitone D*; mutual information over trees is not defined, so the
 anatomy enters only as the identity `price_split`; entropy inequalities are in nats.
+
+### `Compute.lean` — the price of computation (namespace `MTI.Compute`, P4)
+
+| P4 THEORY.md | Lean | line |
+|---|---|---|
+| Lemma 1.1: T1 for a deterministic experience map into any type, s ≤ \|g(Θ)\|·s₀ | `det_experience` | Compute.lean:44 |
+| Pascal step for Σ_{i≤d} C(n,i) | `lsum_succ` | Compute.lean:83 |
+| Littlestone dimension (recursive): monotone under subsets and in d | `LdimLe.mono`, `LdimLe.succ` | Compute.lean:139, 146 |
+| Thm 1.3 (transcript count) | `card_image_run_le` | Compute.lean:173 |
+| Thm 1 (simulator-priced control, deterministic experiments, binary calls) | `sim_priced_control` | Compute.lean:305 |
+| Cor. 1.5 (needle / Lipschitz optimisation: Γ ≤ log(k+1)) | `needle_ldim`, `needle_control` | Compute.lean:316, 330 |
+| Thm 2 (resource chain rules, two blocks; bounded classes closed under hard-wiring) | `chain_value_later`, `chain_value_earlier`, `chain_bayes_later` | Compute.lean:357, 388, 418 |
+| Prop. 3.1(vi) (four-term decomposition; identity) | `control_decomposition` | Compute.lean:435 |
+
+Definitions: `lsum`, `MTree` (`leaf` / `exp` / `sim`), `MTree.nexp`, `MTree.nsim`, `MTree.run`, `LdimLe`, `seq2`.
+Deviations: simulator calls are binary (two δ-levels); experiments are deterministic in the interleaved theorem; the
+chain rules take as hypothesis a bound on every hard-wired single-block policy (this is how "closed under hard-wiring"
+enters), and are stated for a two-block strategy rather than for arbitrary interleavings.
 
 ## Repository
 

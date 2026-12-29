@@ -1,0 +1,37 @@
+{
+ "50": {
+  "info": 0.97,
+  "compute": 0.26,
+  "plateau": 0.37
+ },
+ "100": {
+  "info": 0.94,
+  "compute": 0.6,
+  "plateau": 0.62
+ },
+ "200": {
+  "info": 0.94,
+  "compute": 0.86,
+  "plateau": 0.9
+ },
+ "400": {
+  "info": 0.96,
+  "compute": 0.99,
+  "plateau": 0.95
+ },
+ "800": {
+  "info": 0.97,
+  "compute": 1.0,
+  "plateau": 0.95
+ },
+ "example_plateau_n400": {
+  "p_ceiling": 1.0867722114018418e-08,
+  "p_trend": 0.27785802197308795,
+  "p_conv": 0.0001448964446700105,
+  "s_T0": 0.22,
+  "s_Tmax": 0.2375,
+  "s_star": 0.35,
+  "conv_loss_bits": 0.32765286827331824
+ },
+ "PASS": true
+}
