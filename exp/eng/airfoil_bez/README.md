@@ -71,7 +71,7 @@ quantised Cl readings as bin centres (variance width²/12), and use prior-averag
 constraints; query = submission rule = argmax P(Cl in window)·p_other. Physics-informed mean: thin-airfoil
 Cl = 2π(α − α_L0) of the Bézier camber line.
 
-Blind-design continuous refinement (`blind_opt.py` → `out/blind_opt.json`): on the first hard prior spec, 2 generations of a (1+6)-ES from the library s0 design (12 live polars per candidate) found no improvement (0.0926 → 0.0926), i.e. the library optimum is locally optimal at the step sizes tried (5 %, 2.5 % of the box); run in progress / to be extended (`blind_opt.py 2 5 15`, ~10 min per generation).
+Blind-design continuous refinement (`blind_opt.py` → `out/blind_opt.json`): on the first hard prior spec, a (1+6)-ES over the 8 shape numbers from the library s0 design (12 live polars per candidate, 5 generations, 12 240 CPU-s) raised s0 from 0.0926 to 0.1019 (+1 of 108 worlds): the library s0 is a slight (≈10 % relative) underestimate of the continuous blind value; the ceiling at K=1 rises accordingly (5·s0).
 
 ## Referee (`referee.py`, port 8800, unit `mti-eng-airfoil-bez`)
 
@@ -130,12 +130,24 @@ Blind-design continuous refinement (`blind_opt.py` → `out/blind_opt.json`): on
 | `referee.py`, `players.py`, `test_client.py`, `pilot_agent.py` | referee, registry, end-to-end checks |
 | `viz.py`, `make_figs.py` | CFD-style figures |
 | `live_check.py`, `calib_quick.py` | consistency / robustness, quick tier calibration |
+| `cost_estimate.py` | per-session cost estimate for AI runs |
 
-Cost estimate for AI-subject runs (guess): XFOIL cost is negligible (≤ ~10 CPU-s per experiment, 1–3 s per
-submission; cached). LLM cost dominates: rules ≈ 3k tokens; a 20-task session at K = 1–2 with careful reasoning ≈
-0.3–1 M tokens (≈ $3–15 per session for a frontier model; ×2–3 for long-thinking modes).
+Cost estimate for AI-subject runs (`cost_estimate.py`, method of `exp/p2x/cost_estimate.py`: historical P2 airfoil
+opus-5-5-medium usage re-priced, P3 per-model multipliers, condition A scaled by (K+3)/(6+3) averaged with unscaled;
+20 tasks per tier; sessions of 5 (A) / 10 (B) tasks). USD per session / per 20-task cell:
 
-Caveats: the library (325 shapes) bounds s0 and the references from below in the continuous design space (see
-blind_opt); spec acceptance conditions on library feasibility (hard specs are biased towards the easier part of the ρ
+| tier (K) | cond | haiku-4.5 | haiku-5.5 | sonnet-5.6 | opus-5.6 | opus-5.5 medium |
+|---|---|---|---|---|---|---|
+| hard (1) | A | 0.07 / 0.3 | 0.06 / 0.2 | 0.09 / 0.4 | 0.22 / 0.9 | 0.26 / 1.1 |
+| hard (1) | B | 0.25 / 0.5 | 0.21 / 0.4 | 0.35 / 0.7 | 0.86 / 1.7 | 1.02 / 2.0 |
+| medium (2) | A | 0.07 / 0.3 | 0.06 / 0.2 | 0.10 / 0.4 | 0.24 / 1.0 | 0.28 / 1.1 |
+| medium (2) | B | 0.25 / 0.5 | 0.21 / 0.4 | 0.35 / 0.7 | 0.86 / 1.7 | 1.02 / 2.0 |
+
+Total ≈ 17 USD for 5 models × 2 conditions × 2 tiers × 20 tasks; likely a lower-to-central figure (continuous
+9-float designs probably need more reasoning than P2's discrete NACA designs). XFOIL cost is negligible (≤ ~10 CPU-s
+per experiment, 1–3 s per submission, cached).
+
+Caveats: the library (325 shapes) bounds s0 and the references from below in the continuous design space (blind_opt:
+≈10 % relative on one spec); spec acceptance conditions on library feasibility (hard specs are biased towards the easier part of the ρ
 range); realised blind success on the hard prior sample (0.147) is 2.3 σ above s0 (sampling); Bayes references know
 the simulator exactly, GP-BO references know only the prior-averaged non-Cl constraints.

@@ -1,0 +1,248 @@
+{
+ "historical_opus_medium_per_task": {
+  "A": {
+   "input_tokens": 8.1,
+   "output_tokens": 1983.75,
+   "cache_read_tokens": 131000.45,
+   "cache_write_tokens": 1441.0049499999998,
+   "usd": 0.07311251475
+  },
+  "B": {
+   "input_tokens": 8.9,
+   "output_tokens": 2449.15,
+   "cache_read_tokens": 206932.65,
+   "cache_write_tokens": 2276.25915,
+   "usd": 0.10178642575
+  }
+ },
+ "model_multipliers": {
+  "claude-haiku-5-5": 0.2102461035146472,
+  "claude-sonnet-5-6": 0.34834177181347087,
+  "claude-opus-5-6": 0.8430036097077298,
+  "claude-haiku-4-5": 0.2459218459328235,
+  "claude-opus-5-5": 1.0
+ },
+ "rows": [
+  {
+   "tier": "hard",
+   "K": 1,
+   "cond": "A",
+   "model": "claude-haiku-4-5",
+   "effort": "medium",
+   "sessions": 4,
+   "usd_per_task": 0.013,
+   "usd_per_session": 0.065,
+   "usd_cell": 0.26
+  },
+  {
+   "tier": "hard",
+   "K": 1,
+   "cond": "A",
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "sessions": 4,
+   "usd_per_task": 0.0111,
+   "usd_per_session": 0.056,
+   "usd_cell": 0.22
+  },
+  {
+   "tier": "hard",
+   "K": 1,
+   "cond": "A",
+   "model": "claude-sonnet-5-6",
+   "effort": "medium",
+   "sessions": 4,
+   "usd_per_task": 0.0184,
+   "usd_per_session": 0.092,
+   "usd_cell": 0.37
+  },
+  {
+   "tier": "hard",
+   "K": 1,
+   "cond": "A",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "sessions": 4,
+   "usd_per_task": 0.0445,
+   "usd_per_session": 0.223,
+   "usd_cell": 0.89
+  },
+  {
+   "tier": "hard",
+   "K": 1,
+   "cond": "A",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "sessions": 4,
+   "usd_per_task": 0.0528,
+   "usd_per_session": 0.264,
+   "usd_cell": 1.06
+  },
+  {
+   "tier": "hard",
+   "K": 1,
+   "cond": "B",
+   "model": "claude-haiku-4-5",
+   "effort": "medium",
+   "sessions": 2,
+   "usd_per_task": 0.025,
+   "usd_per_session": 0.25,
+   "usd_cell": 0.5
+  },
+  {
+   "tier": "hard",
+   "K": 1,
+   "cond": "B",
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "sessions": 2,
+   "usd_per_task": 0.0214,
+   "usd_per_session": 0.214,
+   "usd_cell": 0.43
+  },
+  {
+   "tier": "hard",
+   "K": 1,
+   "cond": "B",
+   "model": "claude-sonnet-5-6",
+   "effort": "medium",
+   "sessions": 2,
+   "usd_per_task": 0.0355,
+   "usd_per_session": 0.355,
+   "usd_cell": 0.71
+  },
+  {
+   "tier": "hard",
+   "K": 1,
+   "cond": "B",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "sessions": 2,
+   "usd_per_task": 0.0858,
+   "usd_per_session": 0.858,
+   "usd_cell": 1.72
+  },
+  {
+   "tier": "hard",
+   "K": 1,
+   "cond": "B",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "sessions": 2,
+   "usd_per_task": 0.1018,
+   "usd_per_session": 1.018,
+   "usd_cell": 2.04
+  },
+  {
+   "tier": "medium",
+   "K": 2,
+   "cond": "A",
+   "model": "claude-haiku-4-5",
+   "effort": "medium",
+   "sessions": 4,
+   "usd_per_task": 0.014,
+   "usd_per_session": 0.07,
+   "usd_cell": 0.28
+  },
+  {
+   "tier": "medium",
+   "K": 2,
+   "cond": "A",
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "sessions": 4,
+   "usd_per_task": 0.012,
+   "usd_per_session": 0.06,
+   "usd_cell": 0.24
+  },
+  {
+   "tier": "medium",
+   "K": 2,
+   "cond": "A",
+   "model": "claude-sonnet-5-6",
+   "effort": "medium",
+   "sessions": 4,
+   "usd_per_task": 0.0198,
+   "usd_per_session": 0.099,
+   "usd_cell": 0.4
+  },
+  {
+   "tier": "medium",
+   "K": 2,
+   "cond": "A",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "sessions": 4,
+   "usd_per_task": 0.0479,
+   "usd_per_session": 0.24,
+   "usd_cell": 0.96
+  },
+  {
+   "tier": "medium",
+   "K": 2,
+   "cond": "A",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "sessions": 4,
+   "usd_per_task": 0.0569,
+   "usd_per_session": 0.284,
+   "usd_cell": 1.14
+  },
+  {
+   "tier": "medium",
+   "K": 2,
+   "cond": "B",
+   "model": "claude-haiku-4-5",
+   "effort": "medium",
+   "sessions": 2,
+   "usd_per_task": 0.025,
+   "usd_per_session": 0.25,
+   "usd_cell": 0.5
+  },
+  {
+   "tier": "medium",
+   "K": 2,
+   "cond": "B",
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "sessions": 2,
+   "usd_per_task": 0.0214,
+   "usd_per_session": 0.214,
+   "usd_cell": 0.43
+  },
+  {
+   "tier": "medium",
+   "K": 2,
+   "cond": "B",
+   "model": "claude-sonnet-5-6",
+   "effort": "medium",
+   "sessions": 2,
+   "usd_per_task": 0.0355,
+   "usd_per_session": 0.355,
+   "usd_cell": 0.71
+  },
+  {
+   "tier": "medium",
+   "K": 2,
+   "cond": "B",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "sessions": 2,
+   "usd_per_task": 0.0858,
+   "usd_per_session": 0.858,
+   "usd_cell": 1.72
+  },
+  {
+   "tier": "medium",
+   "K": 2,
+   "cond": "B",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "sessions": 2,
+   "usd_per_task": 0.1018,
+   "usd_per_session": 1.018,
+   "usd_cell": 2.04
+  }
+ ],
+ "total_usd": 16.6
+}
