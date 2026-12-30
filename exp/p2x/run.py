@@ -212,6 +212,21 @@ def _register(F, pid, s):
         with os.fdopen(fd, "w") as f:
             json.dump(reg, f, indent=1)
         os.replace(path + ".tmp", path)
+        # the referee re-reads the registry when its mtime changes; two writes within one timestamp tick can be
+        # missed, so wait until the new player is recognised (bumping the mtime if necessary)
+        for i in range(40):
+            req = urllib.request.Request("%s/budget?player=%s" % (F["url"], pid), headers={"Authorization": "Bearer " + tok})
+            try:
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    if r.status == 200:
+                        break
+            except Exception:
+                pass
+            time.sleep(0.25)
+            st = os.stat(path)
+            os.utime(path, ns=(st.st_atime_ns, st.st_mtime_ns + 10_000_000))
+        else:
+            raise RuntimeError("referee did not pick up player %s" % pid)
     return tok
 
 
@@ -358,6 +373,8 @@ def run_one(pid, s, attempt=1, dry=False, cap=COST_CAP):
     os.makedirs(scratch, exist_ok=True)
     d = os.path.join(SESS_DIR, pid)
     os.makedirs(d, exist_ok=True)
+    if running_elsewhere(pid):
+        return pid, "running_elsewhere", None
     pr = progress(pid, s)
     if all(v == "done" for v in pr.values()):
         return pid, "already_complete", None
@@ -377,17 +394,26 @@ def run_one(pid, s, attempt=1, dry=False, cap=COST_CAP):
     if dry:
         print(" ".join(cmd))
         return pid, "dry", None
-    t0 = time.time()
-    log = open(os.path.join(d, label + ".log"), "w")
-    log.write("# %s\n# cmd: %s\n# cwd: %s\n\n" % (datetime.datetime.now().isoformat(timespec="seconds"), " ".join(cmd), scratch))
-    log.flush()
+    with LAUNCH:   # global concurrency: at most MAX_CONC subject sessions of this campaign (all driver processes)
+        while n_running() >= MAX_CONC:
+            time.sleep(20)
+        if running_elsewhere(pid):
+            return pid, "running_elsewhere", None
+        t0 = time.time()
+        log = open(os.path.join(d, label + ".log"), "w")
+        log.write("# %s\n# cmd: %s\n# cwd: %s\n\n" % (datetime.datetime.now().isoformat(timespec="seconds"), " ".join(cmd), scratch))
+        log.flush()
+        proc = subprocess.Popen(cmd, cwd=scratch, env=P3.clean_env(scratch), stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, text=True)
+        time.sleep(2)
     status = "exited"
     try:
-        p = subprocess.run(cmd, cwd=scratch, env=P3.clean_env(scratch), stdout=subprocess.PIPE,
-                           stderr=subprocess.STDOUT, text=True, timeout=HARD_TIMEOUT[s["cond"]])
-        out, rc = p.stdout, p.returncode
-    except subprocess.TimeoutExpired as e:
-        out = (e.stdout.decode() if isinstance(e.stdout, bytes) else e.stdout) or ""
+        out, _ = proc.communicate(timeout=HARD_TIMEOUT[s["cond"]])
+        rc = proc.returncode
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        out, _ = proc.communicate()
+        out = out or ""
         rc, status = None, "timeout"
     log.write(out)
     log.close()
@@ -415,12 +441,34 @@ def run_one(pid, s, attempt=1, dry=False, cap=COST_CAP):
     return pid, "complete" if rec["complete"] else "incomplete", rec
 
 
+MAX_CONC = 6
+LAUNCH = threading.Lock()
+
+
+def _subject_procs():
+    out = subprocess.run(["ps", "-eo", "args"], capture_output=True, text=True).stdout.splitlines()
+    return [x for x in out if "chat --oneshot" in x and "--query-file" in x and SESS_DIR + "/" in x]
+
+
+def n_running():
+    return len(_subject_procs())
+
+
+def running_elsewhere(pid):
+    return any((SESS_DIR + "/" + pid + "/") in x for x in _subject_procs())
+
+
 def run_session(pid, s, dry=False, cap=COST_CAP, max_attempts=2):
     res, rec = None, None
     for a in range(1, max_attempts + 1):
-        pid, res, rec = run_one(pid, s, a, dry=dry, cap=cap)
+        try:
+            pid, res, rec = run_one(pid, s, a, dry=dry, cap=cap)
+        except Exception as ex:   # never let one session's error stop the campaign
+            import traceback
+            traceback.print_exc()
+            res, rec = "error: %r" % ex, None
         print(time.strftime("%H:%M:%S"), pid, "attempt", a, res, flush=True)
-        if res in ("complete", "already_complete", "skipped_cost_cap", "dry"):
+        if res in ("complete", "already_complete", "skipped_cost_cap", "dry", "running_elsewhere"):
             break
         time.sleep(30)
     return pid, res, rec
@@ -475,7 +523,9 @@ def main():
     # B sessions first (longest); interleave configs so concurrent sessions spread over models
     keys = sorted(P, key=lambda k: (P[k]["cond"] != "B", k[-1], P[k]["family"], P[k]["config"]))
     with cf.ThreadPoolExecutor(a.jobs) as ex:
-        for pid, res, rec in ex.map(lambda k: run_session(k, P[k], dry=a.dry, cap=a.cap, max_attempts=a.attempts), keys):
+        futs = [ex.submit(run_session, k, P[k], a.dry, a.cap, a.attempts) for k in keys]
+        for fu in cf.as_completed(futs):
+            pid, res, rec = fu.result()
             h = (rec or {}).get("hermes", {})
             print(time.strftime("%H:%M:%S"), pid, res, {k: h.get(k) for k in ("input_tokens", "output_tokens",
                   "cache_read_tokens", "cache_write_tokens", "cost_usd_list")}, (rec or {}).get("wall_s"), flush=True)
