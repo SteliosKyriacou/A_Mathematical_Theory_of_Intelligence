@@ -41,3 +41,14 @@ PUBLISH: mti-fresh-v2 family=fluids tag=p2c tasks_sha256=c454be17202b2f1e7d91aed
   `python exp/p2x/fresh.py verify --family F --tag T --git-commit 8be46663b6cad8071c14c46c6cf096b9d4e45469 --seed S
   --commitment C --beacon-spec 'drand quicknet round 35282704' --beacon-value f4293e62... --tasks-sha256 H`.
   The noisy referee's noise key (private `noise.env`) is revealed with the seed so that noisy answers can be replayed.
+
+## P2d (Bézier airfoil, `exp/eng/airfoil_bez/fresh_set.py`, protocol mti-fresh-v2)
+
+One commitment, tag p2d (both tiers: bh01-bh20 hard K = 1, bm01-bm20 medium K = 2), naming a FUTURE drand quicknet
+round (same chain); this section is committed and pushed BEFORE that round and the set is generated only after it.
+
+```
+PUBLISH: mti-fresh-v2 family=airfoil_bez tag=p2d git=b449d271163eb9f37539bb94e6388d5a820d6feb beacon='drand quicknet round 35287126' committed=2026-12-30T21:00:15.625911+00:00 sha256=013ad417122bf763a691e53ebd436cdb782534b8f5286d932c0346a305c3214f
+```
+
+Referee: 127.0.0.1:8805, unit mti-p2d-airfoil (the pilot unit mti-eng-airfoil-bez on 8800 is left untouched).
