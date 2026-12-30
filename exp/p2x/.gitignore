@@ -1,0 +1,6 @@
+# referee state logs, GET side logs (contain answers to experiments: published only at the reveal)
+*/data/
+# plaintext player tokens for the driver
+secrets/
+# per-session raw Hermes logs may echo tokens; prompts contain tokens
+sessions/
