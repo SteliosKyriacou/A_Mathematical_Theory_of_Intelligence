@@ -1,0 +1,27 @@
+# systemd --user unit of the P2d Bezier-airfoil referee on the FRESH private set p2d (exp/p2x/PLAN.md,
+# commitment in exp/p2x/COMMITMENTS.md).  Runs the repository exp/eng/airfoil_bez/referee.py on its own port, task
+# file, player registry (token hashes, written by exp/p2x/run.py), evaluation cache and logs; the pilot unit
+# mti-eng-airfoil-bez (port 8800, pilot sets bh/bm with the public seeds) and the referees on 8777-8804 are untouched.
+# State log and GET side log: exp/p2x/airfoil_bez/data/ (git-ignored until the reveal).
+# Install: cp deploy/systemd/mti-p2d-airfoil.service ~/.config/systemd/user/ && systemctl --user daemon-reload \
+#          && systemctl --user enable --now mti-p2d-airfoil      (%h = home directory)
+[Unit]
+Description=MTI P2d BEZIER AIRFOIL referee, fresh set p2d (hard K=1, medium K=2), token auth (127.0.0.1:8805)
+
+[Service]
+WorkingDirectory=%h/repos/mti/exp/eng/airfoil_bez
+Environment=OMP_NUM_THREADS=1
+Environment=MTI_PORT=8805
+Environment=MTI_FEEDBACK=withhold
+Environment=MTI_REVEAL=0
+Environment=MTI_TASKS=%h/repos/mti/exp/eng/airfoil_bez/secrets/private/p2d/tasks.json
+Environment=MTI_PLAYERS=%h/repos/mti/exp/eng/airfoil_bez/secrets/private/p2d/players.json
+Environment=MTI_EVAL_CACHE=%h/repos/mti/exp/p2x/airfoil_bez/data/eval_cache.jsonl
+Environment=MTI_LOG=%h/repos/mti/exp/p2x/airfoil_bez/data/referee_log.jsonl
+Environment=MTI_GETLOG=%h/repos/mti/exp/p2x/airfoil_bez/data/get_requests.jsonl
+ExecStart=%h/repos/mti/.venv/bin/python %h/repos/mti/exp/eng/airfoil_bez/referee.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

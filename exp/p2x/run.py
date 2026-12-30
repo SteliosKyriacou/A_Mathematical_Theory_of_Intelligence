@@ -27,7 +27,7 @@ Usage:
   run.py plan  [--family F] [--tiers a,b] [--configs 1,2] [--conds A,B]
   run.py pilot --family F [--cond A]            one short test* session (1 task, tier a, opus-5-5 low)
   run.py run   [filters] [--only ID,..] [--jobs 6] [--cap USD]    run / resume (skips complete sessions; resumes
-                incomplete ones with the same player id, up to 3 attempts; stops LAUNCHING when the cumulative cost
+                incomplete ones with the same player id, up to --attempts (default 2: one resume); stops LAUNCHING when the cumulative cost
                 of sandbox sessions since MTI_P2X_T0 exceeds --cap / MTI_P2X_COST_CAP)
   run.py status [filters]      referee progress of planned sessions
   run.py cost                  cumulative USD (sandbox sessions since MTI_P2X_T0)
@@ -87,6 +87,12 @@ FAMILIES = {
                     head="A feedback-controller design server", what="queries/experiments"),
     "hydraulics": dict(code="h", url="http://127.0.0.1:8804", tag="p2c", prefix="fn", tiers={"a": 4, "b": 3},
                        head="A pipe-network design server", what="queries/experiments"),
+    # P2d: Bezier airfoil (exp/eng/airfoil_bez), fresh set p2d: tier a = hard (bh01-bh20, K = 1), b = medium
+    # (bm01-bm20, K = 2).  Player registry with token hashes (players.json of the private set), not /admin/issue.
+    "airfoil": dict(code="a", url="http://127.0.0.1:8805", tag="p2d", prefix={"a": "bh", "b": "bm"},
+                    tiers={"a": 1, "b": 2}, head="An airfoil design server", what="experiments",
+                    registry=os.path.join(REPO, "exp", "eng", "airfoil_bez", "secrets", "private", "p2d",
+                                          "players.json"), tiername={"a": "hard", "b": "medium"}),
 }
 NO_SIM = {   # condition B: own code allowed, existing simulation / analysis software not
     "logic": "logic-synthesis, SAT/SMT or circuit-simulation software or library",
@@ -94,6 +100,9 @@ NO_SIM = {   # condition B: own code allowed, existing simulation / analysis sof
     "control": "control-design, system-identification or simulation software or library (no python-control, "
                "scipy.signal, MATLAB/Octave toolboxes or similar)",
     "hydraulics": "hydraulic network solver or library (no EPANET, WNTR or similar)",
+    "airfoil": "airfoil or CFD analysis software or library (no XFOIL, XFLR5, MSES, OpenFOAM, SU2, AeroSandbox, "
+               "NeuralFoil or similar; do not search for, copy or run any solver binary on this computer; your own "
+               "panel-method or boundary-layer code is allowed)",
 }
 CONFIGS = {
     "0": ("claude-opus-5-5", "low"),       # pilot only
@@ -106,8 +115,10 @@ CONFIGS = {
 PER_SESSION = {"A": 5, "B": 10}
 
 
-def task_ids(fam):
-    return ["%s%02d" % (FAMILIES[fam]["prefix"], i) for i in range(1, 21)]
+def task_ids(fam, tier="a"):
+    pre = FAMILIES[fam]["prefix"]
+    pre = pre[tier] if isinstance(pre, dict) else pre
+    return ["%s%02d" % (pre, i) for i in range(1, 21)]
 
 
 def plan(families=None, tiers=None, configs=None, conds=None):
@@ -124,7 +135,7 @@ def plan(families=None, tiers=None, configs=None, conds=None):
                 for cond in "AB":
                     if conds and cond not in conds:
                         continue
-                    ids = task_ids(fam)
+                    ids = task_ids(fam, t)
                     n = PER_SESSION[cond]
                     for k in range(len(ids) // n):
                         S["%s%s%s%s%d" % (F["code"], c, t, cond, k + 1)] = dict(
@@ -156,6 +167,12 @@ def token(pid, s):
         if pid in d:
             assert d[pid]["K"] == s["K"], (pid, d[pid], s["K"])
             return d[pid]["token"]
+        if F.get("registry"):
+            tok = _register(F, pid, s)
+            d[pid] = {"token": tok, "K": s["K"], "tasks": s["tasks"],
+                      "issued": datetime.datetime.now().isoformat(timespec="seconds")}
+            _save_tokens(p, d)
+            return tok
         admin = open(os.path.join(SECRETS, F["tag"] + "_admin.txt")).read().strip()
         body = json.dumps({"player": pid, "K": s["K"], "tasks": s["tasks"]}).encode()
         req = urllib.request.Request(F["url"] + "/admin/issue", data=body, method="POST",
@@ -165,11 +182,37 @@ def token(pid, s):
         assert res.get("K_effective") == s["K"], res
         d[pid] = {"token": res["token"], "K": s["K"], "tasks": s["tasks"],
                   "issued": datetime.datetime.now().isoformat(timespec="seconds")}
-        fd = os.open(p + ".tmp", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-        with os.fdopen(fd, "w") as f:
-            json.dump(d, f, indent=1)
-        os.replace(p + ".tmp", p)
+        _save_tokens(p, d)
         return res["token"]
+
+
+def _save_tokens(p, d):
+    fd = os.open(p + ".tmp", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        json.dump(d, f, indent=1)
+    os.replace(p + ".tmp", p)
+
+
+def _register(F, pid, s):
+    """airfoil_bez: register the player in the referee's registry (players.json; format of
+    exp/eng/airfoil_bez/players.py: budget K for the player's tier only, its task list, SHA-256 of a fresh 256-bit
+    token).  The referee re-reads the registry when it changes."""
+    import fcntl
+    import hashlib
+    import secrets as _sec
+    path = F["registry"]
+    with open(path + ".lock", "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        reg = json.load(open(path)) if os.path.exists(path) else {"version": 1, "players": {}}
+        assert pid not in reg["players"], "player %s already registered without a stored token" % pid
+        tok = _sec.token_hex(32)
+        reg["players"][pid] = {"N": 0, "K_" + F["tiername"][s["tier"]]: s["K"], "tasks": list(s["tasks"]),
+                               "token_sha256": hashlib.sha256(tok.encode()).hexdigest()}
+        fd = os.open(path + ".tmp", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, "w") as f:
+            json.dump(reg, f, indent=1)
+        os.replace(path + ".tmp", path)
+    return tok
 
 
 # ------------------------------------------------------------------ prompts
@@ -219,30 +262,36 @@ def resume_prompt(pid, s, inprog, remaining):
 
 
 # ------------------------------------------------------------------ referee progress / tokens / cost
-def progress(pid, s):
+def _state(pid, s, t):
+    """The player's own /state for task t, normalised to submitted / queries_used / result."""
     F = FAMILIES[s["family"]]
     tok = token(pid, s)
+    q = ("player=%s&task=%s" % (pid, t)) if F.get("registry") else ("task=%s" % t)
+    req = urllib.request.Request("%s/state?%s" % (F["url"], q), headers={"Authorization": "Bearer " + tok})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        st = json.load(r)
+    if F.get("registry"):    # airfoil_bez: experiments list + submission (None or graded result)
+        return dict(submitted=st["submission"] is not None, queries_used=len(st["experiments"]),
+                    result=st["submission"])
+    return st
+
+
+def progress(pid, s):
     out = {}
     for t in s["tasks"]:
-        req = urllib.request.Request("%s/state?task=%s" % (F["url"], t), headers={"Authorization": "Bearer " + tok})
-        with urllib.request.urlopen(req, timeout=20) as r:
-            st = json.load(r)
+        st = _state(pid, s, t)
         out[t] = "done" if st["submitted"] else ("inprog" if st["queries_used"] else "new")
     return out
 
 
 def results(pid, s):
     """Per-task graded result (success, queries used) from the player's own /state."""
-    F = FAMILIES[s["family"]]
-    tok = token(pid, s)
     out = {}
     for t in s["tasks"]:
-        req = urllib.request.Request("%s/state?task=%s" % (F["url"], t), headers={"Authorization": "Bearer " + tok})
-        with urllib.request.urlopen(req, timeout=20) as r:
-            st = json.load(r)
+        st = _state(pid, s, t)
         res = st.get("result") or {}
         succ = None
-        if isinstance(res, dict):   # logic: result.success; control / hydraulics: result.grade.success
+        if isinstance(res, dict):   # logic / airfoil: result.success; control / hydraulics: result.grade.success
             succ = res["success"] if "success" in res else (res.get("grade") or {}).get("success")
         out[t] = dict(submitted=st["submitted"], queries_used=st["queries_used"], success=succ)
     return out
@@ -366,7 +415,7 @@ def run_one(pid, s, attempt=1, dry=False, cap=COST_CAP):
     return pid, "complete" if rec["complete"] else "incomplete", rec
 
 
-def run_session(pid, s, dry=False, cap=COST_CAP, max_attempts=3):
+def run_session(pid, s, dry=False, cap=COST_CAP, max_attempts=2):
     res, rec = None, None
     for a in range(1, max_attempts + 1):
         pid, res, rec = run_one(pid, s, a, dry=dry, cap=cap)
@@ -391,6 +440,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--cap", type=float, default=COST_CAP)
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--attempts", type=int, default=2, help="1 + number of resumes of an incomplete session")
     a = ap.parse_args()
     if a.cmd == "tokens":
         print(json.dumps(token_record(a.arg), indent=1))
@@ -425,7 +475,7 @@ def main():
     # B sessions first (longest); interleave configs so concurrent sessions spread over models
     keys = sorted(P, key=lambda k: (P[k]["cond"] != "B", k[-1], P[k]["family"], P[k]["config"]))
     with cf.ThreadPoolExecutor(a.jobs) as ex:
-        for pid, res, rec in ex.map(lambda k: run_session(k, P[k], dry=a.dry, cap=a.cap), keys):
+        for pid, res, rec in ex.map(lambda k: run_session(k, P[k], dry=a.dry, cap=a.cap, max_attempts=a.attempts), keys):
             h = (rec or {}).get("hermes", {})
             print(time.strftime("%H:%M:%S"), pid, res, {k: h.get(k) for k in ("input_tokens", "output_tokens",
                   "cache_read_tokens", "cache_write_tokens", "cost_usd_list")}, (rec or {}).get("wall_s"), flush=True)

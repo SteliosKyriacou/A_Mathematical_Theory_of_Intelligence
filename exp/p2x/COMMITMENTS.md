@@ -52,3 +52,15 @@ PUBLISH: mti-fresh-v2 family=airfoil_bez tag=p2d git=b449d271163eb9f37539bb94e63
 ```
 
 Referee: 127.0.0.1:8805, unit mti-p2d-airfoil (the pilot unit mti-eng-airfoil-bez on 8800 is left untouched).
+
+Generation (after the beacon): commitment made 21:00:15 UTC, this section committed as 966fb4e and pushed at
+21:00:23 UTC (latest drand round then 35287019); round 35287126 published ~21:05:45 UTC with randomness
+`09ddd6439a33dc88a3bf61797a563c86a400b607904513fd4fac779d366fbf09`; set generated 21:06 UTC with
+`exp/eng/airfoil_bez/fresh_set.py generate` (HEAD 966fb4e differs from the committed b449d27 only outside the
+generator paths).  Answer-key hash (also reported by the referee's `/health` as `tasks_sha256`):
+
+```
+PUBLISH: mti-fresh-v2 family=airfoil_bez tag=p2d tasks_sha256=d4328b8387c2bc954c05ae1e0f55fa219eb7b8e6f037c5fdc9555b67d919b894
+```
+
+Pilot (player test_p2x_airfoil, excluded from analysis) uses task bh01.
