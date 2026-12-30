@@ -1,0 +1,30 @@
+# systemd --user unit of the P2a-c hard-tier referee (exp/p2x/PLAN.md).  Runs the repository
+# exp/eng/logic/referee.py (pilot behaviour unchanged; GET side log opt-in via MTI_SIDE_LOG) on its own port, task file (fresh private set p2an, commitment in
+# exp/p2x/COMMITMENTS.md), token file and logs; the P2 pilot / P4 referees on 8777-8800 are untouched.
+# State log and GET side log: exp/p2x/logic_noisy/data/ (git-ignored until the reveal).  Per-player budgets come from the
+# tokens (issued by exp/p2x/run.py through POST /admin/issue; MTI_MAX_K caps them).  MTI_ALLOW_TEST=1 admits the
+# evaluator's test* pilot players (excluded from every analysis by refauth.is_excluded).
+# The noise key (MTI_NOISE_SEED) is read from the private noise.env so that restarts keep the same key.
+# Install: exp/p2x/setup_referees.sh (copies the unit to ~/.config/systemd/user/ and enables it).  %h = home directory.
+[Unit]
+Description=MTI P2a NOISY DIGITAL LOGIC referee (eps=0.1), fresh set p2an (K=16,24), token auth (127.0.0.1:8802)
+
+[Service]
+WorkingDirectory=%h/repos/mti/exp/eng/logic
+Environment=OMP_NUM_THREADS=1
+Environment=MTI_PORT=8802
+Environment=MTI_TASKS=%h/repos/mti/exp/eng/logic/secrets/private/p2an/tasks.json
+Environment=MTI_TOKENS=%h/repos/mti/exp/eng/logic/secrets/private/p2an/tokens.json
+Environment=MTI_LOG=%h/repos/mti/exp/p2x/logic_noisy/data/referee_log.jsonl
+Environment=MTI_SIDE_LOG=%h/repos/mti/exp/p2x/logic_noisy/data/get_requests.jsonl
+Environment=MTI_RULES_VERSION=2
+Environment=MTI_ALLOW_TEST=1
+Environment=MTI_LOGIC_NOISE=0.1
+Environment=MTI_MAX_K=32
+EnvironmentFile=%h/repos/mti/exp/eng/logic/secrets/private/p2an/noise.env
+ExecStart=%h/repos/mti/.venv/bin/python %h/repos/mti/exp/eng/logic/referee.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

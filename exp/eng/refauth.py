@@ -236,6 +236,33 @@ def side_log(main_log, name="get_requests.jsonl"):
     return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(main_log))), "logs", name)
 
 
+_GET_LOCK = threading.Lock()
+
+
+def log_get_optin(handler, path, query):
+    """Opt-in GET logging for the logic / control / fluids referees (added for the P2a-c hard-tier instances):
+    active ONLY when MTI_SIDE_LOG is set explicitly to a path (unset or 'off' = no-op, so referees started without it,
+    e.g. the live pilot units, behave exactly as before).  Records go to that side file, never to the state log; the
+    'token' query field, if present, is dropped."""
+    v = cfg("MTI_SIDE_LOG", None)
+    if not v or v == "off":
+        return
+    import datetime as _dt
+    q = {k: val for k, val in (query or {}).items() if k != "token"}
+    rec = {"ts": _dt.datetime.now(_dt.timezone.utc).isoformat(), "endpoint": path, "method": "GET", "query": q,
+           "client": handler.client_address[0]}
+    try:
+        tok = Auth.token_from(handler.headers, {})
+        if tok:
+            rec["token_sha256_prefix"] = sha256_hex(tok)[:12]
+    except Exception:
+        pass
+    with _GET_LOCK:
+        os.makedirs(os.path.dirname(os.path.abspath(v)), exist_ok=True)
+        with open(v, "a") as fh:
+            fh.write(json.dumps(rec) + "\n")
+
+
 def rules_version():
     return cfg("MTI_RULES_VERSION", "1")
 

@@ -1,0 +1,27 @@
+# systemd --user unit of the P2a-c hard-tier referee (exp/p2x/PLAN.md).  Runs the repository
+# exp/eng/fluids/referee.py (pilot behaviour unchanged; GET side log opt-in via MTI_SIDE_LOG) on its own port, task file (fresh private set p2c, commitment in
+# exp/p2x/COMMITMENTS.md), token file and logs; the P2 pilot / P4 referees on 8777-8800 are untouched.
+# State log and GET side log: exp/p2x/hydraulics/data/ (git-ignored until the reveal).  Per-player budgets come from the
+# tokens (issued by exp/p2x/run.py through POST /admin/issue; MTI_MAX_K caps them).  MTI_ALLOW_TEST=1 admits the
+# evaluator's test* pilot players (excluded from every analysis by refauth.is_excluded).
+# Install: exp/p2x/setup_referees.sh (copies the unit to ~/.config/systemd/user/ and enables it).  %h = home directory.
+[Unit]
+Description=MTI P2c HYDRAULICS referee, fresh set p2c (hard tiers K=3,4), token auth (127.0.0.1:8804)
+
+[Service]
+WorkingDirectory=%h/repos/mti/exp/eng/fluids
+Environment=OMP_NUM_THREADS=1
+Environment=MTI_PORT=8804
+Environment=MTI_TASKS=%h/repos/mti/exp/eng/fluids/secrets/private/p2c/tasks.json
+Environment=MTI_TOKENS=%h/repos/mti/exp/eng/fluids/secrets/private/p2c/tokens.json
+Environment=MTI_LOG=%h/repos/mti/exp/p2x/hydraulics/data/referee_log.jsonl
+Environment=MTI_SIDE_LOG=%h/repos/mti/exp/p2x/hydraulics/data/get_requests.jsonl
+Environment=MTI_RULES_VERSION=2
+Environment=MTI_ALLOW_TEST=1
+Environment=MTI_MAX_K=4
+ExecStart=%h/repos/mti/.venv/bin/python %h/repos/mti/exp/eng/fluids/referee.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

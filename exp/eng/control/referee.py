@@ -201,6 +201,7 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
+        RA.log_get_optin(self, u.path, q)   # no-op unless MTI_SIDE_LOG is set explicitly
         if u.path == "/health":
             return self._send(200, {"ok": True, "family": "control", "tasks": len(TASKS), "K": K, "started": STARTED,
                                     "auth": AUTH.mode, **RA.rules_meta(served_rules()), **RA.tasks_meta(TASKS_FILE)})

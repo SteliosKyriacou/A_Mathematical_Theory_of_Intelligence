@@ -20,3 +20,24 @@ PUBLISH: mti-fresh-v2 family=fluids tag=p2c git=8be46663b6cad8071c14c46c6cf096b9
 | p2c | hydraulics | K = 4, K = 3 | 127.0.0.1:8804, unit mti-p2c-hydraulics |
 
 Generation records (beacon value, tasks_sha256) are appended below after the beacon round.
+
+## Generation (after the beacon)
+
+* Commitments made 17:19:37 UTC; this file committed as 90f370a and pushed at 17:19:53 UTC (local push record);
+  drand quicknet round 35282704 published ~17:24:39 UTC with randomness
+  `f4293e62239f1f01af2324dd22f14330bf5b872615fba1c30f0b4de9840aa64a`; sets generated 17:25:24-17:25:52 UTC with
+  `exp/p2x/fresh.py generate` (HEAD 90f370a differs from the committed 8be4666 only outside the generator paths).
+* Answer-key hashes (also reported by each referee's `/health` as `tasks_sha256`):
+
+```
+PUBLISH: mti-fresh-v2 family=logic tag=p2a tasks_sha256=71692e5592807492c0aa3e5776dbe5bf6306aaf21f68103ab4df0bfc390efc04
+PUBLISH: mti-fresh-v2 family=logic tag=p2an tasks_sha256=44326aae1959f1e67e0f1775531e195ce235964c9c1cfba1ce4a008648b0b37e
+PUBLISH: mti-fresh-v2 family=control tag=p2b tasks_sha256=b52f5aa8f0e0174992ff3e2cdac0b43d34e00a18cd80efd162a76001a33d2258
+PUBLISH: mti-fresh-v2 family=fluids tag=p2c tasks_sha256=c454be17202b2f1e7d91aed340efde4198e8ecdb51a8130cac207af3b2ddbce0
+```
+
+* Pilot sessions (players test_p2x_*, one task each, excluded from analysis) use task 01 of each set.
+* Reveal after the evaluation: `python exp/p2x/fresh.py reveal --family F --tag T`; anyone can then run
+  `python exp/p2x/fresh.py verify --family F --tag T --git-commit 8be46663b6cad8071c14c46c6cf096b9d4e45469 --seed S
+  --commitment C --beacon-spec 'drand quicknet round 35282704' --beacon-value f4293e62... --tasks-sha256 H`.
+  The noisy referee's noise key (private `noise.env`) is revealed with the seed so that noisy answers can be replayed.
