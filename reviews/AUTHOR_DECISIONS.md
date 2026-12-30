@@ -5,3 +5,4 @@
 - 2026-12-28: Compare several Anthropic models, not only claude-opus-5-5.
 - 2026-12-28: No second human-data game: Battleship (P3) and the P2 engineering tasks are the empirical program for now. Multi-model comparison trimmed to 5 configurations (Haiku 4.5, Haiku 5.5, Sonnet 5.6, Opus 5.6, Opus 5.5 low reasoning).
 - 2026-12-28: P1-P3 treated as final after round 4 (snapshot branch v1). Pricing of computation becomes a new paper P4 (papers/p4_compute).
+- 2026-12-29: Harder engineering tiers become separate papers P2a (logic), P2b (control), P2c (hydraulics), P2d (airfoil: new Bezier camber + Bezier thickness family, with CFD-style visuals), each with a multi-model comparison.
