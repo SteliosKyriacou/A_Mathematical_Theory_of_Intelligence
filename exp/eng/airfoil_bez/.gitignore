@@ -1,0 +1,10 @@
+# answer keys, player registry, private sets: never tracked
+secrets/
+# referee state logs and live-XFOIL polar caches (pilot/test sessions; deposit separately when an evaluation is final)
+data/referee_log*.jsonl
+data/polar_cache*.jsonl
+logs/
+data/get_log*.jsonl
+data/eval_cache*.jsonl
+# raw library polars (data/lib.npz is the tracked, packed form)
+data/lib_polars.jsonl

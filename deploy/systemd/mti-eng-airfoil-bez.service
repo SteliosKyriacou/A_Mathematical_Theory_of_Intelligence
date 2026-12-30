@@ -1,0 +1,22 @@
+# Template of the systemd --user unit for the P2d Bezier-airfoil hidden-world referee. %h = home directory.
+# Assumes the repository is cloned at ~/repos/mti (edit the paths otherwise).
+# Install: cp deploy/systemd/mti-eng-airfoil-bez.service ~/.config/systemd/user/ && systemctl --user daemon-reload \
+#          && systemctl --user enable --now mti-eng-airfoil-bez
+# Task set: secrets/tasks.json (pilot sets bh01..bh20 / bm01..bm20; make_tasks.py) unless MTI_TASKS points to a fresh
+# private set (exp/eng/airfoil_bez/fresh_set.py); players/budgets: secrets/players.json (players.py).
+# Portable alternative without systemd: (cd exp/eng/airfoil_bez && ../../../.venv/bin/python referee.py --port 8800)
+[Unit]
+Description=MTI P2d BEZIER AIRFOIL hidden-world referee (127.0.0.1:8800)
+
+[Service]
+WorkingDirectory=%h/repos/mti/exp/eng/airfoil_bez
+Environment=OMP_NUM_THREADS=1
+Environment=MTI_PORT=8800
+Environment=MTI_FEEDBACK=withhold
+Environment=MTI_REVEAL=0
+ExecStart=%h/repos/mti/.venv/bin/python %h/repos/mti/exp/eng/airfoil_bez/referee.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

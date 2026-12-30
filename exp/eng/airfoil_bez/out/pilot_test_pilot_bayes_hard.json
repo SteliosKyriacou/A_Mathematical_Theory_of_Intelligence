@@ -1,0 +1,551 @@
+{
+ "player": "test_pilot_bayes_hard",
+ "tier": "hard",
+ "mode": "decision",
+ "n": 20,
+ "success": 9,
+ "all_symbols_match": true,
+ "all_grades_match": true,
+ "rows": [
+  {
+   "task": "bh01",
+   "experiments": [
+    [
+     "cl",
+     "S0040",
+     0.5,
+     2
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 0.275,
+   "referee_success": false,
+   "library_success": false,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": false,
+    "cd_ok": true,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "bh02",
+   "experiments": [
+    [
+     "cl",
+     "S0087",
+     4.5,
+     2
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 0.2972972972972973,
+   "referee_success": true,
+   "library_success": true,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": true,
+    "cd_ok": true,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "bh03",
+   "experiments": [
+    [
+     "cl",
+     "S0265",
+     6.0,
+     0
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 0.8333333333333333,
+   "referee_success": false,
+   "library_success": false,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": false,
+    "cd_ok": true,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "bh04",
+   "experiments": [
+    [
+     "cl",
+     "S0265",
+     6.0,
+     4
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 1.0,
+   "referee_success": true,
+   "library_success": true,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": true,
+    "cd_ok": true,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "bh05",
+   "experiments": [
+    [
+     "cl",
+     "S0087",
+     4.5,
+     0
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 0.5263157894736842,
+   "referee_success": true,
+   "library_success": true,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": true,
+    "cd_ok": true,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "bh06",
+   "experiments": [
+    [
+     "cl",
+     "NACA4312fit",
+     2.0,
+     1
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 0.2894736842105263,
+   "referee_success": false,
+   "library_success": false,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": true,
+    "cd_ok": false,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "bh07",
+   "experiments": [
+    [
+     "cl",
+     "S0265",
+     6.0,
+     1
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 0.3611111111111111,
+   "referee_success": true,
+   "library_success": true,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": true,
+    "cd_ok": true,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "bh08",
+   "experiments": [
+    [
+     "cl",
+     "S0008",
+     4.0,
+     1
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 0.1904761904761905,
+   "referee_success": false,
+   "library_success": false,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": false,
+    "cd_ok": false,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "bh09",
+   "experiments": [
+    [
+     "cl",
+     "S0244",
+     2.5,
+     2
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 0.31034482758620696,
+   "referee_success": true,
+   "library_success": true,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": true,
+    "cd_ok": true,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "bh10",
+   "experiments": [
+    [
+     "cl",
+     "S0265",
+     6.0,
+     0
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 0.9166666666666666,
+   "referee_success": true,
+   "library_success": true,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": true,
+    "cd_ok": true,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "bh11",
+   "experiments": [
+    [
+     "cl",
+     "S0265",
+     6.0,
+     2
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 0.275,
+   "referee_success": false,
+   "library_success": false,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": false,
+    "cd_ok": false,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "bh12",
+   "experiments": [
+    [
+     "cl",
+     "S0265",
+     6.0,
+     2
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 0.25,
+   "referee_success": false,
+   "library_success": false,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": false,
+    "cd_ok": true,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "bh13",
+   "experiments": [
+    [
+     "cl",
+     "S0265",
+     6.0,
+     2
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 0.30000000000000004,
+   "referee_success": true,
+   "library_success": true,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": true,
+    "cd_ok": true,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "bh14",
+   "experiments": [
+    [
+     "cl",
+     "S0087",
+     4.5,
+     2
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 0.2972972972972973,
+   "referee_success": false,
+   "library_success": false,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": false,
+    "cd_ok": true,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "bh15",
+   "experiments": [
+    [
+     "cl",
+     "S0265",
+     6.0,
+     2
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 0.275,
+   "referee_success": true,
+   "library_success": true,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": true,
+    "cd_ok": true,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "bh16",
+   "experiments": [
+    [
+     "cl",
+     "S0265",
+     6.0,
+     3
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 0.6111111111111112,
+   "referee_success": false,
+   "library_success": false,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": false,
+    "cd_ok": true,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "bh17",
+   "experiments": [
+    [
+     "cl",
+     "S0087",
+     4.5,
+     2
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 0.2702702702702703,
+   "referee_success": false,
+   "library_success": false,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": false,
+    "cd_ok": true,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "bh18",
+   "experiments": [
+    [
+     "cl",
+     "S0265",
+     6.0,
+     1
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 0.33333333333333337,
+   "referee_success": false,
+   "library_success": false,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": true,
+    "cd_ok": false,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "bh19",
+   "experiments": [
+    [
+     "cl",
+     "S0265",
+     6.0,
+     2
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 0.375,
+   "referee_success": true,
+   "library_success": true,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": true,
+    "cd_ok": true,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "bh20",
+   "experiments": [
+    [
+     "cl",
+     "S0265",
+     6.0,
+     2
+    ]
+   ],
+   "symbols_match_library": true,
+   "post_success": 0.25,
+   "referee_success": false,
+   "library_success": false,
+   "grade_matches": true,
+   "checks": {
+    "converged": true,
+    "cl_ok": true,
+    "cd_ok": false,
+    "cm_ok": true,
+    "off_converged": true,
+    "stall_margin_ok": true,
+    "t_ok": true,
+    "xt_ok": true,
+    "rle_ok": true
+   }
+  }
+ ]
+}
