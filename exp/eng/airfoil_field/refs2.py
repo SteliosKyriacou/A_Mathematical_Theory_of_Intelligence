@@ -158,13 +158,17 @@ class Task:
         lr = self.logre if cond == "cruise" else self.logre_to
         sig = d["sigma"] if cond == "cruise" else d["sigma"] * d["q"] / d["q_to"]
         cl, cd, cm, cpm, xt, xb = self.lib.pred(s, lr, d["ncrit"], alpha + d["delta"])
-        return {"cl": cl, "cd": cd, "cm": cm, "cpmin": cpm, "xt": xt, "xb": xb, "sigma": sig}
+        V = d["V"] if cond == "cruise" else np.full(self.M, self.spec["v_to"])
+        return {"cl": cl, "cd": cd, "cm": cm, "cpmin": cpm, "xt": xt, "xb": xb, "sigma": sig, "speed": V}
 
     def loglik(self, obs, mode, s, alpha, cond="cruise"):
         """obs: the referee's return (dict) for a design (library shape s, alpha).  Returns log-likelihood per particle."""
         P = self.predict_obs(s, alpha, cond)
         conv = np.isfinite(P["cl"])
         ll = np.zeros(self.M)
+        if obs.get("speed") is not None:     # log speed: 0.5 % noise (fields / images), rounding to 0.1 m/s (scalar)
+            sd_v = 0.005 * P["speed"] if mode != "scalar" else np.sqrt((0.005 * P["speed"]) ** 2 + 0.03 ** 2)
+            ll += -0.5 * ((obs["speed"] - P["speed"]) / sd_v) ** 2
         if not obs.get("converged"):
             return np.where(conv, -8.0, 0.0)
         ll[~conv] = -50.0
@@ -205,26 +209,34 @@ class Task:
         return ll
 
     def info_bits(self, w):
-        """Resolution-grid information of a posterior weight vector (Miller-Madow corrected)."""
+        """Information estimates of a posterior weight vector (see info_bits)."""
         return info_bits(self.Wa, w)
 
 
 def info_bits(Wa, w):
+    """Two estimates for a posterior weight vector over M prior particles:
+    bits      = log2 M - H2(w)  (information about the continuous world: log of the prior-to-posterior volume
+                ratio as seen by the particles; exact for a posterior uniform on a subset; saturates at log2 M);
+    bits_grid = H(prior) - H(posterior) of the particle histograms over the published BELIEF grid (4200 cells),
+                prior histogram from the same particles (cancels the finite-sample bias to first order)."""
+    import beliefs as BLF
     w = np.asarray(w, float)
     w = w / w.sum()
-    cells = W.cell_index(Wa)
-    u, inv = np.unique(cells, return_inverse=True)
+    M = len(w)
+    nz = w[w > 0]
+    H2 = float(-np.sum(nz * np.log2(nz)))
+    idx = np.zeros(M, dtype=np.int64)
+    for j, k in enumerate(W.WKEYS):
+        lo, hi, n = BLF.BG[k]
+        b = np.clip(((Wa[:, j] - lo) / ((hi - lo) / n)).astype(int), 0, n - 1)
+        idx = idx * n + b
+    u, inv = np.unique(idx, return_inverse=True)
     p = np.bincount(inv, weights=w)
-    p = p[p > 0]
-    H = -np.sum(p * np.log2(p))
-    ess = 1.0 / np.sum(w ** 2)
-    H += (len(p) - 1) / (2 * ess * math.log(2))      # Miller-Madow
-    Hprior = math.log2(W.n_cells())
-    # the prior entropy estimated the same way (uniform weights) to cancel the finite-sample bias of the plug-in
-    w0 = np.full(len(Wa), 1.0 / len(Wa))
-    p0 = np.bincount(np.unique(cells, return_inverse=True)[1], weights=w0)
-    H0 = -np.sum(p0 * np.log2(p0)) + (len(p0) - 1) / (2 * len(Wa) * math.log(2))
-    return {"bits": float(H0 - H), "H_post": float(H), "H_prior_est": float(H0), "H_prior": Hprior, "ess": float(ess)}
+    p0 = np.bincount(inv) / M
+    Hg = float(-np.sum(p[p > 0] * np.log2(p[p > 0])))
+    H0 = float(-np.sum(p0 * np.log2(p0)))
+    return {"bits": float(math.log2(M) - H2), "bits_grid": H0 - Hg, "ess": float(1.0 / np.sum(w ** 2)),
+            "cap_bits": float(math.log2(M))}
 
 
 def obs_for_lik(resp, mode):
@@ -232,7 +244,7 @@ def obs_for_lik(resp, mode):
     o = {"converged": resp.get("converged", False)}
     if not o["converged"]:
         return o
-    for k in ("cl", "cd", "cm", "xtr_top", "xtr_bot", "cavitating"):
+    for k in ("cl", "cd", "cm", "xtr_top", "xtr_bot", "cavitating", "speed"):
         if k in resp:
             o[k] = resp[k]
     if resp.get("cavitating") and "surface" in resp:

@@ -13,7 +13,7 @@ CELLS  model config x tier x condition x return mode
   modes    f = fields (numeric arrays + figure/CSV URLs), s = scalar-only, i = images-only
            A x {f, s};  B x {f, s, i}.  Images-only sessions get Hermes' vision tool (-t terminal,vision) so the
            model can look at the PNG figures (downloaded with curl into its scratch directory); no other session has it.
-  => 4 configs x 2 tiers x 5 arms = 40 cells x 20 tasks = 240 sessions (A: 4 x 2 x 2 x 4 = 64; B: 4 x 2 x 3 x 2 = 48 ...
+  => 4 configs x 2 tiers x 5 arms = 40 cells x 20 tasks = 112 sessions (A: 4 x 2 x 2 arms x 4 = 64; B: 4 x 2 x 3 arms x 2 = 48;
      see `plan`).
 PLAYER IDS  e<config><tier><cond><mode><k>, e.g. e3bBi2 (neutral; registered in the private set's players.json with
   K, mode, task list and a token hash).  Pilots: test_p2e_<cond><mode>.

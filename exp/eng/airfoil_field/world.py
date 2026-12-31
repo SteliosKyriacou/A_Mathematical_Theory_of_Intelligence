@@ -13,7 +13,7 @@ HIDDEN WORLD theta (per task; published prior, independent uniforms):
   Ncrit ~ U[2, 9]            e^N amplification ratio (inflow turbulence / sea state; 9 = very quiet water)
   delta ~ U[-1.5, 1.5] deg   installation / trim incidence offset (the section sees alpha + delta)
 DERIVED: Re = V c / nu(T);  q = 1/2 rho V^2;  sigma = (p_atm + rho g h - p_v(T)) / q  (cavitation number);
-  Re_to = V_to c / nu(T) at the PUBLIC take-off speed V_to = 0.65 V_nom.
+  Re_to = V_to c / nu(T) at the PUBLIC take-off speed V_to = 0.70 V_nom (spec field v_to).
 Water properties (fresh water; standard correlations): rho(T) (Tanaka et al. 2001 / Thiesen), mu(T) =
   2.414e-5 * 10^(247.8 / (T + 133.15)) Pa s (Vogel), p_v(T) = 610.94 exp(17.625 T / (T + 243.04)) Pa (Magnus);
   p_atm = 101325 Pa, g = 9.81 m/s^2.
@@ -24,15 +24,17 @@ SPECIFICATION (public per task; ALL must hold in the true world):
   cruise point (incidence alpha + delta, Re, Ncrit):
     1. converged;
     2. lift: |Cl q c - W'| <= LIFT_TOL W'                        (i.e. Cl within +-4 % of Cl_req = W' / (q c));
-    3. drag: Cd <= RHO_D * Cd_ref, Cd_ref = drag of the PUBLIC reference section (NACA 63-412 fitted in this
-       parameterisation) at Cl = Cl_req in the same true flow (Re, Ncrit)   (a new section must beat the
-       incumbent by 5 % to be worth retooling);
+    3. drag: Cd <= RHO_D * Cd_ref (RHO_D = 0.95), Cd_ref = drag of the PUBLIC reference section (NACA 63-412
+       fitted in this parameterisation) at Cl = Cl_req in the same true flow (Re, Ncrit)   (a new section must beat
+       the incumbent by 5 % in cruise drag to be worth retooling);
     4. cavitation: Cp_min >= -sigma / CAV_MARGIN                 (15 % margin on inception);
     5. trim: |Cm| <= cm_max = |Cm of the reference at Cl_nom in the nominal flow| + 0.01 (stabiliser sized for
        the reference section);
-  take-off point (incidence alpha + delta + DA_TO, Re_to, Ncrit; the craft pitches up by DA_TO = 4 deg):
+  take-off point (incidence alpha + delta + DA_TO, Re_to, Ncrit; the craft pitches up by DA_TO = 6 deg, typical of
+     a ride-height-controlled foil at take-off; with 4 deg the take-off lift Cl_req (v_nom/v_to)^2 is unreachable
+     for Cl_req > ~0.3):
     6. converged and Cl q_to c >= W' (with q_to = 1/2 rho V_to^2);
-    7. no stall: the point at incidence + DA_STALL = 2 deg further converges with a HIGHER Cl;
+    7. no stall: the point at incidence + DA_STALL = 1.5 deg further converges with a HIGHER Cl;
   geometry:
     8. thickness at the spar station x = 0.35: t(0.35) >= t_spar (task: from the spar bending requirement);
     9. trailing-edge thickness for manufacturing: t(0.95) >= 1.0 mm / c;
@@ -58,9 +60,9 @@ P_ATM = 101325.0
 G = 9.81
 PRIOR = {"eps": (-0.10, 0.10), "h": (0.40, 1.20), "T": (5.0, 28.0), "ncrit": (2.0, 9.0), "delta": (-1.5, 1.5)}
 WKEYS = list(PRIOR)
-V_TO_FRAC = 0.65
-DA_TO = 4.0
-DA_STALL = 2.0
+V_TO_FRAC = 0.70
+DA_TO = 6.0
+DA_STALL = 1.5
 LIFT_TOL = 0.04
 RHO_D = 0.95
 CAV_MARGIN = 1.15
@@ -95,7 +97,7 @@ def derived(spec, w):
     V = spec["v_nom"] * (1 + w["eps"])
     rho, nu = rho_w(w["T"]), nu_w(w["T"])
     q = 0.5 * rho * V * V
-    vto = V_TO_FRAC * spec["v_nom"]
+    vto = spec.get("v_to", V_TO_FRAC * spec["v_nom"])
     qto = 0.5 * rho * vto * vto
     return {"V": V, "re": V * spec["chord"] / nu, "re_to": vto * spec["chord"] / nu, "rho": rho, "nu": nu,
             "q": q, "q_to": qto, "sigma": (P_ATM + rho * G * w["h"] - pv_w(w["T"])) / q,

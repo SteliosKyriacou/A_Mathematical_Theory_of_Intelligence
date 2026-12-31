@@ -75,15 +75,18 @@ def respond(v, alpha, w, spec, mode, ids):
     d = W.derived(spec, w)
     a_true = alpha + w["delta"]
     res, _, _ = _CACHE.get(v, d["re"], w["ncrit"], a_true, fields=True)
+    g = RT.rng_for(NOISE_KEY, "speed", *ids)
+    sp = float(d["V"] * (1 + RT.NOISE["speed_rel"] * g.standard_normal()))
     if not res.get("converged"):
-        return {"converged": False}
+        return {"converged": False, "speed": sp}
     if mode == "scalar":
-        return RT.scalar(res, d["sigma"])
+        return RT.scalar(res, d["sigma"], sp)
     m = RT.measure(res, a_true, d["sigma"], NOISE_KEY, *ids)
     body = RT.to_json(m)
+    body["speed"] = sp
     if mode == "images":   # what can be read off the figures: title (scalar values), transition lines, cavitation
-        sc = RT.scalar(res, d["sigma"])
-        body = {**body, "cl": sc["cl"], "cd": sc["cd"], "cm": sc["cm"]}
+        sc = RT.scalar(res, d["sigma"], sp)
+        body = {**body, "cl": sc["cl"], "cd": sc["cd"], "cm": sc["cm"], "speed": round(sp, 1)}
     return body
 
 
@@ -153,7 +156,8 @@ def run_task(args):
             g = grade(s_f, a_f)
             hist.append({"k": k, "exp": {"shape": int(s_e), "alpha": a_e, "converged": resp.get("converged"),
                                          "cavitating": resp.get("cavitating")},
-                         "bits": info["bits"], "ess": info["ess"], "submit": g, "p_post": p_f})
+                         "bits": info["bits"], "bits_grid": info["bits_grid"], "ess": info["ess"], "submit": g,
+                         "p_post": p_f})
             s_e, a_e, _ = T.best(w)
         rec["readers"][mode] = hist
     # oracle: best library design if the world were known (true world particle only) -- feasibility of the task

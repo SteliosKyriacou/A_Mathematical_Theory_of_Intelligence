@@ -10,7 +10,10 @@ by the referee's secret noise key, task, player and experiment index), used for 
                  the foil and inside the boundary layer / wake, see fieldrec.py)
   cavitation     observed sheet-cavitation extent: chordwise intervals where the (noise-free) surface Cp < -sigma
                  (the TRUE cavitation number, without the spec's margin); 'cavitating' = any interval.
-SCALAR mode: converged, Cl rounded to 0.05, Cd to 0.0005, Cm to 0.01 (noise-free values), cavitating yes/no.
+  speed          measured speed through the water (log speed) of the run, +- 0.5 % (all modes; scalar: rounded to
+                 0.1 m/s): sea-trial data always include the speed.
+SCALAR mode: converged, speed (0.1 m/s), Cl rounded to 0.05, Cd to 0.0005, Cm to 0.01 (noise-free values),
+  cavitating yes/no.
 IMAGES mode: PNG figures only (Cp, Cf, boundary layer, off-body field), with the scalar-mode coefficients printed in
   the figure title (so images carry at least the scalar information).
 """
@@ -21,7 +24,7 @@ import numpy as np
 import fieldrec as FR
 
 NOISE = {"cl": 0.003, "cd_rel": 0.015, "cdp_rel": 0.03, "cm": 0.002, "xtr": 0.005, "cp": 0.01, "ue": 0.005,
-         "cf_rel": 0.03, "cf_abs": 2e-5, "bl_rel": 0.02, "vel": 0.005}
+         "cf_rel": 0.03, "cf_abs": 2e-5, "bl_rel": 0.02, "vel": 0.005, "speed_rel": 0.005}
 Q = {"cl": 0.05, "cd": 0.0005, "cm": 0.01}
 FIELD_BOX = (-0.25, 1.45, -0.42, 0.42)
 FIELD_N = (61, 31)
@@ -58,19 +61,21 @@ def qround(x, step):
     return round(round(x / step) * step, 6)
 
 
-def scalar(r, sigma):
+def scalar(r, sigma, speed=None):
+    out = {} if speed is None else {"speed": qround(speed, 0.1)}
     if not r.get("converged"):
-        return {"converged": False}
-    return {"converged": True, "cl": qround(r["cl"], Q["cl"]), "cd": qround(r["cd"], Q["cd"]),
+        return {"converged": False, **out}
+    return {"converged": True, **out, "cl": qround(r["cl"], Q["cl"]), "cd": qround(r["cd"], Q["cd"]),
             "cm": qround(r["cm"], Q["cm"]), "cavitating": bool(r["cp_min"] < -sigma)}
 
 
-def measure(r, a_true, sigma, key, *ids):
+def measure(r, a_true, sigma, key, *ids, speed=None):
     """Measured fields (dict of numpy arrays / floats) of a converged fields evaluation r."""
     g = rng_for(key, *ids)
     n = lambda shape: g.standard_normal(shape)  # noqa: E731
     bl, wk, cp = r["bl"], r["wake"], r["cp"]
-    m = {"converged": True,
+    sp = float(speed * (1 + NOISE["speed_rel"] * n(()))) if speed is not None else None
+    m = {"converged": True, "speed": sp,
          "cl": r["cl"] + NOISE["cl"] * n(()), "cd": r["cd"] * (1 + NOISE["cd_rel"] * n(())),
          "cdp": r["cdp"] * (1 + NOISE["cdp_rel"] * n(())), "cm": r["cm"] + NOISE["cm"] * n(()),
          "xtr_top": float(np.clip(r["xtr_top"] + NOISE["xtr"] * n(()), 0, 1)),
@@ -115,7 +120,7 @@ def _r(a, nd):
 def to_json(m):
     """JSON-serialisable numeric payload of a measurement."""
     out = {k: (round(float(m[k]), 6) if isinstance(m[k], (float, np.floating)) else m[k])
-           for k in ("converged", "cl", "cd", "cdp", "cm", "xtr_top", "xtr_bot", "cavitating", "cavitation")}
+           for k in ("converged", "speed", "cl", "cd", "cdp", "cm", "xtr_top", "xtr_bot", "cavitating", "cavitation")}
     out["surface"] = {k: _r(v, 6) for k, v in m["surface"].items()}
     out["wake"] = {k: _r(v, 6) for k, v in m["wake"].items()}
     f = m["field"]

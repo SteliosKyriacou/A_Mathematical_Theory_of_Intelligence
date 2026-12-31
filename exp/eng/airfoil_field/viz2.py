@@ -38,7 +38,8 @@ def _split(x):
 def title_line(sc, cond):
     if not sc.get("converged"):
         return f"{cond}: NOT CONVERGED"
-    return (f"{cond}:  Cl = {sc['cl']:.2f}   Cd = {sc['cd']:.4f}   Cm = {sc['cm']:+.2f}   "
+    sp = f"V = {sc['speed']:.1f} m/s   " if sc.get("speed") is not None else ""
+    return (f"{cond}:  {sp}Cl = {sc['cl']:.2f}   Cd = {sc['cd']:.4f}   Cm = {sc['cm']:+.2f}   "
             f"cavitation: {'YES' if sc['cavitating'] else 'no'}")
 
 

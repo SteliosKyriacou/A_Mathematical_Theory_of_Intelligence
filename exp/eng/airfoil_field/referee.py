@@ -191,6 +191,8 @@ EXPERIMENTS  POST {URL}/experiment   (budget K per task, see /budget; each valid
   true cruise speed ("cruise") or at the take-off speed v_to ("takeoff"; note: the take-off checks of the spec use
   alpha + da_to, so send that angle if you want to test them). What you receive depends on your RETURN MODE (see
   /budget):
+  Every return includes the measured speed through the water of the run ("speed", m/s; log speed, 1-sigma noise
+  0.5 %, rounded to 0.1 m/s in scalar mode; in images mode it is printed in the figure titles).
   * "fields": the full measured solution — Cl, Cd, Cdp, Cm, transition x/c upper and lower; per surface node
     (upper TE -> LE -> lower TE) arc length s, x, y, Cp, Ue/V (signed along s), Cf, delta*, theta, H; the same
     along the wake; the off-body flow on a 61 x 31 grid (x from -0.25 to 1.45, y from -0.42 to 0.42 in chords):
@@ -425,7 +427,8 @@ class H(BaseHTTPRequestHandler):
                     sig = d["sigma"] if cond == "cruise" else d["sigma"] * (d["q"] / d["q_to"])
                     a_true = alpha + w["delta"]
                     res, cpu, hit = CACHE.get(v, re_, w["ncrit"], a_true, fields=True)
-                    out, extra = self._payload(res, a_true, sig, b["mode"], cond, task, pid, len(st["experiments"]))
+                    out, extra = self._payload(res, a_true, sig, b["mode"], cond, task, pid, len(st["experiments"]),
+                                               speed=d["V"] if cond == "cruise" else spec["v_to"])
                 else:
                     ok, checks, det, cpu = SL.grade(v, alpha, spec, w, CACHE, REFP)
                     hit = cpu == 0
@@ -476,21 +479,31 @@ class H(BaseHTTPRequestHandler):
         return self._send(200, {"valid": True, "recorded": True, "stage": stage,
                                 "message": "belief recorded (scored separately; does not affect grading)"})
 
-    def _payload(self, res, a_true, sig, mode, cond, task, pid, k):
+    def _payload(self, res, a_true, sig, mode, cond, task, pid, k, speed=None):
         """Response body for one experiment in the player's mode; extra = fields for the private log."""
-        sc = RT.scalar(res, sig)
+        sp = None
+        if speed is not None:
+            g = RT.rng_for(NOISE_KEY, "speed", task, pid, k)
+            sp = float(speed * (1 + RT.NOISE["speed_rel"] * g.standard_normal()))
+        sc = RT.scalar(res, sig, None if sp is None else sp)
+        if mode == "scalar":
+            sc["speed"] = RT.qround(sp, 0.1)
+        else:
+            sc["speed"] = round(sp, 3)
         if not res.get("converged"):
-            return {"converged": False, "_record": {"converged": False}}, {}
+            return {"converged": False, "speed": sc["speed"], "_record": {"converged": False, "speed": sc["speed"]}}, {}
         if mode == "scalar":
             return {**sc, "_record": sc}, {}
         fid = _sec.token_hex(16)
         m = RT.measure(res, a_true, sig, NOISE_KEY, task, pid, k)
+        m["speed"] = sc["speed"]
         os.makedirs(FIGDIR, exist_ok=True)
         import viz2
         paths = viz2.all_figs(m, sc, cond, os.path.join(FIGDIR, fid))
         figs = {kind: f"{URL}/fig/{fid}_{kind}.png" for kind in paths}
         if mode == "images":
-            return {"converged": True, "figures": figs, "_record": {"converged": True, "figures": figs}}, {"fig_id": fid}
+            return {"converged": True, "figures": figs, "_record": {"converged": True, "figures": figs}}, {"fig_id": fid,
+                                                                                                           "speed": sc["speed"]}
         for which in ("surface", "wake", "field"):
             open(os.path.join(FIGDIR, f"{fid}_{which}.csv"), "w").write(RT.to_csv(m, which))
         csv = {which: f"{URL}/data/{fid}_{which}.csv" for which in ("surface", "wake", "field")}
