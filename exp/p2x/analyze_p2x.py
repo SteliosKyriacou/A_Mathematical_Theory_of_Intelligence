@@ -120,8 +120,16 @@ def references():
 def per_player():
     P = RUN.plan()
     recs = defaultdict(list)
-    for line in open(RUN.RECORDS):
-        r = json.loads(line)
+    seen = {}
+    allr = [json.loads(line) for line in open(RUN.RECORDS)]
+    for r in allr:   # one record per Hermes session: a driver record wins over an 'adopted' duplicate
+        sid = r.get("session_id")
+        if sid and sid in seen and r.get("status") == "driver_lost":
+            continue
+        if sid and sid in seen and seen[sid].get("status") == "driver_lost":
+            recs[seen[sid]["player"]].remove(seen[sid])
+        if sid:
+            seen[sid] = r
         if r["player"] in P:
             recs[r["player"]].append(r)
     out = {}
@@ -135,7 +143,7 @@ def per_player():
             for k in ("input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens", "reasoning_tokens",
                       "cost_usd_list", "api_call_count", "tool_call_count"):
                 tok[k] += h.get(k) or 0
-            tok["wall_s"] += r.get("wall_s") or 0
+            tok["wall_s"] += min(r.get("wall_s") or 0, RUN.HARD_TIMEOUT[r["cond"]])   # orphaned sessions: cap at the hard timeout
         out[pid] = dict(s, player=pid, attempts=len(rs), ran=bool(rs), complete=bool(last and last["complete"]),
                         statuses=[r["status"] for r in rs], results=res, tokens=dict(tok))
     return out

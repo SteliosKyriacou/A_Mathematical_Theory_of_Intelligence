@@ -566,6 +566,11 @@ def main():
     assert a.jobs <= 6, "at most 6 concurrent sessions"
     if a.cmd == "run":
         T0 = campaign_t0(create=True)
+        # subjects (condition B) killed the driver twice with `pkill -f run.py` aimed at their OWN scripts named
+        # run.py: ignore SIGTERM / SIGHUP (stop the driver with SIGKILL) and log the event
+        import signal
+        signal.signal(signal.SIGTERM, lambda *_: print(time.strftime("%H:%M:%S"), "SIGTERM ignored", flush=True))
+        signal.signal(signal.SIGHUP, signal.SIG_IGN)
     print("cumulative cost so far: %.2f USD (cap %.0f)" % (cumulative_cost(), a.cap), flush=True)
     # B sessions first (longest); interleave configs so concurrent sessions spread over models
     keys = sorted(P, key=lambda k: (P[k]["cond"] != "B", k[-1], P[k]["family"], P[k]["config"]))
