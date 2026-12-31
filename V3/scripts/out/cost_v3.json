@@ -1,0 +1,4203 @@
+{
+ "full": {
+  "rows": [
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 1.3891499999999999,
+    "subject_h": 0.53025,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 2.15565,
+    "subject_h": 0.3345416666666666,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 5.03805,
+    "subject_h": 0.5217916666666665,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 100,
+    "usd": 7.706849999999999,
+    "subject_h": 0.8702916666666668,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 1.3891499999999999,
+    "subject_h": 0.53025,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 2.15565,
+    "subject_h": 0.3345416666666666,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 5.03805,
+    "subject_h": 0.5217916666666665,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 100,
+    "usd": 7.706849999999999,
+    "subject_h": 0.8702916666666668,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "ct",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 1.3891499999999999,
+    "subject_h": 0.53025,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "ct",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 2.15565,
+    "subject_h": 0.3345416666666666,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "ct",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 5.03805,
+    "subject_h": 0.5217916666666665,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "ct",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 100,
+    "usd": 7.706849999999999,
+    "subject_h": 0.8702916666666668,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 1.3891499999999999,
+    "subject_h": 0.53025,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 2.15565,
+    "subject_h": 0.3345416666666666,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 5.03805,
+    "subject_h": 0.5217916666666665,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 100,
+    "usd": 7.706849999999999,
+    "subject_h": 0.8702916666666668,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 1.3891499999999999,
+    "subject_h": 0.53025,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 2.15565,
+    "subject_h": 0.3345416666666666,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 5.03805,
+    "subject_h": 0.5217916666666665,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 100,
+    "usd": 7.706849999999999,
+    "subject_h": 0.8702916666666668,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 1.3891499999999999,
+    "subject_h": 0.53025,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 2.15565,
+    "subject_h": 0.3345416666666666,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 5.03805,
+    "subject_h": 0.5217916666666665,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 100,
+    "usd": 7.706849999999999,
+    "subject_h": 0.8702916666666668,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 120,
+    "usd": 4.506401159999999,
+    "subject_h": 1.1776,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 6.127290378947369,
+    "subject_h": 1.1373684210526316,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 18.858476084210526,
+    "subject_h": 1.454315789473684,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 120,
+    "usd": 20.5423632,
+    "subject_h": 1.5343913043478261,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 120,
+    "usd": 4.506401159999999,
+    "subject_h": 1.1776,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 6.127290378947369,
+    "subject_h": 1.1373684210526316,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 18.858476084210526,
+    "subject_h": 1.454315789473684,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 120,
+    "usd": 20.5423632,
+    "subject_h": 1.5343913043478261,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 120,
+    "usd": 2.5112699999999997,
+    "subject_h": 0.7740749999999998,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 4.52142,
+    "subject_h": 0.6237750000000001,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 13.86828,
+    "subject_h": 1.2476999999999998,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 120,
+    "usd": 11.95479,
+    "subject_h": 1.1244,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "lg",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 120,
+    "usd": 5.06763,
+    "subject_h": 4.227450000000001,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "lg",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 2.411235,
+    "subject_h": 4.368037500000001,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "lg",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 6.228360000000001,
+    "subject_h": 4.7114,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "lg",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 120,
+    "usd": 9.161100000000003,
+    "subject_h": 5.352374999999999,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 120,
+    "usd": 2.0940218181818175,
+    "subject_h": 0.8115818181818183,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 7.203870000000001,
+    "subject_h": 1.1379750000000002,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 16.89282,
+    "subject_h": 1.5641250000000002,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 120,
+    "usd": 62.572500000000005,
+    "subject_h": 6.00375,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 120,
+    "usd": 11.42376,
+    "subject_h": 40.24600000000001,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 7.243560000000001,
+    "subject_h": 9.777975,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 20.02509,
+    "subject_h": 12.449325,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 120,
+    "usd": 37.114065000000004,
+    "subject_h": 18.306187500000004,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 120,
+    "usd": 14.688,
+    "subject_h": 2.34,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 35.1,
+    "subject_h": 2.34,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 72.144,
+    "subject_h": 2.34,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 120,
+    "usd": 81.864,
+    "subject_h": 2.34,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hf",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 120,
+    "usd": 22.68,
+    "subject_h": 22.77,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hf",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 26.028,
+    "subject_h": 22.77,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hf",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 111.24000000000001,
+    "subject_h": 22.77,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hf",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 120,
+    "usd": 77.544,
+    "subject_h": 22.77,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ-ladder q=0",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 0.5106075315789474,
+    "subject_h": 0.09478070175438598,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ-ladder q=0",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 1.5715396736842107,
+    "subject_h": 0.12119298245614037,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ-ladder q=1",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 0.9190935568421054,
+    "subject_h": 0.17060526315789473,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ-ladder q=1",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 2.828771412631579,
+    "subject_h": 0.2181473684210526,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ-ladder q=2",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 1.3275795821052634,
+    "subject_h": 0.24642982456140355,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ-ladder q=2",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 4.0860031515789474,
+    "subject_h": 0.3151017543859649,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ-ladder q=4",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 2.1445516326315794,
+    "subject_h": 0.39807894736842114,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ-ladder q=4",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 6.600466629473685,
+    "subject_h": 0.5090105263157895,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ-ladder q=8",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 3.778495733684211,
+    "subject_h": 0.7013771929824562,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ-ladder q=8",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 11.629393585263157,
+    "subject_h": 0.8968280701754385,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 120,
+    "usd": 4.16745,
+    "subject_h": 1.5907499999999999,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 6.466950000000001,
+    "subject_h": 1.003625,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 15.11415,
+    "subject_h": 1.5653749999999997,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 120,
+    "usd": 23.120549999999998,
+    "subject_h": 2.6108750000000005,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 120,
+    "usd": 7.8531,
+    "subject_h": 5.4167499999999995,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 27.1374,
+    "subject_h": 10.815166666666668,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 69.7533,
+    "subject_h": 20.700916666666664,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 120,
+    "usd": 54.473099999999995,
+    "subject_h": 16.87183333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "lgn",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 120,
+    "usd": 4.16745,
+    "subject_h": 1.5907499999999999,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "lgn",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 6.466950000000001,
+    "subject_h": 1.003625,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "lgn",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 15.11415,
+    "subject_h": 1.5653749999999997,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "lgn",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 120,
+    "usd": 23.120549999999998,
+    "subject_h": 2.6108750000000005,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "lgn",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 120,
+    "usd": 7.8531,
+    "subject_h": 5.4167499999999995,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "lgn",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 27.1374,
+    "subject_h": 10.815166666666668,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "lgn",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 69.7533,
+    "subject_h": 20.700916666666664,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "lgn",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 120,
+    "usd": 54.473099999999995,
+    "subject_h": 16.87183333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 120,
+    "usd": 4.16745,
+    "subject_h": 1.5907499999999999,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 6.466950000000001,
+    "subject_h": 1.003625,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 15.11415,
+    "subject_h": 1.5653749999999997,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 120,
+    "usd": 23.120549999999998,
+    "subject_h": 2.6108750000000005,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 120,
+    "usd": 7.8531,
+    "subject_h": 5.4167499999999995,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 27.1374,
+    "subject_h": 10.815166666666668,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 69.7533,
+    "subject_h": 20.700916666666664,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 120,
+    "usd": 54.473099999999995,
+    "subject_h": 16.87183333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 120,
+    "usd": 4.16745,
+    "subject_h": 1.5907499999999999,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 6.466950000000001,
+    "subject_h": 1.003625,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 15.11415,
+    "subject_h": 1.5653749999999997,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 120,
+    "usd": 23.120549999999998,
+    "subject_h": 2.6108750000000005,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hf",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 120,
+    "usd": 7.8531,
+    "subject_h": 5.4167499999999995,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hf",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 27.1374,
+    "subject_h": 10.815166666666668,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hf",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 69.7533,
+    "subject_h": 20.700916666666664,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hf",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 120,
+    "usd": 54.473099999999995,
+    "subject_h": 16.87183333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 40,
+    "usd": 1.1113199999999999,
+    "subject_h": 0.42419999999999997,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 40,
+    "usd": 1.72452,
+    "subject_h": 0.2676333333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 40,
+    "usd": 4.03044,
+    "subject_h": 0.4174333333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 40,
+    "usd": 6.16548,
+    "subject_h": 0.6962333333333334,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 40,
+    "usd": 5.0071124000000005,
+    "subject_h": 1.3084444444444443,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 40,
+    "usd": 6.808100421052632,
+    "subject_h": 1.2637426900584796,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 40,
+    "usd": 20.953862315789475,
+    "subject_h": 1.615906432748538,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 40,
+    "usd": 22.824848000000003,
+    "subject_h": 1.70487922705314,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 2.7782999999999998,
+    "subject_h": 1.0605,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 4.3113,
+    "subject_h": 0.6690833333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 10.0761,
+    "subject_h": 1.043583333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 100,
+    "usd": 15.413699999999999,
+    "subject_h": 1.7405833333333336,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "lg",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 4.69225,
+    "subject_h": 3.914305555555556,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "lg",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 2.232625,
+    "subject_h": 4.044479166666667,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "lg",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 5.767,
+    "subject_h": 4.3624074074074075,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "lg",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 100,
+    "usd": 8.482500000000002,
+    "subject_h": 4.955902777777778,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "ct",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 2.7782999999999998,
+    "subject_h": 1.0605,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "ct",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 4.3113,
+    "subject_h": 0.6690833333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "ct",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 10.0761,
+    "subject_h": 1.043583333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "ct",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 100,
+    "usd": 15.413699999999999,
+    "subject_h": 1.7405833333333336,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "ct",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 6.8064,
+    "subject_h": 31.054611111111114,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "ct",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 3.823,
+    "subject_h": 5.904166666666667,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "ct",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 17.0315,
+    "subject_h": 13.889722222222222,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "ct",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 100,
+    "usd": 76.03525,
+    "subject_h": 29.611527777777773,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 2.7782999999999998,
+    "subject_h": 1.0605,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 4.3113,
+    "subject_h": 0.6690833333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 10.0761,
+    "subject_h": 1.043583333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 100,
+    "usd": 15.413699999999999,
+    "subject_h": 1.7405833333333336,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 10.577555555555556,
+    "subject_h": 37.26481481481482,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 6.707000000000001,
+    "subject_h": 9.053680555555555,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 18.541749999999997,
+    "subject_h": 11.527152777777777,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 100,
+    "usd": 34.364875,
+    "subject_h": 16.950173611111108,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 2.7782999999999998,
+    "subject_h": 1.0605,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 4.3113,
+    "subject_h": 0.6690833333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 10.0761,
+    "subject_h": 1.043583333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 100,
+    "usd": 15.413699999999999,
+    "subject_h": 1.7405833333333336,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 6.54425,
+    "subject_h": 4.513958333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 22.6145,
+    "subject_h": 9.01263888888889,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 58.12775,
+    "subject_h": 17.250763888888887,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 100,
+    "usd": 45.39425,
+    "subject_h": 14.05986111111111,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 2.7782999999999998,
+    "subject_h": 1.0605,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 4.3113,
+    "subject_h": 0.6690833333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 10.0761,
+    "subject_h": 1.043583333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 100,
+    "usd": 15.413699999999999,
+    "subject_h": 1.7405833333333336,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hf",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 21.0,
+    "subject_h": 21.083333333333332,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hf",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 24.099999999999998,
+    "subject_h": 21.083333333333332,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hf",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 103.0,
+    "subject_h": 21.083333333333332,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hf",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 100,
+    "usd": 71.8,
+    "subject_h": 21.083333333333332,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "effort-low PINT",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 3.8801699999999997,
+    "subject_h": 0.6021749999999999,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "effort-low PDEC",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 3.104136,
+    "subject_h": 0.48173999999999995,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "effort-high PINT",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 12.933900000000001,
+    "subject_h": 2.00725,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "effort-high PDEC",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 120,
+    "usd": 10.34712,
+    "subject_h": 1.6057999999999997,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "sim-calls k=0 PDEC",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 13.5687,
+    "subject_h": 5.407583333333334,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "sim-calls k=1 PDEC",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 14.92557,
+    "subject_h": 5.948341666666669,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "sim-calls k=4 PDEC",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 18.99618,
+    "subject_h": 7.570616666666667,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "sim-calls k=16 PDEC",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 35.278620000000004,
+    "subject_h": 14.05971666666667,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "effort-low PINT",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 9.068489999999999,
+    "subject_h": 0.9392249999999998,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "effort-low PDEC",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 7.254792,
+    "subject_h": 0.7513799999999999,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "effort-high PINT",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 30.2283,
+    "subject_h": 3.1307499999999995,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "effort-high PDEC",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 120,
+    "usd": 24.18264,
+    "subject_h": 2.5046,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "sim-calls k=0 PDEC",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 34.87665,
+    "subject_h": 10.350458333333332,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "sim-calls k=1 PDEC",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 38.364315,
+    "subject_h": 11.385504166666665,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "sim-calls k=4 PDEC",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 48.82731,
+    "subject_h": 14.490641666666663,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "sim-calls k=16 PDEC",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 90.67929,
+    "subject_h": 26.911191666666664,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS fresh, human channel",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 48,
+    "usd": 7.210241856,
+    "subject_h": 1.8841599999999998,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS fresh, human channel",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 48,
+    "usd": 9.803664606315788,
+    "subject_h": 1.8197894736842106,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS fresh, human channel",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 48,
+    "usd": 30.173561734736843,
+    "subject_h": 2.3269052631578946,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS fresh, human channel",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 48,
+    "usd": 32.86778112,
+    "subject_h": 2.4550260869565217,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS fresh, human channel",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 48,
+    "usd": 7.210241856,
+    "subject_h": 1.8841599999999998,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS fresh, human channel",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 48,
+    "usd": 9.803664606315788,
+    "subject_h": 1.8197894736842106,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS fresh, human channel",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 48,
+    "usd": 30.173561734736843,
+    "subject_h": 2.3269052631578946,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS fresh, human channel",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 48,
+    "usd": 32.86778112,
+    "subject_h": 2.4550260869565217,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS human boards (transformed)",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 54,
+    "usd": 8.111522088,
+    "subject_h": 2.1196799999999993,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS human boards (transformed)",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 54,
+    "usd": 11.029122682105264,
+    "subject_h": 2.047263157894737,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS human boards (transformed)",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 54,
+    "usd": 33.94525695157895,
+    "subject_h": 2.6177684210526317,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS human boards (transformed)",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 54,
+    "usd": 36.97625376,
+    "subject_h": 2.761904347826087,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 60,
+    "usd": 1.6741799999999998,
+    "subject_h": 0.5160499999999999,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 3.01428,
+    "subject_h": 0.41585,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 9.245519999999999,
+    "subject_h": 0.8317999999999999,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 60,
+    "usd": 7.969859999999999,
+    "subject_h": 0.7495999999999999,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lg",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 60,
+    "usd": 3.3784199999999998,
+    "subject_h": 2.8183000000000002,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lg",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 1.6074899999999999,
+    "subject_h": 2.9120250000000003,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lg",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 4.15224,
+    "subject_h": 3.140933333333333,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lg",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 60,
+    "usd": 6.107400000000001,
+    "subject_h": 3.5682499999999995,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lgn",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 60,
+    "usd": 3.6250200000000006,
+    "subject_h": 1.0473,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lgn",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 5.161679999999999,
+    "subject_h": 0.6360999999999999,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lgn",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 12.760919999999997,
+    "subject_h": 0.9787500000000001,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lgn",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 60,
+    "usd": 16.368660000000002,
+    "subject_h": 1.5426500000000003,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lgn",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 60,
+    "usd": 3.668976,
+    "subject_h": 4.34408,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lgn",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 1.2877200000000002,
+    "subject_h": 1.8421999999999998,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lgn",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 2.20464,
+    "subject_h": 1.0857,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lgn",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 60,
+    "usd": 6.63642,
+    "subject_h": 4.8193,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "ct",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 60,
+    "usd": 1.9061999999999995,
+    "subject_h": 0.7367999999999999,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "ct",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 3.3796799999999996,
+    "subject_h": 0.55555,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "ct",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 7.037999999999999,
+    "subject_h": 0.6903499999999999,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "ct",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 60,
+    "usd": 13.310820000000001,
+    "subject_h": 1.40105,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "ct",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 60,
+    "usd": 4.900608,
+    "subject_h": 22.359320000000004,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "ct",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 2.75256,
+    "subject_h": 4.2509999999999994,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "ct",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 12.26268,
+    "subject_h": 10.0006,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "ct",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 60,
+    "usd": 54.74538,
+    "subject_h": 21.320299999999996,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 60,
+    "usd": 1.396014545454545,
+    "subject_h": 0.5410545454545455,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 4.80258,
+    "subject_h": 0.75865,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 11.26188,
+    "subject_h": 1.0427499999999998,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 60,
+    "usd": 41.715,
+    "subject_h": 4.0025,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 60,
+    "usd": 7.6158399999999995,
+    "subject_h": 26.83066666666667,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 4.82904,
+    "subject_h": 6.51865,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 13.35006,
+    "subject_h": 8.29955,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 60,
+    "usd": 24.74271,
+    "subject_h": 12.204125,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 60,
+    "usd": 1.66698,
+    "subject_h": 0.6363,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 2.58678,
+    "subject_h": 0.4014499999999999,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 6.04566,
+    "subject_h": 0.62615,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 60,
+    "usd": 9.248219999999998,
+    "subject_h": 1.0443500000000001,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 60,
+    "usd": 4.71186,
+    "subject_h": 3.2500499999999994,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 16.282439999999998,
+    "subject_h": 6.4891000000000005,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 41.85198,
+    "subject_h": 12.420549999999997,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 60,
+    "usd": 32.683859999999996,
+    "subject_h": 10.123099999999999,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "HF (P2e K=3 fields)",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 60,
+    "usd": 8.16,
+    "subject_h": 1.3,
+    "note": "covered by the P2e budget if P2e runs first"
+   },
+   {
+    "block": "full",
+    "cell": "HF (P2e K=3 fields)",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 19.5,
+    "subject_h": 1.3,
+    "note": "covered by the P2e budget if P2e runs first"
+   },
+   {
+    "block": "full",
+    "cell": "HF (P2e K=3 fields)",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 40.080000000000005,
+    "subject_h": 1.3,
+    "note": "covered by the P2e budget if P2e runs first"
+   },
+   {
+    "block": "full",
+    "cell": "HF (P2e K=3 fields)",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-opus-5-5",
+    "n": 60,
+    "usd": 45.480000000000004,
+    "subject_h": 1.3,
+    "note": "covered by the P2e budget if P2e runs first"
+   },
+   {
+    "block": "full",
+    "cell": "HF (P2e K=3 fields)",
+    "family": "hf",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 60,
+    "usd": 12.6,
+    "subject_h": 12.65,
+    "note": "covered by the P2e budget if P2e runs first"
+   },
+   {
+    "block": "full",
+    "cell": "HF (P2e K=3 fields)",
+    "family": "hf",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 60,
+    "usd": 14.459999999999999,
+    "subject_h": 12.65,
+    "note": "covered by the P2e budget if P2e runs first"
+   },
+   {
+    "block": "full",
+    "cell": "HF (P2e K=3 fields)",
+    "family": "hf",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 61.800000000000004,
+    "subject_h": 12.65,
+    "note": "covered by the P2e budget if P2e runs first"
+   },
+   {
+    "block": "full",
+    "cell": "HF (P2e K=3 fields)",
+    "family": "hf",
+    "cond": "B",
+    "model": "claude-opus-5-5",
+    "n": 60,
+    "usd": 43.08,
+    "subject_h": 12.65,
+    "note": "covered by the P2e budget if P2e runs first"
+   }
+  ],
+  "summary": {
+   "total": {
+    "usd": 3812.093770307613,
+    "subject_h": 1193.4763812269728,
+    "items": 19920,
+    "elapsed_h": 218.80400322494503
+   },
+   "hf_full_usd": 245.16000000000003,
+   "by_block": {
+    "probe": [
+     2506.2946746463704,
+     815.2581749404807,
+     15000
+    ],
+    "compute": [
+     396.51618299999996,
+     108.14697416666667,
+     1440
+    ],
+    "full": [
+     909.2829126612438,
+     270.0712321198253,
+     3480
+    ]
+   },
+   "by_cell": {
+    "PK": [
+     97.73819999999999,
+     13.54125,
+     2400
+    ],
+    "PACQ": [
+     761.6508334644975,
+     223.77348284793015,
+     3840
+    ],
+    "PACQ-ladder": [
+     35.39650248947368,
+     3.6715526315789475,
+     600
+    ],
+    "PINT": [
+     832.3439999999999,
+     242.30116666666672,
+     3840
+    ],
+    "PDEC": [
+     779.1651386923975,
+     331.97072279430455,
+     4320
+    ],
+    "effort-low PINT": [
+     12.948659999999999,
+     1.5413999999999997,
+     240
+    ],
+    "effort-low PDEC": [
+     10.358928,
+     1.23312,
+     240
+    ],
+    "effort-high PINT": [
+     43.1622,
+     5.138,
+     240
+    ],
+    "effort-high PDEC": [
+     34.529759999999996,
+     4.110399999999999,
+     240
+    ],
+    "sim-calls": [
+     295.51663499999995,
+     96.12405416666667,
+     480
+    ],
+    "BS fresh, human channel": [
+     160.11049863410526,
+     16.971761647597255,
+     384
+    ],
+    "BS human boards (transformed)": [
+     90.06215548168421,
+     9.546615926773455,
+     216
+    ],
+    "ENG": [
+     413.9502585454544,
+     187.75285454545457,
+     2400
+    ],
+    "HF (P2e K=3 fields)": [
+     245.16000000000003,
+     55.8,
+     480
+    ]
+   },
+   "by_model": {
+    "claude-haiku-5-5": 271.361076439192,
+    "claude-sonnet-5-6": 563.6956371105264,
+    "claude-opus-5-6": 1552.1903263578943,
+    "claude-opus-5-5": 1424.8467303999996
+   }
+  }
+ },
+ "core": {
+  "rows": [
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 1.3891499999999999,
+    "subject_h": 0.53025,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 2.15565,
+    "subject_h": 0.3345416666666666,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 5.03805,
+    "subject_h": 0.5217916666666665,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 1.3891499999999999,
+    "subject_h": 0.53025,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 2.15565,
+    "subject_h": 0.3345416666666666,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 5.03805,
+    "subject_h": 0.5217916666666665,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 1.3891499999999999,
+    "subject_h": 0.53025,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 2.15565,
+    "subject_h": 0.3345416666666666,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 5.03805,
+    "subject_h": 0.5217916666666665,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 1.3891499999999999,
+    "subject_h": 0.53025,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 2.15565,
+    "subject_h": 0.3345416666666666,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PK",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 5.03805,
+    "subject_h": 0.5217916666666665,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 3.7553342999999995,
+    "subject_h": 0.9813333333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 5.106075315789473,
+    "subject_h": 0.9478070175438598,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 15.715396736842106,
+    "subject_h": 1.2119298245614034,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 3.7553342999999995,
+    "subject_h": 0.9813333333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 5.106075315789473,
+    "subject_h": 0.9478070175438598,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 15.715396736842106,
+    "subject_h": 1.2119298245614034,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 2.092725,
+    "subject_h": 0.6450625,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 3.7678499999999997,
+    "subject_h": 0.5198125,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 11.556899999999999,
+    "subject_h": 1.03975,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "lg",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 4.223025,
+    "subject_h": 3.5228750000000004,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "lg",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 2.0093625,
+    "subject_h": 3.6400312500000003,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "lg",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 5.190300000000001,
+    "subject_h": 3.9261666666666666,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 1.7450181818181814,
+    "subject_h": 0.6763181818181819,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 6.003225,
+    "subject_h": 0.9483125000000002,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 14.077350000000001,
+    "subject_h": 1.3034375,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 9.5198,
+    "subject_h": 33.538333333333334,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 6.036300000000001,
+    "subject_h": 8.1483125,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 16.687575,
+    "subject_h": 10.374437499999999,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ-ladder q=0",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 1.5715396736842107,
+    "subject_h": 0.12119298245614037,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ-ladder q=1",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 2.828771412631579,
+    "subject_h": 0.2181473684210526,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ-ladder q=2",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 4.0860031515789474,
+    "subject_h": 0.3151017543859649,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ-ladder q=4",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 6.600466629473685,
+    "subject_h": 0.5090105263157895,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PACQ-ladder q=8",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 11.629393585263157,
+    "subject_h": 0.8968280701754385,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 3.4728749999999997,
+    "subject_h": 1.325625,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 5.389125,
+    "subject_h": 0.8363541666666665,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 12.595125000000001,
+    "subject_h": 1.3044791666666664,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 6.54425,
+    "subject_h": 4.513958333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 22.6145,
+    "subject_h": 9.01263888888889,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 58.12775,
+    "subject_h": 17.250763888888887,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "lgn",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 3.4728749999999997,
+    "subject_h": 1.325625,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "lgn",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 5.389125,
+    "subject_h": 0.8363541666666665,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "lgn",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 12.595125000000001,
+    "subject_h": 1.3044791666666664,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "lgn",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 6.54425,
+    "subject_h": 4.513958333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "lgn",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 22.6145,
+    "subject_h": 9.01263888888889,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "lgn",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 58.12775,
+    "subject_h": 17.250763888888887,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 3.4728749999999997,
+    "subject_h": 1.325625,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 5.389125,
+    "subject_h": 0.8363541666666665,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 12.595125000000001,
+    "subject_h": 1.3044791666666664,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 100,
+    "usd": 6.54425,
+    "subject_h": 4.513958333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 100,
+    "usd": 22.6145,
+    "subject_h": 9.01263888888889,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PINT",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 58.12775,
+    "subject_h": 17.250763888888887,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 40,
+    "usd": 1.1113199999999999,
+    "subject_h": 0.42419999999999997,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 40,
+    "usd": 1.72452,
+    "subject_h": 0.2676333333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 40,
+    "usd": 4.03044,
+    "subject_h": 0.4174333333333333,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 40,
+    "usd": 5.0071124000000005,
+    "subject_h": 1.3084444444444443,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 40,
+    "usd": 6.808100421052632,
+    "subject_h": 1.2637426900584796,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 40,
+    "usd": 20.953862315789475,
+    "subject_h": 1.615906432748538,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 80,
+    "usd": 2.2226399999999997,
+    "subject_h": 0.8483999999999999,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 80,
+    "usd": 3.44904,
+    "subject_h": 0.5352666666666666,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "lg",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 80,
+    "usd": 8.06088,
+    "subject_h": 0.8348666666666666,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "lg",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 80,
+    "usd": 3.7538,
+    "subject_h": 3.1314444444444445,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "lg",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 80,
+    "usd": 1.7860999999999998,
+    "subject_h": 3.235583333333334,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "lg",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 80,
+    "usd": 4.613600000000001,
+    "subject_h": 3.4899259259259257,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 80,
+    "usd": 2.2226399999999997,
+    "subject_h": 0.8483999999999999,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 80,
+    "usd": 3.44904,
+    "subject_h": 0.5352666666666666,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 80,
+    "usd": 8.06088,
+    "subject_h": 0.8348666666666666,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 80,
+    "usd": 8.462044444444444,
+    "subject_h": 29.811851851851856,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 80,
+    "usd": 5.365600000000001,
+    "subject_h": 7.242944444444444,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 80,
+    "usd": 14.8334,
+    "subject_h": 9.22172222222222,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 80,
+    "usd": 2.2226399999999997,
+    "subject_h": 0.8483999999999999,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 80,
+    "usd": 3.44904,
+    "subject_h": 0.5352666666666666,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 80,
+    "usd": 8.06088,
+    "subject_h": 0.8348666666666666,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 80,
+    "usd": 5.2354,
+    "subject_h": 3.611166666666667,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 80,
+    "usd": 18.0916,
+    "subject_h": 7.210111111111112,
+    "note": ""
+   },
+   {
+    "block": "probe",
+    "cell": "PDEC",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 80,
+    "usd": 46.5022,
+    "subject_h": 13.80061111111111,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "effort-low PINT",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 7.557075,
+    "subject_h": 0.7826874999999998,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "effort-low PDEC",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 6.045660000000001,
+    "subject_h": 0.6261499999999999,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "effort-high PINT",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 25.190250000000002,
+    "subject_h": 2.608958333333333,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "effort-high PDEC",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 100,
+    "usd": 20.1522,
+    "subject_h": 2.087166666666666,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "sim-calls k=0 PDEC",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 34.87665,
+    "subject_h": 10.350458333333332,
+    "note": ""
+   },
+   {
+    "block": "compute",
+    "cell": "sim-calls k=4 PDEC",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 60,
+    "usd": 48.82731,
+    "subject_h": 14.490641666666663,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS fresh, human channel",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 36,
+    "usd": 5.407681392,
+    "subject_h": 1.4131199999999997,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS fresh, human channel",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 36,
+    "usd": 7.352748454736842,
+    "subject_h": 1.3648421052631579,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS fresh, human channel",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 36,
+    "usd": 22.630171301052634,
+    "subject_h": 1.7451789473684212,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS fresh, human channel",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 36,
+    "usd": 5.407681392,
+    "subject_h": 1.4131199999999997,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS fresh, human channel",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 36,
+    "usd": 7.352748454736842,
+    "subject_h": 1.3648421052631579,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS fresh, human channel",
+    "family": "bs",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 36,
+    "usd": 22.630171301052634,
+    "subject_h": 1.7451789473684212,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS human boards (transformed)",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 54,
+    "usd": 8.111522088,
+    "subject_h": 2.1196799999999993,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS human boards (transformed)",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 54,
+    "usd": 11.029122682105264,
+    "subject_h": 2.047263157894737,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "BS human boards (transformed)",
+    "family": "bs",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 54,
+    "usd": 33.94525695157895,
+    "subject_h": 2.6177684210526317,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lgn",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 40,
+    "usd": 2.4166800000000004,
+    "subject_h": 0.6982,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lgn",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 40,
+    "usd": 3.4411199999999993,
+    "subject_h": 0.4240666666666666,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lgn",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 40,
+    "usd": 8.50728,
+    "subject_h": 0.6525,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lgn",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 40,
+    "usd": 2.445984,
+    "subject_h": 2.896053333333333,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lgn",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 40,
+    "usd": 0.85848,
+    "subject_h": 1.2281333333333333,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "lgn",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 40,
+    "usd": 1.4697600000000002,
+    "subject_h": 0.7238,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 40,
+    "usd": 0.9306763636363634,
+    "subject_h": 0.36070303030303036,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 40,
+    "usd": 3.20172,
+    "subject_h": 0.5057666666666667,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "hy",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 40,
+    "usd": 7.5079199999999995,
+    "subject_h": 0.6951666666666666,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 40,
+    "usd": 5.077226666666666,
+    "subject_h": 17.887111111111114,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 40,
+    "usd": 3.2193600000000004,
+    "subject_h": 4.345766666666666,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "hy",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 40,
+    "usd": 8.900039999999999,
+    "subject_h": 5.533033333333333,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 40,
+    "usd": 1.1113199999999999,
+    "subject_h": 0.42419999999999997,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 40,
+    "usd": 1.72452,
+    "subject_h": 0.2676333333333333,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "af",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 40,
+    "usd": 4.03044,
+    "subject_h": 0.4174333333333333,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 40,
+    "usd": 3.1412400000000003,
+    "subject_h": 2.1667,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 40,
+    "usd": 10.85496,
+    "subject_h": 4.326066666666667,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "ENG",
+    "family": "af",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 40,
+    "usd": 27.901320000000002,
+    "subject_h": 8.280366666666666,
+    "note": ""
+   },
+   {
+    "block": "full",
+    "cell": "HF (P2e K=3 fields)",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-haiku-5-5",
+    "n": 40,
+    "usd": 5.44,
+    "subject_h": 0.8666666666666667,
+    "note": "covered by the P2e budget if P2e runs first"
+   },
+   {
+    "block": "full",
+    "cell": "HF (P2e K=3 fields)",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-sonnet-5-6",
+    "n": 40,
+    "usd": 13.0,
+    "subject_h": 0.8666666666666667,
+    "note": "covered by the P2e budget if P2e runs first"
+   },
+   {
+    "block": "full",
+    "cell": "HF (P2e K=3 fields)",
+    "family": "hf",
+    "cond": "A",
+    "model": "claude-opus-5-6",
+    "n": 40,
+    "usd": 26.720000000000002,
+    "subject_h": 0.8666666666666667,
+    "note": "covered by the P2e budget if P2e runs first"
+   },
+   {
+    "block": "full",
+    "cell": "HF (P2e K=3 fields)",
+    "family": "hf",
+    "cond": "B",
+    "model": "claude-haiku-5-5",
+    "n": 40,
+    "usd": 8.4,
+    "subject_h": 8.433333333333334,
+    "note": "covered by the P2e budget if P2e runs first"
+   },
+   {
+    "block": "full",
+    "cell": "HF (P2e K=3 fields)",
+    "family": "hf",
+    "cond": "B",
+    "model": "claude-sonnet-5-6",
+    "n": 40,
+    "usd": 9.64,
+    "subject_h": 8.433333333333334,
+    "note": "covered by the P2e budget if P2e runs first"
+   },
+   {
+    "block": "full",
+    "cell": "HF (P2e K=3 fields)",
+    "family": "hf",
+    "cond": "B",
+    "model": "claude-opus-5-6",
+    "n": 40,
+    "usd": 41.2,
+    "subject_h": 8.433333333333334,
+    "note": "covered by the P2e budget if P2e runs first"
+   }
+  ],
+  "summary": {
+   "total": {
+    "usd": 1176.4745684685654,
+    "subject_h": 404.121140488437,
+    "items": 8638,
+    "elapsed_h": 74.08887575621345
+   },
+   "hf_full_usd": 104.4,
+   "by_block": {
+    "probe": [
+     708.818272420999,
+     277.61138349614566,
+     6780
+    ],
+    "compute": [
+     142.64914499999998,
+     30.946062499999996,
+     520
+    ],
+    "full": [
+     325.0071510475662,
+     95.56369449229133,
+     1338
+    ]
+   },
+   "by_cell": {
+    "PK": [
+     34.3314,
+     5.546333333333332,
+     1200
+    ],
+    "PACQ": [
+     132.06304338708134,
+     74.56498978269538,
+     1800
+    ],
+    "PACQ-ladder": [
+     26.716174452631577,
+     2.060280701754386,
+     300
+    ],
+    "PINT": [
+     326.23087499999997,
+     102.73145833333332,
+     1800
+    ],
+    "PDEC": [
+     189.4767795812865,
+     92.70832134502926,
+     1680
+    ],
+    "effort-low PINT": [
+     7.557075,
+     0.7826874999999998,
+     100
+    ],
+    "effort-low PDEC": [
+     6.045660000000001,
+     0.6261499999999999,
+     100
+    ],
+    "effort-high PINT": [
+     25.190250000000002,
+     2.608958333333333,
+     100
+    ],
+    "effort-high PDEC": [
+     20.1522,
+     2.087166666666666,
+     100
+    ],
+    "sim-calls": [
+     83.70396,
+     24.841099999999997,
+     120
+    ],
+    "BS fresh, human channel": [
+     70.78120229557895,
+     9.046282105263158,
+     216
+    ],
+    "BS human boards (transformed)": [
+     53.08590172168421,
+     6.784711578947368,
+     162
+    ],
+    "ENG": [
+     96.74004703030303,
+     51.832700808080816,
+     720
+    ],
+    "HF (P2e K=3 fields)": [
+     104.4,
+     27.900000000000002,
+     240
+    ]
+   },
+   "by_model": {
+    "claude-haiku-5-5": 138.82682052856566,
+    "claude-sonnet-5-6": 236.46018314421053,
+    "claude-opus-5-6": 801.1875647957896
+   }
+  }
+ },
+ "bases": {
+  "p2x": {
+   "airfoil|B|claude-sonnet-5-6": {
+    "usd": 0.22614499999999998,
+    "wall": 324.45500000000004
+   },
+   "airfoil|B|claude-haiku-4-5": {
+    "usd": 0.02096,
+    "wall": 22.4775
+   },
+   "airfoil|B|claude-haiku-5-5": {
+    "usd": 0.0654425,
+    "wall": 162.5025
+   },
+   "control|B|claude-haiku-4-5": {
+    "usd": 0.027585000000000005,
+    "wall": 31.214999999999996
+   },
+   "airfoil|B|claude-opus-5-5": {
+    "usd": 0.45394249999999997,
+    "wall": 506.1549999999999
+   },
+   "control|B|claude-sonnet-5-6": {
+    "usd": 0.03823,
+    "wall": 212.55
+   },
+   "airfoil|B|claude-opus-5-6": {
+    "usd": 0.5812775,
+    "wall": 621.0274999999999
+   },
+   "control|B|claude-haiku-5-5": {
+    "usd": 0.068064,
+    "wall": 1117.9660000000001
+   },
+   "hydraulics|B|claude-haiku-4-5": {
+    "usd": 0.0265375,
+    "wall": 31.975
+   },
+   "control|B|claude-opus-5-6": {
+    "usd": 0.170315,
+    "wall": 500.03000000000003
+   },
+   "hydraulics|B|claude-sonnet-5-6": {
+    "usd": 0.06707,
+    "wall": 325.9325
+   },
+   "control|B|claude-opus-5-5": {
+    "usd": 0.7603525,
+    "wall": 1066.0149999999999
+   },
+   "hydraulics|B|claude-opus-5-6": {
+    "usd": 0.18541749999999999,
+    "wall": 414.97749999999996
+   },
+   "logic|B|claude-haiku-4-5": {
+    "usd": 0.028664999999999996,
+    "wall": 38.4525
+   },
+   "logic|B|claude-haiku-5-5": {
+    "usd": 0.0469225,
+    "wall": 140.91500000000002
+   },
+   "logic|B|claude-sonnet-5-6": {
+    "usd": 0.02232625,
+    "wall": 145.60125000000002
+   },
+   "logic|B|claude-opus-5-6": {
+    "usd": 0.057670000000000006,
+    "wall": 157.04666666666665
+   },
+   "hydraulics|B|claude-haiku-5-5": {
+    "usd": 0.10577555555555555,
+    "wall": 1341.5333333333335
+   },
+   "hydraulics|B|claude-opus-5-5": {
+    "usd": 0.34364875,
+    "wall": 610.20625
+   },
+   "noisy|B|claude-haiku-4-5": {
+    "usd": 0.02804,
+    "wall": 43.104
+   },
+   "logic|B|claude-opus-5-5": {
+    "usd": 0.08482500000000001,
+    "wall": 178.4125
+   },
+   "noisy|B|claude-haiku-5-5": {
+    "usd": 0.050958,
+    "wall": 217.204
+   },
+   "noisy|B|claude-sonnet-5-6": {
+    "usd": 0.017885,
+    "wall": 92.10999999999999
+   },
+   "noisy|B|claude-opus-5-6": {
+    "usd": 0.03062,
+    "wall": 54.285000000000004
+   },
+   "noisy|B|claude-opus-5-5": {
+    "usd": 0.0921725,
+    "wall": 240.965
+   },
+   "airfoil|A|claude-haiku-4-5": {
+    "usd": 0.015282500000000001,
+    "wall": 20.5425
+   },
+   "airfoil|A|claude-haiku-5-5": {
+    "usd": 0.0231525,
+    "wall": 31.814999999999998
+   },
+   "airfoil|A|claude-sonnet-5-6": {
+    "usd": 0.0359275,
+    "wall": 20.072499999999998
+   },
+   "airfoil|A|claude-opus-5-6": {
+    "usd": 0.0839675,
+    "wall": 31.307499999999997
+   },
+   "control|A|claude-haiku-4-5": {
+    "usd": 0.014000000000000002,
+    "wall": 14.122499999999999
+   },
+   "airfoil|A|claude-opus-5-5": {
+    "usd": 0.1284475,
+    "wall": 52.21750000000001
+   },
+   "control|A|claude-haiku-5-5": {
+    "usd": 0.02647499999999999,
+    "wall": 36.839999999999996
+   },
+   "control|A|claude-sonnet-5-6": {
+    "usd": 0.046939999999999996,
+    "wall": 27.777500000000003
+   },
+   "control|A|claude-opus-5-6": {
+    "usd": 0.09774999999999999,
+    "wall": 34.5175
+   },
+   "hydraulics|A|claude-haiku-4-5": {
+    "usd": 0.018969999999999997,
+    "wall": 17.1475
+   },
+   "hydraulics|A|claude-haiku-5-5": {
+    "usd": 0.019389090909090904,
+    "wall": 27.052727272727275
+   },
+   "control|A|claude-opus-5-5": {
+    "usd": 0.18487250000000002,
+    "wall": 70.0525
+   },
+   "hydraulics|A|claude-sonnet-5-6": {
+    "usd": 0.0667025,
+    "wall": 37.932500000000005
+   },
+   "hydraulics|A|claude-opus-5-6": {
+    "usd": 0.156415,
+    "wall": 52.1375
+   },
+   "logic|A|claude-haiku-4-5": {
+    "usd": 0.032505,
+    "wall": 23.2225
+   },
+   "logic|A|claude-haiku-5-5": {
+    "usd": 0.0232525,
+    "wall": 25.8025
+   },
+   "logic|A|claude-sonnet-5-6": {
+    "usd": 0.041865,
+    "wall": 20.7925
+   },
+   "logic|A|claude-opus-5-6": {
+    "usd": 0.12841,
+    "wall": 41.589999999999996
+   },
+   "logic|A|claude-opus-5-5": {
+    "usd": 0.1106925,
+    "wall": 37.480000000000004
+   },
+   "noisy|A|claude-haiku-4-5": {
+    "usd": 0.0658475,
+    "wall": 45.935
+   },
+   "hydraulics|A|claude-opus-5-5": {
+    "usd": 0.5793750000000001,
+    "wall": 200.125
+   },
+   "noisy|A|claude-haiku-5-5": {
+    "usd": 0.05034750000000001,
+    "wall": 52.364999999999995
+   },
+   "noisy|A|claude-sonnet-5-6": {
+    "usd": 0.07168999999999999,
+    "wall": 31.804999999999996
+   },
+   "noisy|A|claude-opus-5-6": {
+    "usd": 0.17723499999999998,
+    "wall": 48.93750000000001
+   },
+   "noisy|A|claude-opus-5-5": {
+    "usd": 0.2273425,
+    "wall": 77.13250000000001
+   }
+  },
+  "p3": {
+   "A|claude-sonnet-5-6": {
+    "usd": 0.1702025105263158,
+    "wall": 113.73684210526316
+   },
+   "A|claude-haiku-5-5": {
+    "usd": 0.12517781,
+    "wall": 117.75999999999999
+   },
+   "A|claude-opus-5-6": {
+    "usd": 0.5238465578947369,
+    "wall": 145.43157894736842
+   },
+   "B|claude-sonnet-5-6": {
+    "usd": 0.013758233333333335,
+    "wall": 93.77777777777777
+   },
+   "B|claude-haiku-5-5": {
+    "usd": 0.006668900000000001,
+    "wall": 107.82777777777778
+   },
+   "A|claude-opus-5-5": {
+    "usd": 0.5706212,
+    "wall": 153.4391304347826
+   },
+   "B|claude-opus-5-6": {
+    "usd": 0.11147811111111111,
+    "wall": 488.9777777777778
+   },
+   "B|claude-opus-5-5": {
+    "usd": 0.11147811111111111,
+    "wall": 488.9777777777778
+   },
+   "Bsess|claude-haiku-5-5": {
+    "usd": 0.12517781,
+    "wall": 117.75999999999999
+   },
+   "Bsess|claude-sonnet-5-6": {
+    "usd": 0.1702025105263158,
+    "wall": 113.73684210526316
+   },
+   "Bsess|claude-opus-5-6": {
+    "usd": 0.5238465578947369,
+    "wall": 145.43157894736842
+   },
+   "Bsess|claude-opus-5-5": {
+    "usd": 0.5706212,
+    "wall": 153.4391304347826
+   }
+  },
+  "hf": {
+   "A": {
+    "claude-haiku-5-5": 0.136,
+    "claude-sonnet-5-6": 0.325,
+    "claude-opus-5-6": 0.668,
+    "claude-opus-5-5": 0.758
+   },
+   "B": {
+    "claude-haiku-5-5": 0.21,
+    "claude-sonnet-5-6": 0.241,
+    "claude-opus-5-6": 1.03,
+    "claude-opus-5-5": 0.718
+   }
+  }
+ }
+}
