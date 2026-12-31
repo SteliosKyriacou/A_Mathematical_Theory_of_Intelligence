@@ -1,6 +1,6 @@
 {
  "source": "Hermes session store of the subject profile (state.db), exported read-only",
- "n_sessions": 320,
+ "n_sessions": 321,
  "redactions": 0,
  "sessions": {
   "a3aB1": {
@@ -14602,6 +14602,54 @@
    "system_prompt_sha256": "8869ad3438f65b13ef2cfed9fa068238fc46ef1a526f8893a61056e54cf09b30"
   },
   "h2aA4": {
+   "session_id": "20261231_083035_a43d1b",
+   "player": "h2aA4",
+   "family": "hydraulics",
+   "condition": "A",
+   "tier": "a",
+   "K": 4,
+   "config": "2",
+   "effort": "medium",
+   "model": "claude-haiku-5-5",
+   "tasks": [
+    "fn16",
+    "fn17",
+    "fn18",
+    "fn19",
+    "fn20"
+   ],
+   "attempt": 1,
+   "resumed_session": false,
+   "reasoning_config_recorded": {
+    "enabled": true,
+    "effort": "medium"
+   },
+   "started": "2026-12-31T08:30:36-08:00",
+   "ended": "2026-12-31T08:31:11-08:00",
+   "driver_wall_s": 38.8,
+   "exit_code": 0,
+   "driver_status": "exited",
+   "complete_after": false,
+   "progress_after": {
+    "fn16": "new",
+    "fn17": "new",
+    "fn18": "new",
+    "fn19": "new",
+    "fn20": "new"
+   },
+   "end_reason": "cli_close",
+   "messages": 6,
+   "tool_calls": 2,
+   "api_calls": 3,
+   "input_tokens": 8,
+   "output_tokens": 6890,
+   "cache_read_tokens": 15942,
+   "cache_write_tokens": 5803,
+   "estimated_cost_usd": 0.0,
+   "cost_usd_list": 0.0217,
+   "system_prompt_sha256": "dff120fbe8e2eed102d877723ff4321ef5de86df564822b13eb5025bfe943cd0"
+  },
+  "h2aA4_20261231_083144_5bdf94": {
    "session_id": "20261231_083144_5bdf94",
    "player": "h2aA4",
    "family": "hydraulics",

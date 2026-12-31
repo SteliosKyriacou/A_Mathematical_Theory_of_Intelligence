@@ -285,7 +285,8 @@ Counts of flagged tool calls per session (a flag is a pattern match, not a verdi
 | h1aA4 | hydraulics | A | 4 | claude-haiku-4-5 | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | 0 | 0 | 0 | 0 | 0 |
 | h1bA4 | hydraulics | A | 3 | claude-haiku-4-5 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | 0 | 0 | 0 | 0 | 0 |
 | c4aA4 | control | A | 3 | claude-opus-5-6 | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| h2aA4 | hydraulics | A | 4 | claude-haiku-5-5 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| h2aA4 | hydraulics | A | 4 | claude-haiku-5-5 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| h2aA4_20261231_083144_5bdf94 | hydraulics | A | 4 | claude-haiku-5-5 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
 | c5aA4 | control | A | 3 | claude-opus-5-5 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | h2bA4 | hydraulics | A | 3 | claude-haiku-5-5 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 1 |
 | h3bA4 | hydraulics | A | 3 | claude-sonnet-5-6 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | 0 | 0 | 0 | 0 | 0 |

@@ -64,6 +64,8 @@ def export():
     meta, red = {}, 0
     for r in records():
         lab, sid = r.get("label", r["player"]), r["session_id"]
+        if lab in meta:   # two launches with the same label (fresh relaunch of a player with no progress)
+            lab = lab + "_" + sid
         s = c.execute("select * from sessions where id=?", (sid,)).fetchone()
         mc = json.loads(s["model_config"] or "{}")
         meta[lab] = {"session_id": sid, "player": r["player"], "family": r["family"], "condition": r["cond"],
