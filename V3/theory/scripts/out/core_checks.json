@@ -1,0 +1,131 @@
+{
+ "uniq_product_task_multiplies_s0_sstar_Lambda": {
+  "pass_": true,
+  "max_abs_err": 1.7763568394002505e-15
+ },
+ "uniq_ratio_minus_one_violates_additivity (A2,A3,A4 hold)": {
+  "pass_": true,
+  "max_violation": 1774.2475210945972,
+  "F_1_half": 1.0
+ },
+ "uniq_a_log_s_minus_log_s0_satisfies_A1_A2_A4_fails_A3": {
+  "pass_": true,
+  "F_at_blind": -1.7369655941662063
+ },
+ "uniq_failure_measure_additive_under_disjunction_but_unbounded_by_R": {
+  "pass_": true,
+  "failure_measure_at_s1_s0half": "inf",
+  "R_bits": 1.0
+ },
+ "knowledge_theorem_E_s_rho_le_Lambda_PZ_s_null": {
+  "pass_": true,
+  "max_ratio": 0.996094053477659
+ },
+ "knowledge_theorem_bayes_agent_le": {
+  "pass_": true,
+  "max_ratio": 0.9985330629468463
+ },
+ "knowledge_theorem_contamination_form_(phi,theta)": {
+  "pass_": true,
+  "max_ratio": 0.8358700568163323
+ },
+ "knowledge_theorem_tight_identification": {
+  "pass_": true,
+  "lhs": 1.0,
+  "rhs": 1.0
+ },
+ "knowledge_counterexample_maxent_reference_needs_innate_term": {
+  "pass_": true,
+  "kappa_bits": 3.017921907997262,
+  "R_PZ": 0.0,
+  "innate_term_bits": 3.017921907997262
+ },
+ "zero_budget_identity_kappa_eq_kstar_minus_Lint0_minus_Ldec0": {
+  "pass_": true,
+  "max_err": 6.661338147750939e-16
+ },
+ "zero_budget_kappa_le_kstar": {
+  "pass_": true,
+  "violations": 0
+ },
+ "zero_budget_kappa_can_be_negative (finding)": {
+  "pass_": true,
+  "frac": 0.5508
+ },
+ "zero_budget_Lint0_le_dH(pi,rho)": {
+  "pass_": true,
+  "max_excess": -4.839079929016974e-05
+ },
+ "wrong_prior_Lint_le_dH(rho,pi)_every_K": {
+  "pass_": true,
+  "max_excess": -0.0035604937131636914
+ },
+ "wrong_prior_Lint_not_monotone_in_K (finding)": {
+  "pass_": true,
+  "frac_instances_with_Lint_K_gt_Lint_0": 0.5936666666666667,
+  "example": {
+   "pi": [
+    0.7971421765228195,
+    0.11994816334629471,
+    0.0829096601308857
+   ],
+   "rho": [
+    0.1616671271898735,
+    0.7482527184339212,
+    0.09008015437620548
+   ],
+   "S": [
+    [
+     0.31408420007608573,
+     0.3281291228969727,
+     0.016690526937329753,
+     0.3296861839165671
+    ],
+    [
+     0.31159069739570755,
+     0.15050215697427982,
+     0.24257324162514948,
+     0.10087939254654221
+    ],
+    [
+     0.611603473436055,
+     0.4001521469172874,
+     0.6151855326467042,
+     0.2915374138288458
+    ]
+   ],
+   "P1": [
+    [
+     0.7803446855644713,
+     0.023715144510526788,
+     0.16164724027589378,
+     0.03429292964910801
+    ],
+    [
+     0.099037736876681,
+     0.02858573133291889,
+     0.7937876440586533,
+     0.07858888773174676
+    ],
+    [
+     0.03539813692502024,
+     0.05783071420114819,
+     0.892307838399633,
+     0.014463310474198719
+    ]
+   ],
+   "L_int": [
+    0.0,
+    0.02645146462185057,
+    0.0050077593978337925,
+    0.01766387006170656,
+    0.005453845843830158,
+    0.008774544847577196
+   ]
+  }
+ },
+ "alpha_interpretation_bound": {
+  "pass_": true,
+  "max_excess": -7.98811527435477e-08
+ }
+}
