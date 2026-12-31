@@ -41,6 +41,7 @@ written `ln`. Local constants inside a single proof (c, c₁, c₂, γ₀, …) 
 | R_K = max_τ R(P_τ) | budget-K revealable information | |
 | C_α, I_α | Sibson/Arimoto order-α capacity, information | |
 | C = max_e C_1(P_e) | largest Shannon capacity in the menu (rates) | |
+| ν | required reliability in the two-levels theorem (success ≥ ν per repetition block) | renames P1's σ (σ = policy) |
 | I(θ;X), H(·) | Shannon mutual information, entropy | |
 | D_α(p‖q), D_∞(p‖q) | Rényi divergences (always written with ‖) | |
 | d_H(p,q) = D_∞(p‖q)+D_∞(q‖p) | Hilbert projective metric | |
@@ -81,14 +82,15 @@ Five-term identity: log(s/s_∅) = κ* + Γ*_K − L_acq − L_int − L_dec.
 
 ## Sequential / dual-role (Battleship shots)
 
-| symbol | meaning |
-|---|---|
-| t = 1..n_t | steps (questions and shots), n_s shots, n_q questions | renames P1's t (shots) and q (questions): q is the belief |
-| 𝒱*_p(h), 𝒱*_p(h,a) | optimal continuation value from history h under world law p (action-value with first action a) |
-| δ_t, δ_t^int, δ_t^dec | per-step loss and its interpretation/decision parts |
-| m (ships), ℒ (ship multiset) | Battleship board parameters (P1) |
+| symbol | meaning | note |
+|---|---|---|
+| t = 0..n_t−1 | steps (questions and shots); Battleship budget: n_sh shots, n_q questions | renames P1's t (shots) and q (questions): q is the belief; n_s is the sample size |
+| 𝒱*_p(h), 𝒱*_p(h,a) | optimal continuation value from history h under world law p (action-value with first action a) | new |
+| σ, σ_t | the agent's whole-game policy; hybrid policy (agent for t steps, then optimal) | new |
+| δ_t, δ_t^int, δ_t^dec | per-step loss and its interpretation/decision parts | new |
+| m (ships), ℒ (ship multiset) | Battleship board parameters | P1 |
 | ε | answer-noise / BSC crossover probability | renames P1's BSC p (p is the posterior) |
-| β | erasure reveal probability |
+| β | erasure reveal probability | P1 |
 
 ## Computation
 
@@ -125,7 +127,7 @@ Five-term identity: log(s/s_∅) = κ* + Γ*_K − L_acq − L_int − L_dec.
 | Z_i = v_{h_i}(a_i) | posterior-expected (Rao–Blackwellised) score | |
 | M_i | answer-luck martingale (errors received minus their conditional expectation) | new |
 | η | margin of the binding-resource diagnostic | renames P4's ε |
-| σ_d | paired item-level SD | |
+| sd_d | paired item-level SD | renames PLAN's σ_d (σ = policy) |
 
 ## Lean file letters
 
