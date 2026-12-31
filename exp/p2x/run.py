@@ -458,9 +458,15 @@ def running_elsewhere(pid):
     return any((SESS_DIR + "/" + pid + "/") in x for x in _subject_procs())
 
 
+def attempts_used(pid):
+    """Launches so far (one prompt file per launch, across driver processes)."""
+    d = os.path.join(SESS_DIR, pid)
+    return len([f for f in os.listdir(d) if f.endswith(".prompt.txt")]) if os.path.isdir(d) else 0
+
+
 def run_session(pid, s, dry=False, cap=COST_CAP, max_attempts=2):
     res, rec = None, None
-    for a in range(1, max_attempts + 1):
+    for a in range(attempts_used(pid) + 1, max_attempts + 1):
         try:
             pid, res, rec = run_one(pid, s, a, dry=dry, cap=cap)
         except Exception as ex:   # never let one session's error stop the campaign
@@ -474,10 +480,48 @@ def run_session(pid, s, dry=False, cap=COST_CAP, max_attempts=2):
     return pid, res, rec
 
 
+def adopt():
+    """Record sessions whose driver died (SIGTERM of the driver; the Hermes child kept running): every sandbox session
+    since T0 whose first user message names a planned player and whose id is not in sessions.jsonl gets a record
+    with status 'driver_lost' (tokens from state.db, results from the player's own /state, wall time from state.db)."""
+    P = plan()
+    have = {json.loads(l).get("session_id") for l in open(RECORDS)}
+    c = sqlite3.connect("file:%s?mode=ro" % PROFILE_DB, uri=True)
+    rows = c.execute("select id, started_at, ended_at from sessions where started_at >= ? order by started_at", (T0,)).fetchall()
+    for sid, st, en in rows:
+        if sid in have:
+            continue
+        m = c.execute("select content from messages where session_id=? and role='user' order by id limit 1", (sid,)).fetchone()
+        mm = re.search(r"as player id (\S+?)\.", (m or [""])[0] or "")
+        if not mm or mm.group(1) not in P:
+            continue
+        pid, s = mm.group(1), P[mm.group(1)]
+        if running_elsewhere(pid) and en is None:
+            print("still running:", pid, sid)
+            continue
+        model, effort = CONFIGS[s["config"]]
+        pr2 = progress(pid, s)
+        rec = dict(label=pid + "_adopted_" + sid, player=pid, family=s["family"], tag=FAMILIES[s["family"]]["tag"],
+                   tier=s["tier"], K=s["K"], cond=s["cond"], config=s["config"], model=model, reasoning_flag=effort,
+                   tasks=s["tasks"], resumed=None, attempt=None, session_id=sid, rc=None, status="driver_lost",
+                   wall_s=round((en or time.time()) - st, 1), progress_before=None, progress_after=pr2,
+                   complete=all(v == "done" for v in pr2.values()), results=results(pid, s),
+                   finished=datetime.datetime.now().isoformat(timespec="seconds"))
+        try:
+            rec["hermes"] = token_record(sid)
+            h = rec["hermes"]
+            h["cost_usd_list"] = round(list_cost(model, h.get("input_tokens"), h.get("output_tokens"),
+                                                 h.get("cache_read_tokens"), h.get("cache_write_tokens")), 4)
+        except Exception as ex:
+            rec["hermes_error"] = repr(ex)
+        append(rec)
+        print("adopted", pid, sid, rec["complete"], rec.get("hermes", {}).get("cost_usd_list"))
+
+
 def main():
     global T0
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["plan", "pilot", "run", "status", "cost", "tokens"])
+    ap.add_argument("cmd", choices=["plan", "pilot", "run", "status", "cost", "tokens", "adopt"])
     ap.add_argument("arg", nargs="?")
     ap.add_argument("--family", default="")
     ap.add_argument("--tiers", default="")
@@ -492,6 +536,9 @@ def main():
     a = ap.parse_args()
     if a.cmd == "tokens":
         print(json.dumps(token_record(a.arg), indent=1))
+        return
+    if a.cmd == "adopt":
+        adopt()
         return
     if a.cmd == "cost":
         print("%.3f USD since T0=%s (cap %.0f)" % (cumulative_cost(), T0, a.cap))
