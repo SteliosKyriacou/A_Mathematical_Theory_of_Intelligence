@@ -163,7 +163,7 @@ def run_family_analyses(families=None, workers=6):
         os.makedirs(out, exist_ok=True)
         if fam == "airfoil":
             cmd = [PY, os.path.join(ENG, fdir, "analyze.py"), "--tasks", key, "--log", log, "--out", out,
-                   "--workers", str(workers), "--seed-cache", os.path.join(HERE, "revealed", tag, "eval_cache.jsonl")]
+                   "--workers", str(workers), "--lazy", "--seed-cache", os.path.join(HERE, "revealed", tag, "eval_cache.jsonl")]
         else:
             cmd = [PY, os.path.join(ENG, fdir, "analyze.py"), "--tasks", key, "--log", log, "--out", out]
         env = dict(os.environ)
