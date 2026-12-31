@@ -37,7 +37,7 @@ X = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(X)
 
 URL = os.environ.get("MTI_P2E_URL", "http://127.0.0.1:8806")
-TAG = "p2e"
+TAG = "p2e2"
 REGISTRY = os.path.join(REPO, "exp", "eng", "airfoil_field", "secrets", "private", TAG, "players.json")
 X.SESS_DIR = os.path.join(HERE, "sessions")
 X.RECORDS = os.path.join(HERE, "sessions.jsonl")

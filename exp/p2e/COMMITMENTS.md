@@ -39,3 +39,15 @@ only test_client players ran on it. It will be revealed together with p2e2. The 
 ```
 PUBLISH: mti-fresh-v2 family=airfoil_field tag=p2e2 git=a90280c65ee549ac23cc30c3a33f054f352cff19 beacon='drand quicknet round 35318474' committed=2026-12-31T23:07:36.838440+00:00 sha256=1c4586cc95b8a2be1de6437157136f2a0789b7877a7b61b6f9835f91adc594b4
 ```
+
+## Generation of p2e2 (after the beacon)
+
+* Commitment made at 23:07:36 UTC; this file was committed as 90ed16e and pushed at 23:07:49 UTC. drand quicknet
+  round 35318474 has randomness `ac6689663631dac26ba8584ccff586678991f6d189e0a2ec3afba5946c8f2e0a`. The set was
+  generated at 23:13:40–23:23 UTC. HEAD 90ed16e differs from the committed a90280c only outside the generator paths.
+
+```
+PUBLISH: mti-fresh-v2 family=airfoil_field tag=p2e2 tasks_sha256=e3aacb8ab99376333de3a1e2f00d4e1dc48f9405ae717a4183d1654858fbb24a
+```
+
+* Referee: systemd user unit `mti-eng-airfoil-field` (127.0.0.1:8806) on p2e2; `/health` reports this tasks_sha256.
