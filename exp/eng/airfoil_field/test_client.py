@@ -115,10 +115,14 @@ def main():
     st, r = call(U, "/belief", {"task": task, "player": pf, "marginals": {"eps": [1, 1]}}, tok=toks["fields"])
     check("invalid belief rejected", st == 200 and r.get("valid") is False)
     st, g = call(U, "/belief_grid")
-    check("belief grid", st == 200 and g.get("cells") == 4200)
-    st, r = call(U, "/belief", {"task": task, "player": pf, "estimates": {
-        k: {"mean": (g["parameters"][k]["lo"] + g["parameters"][k]["hi"]) / 2, "lo": g["parameters"][k]["lo"],
-            "hi": g["parameters"][k]["hi"]} for k in g["order"]}}, tok=toks["fields"])
+    check("belief grid", st == 200 and g.get("bins_per_parameter") == 20 and g.get("ensemble_size") == 20)
+    P = g["parameters"]
+    params = {k: {q: P[k]["lo"] + f * (P[k]["hi"] - P[k]["lo"]) for q, f in zip(g["quantiles"], (0.05, 0.25, 0.5, 0.75, 0.95))}
+              for k in g["order"]}
+    ens = [{k: P[k]["lo"] + (j + 0.5) / 20 * (P[k]["hi"] - P[k]["lo"]) for k in g["order"]} for j in range(20)]
+    st, r = call(U, "/belief", {"task": task, "player": pf, "params": params, "ensemble": ens[:19]}, tok=toks["fields"])
+    check("belief with 19 ensemble members rejected", st == 200 and r.get("valid") is False)
+    st, r = call(U, "/belief", {"task": task, "player": pf, "params": params, "ensemble": ens}, tok=toks["fields"])
     check("belief recorded at stage 2", st == 200 and r.get("recorded") and r.get("stage") == 2, str(r))
     st, r = call(U, "/submit", {"task": task, "player": pf, **des}, tok=toks["fields"])
     check("submit graded", st == 200 and r.get("valid") and "success" in r and "checks" in r and "world" not in r,

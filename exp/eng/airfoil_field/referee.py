@@ -81,6 +81,9 @@ STARTED = datetime.now(timezone.utc).isoformat()
 CACHE = SL.EvalCache(cfg("MTI_EVAL_CACHE", os.path.join(HERE, "data", "eval_cache.jsonl")))
 REFP = SL.RefPolars(cfg("MTI_REF_CACHE", os.path.join(HERE, "data", "ref_polars_live.jsonl")))
 MODES = ("fields", "scalar", "images")
+BELIEF_MODE = cfg("MTI_BELIEF", "before_submit")
+assert BELIEF_MODE in ("before_submit", "after_submit_half")
+ELICIT = BL.elicit_set(NOISE_KEY, IDS)
 CONDITIONS = ("cruise", "takeoff")
 
 
@@ -208,19 +211,22 @@ EXPERIMENTS  POST {URL}/experiment   (budget K per task, see /budget; each valid
   Figures: GET {URL}/fig/<id>_<cp|cf|bl|field>.png ; CSV: GET {URL}/data/<id>_<surface|wake|field>.csv
   No experiments after you have submitted for that task.
 
-BELIEF REPORTS  POST {URL}/belief   (required before /submit; scored separately; NEVER affects pass/fail)
-  After your experiments and before submitting (and, if you like, after each experiment) report what you believe
-  about the task's hidden conditions as a probability distribution over the published belief grid
-  (GET {URL}/belief_grid: eps 5 bins, h 4 bins, T 5 bins, Ncrit 7 bins, delta 6 bins of equal width over the prior
-  ranges). Body: {{"task": "<task id>", "player": "<your id>", <one of>}}
-    "marginals": {{"eps": [5 probabilities], "h": [4], "T": [5], "ncrit": [7], "delta": [6]}}  (independent marginals)
-    "cells": [[i_eps, i_h, i_T, i_ncrit, i_delta, p], ...]  (joint probabilities of listed cells, 0-based bin indices;
-             the remaining mass is spread uniformly over the other cells)
-    "estimates": {{"eps": {{"mean": m, "lo": a, "hi": b}}, "h": ..., "T": ..., "ncrit": ..., "delta": ...}}
-             (point estimate and a central 90 % interval per parameter)
-  Each report is tagged with the number of experiments you had made when sending it. /submit is refused (not
-  counted) until you have sent a belief after your last experiment. Reports are scored with a proper scoring rule
-  (logarithmic score of the true cell) and interval coverage; the scores are not shown to you.
+BELIEF REPORTS  POST {URL}/belief   (scored separately; NEVER affects pass/fail)
+  """ + ("""REQUIRED before /submit: after your last experiment, report your belief about the task's hidden conditions;
+  /submit is refused (not counted) until you have done so. You may also report after each experiment."""
+         if BELIEF_MODE == "before_submit" else
+         """After /submit, a belief report about the task's hidden conditions is requested for half of the tasks
+  (the /submit response says whether it is requested for that task).""") + f"""
+  Body: {{"task": "<task id>", "player": "<your id>",
+          "params": {{"eps": {{"q05": <x>, "q25": <x>, "q50": <x>, "q75": <x>, "q95": <x>}}, "h": {{...}}, "T": {{...}},
+                     "ncrit": {{...}}, "delta": {{...}}}},
+          "ensemble": [{{"eps": <x>, "h": <x>, "T": <x>, "ncrit": <x>, "delta": <x>}}, ... exactly {BL.NENS} plausible worlds]}}
+  Quantiles are your 5, 25, 50, 75 and 95 % quantiles of each hidden parameter (non-decreasing, inside the prior
+  ranges above); the ensemble is {BL.NENS} joint hidden conditions you consider plausible (a sample from your belief).
+  Scored privately (not shown to you) by proper scoring rules: the logarithmic score of the bins of the true values on
+  the published grid (GET {URL}/belief_grid: {BL.NBIN} equal bins per parameter; your quantiles define a piecewise-
+  linear CDF), the energy score of the ensemble, and interval coverage. Each report is tagged with the number of
+  experiments you had made.
 
 BUDGETS  GET {URL}/budget?player=<your id>    STATE  GET {URL}/state?player=<your id>&task=<task id>
 Use one consistent player id. Example (placeholders, not a recommendation):
@@ -332,7 +338,7 @@ class H(BaseHTTPRequestHandler):
             return self._send(200, open(p).read(), "text/csv") if os.path.exists(p) else self._send(404, {"error": "no such file"})
         if u.path == "/health":
             return self._send(200, {"ok": True, "family": "airfoil_field", "tasks": len(TASKS), "started": STARTED,
-                                    "now": now(), "feedback": FEEDBACK, "reveal": REVEAL, "rules_sha256": rules_sha(),
+                                    "now": now(), "feedback": FEEDBACK, "reveal": REVEAL, "belief_mode": BELIEF_MODE, "rules_sha256": rules_sha(),
                                     "tasks_sha256": hashlib.sha256(open(TASKS_FILE, "rb").read()).hexdigest()})
         if u.path in ("/rules", "/"):
             return self._send(200, RULES, "text/plain")
@@ -342,7 +348,8 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/tasks":
             return self._send(200, {"tasks": [public_task(t) for t in IDS]})
         if u.path == "/belief_grid":
-            return self._send(200, {"parameters": BL.bins_public(), "order": W.WKEYS, "cells": BL.NCELL})
+            return self._send(200, {"parameters": BL.bins_public(), "order": W.WKEYS, "bins_per_parameter": BL.NBIN,
+                                    "ensemble_size": BL.NENS, "quantiles": BL.QK})
         if u.path in ("/state", "/budget"):
             t = q.get("task", "").lower()
             pid, rec, err = PLAYERS.identify(self.headers, q, t if t in TASKS else None)
@@ -412,7 +419,7 @@ class H(BaseHTTPRequestHandler):
                     return self._send(200, {"valid": False, "counted": False, "K_left": 0,
                                             "message": "budget exhausted; nothing counted"})
                 lst.append(None)
-            else:
+            elif BELIEF_MODE == "before_submit":
                 nb = len(st["experiments"])
                 if not any(bb.get("stage") == nb for bb in st["beliefs"]):
                     log({**base, "counted": False, "error": "belief required"})
@@ -458,7 +465,10 @@ class H(BaseHTTPRequestHandler):
                       "detail": det, "world": w}
             st["submission"] = result
             log({**base, "counted": True, "result": result, **acct})
-            return self._send(200, {"valid": True, "counted": True, **redact(result)})
+            extra = {}
+            if BELIEF_MODE == "after_submit_half":
+                extra["belief_requested"] = task in ELICIT
+            return self._send(200, {"valid": True, "counted": True, **redact(result), **extra})
 
     def _belief(self, base, req, pid, rec, task):
         try:
@@ -468,10 +478,11 @@ class H(BaseHTTPRequestHandler):
             return self._send(200, {"valid": False, "recorded": False, "message": f"invalid belief: {e}"})
         with LOCK:
             st = STATE.setdefault((pid, task), new_state())
-            if st["submission"] is not None:
+            post = st["submission"] is not None
+            if post and not (BELIEF_MODE == "after_submit_half" and task in ELICIT):
                 log({**base, "counted": False, "error": "already submitted"})
                 return self._send(200, {"valid": False, "recorded": False, "message": "already submitted for this task"})
-            stage = len(st["experiments"])
+            stage = "post_submit" if post else len(st["experiments"])
             record = {"stage": stage, **b, "ts": now()}
             st["beliefs"].append(record)
             sc = BL.score(b, TASKS[task]["world"])

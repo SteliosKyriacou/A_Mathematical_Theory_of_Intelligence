@@ -34,15 +34,18 @@ def call(url, path, body=None, tok=None):
         return json.load(r)
 
 
-def belief_marginals(T, w):
+def belief_report(T, w, rng):
+    """Weighted-particle quantiles per parameter + 20 posterior draws (the handoff format)."""
     wn = w / w.sum()
-    out = {}
+    params = {}
     for j, k in enumerate(W.WKEYS):
-        lo, hi, n = BL.BG[k]
-        b = np.clip(((T.Wa[:, j] - lo) / ((hi - lo) / n)).astype(int), 0, n - 1)
-        p = np.bincount(b, weights=wn, minlength=n) + 1e-4
-        out[k] = (p / p.sum()).round(6).tolist()
-    return out
+        o = np.argsort(T.Wa[:, j])
+        c = np.cumsum(wn[o])
+        params[k] = {q: float(T.Wa[o[min(int(np.searchsorted(c, f)), len(o) - 1)], j])
+                     for q, f in zip(BL.QK, BL.QP)}
+    idx = rng.choice(len(wn), size=BL.NENS, p=wn)
+    ens = [{k: float(T.Wa[i, j]) for j, k in enumerate(W.WKEYS)} for i in idx]
+    return {"params": params, "ensemble": ens}
 
 
 def main():
@@ -84,7 +87,7 @@ def main():
                 obs = {kk: r.get(kk) for kk in ("converged",)}
             ll = ll + T.loglik(obs, a.mode, s_e, a_e)
             w = np.exp(ll - ll.max())
-            call(a.url, "/belief", {"task": t["task"], "player": pid, "marginals": belief_marginals(T, w)}, tok)
+            call(a.url, "/belief", {"task": t["task"], "player": pid, **belief_report(T, w, np.random.default_rng(k))}, tok)
             log.append({"k": k, "shape": L.names[s_e], "alpha": a_e, "cl": r.get("cl"), "speed": r.get("speed"),
                         "converged": r.get("converged")})
             s_e, a_e, _ = T.best(w)
