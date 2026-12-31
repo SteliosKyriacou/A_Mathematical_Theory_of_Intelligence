@@ -12,3 +12,18 @@ PUBLISH: mti-fresh-v2 family=airfoil_field tag=p2e git=dc3bf2ea83445b095d437dd9e
 ## Generation (after the beacon)
 
 (appended after the round)
+* Commitment made 22:21:20 UTC; this file committed as 432d1a9 and pushed at 22:21:33 UTC. drand quicknet round
+  35317548 (published ~22:26:50 UTC) has randomness
+  `71f2195724a6cbe8444f2eb596e5c3444701522254fde9865c50aba993a7c1d9`. The set was generated at 22:27:30–22:36 UTC
+  with `exp/eng/airfoil_field/fresh_set.py generate`. HEAD 432d1a9 differs from the committed dc3bf2e only outside
+  the generator paths.
+* Answer-key hash (the referee's `/health` also reports it as `tasks_sha256`):
+
+```
+PUBLISH: mti-fresh-v2 family=airfoil_field tag=p2e tasks_sha256=0cf8688f08450456cc7ec75c94be072abced3596f1e341e5ff8b4b49b8ffe122
+```
+
+* Private key, commit record, player registry, noise key and logs are in
+  `exp/eng/airfoil_field/secrets/private/p2e/` (git-ignored).
+* Reveal after the evaluation: `python exp/eng/airfoil_field/fresh_set.py reveal --family airfoil_field --tag p2e`.
+  Then anyone can run `verify` with the revealed seed and the commitment above.

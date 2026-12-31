@@ -29,8 +29,11 @@ import xf2  # noqa: E402
 LOGRE = np.round(np.linspace(5.7, 6.75, 4), 3)
 NCR = np.round(np.linspace(2.0, 9.0, 3), 3)
 LGRID = np.round(np.arange(-3.0, 12.0 + 1e-9, 0.25), 2)   # library angles (true incidence)
-RETRY_MAX = 7.0        # library: retry passes 2/3 only up to |alpha| = 7 deg (failed-point retries dominate the cost:
-                       # up to 240 CPU-s per polar at low Re / high Ncrit); pass-1 failures above 7 deg stay NaN
+RETRY_MAX = -1.0       # library: pass 1 only (ITER 100), no retry passes -- failed-point retries dominated the cost
+                       # (up to 240 CPU-s per polar at low Re / high Ncrit on a loaded machine); points not converged
+                       # in pass 1 stay NaN (conservative for the references: treated as failing).  Polars of the
+                       # first 6 shapes were computed with retries up to 10 / 7 deg (kept; slightly more converged
+                       # points at high alpha).
 AMAX_EVAL = 10.5       # library angles above 10.5 deg are not evaluated (NaN; beyond every reference's need)
 FLOWS = [(float(10 ** lr), float(nc)) for lr in LOGRE for nc in NCR]
 SHAPES = os.path.join(HERE, "data", "lib_shapes.json")
@@ -89,7 +92,9 @@ def run(workers):
     print(len(jobs), "polars to do", flush=True)
     t0 = time.time()
     with cf.ProcessPoolExecutor(workers) as ex, open(RAW, "a") as fh:
-        for n, (si, fi, arr, cpu, wall) in enumerate(ex.map(_job, jobs, chunksize=2)):
+        futs = [ex.submit(_job, j) for j in jobs]
+        for n, fu in enumerate(cf.as_completed(futs)):
+            si, fi, arr, cpu, wall = fu.result()
             fh.write(json.dumps({"s": si, "f": fi, "cpu": round(cpu, 2),
                                  "arr": [[None if not np.isfinite(x) else round(float(x), 6) for x in r] for r in arr]})
                      + "\n")
@@ -108,9 +113,11 @@ def pack():
         arr[r["s"], r["f"]] = np.array([[np.nan if x is None else x for x in row] for row in r["arr"]])
         cpu[r["s"], r["f"]] = r["cpu"]
     arr[:, :, :, np.array(G) > AMAX_EVAL + 1e-9] = np.nan
-    V = np.array([s["v"] for s in S])
-    np.savez_compressed(NPZ, arr=arr, cpu=cpu, V=V, grid=np.array(G), flows=np.array(FLOWS),
-                        names=np.array([s["name"] for s in S]))
+    keep = np.array([cpu[i].min() > 0 for i in range(len(S))])     # shapes with all flows computed
+    V = np.array([s["v"] for s in S])[keep]
+    names = np.array([s["name"] for s in S])[keep]
+    arr, cpu = arr[keep], cpu[keep]
+    np.savez_compressed(NPZ, arr=arr, cpu=cpu, V=V, grid=np.array(G), flows=np.array(FLOWS), names=names)
     print(NPZ, arr.shape, "filled", np.isfinite(arr[:, :, 0]).mean().round(3), "cpu total", cpu.sum().round(0))
 
 
