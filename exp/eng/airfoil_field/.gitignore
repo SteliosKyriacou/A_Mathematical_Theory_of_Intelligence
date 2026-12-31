@@ -1,0 +1,8 @@
+secrets/
+data/referee_log*.jsonl
+data/get_log*.jsonl
+data/eval_cache*.jsonl
+data/ref_polars_live*.jsonl
+data/expfigs/
+data/lib_polars.jsonl
+logs/
