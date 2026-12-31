@@ -1,0 +1,315 @@
+{
+ "cells": {
+  "aAf": {
+   "K": 1,
+   "cond": "A",
+   "mode": "fields",
+   "models": {
+    "claude-haiku-5-5": {
+     "per_task": 0.056,
+     "per_session": 0.28,
+     "per_cell_20": 1.11
+    },
+    "claude-sonnet-5-6": {
+     "per_task": 0.138,
+     "per_session": 0.69,
+     "per_cell_20": 2.75
+    },
+    "claude-opus-5-6": {
+     "per_task": 0.296,
+     "per_session": 1.48,
+     "per_cell_20": 5.92
+    },
+    "claude-opus-5-5": {
+     "per_task": 0.352,
+     "per_session": 1.76,
+     "per_cell_20": 7.05
+    }
+   }
+  },
+  "aAs": {
+   "K": 1,
+   "cond": "A",
+   "mode": "scalar",
+   "models": {
+    "claude-haiku-5-5": {
+     "per_task": 0.029,
+     "per_session": 0.14,
+     "per_cell_20": 0.58
+    },
+    "claude-sonnet-5-6": {
+     "per_task": 0.057,
+     "per_session": 0.28,
+     "per_cell_20": 1.14
+    },
+    "claude-opus-5-6": {
+     "per_task": 0.135,
+     "per_session": 0.67,
+     "per_cell_20": 2.69
+    },
+    "claude-opus-5-5": {
+     "per_task": 0.191,
+     "per_session": 0.95,
+     "per_cell_20": 3.82
+    }
+   }
+  },
+  "aBf": {
+   "K": 1,
+   "cond": "B",
+   "mode": "fields",
+   "models": {
+    "claude-haiku-5-5": {
+     "per_task": 0.073,
+     "per_session": 0.73,
+     "per_cell_20": 1.45
+    },
+    "claude-sonnet-5-6": {
+     "per_task": 0.614,
+     "per_session": 6.14,
+     "per_cell_20": 12.28
+    },
+    "claude-opus-5-6": {
+     "per_task": 1.158,
+     "per_session": 11.58,
+     "per_cell_20": 23.17
+    },
+    "claude-opus-5-5": {
+     "per_task": 1.036,
+     "per_session": 10.36,
+     "per_cell_20": 20.72
+    }
+   }
+  },
+  "aBs": {
+   "K": 1,
+   "cond": "B",
+   "mode": "scalar",
+   "models": {
+    "claude-haiku-5-5": {
+     "per_task": 0.06,
+     "per_session": 0.6,
+     "per_cell_20": 1.21
+    },
+    "claude-sonnet-5-6": {
+     "per_task": 0.582,
+     "per_session": 5.82,
+     "per_cell_20": 11.63
+    },
+    "claude-opus-5-6": {
+     "per_task": 1.094,
+     "per_session": 10.94,
+     "per_cell_20": 21.88
+    },
+    "claude-opus-5-5": {
+     "per_task": 0.972,
+     "per_session": 9.72,
+     "per_cell_20": 19.43
+    }
+   }
+  },
+  "aBi": {
+   "K": 1,
+   "cond": "B",
+   "mode": "images",
+   "models": {
+    "claude-haiku-5-5": {
+     "per_task": 0.072,
+     "per_session": 0.72,
+     "per_cell_20": 1.44
+    },
+    "claude-sonnet-5-6": {
+     "per_task": 0.613,
+     "per_session": 6.13,
+     "per_cell_20": 12.26
+    },
+    "claude-opus-5-6": {
+     "per_task": 1.156,
+     "per_session": 11.56,
+     "per_cell_20": 23.13
+    },
+    "claude-opus-5-5": {
+     "per_task": 1.034,
+     "per_session": 10.34,
+     "per_cell_20": 20.68
+    }
+   }
+  },
+  "bAf": {
+   "K": 3,
+   "cond": "A",
+   "mode": "fields",
+   "models": {
+    "claude-haiku-5-5": {
+     "per_task": 0.136,
+     "per_session": 0.68,
+     "per_cell_20": 2.72
+    },
+    "claude-sonnet-5-6": {
+     "per_task": 0.325,
+     "per_session": 1.62,
+     "per_cell_20": 6.49
+    },
+    "claude-opus-5-6": {
+     "per_task": 0.668,
+     "per_session": 3.34,
+     "per_cell_20": 13.36
+    },
+    "claude-opus-5-5": {
+     "per_task": 0.758,
+     "per_session": 3.79,
+     "per_cell_20": 15.17
+    }
+   }
+  },
+  "bAs": {
+   "K": 3,
+   "cond": "A",
+   "mode": "scalar",
+   "models": {
+    "claude-haiku-5-5": {
+     "per_task": 0.056,
+     "per_session": 0.28,
+     "per_cell_20": 1.12
+    },
+    "claude-sonnet-5-6": {
+     "per_task": 0.082,
+     "per_session": 0.41,
+     "per_cell_20": 1.64
+    },
+    "claude-opus-5-6": {
+     "per_task": 0.183,
+     "per_session": 0.91,
+     "per_cell_20": 3.66
+    },
+    "claude-opus-5-5": {
+     "per_task": 0.273,
+     "per_session": 1.37,
+     "per_cell_20": 5.46
+    }
+   }
+  },
+  "bBf": {
+   "K": 3,
+   "cond": "B",
+   "mode": "fields",
+   "models": {
+    "claude-haiku-5-5": {
+     "per_task": 0.21,
+     "per_session": 2.1,
+     "per_cell_20": 4.2
+    },
+    "claude-sonnet-5-6": {
+     "per_task": 0.241,
+     "per_session": 2.41,
+     "per_cell_20": 4.83
+    },
+    "claude-opus-5-6": {
+     "per_task": 1.03,
+     "per_session": 10.3,
+     "per_cell_20": 20.6
+    },
+    "claude-opus-5-5": {
+     "per_task": 0.718,
+     "per_session": 7.18,
+     "per_cell_20": 14.37
+    }
+   }
+  },
+  "bBs": {
+   "K": 3,
+   "cond": "B",
+   "mode": "scalar",
+   "models": {
+    "claude-haiku-5-5": {
+     "per_task": 0.174,
+     "per_session": 1.74,
+     "per_cell_20": 3.47
+    },
+    "claude-sonnet-5-6": {
+     "per_task": 0.145,
+     "per_session": 1.45,
+     "per_cell_20": 2.89
+    },
+    "claude-opus-5-6": {
+     "per_task": 0.837,
+     "per_session": 8.37,
+     "per_cell_20": 16.73
+    },
+    "claude-opus-5-5": {
+     "per_task": 0.525,
+     "per_session": 5.25,
+     "per_cell_20": 10.5
+    }
+   }
+  },
+  "bBi": {
+   "K": 3,
+   "cond": "B",
+   "mode": "images",
+   "models": {
+    "claude-haiku-5-5": {
+     "per_task": 0.209,
+     "per_session": 2.09,
+     "per_cell_20": 4.18
+    },
+    "claude-sonnet-5-6": {
+     "per_task": 0.238,
+     "per_session": 2.38,
+     "per_cell_20": 4.77
+    },
+    "claude-opus-5-6": {
+     "per_task": 1.024,
+     "per_session": 10.24,
+     "per_cell_20": 20.48
+    },
+    "claude-opus-5-5": {
+     "per_task": 0.712,
+     "per_session": 7.12,
+     "per_cell_20": 14.25
+    }
+   }
+  }
+ },
+ "total_usd": 365.2,
+ "base_p2d_per_task": {
+  "a|A|claude-opus-5-5": 0.12052857142857143,
+  "a|B|claude-sonnet-5-6": 0.383175,
+  "a|B|claude-haiku-4-5": 0.01533,
+  "a|B|claude-haiku-5-5": 0.03864,
+  "b|B|claude-haiku-4-5": 0.026590000000000003,
+  "b|B|claude-haiku-5-5": 0.092245,
+  "b|B|claude-sonnet-5-6": 0.069115,
+  "b|B|claude-opus-5-5": 0.269165,
+  "b|B|claude-opus-5-6": 0.442345,
+  "a|B|claude-opus-5-5": 0.63872,
+  "a|B|claude-opus-5-6": 0.72021,
+  "a|A|claude-haiku-4-5": 0.014350000000000002,
+  "b|A|claude-haiku-4-5": 0.016215,
+  "a|A|claude-haiku-5-5": 0.018065,
+  "b|A|claude-haiku-5-5": 0.028239999999999998,
+  "a|A|claude-sonnet-5-6": 0.03452,
+  "b|A|claude-sonnet-5-6": 0.037335,
+  "a|A|claude-opus-5-6": 0.08302000000000001,
+  "b|A|claude-opus-5-6": 0.08491499999999999,
+  "b|A|claude-opus-5-5": 0.13512
+ },
+ "assumptions": {
+  "difficulty": 1.5,
+  "payload_tokens": {
+   "fields": 22000,
+   "images": 6400,
+   "scalar": 150
+  },
+  "request_tokens": 1200,
+  "B_fraction": {
+   "fields": 0.3,
+   "images": 1.0,
+   "scalar": 1.0
+  },
+  "rereads": {
+   "A": 12,
+   "B": 25
+  }
+ }
+}

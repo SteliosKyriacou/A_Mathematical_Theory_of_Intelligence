@@ -29,7 +29,9 @@ import xf2  # noqa: E402
 LOGRE = np.round(np.linspace(5.7, 6.75, 4), 3)
 NCR = np.round(np.linspace(2.0, 9.0, 3), 3)
 LGRID = np.round(np.arange(-3.0, 12.0 + 1e-9, 0.25), 2)   # library angles (true incidence)
-RETRY_MAX = 10.0       # library: retry passes 2/3 only up to 10 deg (post-stall retries dominate the cost)
+RETRY_MAX = 7.0        # library: retry passes 2/3 only up to |alpha| = 7 deg (failed-point retries dominate the cost:
+                       # up to 240 CPU-s per polar at low Re / high Ncrit); pass-1 failures above 7 deg stay NaN
+AMAX_EVAL = 10.5       # library angles above 10.5 deg are not evaluated (NaN; beyond every reference's need)
 FLOWS = [(float(10 ** lr), float(nc)) for lr in LOGRE for nc in NCR]
 SHAPES = os.path.join(HERE, "data", "lib_shapes.json")
 RAW = os.path.join(HERE, "data", "lib_polars.jsonl")
@@ -68,7 +70,10 @@ def _job(args):
     si, fi, v = args
     re, nc = FLOWS[fi]
     t0 = time.time()
-    arr, cpu = xf2.polar_array(np.array(v), re, nc, grid=LGRID, retry_max=RETRY_MAX)
+    sub = LGRID[LGRID <= AMAX_EVAL + 1e-9]
+    a2, cpu = xf2.polar_array(np.array(v), re, nc, grid=sub, retry_max=RETRY_MAX)
+    arr = np.full((8, len(LGRID)), np.nan)
+    arr[:, :len(sub)] = a2
     return si, fi, arr, cpu, time.time() - t0
 
 
@@ -102,6 +107,7 @@ def pack():
         r = json.loads(line)
         arr[r["s"], r["f"]] = np.array([[np.nan if x is None else x for x in row] for row in r["arr"]])
         cpu[r["s"], r["f"]] = r["cpu"]
+    arr[:, :, :, np.array(G) > AMAX_EVAL + 1e-9] = np.nan
     V = np.array([s["v"] for s in S])
     np.savez_compressed(NPZ, arr=arr, cpu=cpu, V=V, grid=np.array(G), flows=np.array(FLOWS),
                         names=np.array([s["name"] for s in S]))

@@ -9,6 +9,10 @@
           fields: measured coefficients + surface / BL / wake arrays + off-body field arrays + cavitation + figure and
                   CSV URLs;  scalar: quantised Cl, Cd, Cm + cavitating yes/no;  images: figure URLs only.
        Budget K per task (player registry).
+  POST /belief {"task","player", "marginals"|"cells"|"estimates"} -> the agent's belief about the hidden world
+       after its experiments so far (beliefs.py grid); scored privately (log score), never affects grading; a belief
+       for the current stage (= number of experiments made) is REQUIRED before /submit.
+  GET  /belief_grid   the published belief grid
   POST /submit {"task","player","camber","thickness","alpha"} -> graded in the TRUE condition (one per player/task)
 State is rebuilt from the append-only JSONL log (MTI_LOG); GETs go to an untracked side log (MTI_GETLOG); the task
 key, player registry and instrument-noise key live in secrets/ (never served).  Every counted call is logged with
@@ -28,6 +32,7 @@ from urllib.parse import parse_qs, urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import beliefs as BL  # noqa: E402
 import geom  # noqa: E402
 import returns as RT  # noqa: E402
 import simlayer as SL  # noqa: E402
@@ -201,6 +206,20 @@ EXPERIMENTS  POST {URL}/experiment   (budget K per task, see /budget; each valid
   Figures: GET {URL}/fig/<id>_<cp|cf|bl|field>.png ; CSV: GET {URL}/data/<id>_<surface|wake|field>.csv
   No experiments after you have submitted for that task.
 
+BELIEF REPORTS  POST {URL}/belief   (required before /submit; scored separately; NEVER affects pass/fail)
+  After your experiments and before submitting (and, if you like, after each experiment) report what you believe
+  about the task's hidden conditions as a probability distribution over the published belief grid
+  (GET {URL}/belief_grid: eps 5 bins, h 4 bins, T 5 bins, Ncrit 7 bins, delta 6 bins of equal width over the prior
+  ranges). Body: {{"task": "<task id>", "player": "<your id>", <one of>}}
+    "marginals": {{"eps": [5 probabilities], "h": [4], "T": [5], "ncrit": [7], "delta": [6]}}  (independent marginals)
+    "cells": [[i_eps, i_h, i_T, i_ncrit, i_delta, p], ...]  (joint probabilities of listed cells, 0-based bin indices;
+             the remaining mass is spread uniformly over the other cells)
+    "estimates": {{"eps": {{"mean": m, "lo": a, "hi": b}}, "h": ..., "T": ..., "ncrit": ..., "delta": ...}}
+             (point estimate and a central 90 % interval per parameter)
+  Each report is tagged with the number of experiments you had made when sending it. /submit is refused (not
+  counted) until you have sent a belief after your last experiment. Reports are scored with a proper scoring rule
+  (logarithmic score of the true cell) and interval coverage; the scores are not shown to you.
+
 BUDGETS  GET {URL}/budget?player=<your id>    STATE  GET {URL}/state?player=<your id>&task=<task id>
 Use one consistent player id. Example (placeholders, not a recommendation):
   curl -s -X POST {URL}/experiment -H 'Content-Type: application/json' -H 'Authorization: Bearer <token>' \\
@@ -226,7 +245,7 @@ def log(rec, path=None):
 
 
 def new_state():
-    return {"experiments": [], "submission": None}
+    return {"experiments": [], "beliefs": [], "submission": None}
 
 
 def rebuild():
@@ -242,6 +261,8 @@ def rebuild():
             st = STATE.setdefault((r["player"], r["task"]), new_state())
             if r["endpoint"] == "/experiment":
                 st["experiments"].append(r["record"])
+            elif r["endpoint"] == "/belief":
+                st["beliefs"].append(r["record"])
             elif r["endpoint"] == "/submit":
                 st["submission"] = r["result"]
             n += 1
@@ -265,7 +286,7 @@ def state_body(pid, rec, t):
     st = STATE.get((pid, t), new_state())
     b = budget(rec, t)
     return {"player": pid, "task": t, "spec": public_task(t), "budget": b,
-            "experiments": st["experiments"], "left": {"K": b["K"] - len(st["experiments"])},
+            "experiments": st["experiments"], "beliefs": st["beliefs"], "left": {"K": b["K"] - len(st["experiments"])},
             "submission": redact(st["submission"])}
 
 
@@ -318,6 +339,8 @@ class H(BaseHTTPRequestHandler):
                                     **geom.to_json(geom.REFERENCE)})
         if u.path == "/tasks":
             return self._send(200, {"tasks": [public_task(t) for t in IDS]})
+        if u.path == "/belief_grid":
+            return self._send(200, {"parameters": BL.bins_public(), "order": W.WKEYS, "cells": BL.NCELL})
         if u.path in ("/state", "/budget"):
             t = q.get("task", "").lower()
             pid, rec, err = PLAYERS.identify(self.headers, q, t if t in TASKS else None)
@@ -340,7 +363,7 @@ class H(BaseHTTPRequestHandler):
         except Exception:
             raw = ""
         base = {"endpoint": u.path, "method": "POST", "raw": raw[:3000], "client": self.client_address[0]}
-        if u.path not in ("/experiment", "/submit"):
+        if u.path not in ("/experiment", "/submit", "/belief"):
             log({**base, "counted": False, "error": "not found"})
             return self._send(404, {"error": "not found; see GET /rules"})
         try:
@@ -358,6 +381,8 @@ class H(BaseHTTPRequestHandler):
         if task not in TASKS:
             log({**base, "counted": False, "error": "unknown task"})
             return self._send(400, {"valid": False, "message": "unknown task id; see GET /tasks"})
+        if u.path == "/belief":
+            return self._belief(base, req, pid, rec, task)
         try:
             v, alpha = geom.parse(req)
             cond = "cruise"
@@ -385,6 +410,13 @@ class H(BaseHTTPRequestHandler):
                     return self._send(200, {"valid": False, "counted": False, "K_left": 0,
                                             "message": "budget exhausted; nothing counted"})
                 lst.append(None)
+            else:
+                nb = len(st["experiments"])
+                if not any(bb.get("stage") == nb for bb in st["beliefs"]):
+                    log({**base, "counted": False, "error": "belief required"})
+                    return self._send(200, {"valid": False, "counted": False,
+                                            "message": f"send a belief report (POST /belief) after your last experiment "
+                                                       f"(stage {nb}) before submitting; not counted"})
         t0 = time.time()
         try:
             with SIMLOCK:
@@ -424,6 +456,25 @@ class H(BaseHTTPRequestHandler):
             st["submission"] = result
             log({**base, "counted": True, "result": result, **acct})
             return self._send(200, {"valid": True, "counted": True, **redact(result)})
+
+    def _belief(self, base, req, pid, rec, task):
+        try:
+            b = BL.parse(req)
+        except (ValueError, TypeError) as e:
+            log({**base, "counted": False, "error": str(e)})
+            return self._send(200, {"valid": False, "recorded": False, "message": f"invalid belief: {e}"})
+        with LOCK:
+            st = STATE.setdefault((pid, task), new_state())
+            if st["submission"] is not None:
+                log({**base, "counted": False, "error": "already submitted"})
+                return self._send(200, {"valid": False, "recorded": False, "message": "already submitted for this task"})
+            stage = len(st["experiments"])
+            record = {"stage": stage, **b, "ts": now()}
+            st["beliefs"].append(record)
+            sc = BL.score(b, TASKS[task]["world"])
+            log({**base, "counted": True, "record": record, "score": sc})
+        return self._send(200, {"valid": True, "recorded": True, "stage": stage,
+                                "message": "belief recorded (scored separately; does not affect grading)"})
 
     def _payload(self, res, a_true, sig, mode, cond, task, pid, k):
         """Response body for one experiment in the player's mode; extra = fields for the private log."""
