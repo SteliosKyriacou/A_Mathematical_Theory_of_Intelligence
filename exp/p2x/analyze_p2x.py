@@ -350,6 +350,16 @@ def pooled(cells, R, conds=("A", "B", "AB"), nboot=4000, seed=0):
         con = [dict(model_1=MODELS[x], model_2=MODELS[y], only_1=n10, only_2=n01, p=p, p_holm=q)
                for (x, y), (p, n10, n01), q in zip(pairs, pv, adj)]
         res[cond] = dict(models=sorted(rows, key=lambda r: -r["s"]), contrasts=con)
+    # pooled A vs B per model (paired by cell x task), Holm over the 5 models
+    avb = []
+    for cfg in "12345":
+        a = np.concatenate([V[(f, t, cfg, "A")] for f, t in keys])
+        b = np.concatenate([V[(f, t, cfg, "B")] for f, t in keys])
+        p, n10, n01 = mcnemar(a, b)
+        avb.append(dict(model=MODELS[cfg], s_A=float(a.mean()), s_B=float(b.mean()), only_A=n10, only_B=n01, p=p))
+    for x, q in zip(avb, holm([x["p"] for x in avb])):
+        x["p_holm"] = q
+    res["A_vs_B"] = avb
     return res
 
 

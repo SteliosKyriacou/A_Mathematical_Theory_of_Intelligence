@@ -3993,12 +3993,12 @@
     false,
     false
    ],
-   "acq_n": 19,
-   "mean_I_bits": 4.251971485822014,
-   "acq_conv_n": 1,
-   "acq_s_post_bayes": 0.20374707259953162,
-   "conv_s_post_design": 0.1358313817330211,
-   "conversion_ratio": 0.6666666666666667
+   "acq_n": 20,
+   "mean_I_bits": 4.428687934270659,
+   "acq_conv_n": 2,
+   "acq_s_post_bayes": 0.2569180466855225,
+   "conv_s_post_design": 0.06791569086651054,
+   "conversion_ratio": 0.2643476849629094
   },
   {
    "family": "hydraulics",
@@ -4300,12 +4300,12 @@
     false,
     false
    ],
-   "acq_n": 4,
-   "mean_I_bits": 11.693428326432235,
-   "acq_conv_n": 4,
-   "acq_s_post_bayes": 0.47386734553560445,
-   "conv_s_post_design": 0.45971640213937803,
-   "conversion_ratio": 0.9701373316191859
+   "acq_n": 17,
+   "mean_I_bits": 11.40132575340043,
+   "acq_conv_n": 16,
+   "acq_s_post_bayes": 0.4463675779203848,
+   "conv_s_post_design": 0.4336833535511661,
+   "conversion_ratio": 0.9715834549894637
   },
   {
    "family": "hydraulics",
@@ -4606,7 +4606,13 @@
     false,
     false,
     false
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 3.5540393950801046,
+   "acq_conv_n": 0,
+   "acq_s_post_bayes": null,
+   "conv_s_post_design": null,
+   "conversion_ratio": null
   },
   {
    "family": "hydraulics",
@@ -4843,10 +4849,10 @@
     false,
     false
    ],
-   "acq_n": 19,
-   "mean_I_bits": 5.401097310491165,
-   "acq_conv_n": 2,
-   "acq_s_post_bayes": 0.2306338028169014,
+   "acq_n": 20,
+   "mean_I_bits": 5.531932199128539,
+   "acq_conv_n": 3,
+   "acq_s_post_bayes": 0.22285481824056555,
    "conv_s_post_design": 0.0,
    "conversion_ratio": 0.0
   },
@@ -4907,7 +4913,13 @@
     true,
     false,
     false
-   ]
+   ],
+   "acq_n": 15,
+   "mean_I_bits": 10.250820738481302,
+   "acq_conv_n": 15,
+   "acq_s_post_bayes": 0.34049786816584526,
+   "conv_s_post_design": 0.34049786816584526,
+   "conversion_ratio": 1.0
   },
   {
    "family": "hydraulics",
@@ -10386,7 +10398,54 @@
      "p_holm": 0.05262508590360653
     }
    ]
-  }
+  },
+  "A_vs_B": [
+   {
+    "model": "claude-haiku-4-5",
+    "s_A": 0.02,
+    "s_B": 0.03,
+    "only_A": 3,
+    "only_B": 5,
+    "p": 0.7265625,
+    "p_holm": 0.7265625
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "s_A": 0.095,
+    "s_B": 0.375,
+    "only_A": 8,
+    "only_B": 64,
+    "p": 5.765519304519332e-12,
+    "p_holm": 2.882759652259666e-11
+   },
+   {
+    "model": "claude-sonnet-5-6",
+    "s_A": 0.315,
+    "s_B": 0.63,
+    "only_A": 14,
+    "only_B": 77,
+    "p": 1.0476614334104999e-11,
+    "p_holm": 4.1906457336419994e-11
+   },
+   {
+    "model": "claude-opus-5-6",
+    "s_A": 0.405,
+    "s_B": 0.66,
+    "only_A": 13,
+    "only_B": 64,
+    "p": 3.0236347515742237e-09,
+    "p_holm": 9.070904254722671e-09
+   },
+   {
+    "model": "claude-opus-5-5",
+    "s_A": 0.34,
+    "s_B": 0.585,
+    "only_A": 20,
+    "only_B": 69,
+    "p": 1.7769640600713887e-07,
+    "p_holm": 3.5539281201427774e-07
+   }
+  ]
  },
  "sensitivity": {
   "S1_excluded": [

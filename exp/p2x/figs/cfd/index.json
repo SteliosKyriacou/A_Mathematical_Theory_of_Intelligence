@@ -1,0 +1,24 @@
+{
+ "tasks": [
+  "bh10",
+  "bm01",
+  "bm02"
+ ],
+ "figures": [
+  "figs/cfd/fig_cfd_bh10_haiku-4-5.pdf",
+  "figs/cfd/fig_cfd_bh10_haiku-5-5.pdf",
+  "figs/cfd/fig_cfd_bh10_sonnet-5-6.pdf",
+  "figs/cfd/fig_cfd_bh10_opus-5-6.pdf",
+  "figs/cfd/fig_cfd_bh10_opus-5-5.pdf",
+  "figs/cfd/fig_cfd_bm01_haiku-4-5.pdf",
+  "figs/cfd/fig_cfd_bm01_haiku-5-5.pdf",
+  "figs/cfd/fig_cfd_bm01_sonnet-5-6.pdf",
+  "figs/cfd/fig_cfd_bm01_opus-5-6.pdf",
+  "figs/cfd/fig_cfd_bm01_opus-5-5.pdf",
+  "figs/cfd/fig_cfd_bm02_haiku-4-5.pdf",
+  "figs/cfd/fig_cfd_bm02_haiku-5-5.pdf",
+  "figs/cfd/fig_cfd_bm02_sonnet-5-6.pdf",
+  "figs/cfd/fig_cfd_bm02_opus-5-6.pdf",
+  "figs/cfd/fig_cfd_bm02_opus-5-5.pdf"
+ ]
+}

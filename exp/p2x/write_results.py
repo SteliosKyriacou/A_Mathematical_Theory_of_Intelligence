@@ -225,7 +225,75 @@ def figures():
     return out
 
 
+def notes():
+    P = R["pooled"]
+    ab = {x["model"]: x for x in P["A_vs_B"]}
+    pm = {c: {r["model"]: r for r in P[c]["models"]} for c in ("A", "B", "AB")}
+    top = [r["model"] for r in P["AB"]["models"]]
+    sig_top = [x for x in P["AB"]["contrasts"] if x["model_1"] in top[:3] and x["model_2"] in top[:3]]
+    bind = [x for x in R["ceiling_tests"] if x["binding"]]
+    best_l = max((x for x in bind if x["family"] == "logic"), key=lambda x: x["successes"])
+    best_a = max((x for x in bind if x["family"] == "airfoil"), key=lambda x: x["successes"])
+    cost = {m: sum(c["cost_usd"] for c in R["cells"] if c["model"] == m) for m in MODELS}
+    L = ["", "## 8. Key findings", ""]
+    L.append("1. **The code scratchpad (B) is the largest effect.**  Pooled over the 10 cells (paired by task), success "
+             "rises from A to B for " + "; ".join(
+                 f"{S[m]} {ab[m]['s_A']:.3f}→{ab[m]['s_B']:.3f} (p_holm {pv(ab[m]['p_holm'])})" for m in MODELS) +
+             ".  Per cell, B > A is significant after Holm in "
+             f"{sum(1 for x in R['a_vs_b'] if x['p_holm'] < 0.05 and x['s_B'] > x['s_A'])} of 50 model × cell "
+             f"comparisons (never A > B significantly); the gain is largest in hydraulics K = 4, noisy logic K = 24 and "
+             f"logic K = 10.")
+    L.append("2. **Model ranking (both conditions, 400 tasks each):** " + " > ".join(
+        f"{S[m]} {pm['AB'][m]['s']:.3f}" for m in top) + ".  The top three are not separated by the pooled exact "
+             "McNemar tests (" + "; ".join(f"{S[x['model_1']]}–{S[x['model_2']]} p_holm {pv(x['p_holm'])}" for x in sig_top) +
+             "); haiku-5-5 is below each of them and haiku-4-5 (no extended thinking) below all (p_holm < 1e-4). "
+             "opus-5-6 has the best mean rank over cells in both conditions; the newer opus-5-6 is at least as good "
+             "as opus-5-5 at about half its cost.")
+    L.append("3. **Against the reference agents** (info-greedy / Bayes-design heuristics; lower bounds on what is "
+             "attainable at K): with the scratchpad the top three models reach on average "
+             + ", ".join(f"{S[m]} {pm['B'][m]['rel_to_ref']:.2f}" for m in top[:3]) +
+             " × the set reference (bootstrap CIs above 1), i.e. they out-design the myopic references, most clearly "
+             "in control and hydraulics; reasoning-only (A) they stay below it (best: "
+             f"{S[P['A']['models'][0]['model']]} {P['A']['models'][0]['rel_to_ref']:.2f}).  The set references are "
+             "themselves 20-task realisations (and, for logic, posterior expectations), so per-cell ε are noisy; "
+             "ε against the prior reference is reported alongside.")
+    L.append(f"4. **No binding ceiling is exceeded.**  Logic K = 9 (bound 0.347): best {best_l['successes']}/20 "
+             f"({S[best_l['model']]} {best_l['cond']}; P(X ≥ k) = {pv(best_l['p_exceed'])}).  Airfoil hard (bound "
+             f"{best_a['ceiling']:.3f}): best {best_a['successes']}/20 ({S[best_a['model']]} {best_a['cond']}, "
+             f"s/ceiling {best_a['s_over_ceiling']:.2f}; P = {pv(best_a['p_exceed'])}).  The tests have little power "
+             "at n = 20 but are the audit's consistency check: a significant excess over an information ceiling would "
+             "indicate leakage.  The best cells reach the bounds within sampling error (logic K = 9 B: four models at "
+             "0.35-0.40 against 0.347), i.e. at these budgets the strongest agents are limited by the information the "
+             "budget can reveal, not by computation.")
+    L.append("5. **Cost.**  Total list price by model: " + ", ".join(f"{S[m]} ${cost[m]:.2f}" for m in MODELS) +
+             f".  sonnet-5-6 reaches {pm['AB']['claude-sonnet-5-6']['s']:.3f} pooled success at "
+             f"${cost['claude-sonnet-5-6']:.0f} vs opus-5-5 {pm['AB']['claude-opus-5-5']['s']:.3f} at "
+             f"${cost['claude-opus-5-5']:.0f} (fig_p2x_cost.pdf).")
+    L.append("6. **Robustness.**  The single incomplete player (h2aB2) and the audit's downloaded-package players do "
+             "not drive any conclusion: under S1/S2 (§6) the pooled B successes move by at most a few points and the "
+             "ordering of the models is unchanged.")
+    acq = []
+    for fam in ("logic", "noisy", "hydraulics", "airfoil"):
+        cs = [c for c in R["cells"] if c["family"] == fam and c.get("acq_s_post_bayes") is not None and c.get("acq_conv_n")]
+        if not cs:
+            continue
+        for cond in "AB":
+            cc = [c for c in cs if c["cond"] == cond]
+            if not cc:
+                continue
+            n = sum(c["acq_conv_n"] for c in cc)
+            a = sum(c["acq_s_post_bayes"] * c["acq_conv_n"] for c in cc) / n
+            v = sum(c["conv_s_post_design"] * c["acq_conv_n"] for c in cc) / n
+            acq.append(f"{fam} {cond}: Bayes-on-own-data {a:.2f} vs own design {v:.2f} (n = {n} games)")
+    if acq:
+        L.append("7. **Acquisition vs conversion** (posterior success of the Bayes decision on the player's own "
+                 "observations vs posterior success of the submitted design; games pooled over models and tiers): "
+                 + "; ".join(acq) + ".  Per cell values are in §3 and fig_p2x_acq_conv.pdf.")
+    return "\n".join(L) + "\n"
+
+
 NOTES = ""
 
 if __name__ == "__main__":
+    NOTES = notes()
     main()
