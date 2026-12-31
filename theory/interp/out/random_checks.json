@@ -1,0 +1,92 @@
+{
+ "identity_exact": {
+  "pass_": true,
+  "max_abs_err": 9.992007221626409e-16,
+  "n": 20000
+ },
+ "L_acq_nonneg": {
+  "pass_": true
+ },
+ "L_int_nonneg": {
+  "pass_": true
+ },
+ "L_int_plus_L_dec_nonneg": {
+  "pass_": true
+ },
+ "belief_consistent_agent_L_dec_zero": {
+  "pass_": true
+ },
+ "per_history_decision_gain_bounded_by_dH": {
+  "pass_": true
+ },
+ "L_dec_can_be_negative(existence)": {
+  "pass_": true,
+  "frac_negative": 0.10785
+ },
+ "negative_L_dec_example": {
+  "pass_": true,
+  "s_star": 0.6,
+  "s_q": 0.4,
+  "s_agent_a0": 0.6,
+  "L_int": 0.584962500721156,
+  "L_dec": -0.5849625007211561
+ },
+ "L_int_le_dH_every_goal": {
+  "pass_": true,
+  "n": 50000,
+  "max_ratio_L_over_dH": 0.999997647205075
+ },
+ "goal_dependent_bound_dS_le_dH": {
+  "pass_": true
+ },
+ "coarsened_goal_bound_pushforward": {
+  "pass_": true
+ },
+ "dH_tight_two_action_goal": {
+  "pass_": true,
+  "max_abs_gap": 1.4426966288283438e-09
+ },
+ "one_sided_Dinf_q_given_p_insufficient": {
+  "pass_": true,
+  "L_int": 9.965784284662087,
+  "Dinf_q_p": 0.9999985573042377
+ },
+ "one_sided_Dinf_p_given_q_insufficient": {
+  "pass_": true,
+  "L_int": 19.930123709758742,
+  "Dinf_p_q": 0.9999985573042377
+ },
+ "alpha_interpretation_bound": {
+  "pass_": true,
+  "n_checks": 300000
+ },
+ "additive_regret_is_Bregman_of_Bayes_value": {
+  "pass_": true
+ },
+ "additive_regret_le_2TV": {
+  "pass_": true
+ },
+ "sup_goal_additive_regret_in_[TV,2TV]": {
+  "pass_": true,
+  "min_ratio": 1.0003405993470817,
+  "max_ratio": 1.999869725859682
+ },
+ "log_score_decomposition_H_minus_I_plus_EKL": {
+  "pass_": true
+ },
+ "wrong_prior_dH_not_increased_by_updating": {
+  "pass_": true
+ },
+ "objective_vs_subjective_decision_loss_within_dH": {
+  "pass_": true
+ },
+ "L_int_le_minus_log(1-2E[TV]/s*)_le_KL_form": {
+  "pass_": true
+ },
+ "tempered_belief_dH_formula": {
+  "pass_": true
+ },
+ "dH_prior_plus_likelihood_triangle": {
+  "pass_": true
+ }
+}

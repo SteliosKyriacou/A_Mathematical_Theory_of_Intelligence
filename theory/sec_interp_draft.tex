@@ -1,0 +1,72 @@
+% ---------------------------------------------------------------------------
+% DRAFT section for P1: "Interpretation and decision"
+% Source of truth: theory/interpretation.md (full proofs, numerics, prior art).
+% Uses P1 macros (\E, \ind, \lean, \file, \supp, \citep/\citet). Keys already in refs.bib:
+% howard1966, sims2003rational, esposito2021generalization, blackwell1953.
+% New keys: theory/interp_refs.bib. Lean: lean/MTI/MTI/Interp.lean (namespace MTI.Interp).
+% Fits after Section "Attainable control, efficiency, acquisition and conversion" or as a
+% subsection of sec_value; full proofs belong in a supplement section.
+% ---------------------------------------------------------------------------
+\section{Interpretation and Decision}
+\label{sec:interp}
+
+The decomposition~\eqref{eq:decomp} charges an agent that collects the right transcript but acts badly on it with a single \emph{conversion} loss. Conversion has two stages: \emph{interpretation}, from the transcript to a belief about the world, and \emph{decision}, from the belief to an action. This section measures each in the bits of control.
+
+Let the agent's experiment strategy $\tau$ induce the channel $P_\tau(h\mid\theta)$ to histories $h$, with marginal $m(h)=\sum_\theta\pi(\theta)P_\tau(h\mid\theta)$ and Bayes posterior $p_h$. After $h$ the agent holds a belief $q_h\in\Delta(\Theta)$ and acts with $Q(\cdot\mid h)$. Write $v_h(a)=\E_{p_h}S(\cdot,a)$ and $u_h(a)=\E_{q_h}S(\cdot,a)$ for the posterior and belief values of an action, and let $a_q(h)\in\argmax_au_h(a)$ be the \emph{belief-optimal action} (if $Q(\cdot\mid h)$ is supported on $\argmax_au_h$, $a_q(h)$ is $Q(\cdot\mid h)$ itself, so that tie-breaking is not charged). With $s^*_\tau=s^*(S,P_\tau)=\sum_hm(h)\max_av_h(a)$, $s_q=\sum_hm(h)v_h(a_q(h))$ and the success $s$, define
+\begin{equation}\label{eq:interp-losses}
+L_{\mathrm{acq}}=\log\frac{s^*_K}{s^*_\tau},\qquad L_{\mathrm{int}}=\log\frac{s^*_\tau}{s_q},\qquad L_{\mathrm{dec}}=\log\frac{s_q}{s}.
+\end{equation}
+
+\begin{proposition}[Four-stage identity]\label{prop:interp-identity}
+If $s,s_q>0$, then $\Gamma=\Gamma^*_K-L_{\mathrm{acq}}-L_{\mathrm{int}}-L_{\mathrm{dec}}$, with $L_{\mathrm{acq}}\ge0$, $L_{\mathrm{int}}\ge0$, and $L_{\mathrm{int}}+L_{\mathrm{dec}}\ge0$ equal to the conversion loss of~\eqref{eq:decomp}. An agent that always plays a best response to its own belief has $L_{\mathrm{dec}}=0$. $L_{\mathrm{dec}}$ alone can be negative.
+\end{proposition}
+
+The identity is bookkeeping (Lean \lean{interp\_identity}, \lean{sqv\_le\_bv}, \lean{sav\_le\_bv}, \lean{sav\_consistent}). It is exact for ratios of expectations, the level at which $\Gamma=\log(s/s_0)$ is defined, and therefore also for the plug-in estimates on any finite set of tasks; per-history logarithms do not average to it ($2^{L_{\mathrm{int}}}$ is a weighted mean of the per-history factors). The decision loss is signed: with posterior $(0.6,0.4)$, belief $(0.4,0.6)$ and the goal of naming the world, the belief-optimal action has value $0.4$ and an agent that acts against its own belief gets $0.6$, so $L_{\mathrm{int}}=0.585=-L_{\mathrm{dec}}$. Interpretation and decision errors can cancel, which is why they must be measured separately.
+
+\subsection{Interpretation loss is bounded by an order-$\infty$ divergence in both directions}
+
+Let $d_H(p,q)=D_\infty(p\|q)+D_\infty(q\|p)=\log\max_\theta\frac{p(\theta)}{q(\theta)}+\log\max_\theta\frac{q(\theta)}{p(\theta)}$, Hilbert's projective metric on the simplex \citep{bushell1973hilbert} ($+\infty$ if the supports differ).
+
+\begin{theorem}[Goal-uniform interpretation loss]\label{thm:hilbert}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item For every goal $S\ge0$, history $h$ and action $a$, $v_h(a)\le2^{d_H(p_h,q_h)}v_h(a_q(h))$. Hence $\log\frac{\max_av_h(a)}{v_h(a_q(h))}\le d_H(p_h,q_h)$, the gain of any action over the belief-optimal one is bounded by the same quantity, and $L_{\mathrm{int}}\le\max_hd_H(p_h,q_h)$, $L_{\mathrm{dec}}\ge-\max_hd_H(p_h,q_h)$.
+\item For all $p,q$, the supremum of $\log\frac{\max_av_p(a)}{v_p(a_q)}$ over finite action sets and goals $S:\Theta\times A\to[0,1]$ equals $d_H(p,q)$; two actions suffice, and the supremum is attained when ties are broken against the agent.
+\item Neither $D_\infty(p\|q)$ nor $D_\infty(q\|p)$ alone bounds the loss: for each, some two-world system has that divergence equal to 1 bit and interpretation loss arbitrarily large.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}\emph{(Sketch.)} (i) With $c_1=2^{D_\infty(p\|q)}$ and $c_2=2^{D_\infty(q\|p)}$, $p\le c_1q$ and $q\le c_2p$ pointwise, so $v(a)\le c_1u(a)\le c_1u(a_q)\le c_1c_2v(a_q)$ (Lean \lean{hilbert\_bound}, \lean{interp\_bound\_avg}, \lean{agent\_gain\_avg}). (ii) Let $\theta_1,\theta_2$ maximize and minimize $p/q$; the goal $S(\cdot,a_1)\propto\ind{\cdot=\theta_1}q(\theta_2)$, $S(\cdot,a_2)\propto\ind{\cdot=\theta_2}q(\theta_1)$ makes the belief indifferent and has $v(a_1)/v(a_2)=2^{d_H(p,q)}$ (Lean \lean{hilbert\_tight}). (iii) $p=(\frac12,\frac12)$, $q=(1-\eta,\eta)$, gains $(\delta,0)$ and $(0,1)$; and the same with $p$ and $q$ exchanged and gains $(1-\delta,0)$, $(0,1)$; let $\eta,\delta\to0$.
+\end{proof}
+
+Theorem~\ref{thm:hilbert} is the interpretation counterpart of Theorem~\ref{thm:charR}(i): revealable information $R=C_\infty$ is the largest attainable control over all goals, and $d_H$ is the largest interpretation loss over all goals. Both are of order $\infty$, and here the order must be $\infty$ in both directions: overconfidence ($q$ too sharp) and dismissing a decisive world both cost without limit. Two consequences. An agent that updates a wrong prior $\pi'$ with the correct likelihood has $d_H(p_h,q_h)\le d_H(\pi,\pi')$ after \emph{every} history, so its interpretation loss is bounded by $d_H(\pi,\pi')$ for every goal; this is the invariance of density-ratio classes under Bayesian updating \citep{derobertis1981bayesian,wasserman1992invariance}. An agent that trusts noisy answers as noiseless excludes worlds the posterior keeps, so $d_H=\infty$ and some goal is ruined; whether a given goal suffers depends on the goal.
+
+\paragraph{Decision-relevant interpretation.} The bound has a goal-dependent form: with $v=S^{\mathsf T}p$ and $u=S^{\mathsf T}q$ the action-value vectors,
+\begin{equation}\label{eq:dS}
+\log\frac{\max_av_p(a)}{v_p(a_q)}\le d_H(S^{\mathsf T}p,S^{\mathsf T}q)\le d_H(p,q),
+\end{equation}
+where $d_H$ on $\R_+^A$ is the Hilbert metric over actions and the second inequality is Birkhoff's contraction (Lean \lean{goal\_bound}). If $S$ depends on $\theta$ only through a statistic $f$, the bound is $d_H(f_\#p,f_\#q)$. Belief errors that leave $S^{\mathsf T}q$ proportional to $S^{\mathsf T}p$ are free, and the loss is exactly zero whenever $q$ lies in the same decision cell as $p$.
+
+\paragraph{The $\alpha$-family.} By H\"older's inequality, for $\alpha,\beta\in(1,\infty]$, $a=1-1/\alpha$ and $b=1-1/\beta$,
+\[
+\log\frac{\max_av_p(a)}{v_p(a_q)}\le a\,D_\alpha(p\|q)+ab\,D_\beta(q\|p)+(1-ab)\log\frac1{v_p(a_q)},
+\]
+which is Theorem~\ref{thm:hilbert}(i) at $\alpha=\beta=\infty$; the last term plays the role of $\frac1{\alpha-1}\log\frac1s$ in Theorem~\ref{thm:alphacontrol}.
+
+\paragraph{Average case: scoring rules and Shannon bits.} Every goal induces a proper scoring rule $(q,\theta)\mapsto S(\theta,a_q)$, and the additive regret $\max_av_p(a)-v_p(a_q)$ is the Bregman divergence of the Bayes value $G(p)=\max_av_p(a)$ \citep{grunwald2004game,dawid2007geometry,gneiting2007strictly} (Lean \lean{regret\_bregman}). It is at most $2\,\mathrm{TV}(p,q)\le\sqrt{2\ln2\,D(p\|q)}$, so
+\[
+L_{\mathrm{int}}\le-\log\Big(1-\sqrt{2\ln2\,\E_hD(p_h\|q_h)}\big/s^*_\tau\Big).
+\]
+For the log score itself the accounting is exact in Shannon bits:
+\begin{equation}\label{eq:logscore}
+\E[-\log q_H(\theta)]=\underbrace{H(\pi)-I^*_K}_{\text{irreducible}}+\underbrace{I^*_K-I(\theta;H_\tau)}_{\text{acquisition}}+\underbrace{\E_HD(p_H\|q_H)}_{\text{interpretation}},
+\end{equation}
+with $I^*_K$ the largest mutual information of a budget-$K$ strategy. This refines the calibration--refinement decompositions of proper scores \citep{murphy1973vector,degroot1983comparison,brocker2009reliability}. KL controls interpretation on average and $d_H$ in the worst case.
+
+\subsection{Measurement}
+
+From histories, actions and outcomes alone only $L_{\mathrm{int}}+L_{\mathrm{dec}}$ is identified: after each history, the belief $q=p$ assigns the whole conversion loss to decision, and any belief to which the action is a best response (one exists unless the action is strictly dominated by a mixture, \citealp{pearce1984rationalizable}) assigns it to interpretation. The split needs elicited beliefs. After the agent commits to its action, it reports a belief (tile-occupancy probabilities in Battleship; quantiles and an ensemble of plausible worlds for parametric worlds), scored by a proper rule. Per task the analyst computes the Bayes action $a_p(h)$, the optimal action $a_q(h)$ under the report, and the true-world successes $A_i,B_i,C_i$ of $a_p$, $a_q$ and the agent's action. Then $\hat L_{\mathrm{int}}=\log(\sum A_i/\sum B_i)$ and $\hat L_{\mathrm{dec}}=\log(\sum B_i/\sum C_i)$ satisfy the identity exactly, each mean is unbiased when tasks are drawn from the prior (because $\theta\mid h\sim p_h$), and $\log p_{h}(\theta)-\log q_h(\theta)$ is an unbiased per-task estimate of the Shannon interpretation loss. Without an exact posterior, a reference policy in place of $a_p$ gives a lower bound on $L_{\mathrm{int}}$, while $L_{\mathrm{dec}}$ needs no posterior at all. In simulation (\file{theory/interp/battleship\_interp.py}) paired-bootstrap intervals for $L_{\mathrm{dec}}$ and for the log-score statistic have coverage 0.94--0.965 at $n=100$ and $400$; a near-zero $L_{\mathrm{int}}$ driven by rare histories is under-covered (0.76 at $n=100$, 0.89--0.92 at $n=400$), and should be reported as a one-sided bound.
+
+\paragraph{Battleship with noisy answers.} On a $5\times5$ board with ships of lengths 3 and 2 (956 boards), three yes/no questions about tiles answered wrongly with probability 0.2, and the goal ``the next shot hits'', exact enumeration gives $\Gamma^*_K=0.961$ and, for agents that ask random tiles, $L_{\mathrm{acq}}=0.241$ bits. An agent that trusts the answers and shoots optimally for its (wrong) belief has $L_{\mathrm{dec}}=0$ exactly and $L_{\mathrm{int}}=0.0013$ bits, although its belief is 15.2 bits from the posterior in KL: this goal reads the board only through tile marginals, as~\eqref{eq:dS} predicts. An agent that acts on a single posterior sample loses $L_{\mathrm{int}}=0.90$ bits, more than the acquisition loss; an agent with the exact posterior that shoots at random 30\% of the time loses $L_{\mathrm{dec}}=0.27$ bits and nothing to interpretation.
+
+Related work. The inference/choice distinction is central in cognitive science, where suboptimal inference rather than response noise is found to dominate human choice suboptimality \citep{beck2012not,drugowitsch2016computational}, and acting on few posterior samples is studied as a resource-rational strategy \citep{vul2014one}. Decision-aware evaluation of predictions \citep{zhao2021calibrating,elmachtoub2022smart} and value equivalence in model-based reinforcement learning \citep{grimm2020value,kearns2002near} are additive, average-case counterparts of~\eqref{eq:dS}. Ratio bounds $\E_pu\le e^\varepsilon\E_qu$ for nonnegative $u$ are standard for max-divergence in differential privacy \citep{mcsherry2007mechanism}. What we add is the split in the multiplicative bits of control with an exact identity, the characterization of the goal-uniform interpretation loss as $d_H$ with two-action tightness and the failure of each one-sided order, its $\alpha$-interpolation, and a measurement design.

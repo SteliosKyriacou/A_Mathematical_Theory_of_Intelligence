@@ -1,0 +1,91 @@
+{
+ "nBoards": 956,
+ "s0": 0.280334728033473,
+ "K": 3,
+ "eps": 0.2,
+ "dec_noise": 0.3,
+ "sK": 0.5456066945606702,
+ "s_star_tau": 0.4617018955794,
+ "s_star_tau_identify": 0.004109878115335071,
+ "Gamma_star_K": 0.960710868885944,
+ "L_acq": 0.24089969067183212,
+ "agents": {
+  "bayes": {
+   "Gamma": 0.7198111782141118,
+   "L_int": 0.0,
+   "L_dec": 0.0,
+   "L_int_identify": 0.0,
+   "EKL_boards": 0.0,
+   "EKL_tile_marginals": 0.0,
+   "dH_max": 0.0,
+   "dH_avg": 0.0,
+   "identity_err": 1.1102230246251565e-16
+  },
+  "trusting": {
+   "Gamma": 0.7185548833117786,
+   "L_int": 0.0012562949023330718,
+   "L_dec": 0.0,
+   "L_int_identify": 0.0,
+   "EKL_boards": 15.222412630625916,
+   "EKL_tile_marginals": 23.635163900104356,
+   "dH_max": 83.6920585576307,
+   "dH_avg": 79.67717425337875,
+   "identity_err": 2.220446049250313e-16
+  },
+  "conservative": {
+   "Gamma": 0.692180588422985,
+   "L_int": 0.02763058979112666,
+   "L_dec": 0.0,
+   "L_int_identify": 0.0,
+   "EKL_boards": 0.1260484023106771,
+   "EKL_tile_marginals": 0.1948236564176789,
+   "dH_max": 3.0,
+   "dH_avg": 2.856083682008355,
+   "identity_err": 2.220446049250313e-16
+  },
+  "overconf": {
+   "Gamma": 0.71857348748092,
+   "L_int": 0.001237690733191697,
+   "L_dec": 0.0,
+   "L_int_identify": 0.0,
+   "EKL_boards": 1.280158364773201,
+   "EKL_tile_marginals": 1.9864398726523897,
+   "dH_max": 12.0,
+   "dH_avg": 11.42433472803342,
+   "identity_err": 2.220446049250313e-16
+  },
+  "sampler": {
+   "Gamma": -0.18304369212451502,
+   "L_int": 0.9028548703386269,
+   "L_dec": 0.0,
+   "L_int_identify": 1.0031916209214637,
+   "EKL_boards": Infinity,
+   "EKL_tile_marginals": NaN,
+   "dH_max": Infinity,
+   "dH_avg": Infinity,
+   "identity_err": 2.7755575615628914e-17
+  },
+  "noisychoice": {
+   "Gamma": 0.4509144303383344,
+   "L_int": 0.0,
+   "L_dec": 0.2688967478757774,
+   "L_int_identify": 0.0,
+   "EKL_boards": 0.0,
+   "EKL_tile_marginals": 0.0,
+   "dH_max": 0.0,
+   "dH_avg": 0.0,
+   "identity_err": 1.1102230246251565e-16
+  },
+  "trust+noisy": {
+   "Gamma": 0.4498549180217939,
+   "L_int": 0.0012562949023330718,
+   "L_dec": 0.2686999652899847,
+   "L_int_identify": 0.0,
+   "EKL_boards": 15.222412630625916,
+   "EKL_tile_marginals": 23.635163900104356,
+   "dH_max": 83.6920585576307,
+   "dH_avg": 79.67717425337875,
+   "identity_err": 2.7755575615628914e-16
+  }
+ }
+}
