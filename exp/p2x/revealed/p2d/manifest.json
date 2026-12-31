@@ -1,0 +1,13 @@
+{
+ "family": "airfoil_bez",
+ "tag": "p2d",
+ "git_commit": "b449d271163eb9f37539bb94e6388d5a820d6feb",
+ "commitment": "013ad417122bf763a691e53ebd436cdb782534b8f5286d932c0346a305c3214f",
+ "beacon": "drand quicknet round 35287126",
+ "beacon_value": "09ddd6439a33dc88a3bf61797a563c86a400b607904513fd4fac779d366fbf09",
+ "tasks_sha256": "d4328b8387c2bc954c05ae1e0f55fa219eb7b8e6f037c5fdc9555b67d919b894",
+ "generator": [
+  "make_tasks.py"
+ ],
+ "generated_utc": "2026-12-30T21:06:02.809471+00:00"
+}

@@ -1,0 +1,9 @@
+{
+ "family": "logic",
+ "tag": "p2a",
+ "git_commit": "8be46663b6cad8071c14c46c6cf096b9d4e45469",
+ "beacon": "drand quicknet round 35282704",
+ "seed": "870c126adfcb703194e86ee0b70f3ae81d042d5aedd50a95968b213e2c21ab4b",
+ "committed_utc": "2026-12-30T17:19:37.366172+00:00",
+ "commitment": "b51b6231bcb7fca25de85154e96324f969e3df3b1c639b2d9e0baebaefddb5cd"
+}

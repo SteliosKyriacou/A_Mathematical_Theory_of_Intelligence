@@ -1,0 +1,13 @@
+{
+ "family": "logic",
+ "tag": "p2an",
+ "git_commit": "8be46663b6cad8071c14c46c6cf096b9d4e45469",
+ "commitment": "2b52abef1eba31e63f7e639fbb2a89607207a26972029336354ed31733ef9c8a",
+ "beacon": "drand quicknet round 35282704",
+ "beacon_value": "f4293e62239f1f01af2324dd22f14330bf5b872615fba1c30f0b4de9840aa64a",
+ "tasks_sha256": "44326aae1959f1e67e0f1775531e195ce235964c9c1cfba1ce4a008648b0b37e",
+ "generator": [
+  "make_tasks.py"
+ ],
+ "generated_utc": "2026-12-30T17:25:25.998723+00:00"
+}

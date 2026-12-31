@@ -1,0 +1,4913 @@
+{
+ "tasks_file": "secrets/private/p2d/tasks.json",
+ "per_task": [
+  {
+   "tier": "hard",
+   "i": "bh01",
+   "world": 29,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.8,
+    "cl_tol": 0.03,
+    "rho": 0.94,
+    "cm_max": 0.06,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.10185185185185185,
+   "blind_ok": false,
+   "blind_design": [
+    288,
+    17
+   ],
+   "n_success_designs_true_world": 2,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.10185185185185185,
+    0.2,
+    0.2222222222222222,
+    0.28571428571428575,
+    0.28571428571428575,
+    0.6666666666666667,
+    0.6666666666666667
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.10185185185185185,
+    0.18518518518518517,
+    0.16666666666666666,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.10185185185185185,
+    0.3055555555555555,
+    0.5714285714285714,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.0,
+    0.1,
+    0.1,
+    0.2,
+    0.2,
+    0.4
+   ],
+   "task": "bh01"
+  },
+  {
+   "tier": "hard",
+   "i": "bh02",
+   "world": 0,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.85,
+    "cl_tol": 0.03,
+    "rho": 0.92,
+    "cm_max": 0.085,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.14814814814814814,
+   "blind_ok": false,
+   "blind_design": [
+    278,
+    17
+   ],
+   "n_success_designs_true_world": 55,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_post": [
+    0.14814814814814814,
+    0.15476190476190474,
+    0.15476190476190477,
+    0.15662650602409642,
+    0.19999999999999998,
+    0.2162162162162162,
+    0.21621621621621623
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.14814814814814814,
+    0.25925925925925924,
+    0.3333333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.14814814814814814,
+    0.9166666666666666,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.0,
+    0.1,
+    0.3,
+    0.4,
+    0.4,
+    0.4
+   ],
+   "task": "bh02"
+  },
+  {
+   "tier": "hard",
+   "i": "bh03",
+   "world": 42,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.78,
+    "cl_tol": 0.03,
+    "rho": 0.93,
+    "cm_max": 0.095,
+    "t_min": 0.11,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.1111111111111111,
+   "blind_ok": false,
+   "blind_design": [
+    278,
+    14
+   ],
+   "n_success_designs_true_world": 73,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "bayes_random_post": [
+    0.1111111111111111,
+    0.29268292682926833,
+    0.30303030303030304,
+    0.30303030303030304,
+    0.29166666666666663,
+    0.4166666666666667,
+    0.4166666666666667
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.1111111111111111,
+    0.2222222222222222,
+    0.4,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.1111111111111111,
+    0.30000000000000004,
+    0.8,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.6,
+    0.6,
+    0.5
+   ],
+   "task": "bh03"
+  },
+  {
+   "tier": "hard",
+   "i": "bh04",
+   "world": 44,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.82,
+    "cl_tol": 0.03,
+    "rho": 0.93,
+    "cm_max": 0.085,
+    "t_min": 0.11,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.1388888888888889,
+   "blind_ok": true,
+   "blind_design": [
+    278,
+    15
+   ],
+   "n_success_designs_true_world": 88,
+   "n_designs": 14625,
+   "bayes_random": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.1388888888888889,
+    0.6521739130434784,
+    0.7058823529411765,
+    0.8333333333333334,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_info": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.1388888888888889,
+    0.2222222222222222,
+    0.4,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.1388888888888889,
+    0.7222222222222223,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "bayes_random_reps": [
+    1.0,
+    0.7,
+    0.8,
+    0.8,
+    0.8,
+    0.9,
+    0.9
+   ],
+   "task": "bh04"
+  },
+  {
+   "tier": "hard",
+   "i": "bh05",
+   "world": 17,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.73,
+    "cl_tol": 0.03,
+    "rho": 0.94,
+    "cm_max": 0.07,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.10185185185185185,
+   "blind_ok": false,
+   "blind_design": [
+    309,
+    14
+   ],
+   "n_success_designs_true_world": 15,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_post": [
+    0.10185185185185185,
+    0.17741935483870963,
+    0.1774193548387097,
+    0.1964285714285714,
+    0.27027027027027023,
+    0.2702702702702703,
+    0.2702702702702703
+   ],
+   "bayes_info": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.10185185185185185,
+    0.23076923076923078,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.10185185185185185,
+    0.5555555555555557,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.3,
+    0.4,
+    0.4,
+    0.3,
+    0.6,
+    0.6
+   ],
+   "task": "bh05"
+  },
+  {
+   "tier": "hard",
+   "i": "bh06",
+   "world": 105,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.78,
+    "cl_tol": 0.03,
+    "rho": 0.93,
+    "cm_max": 0.08,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.1111111111111111,
+   "blind_ok": false,
+   "blind_design": [
+    320,
+    18
+   ],
+   "n_success_designs_true_world": 80,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.1111111111111111,
+    0.44444444444444453,
+    0.4444444444444444,
+    0.5,
+    0.8333333333333333,
+    0.8333333333333334,
+    0.7999999999999999
+   ],
+   "bayes_info": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.1111111111111111,
+    0.26086956521739135,
+    0.42857142857142855,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.1111111111111111,
+    0.33333333333333337,
+    0.625,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.1,
+    0.1,
+    0.1,
+    0.2,
+    0.3,
+    0.3
+   ],
+   "task": "bh06"
+  },
+  {
+   "tier": "hard",
+   "i": "bh07",
+   "world": 32,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.85,
+    "cl_tol": 0.03,
+    "rho": 0.93,
+    "cm_max": 0.075,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.1111111111111111,
+   "blind_ok": false,
+   "blind_design": [
+    312,
+    16
+   ],
+   "n_success_designs_true_world": 4,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true
+   ],
+   "bayes_random_post": [
+    0.1111111111111111,
+    0.125,
+    0.125,
+    0.2857142857142857,
+    0.28571428571428575,
+    0.3076923076923077,
+    0.2857142857142857
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.1111111111111111,
+    0.23076923076923078,
+    0.6666666666666666,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.1111111111111111,
+    0.2972972972972973,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.0,
+    0.1,
+    0.3,
+    0.3,
+    0.6,
+    0.5
+   ],
+   "task": "bh07"
+  },
+  {
+   "tier": "hard",
+   "i": "bh08",
+   "world": 59,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.84,
+    "cl_tol": 0.03,
+    "rho": 0.9,
+    "cm_max": 0.095,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.10185185185185185,
+   "blind_ok": false,
+   "blind_design": [
+    53,
+    19
+   ],
+   "n_success_designs_true_world": 44,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.10185185185185185,
+    0.14666666666666664,
+    0.23913043478260873,
+    0.3157894736842105,
+    0.375,
+    1.0,
+    1.0
+   ],
+   "bayes_info": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.10185185185185185,
+    0.23076923076923078,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.10185185185185185,
+    0.275,
+    0.5,
+    0.8181818181818181,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.4,
+    0.6
+   ],
+   "task": "bh08"
+  },
+  {
+   "tier": "hard",
+   "i": "bh09",
+   "world": 14,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.81,
+    "cl_tol": 0.03,
+    "rho": 0.9,
+    "cm_max": 0.095,
+    "t_min": 0.11,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.1111111111111111,
+   "blind_ok": false,
+   "blind_design": [
+    53,
+    18
+   ],
+   "n_success_designs_true_world": 26,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_post": [
+    0.1111111111111111,
+    0.11764705882352938,
+    0.16666666666666674,
+    0.27272727272727265,
+    0.27272727272727276,
+    0.2727272727272727,
+    0.3333333333333333
+   ],
+   "bayes_info": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.1111111111111111,
+    0.18518518518518517,
+    0.2857142857142857,
+    0.5,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.1111111111111111,
+    0.275,
+    0.6666666666666666,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.0,
+    0.3,
+    0.2,
+    0.4,
+    0.3,
+    0.5
+   ],
+   "task": "bh09"
+  },
+  {
+   "tier": "hard",
+   "i": "bh10",
+   "world": 81,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.75,
+    "cl_tol": 0.03,
+    "rho": 0.93,
+    "cm_max": 0.085,
+    "t_min": 0.11,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.10185185185185185,
+   "blind_ok": false,
+   "blind_design": [
+    53,
+    16
+   ],
+   "n_success_designs_true_world": 58,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.10185185185185185,
+    0.6428571428571428,
+    0.888888888888889,
+    0.8571428571428572,
+    0.8333333333333335,
+    0.8333333333333335,
+    1.0
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.10185185185185185,
+    0.23076923076923078,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.10185185185185185,
+    0.5263157894736842,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+   ],
+   "gpbo_tat": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.0,
+    0.3,
+    0.3,
+    0.3,
+    0.5,
+    0.8
+   ],
+   "task": "bh10"
+  },
+  {
+   "tier": "hard",
+   "i": "bh11",
+   "world": 34,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.84,
+    "cl_tol": 0.03,
+    "rho": 0.94,
+    "cm_max": 0.08,
+    "t_min": 0.12,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.10185185185185185,
+   "blind_ok": false,
+   "blind_design": [
+    324,
+    16
+   ],
+   "n_success_designs_true_world": 5,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_post": [
+    0.10185185185185185,
+    0.16666666666666669,
+    0.5714285714285714,
+    0.5714285714285715,
+    0.6666666666666667,
+    0.6666666666666667,
+    0.6666666666666667
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.10185185185185185,
+    0.2173913043478261,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.10185185185185185,
+    0.6111111111111113,
+    1.0000000000000002,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.1,
+    0.3,
+    0.3,
+    0.2,
+    0.2,
+    0.3
+   ],
+   "task": "bh11"
+  },
+  {
+   "tier": "hard",
+   "i": "bh12",
+   "world": 41,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.81,
+    "cl_tol": 0.03,
+    "rho": 0.92,
+    "cm_max": 0.085,
+    "t_min": 0.11,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.1111111111111111,
+   "blind_ok": false,
+   "blind_design": [
+    53,
+    18
+   ],
+   "n_success_designs_true_world": 74,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.1111111111111111,
+    0.1212121212121212,
+    0.3181818181818182,
+    0.3125000000000001,
+    0.23076923076923073,
+    0.23076923076923078,
+    0.23076923076923078
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.1111111111111111,
+    0.2222222222222222,
+    0.4,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.1111111111111111,
+    0.275,
+    0.8333333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.2,
+    0.1,
+    0.1,
+    0.4,
+    0.3,
+    0.5
+   ],
+   "task": "bh12"
+  },
+  {
+   "tier": "hard",
+   "i": "bh13",
+   "world": 4,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.51,
+    "cl_tol": 0.03,
+    "rho": 0.93,
+    "cm_max": 0.085,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.10185185185185185,
+   "blind_ok": false,
+   "blind_design": [
+    87,
+    6
+   ],
+   "n_success_designs_true_world": 9,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_post": [
+    0.10185185185185185,
+    0.17647058823529413,
+    0.17647058823529413,
+    0.18000000000000002,
+    0.14893617021276595,
+    0.15217391304347827,
+    0.15217391304347827
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.10185185185185185,
+    0.18518518518518517,
+    0.16666666666666666,
+    0.5,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.10185185185185185,
+    0.275,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.1,
+    0.2,
+    0.4,
+    0.5,
+    0.5,
+    0.6
+   ],
+   "task": "bh13"
+  },
+  {
+   "tier": "hard",
+   "i": "bh14",
+   "world": 75,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.75,
+    "cl_tol": 0.03,
+    "rho": 0.93,
+    "cm_max": 0.1,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.10185185185185185,
+   "blind_ok": false,
+   "blind_design": [
+    53,
+    16
+   ],
+   "n_success_designs_true_world": 79,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.10185185185185185,
+    0.10185185185185185,
+    0.3214285714285714,
+    0.5714285714285715,
+    0.5714285714285714,
+    0.5714285714285715,
+    0.5714285714285714
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.10185185185185185,
+    0.26086956521739135,
+    0.5714285714285714,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.10185185185185185,
+    0.3055555555555556,
+    0.625,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true
+   ],
+   "gpbo_tat": [
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.0,
+    0.3,
+    0.2,
+    0.3,
+    0.7,
+    0.7
+   ],
+   "task": "bh14"
+  },
+  {
+   "tier": "hard",
+   "i": "bh15",
+   "world": 41,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.79,
+    "cl_tol": 0.03,
+    "rho": 0.92,
+    "cm_max": 0.06,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.1111111111111111,
+   "blind_ok": false,
+   "blind_design": [
+    320,
+    18
+   ],
+   "n_success_designs_true_world": 58,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.1111111111111111,
+    0.1111111111111111,
+    0.1111111111111111,
+    0.13953488372093023,
+    0.17142857142857143,
+    0.17142857142857143,
+    0.163265306122449
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.1111111111111111,
+    0.2222222222222222,
+    0.4,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.1111111111111111,
+    0.32432432432432434,
+    0.6923076923076923,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+   ],
+   "gpbo_tat": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.0,
+    0.1,
+    0.1,
+    0.2,
+    0.4,
+    0.5
+   ],
+   "task": "bh15"
+  },
+  {
+   "tier": "hard",
+   "i": "bh16",
+   "world": 62,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.75,
+    "cl_tol": 0.03,
+    "rho": 0.93,
+    "cm_max": 0.08,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.10185185185185185,
+   "blind_ok": false,
+   "blind_design": [
+    53,
+    16
+   ],
+   "n_success_designs_true_world": 31,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_post": [
+    0.10185185185185185,
+    0.10185185185185185,
+    0.30303030303030304,
+    0.34615384615384615,
+    0.375,
+    0.380952380952381,
+    0.7142857142857142
+   ],
+   "bayes_info": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.10185185185185185,
+    0.18518518518518517,
+    0.42857142857142855,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.10185185185185185,
+    0.6153846153846154,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.2,
+    0.1,
+    0.2,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "task": "bh16"
+  },
+  {
+   "tier": "hard",
+   "i": "bh17",
+   "world": 63,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.79,
+    "cl_tol": 0.03,
+    "rho": 0.92,
+    "cm_max": 0.075,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.1111111111111111,
+   "blind_ok": false,
+   "blind_design": [
+    320,
+    18
+   ],
+   "n_success_designs_true_world": 23,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.1111111111111111,
+    0.1111111111111111,
+    0.11214953271028034,
+    0.1714285714285714,
+    0.5000000000000001,
+    0.5000000000000001,
+    0.5000000000000001
+   ],
+   "bayes_info": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.1111111111111111,
+    0.2222222222222222,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.1111111111111111,
+    0.631578947368421,
+    0.9000000000000001,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.3,
+    0.5,
+    0.6,
+    0.6,
+    0.5,
+    0.5
+   ],
+   "task": "bh17"
+  },
+  {
+   "tier": "hard",
+   "i": "bh18",
+   "world": 25,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.79,
+    "cl_tol": 0.03,
+    "rho": 0.93,
+    "cm_max": 0.075,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.1111111111111111,
+   "blind_ok": false,
+   "blind_design": [
+    320,
+    18
+   ],
+   "n_success_designs_true_world": 2,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_post": [
+    0.1111111111111111,
+    0.1111111111111111,
+    0.13043478260869565,
+    0.13043478260869565,
+    0.13043478260869565,
+    0.13043478260869565,
+    0.13043478260869565
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.1111111111111111,
+    0.2222222222222222,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.1111111111111111,
+    0.32432432432432434,
+    0.25,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.1,
+    0.2
+   ],
+   "task": "bh18"
+  },
+  {
+   "tier": "hard",
+   "i": "bh19",
+   "world": 1,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.82,
+    "cl_tol": 0.03,
+    "rho": 0.9,
+    "cm_max": 0.085,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.10185185185185185,
+   "blind_ok": false,
+   "blind_design": [
+    278,
+    15
+   ],
+   "n_success_designs_true_world": 35,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.10185185185185185,
+    0.6666666666666666,
+    0.6666666666666666,
+    0.6666666666666666,
+    0.6666666666666666,
+    0.6666666666666666,
+    0.6666666666666666
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.10185185185185185,
+    0.2222222222222222,
+    0.3333333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.10185185185185185,
+    0.3055555555555555,
+    0.5454545454545454,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true
+   ],
+   "gpbo_tat": [
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.0,
+    0.4,
+    0.4,
+    0.6,
+    0.6,
+    0.6
+   ],
+   "task": "bh19"
+  },
+  {
+   "tier": "hard",
+   "i": "bh20",
+   "world": 80,
+   "spec": {
+    "tier": "hard",
+    "cl_target": 0.82,
+    "cl_tol": 0.03,
+    "rho": 0.93,
+    "cm_max": 0.075,
+    "t_min": 0.11,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.09259259259259259,
+   "blind_ok": true,
+   "blind_design": [
+    53,
+    18
+   ],
+   "n_success_designs_true_world": 57,
+   "n_designs": 14625,
+   "bayes_random": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.09259259259259259,
+    0.15000000000000002,
+    0.42857142857142855,
+    0.42857142857142866,
+    0.42857142857142866,
+    0.42857142857142866,
+    0.6666666666666667
+   ],
+   "bayes_info": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.09259259259259259,
+    0.26086956521739135,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.09259259259259259,
+    0.5294117647058824,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true
+   ],
+   "bayes_random_reps": [
+    1.0,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "task": "bh20"
+  },
+  {
+   "tier": "medium",
+   "i": "bm01",
+   "world": 11,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.67,
+    "cl_tol": 0.05,
+    "rho": 1.01,
+    "cm_max": 0.09,
+    "t_min": 0.11,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.2037037037037037,
+   "blind_ok": false,
+   "blind_design": [
+    278,
+    10
+   ],
+   "n_success_designs_true_world": 64,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_post": [
+    0.2037037037037037,
+    0.2037037037037037,
+    0.2037037037037037,
+    0.2037037037037037,
+    0.27586206896551724,
+    0.27586206896551724,
+    0.27586206896551724
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.2037037037037037,
+    0.3333333333333333,
+    0.2857142857142857,
+    0.5,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.2037037037037037,
+    0.5675675675675675,
+    0.9473684210526315,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "gpbo_tat": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.3,
+    0.5,
+    0.5,
+    0.4,
+    0.4,
+    0.6
+   ],
+   "task": "bm01"
+  },
+  {
+   "tier": "medium",
+   "i": "bm02",
+   "world": 93,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.84,
+    "cl_tol": 0.05,
+    "rho": 0.95,
+    "cm_max": 0.095,
+    "t_min": 0.11,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.2222222222222222,
+   "blind_ok": false,
+   "blind_design": [
+    278,
+    16
+   ],
+   "n_success_designs_true_world": 179,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.2222222222222222,
+    0.40540540540540543,
+    0.40540540540540543,
+    0.625,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.2222222222222222,
+    0.3333333333333333,
+    0.6666666666666666,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.2222222222222222,
+    0.6666666666666667,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "gpbo_tat": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.1,
+    0.5,
+    0.7,
+    0.8,
+    0.7,
+    0.7
+   ],
+   "task": "bm02"
+  },
+  {
+   "tier": "medium",
+   "i": "bm03",
+   "world": 42,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.66,
+    "cl_tol": 0.05,
+    "rho": 0.99,
+    "cm_max": 0.08,
+    "t_min": 0.12,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.17592592592592593,
+   "blind_ok": false,
+   "blind_design": [
+    294,
+    14
+   ],
+   "n_success_designs_true_world": 67,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.17592592592592593,
+    0.25,
+    0.5555555555555556,
+    0.8,
+    0.8,
+    1.0,
+    1.0
+   ],
+   "bayes_info": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.17592592592592593,
+    0.2962962962962963,
+    0.6000000000000001,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.17592592592592593,
+    0.5,
+    0.8666666666666667,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.1,
+    0.3,
+    0.5,
+    0.6,
+    0.7,
+    0.7
+   ],
+   "task": "bm03"
+  },
+  {
+   "tier": "medium",
+   "i": "bm04",
+   "world": 59,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.47,
+    "cl_tol": 0.05,
+    "rho": 0.94,
+    "cm_max": 0.07,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.18518518518518517,
+   "blind_ok": false,
+   "blind_design": [
+    87,
+    5
+   ],
+   "n_success_designs_true_world": 13,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.18518518518518517,
+    0.380952380952381,
+    0.3571428571428571,
+    0.3571428571428571,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_info": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.18518518518518517,
+    0.3076923076923077,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.18518518518518517,
+    0.5277777777777778,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.1,
+    0.7,
+    0.8,
+    0.9,
+    0.9,
+    0.9
+   ],
+   "task": "bm04"
+  },
+  {
+   "tier": "medium",
+   "i": "bm05",
+   "world": 8,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.55,
+    "cl_tol": 0.05,
+    "rho": 0.99,
+    "cm_max": 0.09,
+    "t_min": 0.12,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.14814814814814814,
+   "blind_ok": true,
+   "blind_design": [
+    294,
+    9
+   ],
+   "n_success_designs_true_world": 4,
+   "n_designs": 14625,
+   "bayes_random": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.14814814814814814,
+    0.1538461538461538,
+    0.15533980582524276,
+    0.2285714285714286,
+    0.5263157894736843,
+    0.6666666666666666,
+    0.6666666666666666
+   ],
+   "bayes_info": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.14814814814814814,
+    0.23076923076923078,
+    0.6666666666666666,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.14814814814814814,
+    0.9090909090909091,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true
+   ],
+   "gpbo_tat": [
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_reps": [
+    1.0,
+    0.7,
+    0.4,
+    0.5,
+    0.6,
+    0.6,
+    0.7
+   ],
+   "task": "bm05"
+  },
+  {
+   "tier": "medium",
+   "i": "bm06",
+   "world": 46,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.78,
+    "cl_tol": 0.05,
+    "rho": 0.97,
+    "cm_max": 0.08,
+    "t_min": 0.12,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.17592592592592593,
+   "blind_ok": false,
+   "blind_design": [
+    56,
+    13
+   ],
+   "n_success_designs_true_world": 85,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.17592592592592593,
+    0.5757575757575757,
+    0.576923076923077,
+    0.576923076923077,
+    0.576923076923077,
+    0.576923076923077,
+    0.875
+   ],
+   "bayes_info": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.17592592592592593,
+    0.2962962962962963,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.17592592592592593,
+    0.5277777777777778,
+    0.8125,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "gpbo_tat": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.1,
+    0.2,
+    0.4,
+    0.5,
+    0.6,
+    0.6
+   ],
+   "task": "bm06"
+  },
+  {
+   "tier": "medium",
+   "i": "bm07",
+   "world": 86,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.74,
+    "cl_tol": 0.05,
+    "rho": 0.96,
+    "cm_max": 0.07,
+    "t_min": 0.12,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.12962962962962962,
+   "blind_ok": true,
+   "blind_design": [
+    260,
+    15
+   ],
+   "n_success_designs_true_world": 63,
+   "n_designs": 14625,
+   "bayes_random": [
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.12962962962962962,
+    0.24561403508771928,
+    0.24561403508771923,
+    0.29411764705882365,
+    0.3448275862068966,
+    0.4,
+    0.3999999999999999
+   ],
+   "bayes_info": [
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.12962962962962962,
+    0.4347826086956522,
+    0.7499999999999999,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.12962962962962962,
+    0.35897435897435903,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_reps": [
+    1.0,
+    0.8,
+    0.9,
+    0.6,
+    0.7,
+    0.8,
+    0.8
+   ],
+   "task": "bm07"
+  },
+  {
+   "tier": "medium",
+   "i": "bm08",
+   "world": 21,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.63,
+    "cl_tol": 0.05,
+    "rho": 0.99,
+    "cm_max": 0.08,
+    "t_min": 0.12,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.17592592592592593,
+   "blind_ok": false,
+   "blind_design": [
+    294,
+    13
+   ],
+   "n_success_designs_true_world": 1,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "bayes_random_post": [
+    0.17592592592592593,
+    0.11428571428571428,
+    0.25,
+    0.3076923076923077,
+    0.3333333333333333,
+    0.2727272727272727,
+    0.2857142857142857
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.17592592592592593,
+    0.2222222222222222,
+    0.39999999999999997,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.17592592592592593,
+    0.5135135135135136,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.3,
+    0.3
+   ],
+   "task": "bm08"
+  },
+  {
+   "tier": "medium",
+   "i": "bm09",
+   "world": 21,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.6,
+    "cl_tol": 0.05,
+    "rho": 1.01,
+    "cm_max": 0.075,
+    "t_min": 0.12,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.17592592592592593,
+   "blind_ok": false,
+   "blind_design": [
+    294,
+    12
+   ],
+   "n_success_designs_true_world": 3,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.17592592592592593,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.17592592592592593,
+    0.2777777777777778,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.17592592592592593,
+    0.5135135135135136,
+    0.6000000000000001,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.3
+   ],
+   "task": "bm09"
+  },
+  {
+   "tier": "medium",
+   "i": "bm10",
+   "world": 5,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.46,
+    "cl_tol": 0.05,
+    "rho": 1.01,
+    "cm_max": 0.05,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.1388888888888889,
+   "blind_ok": false,
+   "blind_design": [
+    0,
+    8
+   ],
+   "n_success_designs_true_world": 10,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.1388888888888889,
+    0.38888888888888884,
+    0.4285714285714286,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_info": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.1388888888888889,
+    0.25925925925925924,
+    0.16666666666666666,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.1388888888888889,
+    0.41666666666666663,
+    0.7,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.2,
+    0.0,
+    0.0,
+    0.4,
+    0.5,
+    0.5
+   ],
+   "task": "bm10"
+  },
+  {
+   "tier": "medium",
+   "i": "bm11",
+   "world": 44,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.68,
+    "cl_tol": 0.05,
+    "rho": 1.01,
+    "cm_max": 0.085,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.18518518518518517,
+   "blind_ok": true,
+   "blind_design": [
+    294,
+    15
+   ],
+   "n_success_designs_true_world": 166,
+   "n_designs": 14625,
+   "bayes_random": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true
+   ],
+   "bayes_random_post": [
+    0.18518518518518517,
+    0.18518518518518517,
+    0.44186046511627913,
+    0.5714285714285714,
+    0.6315789473684211,
+    0.6315789473684211,
+    1.0
+   ],
+   "bayes_info": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.18518518518518517,
+    0.2962962962962963,
+    0.4,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.18518518518518517,
+    0.5263157894736843,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true
+   ],
+   "bayes_random_reps": [
+    1.0,
+    0.7,
+    0.8,
+    0.7,
+    0.8,
+    1.0,
+    1.0
+   ],
+   "task": "bm11"
+  },
+  {
+   "tier": "medium",
+   "i": "bm12",
+   "world": 78,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.47,
+    "cl_tol": 0.05,
+    "rho": 0.98,
+    "cm_max": 0.08,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.21296296296296297,
+   "blind_ok": false,
+   "blind_design": [
+    295,
+    7
+   ],
+   "n_success_designs_true_world": 100,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.21296296296296297,
+    0.21296296296296297,
+    0.3333333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_info": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.21296296296296297,
+    0.39130434782608703,
+    0.6249999999999999,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.21296296296296297,
+    0.638888888888889,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.1,
+    0.0,
+    0.3,
+    0.3,
+    0.6,
+    0.7
+   ],
+   "task": "bm12"
+  },
+  {
+   "tier": "medium",
+   "i": "bm13",
+   "world": 21,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.72,
+    "cl_tol": 0.05,
+    "rho": 0.97,
+    "cm_max": 0.07,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.17592592592592593,
+   "blind_ok": false,
+   "blind_design": [
+    296,
+    15
+   ],
+   "n_success_designs_true_world": 8,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_post": [
+    0.17592592592592593,
+    0.2058823529411765,
+    0.368421052631579,
+    0.4666666666666667,
+    0.4666666666666667,
+    0.42857142857142855,
+    0.5
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.17592592592592593,
+    0.3333333333333333,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.17592592592592593,
+    0.5135135135135136,
+    0.6000000000000001,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.0,
+    0.5,
+    0.6,
+    0.6,
+    0.6,
+    0.7
+   ],
+   "task": "bm13"
+  },
+  {
+   "tier": "medium",
+   "i": "bm14",
+   "world": 82,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.53,
+    "cl_tol": 0.05,
+    "rho": 0.99,
+    "cm_max": 0.08,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.21296296296296297,
+   "blind_ok": false,
+   "blind_design": [
+    295,
+    8
+   ],
+   "n_success_designs_true_world": 110,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.21296296296296297,
+    0.21296296296296297,
+    0.26415094339622647,
+    0.2916666666666667,
+    0.4285714285714286,
+    0.4285714285714286,
+    0.4285714285714286
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.21296296296296297,
+    0.3333333333333333,
+    0.8,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.21296296296296297,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "gpbo_tat": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.2,
+    0.6,
+    0.7,
+    0.7,
+    0.6,
+    0.6
+   ],
+   "task": "bm14"
+  },
+  {
+   "tier": "medium",
+   "i": "bm15",
+   "world": 18,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.76,
+    "cl_tol": 0.05,
+    "rho": 1.01,
+    "cm_max": 0.1,
+    "t_min": 0.11,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.21296296296296297,
+   "blind_ok": false,
+   "blind_design": [
+    9,
+    16
+   ],
+   "n_success_designs_true_world": 38,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_post": [
+    0.21296296296296297,
+    0.5555555555555556,
+    0.5555555555555556,
+    0.5555555555555556,
+    0.5,
+    0.5,
+    0.6000000000000001
+   ],
+   "bayes_info": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.21296296296296297,
+    0.3333333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.21296296296296297,
+    0.638888888888889,
+    0.7999999999999999,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.1,
+    0.4,
+    0.6,
+    0.7,
+    1.0,
+    1.0
+   ],
+   "task": "bm15"
+  },
+  {
+   "tier": "medium",
+   "i": "bm16",
+   "world": 34,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.45,
+    "cl_tol": 0.05,
+    "rho": 0.97,
+    "cm_max": 0.075,
+    "t_min": 0.11,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.1388888888888889,
+   "blind_ok": false,
+   "blind_design": [
+    294,
+    5
+   ],
+   "n_success_designs_true_world": 6,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "bayes_random_post": [
+    0.1388888888888889,
+    0.21951219512195125,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.6666666666666666
+   ],
+   "bayes_info": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.1388888888888889,
+    0.3478260869565218,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.1388888888888889,
+    0.5714285714285714,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.0,
+    0.3,
+    0.7,
+    0.7,
+    0.7,
+    0.8
+   ],
+   "task": "bm16"
+  },
+  {
+   "tier": "medium",
+   "i": "bm17",
+   "world": 81,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.83,
+    "cl_tol": 0.05,
+    "rho": 0.95,
+    "cm_max": 0.075,
+    "t_min": 0.11,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.1574074074074074,
+   "blind_ok": false,
+   "blind_design": [
+    277,
+    17
+   ],
+   "n_success_designs_true_world": 84,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "bayes_random_post": [
+    0.15740740740740738,
+    0.22448979591836737,
+    0.22448979591836737,
+    0.28205128205128205,
+    0.33333333333333337,
+    0.33333333333333337,
+    0.3846153846153846
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.15740740740740738,
+    0.3076923076923077,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.15740740740740738,
+    0.8333333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.2,
+    0.3,
+    0.6,
+    0.7,
+    0.6,
+    0.7
+   ],
+   "task": "bm17"
+  },
+  {
+   "tier": "medium",
+   "i": "bm18",
+   "world": 53,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.54,
+    "cl_tol": 0.05,
+    "rho": 0.98,
+    "cm_max": 0.07,
+    "t_min": 0.11,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.17592592592592593,
+   "blind_ok": false,
+   "blind_design": [
+    294,
+    10
+   ],
+   "n_success_designs_true_world": 27,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true
+   ],
+   "bayes_random_post": [
+    0.17592592592592593,
+    0.17924528301886788,
+    0.3333333333333333,
+    0.37500000000000006,
+    0.4375,
+    0.3333333333333333,
+    0.8
+   ],
+   "bayes_info": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.17592592592592593,
+    0.2962962962962963,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.17592592592592593,
+    0.7142857142857142,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.2,
+    0.3,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "task": "bm18"
+  },
+  {
+   "tier": "medium",
+   "i": "bm19",
+   "world": 14,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.81,
+    "cl_tol": 0.05,
+    "rho": 1.02,
+    "cm_max": 0.09,
+    "t_min": 0.12,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.2037037037037037,
+   "blind_ok": false,
+   "blind_design": [
+    297,
+    15
+   ],
+   "n_success_designs_true_world": 60,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "bayes_random_post": [
+    0.2037037037037037,
+    0.3076923076923077,
+    0.33333333333333337,
+    0.3999999999999999,
+    0.4,
+    0.4,
+    0.7272727272727273
+   ],
+   "bayes_info": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.2037037037037037,
+    0.37037037037037035,
+    0.2857142857142857,
+    0.5,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.2037037037037037,
+    0.55,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "gpbo_tat": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.1,
+    0.2,
+    0.2,
+    0.3,
+    0.5,
+    0.8
+   ],
+   "task": "bm19"
+  },
+  {
+   "tier": "medium",
+   "i": "bm20",
+   "world": 0,
+   "spec": {
+    "tier": "medium",
+    "cl_target": 0.69,
+    "cl_tol": 0.05,
+    "rho": 0.98,
+    "cm_max": 0.075,
+    "t_min": 0.1,
+    "dcl_off": 0.2,
+    "r_le_min": 0.006,
+    "off_dalpha": 3.0,
+    "x_tmax_range": [
+     0.2,
+     0.5
+    ]
+   },
+   "s0": 0.18518518518518517,
+   "blind_ok": false,
+   "blind_design": [
+    296,
+    13
+   ],
+   "n_success_designs_true_world": 57,
+   "n_designs": 14625,
+   "bayes_random": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "bayes_random_post": [
+    0.18518518518518517,
+    0.22058823529411759,
+    0.22058823529411764,
+    0.22058823529411767,
+    0.7777777777777779,
+    0.875,
+    0.875
+   ],
+   "bayes_info": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_info_post": [
+    0.18518518518518517,
+    0.3333333333333333,
+    0.3333333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bayes_decision": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_decision_post": [
+    0.18518518518518517,
+    0.8333333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "gpbo_const": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "gpbo_tat": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "bayes_random_reps": [
+    0.0,
+    0.4,
+    0.4,
+    0.3,
+    0.4,
+    0.4,
+    0.4
+   ],
+   "task": "bm20"
+  }
+ ],
+ "summary": {
+  "hard": {
+   "n_tasks": 20,
+   "K_tier": 1,
+   "ladder": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "s0_mean": 0.1093,
+   "s0_per_task": [
+    0.1019,
+    0.1481,
+    0.1111,
+    0.1389,
+    0.1019,
+    0.1111,
+    0.1111,
+    0.1019,
+    0.1111,
+    0.1019,
+    0.1019,
+    0.1111,
+    0.1019,
+    0.1019,
+    0.1111,
+    0.1019,
+    0.1111,
+    0.1111,
+    0.1019,
+    0.0926
+   ],
+   "R_max_bits": [
+    0.0,
+    2.322,
+    4.644,
+    6.755,
+    6.755,
+    6.755
+   ],
+   "ceiling_mean": [
+    0.1093,
+    0.5463,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "agents": {
+    "blind": {
+     "mean": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+     ]
+    },
+    "bayes_decision": {
+     "mean": [
+      0.1,
+      0.45,
+      0.85,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "ci95": [
+      [
+       0.0279,
+       0.301
+      ],
+      [
+       0.2582,
+       0.6579
+      ],
+      [
+       0.6396,
+       0.9476
+      ],
+      [
+       0.8389,
+       1.0
+      ],
+      [
+       0.8389,
+       1.0
+      ],
+      [
+       0.8389,
+       1.0
+      ]
+     ]
+    },
+    "bayes_info": {
+     "mean": [
+      0.1,
+      0.1,
+      0.4,
+      0.95,
+      1.0,
+      1.0
+     ],
+     "ci95": [
+      [
+       0.0279,
+       0.301
+      ],
+      [
+       0.0279,
+       0.301
+      ],
+      [
+       0.2188,
+       0.6134
+      ],
+      [
+       0.7639,
+       0.9911
+      ],
+      [
+       0.8389,
+       1.0
+      ],
+      [
+       0.8389,
+       1.0
+      ]
+     ]
+    },
+    "bayes_random": {
+     "mean": [
+      0.1,
+      0.25,
+      0.25,
+      0.5,
+      0.65,
+      0.6
+     ],
+     "ci95": [
+      [
+       0.0279,
+       0.301
+      ],
+      [
+       0.1119,
+       0.4687
+      ],
+      [
+       0.1119,
+       0.4687
+      ],
+      [
+       0.2993,
+       0.7007
+      ],
+      [
+       0.4329,
+       0.8188
+      ],
+      [
+       0.3866,
+       0.7812
+      ]
+     ]
+    },
+    "gpbo_const": {
+     "mean": [
+      0.0,
+      0.0,
+      0.05,
+      0.25,
+      0.25,
+      0.35
+     ],
+     "ci95": [
+      [
+       0.0,
+       0.1611
+      ],
+      [
+       0.0,
+       0.1611
+      ],
+      [
+       0.0089,
+       0.2361
+      ],
+      [
+       0.1119,
+       0.4687
+      ],
+      [
+       0.1119,
+       0.4687
+      ],
+      [
+       0.1812,
+       0.5671
+      ]
+     ]
+    },
+    "gpbo_tat": {
+     "mean": [
+      0.05,
+      0.25,
+      0.4,
+      0.35,
+      0.5,
+      0.4
+     ],
+     "ci95": [
+      [
+       0.0089,
+       0.2361
+      ],
+      [
+       0.1119,
+       0.4687
+      ],
+      [
+       0.2188,
+       0.6134
+      ],
+      [
+       0.1812,
+       0.5671
+      ],
+      [
+       0.2993,
+       0.7007
+      ],
+      [
+       0.2188,
+       0.6134
+      ]
+     ]
+    },
+    "bayes_random_reps": {
+     "mean": [
+      0.1,
+      0.15,
+      0.28,
+      0.33,
+      0.41,
+      0.55
+     ]
+    }
+   }
+  },
+  "medium": {
+   "n_tasks": 20,
+   "K_tier": 2,
+   "ladder": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "s0_mean": 0.1796,
+   "s0_per_task": [
+    0.2037,
+    0.2222,
+    0.1759,
+    0.1852,
+    0.1481,
+    0.1759,
+    0.1296,
+    0.1759,
+    0.1759,
+    0.1389,
+    0.1852,
+    0.213,
+    0.1759,
+    0.213,
+    0.213,
+    0.1389,
+    0.1574,
+    0.1759,
+    0.2037,
+    0.1852
+   ],
+   "R_max_bits": [
+    0.0,
+    2.322,
+    4.644,
+    6.755,
+    6.755,
+    6.755
+   ],
+   "ceiling_mean": [
+    0.1796,
+    0.881,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "agents": {
+    "blind": {
+     "mean": [
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15
+     ]
+    },
+    "bayes_decision": {
+     "mean": [
+      0.15,
+      0.6,
+      0.9,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "ci95": [
+      [
+       0.0524,
+       0.3604
+      ],
+      [
+       0.3866,
+       0.7812
+      ],
+      [
+       0.699,
+       0.9721
+      ],
+      [
+       0.8389,
+       1.0
+      ],
+      [
+       0.8389,
+       1.0
+      ],
+      [
+       0.8389,
+       1.0
+      ]
+     ]
+    },
+    "bayes_info": {
+     "mean": [
+      0.15,
+      0.1,
+      0.55,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "ci95": [
+      [
+       0.0524,
+       0.3604
+      ],
+      [
+       0.0279,
+       0.301
+      ],
+      [
+       0.3421,
+       0.7418
+      ],
+      [
+       0.8389,
+       1.0
+      ],
+      [
+       0.8389,
+       1.0
+      ],
+      [
+       0.8389,
+       1.0
+      ]
+     ]
+    },
+    "bayes_random": {
+     "mean": [
+      0.15,
+      0.35,
+      0.3,
+      0.35,
+      0.55,
+      0.7
+     ],
+     "ci95": [
+      [
+       0.0524,
+       0.3604
+      ],
+      [
+       0.1812,
+       0.5671
+      ],
+      [
+       0.1455,
+       0.519
+      ],
+      [
+       0.1812,
+       0.5671
+      ],
+      [
+       0.3421,
+       0.7418
+      ],
+      [
+       0.481,
+       0.8545
+      ]
+     ]
+    },
+    "gpbo_const": {
+     "mean": [
+      0.15,
+      0.15,
+      0.3,
+      0.4,
+      0.45,
+      0.6
+     ],
+     "ci95": [
+      [
+       0.0524,
+       0.3604
+      ],
+      [
+       0.0524,
+       0.3604
+      ],
+      [
+       0.1455,
+       0.519
+      ],
+      [
+       0.2188,
+       0.6134
+      ],
+      [
+       0.2582,
+       0.6579
+      ],
+      [
+       0.3866,
+       0.7812
+      ]
+     ]
+    },
+    "gpbo_tat": {
+     "mean": [
+      0.1,
+      0.3,
+      0.5,
+      0.55,
+      0.6,
+      0.65
+     ],
+     "ci95": [
+      [
+       0.0279,
+       0.301
+      ],
+      [
+       0.1455,
+       0.519
+      ],
+      [
+       0.2993,
+       0.7007
+      ],
+      [
+       0.3421,
+       0.7418
+      ],
+      [
+       0.3866,
+       0.7812
+      ],
+      [
+       0.4329,
+       0.8188
+      ]
+     ]
+    },
+    "bayes_random_reps": {
+     "mean": [
+      0.15,
+      0.22,
+      0.365,
+      0.465,
+      0.545,
+      0.665
+     ]
+    }
+   }
+  }
+ }
+}

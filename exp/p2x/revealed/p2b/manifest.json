@@ -1,0 +1,14 @@
+{
+ "family": "control",
+ "tag": "p2b",
+ "git_commit": "8be46663b6cad8071c14c46c6cf096b9d4e45469",
+ "commitment": "25a9bec05f17c64b2a0d0e76122a338398a4e4e21d55c0b1678f2807242c0fce",
+ "beacon": "drand quicknet round 35282704",
+ "beacon_value": "f4293e62239f1f01af2324dd22f14330bf5b872615fba1c30f0b4de9840aa64a",
+ "tasks_sha256": "b52f5aa8f0e0174992ff3e2cdac0b43d34e00a18cd80efd162a76001a33d2258",
+ "generator": [
+  "make_tasks.py",
+  "official"
+ ],
+ "generated_utc": "2026-12-30T17:25:44.401664+00:00"
+}

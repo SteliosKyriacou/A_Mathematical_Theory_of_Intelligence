@@ -1,0 +1,70 @@
+cumulative cost so far: 0.00 USD (cap 350)
+13:09:39 a3aB1 attempt 1 complete
+13:09:59 a1aB1 attempt 1 complete
+13:09:59 a1aB1 complete {'input_tokens': 3633, 'output_tokens': 12087, 'cache_read_tokens': 267266, 'cache_write_tokens': 30506, 'cost_usd_list': 0.1289} 141.0
+13:12:09 a2aB1 attempt 1 complete
+13:13:49 a1bB1 attempt 1 complete
+13:13:49 a1bB1 complete {'input_tokens': 3697, 'output_tokens': 39290, 'cache_read_tokens': 858567, 'cache_write_tokens': 67971, 'cost_usd_list': 0.371} 371.0
+13:13:49 a2aB1 complete {'input_tokens': 72, 'output_tokens': 47901, 'cache_read_tokens': 1701275, 'cache_write_tokens': 70623, 'cost_usd_list': 0.249} 271.8
+13:16:06 a2bB1 attempt 1 complete
+13:16:06 a2bB1 complete {'input_tokens': 166, 'output_tokens': 91035, 'cache_read_tokens': 7598875, 'cache_write_tokens': 127316, 'cost_usd_list': 0.6872} 508.0
+13:16:06 a3aB1 complete {'input_tokens': 18, 'output_tokens': 12249, 'cache_read_tokens': 105127, 'cache_write_tokens': 31621, 'cost_usd_list': 0.2121} 121.5
+13:20:24 c1bB1 attempt 1 complete
+13:20:44 c1aB1 attempt 1 complete
+14:01:42 a5bB1 attempt 1 complete
+14:53:58 a4bB1 attempt 1 complete
+15:09:18 a5aB1 attempt 1 complete
+15:48:15 a4aB1 attempt 1 complete
+Traceback (most recent call last):
+  File "/home/stelios/repos/mti/exp/p2x/run.py", line 485, in <module>
+    ap.add_argument("--conds", default="")
+    ^^^^^^
+  File "/home/stelios/repos/mti/exp/p2x/run.py", line 478, in main
+    global T0
+        ^^^^^
+  File "/home/stelios/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stelios/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/stelios/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/stelios/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/stelios/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stelios/repos/mti/exp/p2x/run.py", line 478, in <lambda>
+    global T0
+              
+  File "/home/stelios/repos/mti/exp/p2x/run.py", line 421, in run_session
+    m = re.findall(r"session_id:\s*(\S+)", out)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stelios/repos/mti/exp/p2x/run.py", line 361, in run_one
+    
+  File "/home/stelios/repos/mti/exp/p2x/run.py", line 282, in progress
+    F = FAMILIES[s["family"]]
+             ~~~^^^^^^^^^^^^^~
+  File "/home/stelios/repos/mti/exp/p2x/run.py", line 271, in _state
+    if inprog:
+         ^^^^^^
+  File "/home/stelios/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stelios/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/home/stelios/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/home/stelios/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stelios/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/home/stelios/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 403: Forbidden

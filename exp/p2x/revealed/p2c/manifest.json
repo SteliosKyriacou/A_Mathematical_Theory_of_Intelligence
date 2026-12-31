@@ -1,0 +1,13 @@
+{
+ "family": "fluids",
+ "tag": "p2c",
+ "git_commit": "8be46663b6cad8071c14c46c6cf096b9d4e45469",
+ "commitment": "f4159042da2e09fae91c6d5e8f1efa626bcc3666cf13ec6cbf0e6c4d32062e94",
+ "beacon": "drand quicknet round 35282704",
+ "beacon_value": "f4293e62239f1f01af2324dd22f14330bf5b872615fba1c30f0b4de9840aa64a",
+ "tasks_sha256": "c454be17202b2f1e7d91aed340efde4198e8ecdb51a8130cac207af3b2ddbce0",
+ "generator": [
+  "make_tasks.py"
+ ],
+ "generated_utc": "2026-12-30T17:25:52.057191+00:00"
+}

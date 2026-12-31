@@ -64,3 +64,25 @@ PUBLISH: mti-fresh-v2 family=airfoil_bez tag=p2d tasks_sha256=d4328b8387c2bc954c
 ```
 
 Pilot (player test_p2x_airfoil, excluded from analysis) uses task bh01.
+
+## Reveal (after the evaluation; 31 Dec 2026)
+
+All 300 planned sessions had finished (driver units stopped) when the five sets were revealed with
+`exp/p2x/fresh.py reveal` (p2a, p2an, p2b, p2c) and `exp/eng/airfoil_bez/fresh_set.py reveal` (p2d).  Each reveal was
+checked with `verify --tasks-sha256` (commitment recomputed; answer key regenerated in a git worktree at the
+committed generator commit and hashed): **all five MATCH** (commitment and answer key; log `revealed/VERIFY.log`,
+script `revealed/verify_all.sh`).
+
+```
+REVEAL: mti-fresh-v2 family=logic tag=p2a git=8be46663b6cad8071c14c46c6cf096b9d4e45469 beacon='drand quicknet round 35282704' beacon_value='f4293e62239f1f01af2324dd22f14330bf5b872615fba1c30f0b4de9840aa64a' seed=870c126adfcb703194e86ee0b70f3ae81d042d5aedd50a95968b213e2c21ab4b commitment=b51b6231bcb7fca25de85154e96324f969e3df3b1c639b2d9e0baebaefddb5cd tasks_sha256=71692e5592807492c0aa3e5776dbe5bf6306aaf21f68103ab4df0bfc390efc04
+REVEAL: mti-fresh-v2 family=logic tag=p2an git=8be46663b6cad8071c14c46c6cf096b9d4e45469 beacon='drand quicknet round 35282704' beacon_value='f4293e62239f1f01af2324dd22f14330bf5b872615fba1c30f0b4de9840aa64a' seed=7797d87f656d3fb1a031841bd4e4edc8ae443680b9cc0be5df532ebfb192faa8 commitment=2b52abef1eba31e63f7e639fbb2a89607207a26972029336354ed31733ef9c8a tasks_sha256=44326aae1959f1e67e0f1775531e195ce235964c9c1cfba1ce4a008648b0b37e
+REVEAL: mti-fresh-v2 family=control tag=p2b git=8be46663b6cad8071c14c46c6cf096b9d4e45469 beacon='drand quicknet round 35282704' beacon_value='f4293e62239f1f01af2324dd22f14330bf5b872615fba1c30f0b4de9840aa64a' seed=9460bac3f42c732124b6bf90cb8b40bcfdbcc5e96497973376c7c89d80692816 commitment=25a9bec05f17c64b2a0d0e76122a338398a4e4e21d55c0b1678f2807242c0fce tasks_sha256=b52f5aa8f0e0174992ff3e2cdac0b43d34e00a18cd80efd162a76001a33d2258
+REVEAL: mti-fresh-v2 family=fluids tag=p2c git=8be46663b6cad8071c14c46c6cf096b9d4e45469 beacon='drand quicknet round 35282704' beacon_value='f4293e62239f1f01af2324dd22f14330bf5b872615fba1c30f0b4de9840aa64a' seed=f823e3e979f0b9f805f1b0c5798a01a034139a52337915f3cde4f780c5cf282a commitment=f4159042da2e09fae91c6d5e8f1efa626bcc3666cf13ec6cbf0e6c4d32062e94 tasks_sha256=c454be17202b2f1e7d91aed340efde4198e8ecdb51a8130cac207af3b2ddbce0
+REVEAL: mti-fresh-v2 family=airfoil_bez tag=p2d git=b449d271163eb9f37539bb94e6388d5a820d6feb beacon='drand quicknet round 35287126' beacon_value='09ddd6439a33dc88a3bf61797a563c86a400b607904513fd4fac779d366fbf09' seed=dd59336c656799fc65a64af8931c27873ea9c7f4385640309b0f03312871cf06 commitment=013ad417122bf763a691e53ebd436cdb782534b8f5286d932c0346a305c3214f tasks_sha256=d4328b8387c2bc954c05ae1e0f55fa219eb7b8e6f037c5fdc9555b67d919b894
+```
+
+Published with the reveal in `exp/p2x/revealed/<tag>/`: commit record (seed), manifest, answer key `tasks.json`,
+the referee state log and GET side log of the campaign, the per-set reference records, for p2an the noisy
+referee's noise key `noise.env` (MTI_NOISE_SEED: replays every noisy answer), for p2d the set references
+`set_refs.json` and the referee's XFOIL evaluation cache.  Player tokens (`tokens.json`, `players.json`) are not
+published (they authenticate players; the referees were stopped and disabled after this reveal was recorded).

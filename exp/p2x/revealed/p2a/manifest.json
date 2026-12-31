@@ -1,0 +1,13 @@
+{
+ "family": "logic",
+ "tag": "p2a",
+ "git_commit": "8be46663b6cad8071c14c46c6cf096b9d4e45469",
+ "commitment": "b51b6231bcb7fca25de85154e96324f969e3df3b1c639b2d9e0baebaefddb5cd",
+ "beacon": "drand quicknet round 35282704",
+ "beacon_value": "f4293e62239f1f01af2324dd22f14330bf5b872615fba1c30f0b4de9840aa64a",
+ "tasks_sha256": "71692e5592807492c0aa3e5776dbe5bf6306aaf21f68103ab4df0bfc390efc04",
+ "generator": [
+  "make_tasks.py"
+ ],
+ "generated_utc": "2026-12-30T17:25:25.104494+00:00"
+}

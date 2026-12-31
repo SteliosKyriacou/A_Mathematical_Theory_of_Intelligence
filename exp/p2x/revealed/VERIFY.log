@@ -1,0 +1,25 @@
+=== verify logic p2a
+commitment: MATCH
+wrote /home/stelios/.hermes/cache/scratch/mti_verify_ybq77otg/out/tasks.json: 20 tasks; deps sizes: [3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 4]
+answer key: MATCH
+=== verify logic p2an
+commitment: MATCH
+wrote /home/stelios/.hermes/cache/scratch/mti_verify_ted76joe/out/tasks.json: 20 tasks; deps sizes: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4]
+answer key: MATCH
+=== verify control p2b
+c17 14.11 21
+c18 9.55 28
+c19 2.5799999999999996 4
+c20 2.9499999999999997 3
+answer key: MATCH
+=== verify fluids p2c
+fn17 156855 1 762
+fn18 162544 1 180
+fn19 1839 2 334
+fn20 13808 1 4
+answer key: MATCH
+=== verify airfoil_bez p2d
+commitment: MATCH
+40 tasks -> /home/stelios/.hermes/cache/scratch/mti_verify_nydqw3pw/out/tasks.json; mean s0 hard 0.109, medium 0.180
+answer key: MATCH
+DONE

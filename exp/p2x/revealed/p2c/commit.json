@@ -1,0 +1,9 @@
+{
+ "family": "fluids",
+ "tag": "p2c",
+ "git_commit": "8be46663b6cad8071c14c46c6cf096b9d4e45469",
+ "beacon": "drand quicknet round 35282704",
+ "seed": "f823e3e979f0b9f805f1b0c5798a01a034139a52337915f3cde4f780c5cf282a",
+ "committed_utc": "2026-12-30T17:19:37.479476+00:00",
+ "commitment": "f4159042da2e09fae91c6d5e8f1efa626bcc3666cf13ec6cbf0e6c4d32062e94"
+}

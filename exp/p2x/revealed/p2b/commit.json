@@ -1,0 +1,9 @@
+{
+ "family": "control",
+ "tag": "p2b",
+ "git_commit": "8be46663b6cad8071c14c46c6cf096b9d4e45469",
+ "beacon": "drand quicknet round 35282704",
+ "seed": "9460bac3f42c732124b6bf90cb8b40bcfdbcc5e96497973376c7c89d80692816",
+ "committed_utc": "2026-12-30T17:19:37.442038+00:00",
+ "commitment": "25a9bec05f17c64b2a0d0e76122a338398a4e4e21d55c0b1678f2807242c0fce"
+}

@@ -1,0 +1,160 @@
+cumulative cost so far: 80.33 USD (cap 350)
+22:41:15 a1aB1 attempt 2 already_complete
+22:41:15 a1aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:15 a1bB1 attempt 2 already_complete
+22:41:15 a1bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:15 a2aB1 attempt 2 already_complete
+22:41:15 a2aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:15 a2bB1 attempt 2 already_complete
+22:41:15 a2bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:15 a3bB1 attempt 2 already_complete
+22:41:15 a3bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:15 a3aB1 attempt 2 already_complete
+22:41:15 a3aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:15 c1aB1 attempt 2 already_complete
+22:41:15 c1aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:15 c1bB1 attempt 2 already_complete
+22:41:15 c1bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:15 c2bB1 None {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:15 a4bB1 attempt 2 already_complete
+22:41:15 a4bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:15 a4aB1 attempt 2 already_complete
+22:41:15 a4aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:15 a5aB1 attempt 2 already_complete
+22:41:15 a5aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:15 c2aB1 attempt 2 already_complete
+22:41:15 c2aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:15 a5bB1 attempt 2 already_complete
+22:41:15 a5bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:16 c3aB1 attempt 2 already_complete
+22:41:16 c3aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:16 h1aB1 attempt 2 already_complete
+22:41:16 h1aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:16 c3bB1 attempt 2 already_complete
+22:41:16 c3bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:16 h2aB1 None {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:16 h2bB1 None {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:16 h1bB1 attempt 2 already_complete
+22:41:16 h1bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:16 c4aB1 attempt 2 already_complete
+22:41:16 c4aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:16 c4bB1 attempt 2 already_complete
+22:41:16 c4bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:16 c5bB1 attempt 2 already_complete
+22:41:16 c5bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:16 c5aB1 attempt 2 already_complete
+22:41:16 c5aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:16 h5aB1 attempt 2 running_elsewhere
+22:41:16 h5aB1 running_elsewhere {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:16 l1aB1 attempt 2 already_complete
+22:41:16 l1aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:17 l1bB1 attempt 2 already_complete
+22:41:17 l1bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:17 h3bB1 attempt 2 already_complete
+22:41:17 h3bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:17 h3aB1 attempt 2 already_complete
+22:41:17 h3aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:17 h4aB1 attempt 2 already_complete
+22:41:17 h4aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:17 h5bB1 attempt 2 already_complete
+22:41:17 h5bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:17 h4bB1 attempt 2 already_complete
+22:41:17 h4bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:17 l4bB1 attempt 2 running_elsewhere
+22:41:17 l4bB1 running_elsewhere {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:17 l2aB1 attempt 2 already_complete
+22:41:17 l2aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:17 l5aB1 attempt 2 running_elsewhere
+22:41:17 l5aB1 running_elsewhere {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:17 l2bB1 attempt 2 already_complete
+22:41:17 l2bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:18 l3aB1 attempt 2 already_complete
+22:41:18 l3aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:18 l4aB1 attempt 2 already_complete
+22:41:18 l4aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:41:18 l3bB1 attempt 2 already_complete
+22:41:18 l3bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+22:45:07 n1bB1 attempt 1 complete
+22:45:07 n1bB1 complete {'input_tokens': 3560, 'output_tokens': 21489, 'cache_read_tokens': 361487, 'cache_write_tokens': 52376, 'cost_usd_list': 0.2126} 226.9
+22:49:22 n1aB1 attempt 1 complete
+22:49:22 n1aB1 complete {'input_tokens': 3605, 'output_tokens': 27986, 'cache_read_tokens': 638732, 'cache_write_tokens': 50644, 'cost_usd_list': 0.2707} 485.1
+22:53:57 l5bB1 attempt 1 complete
+22:53:57 l5bB1 complete {'input_tokens': 48, 'output_tokens': 20805, 'cache_read_tokens': 486594, 'cache_write_tokens': 35166, 'cost_usd_list': 0.6894} 654.3
+23:02:20 n2aB1 attempt 1 complete
+23:02:20 n2aB1 complete {'input_tokens': 48, 'output_tokens': 16364, 'cache_read_tokens': 402092, 'cache_write_tokens': 29620, 'cost_usd_list': 0.0796} 772.5
+23:03:03 n2bB1 attempt 1 complete
+23:03:03 n2bB1 complete {'input_tokens': 40, 'output_tokens': 11724, 'cache_read_tokens': 339932, 'cache_write_tokens': 28623, 'cost_usd_list': 0.0642} 1057.7
+23:06:05 n3bB1 attempt 1 complete
+23:06:05 n3bB1 complete {'input_tokens': 16, 'output_tokens': 6841, 'cache_read_tokens': 55444, 'cache_write_tokens': 15844, 'cost_usd_list': 0.1136} 210.7
+23:10:28 n4aB1 attempt 1 complete
+23:10:28 n4aB1 complete {'input_tokens': 14, 'output_tokens': 9865, 'cache_read_tokens': 45535, 'cache_write_tokens': 17834, 'cost_usd_list': 0.2956} 430.8
+23:15:37 n4bB1 attempt 1 complete
+23:15:37 n4bB1 complete {'input_tokens': 18, 'output_tokens': 9319, 'cache_read_tokens': 67105, 'cache_write_tokens': 16970, 'cost_usd_list': 0.2847} 557.0
+23:18:48 a1aB2 attempt 1 complete
+23:18:48 a1aB2 complete {'input_tokens': 3654, 'output_tokens': 12208, 'cache_read_tokens': 583881, 'cache_write_tokens': 43719, 'cost_usd_list': 0.1777} 179.5
+23:22:19 a1bB2 attempt 1 complete
+23:22:19 a1bB2 complete {'input_tokens': 3643, 'output_tokens': 15939, 'cache_read_tokens': 357386, 'cache_write_tokens': 33343, 'cost_usd_list': 0.1608} 207.6
+23:26:20 n3aB1 attempt 1 complete
+23:26:20 n3aB1 complete {'input_tokens': 28, 'output_tokens': 7479, 'cache_read_tokens': 81449, 'cache_write_tokens': 84402, 'cost_usd_list': 0.294} 1929.3
+23:28:21 n5aB1 attempt 1 complete
+23:28:21 n5aB1 complete {'input_tokens': 74, 'output_tokens': 18383, 'cache_read_tokens': 850325, 'cache_write_tokens': 36551, 'cost_usd_list': 0.7208} 1238.9
+23:53:14 a2aB2 attempt 1 complete
+23:53:14 a2aB2 complete {'input_tokens': 110, 'output_tokens': 88601, 'cache_read_tokens': 3981659, 'cache_write_tokens': 164994, 'cost_usd_list': 0.5238} 1919.8
+00:01:47 a3bB2 attempt 1 complete
+00:01:47 a3bB2 complete {'input_tokens': 76, 'output_tokens': 50757, 'cache_read_tokens': 2176472, 'cache_write_tokens': 192161, 'cost_usd_list': 1.2058} 2005.4
+00:02:40 n5bB1 attempt 1 complete
+00:02:40 n5bB1 complete {'input_tokens': 94, 'output_tokens': 21946, 'cache_read_tokens': 1135656, 'cache_write_tokens': 71343, 'cost_usd_list': 1.0231} 3114.8
+00:25:57 a2bB2 attempt 1 complete
+00:25:57 a2bB2 complete {'input_tokens': 230, 'output_tokens': 121666, 'cache_read_tokens': 9796557, 'cache_write_tokens': 581707, 'cost_usd_list': 1.1577} 3800.5
+00:31:44 c1aB2 attempt 1 complete
+00:31:44 c1aB2 complete {'input_tokens': 3569, 'output_tokens': 28617, 'cache_read_tokens': 432969, 'cache_write_tokens': 72332, 'cost_usd_list': 0.2804} 345.0
+00:35:36 c1bB2 attempt 1 complete
+00:35:36 c1bB2 complete {'input_tokens': 3562, 'output_tokens': 19499, 'cache_read_tokens': 192203, 'cache_write_tokens': 36959, 'cost_usd_list': 0.1665} 230.7
+00:51:47 c2aB2 attempt 1 complete
+00:51:47 c2aB2 complete {'input_tokens': 166, 'output_tokens': 57337, 'cache_read_tokens': 4429217, 'cache_write_tokens': 94462, 'cost_usd_list': 0.4239} 969.9
+00:59:37 a4bB2 attempt 1 complete
+00:59:37 a4bB2 complete {'input_tokens': 48, 'output_tokens': 57373, 'cache_read_tokens': 928751, 'cache_write_tokens': 322520, 'cost_usd_list': 2.946} 3460.7
+01:03:34 a5bB2 attempt 1 complete
+01:03:34 a5bB2 complete {'input_tokens': 198, 'output_tokens': 59744, 'cache_read_tokens': 6894774, 'cache_write_tokens': 113420, 'cost_usd_list': 3.1417} 2647.5
+01:24:57 a4aB2 attempt 1 complete
+01:24:57 a4aB2 complete {'input_tokens': 80, 'output_tokens': 68871, 'cache_read_tokens': 2585138, 'cache_write_tokens': 753247, 'cost_usd_list': 5.661} 5484.8
+01:35:46 c3aB2 attempt 1 complete
+01:35:46 c3aB2 complete {'input_tokens': 34, 'output_tokens': 17704, 'cache_read_tokens': 252641, 'cache_write_tokens': 77138, 'cost_usd_list': 0.3952} 2169.0
+01:42:35 c3bB2 attempt 1 complete
+01:42:35 c3bB2 complete {'input_tokens': 36, 'output_tokens': 19992, 'cache_read_tokens': 444423, 'cache_write_tokens': 72265, 'cost_usd_list': 0.4251} 2339.5
+02:07:26 a5aB2 attempt 1 complete
+02:07:26 a5aB2 complete {'input_tokens': 226, 'output_tokens': 75110, 'cache_read_tokens': 8227245, 'cache_write_tokens': 393576, 'cost_usd_list': 5.1164} 7467.9
+02:08:23 c2bB2 attempt 1 complete
+02:08:23 c2bB2 complete {'input_tokens': 114, 'output_tokens': 53464, 'cache_read_tokens': 1964491, 'cache_write_tokens': 463354, 'cost_usd_list': 0.5215} 4594.6
+02:13:47 h1aB2 attempt 1 complete
+02:13:47 h1aB2 complete {'input_tokens': 3608, 'output_tokens': 29006, 'cache_read_tokens': 531281, 'cache_write_tokens': 52842, 'cost_usd_list': 0.2678} 324.0
+02:19:20 h1bB2 attempt 1 complete
+02:19:20 h1bB2 complete {'input_tokens': 3582, 'output_tokens': 28239, 'cache_read_tokens': 426656, 'cache_write_tokens': 50326, 'cost_usd_list': 0.2504} 332.4
+02:23:10 a3aB2 attempt 1 complete
+02:23:10 a3aB2 complete {'input_tokens': 124, 'output_tokens': 99755, 'cache_read_tokens': 5188190, 'cache_write_tokens': 2373933, 'cost_usd_list': 7.4514} 10590.0
+02:23:34 c4bB2 attempt 1 complete
+02:23:34 c4bB2 complete {'input_tokens': 32, 'output_tokens': 20539, 'cache_read_tokens': 156495, 'cache_write_tokens': 165266, 'cost_usd_list': 1.2685} 2867.2
+02:30:21 c4aB2 attempt 1 complete
+02:30:21 c4aB2 complete {'input_tokens': 30, 'output_tokens': 18305, 'cache_read_tokens': 140543, 'cache_write_tokens': 200984, 'cost_usd_list': 1.3992} 3923.0
+03:01:12 h3aB2 attempt 1 complete
+03:01:12 h3aB2 complete {'input_tokens': 38, 'output_tokens': 21479, 'cache_read_tokens': 408264, 'cache_write_tokens': 70045, 'cost_usd_list': 0.4308} 2257.3
+03:07:15 c5aB2 attempt 1 complete
+03:07:15 c5aB2 complete {'input_tokens': 154, 'output_tokens': 45514, 'cache_read_tokens': 3957356, 'cache_write_tokens': 245946, 'cost_usd_list': 2.9321} 5079.8
+03:36:54 h3bB2 attempt 1 complete
+03:36:54 h3bB2 complete {'input_tokens': 50, 'output_tokens': 21810, 'cache_read_tokens': 331357, 'cache_write_tokens': 250360, 'cost_usd_list': 0.8772} 3992.5
+03:50:28 h4bB2 attempt 1 complete
+03:50:28 h4bB2 complete {'input_tokens': 38, 'output_tokens': 24770, 'cache_read_tokens': 389454, 'cache_write_tokens': 179559, 'cost_usd_list': 1.4712} 2591.9
+03:53:17 h4aB2 attempt 1 complete
+03:53:17 h4aB2 complete {'input_tokens': 34, 'output_tokens': 23147, 'cache_read_tokens': 247607, 'cache_write_tokens': 158056, 'cost_usd_list': 1.3029} 3123.8
+03:59:23 l1aB2 attempt 1 complete
+03:59:23 l1aB2 complete {'input_tokens': 3584, 'output_tokens': 27899, 'cache_read_tokens': 477576, 'cache_write_tokens': 51113, 'cost_usd_list': 0.2547} 364.7
+04:05:15 l1bB2 attempt 1 complete
+04:05:15 l1bB2 complete {'input_tokens': 7224, 'output_tokens': 27924, 'cache_read_tokens': 463504, 'cache_write_tokens': 61766, 'cost_usd_list': 0.2704} 350.7
+04:31:48 l2aB2 attempt 1 complete
+04:31:48 l2aB2 complete {'input_tokens': 400, 'output_tokens': 40513, 'cache_read_tokens': 8077149, 'cache_write_tokens': 65253, 'cost_usd_list': 0.5461} 1592.0
+04:58:36 l2bB2 attempt 1 complete
+04:58:36 l2bB2 complete {'input_tokens': 456, 'output_tokens': 54269, 'cache_read_tokens': 12993084, 'cache_write_tokens': 98166, 'cost_usd_list': 0.8469} 1606.7
+05:31:44 c5bB2 attempt 1 complete
+05:31:44 c5bB2 complete {'input_tokens': 144, 'output_tokens': 43542, 'cache_read_tokens': 2153209, 'cache_write_tokens': 1419580, 'cost_usd_list': 8.4} 12257.1
+05:34:46 h2bB2 attempt 1 complete
+05:34:46 h2bB2 complete {'input_tokens': 432, 'output_tokens': 118697, 'cache_read_tokens': 17761534, 'cache_write_tokens': 1062282, 'cost_usd_list': 1.849} 11495.3

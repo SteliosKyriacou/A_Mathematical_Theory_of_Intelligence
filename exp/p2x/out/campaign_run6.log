@@ -1,0 +1,602 @@
+cumulative cost so far: 254.73 USD (cap 1000)
+08:57:33 a2bB1 attempt 2 already_complete
+08:57:33 a2bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 a2aB1 attempt 2 already_complete
+08:57:33 a2aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 a1aB1 attempt 2 already_complete
+08:57:33 a1aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 a3bB1 attempt 2 already_complete
+08:57:33 a3bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 a1bB1 attempt 2 already_complete
+08:57:33 a1bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 a3aB1 attempt 2 already_complete
+08:57:33 a3aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 c1aB1 attempt 2 already_complete
+08:57:33 c1aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 c1bB1 attempt 2 already_complete
+08:57:33 c1bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 a5aB1 attempt 2 already_complete
+08:57:33 a5aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 a4aB1 attempt 2 already_complete
+08:57:33 a4aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 a4bB1 attempt 2 already_complete
+08:57:33 a4bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 a5bB1 attempt 2 already_complete
+08:57:33 a5bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 c2bB1 attempt 3 already_complete
+08:57:33 c2bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 c2aB1 attempt 2 already_complete
+08:57:33 c2aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 c4aB1 attempt 2 already_complete
+08:57:33 c4aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 c3aB1 attempt 2 already_complete
+08:57:33 c3aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 c4bB1 attempt 2 already_complete
+08:57:33 c4bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 c3bB1 attempt 2 already_complete
+08:57:33 c3bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 c5bB1 attempt 2 already_complete
+08:57:33 c5bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 c5aB1 attempt 2 already_complete
+08:57:33 c5aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 h1aB1 attempt 2 already_complete
+08:57:33 h1aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 h2bB1 attempt 3 already_complete
+08:57:33 h2bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 h1bB1 attempt 2 already_complete
+08:57:33 h1bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 h3aB1 attempt 2 already_complete
+08:57:33 h3aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 h3bB1 attempt 2 already_complete
+08:57:33 h3bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 h4aB1 attempt 2 already_complete
+08:57:33 h4aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 h4bB1 attempt 2 already_complete
+08:57:33 h4bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 h5aB1 attempt 2 already_complete
+08:57:33 l1aB1 attempt 2 already_complete
+08:57:33 h5aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 l1aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 h5bB1 attempt 2 already_complete
+08:57:33 h5bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 l3bB1 attempt 2 already_complete
+08:57:33 l3bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 l2aB1 attempt 2 already_complete
+08:57:33 l2aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 l2bB1 attempt 2 already_complete
+08:57:33 l2bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 l1bB1 attempt 2 already_complete
+08:57:33 l1bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 l3aB1 attempt 2 already_complete
+08:57:33 l3aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 n1aB1 attempt 2 already_complete
+08:57:33 n1aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 l4aB1 attempt 2 already_complete
+08:57:33 l4aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 l5bB1 attempt 2 already_complete
+08:57:33 l5aB1 attempt 2 already_complete
+08:57:33 l5bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 l5aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 l4bB1 attempt 2 already_complete
+08:57:33 l4bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 n2bB1 attempt 2 already_complete
+08:57:33 n2bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 n3aB1 attempt 2 already_complete
+08:57:33 n3aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 n3bB1 attempt 2 already_complete
+08:57:33 n3bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 n2aB1 attempt 2 already_complete
+08:57:33 n2aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 n1bB1 attempt 2 already_complete
+08:57:33 n1bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 n4aB1 attempt 2 already_complete
+08:57:33 n4aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 n4bB1 attempt 2 already_complete
+08:57:33 n4bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 n5bB1 attempt 2 already_complete
+08:57:33 n5bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 n5aB1 attempt 2 already_complete
+08:57:33 n5aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:33 a1aB2 attempt 2 already_complete
+08:57:33 a1aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 a1bB2 attempt 2 already_complete
+08:57:34 a1bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 a2aB2 attempt 2 already_complete
+08:57:34 a2aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 a3aB2 attempt 2 already_complete
+08:57:34 a3aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 a2bB2 attempt 2 already_complete
+08:57:34 a2bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 a3bB2 attempt 2 already_complete
+08:57:34 a3bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 c1aB2 attempt 2 already_complete
+08:57:34 c1aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 a4aB2 attempt 2 already_complete
+08:57:34 a4aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 a4bB2 attempt 2 already_complete
+08:57:34 a4bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 a5aB2 attempt 2 already_complete
+08:57:34 a5aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 a5bB2 attempt 2 already_complete
+08:57:34 a5bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 c1bB2 attempt 2 already_complete
+08:57:34 c1bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 c2aB2 attempt 2 already_complete
+08:57:34 c2aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 c2bB2 attempt 2 already_complete
+08:57:34 c2bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 c3aB2 attempt 2 already_complete
+08:57:34 c3aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 c3bB2 attempt 2 already_complete
+08:57:34 c3bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 c4aB2 attempt 2 already_complete
+08:57:34 c4aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 c4bB2 attempt 2 already_complete
+08:57:34 c4bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 c5bB2 attempt 2 already_complete
+08:57:34 h1aB2 attempt 2 already_complete
+08:57:34 c5aB2 attempt 2 already_complete
+08:57:34 c5bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 h1aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 c5aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 h1bB2 attempt 2 already_complete
+08:57:34 h1bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 h3aB2 attempt 2 already_complete
+08:57:34 h2bB2 attempt 2 already_complete
+08:57:34 h3aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 h2bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 h3bB2 attempt 2 already_complete
+08:57:34 h3bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 h4aB2 attempt 2 already_complete
+08:57:34 h4aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 h4bB2 attempt 2 already_complete
+08:57:34 l1aB2 attempt 2 already_complete
+08:57:34 h4bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 l1aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 l2aB2 attempt 2 already_complete
+08:57:34 l2aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 l1bB2 attempt 2 already_complete
+08:57:34 l1bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+08:57:34 l2bB2 attempt 2 already_complete
+08:57:34 l2bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:21:07 l3aB2 attempt 3 complete
+09:21:07 l3aB2 complete {'input_tokens': 26, 'output_tokens': 5554, 'cache_read_tokens': 139157, 'cache_write_tokens': 34426, 'cost_usd_list': 0.1556} 1405.1
+09:41:07 l4aB2 attempt 3 complete
+09:41:07 l4aB2 complete {'input_tokens': 24, 'output_tokens': 6681, 'cache_read_tokens': 151850, 'cache_write_tokens': 27802, 'cost_usd_list': 0.3031} 1198.5
+09:41:07 l4bB2 attempt 2 already_complete
+09:41:07 l4bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:08 l5aB2 attempt 2 already_complete
+09:41:08 l5aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:08 l5bB2 attempt 2 already_complete
+09:41:08 l5bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:08 n1aB2 attempt 2 already_complete
+09:41:08 n1aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:09 n1bB2 attempt 3 already_complete
+09:41:09 n1bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:09 n2aB2 attempt 3 already_complete
+09:41:09 n2aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:09 n2bB2 attempt 2 already_complete
+09:41:09 n2bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:10 n3aB2 attempt 2 already_complete
+09:41:10 n3aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:10 n3bB2 attempt 2 already_complete
+09:41:10 n3bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:10 n4aB2 attempt 2 already_complete
+09:41:10 n4aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:10 n4bB2 attempt 2 already_complete
+09:41:10 n4bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:10 n5aB2 attempt 2 already_complete
+09:41:10 n5aB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:10 n5bB2 attempt 2 already_complete
+09:41:10 n5bB2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:11 a1aA1 attempt 2 already_complete
+09:41:11 a1aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:11 a1bA1 attempt 2 already_complete
+09:41:11 a1bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:11 a2aA1 attempt 2 already_complete
+09:41:11 a2aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:11 a2bA1 attempt 2 already_complete
+09:41:11 a2bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:12 a3aA1 attempt 2 already_complete
+09:41:12 a3aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:12 l3bB2 attempt 3 complete
+09:41:12 l3bB2 complete {'input_tokens': 34, 'output_tokens': 10495, 'cache_read_tokens': 147584, 'cache_write_tokens': 132404, 'cost_usd_list': 0.4508} 2607.8
+09:41:12 a3bA1 attempt 2 already_complete
+09:41:12 a3bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:12 a4aA1 attempt 2 already_complete
+09:41:12 a4aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:12 a5aA1 attempt 2 already_complete
+09:41:12 a4bA1 attempt 2 already_complete
+09:41:12 a5aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:12 a4bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:12 c1aA1 attempt 2 already_complete
+09:41:12 c1aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:12 a5bA1 attempt 2 already_complete
+09:41:12 a5bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:13 c1bA1 attempt 2 already_complete
+09:41:13 c1bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:13 c2aA1 attempt 2 already_complete
+09:41:13 c2aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:13 c2bA1 attempt 2 already_complete
+09:41:13 c2bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:13 c3aA1 attempt 2 already_complete
+09:41:13 c3aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:13 c3bA1 attempt 2 already_complete
+09:41:13 c3bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:13 c4aA1 attempt 2 already_complete
+09:41:13 c4aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:13 c4bA1 attempt 2 already_complete
+09:41:13 c4bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:13 c5aA1 attempt 2 already_complete
+09:41:13 c5aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:13 c5bA1 attempt 2 already_complete
+09:41:13 c5bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:13 h1aA1 attempt 2 already_complete
+09:41:13 h1aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:13 h1bA1 attempt 2 already_complete
+09:41:13 h1bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:13 h2aA1 attempt 2 already_complete
+09:41:13 h2aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:13 h3aA1 attempt 2 already_complete
+09:41:13 h3aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:13 h2bA1 attempt 2 already_complete
+09:41:13 h2bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:13 h3bA1 attempt 2 already_complete
+09:41:13 h3bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:13 h4aA1 attempt 2 already_complete
+09:41:13 h4aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:14 h4bA1 attempt 2 already_complete
+09:41:14 h4bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:14 h5aA1 attempt 2 already_complete
+09:41:14 h5aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:14 h5bA1 attempt 2 already_complete
+09:41:14 h5bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:14 l1aA1 attempt 2 already_complete
+09:41:14 l1aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:14 l1bA1 attempt 2 already_complete
+09:41:14 l1bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:14 l2aA1 attempt 2 already_complete
+09:41:14 l2aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:14 l2bA1 attempt 2 already_complete
+09:41:14 l2bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:14 l3aA1 attempt 2 already_complete
+09:41:14 l3aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:15 l3bA1 attempt 2 already_complete
+09:41:15 l3bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:15 l4aA1 attempt 2 already_complete
+09:41:15 l4aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:15 l4bA1 attempt 2 already_complete
+09:41:15 l4bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:15 l5aA1 attempt 2 already_complete
+09:41:15 l5aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:15 l5bA1 attempt 2 already_complete
+09:41:15 l5bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:15 n1aA1 attempt 2 already_complete
+09:41:15 n1aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:15 n1bA1 attempt 2 already_complete
+09:41:15 n1bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:15 n2aA1 attempt 2 already_complete
+09:41:15 n2aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:16 n2bA1 attempt 2 already_complete
+09:41:16 n2bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:16 n3aA1 attempt 2 already_complete
+09:41:16 n3aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:16 n3bA1 attempt 2 already_complete
+09:41:16 n3bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:16 n4aA1 attempt 2 already_complete
+09:41:16 n4aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:16 n4bA1 attempt 2 already_complete
+09:41:16 n4bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:16 n5aA1 attempt 2 already_complete
+09:41:16 n5aA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:16 n5bA1 attempt 2 already_complete
+09:41:16 n5bA1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:17 a1aA2 attempt 2 already_complete
+09:41:17 a1aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:17 a1bA2 attempt 2 already_complete
+09:41:17 a1bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:17 a2aA2 attempt 2 already_complete
+09:41:17 a2aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:17 a2bA2 attempt 2 already_complete
+09:41:17 a2bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:17 a3aA2 attempt 2 already_complete
+09:41:17 a3aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:17 a3bA2 attempt 2 already_complete
+09:41:17 a3bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:17 a4aA2 attempt 2 already_complete
+09:41:17 a4aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:18 a4bA2 attempt 2 already_complete
+09:41:18 a4bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:18 a5aA2 attempt 2 already_complete
+09:41:18 a5aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:18 c1aA2 attempt 2 already_complete
+09:41:18 c1aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:18 a5bA2 attempt 2 already_complete
+09:41:18 a5bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:18 c1bA2 attempt 2 already_complete
+09:41:18 c1bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:18 c2aA2 attempt 2 already_complete
+09:41:18 c2aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:18 c2bA2 attempt 2 already_complete
+09:41:18 c2bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:18 c3aA2 attempt 2 already_complete
+09:41:18 c3aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:19 c4aA2 attempt 2 already_complete
+09:41:19 c4aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:19 c3bA2 attempt 2 already_complete
+09:41:19 c3bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:19 c4bA2 attempt 2 already_complete
+09:41:19 c4bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:19 c5aA2 attempt 2 already_complete
+09:41:19 c5aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:19 c5bA2 attempt 2 already_complete
+09:41:19 c5bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:19 h1aA2 attempt 2 already_complete
+09:41:19 h1aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:19 h1bA2 attempt 2 already_complete
+09:41:19 h1bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:19 h2aA2 attempt 2 already_complete
+09:41:19 h2aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:20 h3aA2 attempt 2 already_complete
+09:41:20 h3aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:20 h2bA2 attempt 2 already_complete
+09:41:20 h2bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:20 h3bA2 attempt 2 already_complete
+09:41:20 h3bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:20 h4aA2 attempt 2 already_complete
+09:41:20 h4aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:20 h5aA2 attempt 2 already_complete
+09:41:20 h5aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:20 h4bA2 attempt 2 already_complete
+09:41:20 h4bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:20 h5bA2 attempt 2 already_complete
+09:41:20 h5bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:20 l1aA2 attempt 2 already_complete
+09:41:20 l1aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:20 l1bA2 attempt 2 already_complete
+09:41:20 l1bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:21 l2aA2 attempt 2 already_complete
+09:41:21 l2aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:21 l2bA2 attempt 2 already_complete
+09:41:21 l2bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:21 l3aA2 attempt 2 already_complete
+09:41:21 l3aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:21 l3bA2 attempt 2 already_complete
+09:41:21 l3bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:21 l4aA2 attempt 2 already_complete
+09:41:21 l4aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:21 l4bA2 attempt 2 already_complete
+09:41:21 l4bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:21 l5aA2 attempt 2 already_complete
+09:41:21 l5aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:21 l5bA2 attempt 2 already_complete
+09:41:21 l5bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:21 n1aA2 attempt 2 already_complete
+09:41:21 n1aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:21 n1bA2 attempt 2 already_complete
+09:41:21 n1bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:22 n2aA2 attempt 2 already_complete
+09:41:22 n2aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:22 n2bA2 attempt 2 already_complete
+09:41:22 n2bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:22 n3bA2 attempt 2 already_complete
+09:41:22 n3bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:22 n3aA2 attempt 2 already_complete
+09:41:22 n3aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:22 n4aA2 attempt 2 already_complete
+09:41:22 n4aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:22 n4bA2 attempt 2 already_complete
+09:41:22 n4bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:22 n5aA2 attempt 2 already_complete
+09:41:22 n5aA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:22 n5bA2 attempt 2 already_complete
+09:41:22 n5bA2 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:22 a1aA3 attempt 2 already_complete
+09:41:22 a1aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:22 a1bA3 attempt 2 already_complete
+09:41:22 a1bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:23 a2aA3 attempt 2 already_complete
+09:41:23 a2aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:23 a2bA3 attempt 2 already_complete
+09:41:23 a2bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:23 a3aA3 attempt 2 already_complete
+09:41:23 a3aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:23 a3bA3 attempt 2 already_complete
+09:41:23 a3bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:23 a4aA3 attempt 2 already_complete
+09:41:23 a4aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:23 a4bA3 attempt 2 already_complete
+09:41:23 a4bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:23 a5aA3 attempt 2 already_complete
+09:41:23 a5aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:23 a5bA3 attempt 2 already_complete
+09:41:23 a5bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:24 c1aA3 attempt 2 already_complete
+09:41:24 c1aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:24 c1bA3 attempt 2 already_complete
+09:41:24 c1bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:24 c2aA3 attempt 2 already_complete
+09:41:24 c2aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:24 c2bA3 attempt 2 already_complete
+09:41:24 c2bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:24 c3aA3 attempt 2 already_complete
+09:41:24 c3aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:24 c3bA3 attempt 2 already_complete
+09:41:24 c3bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:24 c4aA3 attempt 2 already_complete
+09:41:24 c4aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:24 c4bA3 attempt 2 already_complete
+09:41:24 c4bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:24 c5aA3 attempt 2 already_complete
+09:41:24 c5aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:24 c5bA3 attempt 2 already_complete
+09:41:24 c5bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:25 h1aA3 attempt 2 already_complete
+09:41:25 h1aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:25 h1bA3 attempt 2 already_complete
+09:41:25 h1bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:25 h2aA3 attempt 2 already_complete
+09:41:25 h2aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:25 h2bA3 attempt 2 already_complete
+09:41:25 h2bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:25 h3aA3 attempt 2 already_complete
+09:41:25 h3aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:25 h3bA3 attempt 2 already_complete
+09:41:25 h3bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:25 h4aA3 attempt 2 already_complete
+09:41:25 h4aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:25 h4bA3 attempt 2 already_complete
+09:41:25 h4bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:25 h5aA3 attempt 2 already_complete
+09:41:25 h5aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:25 h5bA3 attempt 2 already_complete
+09:41:25 h5bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:26 l1aA3 attempt 2 already_complete
+09:41:26 l1aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:26 l1bA3 attempt 2 already_complete
+09:41:26 l1bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:26 l2aA3 attempt 2 already_complete
+09:41:26 l2aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:26 l2bA3 attempt 2 already_complete
+09:41:26 l2bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:26 l3aA3 attempt 2 already_complete
+09:41:26 l3aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:26 l3bA3 attempt 2 already_complete
+09:41:26 l3bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:26 l4aA3 attempt 2 already_complete
+09:41:26 l4aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:26 l4bA3 attempt 2 already_complete
+09:41:26 l4bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:26 l5aA3 attempt 2 already_complete
+09:41:26 l5aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:27 l5bA3 attempt 2 already_complete
+09:41:27 l5bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:27 n1aA3 attempt 2 already_complete
+09:41:27 n1aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:27 n1bA3 attempt 2 already_complete
+09:41:27 n1bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:27 n2aA3 attempt 2 already_complete
+09:41:27 n2aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:27 n2bA3 attempt 2 already_complete
+09:41:27 n2bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:27 n3aA3 attempt 2 already_complete
+09:41:27 n3aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:27 n3bA3 attempt 2 already_complete
+09:41:27 n3bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:27 n4aA3 attempt 2 already_complete
+09:41:27 n4aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:27 n4bA3 attempt 2 already_complete
+09:41:27 n4bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:28 n5aA3 attempt 2 already_complete
+09:41:28 n5aA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:28 n5bA3 attempt 2 already_complete
+09:41:28 n5bA3 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:28 a1aA4 attempt 2 already_complete
+09:41:28 a1aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:28 a1bA4 attempt 2 already_complete
+09:41:28 a1bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:28 a2aA4 attempt 2 already_complete
+09:41:28 a2aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:28 a2bA4 attempt 2 already_complete
+09:41:28 a2bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:28 a3aA4 attempt 2 already_complete
+09:41:28 a3aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:28 a3bA4 attempt 2 already_complete
+09:41:28 a3bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:28 a4aA4 attempt 2 already_complete
+09:41:28 a4aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:28 a4bA4 attempt 2 already_complete
+09:41:28 a4bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:29 a5aA4 attempt 2 already_complete
+09:41:29 a5aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:29 a5bA4 attempt 2 already_complete
+09:41:29 a5bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:29 c1aA4 attempt 2 already_complete
+09:41:29 c1aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:29 c1bA4 attempt 2 already_complete
+09:41:29 c1bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:29 c2bA4 attempt 2 already_complete
+09:41:29 c2bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:29 c2aA4 attempt 2 already_complete
+09:41:29 c2aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:29 c3bA4 attempt 2 already_complete
+09:41:29 c3bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:29 c3aA4 attempt 2 already_complete
+09:41:29 c3aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:29 c4aA4 attempt 2 already_complete
+09:41:29 c4aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:29 c4bA4 attempt 2 already_complete
+09:41:29 c4bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:29 c5aA4 attempt 2 already_complete
+09:41:29 c5aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:29 c5bA4 attempt 2 already_complete
+09:41:29 c5bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:29 h1aA4 attempt 2 already_complete
+09:41:29 h1aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:29 h1bA4 attempt 2 already_complete
+09:41:29 h1bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:29 h2bA4 attempt 2 already_complete
+09:41:29 h2bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:30 h3aA4 attempt 2 already_complete
+09:41:30 h3aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:30 h3bA4 attempt 2 already_complete
+09:41:30 h3bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:30 h4aA4 attempt 2 already_complete
+09:41:30 h4aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:30 h4bA4 attempt 2 already_complete
+09:41:30 h4bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:30 h5aA4 attempt 2 already_complete
+09:41:30 h5aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:30 h5bA4 attempt 2 already_complete
+09:41:30 h5bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:30 l1aA4 attempt 2 already_complete
+09:41:30 l1aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:30 l1bA4 attempt 2 already_complete
+09:41:30 l1bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:31 l2aA4 attempt 2 already_complete
+09:41:31 l2aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:31 l2bA4 attempt 2 already_complete
+09:41:31 l2bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:31 l3aA4 attempt 2 already_complete
+09:41:31 l3aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:31 l3bA4 attempt 2 already_complete
+09:41:31 l3bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:31 l4aA4 attempt 2 already_complete
+09:41:31 l4aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:31 l4bA4 attempt 2 already_complete
+09:41:31 l4bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:31 l5aA4 attempt 2 already_complete
+09:41:31 l5aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:31 l5bA4 attempt 2 already_complete
+09:41:31 l5bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:31 n1aA4 attempt 2 already_complete
+09:41:31 n1aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:32 n1bA4 attempt 2 already_complete
+09:41:32 n1bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:32 n2aA4 attempt 2 already_complete
+09:41:32 n2aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:32 n2bA4 attempt 2 already_complete
+09:41:32 n2bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:32 n3aA4 attempt 2 already_complete
+09:41:32 n3aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:32 n3bA4 attempt 2 already_complete
+09:41:32 n3bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:32 n4aA4 attempt 2 already_complete
+09:41:32 n4aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:32 n4bA4 attempt 2 already_complete
+09:41:32 n4bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:32 n5aA4 attempt 2 already_complete
+09:41:32 n5aA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:41:32 n5bA4 attempt 2 already_complete
+09:41:32 n5bA4 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+09:43:21 h2aA4 attempt 2 incomplete
+09:48:30 h2aA4 attempt 3 complete
+09:48:30 h2aA4 complete {'input_tokens': 48, 'output_tokens': 46167, 'cache_read_tokens': 660651, 'cache_write_tokens': 55711, 'cost_usd_list': 0.1833} 278.4
+10:05:45 h5bB2 attempt 3 complete
+10:05:45 h5bB2 complete {'input_tokens': 138, 'output_tokens': 34590, 'cache_read_tokens': 3048976, 'cache_write_tokens': 281231, 'cost_usd_list': 2.7083} 4085.1
+10:49:47 h5aB2 attempt 3 complete
+10:49:47 h5aB2 complete {'input_tokens': 66, 'output_tokens': 12456, 'cache_read_tokens': 466625, 'cache_write_tokens': 572927, 'cost_usd_list': 3.2073} 6729.7
+11:05:30 h2aB1 attempt 3 complete
+11:05:30 h2aB1 complete {'input_tokens': 252, 'output_tokens': 74744, 'cache_read_tokens': 10238722, 'cache_write_tokens': 176459, 'cost_usd_list': 0.8092} 7676.5
+12:57:38 h2aB2 attempt 3 incomplete
+12:58:08 h2aB2 incomplete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} 14402.1

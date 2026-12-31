@@ -1,0 +1,470 @@
+{
+ "family": "fluids",
+ "K": 8,
+ "tasks": {
+  "fn01": {
+   "theta_index": 66308,
+   "theta": {
+    "theta_index": 66308,
+    "blocked": {
+     "P4": "severe",
+     "P5": "severe"
+    },
+    "blockage_K": {
+     "P4": 1200.0,
+     "P5": 1200.0
+    },
+    "old_pipe_roughness_mm": 1.5,
+    "demand_multiplier_J10": 0.6,
+    "demand_multiplier_J11": 0.85,
+    "pump_wear_factor": 1.0,
+    "district_demand_factor": 1.1
+   },
+   "seed": 2016831394984123688,
+   "draws": 1,
+   "n_ok_designs": 12,
+   "frac_ok_designs": 0.0003252032520325203
+  },
+  "fn02": {
+   "theta_index": 13026,
+   "theta": {
+    "theta_index": 13026,
+    "blocked": {
+     "P1": "moderate",
+     "P9": "moderate"
+    },
+    "blockage_K": {
+     "P1": 150.0,
+     "P9": 150.0
+    },
+    "old_pipe_roughness_mm": 4.0,
+    "demand_multiplier_J10": 1.6,
+    "demand_multiplier_J11": 0.85,
+    "pump_wear_factor": 1.0,
+    "district_demand_factor": 0.9
+   },
+   "seed": 8599172663690549776,
+   "draws": 1,
+   "n_ok_designs": 10,
+   "frac_ok_designs": 0.00027100271002710027
+  },
+  "fn03": {
+   "theta_index": 104176,
+   "theta": {
+    "theta_index": 104176,
+    "blocked": {
+     "P6": "severe",
+     "P9": "severe"
+    },
+    "blockage_K": {
+     "P6": 1200.0,
+     "P9": 1200.0
+    },
+    "old_pipe_roughness_mm": 1.5,
+    "demand_multiplier_J10": 1.1,
+    "demand_multiplier_J11": 1.1,
+    "pump_wear_factor": 0.93,
+    "district_demand_factor": 1.0
+   },
+   "seed": 237178587905093383,
+   "draws": 1,
+   "n_ok_designs": 123,
+   "frac_ok_designs": 0.0033333333333333335
+  },
+  "fn04": {
+   "theta_index": 80679,
+   "theta": {
+    "theta_index": 80679,
+    "blocked": {
+     "P4": "severe",
+     "P13": "severe"
+    },
+    "blockage_K": {
+     "P4": 1200.0,
+     "P13": 1200.0
+    },
+    "old_pipe_roughness_mm": 0.5,
+    "demand_multiplier_J10": 1.6,
+    "demand_multiplier_J11": 0.85,
+    "pump_wear_factor": 0.93,
+    "district_demand_factor": 0.9
+   },
+   "seed": 7579254990078226582,
+   "draws": 1,
+   "n_ok_designs": 21,
+   "frac_ok_designs": 0.0005691056910569106
+  },
+  "fn05": {
+   "theta_index": 139706,
+   "theta": {
+    "theta_index": 139706,
+    "blocked": {
+     "P9": "severe",
+     "P11": "moderate"
+    },
+    "blockage_K": {
+     "P9": 1200.0,
+     "P11": 150.0
+    },
+    "old_pipe_roughness_mm": 1.5,
+    "demand_multiplier_J10": 0.85,
+    "demand_multiplier_J11": 1.6,
+    "pump_wear_factor": 1.0,
+    "district_demand_factor": 1.1
+   },
+   "seed": 2011707141532616460,
+   "draws": 3,
+   "n_ok_designs": 2,
+   "frac_ok_designs": 5.4200542005420054e-05
+  },
+  "fn06": {
+   "theta_index": 134236,
+   "theta": {
+    "theta_index": 134236,
+    "blocked": {
+     "P8": "severe",
+     "P13": "moderate"
+    },
+    "blockage_K": {
+     "P8": 1200.0,
+     "P13": 150.0
+    },
+    "old_pipe_roughness_mm": 0.5,
+    "demand_multiplier_J10": 1.6,
+    "demand_multiplier_J11": 1.1,
+    "pump_wear_factor": 0.93,
+    "district_demand_factor": 1.0
+   },
+   "seed": 12336533046175977448,
+   "draws": 1,
+   "n_ok_designs": 207,
+   "frac_ok_designs": 0.005609756097560975
+  },
+  "fn07": {
+   "theta_index": 156710,
+   "theta": {
+    "theta_index": 156710,
+    "blocked": {
+     "P11": "moderate",
+     "P14": "moderate"
+    },
+    "blockage_K": {
+     "P11": 150.0,
+     "P14": 150.0
+    },
+    "old_pipe_roughness_mm": 0.5,
+    "demand_multiplier_J10": 1.35,
+    "demand_multiplier_J11": 1.35,
+    "pump_wear_factor": 1.0,
+    "district_demand_factor": 1.1
+   },
+   "seed": 12292054555834152664,
+   "draws": 1,
+   "n_ok_designs": 21,
+   "frac_ok_designs": 0.0005691056910569106
+  },
+  "fn08": {
+   "theta_index": 128338,
+   "theta": {
+    "theta_index": 128338,
+    "blocked": {
+     "P8": "moderate",
+     "P10": "severe"
+    },
+    "blockage_K": {
+     "P8": 150.0,
+     "P10": 1200.0
+    },
+    "old_pipe_roughness_mm": 0.5,
+    "demand_multiplier_J10": 1.1,
+    "demand_multiplier_J11": 1.6,
+    "pump_wear_factor": 0.93,
+    "district_demand_factor": 1.0
+   },
+   "seed": 2451337571795461524,
+   "draws": 1,
+   "n_ok_designs": 146,
+   "frac_ok_designs": 0.003956639566395664
+  },
+  "fn09": {
+   "theta_index": 114247,
+   "theta": {
+    "theta_index": 114247,
+    "blocked": {
+     "P7": "moderate",
+     "P8": "severe"
+    },
+    "blockage_K": {
+     "P7": 150.0,
+     "P8": 1200.0
+    },
+    "old_pipe_roughness_mm": 4.0,
+    "demand_multiplier_J10": 1.35,
+    "demand_multiplier_J11": 0.85,
+    "pump_wear_factor": 1.0,
+    "district_demand_factor": 1.0
+   },
+   "seed": 7484776008406586765,
+   "draws": 5,
+   "n_ok_designs": 1,
+   "frac_ok_designs": 2.7100271002710027e-05
+  },
+  "fn10": {
+   "theta_index": 3223,
+   "theta": {
+    "theta_index": 3223,
+    "blocked": {
+     "P1": "severe",
+     "P3": "severe"
+    },
+    "blockage_K": {
+     "P1": 1200.0,
+     "P3": 1200.0
+    },
+    "old_pipe_roughness_mm": 0.5,
+    "demand_multiplier_J10": 1.1,
+    "demand_multiplier_J11": 1.1,
+    "pump_wear_factor": 1.0,
+    "district_demand_factor": 1.0
+   },
+   "seed": 2048581007585378787,
+   "draws": 1,
+   "n_ok_designs": 4,
+   "frac_ok_designs": 0.00010840108401084011
+  },
+  "fn11": {
+   "theta_index": 41857,
+   "theta": {
+    "theta_index": 41857,
+    "blocked": {
+     "P2": "moderate",
+     "P13": "severe"
+    },
+    "blockage_K": {
+     "P2": 150.0,
+     "P13": 1200.0
+    },
+    "old_pipe_roughness_mm": 0.5,
+    "demand_multiplier_J10": 0.6,
+    "demand_multiplier_J11": 0.85,
+    "pump_wear_factor": 1.0,
+    "district_demand_factor": 1.0
+   },
+   "seed": 10743403262216774773,
+   "draws": 1,
+   "n_ok_designs": 22,
+   "frac_ok_designs": 0.0005962059620596206
+  },
+  "fn12": {
+   "theta_index": 109207,
+   "theta": {
+    "theta_index": 109207,
+    "blocked": {
+     "P6": "severe",
+     "P12": "moderate"
+    },
+    "blockage_K": {
+     "P6": 1200.0,
+     "P12": 150.0
+    },
+    "old_pipe_roughness_mm": 4.0,
+    "demand_multiplier_J10": 0.6,
+    "demand_multiplier_J11": 0.85,
+    "pump_wear_factor": 1.0,
+    "district_demand_factor": 1.0
+   },
+   "seed": 14001280373702406266,
+   "draws": 1,
+   "n_ok_designs": 32,
+   "frac_ok_designs": 0.0008672086720867209
+  },
+  "fn13": {
+   "theta_index": 124668,
+   "theta": {
+    "theta_index": 124668,
+    "blocked": {
+     "P7": "moderate",
+     "P14": "severe"
+    },
+    "blockage_K": {
+     "P7": 150.0,
+     "P14": 1200.0
+    },
+    "old_pipe_roughness_mm": 0.5,
+    "demand_multiplier_J10": 0.6,
+    "demand_multiplier_J11": 1.35,
+    "pump_wear_factor": 1.0,
+    "district_demand_factor": 0.9
+   },
+   "seed": 16620980156524481613,
+   "draws": 1,
+   "n_ok_designs": 184,
+   "frac_ok_designs": 0.004986449864498645
+  },
+  "fn14": {
+   "theta_index": 154921,
+   "theta": {
+    "theta_index": 154921,
+    "blocked": {
+     "P11": "moderate",
+     "P13": "moderate"
+    },
+    "blockage_K": {
+     "P11": 150.0,
+     "P13": 150.0
+    },
+    "old_pipe_roughness_mm": 0.5,
+    "demand_multiplier_J10": 1.6,
+    "demand_multiplier_J11": 0.6,
+    "pump_wear_factor": 1.0,
+    "district_demand_factor": 1.0
+   },
+   "seed": 16099992437076250720,
+   "draws": 1,
+   "n_ok_designs": 1046,
+   "frac_ok_designs": 0.02834688346883469
+  },
+  "fn15": {
+   "theta_index": 109036,
+   "theta": {
+    "theta_index": 109036,
+    "blocked": {
+     "P6": "severe",
+     "P12": "moderate"
+    },
+    "blockage_K": {
+     "P6": 1200.0,
+     "P12": 150.0
+    },
+    "old_pipe_roughness_mm": 0.5,
+    "demand_multiplier_J10": 1.6,
+    "demand_multiplier_J11": 1.1,
+    "pump_wear_factor": 0.93,
+    "district_demand_factor": 1.0
+   },
+   "seed": 18271677792433199830,
+   "draws": 1,
+   "n_ok_designs": 206,
+   "frac_ok_designs": 0.005582655826558266
+  },
+  "fn16": {
+   "theta_index": 82560,
+   "theta": {
+    "theta_index": 82560,
+    "blocked": {
+     "P4": "severe",
+     "P14": "severe"
+    },
+    "blockage_K": {
+     "P4": 1200.0,
+     "P14": 1200.0
+    },
+    "old_pipe_roughness_mm": 1.5,
+    "demand_multiplier_J10": 1.1,
+    "demand_multiplier_J11": 0.6,
+    "pump_wear_factor": 1.0,
+    "district_demand_factor": 0.9
+   },
+   "seed": 12497033565648096173,
+   "draws": 2,
+   "n_ok_designs": 21,
+   "frac_ok_designs": 0.0005691056910569106
+  },
+  "fn17": {
+   "theta_index": 156855,
+   "theta": {
+    "theta_index": 156855,
+    "blocked": {
+     "P11": "moderate",
+     "P14": "moderate"
+    },
+    "blockage_K": {
+     "P11": 150.0,
+     "P14": 150.0
+    },
+    "old_pipe_roughness_mm": 1.5,
+    "demand_multiplier_J10": 1.35,
+    "demand_multiplier_J11": 1.1,
+    "pump_wear_factor": 0.93,
+    "district_demand_factor": 0.9
+   },
+   "seed": 3790150454348811368,
+   "draws": 1,
+   "n_ok_designs": 762,
+   "frac_ok_designs": 0.02065040650406504
+  },
+  "fn18": {
+   "theta_index": 162544,
+   "theta": {
+    "theta_index": 162544,
+    "blocked": {
+     "P13": "moderate",
+     "P14": "severe"
+    },
+    "blockage_K": {
+     "P13": 150.0,
+     "P14": 1200.0
+    },
+    "old_pipe_roughness_mm": 0.5,
+    "demand_multiplier_J10": 1.35,
+    "demand_multiplier_J11": 0.6,
+    "pump_wear_factor": 0.93,
+    "district_demand_factor": 1.0
+   },
+   "seed": 15561207709302221481,
+   "draws": 1,
+   "n_ok_designs": 180,
+   "frac_ok_designs": 0.004878048780487805
+  },
+  "fn19": {
+   "theta_index": 1839,
+   "theta": {
+    "theta_index": 1839,
+    "blocked": {
+     "P1": "moderate",
+     "P3": "moderate"
+    },
+    "blockage_K": {
+     "P1": 150.0,
+     "P3": 150.0
+    },
+    "old_pipe_roughness_mm": 0.5,
+    "demand_multiplier_J10": 0.85,
+    "demand_multiplier_J11": 0.85,
+    "pump_wear_factor": 0.93,
+    "district_demand_factor": 0.9
+   },
+   "seed": 10706404003528787397,
+   "draws": 2,
+   "n_ok_designs": 334,
+   "frac_ok_designs": 0.009051490514905149
+  },
+  "fn20": {
+   "theta_index": 13808,
+   "theta": {
+    "theta_index": 13808,
+    "blocked": {
+     "P1": "severe",
+     "P9": "moderate"
+    },
+    "blockage_K": {
+     "P1": 1200.0,
+     "P9": 150.0
+    },
+    "old_pipe_roughness_mm": 4.0,
+    "demand_multiplier_J10": 0.6,
+    "demand_multiplier_J11": 0.85,
+    "pump_wear_factor": 1.0,
+    "district_demand_factor": 1.1
+   },
+   "seed": 7037923142384702478,
+   "draws": 1,
+   "n_ok_designs": 4,
+   "frac_ok_designs": 0.00010840108401084011
+  }
+ },
+ "provenance": {
+  "fresh": true,
+  "seed_scheme": "mti-task-v2"
+ }
+}

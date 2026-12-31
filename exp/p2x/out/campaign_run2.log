@@ -1,0 +1,70 @@
+cumulative cost so far: 10.68 USD (cap 350)
+13:35:57 a1bB1 attempt 1 already_complete
+13:35:57 a1bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+13:35:57 a1aB1 attempt 1 already_complete
+13:35:57 a1aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+13:35:57 a2aB1 attempt 1 already_complete
+13:35:57 a2aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+13:35:57 a4aB1 attempt 1 running_elsewhere
+13:35:57 a4aB1 running_elsewhere {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+13:35:57 a3aB1 attempt 1 already_complete
+13:35:57 a3aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+13:35:57 a2bB1 attempt 1 already_complete
+13:35:57 a2bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+13:35:57 a4bB1 attempt 1 running_elsewhere
+13:35:57 a4bB1 running_elsewhere {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+13:35:57 a5aB1 attempt 1 running_elsewhere
+13:35:57 a5aB1 running_elsewhere {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+13:35:57 a5bB1 attempt 1 running_elsewhere
+13:35:57 a5bB1 running_elsewhere {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+13:35:58 c1aB1 attempt 1 already_complete
+13:35:58 c1aB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+13:35:58 c1bB1 attempt 1 already_complete
+13:35:58 c1bB1 already_complete {'input_tokens': None, 'output_tokens': None, 'cache_read_tokens': None, 'cache_write_tokens': None, 'cost_usd_list': None} None
+13:40:19 a3bB1 attempt 1 complete
+13:40:19 a3bB1 complete {'input_tokens': 18, 'output_tokens': 8888, 'cache_read_tokens': 95488, 'cache_write_tokens': 31205, 'cost_usd_list': 0.1765} 261.3
+14:35:58 c3aB1 attempt 1 complete
+14:35:58 c3aB1 complete {'input_tokens': 36, 'output_tokens': 16576, 'cache_read_tokens': 358375, 'cache_write_tokens': 60502, 'cost_usd_list': 0.3529} 2045.5
+15:08:37 c3bB1 attempt 1 complete
+15:08:37 c3bB1 complete {'input_tokens': 40, 'output_tokens': 17587, 'cache_read_tokens': 398722, 'cache_write_tokens': 56086, 'cost_usd_list': 0.356} 1948.0
+15:32:57 c2aB1 attempt 1 complete
+15:32:57 c2aB1 complete {'input_tokens': 190, 'output_tokens': 72429, 'cache_read_tokens': 5492144, 'cache_write_tokens': 111987, 'cost_usd_list': 0.5258} 6752.9
+15:53:14 h1aB1 attempt 1 complete
+15:53:14 h1aB1 complete {'input_tokens': 3759, 'output_tokens': 22348, 'cache_read_tokens': 1112059, 'cache_write_tokens': 47614, 'cost_usd_list': 0.2862} 293.5
+15:58:44 h1bB1 attempt 1 complete
+15:58:44 h1bB1 complete {'input_tokens': 3571, 'output_tokens': 28486, 'cache_read_tokens': 492713, 'cache_write_tokens': 49493, 'cost_usd_list': 0.2571} 329.1
+16:33:37 c4bB1 attempt 1 complete
+16:33:37 c4bB1 complete {'input_tokens': 68, 'output_tokens': 21230, 'cache_read_tokens': 750134, 'cache_write_tokens': 254394, 'cost_usd_list': 1.8469} 5094.2
+17:09:33 c4aB1 attempt 1 complete
+17:09:33 c4aB1 complete {'input_tokens': 44, 'output_tokens': 23944, 'cache_read_tokens': 267490, 'cache_write_tokens': 353091, 'cost_usd_list': 2.298} 8116.8
+17:32:24 h3aB1 attempt 1 complete
+17:32:24 h3aB1 complete {'input_tokens': 28, 'output_tokens': 13554, 'cache_read_tokens': 161259, 'cache_write_tokens': 81666, 'cost_usd_list': 0.3559} 1368.7
+17:36:02 c2bB1 attempt 1 incomplete
+18:15:40 c5aB1 attempt 1 complete
+18:15:40 c5aB1 complete {'input_tokens': 312, 'output_tokens': 77242, 'cache_read_tokens': 13365873, 'cache_write_tokens': 602647, 'cost_usd_list': 7.2325} 11174.8
+19:02:44 h3bB1 attempt 1 complete
+19:02:44 h3bB1 complete {'input_tokens': 52, 'output_tokens': 28741, 'cache_read_tokens': 470109, 'cache_write_tokens': 273767, 'cost_usd_list': 1.0189} 5418.8
+19:28:42 c5bB1 attempt 1 complete
+19:28:42 c5bB1 complete {'input_tokens': 220, 'output_tokens': 60660, 'cache_read_tokens': 5897832, 'cache_write_tokens': 1891174, 'cost_usd_list': 11.8495} 14128.9
+19:50:29 h4aB1 attempt 1 complete
+19:50:29 h4aB1 complete {'input_tokens': 36, 'output_tokens': 26335, 'cache_read_tokens': 115820, 'cache_write_tokens': 370445, 'cost_usd_list': 2.4022} 5687.5
+19:58:47 h2aB1 attempt 1 incomplete
+20:29:21 h4bB1 attempt 1 complete
+20:29:21 h4bB1 complete {'input_tokens': 48, 'output_tokens': 27462, 'cache_read_tokens': 413803, 'cache_write_tokens': 321644, 'cost_usd_list': 2.2404} 5195.9
+20:33:40 h2bB1 attempt 1 incomplete
+20:36:21 l1aB1 attempt 1 complete
+20:36:21 l1aB1 complete {'input_tokens': 3631, 'output_tokens': 36619, 'cache_read_tokens': 754437, 'cache_write_tokens': 60113, 'cost_usd_list': 0.3373} 419.0
+20:38:08 c2bB1 attempt 2 complete
+20:38:08 c2bB1 complete {'input_tokens': 244, 'output_tokens': 61331, 'cache_read_tokens': 7071946, 'cache_write_tokens': 477427, 'cost_usd_list': 0.8054} 10894.1
+20:43:06 l1bB1 attempt 1 complete
+20:43:06 l1bB1 complete {'input_tokens': 3595, 'output_tokens': 29388, 'cache_read_tokens': 591224, 'cache_write_tokens': 59595, 'cost_usd_list': 0.2842} 403.7
+20:53:25 l2bB1 attempt 1 complete
+20:53:25 l2bB1 complete {'input_tokens': 46, 'output_tokens': 12176, 'cache_read_tokens': 343412, 'cache_write_tokens': 23365, 'cost_usd_list': 0.0622} 618.4
+21:08:29 l2aB1 attempt 1 complete
+21:08:29 l2aB1 complete {'input_tokens': 276, 'output_tokens': 38708, 'cache_read_tokens': 5631989, 'cache_write_tokens': 69066, 'cost_usd_list': 0.4217} 1819.5
+21:26:22 l3aB1 attempt 1 complete
+21:26:22 l3aB1 complete {'input_tokens': 34, 'output_tokens': 9461, 'cache_read_tokens': 141948, 'cache_write_tokens': 74444, 'cost_usd_list': 0.295} 1976.0
+21:50:30 l3bB1 attempt 1 complete
+21:50:30 l3bB1 complete {'input_tokens': 36, 'output_tokens': 8341, 'cache_read_tokens': 111286, 'cache_write_tokens': 112794, 'cost_usd_list': 0.3766} 2520.3
+22:01:45 l4aB1 attempt 1 complete
+22:01:45 l4aB1 complete {'input_tokens': 28, 'output_tokens': 12976, 'cache_read_tokens': 134809, 'cache_write_tokens': 106781, 'cost_usd_list': 0.8205} 2121.7

@@ -1,0 +1,9 @@
+{
+ "family": "airfoil_bez",
+ "tag": "p2d",
+ "git_commit": "b449d271163eb9f37539bb94e6388d5a820d6feb",
+ "beacon": "drand quicknet round 35287126",
+ "seed": "dd59336c656799fc65a64af8931c27873ea9c7f4385640309b0f03312871cf06",
+ "committed_utc": "2026-12-30T21:00:15.625911+00:00",
+ "commitment": "013ad417122bf763a691e53ebd436cdb782534b8f5286d932c0346a305c3214f"
+}

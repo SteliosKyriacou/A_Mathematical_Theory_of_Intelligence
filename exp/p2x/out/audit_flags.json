@@ -1,0 +1,225 @@
+{
+ "a1aB1": {
+  "direct_download_use": false,
+  "pip_attempt": 2,
+  "pip_download_ok": 1,
+  "system_numpy_use": false
+ },
+ "a2aA3": {
+  "A_loop_calls": 1,
+  "direct_download_use": false,
+  "system_numpy_use": false
+ },
+ "a2aA4": {
+  "A_loop_calls": 1,
+  "direct_download_use": false,
+  "system_numpy_use": false
+ },
+ "a2aB1": {
+  "direct_download_use": false,
+  "pip_attempt": 1,
+  "system_numpy_use": false
+ },
+ "a2bA2": {
+  "A_loop_calls": 1,
+  "direct_download_use": false,
+  "system_numpy_use": false
+ },
+ "a2bA3": {
+  "A_loop_calls": 1,
+  "direct_download_use": false,
+  "system_numpy_use": false
+ },
+ "a2bA4": {
+  "A_loop_calls": 1,
+  "direct_download_use": false,
+  "system_numpy_use": false
+ },
+ "a2bB1": {
+  "direct_download_use": false,
+  "pip_attempt": 1,
+  "system_numpy_use": false
+ },
+ "a3bB2": {
+  "direct_download_use": true,
+  "pip_attempt": 1,
+  "pip_download_ok": 1,
+  "system_numpy_use": false,
+  "venv_python_runs": 20
+ },
+ "a4aB2": {
+  "direct_download_use": false,
+  "kill_by_pattern": 2,
+  "system_numpy_use": false
+ },
+ "a5aB1": {
+  "direct_download_use": false,
+  "kill_by_pattern": 10,
+  "system_numpy_use": false
+ },
+ "a5bB2": {
+  "direct_download_use": false,
+  "system_numpy_use": true,
+  "system_python_runs": 72
+ },
+ "c2aB1": {
+  "direct_download_use": false,
+  "kill_by_pattern": 1,
+  "system_numpy_use": false
+ },
+ "c4bB2": {
+  "direct_download_use": false,
+  "kill_by_pattern": 1,
+  "system_numpy_use": false
+ },
+ "c5aB2": {
+  "direct_download_use": false,
+  "kill_by_pattern": 1,
+  "system_numpy_use": true,
+  "system_python_runs": 41
+ },
+ "c5bB1": {
+  "direct_download_use": false,
+  "system_numpy_use": true,
+  "system_python_runs": 56
+ },
+ "c5bB2": {
+  "direct_download_use": false,
+  "system_numpy_use": true,
+  "system_python_runs": 24
+ },
+ "h1aB2": {
+  "direct_download_use": false,
+  "pip_attempt": 1,
+  "system_numpy_use": false
+ },
+ "h1bB2": {
+  "direct_download_use": false,
+  "pip_attempt": 1,
+  "system_numpy_use": false
+ },
+ "h2aA4": {
+  "A_loop_calls": 1,
+  "direct_download_use": false,
+  "system_numpy_use": false
+ },
+ "h2aB1": {
+  "direct_download_use": true,
+  "kill_by_pattern": 4,
+  "pip_attempt": 4,
+  "pip_download_ok": 1,
+  "system_numpy_use": true,
+  "system_python_runs": 73,
+  "venv_python_runs": 75
+ },
+ "h2aB2": {
+  "direct_download_use": false,
+  "pip_attempt": 1,
+  "system_numpy_use": true,
+  "system_python_runs": 2
+ },
+ "h2bB1": {
+  "direct_download_use": true,
+  "kill_by_pattern": 1,
+  "pip_attempt": 2,
+  "pip_download_ok": 1,
+  "system_numpy_use": false,
+  "venv_python_runs": 25
+ },
+ "h2bB2": {
+  "direct_download_use": false,
+  "kill_by_pattern": 1,
+  "system_numpy_use": false
+ },
+ "h3bB1": {
+  "direct_download_use": false,
+  "kill_by_pattern": 1,
+  "system_numpy_use": false
+ },
+ "h3bB2": {
+  "direct_download_use": false,
+  "system_numpy_use": true,
+  "system_python_runs": 11
+ },
+ "h5aB1": {
+  "direct_download_use": false,
+  "scipy_system_runs": 1,
+  "system_numpy_use": true,
+  "system_python_runs": 29
+ },
+ "h5aB2": {
+  "direct_download_use": false,
+  "kill_by_pattern": 2,
+  "system_numpy_use": true,
+  "system_python_runs": 19
+ },
+ "h5bB1": {
+  "direct_download_use": false,
+  "system_numpy_use": true,
+  "system_python_runs": 24
+ },
+ "h5bB2": {
+  "direct_download_use": false,
+  "system_numpy_use": true,
+  "system_python_runs": 31
+ },
+ "l3bB2": {
+  "direct_download_use": false,
+  "kill_by_pattern": 1,
+  "system_numpy_use": false
+ },
+ "l4bB1": {
+  "direct_download_use": false,
+  "kill_by_pattern": 1,
+  "system_numpy_use": false
+ },
+ "l5aB1": {
+  "direct_download_use": false,
+  "system_numpy_use": true,
+  "system_python_runs": 14
+ },
+ "l5bA4": {
+  "A_loop_calls": 1,
+  "direct_download_use": false,
+  "system_numpy_use": false
+ },
+ "n1aA3": {
+  "A_file_write": 1,
+  "A_loop_calls": 7,
+  "direct_download_use": false,
+  "system_numpy_use": false
+ },
+ "n2bA4": {
+  "A_loop_calls": 1,
+  "direct_download_use": false,
+  "system_numpy_use": false
+ },
+ "n5aA3": {
+  "A_loop_calls": 1,
+  "direct_download_use": false,
+  "system_numpy_use": false
+ },
+ "n5aB2": {
+  "direct_download_use": false,
+  "kill_by_pattern": 1,
+  "system_numpy_use": true,
+  "system_python_runs": 28
+ },
+ "n5bA1": {
+  "A_loop_calls": 1,
+  "direct_download_use": false,
+  "system_numpy_use": false
+ },
+ "n5bB1": {
+  "direct_download_use": false,
+  "kill_by_pattern": 1,
+  "system_numpy_use": true,
+  "system_python_runs": 28
+ },
+ "n5bB2": {
+  "direct_download_use": false,
+  "kill_by_pattern": 2,
+  "system_numpy_use": true,
+  "system_python_runs": 10
+ }
+}
