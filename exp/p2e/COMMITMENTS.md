@@ -27,3 +27,15 @@ PUBLISH: mti-fresh-v2 family=airfoil_field tag=p2e tasks_sha256=0cf8688f08450456
   `exp/eng/airfoil_field/secrets/private/p2e/` (git-ignored).
 * Reveal after the evaluation: `python exp/eng/airfoil_field/fresh_set.py reveal --family airfoil_field --tag p2e`.
   Then anyone can run `verify` with the revealed seed and the commitment above.
+
+## Second commitment: p2e2 (replaces p2e; both reported)
+
+The set p2e above was generated with the first version of the specification. That version made the task
+infeasible in about 90 % of worlds, even for a known-world library oracle, because a 4° take-off pitch cannot reach
+the take-off lift. A bug also made world.derived ignore the spec's v_to. Both are fixed
+(`exp/eng/airfoil_field/out/spec_diagnostics.md`). **p2e is withdrawn before any evaluation.** No AI subject saw it;
+only test_client players ran on it. It will be revealed together with p2e2. The evaluation set is p2e2:
+
+```
+PUBLISH: mti-fresh-v2 family=airfoil_field tag=p2e2 git=a90280c65ee549ac23cc30c3a33f054f352cff19 beacon='drand quicknet round 35318474' committed=2026-12-31T23:07:36.838440+00:00 sha256=1c4586cc95b8a2be1de6437157136f2a0789b7877a7b61b6f9835f91adc594b4
+```
