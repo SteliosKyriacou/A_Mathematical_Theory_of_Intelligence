@@ -146,6 +146,20 @@ open MTI MTI.DTree MTI.Circuit
 #print axioms MTI.Compute.chain_value_earlier
 #print axioms MTI.Compute.chain_bayes_later
 #print axioms MTI.Compute.control_decomposition
+-- Interp.lean (interpretation vs decision)
+#print axioms MTI.Interp.interp_identity
+#print axioms MTI.Interp.sqv_le_bv
+#print axioms MTI.Interp.sav_le_bv
+#print axioms MTI.Interp.sav_consistent
+#print axioms MTI.Interp.sav_eq_success
+#print axioms MTI.Interp.goal_bound
+#print axioms MTI.Interp.val_le_mul
+#print axioms MTI.Interp.hilbert_bound
+#print axioms MTI.Interp.interp_bound_avg
+#print axioms MTI.Interp.agent_gain_avg
+#print axioms MTI.Interp.hilbert_tight
+#print axioms MTI.Interp.wrong_prior_ratio
+#print axioms MTI.Interp.regret_bregman
 -- Circuit.lean
 #print axioms equiv_iff
 #print axioms equiv_iff_denote

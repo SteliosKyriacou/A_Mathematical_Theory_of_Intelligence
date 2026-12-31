@@ -1,0 +1,38 @@
+{
+ "agent": "trust+noisy",
+ "truth": {
+  "Gamma": 0.4498549180217939,
+  "L_int": 0.0012562949023330718,
+  "L_dec": 0.2686999652899847,
+  "L_int_identify": 0.0,
+  "EKL_boards": 15.222412630625916,
+  "EKL_tile_marginals": 23.635163900104356,
+  "dH_max": 83.6920585576307,
+  "dH_avg": 79.67717425337875,
+  "identity_err": 2.7755575615628914e-16
+ },
+ "coverage": {
+  "100": {
+   "int_post": 0.76,
+   "dec_post": 0.945,
+   "int_real": 0.775,
+   "dec_real": 0.94,
+   "kl": 0.95,
+   "width_int_post": 0.002752981380942367,
+   "width_dec_post": 0.20622244119920374,
+   "width_int_real": 0.1930886186641262,
+   "width_dec_real": 0.5259925793970834
+  },
+  "400": {
+   "int_post": 0.885,
+   "dec_post": 0.96,
+   "int_real": 0.92,
+   "dec_real": 0.94,
+   "kl": 0.965,
+   "width_int_post": 0.001533538616709984,
+   "width_dec_post": 0.10284260597223013,
+   "width_int_real": 0.10154536934327335,
+   "width_dec_real": 0.2542028074654341
+  }
+ }
+}
