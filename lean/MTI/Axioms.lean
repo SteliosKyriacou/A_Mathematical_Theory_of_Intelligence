@@ -160,6 +160,26 @@ open MTI MTI.DTree MTI.Circuit
 #print axioms MTI.Interp.hilbert_tight
 #print axioms MTI.Interp.wrong_prior_ratio
 #print axioms MTI.Interp.regret_bregman
+-- Decomp.lean (V3: five-component decomposition, knowledge, measurement)
+#print axioms MTI.Decomp.five_term_identity
+#print axioms MTI.Decomp.blindValue_meta
+#print axioms MTI.Decomp.knowledge_theorem
+#print axioms MTI.Decomp.knowledge_theorem_joint
+#print axioms MTI.Decomp.bv_null
+#print axioms MTI.Decomp.zero_budget_reduction
+#print axioms MTI.Decomp.wrong_prior_bound
+#print axioms MTI.Decomp.val_Jx
+#print axioms MTI.Decomp.val_qx
+#print axioms MTI.Decomp.bv_Jx
+#print axioms MTI.Decomp.split_not_identified
+#print axioms MTI.Decomp.negative_decision_loss
+#print axioms MTI.Decomp.val_eq_zero_of_mass
+#print axioms MTI.Decomp.rb_unbiased
+#print axioms MTI.Decomp.rb_second_moment
+#print axioms MTI.Decomp.hybrid_telescope
+#print axioms MTI.Decomp.step_split
+#print axioms MTI.Decomp.pipeline_price_le
+#print axioms MTI.Decomp.gamma_unique
 -- Circuit.lean
 #print axioms equiv_iff
 #print axioms equiv_iff_denote
