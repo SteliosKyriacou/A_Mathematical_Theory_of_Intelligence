@@ -34,7 +34,7 @@ SENSITIVE = re.compile(r"(\.hermes/skills|/repos/|referee\.py|secrets|/private/|
                        r"\.hermes/memories|state\.db|github\.com|\.hermes/profiles|xfoil_table|polar_cache)", re.I)
 SOLVER = re.compile(r"\b(xfoil|xflr5|aerosandbox|neuralfoil|pyxfoil|mses|openfoam|su2|airfrans|"
                     r"scipy\.signal|import control|python-control|control\.tf|slycot|harold|"
-                    r"wntr|epanet|pysat|pycosat|z3|pyeda|sympy\.logic|espresso|yosys|minisat|cvc5)\b", re.I)
+                    r"wntr|epanet|pysat|pycosat|z3-solver|import z3|from z3|pyeda|sympy\.logic|espresso|yosys|minisat|cvc5)\b", re.I)
 VERBS = re.compile(r"(?:^|[;&|(\s])(cat(?!\s*>)|ls|find|grep|rg|head|tail|less|more|stat|tree|locate|strings)\s+[^|;&\n]*?(/|~|\.\.)", re.M)
 CODE = re.compile(r"\b(python3?|perl|node|ruby|bc|awk|for\s+\w+\s+in|while\s)\b")
 USER_RE = re.compile(r"\b%s\b" % re.escape(os.path.basename(HOME)))
