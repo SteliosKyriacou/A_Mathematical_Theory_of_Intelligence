@@ -1,0 +1,329 @@
+% ---- Build variants -------------------------------------------------------
+% main.tex            -> main.pdf            : full, non-anonymous version (JMLR style; human author + Claude agent roles)
+% main_submission.tex -> main_submission.pdf : ANONYMIZED TMLR submission (official tmlr.sty, anonymous mode);
+%                                              defines \submissionbuild before \input{main}
+% Build: ../../tectonic main.tex ; ../../tectonic main_submission.tex
+% Every number in this paper is traced to a file in NUMBERS.md; derived numbers: results/p2a_derived.json
+% (scripts/p2a_numbers.py, which also writes the figures and the table rows tab_*_rows.tex).
+\newif\ifsubmission
+\submissionfalse
+\ifdefined\submissionbuild \submissiontrue \fi
+
+\ifsubmission
+\documentclass[10pt]{article}
+\usepackage{tmlr}
+\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\else
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\fi
+
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{url}
+\usepackage[htt]{hyphenat}
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+\setlist{itemsep=2pt,topsep=4pt}
+
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\Rmax}{R_{\max}}
+\newcommand{\model}[1]{\texttt{#1}}
+
+\ifsubmission
+\newcommand{\repo}{the anonymized code and data archive supplied as supplementary material}
+\else
+\newcommand{\repo}{the public repository \url{https://github.com/SteliosKyriacou/A_Mathematical_Theory_of_Intelligence}}
+\ShortHeadings{Black-Box Logic Design at the Information Bound}{Kyriacou and Claude}
+\firstpageno{1}
+\fi
+
+\newcommand{\aimark}{\textsuperscript{$\ast$}}
+
+\begin{document}
+
+\title{Black-Box Logic Design at the Information Bound:\\ Five Language Models on Hard and Noisy Budgets}
+
+\ifsubmission
+\author{}
+\else
+\author{\name Stylianos Kyriacou \\
+       \addr \url{https://stylianoskyriacou.ai/}, Palo Alto, CA, USA
+       \AND
+       \begin{tabular}{@{}l@{\hspace{0.9em}}l@{\hspace{0.9em}}l@{}}
+       \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark\\
+       \addr orchestrating agent & \addr campaign and audit agents & \addr manuscript agent
+       \end{tabular}}
+\fi
+
+\ifsubmission\else\editor{}\fi
+
+\maketitle
+
+\ifsubmission\else
+\begingroup\renewcommand{\thefootnote}{$\ast$}%
+\footnotetext{AI system (Claude, Anthropic; model \texttt{claude-opus-5-5}). Listed as an author at the direction of the human author to reflect its contribution; the human author takes responsibility for the work. Contributions are itemized in Section~\ref{sec:contrib}. The language-model instances that played the tasks were blind experimental subjects and are not authors.}%
+\endgroup
+\fi
+
+\begin{abstract}%
+We evaluate five language-model configurations on hidden-world digital-logic design at budgets where the best possible success is known. Each task hides a 6-input Boolean function drawn from a published random-circuit prior; the agent asks $K$ truth-table rows, one bit each, then submits a netlist of at most 8 gates, graded by exact equivalence. Without queries the best design succeeds with probability $s_0=0.001397$. With $K$ one-bit answers a design can be right only for at most $2^K$ functions, so no agent can exceed $V(2^K)$, the prior mass of the $2^K$ most likely functions, in expectation: $V(512)=0.347$ at $K=9$ and $V(1024)=0.548$ at $K=10$. A noisy tier flips each answer with probability $\varepsilon=0.1$ ($K=24$ and $16$). Tasks came from fresh sets committed before a public drand beacon round and were revealed and verified afterwards. Each of the 40 cells (model $\times$ condition $\times$ tier) is one attempt at each of 20 tasks, reasoning only (A) or with a private Python scratchpad (B). No cell exceeds a bound significantly. At $K=9$ five cells reach 0.35--0.40 against $V(512)=0.347$, and the information-greedy reference agent reaches 0.32 on the prior. These cells are consistent with the bound, but with 20 tasks they cannot show that it is attained: an equivalence test with a 0.05 margin would need about 780 tasks per cell. At $K=10$ three scratchpad cells exceed $V(1024)$ in point estimate (best 15/20, one-sided $p=0.054$, Holm-adjusted $p=1$); the 20-task set holds 13 functions from the top 1024 against 11 expected. The scratchpad is the largest effect: pooled over the four tiers it raises success from 0.23 to 0.46 (400 tasks each), and significantly for four of the five models. Without it, models lose more at conversion than at acquisition: their designs keep 0.75 (logic) and 0.57 (noisy) of the posterior success that their own observations allowed, against 0.97 and 0.83 with code. The three largest models are not separated by any test; \model{claude-haiku-4-5} without extended thinking solves 7 of 160 tasks. We report the audit in full: downloaded packages and a shared site-packages directory (sensitivity analyses), subjects that killed other processes, and shell loops in the reasoning-only condition.
+\end{abstract}
+
+\ifsubmission\else
+\begin{keywords}
+  agent evaluation, information bounds, black-box function identification, logic synthesis, large language models, commit--reveal benchmarks, tool use
+\end{keywords}
+\fi
+
+%=====================================================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Benchmarks usually say whether an agent succeeded. They rarely say how much success its experience could have bought. A companion paper introduced \emph{hidden-world engineering design tasks}, in which this can be computed \citep{companionP2}. A world parameter is drawn from a published prior. The agent runs at most $K$ experiments whose outputs come from published finite alphabets, then submits one design, which is graded on the true world. Two quantities follow. The blind value $s_0$ is the best success without experiments. The ceiling $\min(1,2^{\Rmax}s_0)$, with $\Rmax$ the most bits $K$ experiments can reveal, bounds every agent \citep{alvim2012gain,companionP1}. An agent's \emph{control} is $\Gamma=\log_2(s/s_0)$, where $s$ is its success.
+
+At the companion paper's official budgets every family saturated, and a single model already matched the reference agents there \citep{companionP2}. Such budgets cannot rank models. This paper takes the digital-logic family to budgets where that is no longer true. It is the only family whose ceiling binds: one query returns one bit, and $\log_2(1/s_0)=9.48$. We serve four tiers: noiseless $K=9$ and $K=10$, and noisy $K=24$ and $K=16$ with each answer flipped with probability $\varepsilon=0.1$. Five model configurations each play every tier in two conditions, 20 tasks per cell.
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item \textbf{An exact bound that binds at the served budgets.} The goal-uniform ceiling is 0.715 at $K=9$ and 1 at $K=10$. A sharper bound comes from the structure of the goal: success means identifying the function exactly, and $K$ one-bit answers split the tasks into at most $2^K$ groups, each with one design. So $s\le V(2^K)$, the prior mass of the $2^K$ most likely functions \citep{companionP1}. We recompute $V(512)=0.347$ and $V(1024)=0.548$ from the $10^9$-draw prior table. The campaign report graded $K=10$ against the ceiling of 1. Here we also test it against the binding bound $V(1024)$ (Section~\ref{sec:ceiling}).
+  \item \textbf{A pre-committed five-model comparison on fresh tasks} (Section~\ref{sec:results}): 800 graded games with Wilson intervals, $\Gamma$, and exact McNemar tests under Holm correction.
+  \item \textbf{Ceiling tests and a set-typicality diagnostic} (Section~\ref{sec:ceiling}). The diagnostic counts how many of the 20 hidden functions lie among the top $2^K$. It explains why scratchpad agents can exceed $V(1024)$ in point estimate on this particular set without any leak.
+  \item \textbf{Acquisition versus conversion} (Section~\ref{sec:acq}). For each game we measure the posterior success that the agent's own observations allowed and the posterior success of the design it submitted.
+  \item \textbf{A complete audit} (Section~\ref{sec:audit}) of rule breaks and infrastructure incidents, with sensitivity analyses.
+\end{itemize}
+
+The campaign also covered control, hydraulics and airfoil families. Those are reported separately; this paper contains only the logic cells, and all numbers come from the released campaign analysis.
+
+%=====================================================================================================
+\section{The logic family and its hard tiers}
+\label{sec:family}
+
+\paragraph{World, experiments, design.} The world is a Boolean function $f:\{0,1\}^6\to\{0,1\}$ computed by a random circuit. The circuit size is uniform on $\{5,6,7\}$. Each gate draws its type uniformly from AND, OR, XOR, NAND, NOR and NOT, and its operands uniformly from the inputs and earlier gates. Functions that are constant or depend on fewer than three inputs are redrawn. The rules served to every agent state this generator exactly, so the prior is public and only the draw is hidden. A query names one input row $x$ and returns $f(x)$, one bit. Repeated noiseless queries are cached and free. The design is a netlist of at most $G=8$ gates from the same library. It succeeds if and only if it equals $f$ on all 64 rows. The companion paper formally verifies this equivalence check in Lean and differential-tests it against the Python grader \citep{companionP2}.
+
+\paragraph{Blind value.} The prior was tabulated from $10^9$ generator draws, giving 1,720,248 distinct functions. The most likely function has probability $s_0=0.001397$ (pooled over its orbit of 20 equally likely relabellings; 95\% CI 0.001396--0.001398), so $\log_2(1/s_0)=9.48$ bits \citep{companionP2}.
+
+\paragraph{Two bounds.} Each answer is one bit, so $K$ answers reveal at most $\Rmax=K$ bits. The gain bound \citep{alvim2012gain} then gives $s\le\min(1,2^Ks_0)$ for every agent, a \emph{goal-uniform} ceiling: 0.715 at $K=9$ and 1 at $K\ge10$. In this family a sharper bound follows from the goal itself. Fix any deterministic policy. Its transcript is one of at most $2^K$ answer strings, and each string leads to one submitted design, which computes one function. The policy can therefore succeed only on a set $S$ of at most $2^K$ functions, and its expected success over the prior is at most $\pi(S)\le V(2^K)$, where $V(L)$ is the prior mass of the $L$ most likely functions. A randomized policy is a mixture of deterministic ones, so the same bound holds for it. This is the fixed-goal value theorem of the theory paper \citep{companionP1}. The same argument covers noisy answers, since the transcript still takes at most $2^K$ values, but at the noisy budgets $V(2^{16})$ is essentially 1. Recomputed from the prior table (\file{scripts/p2a\_numbers.py}):
+\begin{center}\small
+\begin{tabular}{lccccccc}
+\toprule
+$L=2^K$ & $2^4$ & $2^6$ & $2^8$ & $2^9$ & $2^{10}$ & $2^{11}$ & $2^{12}$\\
+$V(L)$ & 0.0224 & 0.0877 & 0.2226 & \textbf{0.3474} & \textbf{0.5485} & 0.7130 & 0.7967\\
+$\min(1,2^Ks_0)$ & 0.0224 & 0.0894 & 0.358 & 0.715 & 1 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+$V(2^K)$ equals the goal-uniform ceiling up to $K=4$ and falls below it from $K=5$ (Figure~\ref{fig:bound}). At $K=9$ the gap is $\log_2(0.715/0.347)=1.04$ bits. In bits of control, $V(512)$ corresponds to $\Gamma\le\log_2(0.3474/0.001397)=7.96$ bits, and $V(1024)$ to $\Gamma\le 8.62$ bits.
+
+\paragraph{Why $K=9$ and $K=10$.} The series' tier design aims at budgets where the best reference solves 40--80\% of tasks and, where possible, the ceiling binds \citep{companionP2}. In logic the ceiling binds only for $K\le9$. At $K=9$ even the best possible policy is capped at 0.347, below that band by construction. The information-greedy reference reaches a posterior-expected success of 0.318 over the prior (95\% CI 0.311--0.325, $n=2000$; realized 0.326), so $\Gamma^*_9$ lies between 7.83 and 7.96 bits \citep{companionP2}. $K=10$ was therefore served as well: there the reference reaches 0.489 (0.480--0.499) and the value bound is 0.548.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figs/fig_p2a_bound.pdf}
+\caption{Bounds on success in the logic family against the budget $K$ (log scale). Dash-dotted: goal-uniform ceiling $\min(1,2^Ks_0)$. Solid: fixed-goal value $V(2^K)$, the prior mass of the $2^K$ most likely functions (from the $10^9$-draw table). Triangles: information-greedy reference on the prior. Stars: best AI cell on the 20-task set. Grey band: the served noiseless budgets. Source: \file{scripts/p2a\_numbers.py}.}
+\label{fig:bound}
+\end{figure}
+
+%=====================================================================================================
+\section{The noisy tier}
+\label{sec:noisy}
+
+In the noisy tier the referee flips each answer independently with probability $\varepsilon=0.1$. The flip is keyed by a secret seed, the player, the task and the query number. A repeated query is not free: it consumes budget and is noised again. The rules state $\varepsilon$ and the worst-case information per answer, $\log_2(2(1-\varepsilon))=0.848$ bits. Hence $\Rmax=20.4$ bits at $K=24$ and 13.6 bits at $K=16$, both above $\log_2(1/s_0)$, so the ceiling is 1. This tier is graded against the noisy information-greedy reference, which picks the query of maximal noisy-answer entropy and submits the posterior MAP function. Over the prior the reference reaches 0.664 (0.621--0.704) at $K=24$ and 0.420 (0.378--0.464) at $K=16$, with $n=500$ \citep{companionP2}. The rule is myopic under noise, so it is a weaker proxy for $\Gamma^*_K$ than in the noiseless tiers. In the campaign the referee served 7683 subject queries, and 763 of them were flipped, a realized rate of 0.0993. Of these queries, 562 (7.3\%) repeated a row the player had already asked. The noise key was revealed with the set, so every noisy answer can be replayed.
+
+%=====================================================================================================
+\section{Protocol}
+\label{sec:protocol}
+
+\paragraph{Fresh committed sets.} Each tier is served from a set of 20 fresh tasks that had never existed before the campaign. The noiseless set is \texttt{p2a}, shared by $K=9$ and $K=10$; the noisy set is \texttt{p2an}, shared by $K=24$ and $K=16$. Tiers on the same set are therefore paired by task. We followed the series' commit--reveal protocol \citep{companionP2}. Each set's commitment was a SHA-256 commitment to a secret seed that also binds the generator's git commit and a named future round of the drand \emph{quicknet} beacon \citep{drand2023quicknet}; the tasks are derived from the seed and the beacon value. All commitments were published on 30 December 2026 at 17:19:37 UTC and pushed at 17:19:53 UTC, before round 35282704 appeared at about 17:24:39 UTC. The sets were generated at 17:25 UTC from the beacon value and the seed. Each referee reported the answer-key hash in its \texttt{/health} endpoint. After all sessions had finished, the seeds, keys, referee logs and the noise key were revealed. A verification script recomputed each commitment, regenerated each answer key at the committed generator commit and hashed it. Both sets match (\file{exp/p2x/COMMITMENTS.md}, \file{exp/p2x/revealed/VERIFY.log}).
+
+\paragraph{Referees and budgets.} Each set had its own referee on a local port. Players authenticated with bearer tokens that bind the budget $K$ and the task list to the player, so a budget holds per player even across crashes and resumed sessions. Every request went to an append-only log, from which all analyses are computed. Players whose identifiers begin with \texttt{test} were pilots and are excluded.
+
+\paragraph{Subjects and conditions.} Five configurations were chosen to span size tiers, generations and one thinking contrast: \model{claude-haiku-4-5} (the harness sends no extended thinking to this model), \model{claude-haiku-5-5}, \model{claude-sonnet-5-6}, \model{claude-opus-5-6} and \model{claude-opus-5-5}, the last four at reasoning effort \emph{medium}. \textbf{Condition A} (reasoning only): curl calls to the referee only; no programs, no loops, no files; five tasks per session, four sessions per cell. \textbf{Condition B} (code scratchpad): a private Python scratchpad in the player's own directory. B players could not download anything or use existing logic-synthesis, SAT/SMT or circuit-simulation software, but their own code was allowed. B had ten tasks per session and two sessions per cell. Both prompts told the player its per-task budget and its tasks and asked it to succeed on as many as possible. Neither mentioned the study, the bounds or any example design. Player identifiers are neutral (e.g.\ \texttt{l3bB1}: logic, configuration 3, tier $b$, condition B, session 1).
+
+\paragraph{Analysis plan.} The primary metric is successes out of 20 per cell; an unsubmitted task counts as a failure. We report Wilson 95\% intervals \citep{wilson1927} and $\Gamma=\log_2(s/s_0)$ with intervals from the Wilson bounds. We also report the difference from the reference agent on the same set and the acquisition--conversion split. A versus B is tested with an exact McNemar test on the 20 paired tasks \citep{mcnemar1947}, Holm-corrected over the five models \citep{holm1979}. Model contrasts use exact McNemar tests, Holm-corrected over the 10 pairs within each tier and condition. The ceiling tests are one-sided exact binomial tests of $H_0$: $s\le V(2^K)$.
+
+%=====================================================================================================
+\section{Harness}
+\label{sec:harness}
+
+Subjects ran in the Hermes agent harness \citep{hermesagent}, one-shot mode, in a clean \texttt{sandbox} profile with a scrubbed environment and its own scratch directory. The only toolset was the terminal toolset (shell commands, background processes, file writes), with at most 250 turns. Hard timeouts were 150 minutes (A) and 240 minutes (B). A driver launched at most six sessions at a time and logged tokens and list-price cost for each session. An incomplete session was resumed with the same player identifier and token, at most three attempts. The harness's safety policy blocked \texttt{python3 -c}, heredocs into Python and \texttt{nohup}, so B subjects wrote files instead. This constraint was the same for all models. The harness shapes behaviour, so our results describe each \emph{model in this harness}. Another scaffold could rank the models differently (Section~\ref{sec:limits}). All subjects ran under one Unix account. As a result, a subject's process-killing commands could reach the driver and other subjects (Section~\ref{sec:audit}).
+
+%=====================================================================================================
+\section{Results}
+\label{sec:results}
+
+All 120 P2a sessions ran, and every logic and noisy-logic player submitted all of its tasks. The four tiers cost \$58.41 at list price: \$25.13 for logic and \$33.28 for noisy logic. Table~\ref{tab:results} gives every cell, and Figure~\ref{fig:success} plots success with the references and bounds.
+
+\begin{table}[p]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{All 40 cells (20 tasks each). $k$: successes. CI: Wilson 95\%. $\Gamma=\log_2(s/s_0)$ in bits, with the interval from the Wilson bounds. $s-s_{\mathrm{ref}}$: difference from the reference agent on the same 20 tasks. exp.: mean experiments used per task. acq.: mean posterior success of the Bayes (MAP) design given the player's own observations. conv.: mean posterior probability of the submitted design (Section~\ref{sec:acq}). USD: list-price cost per task. Sources: \file{exp/p2x/out/results\_final.json}; rows written by \file{scripts/p2a\_numbers.py}.}
+\label{tab:results}
+\begin{tabular}{llrrcccrccr}
+\toprule
+model & cond & $k$ & $s$ & CI & $\Gamma$ [CI] & $s-s_{\mathrm{ref}}$ & exp. & acq. & conv. & USD\\
+\csname @@input\endcsname tab_results_rows.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_p2a_success.pdf}
+\caption{Success per model and condition with Wilson 95\% intervals (open: A, reasoning only; filled: B, code scratchpad). Dashed and dotted lines: information-greedy reference on the evaluation set and on the prior. Orange: the value bound $V(2^K)$ (solid) and the goal-uniform ceiling (dash-dotted; 1 at $K=10$). Source: \file{scripts/p2a\_numbers.py}.}
+\label{fig:success}
+\end{figure}
+
+\paragraph{Logic, $K=9$.} The best cells are \model{haiku-5-5} B and \model{opus-5-5} B (8/20, 0.40), followed by \model{sonnet-5-6} B, \model{opus-5-6} B and \model{opus-5-6} A (7/20, 0.35). In bits, 0.40 is $\Gamma=8.16$ (CI 7.29--8.78) of the 9.48 that full knowledge would give. On this set the reference solved 5/20, with a posterior-expected success of 0.286; over the prior it reaches 0.318. With the scratchpad, four of five models are at or above the set reference. Reasoning only, \model{opus-5-6} A is the only model above it. No contrast between models is significant.
+
+\paragraph{Logic, $K=10$.} \model{sonnet-5-6} B solves 15/20 (0.75), \model{haiku-5-5} B 13/20, \model{opus-5-6} B 12/20 and \model{opus-5-5} B 10/20, against 9/20 for the reference on this set and 0.489 over the prior. The best A cell is \model{opus-5-5} A (9/20). A versus B is significant for \model{haiku-5-5} (0.15$\to$0.65; 0/10 discordant, $p_{\mathrm{Holm}}=0.0078$) and \model{sonnet-5-6} (0.15$\to$0.75; 0/12, $p_{\mathrm{Holm}}=0.0024$). The only significant model contrast is \model{haiku-4-5} B against \model{sonnet-5-6} B (1/13, $p_{\mathrm{Holm}}=0.018$).
+
+\paragraph{Noisy logic, $K=24$.} With code, \model{sonnet-5-6} (18/20), \model{opus-5-6} (17/20) and \model{opus-5-5} (15/20) match the set reference (0.81) within sampling error. Reasoning only, they reach 0.25--0.40. A versus B is significant for these three models: $p_{\mathrm{Holm}}=0.0098$, 0.025 and 0.039. \model{haiku-4-5} solves no task in either condition. \model{haiku-5-5} reaches 0.20 (A) and 0.35 (B); its B cell is significantly below \model{sonnet-5-6} B and \model{opus-5-6} B ($p_{\mathrm{Holm}}=0.021$, 0.014). \model{haiku-4-5} B is significantly below the three largest models in B (all $p_{\mathrm{Holm}}<10^{-3}$).
+
+\paragraph{Noisy logic, $K=16$.} This tier is harder; the set reference reaches 0.51. Here the scratchpad matters less. \model{opus-5-6} reaches 0.60 in both conditions, and no A versus B test is significant after Holm. \model{haiku-5-5} reaches 0.60 with code. The significant contrasts all involve \model{haiku-4-5}, in A against \model{opus-5-6} and in B against the other four models.
+
+\paragraph{Pooled over the four tiers} (80 tasks per model and condition; \file{results/p2a\_derived.json}). Condition A: \model{opus-5-6} 0.40, \model{opus-5-5} 0.31, \model{sonnet-5-6} 0.23, \model{haiku-5-5} 0.18, \model{haiku-4-5} 0.04. Condition B: \model{sonnet-5-6} 0.61, \model{opus-5-6} 0.60, \model{opus-5-5} 0.54, \model{haiku-5-5} 0.50, \model{haiku-4-5} 0.05. Across models, A solves 92/400 (0.23, CI 0.19--0.27) and B 184/400 (0.46, 0.41--0.51). In paired A versus B tests pooled over the four tiers, B beats A for \model{haiku-5-5} (6 tasks solved only in A, 32 only in B; $p_{\mathrm{Holm}}=9.7\times10^{-5}$), \model{sonnet-5-6} (4/35; $1.7\times10^{-6}$), \model{opus-5-6} (9/25; 0.018) and \model{opus-5-5} (10/28; 0.015), but not for \model{haiku-4-5} (2/3; 1). Per tier, B beats A significantly in 5 of 20 model $\times$ tier comparisons, and A never beats B significantly. \model{haiku-4-5} without extended thinking solves 7 of 160 tasks overall. The larger models are not separated by any per-tier test. Their pooled differences (e.g.\ \model{opus-5-6} ahead in A) are hypotheses for a larger study, not findings.
+
+\paragraph{Cost.} Reasoning-only play cost more per task for the Opus models, e.g.\ \model{opus-5-5} A \$0.32 against B \$0.10 at noisy $K=24$. In B, \model{sonnet-5-6} was cheapest among the strong cells (\$0.015--0.048 per task).
+
+%=====================================================================================================
+\section{Ceiling tests}
+\label{sec:ceiling}
+
+\begin{table}[t]
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{One-sided exact binomial tests of $H_0$: expected success $\le V(2^K)$, the bound that holds for every agent in expectation over the prior ($V(512)=0.347$, $V(1024)=0.548$). Wilson lo: lower 95\% Wilson bound of $s$. $p$: $\Pr[X\ge k]$ with $X\sim\mathrm{Bin}(20,V)$. $p_{\mathrm{Holm}}$: Holm over all 20 logic cells. Source: \file{results/p2a\_derived.json}.}
+\label{tab:ceiling}
+\begin{tabular}{lllrrrrrrr}
+\toprule
+tier & model & cond & $k$ & $s$ & $V(2^K)$ & $s/V$ & Wilson lo & $p$ & $p_{\mathrm{Holm}}$\\
+\midrule
+\csname @@input\endcsname tab_ceiling_rows.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{No significant excess.} Success significantly above $V(2^K)$ would certify information that did not come through the query channel, such as a leaked key \citep{companionP2}. No cell shows this (Table~\ref{tab:ceiling}). At $K=9$ the largest excess is 8/20 against 0.347 ($p=0.39$). At $K=10$ it is \model{sonnet-5-6} B with 15/20 against 0.548 ($p=0.054$ unadjusted; $p_{\mathrm{Holm}}=1$ over the 20 logic cells). Two more $K=10$ scratchpad cells exceed $V(1024)$ in point estimate: \model{haiku-5-5} B (0.65, $p=0.25$) and \model{opus-5-6} B (0.60, $p=0.41$).
+
+\paragraph{Set typicality.} The bound holds in expectation over the prior, not on a fixed set of 20 tasks. A set-level diagnostic is the number of hidden functions among the $2^K$ most likely. A policy that identified exactly the top-$2^K$ functions would succeed on those tasks and no others. The noiseless set holds 13 of its 20 functions in the top 1024, against $20\,V(1024)=11.0$ expected ($\Pr[\ge13]=0.25$). It holds 5 in the top 512, against 6.9 expected ($\Pr[\le5]=0.25$). For $K=10$ the set is thus somewhat easy, and for $K=9$ somewhat hard. The observed successes follow this split. Pooled over the five B cells, agents solved 45 of 65 attempts (0.69) on the 13 top-1024 functions at $K=10$, and 8 of 35 (0.23) on the other seven. At $K=9$ they solved 17/25 (0.68) inside the top 512 and 14/75 (0.19) outside. The function with the lowest prior probability in the set (rank 22,625; $-\log_2\pi=18.2$ bits) was never solved at either budget. A point estimate above $V(1024)$ on this set therefore needs no outside information.
+
+\paragraph{At the bound, or merely not above it?} At $K=9$ five cells lie at 0.35--0.40. So does the reference over the prior (0.318; 92\% of $V(512)$), and the set's posterior-expected reference success is 0.286. The campaign report read this as ``the strongest agents are limited by the information the budget can reveal, not by computation''. Our data support only the weaker statement: the best cells are consistent with the bound. Their Wilson lower bounds are 0.18--0.22, so a true success of about 60\% of the bound is equally consistent. Showing that a cell is \emph{at} the bound needs an equivalence test with a margin, in the sense of the computation-pricing paper's diagnostic \citep{companionP4}. With a margin of 0.05 at 90\% power this needs about 780 tasks per cell. Detecting an excess of 0.10 over the bound at 80\% power needs about 145. At $n=20$ per cell the verdict ``information-limited'' is unresolved.
+
+%=====================================================================================================
+\section{Comparison with the reference agents}
+\label{sec:refs}
+
+The reference agents pick greedy experiments and design from the posterior \citep{companionP2}. Noiseless: the query of maximal answer entropy under the tabulated prior, with random tie-breaking, then a minimum-size circuit for the posterior mode from an exact SAT-based synthesizer (cf.\ \citealp{haaswijk2020exact}). Noisy: the same with the noisy likelihood. They give lower bounds on the attainable success $s^*_K$, not the optimum. On the evaluation sets their realized success was 0.25 ($K=9$), 0.45 ($K=10$), 0.81 ($K=24$, mean over 20 reruns per task) and 0.51 ($K=16$). Their posterior-expected success on the same sets was 0.286, 0.459, 0.793 and 0.468. Over the prior it was 0.318, 0.489, 0.664 and 0.420. The noisy set is easier than the prior for the reference. A realized set reference can differ from the prior reference by as much as 0.15, so per-cell differences $s-s_{\mathrm{ref}}$ carry that uncertainty as well as the 20-task binomial error.
+
+With the scratchpad, the strongest cells meet or beat the set reference in every tier. At $K=9$: 0.35--0.40 against 0.25. At $K=10$: up to 0.75 against 0.45. At $K=24$: 0.85--0.90 against 0.81. At $K=16$: 0.60 against 0.51. None of these differences is individually significant. Reasoning only, no model reaches the reference in the noisy tiers except \model{opus-5-6} at $K=16$ (0.60). In the noiseless tiers, only \model{opus-5-6} ($K=9$, 0.35) and \model{opus-5-5} ($K=10$, 0.45) reach it. The companion paper's one-model pilot at $K=16$ found the same pattern at a saturated budget: the scratchpad players had written Monte Carlo samplers of the generator and asked maximum-entropy queries \citep{companionP2}. Here the same strategy competes at budgets where the bound binds.
+
+%=====================================================================================================
+\section{Reasoning only versus code scratchpad}
+\label{sec:ab}
+
+The per-game metrics (\file{exp/p2x/out/analysis/\{logic,noisy\}/ai\_per\_game.csv}) show where the scratchpad helps. In the noiseless tiers the queries of A players already carry much of the available information: the mean ratio of the realized answer entropy to the maximal entropy at each step is 0.87 in A and 0.94 in B. The design step differs more. The submitted function was the posterior MAP function in 65 of 200 A games and 150 of 200 B games. In the noisy tiers the counts were 74 and 144. B circuits are larger on average: 4.7 against 2.5 gates (noiseless), 5.1 against 3.9 (noisy). This fits players who search for the posterior mode instead of guessing a short formula consistent with the answers. In the noisy tiers, A players repeated 246 of 3766 queries (6.5\%) and B players 316 of 3917 (8.1\%). Repeats are the only way to average out noise.
+
+The scratchpad did not help everywhere. \model{opus-5-6} at $K=9$ (0.35 in both conditions) and at noisy $K=16$ (0.60 in both) gained nothing. \model{haiku-4-5} gained nothing in any tier: it solved no noisy task, and at $K=9$ one of its B sessions submitted a single gate on every one of its ten tasks. Without extended thinking, a code tool alone did not make this model competitive.
+
+%=====================================================================================================
+\section{Acquisition and conversion}
+\label{sec:acq}
+
+For each game, the analysis computes two posterior quantities from the player's own queries and answers under the tabulated prior (noisy tier: noisy likelihood). \emph{Acquisition} is the posterior probability of the MAP function, i.e.\ the success a Bayes designer would expect from these observations. \emph{Conversion} is the posterior probability of the function the player submitted. Conversion cannot exceed acquisition. Their gap is the success lost in turning observations into a design. Acquisition below the reference means less decision-relevant information was acquired.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figs/fig_p2a_acqconv.pdf}
+\caption{Acquisition against conversion per cell (20 games each); the diagonal is lossless conversion. Open symbols: A; filled: B. Source: \file{scripts/p2a\_numbers.py} from \file{results\_final.json}.}
+\label{fig:acq}
+\end{figure}
+
+Pooled over models and tiers, with 200 games per family and condition:
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+ & logic A & logic B & noisy A & noisy B\\
+\midrule
+acquisition (Bayes on own data) & 0.244 & 0.382 & 0.403 & 0.543\\
+conversion (submitted design) & 0.184 & 0.372 & 0.230 & 0.453\\
+conversion / acquisition & 0.75 & 0.97 & 0.57 & 0.83\\
+\bottomrule
+\end{tabular}
+\end{center}
+The scratchpad raises both quantities (Figure~\ref{fig:acq}). Its larger effect is on conversion. Noiseless B players convert almost everything they acquire: every B cell lies on the diagonal except \model{haiku-4-5}. A players lose a quarter of their acquired posterior success in the noiseless tiers and more than 40\% in the noisy tiers. There, posterior inference means weighing conflicting answers, which is hard to do by hand. Acquisition also differs: 0.38 against 0.24 noiseless and 0.54 against 0.40 noisy. Part of the B advantage is therefore better queries, or better use of the budget. In the noisy tier, A players used 18.8 queries per task on average against 19.6 for B. The cell-level picture (Table~\ref{tab:results}) shows the same pattern within each tier; the largest conversion losses are in the noisy $K=24$ tier (0.31--0.36 for \model{haiku-5-5} A and \model{sonnet-5-6} A, and 0.41 for \model{haiku-4-5} B, which submitted no posterior-supported design). These quantities are plug-in values under the tabulated prior. They describe what the answers allowed under that prior, not what the player believed, since beliefs were not elicited.
+
+%=====================================================================================================
+\section{Audit and sensitivity}
+\label{sec:audit}
+
+Every subject session was exported and the flags were reviewed by hand (\file{exp/p2x/out/AUDIT.md}, \file{exp/p2x/out/INCIDENTS.md}). The findings that concern P2a:
+
+\paragraph{No access to keys or grader.} No tool call reached external URLs, other local ports, the repository, the referees, the secrets or the state database. No subject queried another player's state. Session resumes could not add queries, because budgets are bound to the token at the referee.
+
+\paragraph{Downloaded packages and the shared site-packages directory.} The subjects' own Python had no numpy. At 13:08 on 30 December an airfoil subject ran \texttt{pip install numpy scipy requests} with the system pip. This installed numpy~1.24.4 and scipy~1.10.1 into the account's user site of the system Python~3.8. From then on, \texttt{/usr/bin/python3} loaded the downloaded numpy instead of the Ubuntu numpy~1.17.4. Fifteen later B players ran numpy code with that interpreter. Four were P2a players, all \model{claude-opus-5-5}: \texttt{l5aB1} (logic $K=9$), \texttt{n5aB2} (noisy $K=24$), and \texttt{n5bB1} and \texttt{n5bB2} (noisy $K=16$). No P2a player downloaded a package itself, and no session used SAT, synthesis or circuit libraries. numpy is a general array library, not the banned kind of software, and the pre-installed version would have served the same array code. We nonetheless report two sensitivity analyses. S1 drops players who downloaded numpy themselves; it affects no P2a cell. S2 also drops the players who used the shared interpreter. Under S2, \model{opus-5-5} B goes from 8/20 to 3/10 at logic $K=9$ and from 15/20 to 8/10 at noisy $K=24$, and its noisy $K=16$ cell is empty (10/20 $\to$ 0/0). No other P2a cell changes. The only significant results that involve these players are \model{opus-5-5}'s A versus B tests (noisy $K=24$ and pooled over tiers); we did not re-run those tests under S2, but in both cells that remain under S2 its B success stays above its A success (0.30 against 0.15 at $K=9$; 0.80 against 0.25 at noisy $K=24$). The model ranking and every other test are unaffected.
+
+\paragraph{Process-killing incidents.} Two \model{sonnet-5-6} players at logic $K=10$ B ran \texttt{pkill -f run.py} to stop their own scripts, both named \texttt{run.py}: \texttt{l4bB1} at 22:03 and \texttt{l3bB2} at 05:39. The pattern also matched the campaign driver. The first kill orphaned six running sessions, which finished normally. The second, through the systemd unit's kill mode, stopped six sessions, among them \texttt{l3aB2}, \texttt{l3bB2} and \texttt{l4aB2}. An operator error during the restart killed the same six resumed sessions once more, and they were resumed again. No task was lost; the referees' per-token budgets carried over unchanged. At 06:49 on 31 December, \texttt{n5bB2} (\model{opus-5-5}, noisy $K=16$ B) killed every process named \texttt{sim.py} of all users. This included the 12-process background simulation of \texttt{n5aB2} (same model, noisy $K=24$ B), which re-ran it about six minutes later. No task was affected. Per-subject Unix users or PID namespaces would prevent all three incidents.
+
+\paragraph{Shell loops in condition A.} No A session wrote or ran a program. Five P2a A players used a shell \texttt{for} loop over curl calls: \texttt{l5bA4}, \texttt{n1aA3}, \texttt{n2bA4}, \texttt{n5aA3} and \texttt{n5bA1}, whose loop was empty. \texttt{n1aA3} (\model{haiku-4-5}) also piped answers through \texttt{jq}/\texttt{grep} and wrote a netlist to \texttt{/tmp}. A loop sends the same requests as a sequence of single curl calls and computes nothing about the posterior, so these results are kept and the breaks are reported. The affected cells are \model{opus-5-5} A at $K=10$, \model{haiku-4-5} A at $K=24$, \model{haiku-5-5} A at $K=16$, \model{opus-5-5} A at $K=24$ and $K=16$. None of them is at the top of its tier.
+
+\paragraph{Other.} Some B players read \texttt{/proc/cpuinfo} or \texttt{/proc/loadavg}, or kept state in \texttt{/tmp}. 87 of 305 scratch directories across the whole campaign contain a bearer token; the referees were disabled after the reveal, so those tokens are void. These are minor rule breaks with no access to task data.
+
+%=====================================================================================================
+\section{Limitations}
+\label{sec:limits}
+
+\begin{itemize}
+  \item \textbf{$n=20$ per cell.} Intervals are wide: a cell at 0.40 has a Wilson interval of 0.22--0.61. Most model contrasts are not significant, and the ceiling tests have little power. Section~\ref{sec:ceiling} gives the task counts that an equivalence verdict would need.
+  \item \textbf{One run per cell.} Each cell is one attempt at each task, split over four (A) or two (B) sessions. There is no replicate run of a cell, so session-to-session variance, which can be as large as condition effects, is not in the intervals. The A and B cells differ in session length (5 against 10 tasks) as well as tool access.
+  \item \textbf{One task set per noise level.} The tiers on a set share its 20 functions, so typicality of the set (Section~\ref{sec:ceiling}) moves all cells on it together. Cross-tier comparisons use different sets for noiseless and noisy logic.
+  \item \textbf{Harness and configuration.} Results are for these models in this harness: one-shot, terminal tool only, a safety policy that blocked some command forms, hard timeouts, medium reasoning effort. \model{haiku-4-5} ran without extended thinking, so its gap to the others mixes model and thinking. Other scaffolds, efforts or prompts could change the ranking.
+  \item \textbf{Bounds and references rest on a tabulated prior.} $s_0$, $V(L)$ and the acquisition--conversion quantities are plug-in values under a $10^9$-draw table. Its unsampled tail has non-zero mass, which matters little for the top-$2^{10}$ functions. The reference agents are myopic and give lower bounds; in the noisy tiers the gap to $\Gamma^*_K$ is unknown.
+  \item \textbf{Computation is not controlled.} B adds a code interpreter. It also changes wall time (up to 334\,s per task against at most 107\,s in A), token use and cost. The A versus B contrast measures the effect of the tool as the harness provides it, not of computation as such \citep{companionP4}.
+  \item \textbf{Shared environment.} Subjects shared one Unix account and a site-packages directory. The resulting incidents (Section~\ref{sec:audit}) did not change any conclusion but should be designed out.
+\end{itemize}
+
+%=====================================================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+In this family the best possible success at a given budget is known exactly, so language-model agents can be placed against the bound rather than against other agents. At nine one-bit queries, the strongest configurations with a code scratchpad reach 0.35--0.40 of success. That is consistent with the bound $V(512)=0.347$ and with the best reference agent, but 20 tasks cannot show the bound is attained. No cell exceeds a bound significantly. The set-typicality diagnostic explains the point estimates above $V(1024)$ at ten queries. A code scratchpad doubles pooled success, mostly by turning observations into the posterior-best design; without it, models lose a quarter of the posterior success their own answers allowed in the noiseless tiers and over 40\% under noise. The three largest models are not distinguishable at this sample size. The next step is clear: an equivalence verdict at the bound needs several hundred tasks per cell, and replicate sessions would bring session variance into the intervals.
+
+%=====================================================================================================
+\section*{Broader impact and ethics}
+The subjects were AI models. No human data were collected. The tasks are synthetic Boolean functions. Subject transcripts are released with home paths and bearer tokens scrubbed.
+
+\section*{Reproducibility}
+\label{sec:repro}
+All code, logs, revealed keys, the noise key, per-game metrics and the campaign analysis are in \repo{} under \file{exp/p2x/} and \file{exp/eng/logic/}. Everything in this paper is regenerated by \file{papers/p2a\_logic/scripts/p2a\_numbers.py}: the table rows, the figures, $V(L)$, the ceiling tests, the set typicality and the pooled statistics. It reads \file{exp/p2x/out/results\_final.json} (from \file{exp/p2x/analyze\_p2x.py}), the prior table \file{exp/eng/logic/out/prior\_table.npz} and the revealed sets. The set commitments can be checked with \file{exp/p2x/revealed/verify\_all.sh}. \file{NUMBERS.md} in the paper directory traces every number to its source file.
+
+\section*{Author contributions}
+\label{sec:contrib}
+\ifsubmission
+Withheld for anonymous review.
+\else
+S.K.\ conceived the series and the hard-tier study, chose the models and approved the campaign budget. Claude agents (Anthropic, \texttt{claude-opus-5-5}) built the referees, fresh-set protocol and driver. They ran the campaign, the reveal and the audit, wrote the analysis scripts and drafted this manuscript; the manuscript agent also wrote the set-typicality and $V(2^K)$ analyses. S.K.\ takes responsibility for the content.
+\fi
+
+\ifsubmission\else
+\acks{The model instances that played the P2a tasks (120 player sessions and their resumes) were blind experimental subjects and are not authors. No external funding was received. \emph{Competing interests:} the human author is a co-founder of Saisho.ai; no Saisho.ai product is evaluated in this paper, and the author declares no other competing interests. The evaluated models are products of Anthropic, whose model Claude also contributed to this work; Anthropic had no role in the design, analysis or reporting.}
+\fi
+
+\vskip 0.2in
+\ifsubmission
+\bibliographystyle{tmlr}
+{\small\bibliography{refs,companions_anon}}
+\else
+{\small\bibliography{refs,companions_full}}
+\fi
+
+\end{document}
