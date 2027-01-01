@@ -6,8 +6,8 @@ Bases:
     (V3/exp/analysis/out/pilot_costs.json; reasoning low, and medium for three cells);
   * effort factor medium/low: measured on the cells piloted at both levels (geometric mean of the per-item ratios);
     high/medium = 2.0 (assumption of cost_v3.py, not measured);
-  * condition factor B/A: measured on the cells piloted in both conditions (geometric mean); applied to unpiloted B
-    cells;
+  * condition factor B/A: measured on the cells piloted in both conditions (geometric mean, 0.41 on 3 cells at low
+    effort); applied to unpiloted B cells floored at 1.0 (conservative: P2a-d B tasks cost as much as A or more);
   * model factors relative to O5 at medium: P2a-d per-task costs (exp/p2x/sessions.jsonl, same harness family),
     pooled over the families every model played, by condition;
   * cells without their own pilot use the piloted cell of the same family and probe type (mapping below);
@@ -69,7 +69,7 @@ def factors():
             mf[(m, cond)] = sum(base[(f, cond, m)]["usd"] for f in common) / o5
             wf[(m, cond)] = sum(base[(f, cond, m)]["wall"] for f in common) / o5w
     return dict(effort_med_over_low=gmean(eff), n_eff=len(eff), wall_med_over_low=gmean(wall_eff),
-                B_over_A=gmean(bva), n_bva=len(bva), model=mf, model_wall=wf)
+                B_over_A_measured=gmean(bva), B_over_A=max(1.0, gmean(bva)), n_bva=len(bva), model=mf, model_wall=wf)
 
 
 def unit(fam, cfg, cond, F):
@@ -86,9 +86,9 @@ def unit(fam, cfg, cond, F):
     return None
 
 
-def build(stage, F):
+def build(stage, F, cells=None):
     rows = []
-    for c in CA.CAMPAIGNS[stage]["cells"]:
+    for c in (cells if cells is not None else CA.CAMPAIGNS[stage]["cells"]):
         fam, cfg = c["family"], c["cfg"]
         probe = PROBE_CONFIGS[fam][cfg]["probe"]
         for cond in c["conds"]:
@@ -96,7 +96,16 @@ def build(stage, F):
                 model = CA.MODELS[m]
                 for eff in c["efforts"]:
                     ef = {"medium": 1.0, "low": 1 / F["effort_med_over_low"], "high": HIGH_OVER_MEDIUM}[eff]
-                    if fam == "hf":
+                    if fam == "hf" and probe == "full":      # P2e campaign inside the V3 sandbox
+                        hp = [v for k, v in PILOT.items() if k.startswith("hf|")]
+                        meas = sum(v["usd_per_item"] for v in hp) / len(hp) * F["effort_med_over_low"] * \
+                            F["model"][(model, cond)]
+                        p2e = CV.HF_COST[cond][model] * (1.0 if "K1" in cfg else 1.5)
+                        usd = max(meas, p2e) * ef
+                        wall = sum(v["wall_per_item"] for v in hp) / len(hp) * F["wall_med_over_low"] * \
+                            F["model_wall"][(model, cond)] * ef
+                        src = "max(measured HF pilots scaled %.3f, P2e estimate %.3f)" % (meas, p2e)
+                    elif fam == "hf":
                         usd = CV.HF_COST[cond][model] * (0.5 if probe == "knowledge" else 0.8) * ef
                         wall, src = CV.HF_WALL[cond] * 0.8 * ef, "P2e estimate x probe factor"
                     else:
@@ -127,13 +136,17 @@ def main():
         rows = build(st, F)
         out[st] = summarise(rows)
         out[st + "_rows"] = rows
+    pend = build("pending", F, CA.EXTENSION_PENDING)
+    out["hf_probes_pending"] = summarise(pend)
     core, ext = out["core"], out["full-extension"]
     out["full_total"] = {"usd": round(core["usd"] + ext["usd"], 1), "subject_h": round(core["subject_h"] + ext["subject_h"], 1),
                          "elapsed_h": round(core["elapsed_h"] + ext["elapsed_h"], 1), "items": core["items"] + ext["items"]}
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     json.dump(out, open(os.path.join(HERE, "out", "cost_v3_measured.json"), "w"), indent=1)
     print("factors:", json.dumps(out["factors"], indent=0)[:800])
-    for k in ("core", "full-extension", "full_total"):
+    out["full_total_incl_hf_probes"] = {"usd": round(out["full_total"]["usd"] + out["hf_probes_pending"]["usd"], 1)}
+    json.dump(out, open(os.path.join(HERE, "out", "cost_v3_measured.json"), "w"), indent=1)
+    for k in ("core", "full-extension", "hf_probes_pending", "full_total", "full_total_incl_hf_probes"):
         print(k, json.dumps(out[k]))
 
 

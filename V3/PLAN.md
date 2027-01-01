@@ -439,6 +439,28 @@ every hypothesis H1–H6 and every condition axis, with power for ≈ 0.18-bit p
 ≈ 0.14; it drops O5 (dominated: O6 matched or beat it at about half the cost in P2a–d), CT (no exact posterior),
 LG noiseless full tasks, and the effort/simulator ladders are thinned.
 
+### 3.1 Measured update after the pilots (replaces the probe cost model above)
+
+`V3/scripts/cost_v3_measured.py` → `out/cost_v3_measured.json`.  The probe costs are now **measured**: 32 pilot
+sessions (test* players, claude-opus-5-5, V3 sandbox harness, 2 pilot items per probe cell, reasoning low; three cells
+also at medium), $6.55 in total (`V3/exp/PILOTS.md`, `V3/exp/analysis/out/pilot_costs.json`).  Measured O5-low USD per
+item: knowledge 0.04–0.15, acquisition 0.06–0.11, interpretation 0.06–0.07, decision 0.03–0.22, full tasks 0.17–0.20,
+HF (P2e) full 0.17 per task; effort medium/low = 2.2× (geometric mean of 1.1×, 1.4×, 7.0× on three cells); model
+factors from P2a–d; B/A measured 0.41 but floored at 1.0; high/medium = 2.0 assumed.  Per-item costs of 2-item
+sessions include the per-session overhead (upper bound for 10-item sessions).
+
+| stage | items played | USD | subject-h | elapsed (6 concurrent) |
+|---|---|---|---|---|
+| **Core** (H5, S6, O6; BS, LG/LGN, HY, AF) | 10,740 | **≈ 920** | 253 | ≈ 46 h |
+| **Full extension** (O5 on Core + FULL n top-up + CT + HF full = P2e campaign, 112 sessions, ≈ $520 conservative vs the P2e estimate $365) | 10,040 | **≈ 2,260** | 329 | ≈ 60 h |
+| **FULL total** (runnable cells) | 20,780 | **≈ 3,190** | 582 | ≈ 107 h ≈ 4.5 days |
+| HF probes (adapter pending; old model) | 3,120 | ≈ 1,210 | 260 | ≈ 48 h |
+| FULL incl. HF probes | | **≈ 4,390** | | |
+
+Cost caps per PREREG §9 (1.5× the estimate): Core ≈ $1,380; Full extension ≈ $3,400 (≈ $5,200 with the HF probes).  The author
+decision of Dec 31 runs the P2e hydrofoil campaign inside the V3 sandbox as Paper A's HF full task (cells
+`hf/full_K{1,3}_{fields,scalar,images}` in `V3/exp/campaigns.py`).
+
 Agent-time (not API) estimate for the build: T writing + proofs 3–4 weeks, Lean `Decomp.lean` ≈ 1 week, A
 infrastructure 2 weeks (parallel with T), pilots 2 days, campaign 3 (CORE) – 9 (FULL) days, analysis + writing
 2 weeks, internal review rounds 1–2 weeks.
