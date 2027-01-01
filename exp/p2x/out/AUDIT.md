@@ -58,6 +58,13 @@ The subjects' `python3` is Hermes' Python 3.14 venv **without numpy**.  numpy ca
    h5aB2, h5bB1, h5bB2, l5aB1, n5aB2, n5bB1, n5bB2.  For plain numpy array code the pre-installed 1.17.4 would have
    served equally, so this is classed as indirect.  scipy via that interpreter: only h5aB1 printed its version
    (no scipy call in any solver); no session imported scipy.signal, control, WNTR/EPANET, SAT or XFOIL libraries.
+   **Correction (P2c round-1 revision, 31 Dec 2026):** h5aB1 (opus-5-5, hydraulics K = 4 B) did call scipy: its
+   decision pipeline (`exps.py`, `choose.py`, `step.py`, `step2.py`) stores the world-by-design success matrix as a
+   `scipy.sparse` CSR matrix (`csr_matrix`, `save_npz`/`load_npz`) and multiplies with it.  This is sparse-matrix
+   storage, not a solver, but scipy existed only in the downloaded user-site packages, so h5aB1's pipeline could not
+   have run in the pre-installed environment.  The other hydraulics B players' scratch scripts import no scipy
+   (h1aB2 and h1bB1 import it in scripts that never ran: their interpreter had no numpy).  Re-execution of the
+   affected players' per-task drivers under the pre-installed numpy 1.17.4: `exp/p2x/numpy_replay/` (REPLAY.json).
 3. pip attempts that installed nothing usable: a1aB1 (see above), a2aB1, a2bB1 (no pip in the venv), h1aB2,
    h1bB2, h2aB2 ("already satisfied" for the system interpreter; their own python still lacked numpy).
 

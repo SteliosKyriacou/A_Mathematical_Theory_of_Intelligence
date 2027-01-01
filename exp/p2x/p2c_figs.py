@@ -9,7 +9,8 @@
                               (b) junction pressures of the successful (B) and failed (A) designs of one model and of
                               the blind design, with the 22-32 m window; (c) tank-main flow vs pump speed for both
                               upgrade sets in the true world (lines) and over each player's consistent worlds
-                              (10-90 % band), with the 12-16 L/s window and the submitted speeds
+                              (10-90 % band over ALL consistent worlds), with the 12-16 L/s window and the submitted speeds;
+                              right axis: each player's own-posterior P(success) of its upgrade set vs speed
 Output: exp/p2x/figs/p2c/.  Needs numba (repo .venv):  .venv/bin/python exp/p2x/p2c_figs.py
 """
 import json
@@ -134,8 +135,8 @@ def draw_network(ax, theta, p_nodes, upgB, upgA, title):
     ax.set_aspect("equal")
     ax.axis("off")
     ax.set_title(title, loc="left")
-    leg = [Line2D([0], [0], color="#c0392b", lw=2.5, marker="X", mec="k", mew=0.4, label="severe blockage (K=1200)"),
-           Line2D([0], [0], color="#f39c12", lw=2.5, marker="X", mec="k", mew=0.4, label="moderate blockage (K=150)"),
+    leg = [Line2D([0], [0], color="#c0392b", lw=2.5, marker="X", mec="k", mew=0.4, label="severe blockage (ξ=1200)"),
+           Line2D([0], [0], color="#f39c12", lw=2.5, marker="X", mec="k", mew=0.4, label="moderate blockage (ξ=150)"),
            Line2D([0], [0], color="#1f77b4", lw=1.6, label="replaced, successful design"),
            Line2D([0], [0], color="#8e44ad", lw=1.6, ls=(0, (2, 1)), label="replaced, failed design")]
     ax.legend(handles=leg, loc="upper center", bbox_to_anchor=(0.5, 0.04), ncol=4, frameon=False, fontsize=6.2,
@@ -192,14 +193,15 @@ def task_figure(task, pB, pA, tasks, qs, sub, summary):
     ax2 = fig.add_subplot(gs[1, 1])
     speeds = W.DESIGN_SPEEDS
     ax2.axhspan(12, 16, color="#27ae60", alpha=0.13, lw=0)
-    rng = np.random.default_rng(0)
+    ax2b = ax2.twinx()
     for (name, u, w, c, mk), pl in ((designs[0], pB), (designs[1], pA)):
         C = consistent(qs[(pl, task)])
         summary[f"{task}/{pl}/consistent"] = int(len(C))
-        Cs = C if len(C) <= 400 else rng.choice(C, 400, replace=False)
-        qt, _, _, _ = sweep(Cs, u, speeds)
+        qt, _, _, okC = sweep(C, u, speeds)            # ALL consistent worlds (review R1 M6: no subsample)
         lo_, hi_ = np.percentile(qt, [10, 90], axis=0)
         ax2.fill_between(speeds, lo_, hi_, color=c, alpha=0.16, lw=0)
+        pok = okC.mean(0)                              # own-posterior P(success) of this upgrade set vs speed
+        ax2b.plot(speeds, pok, color=c, lw=0.9, ls=(0, (3, 1.5)), alpha=0.9)
         qtt, pmn, pmx, okt = sweep([idx], u, speeds)
         ax2.plot(speeds, qtt[0], color=c, lw=1.2, label=f"{name} set ({len(C)} consistent worlds)")
         okw = okt[0]
@@ -207,12 +209,25 @@ def task_figure(task, pB, pA, tasks, qs, sub, summary):
             ax2.plot(speeds[okw], qtt[0][okw], color=c, lw=3.2, alpha=0.6, solid_capstyle="butt")
         qsel = np.interp(w, speeds, qtt[0])
         ax2.plot([w], [qsel], marker=mk, ms=5, color=c, mfc=c if pres[name][0] else "w", mew=1.0, zorder=5)
-        summary[f"{task}/{pl}/speeds_success"] = [float(s) for s in speeds[okw]]
+        k = int(np.argmin(np.abs(speeds - w)))
+        ax2b.plot([w], [pok[k]], marker=mk, ms=4, color=c, mfc="w", mew=0.8, zorder=5)
+        summary[f"{task}/{pl}/speeds_success"] = [float(s_) for s_ in speeds[okw]]
         summary[f"{task}/{pl}/q_tank_true"] = float(qsel)
+        summary[f"{task}/{pl}/band10_90_at"] = {f"{speeds[j]:.2f}": [float(lo_[j]), float(hi_[j]), float(hi_[j] - lo_[j])]
+                                                for j in range(max(0, k - 2), min(len(speeds), k + 3))}
+        summary[f"{task}/{pl}/p_own_at_submitted"] = float(pok[k])
+        summary[f"{task}/{pl}/p_own_by_speed"] = {f"{speeds[j]:.2f}": float(pok[j]) for j in range(len(speeds))
+                                                  if pok[j] > 0}
+        jb = int(np.argmax(pok))
+        summary[f"{task}/{pl}/p_own_best"] = [float(speeds[jb]), float(pok[jb])]
+    ax2b.set_ylim(0, 1.6)
+    ax2b.set_yticks([0, 0.5, 1.0])
+    ax2b.set_ylabel("own-posterior P(success), dashed", fontsize=6.5)
+    ax2b.tick_params(labelsize=6)
     ax2.set_xlabel("pump speed ω (design)")
     ax2.set_ylabel("tank-main flow P15 (L/s)")
-    ax2.set_title("(c) tank-flow window", loc="left")
-    ax2.set_xlim(0.8, 1.2)
+    ax2.set_title("(c) tank-flow window and own-posterior P(success)", loc="left")
+    ax2.set_xlim(max(0.8, min(wB, wA) - 0.08), min(1.2, max(wB, wA) + 0.08))
     yl = ax2.get_ylim()
     ax2.set_ylim(max(yl[0], -20), min(yl[1], 40))
     ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), frameon=False, fontsize=6.3)
@@ -274,8 +289,10 @@ def overview():
                     continue
                 axs[2].plot(ti * 6 + mi + off, g["mean_p_sub_uncond"], marker="o", ms=4, color=MCOL[m],
                             mfc="w" if cond == "A" else MCOL[m])
+                bm = N.get("rev1", {}).get("blind_matched", {}).get(f"{m}/{tier}/{cond}")
+                if bm:   # blind design evaluated on the same games' consistent sets (review R1 M1)
+                    axs[2].plot(ti * 6 + mi + off, bm["blind"], marker="_", ms=6, mew=1.2, color="#7f8c8d", zorder=1)
         axs[2].text(ti * 6 + 2, 0.78, f"K = {K}", ha="center", fontsize=7)
-    axs[2].axhline(0.0877, color="#7f8c8d", lw=0.8, ls=":")
     axs[2].set_xticks([])
     axs[2].set_ylim(-0.02, 0.82)
     axs[2].set_ylabel("posterior success of own design")
@@ -285,7 +302,8 @@ def overview():
           Line2D([0], [0], color="k", marker="o", lw=0, label="B: code scratchpad"),
           Line2D([0], [0], color="k", lw=0.9, label="info-greedy reference (set)"),
           Line2D([0], [0], color="k", lw=0.9, ls="--", label="reference (prior)"),
-          Line2D([0], [0], color="#7f8c8d", lw=0.8, ls=":", label="$s_0$ / $\\log_2|\\Theta|$")]
+          Line2D([0], [0], color="#7f8c8d", lw=0.8, ls=":", label="$s_0$ / $\\log_2|\\Theta|$"),
+          Line2D([0], [0], color="#7f8c8d", marker="_", ms=6, mew=1.2, lw=0, label="(c) blind design, same sets")]
     fig.legend(handles=h, loc="lower center", ncol=5, frameon=False, bbox_to_anchor=(0.5, -0.17), fontsize=6.3)
     out = os.path.join(FIG, "fig_p2c_overview.pdf")
     fig.savefig(out, bbox_inches="tight")
@@ -317,6 +335,9 @@ def main():
         _, _, _, ok = sweep([int(tasks[t]["theta_index"])], ubl, W.DESIGN_SPEEDS)
         ok_any += bool(ok.any())
     summary["blind_set_rescuable_by_speed_tasks"] = ok_any
+    # realised success of the blind design itself on the evaluation set (review R1 M1)
+    summary["blind_design_success_on_set"] = int(sum(bool(W.evaluate_design(np.array([int(tasks[t]["theta_index"])]),
+                                                                               ubl, BLIND[1], 0)[0][0]) for t in tasks))
     for task, pB, pA in CASES:
         task_figure(task, pB, pA, tasks, qs, sub, summary)
     json.dump(summary, open(os.path.join(FIG, "task_figs_summary.json"), "w"), indent=1)

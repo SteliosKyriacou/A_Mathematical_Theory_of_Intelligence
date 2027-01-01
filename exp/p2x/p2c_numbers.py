@@ -3,7 +3,12 @@
 committed campaign outputs only (no simulation).
 
 Inputs : out/results_final.json (analyze_p2x.py), out/ladders.json, out/analysis/hydraulics/post_exact.json
-         (hydraulics_post.py), revealed/p2c/{tasks.json, referee_log.jsonl, p2x_ref_runs.jsonl}, sessions.jsonl
+         (hydraulics_post.py), out/analysis/hydraulics/p2c_r1_post.json (p2c_r1_post.py: blind baseline on every
+         game's consistent set, Monte Carlo Bayes design where |C| > 1000, re-derived reference posteriors),
+         figs/p2c/task_figs_summary.json (p2c_figs.py), numpy_replay/REPLAY.json (numpy_replay/replay.py),
+         revealed/p2c/{tasks.json, referee_log.jsonl, p2x_ref_runs.jsonl}, sessions.jsonl
+Round-1 revision (review R1): key "rev1" holds the task-clustered tests (M2), the matched blind baseline (M1),
+the reference comparisons (M3) and the all-games acquisition/conversion split (M4).
 Output : out/analysis/hydraulics/p2c_numbers.json  (keys cited by papers/p2c_hydraulics/NUMBERS.md)
 Run    : python exp/p2x/p2c_numbers.py
 """
@@ -281,9 +286,260 @@ def main():
     res["cost_total_hydraulics"] = float(sum(c["cost_usd"] for c in cells))
     res["cost_by_model"] = {SHORT[m]: float(sum(c["cost_usd"] for c in cells if c["model"] == m)) for m in MODELS.values()}
     res["cost_by_cond"] = {cond: float(sum(c["cost_usd"] for c in cells if c["cond"] == cond)) for cond in "AB"}
+    res["rev1"] = rev1(vec, tasks, sub, post, games)
     os.makedirs(os.path.dirname(DST), exist_ok=True)
     json.dump(res, open(DST, "w"), indent=1, default=float)
     print("wrote", DST)
+
+
+# ==================================================================== round-1 revision analyses
+def _wilcoxon(d):
+    from scipy.stats import wilcoxon
+    d = [x for x in d if x != 0]
+    if not d:
+        return {"n_nonzero": 0, "p": 1.0}
+    return {"n_nonzero": len(d), "n_pos": sum(x > 0 for x in d), "n_neg": sum(x < 0 for x in d),
+            "p": float(wilcoxon(d).pvalue)}
+
+
+def _sign(d):
+    pos, neg = sum(x > 0 for x in d), sum(x < 0 for x in d)
+    return {"pos": pos, "neg": neg, "ties": len(d) - pos - neg,
+            "p": float(binomtest(pos, pos + neg, 0.5).pvalue) if pos + neg else 1.0}
+
+
+def _boot(fn, n_tasks, B=10000, seed=7):
+    rng = np.random.default_rng(seed)
+    xs = [fn(rng.integers(0, n_tasks, n_tasks)) for _ in range(B)]
+    return [float(np.percentile(xs, 2.5)), float(np.percentile(xs, 97.5))]
+
+
+def rev1(vec, tasks, sub, post, games):
+    R = {}
+    tids = sorted(tasks)
+    ms = list(MODELS.values())
+    top = [m for m in ms if m != "claude-haiku-4-5"]
+    T = len(tids)
+    # ---------------------------------------------------------------- M2: task-clustered tests
+    cnt = {(m, tier, cond): np.array(vec[(tier, m, cond)], int) for m in ms for tier in "ab" for cond in "AB"}
+    nA = sum(cnt[(m, t, "A")] for m in ms for t in "ab")
+    nB = sum(cnt[(m, t, "B")] for m in ms for t in "ab")
+    d = (nB - nA).tolist()
+    R["task_AB_all"] = {"nA_per_task": nA.tolist(), "nB_per_task": nB.tolist(), "sign": _sign(d), "wilcoxon": _wilcoxon(d),
+                        "diff": float((nB.sum() - nA.sum()) / 200),
+                        "diff_ci95_task_boot": _boot(lambda i: (nB[i].sum() - nA[i].sum()) / 200, T)}
+    per = []
+    for m in ms:
+        a = cnt[(m, "a", "A")] + cnt[(m, "b", "A")]
+        b = cnt[(m, "a", "B")] + cnt[(m, "b", "B")]
+        w = _wilcoxon((b - a).tolist())
+        per.append({"model": SHORT[m], "k_A": int(a.sum()), "k_B": int(b.sum()), **w,
+                    "ci95_task_boot": _boot(lambda i: (b[i].sum() - a[i].sum()) / 40, T)})
+    for x, ph in zip(per, holm([x["p"] for x in per])):
+        x["p_holm"] = ph
+    R["task_AB_per_model"] = per
+    # tier effect and condition x budget interaction (top four models), per task
+    tier = {}
+    for cond in "AB":
+        k4 = sum(cnt[(m, "a", cond)] for m in top)
+        k3 = sum(cnt[(m, "b", cond)] for m in top)
+        tier[cond] = k4 - k3
+        R[f"task_tier_{cond}"] = {"k_K4": int(k4.sum()), "k_K3": int(k3.sum()), **_wilcoxon((k4 - k3).tolist()),
+                                  "sign": _sign((k4 - k3).tolist())}
+    inter = (tier["B"] - tier["A"]).tolist()
+    R["task_interaction"] = {**_wilcoxon(inter), "sign": _sign(inter),
+                             "mean_B_minus_A_tier_effect": float(np.mean(inter)) / 4,
+                             "ci95_task_boot": _boot(lambda i: float(np.mean(np.array(inter)[i])) / 4, T)}
+    # conditional logistic regression stratified by task (task fixed effects), top four models
+    try:
+        from statsmodels.discrete.conditional_models import ConditionalLogit
+        y, X, g = [], [], []
+        for m in top:
+            for tr in "ab":
+                for cond in "AB":
+                    for i, t in enumerate(tids):
+                        y.append(vec[(tr, m, cond)][i])
+                        b_, k4 = float(cond == "B"), float(tr == "a")
+                        X.append([b_, k4, b_ * k4] + [float(m == mm) for mm in top[1:]])
+                        g.append(i)
+        fit = ConditionalLogit(np.array(y), np.array(X), groups=np.array(g)).fit(disp=0)
+        names = ["B", "K4", "BxK4"] + [f"model_{SHORT[mm]}" for mm in top[1:]]
+        R["clogit_task_strata_top4"] = {n: {"coef": float(c), "se": float(se), "p": float(p)}
+                                       for n, c, se, p in zip(names, fit.params, fit.bse, fit.pvalues)}
+        R["clogit_task_strata_top4"]["n"] = len(y)
+    except Exception as e:  # noqa: BLE001
+        R["clogit_task_strata_top4"] = {"error": repr(e)}
+    # within-session position (m7): B sessions hold fn01-10 / fn11-20, A sessions fn01-05, ...
+    pos = defaultdict(list)
+    for m in top:
+        for tr in "ab":
+            for cond in "AB":
+                for i, t in enumerate(tids):
+                    size = 10 if cond == "B" else 5
+                    pos[(cond, "first_half" if (i % size) < size // 2 else "second_half")].append(vec[(tr, m, cond)][i])
+    R["session_position_top4"] = {f"{c}/{h}": {"k": int(sum(v)), "n": len(v)} for (c, h), v in sorted(pos.items())}
+    # ---------------------------------------------------------------- M3: against the reference, per task
+    ref = {}
+    for line in open(os.path.join(REV, "p2x_ref_runs.jsonl")):
+        r = json.loads(line)
+        if r.get("set") == "set":
+            ref[r["instance"]] = r
+    vsref = []
+    for tr, K in (("a", 4), ("b", 3)):
+        rv = [bool(ref[t]["K"][str(K)]["success"]) for t in tids]
+        rows = []
+        for m in ms:
+            for cond in "AB":
+                p, n10, n01 = mcnemar(vec[(tr, m, cond)], rv)
+                rows.append({"tier": tr, "K": K, "model": SHORT[m], "cond": cond, "k": int(sum(vec[(tr, m, cond)])),
+                             "k_ref": int(sum(rv)), "only_model": n10, "only_ref": n01, "p": p})
+        bp = holm([x["p"] for x in rows if x["cond"] == "B"])
+        for x, ph in zip([x for x in rows if x["cond"] == "B"], bp):
+            x["p_holm_B_cells"] = ph
+        vsref += rows
+    R["vs_reference_realised"] = vsref
+    # m11: counts of designs that replaced both blocked pipes
+    bb = defaultdict(lambda: [0, 0])
+    for (p, t), s_ in sub.items():
+        bl = set(tasks[t]["theta"]["blocked"])
+        up = {u["pipe"] for u in s_["design"].get("upgrades") or []}
+        bb[p[3]][0] += bl <= up
+        bb[p[3]][1] += 1
+    R["both_blocked_counts"] = {c: {"k": v[0], "n": v[1]} for c, v in bb.items()}
+    # ---------------------------------------------------------------- M1, M3, M4 from p2c_r1_post.json
+    # numpy replay (M5)
+    rp = os.path.join(HERE, "numpy_replay", "REPLAY.json")
+    if os.path.exists(rp):
+        R["numpy_replay"] = json.load(open(rp))
+    pth = os.path.join(OUT, "analysis", "hydraulics", "p2c_r1_post.json")
+    if not os.path.exists(pth):
+        return R
+    P = json.load(open(pth))
+    R["cutoff_exact"] = P["cutoff"]
+    R["mc_m"] = P["m"]
+    gp = {(r["player"], r["task"]): r for r in P.get("games", [])}
+    # per game: unconditioned acquisition (exact or MC lower estimate), conversion, blind baseline
+    rows = []
+    for g in games:
+        pr, x = post.get(g), gp.get(g)
+        if pr is None or x is None:
+            continue
+        m, tr, cond = MODELS[g[0][1]], g[0][2], g[0][3]
+        conv = pr.get("p_sub_uncond") or 0.0
+        if pr["exact"]:
+            acq, acq_hi, exact, btruth = pr["p_bayes_uncond"], pr["p_bayes_uncond"], True, pr["bayes_design_success_on_truth"]
+        else:
+            acq = max(x["mc_out"], conv)
+            acq_hi = max(x["mc_in"], x["mc_fullC"], conv)
+            exact, btruth = False, x["bayes_truth"]
+        rows.append(dict(player=g[0], task=g[1], model=SHORT[m], tier=tr, cond=cond, exact=exact, C=pr["consistent"],
+                         acq=acq, acq_hi=acq_hi, conv=conv, blind=x["p_blind_uncond"], bayes_truth=bool(btruth),
+                         success=bool(pr["success"]), submitted=bool(pr["submitted"])))
+    R["n_games_split"] = len(rows)
+    R["n_games_mc"] = sum(not r["exact"] for r in rows)
+    # reference acquisition per task (re-derived reference runs)
+    refacq = {}
+    refcal = {}
+    for rr in P.get("ref", []):
+        for K in ("3", "4"):
+            v = rr["K"][K]
+            refacq[(rr["instance"], int(K))] = v["acq_uncond"]
+        refcal[rr["instance"]] = rr["reproduces_stored"]
+    R["ref_rederived_reproduces_stored"] = {"n": len(refcal), "all": all(refcal.values()) if refcal else None}
+    if P.get("ref"):
+        rc = {}
+        for K in (3, 4):
+            vals = [rr["K"][str(K)] for rr in P["ref"]]
+            rc[str(K)] = {"realised": float(np.mean([v["ref_success"] for v in vals])),
+                          "post_uncond_mean": float(np.mean([v["acq_uncond"] for v in vals])),
+                          "post_cond_mean_exact": float(np.mean([v["acq"] for v in vals if v.get("acq_exact")])),
+                          "n_exact_cutoff": int(sum(bool(v.get("acq_exact")) for v in vals)),
+                          "n_exact_ref_routine": int(sum(bool(v.get("ref_exact")) for v in vals)),
+                          "bayes_truth_at_cutoff": int(sum(v["bayes_truth"] for v in vals)),
+                          "ref_success": int(sum(v["ref_success"] for v in vals))}
+        R["ref_calibration"] = rc
+    # M1: matched blind baseline, per model x condition (and per cell)
+    def grp(filt):
+        xs = [r for r in rows if filt(r)]
+        if not xs:
+            return None
+        sub_ = np.array([r["conv"] for r in xs])
+        bl = np.array([r["blind"] for r in xs])
+        # task-level paired test: mean difference per task, Wilcoxon over tasks
+        bt = defaultdict(list)
+        for r in xs:
+            bt[r["task"]].append(r["conv"] - r["blind"])
+        dt = [float(np.mean(v)) for v in bt.values()]
+        return {"n": len(xs), "sub": float(sub_.mean()), "blind": float(bl.mean()), "ratio": float(sub_.mean() / bl.mean()),
+                "n_sub_gt_blind": int((sub_ > bl).sum()), "n_sub_lt_blind": int((sub_ < bl).sum()),
+                "task_wilcoxon": _wilcoxon(dt)}
+    mb = {}
+    for cond in "AB":
+        mb[f"all/{cond}"] = grp(lambda r, c=cond: r["cond"] == c)
+        for m in ms:
+            mb[f"{SHORT[m]}/{cond}"] = grp(lambda r, c=cond, mm=SHORT[m]: r["cond"] == c and r["model"] == mm)
+            for tr in "ab":
+                mb[f"{SHORT[m]}/{tr}/{cond}"] = grp(lambda r, c=cond, mm=SHORT[m], t_=tr:
+                                                    r["cond"] == c and r["model"] == mm and r["tier"] == t_)
+    R["blind_matched"] = mb
+    R["s0_unconditioned"] = 0.05788156288156288
+    # M4: all-games acquisition / conversion (unconditioned scale)
+    def split(filt):
+        xs = [r for r in rows if filt(r)]
+        if not xs:
+            return None
+        acq = np.array([r["acq"] for r in xs])
+        conv = np.array([r["conv"] for r in xs])
+        ra = np.array([refacq.get((r["task"], KT[r["tier"]]), np.nan) for r in xs])
+        short = ra - acq
+        closs = acq - conv
+        bt = defaultdict(list)
+        for r, a_, c_ in zip(xs, short, closs):
+            bt[r["task"]].append(c_ - a_)
+        dt = [float(np.mean(v)) for v in bt.values()]
+        bay, own = sum(r["bayes_truth"] for r in xs), sum(r["success"] for r in xs)
+        b_only = sum(r["bayes_truth"] and not r["success"] for r in xs)
+        o_only = sum(r["success"] and not r["bayes_truth"] for r in xs)
+        return {"n": len(xs), "n_mc": int(sum(not r["exact"] for r in xs)), "acq": float(acq.mean()),
+                "acq_hi": float(np.mean([r["acq_hi"] for r in xs])), "conv": float(conv.mean()),
+                "ref_acq": float(np.nanmean(ra)) if np.isfinite(ra).any() else None,
+                "acq_shortfall_vs_ref": float(np.nanmean(short)) if np.isfinite(short).any() else None,
+                "conv_loss": float(closs.mean()), "conv_kept_frac": float(conv.mean() / acq.mean()) if acq.mean() else None,
+                "task_wilcoxon_convloss_minus_acqshort": _wilcoxon(dt) if np.isfinite(short).any() else None,
+                "bayes_truth": int(bay), "own_success": int(own), "bayes_only": int(b_only), "own_only": int(o_only),
+                "bayes_vs_own_p": float(binomtest(b_only, b_only + o_only, 0.5).pvalue) if b_only + o_only else 1.0,
+                "bayes_truth_ci95": wilson(bay, len(xs)), "own_ci95": wilson(own, len(xs))}
+    sp = {}
+    for cond in "AB":
+        sp[f"all/{cond}"] = split(lambda r, c=cond: r["cond"] == c)
+        for tr in "ab":
+            sp[f"all/{tr}/{cond}"] = split(lambda r, c=cond, t_=tr: r["cond"] == c and r["tier"] == t_)
+            for m in ms:
+                sp[f"{SHORT[m]}/{tr}/{cond}"] = split(lambda r, c=cond, mm=SHORT[m], t_=tr:
+                                                      r["cond"] == c and r["model"] == mm and r["tier"] == t_)
+        for m in ms:
+            sp[f"{SHORT[m]}/{cond}"] = split(lambda r, c=cond, mm=SHORT[m]: r["cond"] == c and r["model"] == mm)
+        sp[f"exact/{cond}"] = split(lambda r, c=cond: r["cond"] == c and r["exact"])
+        sp[f"mc/{cond}"] = split(lambda r, c=cond: r["cond"] == c and not r["exact"])
+    R["split_all_games"] = sp
+    # M3: posterior-expected acquisition of each B/A cell against the reference on the same tasks (paired per task)
+    pe = []
+    for tr, K in (("a", 4), ("b", 3)):
+        for m in ms:
+            for cond in "AB":
+                xs = {r["task"]: r for r in rows if r["model"] == SHORT[m] and r["tier"] == tr and r["cond"] == cond}
+                d_ = [xs[t]["acq"] - refacq[(t, K)] for t in tids if t in xs and (t, K) in refacq]
+                if not d_:
+                    continue
+                pe.append({"tier": tr, "K": K, "model": SHORT[m], "cond": cond, "n": len(d_),
+                           "acq": float(np.mean([xs[t]["acq"] for t in tids if t in xs])),
+                           "ref_acq": float(np.mean([refacq[(t, K)] for t in tids if t in xs])),
+                           "mean_diff": float(np.mean(d_)), **_wilcoxon(d_)})
+        bp = [x for x in pe if x["tier"] == tr and x["cond"] == "B"]
+        for x, ph in zip(bp, holm([x["p"] for x in bp])):
+            x["p_holm_B_cells"] = ph
+    R["vs_reference_posterior"] = pe
+    return R
 
 
 if __name__ == "__main__":

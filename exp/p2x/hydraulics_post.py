@@ -8,7 +8,7 @@ Per (player, task):  C = worlds (of all 163,800) reproducing every quantised rea
      p_bayes_cond / p_bayes_uncond (posterior conditioned on feasibility, as stated in the rules / unconditioned),
      p_sub_cond, and whether the exact Bayes design succeeds on the true world.
 Output: out/analysis/hydraulics/post_exact.json (list of rows).
-  hydraulics_post.py [--cmax 3000] [--workers 4]
+  hydraulics_post.py [--cmax 1000] [--workers 4]
 """
 import argparse
 import json
@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.dirname(FL))
 for _v in ("OMP_NUM_THREADS", "NUMBA_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")   # the fluids kernels use numba prange: one thread per worker
 OUT = os.path.join(HERE, "out", "analysis", "hydraulics", "post_exact.json")
-CMAX = 3000
+CMAX = 1000   # the partition used in the paper (largest exact |C| 987, smallest non-exact 1043)
 
 
 def job(args):
