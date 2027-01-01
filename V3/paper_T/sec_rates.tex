@@ -63,7 +63,7 @@ The identity telescopes. $\Delta_{\mathrm{drift}}=kC-I(\theta;H_N)$ by the chain
 
 Drift is the price of an indifferent world at the acquisition stage, garbling is information gathered but not carried to the action, split between belief and action, and mismatch is the goal stage. The control-level losses $\Lint$, $\Ldec$ measure \emph{misuse} of information, which mutual information cannot see (ii).
 
-\paragraph{Battleship cells.} Let each cell hold a ship with probability $0.17$ and the goal be the per-cell map (Hamming distortion). A cell must be shot to be known, so $D^*(k)=0.17(1-k)^+$, while an encoder needs only $h(0.17)=0.658$ bits per cell. At $k=0.5$ the distortions are 0.085 against 0.023. The optimal strategies shoot a coin-decided half of the cells and guess water elsewhere, and the price of $0.262$ bits splits into drift $0.171$ (all of it $\Delta_{\mathrm{world}}$), garbling $0.079$ and mismatch $0.011$. The garbling is decision with the exact posterior and interpretation with a belief that forgets the coin: the same $0.079$ bits, assigned differently, identical in the data unless beliefs are reported.
+\paragraph{Battleship cells.} Let each cell hold a ship with probability $0.17$ and the goal be the per-cell map (Hamming distortion). A cell must be shot to be known, so $D^*(k)=0.17(1-k)^+$, while an encoder needs only $h_2(0.17)=0.658$ bits per cell (binary entropy). At $k=0.5$ the distortions are 0.085 against 0.023. The optimal strategies shoot a coin-decided half of the cells and guess water elsewhere, and the price of $0.262$ bits splits into drift $0.171$ (all of it $\Delta_{\mathrm{world}}$), garbling $0.079$ and mismatch $0.011$. The garbling is decision with the exact posterior and interpretation with a belief that forgets the coin: the same $0.079$ bits, assigned differently, identical in the data unless beliefs are reported.
 
 \begin{corollary}[A strict gap from the first experiment]\label{cor:strictgap}
 If no experiment of capacity $C$ has $\pi$ as a capacity-achieving input, then $D^*(k)>D_\pi(kC)$ for every $k$ with $0<kC\le R_\pi(D_{\min})$.
@@ -82,7 +82,7 @@ For $\pi$ uniform on $M$ symbols, one experiment that reveals $\theta$ with prob
 For $M=4$, $\beta=\frac12$ at $k=1$, $D^*=0.375$ against $D_\pi(1)=0.189$, and the slack of $0.549$ bits is all garbling: the agent knows whether it saw $\theta$; its action forgets it.
 
 \begin{proposition}[Noisy probes: no reliable rate without an encoder]\label{prop:noisy}
-If every experiment has full support, with $\eta=\min_{e,y,\theta,\theta'}P_e(y\mid\theta')/P_e(y\mid\theta)>0$, then (a) $D^*_{\mathrm{Ham}}(k)\ge(\pi_{\min}/|\Theta|)\eta^k>0$ for every $k$, and (b) under a hard or an expected budget $kn$, $\Pr(\hat\theta^n=\theta^n)\to0$.
+If every experiment has full support, with $\zeta=\min_{e,y,\theta,\theta'}P_e(y\mid\theta')/P_e(y\mid\theta)>0$, then (a) $D^*_{\mathrm{Ham}}(k)\ge(\pi_{\min}/|\Theta|)\zeta^k>0$ for every $k$, and (b) under a hard or an expected budget $kn$, $\Pr(\hat\theta^n=\theta^n)\to0$.
 \end{proposition}
 
 With an encoder, exact identification is reliable whenever $H(\pi)<kC$; without one, at no finite budget. For coordinate-wise procedures (b) follows from \citet{malloy2014sequential}; the proposition removes that restriction.
