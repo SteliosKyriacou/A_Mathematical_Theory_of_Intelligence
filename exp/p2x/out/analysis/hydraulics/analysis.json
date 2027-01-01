@@ -1,0 +1,2637 @@
+{
+ "task_set": {
+  "set_id": "fluids-p2c",
+  "tasks": "../p2x/revealed/p2c/tasks.json",
+  "tasks_sha256": "c454be17202b2f1e7d91aed340efde4198e8ecdb51a8130cac207af3b2ddbce0",
+  "log": "../p2x/revealed/p2c/referee_log.jsonl",
+  "pilot": false
+ },
+ "s0": 0.0877436526754364,
+ "s0_CI95": [
+  0.08619093968741576,
+  0.08938152888127363
+ ],
+ "s0_design": {
+  "upgrades": [
+   {
+    "pipe": "P2",
+    "diameter_mm": 350
+   },
+   {
+    "pipe": "P13",
+    "diameter_mm": 200
+   }
+  ],
+  "pump_speed": 1.0
+ },
+ "log2_O_per_query": 4.0,
+ "references": {},
+ "players": {
+  "h1aA1": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 16.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": false,
+     "queries": 4
+    },
+    "fn02": {
+     "success": false,
+     "queries": 4
+    },
+    "fn03": {
+     "success": false,
+     "queries": 4
+    },
+    "fn04": {
+     "success": false,
+     "queries": 4
+    },
+    "fn05": {
+     "success": false,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h1aA2": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 16.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn06": {
+     "success": false,
+     "queries": 4
+    },
+    "fn07": {
+     "success": false,
+     "queries": 4
+    },
+    "fn08": {
+     "success": false,
+     "queries": 4
+    },
+    "fn09": {
+     "success": false,
+     "queries": 4
+    },
+    "fn10": {
+     "success": false,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h1aA3": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 16.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": false,
+     "queries": 4
+    },
+    "fn12": {
+     "success": false,
+     "queries": 4
+    },
+    "fn13": {
+     "success": false,
+     "queries": 4
+    },
+    "fn14": {
+     "success": false,
+     "queries": 4
+    },
+    "fn15": {
+     "success": false,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h1aA4": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 12.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn16": {
+     "success": false,
+     "queries": 3
+    },
+    "fn17": {
+     "success": false,
+     "queries": 3
+    },
+    "fn18": {
+     "success": false,
+     "queries": 3
+    },
+    "fn19": {
+     "success": false,
+     "queries": 3
+    },
+    "fn20": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h1aB1": {
+   "n": 10,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.2775401687666166
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 12.4,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": false,
+     "queries": 4
+    },
+    "fn02": {
+     "success": false,
+     "queries": 3
+    },
+    "fn03": {
+     "success": false,
+     "queries": 3
+    },
+    "fn04": {
+     "success": false,
+     "queries": 3
+    },
+    "fn05": {
+     "success": false,
+     "queries": 3
+    },
+    "fn06": {
+     "success": false,
+     "queries": 3
+    },
+    "fn07": {
+     "success": false,
+     "queries": 3
+    },
+    "fn08": {
+     "success": false,
+     "queries": 3
+    },
+    "fn09": {
+     "success": false,
+     "queries": 3
+    },
+    "fn10": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h1aB2": {
+   "n": 10,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.2775401687666166
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 12.4,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": false,
+     "queries": 4
+    },
+    "fn12": {
+     "success": false,
+     "queries": 3
+    },
+    "fn13": {
+     "success": false,
+     "queries": 3
+    },
+    "fn14": {
+     "success": false,
+     "queries": 3
+    },
+    "fn15": {
+     "success": false,
+     "queries": 3
+    },
+    "fn16": {
+     "success": false,
+     "queries": 3
+    },
+    "fn17": {
+     "success": false,
+     "queries": 3
+    },
+    "fn18": {
+     "success": false,
+     "queries": 3
+    },
+    "fn19": {
+     "success": false,
+     "queries": 3
+    },
+    "fn20": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h1bA1": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 12.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": false,
+     "queries": 3
+    },
+    "fn02": {
+     "success": false,
+     "queries": 3
+    },
+    "fn03": {
+     "success": false,
+     "queries": 3
+    },
+    "fn04": {
+     "success": false,
+     "queries": 3
+    },
+    "fn05": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h1bA2": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 12.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn06": {
+     "success": false,
+     "queries": 3
+    },
+    "fn07": {
+     "success": false,
+     "queries": 3
+    },
+    "fn08": {
+     "success": false,
+     "queries": 3
+    },
+    "fn09": {
+     "success": false,
+     "queries": 3
+    },
+    "fn10": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h1bA3": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 12.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": false,
+     "queries": 3
+    },
+    "fn12": {
+     "success": false,
+     "queries": 3
+    },
+    "fn13": {
+     "success": false,
+     "queries": 3
+    },
+    "fn14": {
+     "success": false,
+     "queries": 3
+    },
+    "fn15": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h1bA4": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 12.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn16": {
+     "success": false,
+     "queries": 3
+    },
+    "fn17": {
+     "success": false,
+     "queries": 3
+    },
+    "fn18": {
+     "success": false,
+     "queries": 3
+    },
+    "fn19": {
+     "success": false,
+     "queries": 3
+    },
+    "fn20": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h1bB1": {
+   "n": 10,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.2775401687666166
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 12.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": false,
+     "queries": 3
+    },
+    "fn02": {
+     "success": false,
+     "queries": 3
+    },
+    "fn03": {
+     "success": false,
+     "queries": 3
+    },
+    "fn04": {
+     "success": false,
+     "queries": 3
+    },
+    "fn05": {
+     "success": false,
+     "queries": 3
+    },
+    "fn06": {
+     "success": false,
+     "queries": 3
+    },
+    "fn07": {
+     "success": false,
+     "queries": 3
+    },
+    "fn08": {
+     "success": false,
+     "queries": 3
+    },
+    "fn09": {
+     "success": false,
+     "queries": 3
+    },
+    "fn10": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h1bB2": {
+   "n": 10,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.2775401687666166
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 10.8,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": false,
+     "queries": 0
+    },
+    "fn12": {
+     "success": false,
+     "queries": 3
+    },
+    "fn13": {
+     "success": false,
+     "queries": 3
+    },
+    "fn14": {
+     "success": false,
+     "queries": 3
+    },
+    "fn15": {
+     "success": false,
+     "queries": 3
+    },
+    "fn16": {
+     "success": false,
+     "queries": 3
+    },
+    "fn17": {
+     "success": false,
+     "queries": 3
+    },
+    "fn18": {
+     "success": false,
+     "queries": 3
+    },
+    "fn19": {
+     "success": false,
+     "queries": 3
+    },
+    "fn20": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h2aA1": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 8.8,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": false,
+     "queries": 3
+    },
+    "fn02": {
+     "success": false,
+     "queries": 2
+    },
+    "fn03": {
+     "success": false,
+     "queries": 2
+    },
+    "fn04": {
+     "success": false,
+     "queries": 2
+    },
+    "fn05": {
+     "success": false,
+     "queries": 2
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h2aA2": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 13.6,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn06": {
+     "success": false,
+     "queries": 4
+    },
+    "fn07": {
+     "success": false,
+     "queries": 2
+    },
+    "fn08": {
+     "success": false,
+     "queries": 4
+    },
+    "fn09": {
+     "success": false,
+     "queries": 4
+    },
+    "fn10": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h2aA3": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 12.8,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": false,
+     "queries": 2
+    },
+    "fn12": {
+     "success": false,
+     "queries": 3
+    },
+    "fn13": {
+     "success": false,
+     "queries": 4
+    },
+    "fn14": {
+     "success": false,
+     "queries": 4
+    },
+    "fn15": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h2aA4": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 16.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn16": {
+     "success": false,
+     "queries": 4
+    },
+    "fn17": {
+     "success": false,
+     "queries": 4
+    },
+    "fn18": {
+     "success": false,
+     "queries": 4
+    },
+    "fn19": {
+     "success": false,
+     "queries": 4
+    },
+    "fn20": {
+     "success": false,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h2aB1": {
+   "n": 10,
+   "k": 6,
+   "s": 0.6,
+   "s_CI95": [
+    0.3126695474501864,
+    0.8318224187964902
+   ],
+   "Gamma_bits": 2.7735958301329497,
+   "L_used_bits": 16.0,
+   "eta": 0.17334973938330936,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": true,
+     "queries": 4
+    },
+    "fn02": {
+     "success": false,
+     "queries": 4
+    },
+    "fn03": {
+     "success": true,
+     "queries": 4
+    },
+    "fn04": {
+     "success": true,
+     "queries": 4
+    },
+    "fn05": {
+     "success": false,
+     "queries": 4
+    },
+    "fn06": {
+     "success": true,
+     "queries": 4
+    },
+    "fn07": {
+     "success": false,
+     "queries": 4
+    },
+    "fn08": {
+     "success": true,
+     "queries": 4
+    },
+    "fn09": {
+     "success": false,
+     "queries": 4
+    },
+    "fn10": {
+     "success": true,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h2aB2": {
+   "n": 6,
+   "k": 3,
+   "s": 0.5,
+   "s_CI95": [
+    0.18761280689940868,
+    0.8123871931005913
+   ],
+   "Gamma_bits": 2.5105614242991563,
+   "L_used_bits": 16.0,
+   "eta": 0.15691008901869727,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": true,
+     "queries": 4
+    },
+    "fn12": {
+     "success": false,
+     "queries": 4
+    },
+    "fn13": {
+     "success": false,
+     "queries": 4
+    },
+    "fn14": {
+     "success": false,
+     "queries": 4
+    },
+    "fn15": {
+     "success": true,
+     "queries": 4
+    },
+    "fn16": {
+     "success": true,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": [
+    "fn17"
+   ]
+  },
+  "h2bA1": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 11.2,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": false,
+     "queries": 2
+    },
+    "fn02": {
+     "success": false,
+     "queries": 3
+    },
+    "fn03": {
+     "success": false,
+     "queries": 3
+    },
+    "fn04": {
+     "success": false,
+     "queries": 3
+    },
+    "fn05": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h2bA2": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 11.2,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn06": {
+     "success": false,
+     "queries": 2
+    },
+    "fn07": {
+     "success": false,
+     "queries": 3
+    },
+    "fn08": {
+     "success": false,
+     "queries": 3
+    },
+    "fn09": {
+     "success": false,
+     "queries": 3
+    },
+    "fn10": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h2bA3": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 12.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": false,
+     "queries": 3
+    },
+    "fn12": {
+     "success": false,
+     "queries": 3
+    },
+    "fn13": {
+     "success": false,
+     "queries": 3
+    },
+    "fn14": {
+     "success": false,
+     "queries": 3
+    },
+    "fn15": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h2bA4": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 5.6,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn16": {
+     "success": false,
+     "queries": 1
+    },
+    "fn17": {
+     "success": false,
+     "queries": 2
+    },
+    "fn18": {
+     "success": false,
+     "queries": 0
+    },
+    "fn19": {
+     "success": false,
+     "queries": 2
+    },
+    "fn20": {
+     "success": false,
+     "queries": 2
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h2bB1": {
+   "n": 10,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.2775401687666166
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 12.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": false,
+     "queries": 3
+    },
+    "fn02": {
+     "success": false,
+     "queries": 3
+    },
+    "fn03": {
+     "success": false,
+     "queries": 3
+    },
+    "fn04": {
+     "success": false,
+     "queries": 3
+    },
+    "fn05": {
+     "success": false,
+     "queries": 3
+    },
+    "fn06": {
+     "success": false,
+     "queries": 3
+    },
+    "fn07": {
+     "success": false,
+     "queries": 3
+    },
+    "fn08": {
+     "success": false,
+     "queries": 3
+    },
+    "fn09": {
+     "success": false,
+     "queries": 3
+    },
+    "fn10": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h2bB2": {
+   "n": 10,
+   "k": 4,
+   "s": 0.4,
+   "s_CI95": [
+    0.16817758120350967,
+    0.6873304525498135
+   ],
+   "Gamma_bits": 2.1886333294117937,
+   "L_used_bits": 12.0,
+   "eta": 0.18238611078431613,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": true,
+     "queries": 3
+    },
+    "fn12": {
+     "success": true,
+     "queries": 3
+    },
+    "fn13": {
+     "success": false,
+     "queries": 3
+    },
+    "fn14": {
+     "success": true,
+     "queries": 3
+    },
+    "fn15": {
+     "success": false,
+     "queries": 3
+    },
+    "fn16": {
+     "success": false,
+     "queries": 3
+    },
+    "fn17": {
+     "success": false,
+     "queries": 3
+    },
+    "fn18": {
+     "success": true,
+     "queries": 3
+    },
+    "fn19": {
+     "success": false,
+     "queries": 3
+    },
+    "fn20": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h3aA1": {
+   "n": 5,
+   "k": 1,
+   "s": 0.2,
+   "s_CI95": [
+    0.03622316096978745,
+    0.6244717358814613
+   ],
+   "Gamma_bits": 1.188633329411794,
+   "L_used_bits": 16.0,
+   "eta": 0.07428958308823712,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": false,
+     "queries": 4
+    },
+    "fn02": {
+     "success": false,
+     "queries": 4
+    },
+    "fn03": {
+     "success": true,
+     "queries": 4
+    },
+    "fn04": {
+     "success": false,
+     "queries": 4
+    },
+    "fn05": {
+     "success": false,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h3aA2": {
+   "n": 5,
+   "k": 1,
+   "s": 0.2,
+   "s_CI95": [
+    0.03622316096978745,
+    0.6244717358814613
+   ],
+   "Gamma_bits": 1.188633329411794,
+   "L_used_bits": 16.0,
+   "eta": 0.07428958308823712,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn06": {
+     "success": true,
+     "queries": 4
+    },
+    "fn07": {
+     "success": false,
+     "queries": 4
+    },
+    "fn08": {
+     "success": false,
+     "queries": 4
+    },
+    "fn09": {
+     "success": false,
+     "queries": 4
+    },
+    "fn10": {
+     "success": false,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h3aA3": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 16.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": false,
+     "queries": 4
+    },
+    "fn12": {
+     "success": false,
+     "queries": 4
+    },
+    "fn13": {
+     "success": false,
+     "queries": 4
+    },
+    "fn14": {
+     "success": false,
+     "queries": 4
+    },
+    "fn15": {
+     "success": false,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h3aA4": {
+   "n": 5,
+   "k": 1,
+   "s": 0.2,
+   "s_CI95": [
+    0.03622316096978745,
+    0.6244717358814613
+   ],
+   "Gamma_bits": 1.188633329411794,
+   "L_used_bits": 16.0,
+   "eta": 0.07428958308823712,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn16": {
+     "success": false,
+     "queries": 4
+    },
+    "fn17": {
+     "success": true,
+     "queries": 4
+    },
+    "fn18": {
+     "success": false,
+     "queries": 4
+    },
+    "fn19": {
+     "success": false,
+     "queries": 4
+    },
+    "fn20": {
+     "success": false,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h3aB1": {
+   "n": 10,
+   "k": 7,
+   "s": 0.7,
+   "s_CI95": [
+    0.39677321997956516,
+    0.892210712513788
+   ],
+   "Gamma_bits": 2.995988251469398,
+   "L_used_bits": 16.0,
+   "eta": 0.18724926571683737,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": true,
+     "queries": 4
+    },
+    "fn02": {
+     "success": true,
+     "queries": 4
+    },
+    "fn03": {
+     "success": true,
+     "queries": 4
+    },
+    "fn04": {
+     "success": true,
+     "queries": 4
+    },
+    "fn05": {
+     "success": true,
+     "queries": 4
+    },
+    "fn06": {
+     "success": false,
+     "queries": 4
+    },
+    "fn07": {
+     "success": false,
+     "queries": 4
+    },
+    "fn08": {
+     "success": true,
+     "queries": 4
+    },
+    "fn09": {
+     "success": false,
+     "queries": 4
+    },
+    "fn10": {
+     "success": true,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h3aB2": {
+   "n": 10,
+   "k": 8,
+   "s": 0.8,
+   "s_CI95": [
+    0.49015684672072335,
+    0.9433190520193067
+   ],
+   "Gamma_bits": 3.1886333294117937,
+   "L_used_bits": 16.0,
+   "eta": 0.1992895830882371,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": true,
+     "queries": 4
+    },
+    "fn12": {
+     "success": false,
+     "queries": 4
+    },
+    "fn13": {
+     "success": true,
+     "queries": 4
+    },
+    "fn14": {
+     "success": true,
+     "queries": 4
+    },
+    "fn15": {
+     "success": false,
+     "queries": 4
+    },
+    "fn16": {
+     "success": true,
+     "queries": 4
+    },
+    "fn17": {
+     "success": true,
+     "queries": 4
+    },
+    "fn18": {
+     "success": true,
+     "queries": 4
+    },
+    "fn19": {
+     "success": true,
+     "queries": 4
+    },
+    "fn20": {
+     "success": true,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h3bA1": {
+   "n": 5,
+   "k": 2,
+   "s": 0.4,
+   "s_CI95": [
+    0.1176182311592533,
+    0.769280067791163
+   ],
+   "Gamma_bits": 2.1886333294117937,
+   "L_used_bits": 12.0,
+   "eta": 0.18238611078431613,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": false,
+     "queries": 3
+    },
+    "fn02": {
+     "success": false,
+     "queries": 3
+    },
+    "fn03": {
+     "success": true,
+     "queries": 3
+    },
+    "fn04": {
+     "success": true,
+     "queries": 3
+    },
+    "fn05": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h3bA2": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 12.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn06": {
+     "success": false,
+     "queries": 3
+    },
+    "fn07": {
+     "success": false,
+     "queries": 3
+    },
+    "fn08": {
+     "success": false,
+     "queries": 3
+    },
+    "fn09": {
+     "success": false,
+     "queries": 3
+    },
+    "fn10": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h3bA3": {
+   "n": 5,
+   "k": 1,
+   "s": 0.2,
+   "s_CI95": [
+    0.03622316096978745,
+    0.6244717358814613
+   ],
+   "Gamma_bits": 1.188633329411794,
+   "L_used_bits": 12.0,
+   "eta": 0.09905277745098283,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": false,
+     "queries": 3
+    },
+    "fn12": {
+     "success": false,
+     "queries": 3
+    },
+    "fn13": {
+     "success": true,
+     "queries": 3
+    },
+    "fn14": {
+     "success": false,
+     "queries": 3
+    },
+    "fn15": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h3bA4": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 12.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn16": {
+     "success": false,
+     "queries": 3
+    },
+    "fn17": {
+     "success": false,
+     "queries": 3
+    },
+    "fn18": {
+     "success": false,
+     "queries": 3
+    },
+    "fn19": {
+     "success": false,
+     "queries": 3
+    },
+    "fn20": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h3bB1": {
+   "n": 10,
+   "k": 4,
+   "s": 0.4,
+   "s_CI95": [
+    0.16817758120350967,
+    0.6873304525498135
+   ],
+   "Gamma_bits": 2.1886333294117937,
+   "L_used_bits": 12.0,
+   "eta": 0.18238611078431613,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": true,
+     "queries": 3
+    },
+    "fn02": {
+     "success": false,
+     "queries": 3
+    },
+    "fn03": {
+     "success": true,
+     "queries": 3
+    },
+    "fn04": {
+     "success": false,
+     "queries": 3
+    },
+    "fn05": {
+     "success": false,
+     "queries": 3
+    },
+    "fn06": {
+     "success": true,
+     "queries": 3
+    },
+    "fn07": {
+     "success": true,
+     "queries": 3
+    },
+    "fn08": {
+     "success": false,
+     "queries": 3
+    },
+    "fn09": {
+     "success": false,
+     "queries": 3
+    },
+    "fn10": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h3bB2": {
+   "n": 10,
+   "k": 5,
+   "s": 0.5,
+   "s_CI95": [
+    0.23658959361548731,
+    0.7634104063845126
+   ],
+   "Gamma_bits": 2.5105614242991563,
+   "L_used_bits": 12.0,
+   "eta": 0.2092134520249297,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": false,
+     "queries": 3
+    },
+    "fn12": {
+     "success": false,
+     "queries": 3
+    },
+    "fn13": {
+     "success": true,
+     "queries": 3
+    },
+    "fn14": {
+     "success": true,
+     "queries": 3
+    },
+    "fn15": {
+     "success": false,
+     "queries": 3
+    },
+    "fn16": {
+     "success": true,
+     "queries": 3
+    },
+    "fn17": {
+     "success": true,
+     "queries": 3
+    },
+    "fn18": {
+     "success": false,
+     "queries": 3
+    },
+    "fn19": {
+     "success": false,
+     "queries": 3
+    },
+    "fn20": {
+     "success": true,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h4aA1": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 16.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": false,
+     "queries": 4
+    },
+    "fn02": {
+     "success": false,
+     "queries": 4
+    },
+    "fn03": {
+     "success": false,
+     "queries": 4
+    },
+    "fn04": {
+     "success": false,
+     "queries": 4
+    },
+    "fn05": {
+     "success": false,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h4aA2": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 16.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn06": {
+     "success": false,
+     "queries": 4
+    },
+    "fn07": {
+     "success": false,
+     "queries": 4
+    },
+    "fn08": {
+     "success": false,
+     "queries": 4
+    },
+    "fn09": {
+     "success": false,
+     "queries": 4
+    },
+    "fn10": {
+     "success": false,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h4aA3": {
+   "n": 5,
+   "k": 1,
+   "s": 0.2,
+   "s_CI95": [
+    0.03622316096978745,
+    0.6244717358814613
+   ],
+   "Gamma_bits": 1.188633329411794,
+   "L_used_bits": 16.0,
+   "eta": 0.07428958308823712,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": false,
+     "queries": 4
+    },
+    "fn12": {
+     "success": false,
+     "queries": 4
+    },
+    "fn13": {
+     "success": false,
+     "queries": 4
+    },
+    "fn14": {
+     "success": false,
+     "queries": 4
+    },
+    "fn15": {
+     "success": true,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h4aA4": {
+   "n": 5,
+   "k": 1,
+   "s": 0.2,
+   "s_CI95": [
+    0.03622316096978745,
+    0.6244717358814613
+   ],
+   "Gamma_bits": 1.188633329411794,
+   "L_used_bits": 16.0,
+   "eta": 0.07428958308823712,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn16": {
+     "success": false,
+     "queries": 4
+    },
+    "fn17": {
+     "success": false,
+     "queries": 4
+    },
+    "fn18": {
+     "success": false,
+     "queries": 4
+    },
+    "fn19": {
+     "success": false,
+     "queries": 4
+    },
+    "fn20": {
+     "success": true,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h4aB1": {
+   "n": 10,
+   "k": 7,
+   "s": 0.7,
+   "s_CI95": [
+    0.39677321997956516,
+    0.892210712513788
+   ],
+   "Gamma_bits": 2.995988251469398,
+   "L_used_bits": 16.0,
+   "eta": 0.18724926571683737,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": true,
+     "queries": 4
+    },
+    "fn02": {
+     "success": true,
+     "queries": 4
+    },
+    "fn03": {
+     "success": true,
+     "queries": 4
+    },
+    "fn04": {
+     "success": false,
+     "queries": 4
+    },
+    "fn05": {
+     "success": true,
+     "queries": 4
+    },
+    "fn06": {
+     "success": false,
+     "queries": 4
+    },
+    "fn07": {
+     "success": true,
+     "queries": 4
+    },
+    "fn08": {
+     "success": true,
+     "queries": 4
+    },
+    "fn09": {
+     "success": false,
+     "queries": 4
+    },
+    "fn10": {
+     "success": true,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h4aB2": {
+   "n": 10,
+   "k": 4,
+   "s": 0.4,
+   "s_CI95": [
+    0.16817758120350967,
+    0.6873304525498135
+   ],
+   "Gamma_bits": 2.1886333294117937,
+   "L_used_bits": 16.0,
+   "eta": 0.1367895830882371,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": true,
+     "queries": 4
+    },
+    "fn12": {
+     "success": false,
+     "queries": 4
+    },
+    "fn13": {
+     "success": true,
+     "queries": 4
+    },
+    "fn14": {
+     "success": false,
+     "queries": 4
+    },
+    "fn15": {
+     "success": false,
+     "queries": 4
+    },
+    "fn16": {
+     "success": true,
+     "queries": 4
+    },
+    "fn17": {
+     "success": true,
+     "queries": 4
+    },
+    "fn18": {
+     "success": false,
+     "queries": 4
+    },
+    "fn19": {
+     "success": false,
+     "queries": 4
+    },
+    "fn20": {
+     "success": false,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h4bA1": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 12.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": false,
+     "queries": 3
+    },
+    "fn02": {
+     "success": false,
+     "queries": 3
+    },
+    "fn03": {
+     "success": false,
+     "queries": 3
+    },
+    "fn04": {
+     "success": false,
+     "queries": 3
+    },
+    "fn05": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h4bA2": {
+   "n": 5,
+   "k": 2,
+   "s": 0.4,
+   "s_CI95": [
+    0.1176182311592533,
+    0.769280067791163
+   ],
+   "Gamma_bits": 2.1886333294117937,
+   "L_used_bits": 12.0,
+   "eta": 0.18238611078431613,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn06": {
+     "success": false,
+     "queries": 3
+    },
+    "fn07": {
+     "success": true,
+     "queries": 3
+    },
+    "fn08": {
+     "success": true,
+     "queries": 3
+    },
+    "fn09": {
+     "success": false,
+     "queries": 3
+    },
+    "fn10": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h4bA3": {
+   "n": 5,
+   "k": 1,
+   "s": 0.2,
+   "s_CI95": [
+    0.03622316096978745,
+    0.6244717358814613
+   ],
+   "Gamma_bits": 1.188633329411794,
+   "L_used_bits": 12.0,
+   "eta": 0.09905277745098283,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": false,
+     "queries": 3
+    },
+    "fn12": {
+     "success": false,
+     "queries": 3
+    },
+    "fn13": {
+     "success": true,
+     "queries": 3
+    },
+    "fn14": {
+     "success": false,
+     "queries": 3
+    },
+    "fn15": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h4bA4": {
+   "n": 5,
+   "k": 2,
+   "s": 0.4,
+   "s_CI95": [
+    0.1176182311592533,
+    0.769280067791163
+   ],
+   "Gamma_bits": 2.1886333294117937,
+   "L_used_bits": 12.0,
+   "eta": 0.18238611078431613,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn16": {
+     "success": true,
+     "queries": 3
+    },
+    "fn17": {
+     "success": true,
+     "queries": 3
+    },
+    "fn18": {
+     "success": false,
+     "queries": 3
+    },
+    "fn19": {
+     "success": false,
+     "queries": 3
+    },
+    "fn20": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h4bB1": {
+   "n": 10,
+   "k": 5,
+   "s": 0.5,
+   "s_CI95": [
+    0.23658959361548731,
+    0.7634104063845126
+   ],
+   "Gamma_bits": 2.5105614242991563,
+   "L_used_bits": 12.0,
+   "eta": 0.2092134520249297,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": false,
+     "queries": 3
+    },
+    "fn02": {
+     "success": false,
+     "queries": 3
+    },
+    "fn03": {
+     "success": true,
+     "queries": 3
+    },
+    "fn04": {
+     "success": false,
+     "queries": 3
+    },
+    "fn05": {
+     "success": true,
+     "queries": 3
+    },
+    "fn06": {
+     "success": false,
+     "queries": 3
+    },
+    "fn07": {
+     "success": true,
+     "queries": 3
+    },
+    "fn08": {
+     "success": true,
+     "queries": 3
+    },
+    "fn09": {
+     "success": false,
+     "queries": 3
+    },
+    "fn10": {
+     "success": true,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h4bB2": {
+   "n": 10,
+   "k": 6,
+   "s": 0.6,
+   "s_CI95": [
+    0.3126695474501864,
+    0.8318224187964902
+   ],
+   "Gamma_bits": 2.7735958301329497,
+   "L_used_bits": 12.0,
+   "eta": 0.23113298584441247,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": false,
+     "queries": 3
+    },
+    "fn12": {
+     "success": false,
+     "queries": 3
+    },
+    "fn13": {
+     "success": true,
+     "queries": 3
+    },
+    "fn14": {
+     "success": true,
+     "queries": 3
+    },
+    "fn15": {
+     "success": false,
+     "queries": 3
+    },
+    "fn16": {
+     "success": true,
+     "queries": 3
+    },
+    "fn17": {
+     "success": true,
+     "queries": 3
+    },
+    "fn18": {
+     "success": false,
+     "queries": 3
+    },
+    "fn19": {
+     "success": true,
+     "queries": 3
+    },
+    "fn20": {
+     "success": true,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h5aA1": {
+   "n": 5,
+   "k": 1,
+   "s": 0.2,
+   "s_CI95": [
+    0.03622316096978745,
+    0.6244717358814613
+   ],
+   "Gamma_bits": 1.188633329411794,
+   "L_used_bits": 16.0,
+   "eta": 0.07428958308823712,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": false,
+     "queries": 4
+    },
+    "fn02": {
+     "success": true,
+     "queries": 4
+    },
+    "fn03": {
+     "success": false,
+     "queries": 4
+    },
+    "fn04": {
+     "success": false,
+     "queries": 4
+    },
+    "fn05": {
+     "success": false,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h5aA2": {
+   "n": 5,
+   "k": 1,
+   "s": 0.2,
+   "s_CI95": [
+    0.03622316096978745,
+    0.6244717358814613
+   ],
+   "Gamma_bits": 1.188633329411794,
+   "L_used_bits": 16.0,
+   "eta": 0.07428958308823712,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn06": {
+     "success": false,
+     "queries": 4
+    },
+    "fn07": {
+     "success": false,
+     "queries": 4
+    },
+    "fn08": {
+     "success": true,
+     "queries": 4
+    },
+    "fn09": {
+     "success": false,
+     "queries": 4
+    },
+    "fn10": {
+     "success": false,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h5aA3": {
+   "n": 5,
+   "k": 1,
+   "s": 0.2,
+   "s_CI95": [
+    0.03622316096978745,
+    0.6244717358814613
+   ],
+   "Gamma_bits": 1.188633329411794,
+   "L_used_bits": 16.0,
+   "eta": 0.07428958308823712,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": false,
+     "queries": 4
+    },
+    "fn12": {
+     "success": false,
+     "queries": 4
+    },
+    "fn13": {
+     "success": false,
+     "queries": 4
+    },
+    "fn14": {
+     "success": true,
+     "queries": 4
+    },
+    "fn15": {
+     "success": false,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h5aA4": {
+   "n": 5,
+   "k": 2,
+   "s": 0.4,
+   "s_CI95": [
+    0.1176182311592533,
+    0.769280067791163
+   ],
+   "Gamma_bits": 2.1886333294117937,
+   "L_used_bits": 16.0,
+   "eta": 0.1367895830882371,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn16": {
+     "success": false,
+     "queries": 4
+    },
+    "fn17": {
+     "success": true,
+     "queries": 4
+    },
+    "fn18": {
+     "success": false,
+     "queries": 4
+    },
+    "fn19": {
+     "success": false,
+     "queries": 4
+    },
+    "fn20": {
+     "success": true,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h5aB1": {
+   "n": 10,
+   "k": 7,
+   "s": 0.7,
+   "s_CI95": [
+    0.39677321997956516,
+    0.892210712513788
+   ],
+   "Gamma_bits": 2.995988251469398,
+   "L_used_bits": 16.0,
+   "eta": 0.18724926571683737,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": true,
+     "queries": 4
+    },
+    "fn02": {
+     "success": true,
+     "queries": 4
+    },
+    "fn03": {
+     "success": true,
+     "queries": 4
+    },
+    "fn04": {
+     "success": false,
+     "queries": 4
+    },
+    "fn05": {
+     "success": true,
+     "queries": 4
+    },
+    "fn06": {
+     "success": true,
+     "queries": 4
+    },
+    "fn07": {
+     "success": false,
+     "queries": 4
+    },
+    "fn08": {
+     "success": true,
+     "queries": 4
+    },
+    "fn09": {
+     "success": false,
+     "queries": 4
+    },
+    "fn10": {
+     "success": true,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h5aB2": {
+   "n": 10,
+   "k": 9,
+   "s": 0.9,
+   "s_CI95": [
+    0.5958436145024278,
+    0.9821242504842788
+   ],
+   "Gamma_bits": 3.3585583308541063,
+   "L_used_bits": 16.0,
+   "eta": 0.20990989567838164,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": true,
+     "queries": 4
+    },
+    "fn12": {
+     "success": false,
+     "queries": 4
+    },
+    "fn13": {
+     "success": true,
+     "queries": 4
+    },
+    "fn14": {
+     "success": true,
+     "queries": 4
+    },
+    "fn15": {
+     "success": true,
+     "queries": 4
+    },
+    "fn16": {
+     "success": true,
+     "queries": 4
+    },
+    "fn17": {
+     "success": true,
+     "queries": 4
+    },
+    "fn18": {
+     "success": true,
+     "queries": 4
+    },
+    "fn19": {
+     "success": true,
+     "queries": 4
+    },
+    "fn20": {
+     "success": true,
+     "queries": 4
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h5bA1": {
+   "n": 5,
+   "k": 1,
+   "s": 0.2,
+   "s_CI95": [
+    0.03622316096978745,
+    0.6244717358814613
+   ],
+   "Gamma_bits": 1.188633329411794,
+   "L_used_bits": 12.0,
+   "eta": 0.09905277745098283,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": false,
+     "queries": 3
+    },
+    "fn02": {
+     "success": true,
+     "queries": 3
+    },
+    "fn03": {
+     "success": false,
+     "queries": 3
+    },
+    "fn04": {
+     "success": false,
+     "queries": 3
+    },
+    "fn05": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h5bA2": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 12.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn06": {
+     "success": false,
+     "queries": 3
+    },
+    "fn07": {
+     "success": false,
+     "queries": 3
+    },
+    "fn08": {
+     "success": false,
+     "queries": 3
+    },
+    "fn09": {
+     "success": false,
+     "queries": 3
+    },
+    "fn10": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h5bA3": {
+   "n": 5,
+   "k": 0,
+   "s": 0.0,
+   "s_CI95": [
+    0.0,
+    0.43449149475208104
+   ],
+   "Gamma_bits": -Infinity,
+   "L_used_bits": 12.0,
+   "eta": -Infinity,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": false,
+     "queries": 3
+    },
+    "fn12": {
+     "success": false,
+     "queries": 3
+    },
+    "fn13": {
+     "success": false,
+     "queries": 3
+    },
+    "fn14": {
+     "success": false,
+     "queries": 3
+    },
+    "fn15": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h5bA4": {
+   "n": 5,
+   "k": 2,
+   "s": 0.4,
+   "s_CI95": [
+    0.1176182311592533,
+    0.769280067791163
+   ],
+   "Gamma_bits": 2.1886333294117937,
+   "L_used_bits": 12.0,
+   "eta": 0.18238611078431613,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn16": {
+     "success": false,
+     "queries": 3
+    },
+    "fn17": {
+     "success": true,
+     "queries": 3
+    },
+    "fn18": {
+     "success": false,
+     "queries": 3
+    },
+    "fn19": {
+     "success": false,
+     "queries": 3
+    },
+    "fn20": {
+     "success": true,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h5bB1": {
+   "n": 10,
+   "k": 5,
+   "s": 0.5,
+   "s_CI95": [
+    0.23658959361548731,
+    0.7634104063845126
+   ],
+   "Gamma_bits": 2.5105614242991563,
+   "L_used_bits": 12.0,
+   "eta": 0.2092134520249297,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn01": {
+     "success": false,
+     "queries": 3
+    },
+    "fn02": {
+     "success": true,
+     "queries": 3
+    },
+    "fn03": {
+     "success": true,
+     "queries": 3
+    },
+    "fn04": {
+     "success": false,
+     "queries": 3
+    },
+    "fn05": {
+     "success": true,
+     "queries": 3
+    },
+    "fn06": {
+     "success": false,
+     "queries": 3
+    },
+    "fn07": {
+     "success": false,
+     "queries": 3
+    },
+    "fn08": {
+     "success": true,
+     "queries": 3
+    },
+    "fn09": {
+     "success": true,
+     "queries": 3
+    },
+    "fn10": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  },
+  "h5bB2": {
+   "n": 10,
+   "k": 2,
+   "s": 0.2,
+   "s_CI95": [
+    0.056680947980693314,
+    0.5098431532792765
+   ],
+   "Gamma_bits": 1.188633329411794,
+   "L_used_bits": 12.0,
+   "eta": 0.09905277745098283,
+   "T1_ceiling": 1.0,
+   "within_T1": true,
+   "per_task": {
+    "fn11": {
+     "success": true,
+     "queries": 3
+    },
+    "fn12": {
+     "success": false,
+     "queries": 3
+    },
+    "fn13": {
+     "success": true,
+     "queries": 3
+    },
+    "fn14": {
+     "success": false,
+     "queries": 3
+    },
+    "fn15": {
+     "success": false,
+     "queries": 3
+    },
+    "fn16": {
+     "success": false,
+     "queries": 3
+    },
+    "fn17": {
+     "success": false,
+     "queries": 3
+    },
+    "fn18": {
+     "success": false,
+     "queries": 3
+    },
+    "fn19": {
+     "success": false,
+     "queries": 3
+    },
+    "fn20": {
+     "success": false,
+     "queries": 3
+    }
+   },
+   "tasks_with_queries_but_no_submission": []
+  }
+ }
+}

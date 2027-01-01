@@ -4057,7 +4057,13 @@
     false,
     false,
     false
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 6.876536914516999,
+   "acq_conv_n": 9,
+   "acq_s_post_bayes": 0.41974422066783307,
+   "conv_s_post_design": 0.061967470543746406,
+   "conversion_ratio": 0.14763150388384907
   },
   {
    "family": "hydraulics",
@@ -4116,7 +4122,13 @@
     false,
     false,
     true
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 7.411242008135462,
+   "acq_conv_n": 8,
+   "acq_s_post_bayes": 0.5366324090695652,
+   "conv_s_post_design": 0.3459899333433035,
+   "conversion_ratio": 0.6447428956875615
   },
   {
    "family": "hydraulics",
@@ -4175,7 +4187,13 @@
     false,
     false,
     true
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 5.517804931295464,
+   "acq_conv_n": 5,
+   "acq_s_post_bayes": 0.4823300390213536,
+   "conv_s_post_design": 0.21180662310557247,
+   "conversion_ratio": 0.4391321418324423
   },
   {
    "family": "hydraulics",
@@ -4364,7 +4382,13 @@
     true,
     true,
     true
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 11.088821340921818,
+   "acq_conv_n": 18,
+   "acq_s_post_bayes": 0.6791194869521683,
+   "conv_s_post_design": 0.6791194869521683,
+   "conversion_ratio": 1.0
   },
   {
    "family": "hydraulics",
@@ -4423,7 +4447,13 @@
     false,
     false,
     false
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 12.317207372300889,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.6786432190581169,
+   "conv_s_post_design": 0.6786432190581169,
+   "conversion_ratio": 1.0
   },
   {
    "family": "hydraulics",
@@ -4482,7 +4512,13 @@
     true,
     true,
     true
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 10.156899927979996,
+   "acq_conv_n": 16,
+   "acq_s_post_bayes": 0.6779177535627361,
+   "conv_s_post_design": 0.6779177535627361,
+   "conversion_ratio": 1.0
   },
   {
    "family": "hydraulics",
@@ -4671,7 +4707,13 @@
     false,
     false,
     false
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 6.3383003909182225,
+   "acq_conv_n": 6,
+   "acq_s_post_bayes": 0.3069411221937331,
+   "conv_s_post_design": 0.07614673185531136,
+   "conversion_ratio": 0.24808253553999052
   },
   {
    "family": "hydraulics",
@@ -4730,7 +4772,13 @@
     false,
     false,
     false
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 5.825498467831946,
+   "acq_conv_n": 4,
+   "acq_s_post_bayes": 0.34161170828868037,
+   "conv_s_post_design": 0.20445120644302275,
+   "conversion_ratio": 0.598490044346637
   },
   {
    "family": "hydraulics",
@@ -4789,7 +4837,13 @@
     false,
     false,
     true
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 4.41852919448759,
+   "acq_conv_n": 1,
+   "acq_s_post_bayes": 0.8387096774193549,
+   "conv_s_post_design": 0.06451612903225806,
+   "conversion_ratio": 0.07692307692307691
   },
   {
    "family": "hydraulics",
@@ -4914,11 +4968,11 @@
     false,
     false
    ],
-   "acq_n": 15,
-   "mean_I_bits": 10.250820738481302,
-   "acq_conv_n": 15,
-   "acq_s_post_bayes": 0.34049786816584526,
-   "conv_s_post_design": 0.34049786816584526,
+   "acq_n": 20,
+   "mean_I_bits": 10.079305364570715,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.34441562988554153,
+   "conv_s_post_design": 0.34441562988554153,
    "conversion_ratio": 1.0
   },
   {
@@ -4978,7 +5032,13 @@
     false,
     false,
     true
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 7.153842367952434,
+   "acq_conv_n": 7,
+   "acq_s_post_bayes": 0.5373427600153925,
+   "conv_s_post_design": 0.5373427600153925,
+   "conversion_ratio": 1.0
   },
   {
    "family": "hydraulics",
@@ -5037,7 +5097,13 @@
     false,
     true,
     true
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 7.710351954027317,
+   "acq_conv_n": 11,
+   "acq_s_post_bayes": 0.5607380073317316,
+   "conv_s_post_design": 0.5607380073317316,
+   "conversion_ratio": 1.0
   },
   {
    "family": "hydraulics",
@@ -5096,7 +5162,13 @@
     false,
     false,
     false
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 7.637731809682563,
+   "acq_conv_n": 9,
+   "acq_s_post_bayes": 0.5564640917317765,
+   "conv_s_post_design": 0.5564640917317765,
+   "conversion_ratio": 1.0
   },
   {
    "family": "airfoil",
@@ -5155,7 +5227,13 @@
     false,
     false,
     false
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 1.4868555641453984,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.31408843105823064,
+   "conv_s_post_design": 0.015226914629488159,
+   "conversion_ratio": 0.0484797054707983
   },
   {
    "family": "airfoil",
@@ -5214,7 +5292,13 @@
     false,
     false,
     false
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 1.3592916455062014,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.2961910660124618,
+   "conv_s_post_design": 0.0024390243902439024,
+   "conversion_ratio": 0.008234631864761525
   },
   {
    "family": "airfoil",
@@ -5273,7 +5357,13 @@
     false,
     false,
     false
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 1.7874318256585517,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.37927531836630235,
+   "conv_s_post_design": 0.2637157470560874,
+   "conversion_ratio": 0.6953148129754965
   },
   {
    "family": "airfoil",
@@ -5332,7 +5422,13 @@
     false,
     false,
     false
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 2.0369606572679984,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.3995254866156039,
+   "conv_s_post_design": 0.23410738261900293,
+   "conversion_ratio": 0.5859635754458015
   },
   {
    "family": "airfoil",
@@ -5391,7 +5487,13 @@
     false,
     false,
     false
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 1.5391081193588794,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.3163201677635331,
+   "conv_s_post_design": 0.1339748366898025,
+   "conversion_ratio": 0.4235418741619919
   },
   {
    "family": "airfoil",
@@ -5450,7 +5552,13 @@
     false,
     false,
     false
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 1.5251173343672324,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.31995077857426113,
+   "conv_s_post_design": 0.0,
+   "conversion_ratio": 0.0
   },
   {
    "family": "airfoil",
@@ -5509,7 +5617,13 @@
     false,
     false,
     true
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 1.4518459730455007,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.30631703610805566,
+   "conv_s_post_design": 0.05937103739069053,
+   "conversion_ratio": 0.19382218548806715
   },
   {
    "family": "airfoil",
@@ -5568,7 +5682,13 @@
     false,
     false,
     false
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 1.7949947690542793,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.3886413508744791,
+   "conv_s_post_design": 0.25396397778467567,
+   "conversion_ratio": 0.6534661770118726
   },
   {
    "family": "airfoil",
@@ -5627,7 +5747,13 @@
     false,
     false,
     false
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 2.422425449211227,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.4637010845202436,
+   "conv_s_post_design": 0.3895897645536605,
+   "conversion_ratio": 0.8401743656837455
   },
   {
    "family": "airfoil",
@@ -5686,7 +5812,13 @@
     false,
     false,
     true
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 1.9994672161971419,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.41071728477925296,
+   "conv_s_post_design": 0.2702486885396698,
+   "conversion_ratio": 0.657992002174731
   },
   {
    "family": "airfoil",
@@ -5745,7 +5877,13 @@
     false,
     false,
     false
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 2.1843811205033385,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.5945552009250126,
+   "conv_s_post_design": 0.02912195283518813,
+   "conversion_ratio": 0.04898107491092504
   },
   {
    "family": "airfoil",
@@ -5804,7 +5942,13 @@
     false,
     false,
     false
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 2.6875985164403304,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.7074593541443291,
+   "conv_s_post_design": 0.140596319099242,
+   "conversion_ratio": 0.19873412977808882
   },
   {
    "family": "airfoil",
@@ -5863,7 +6007,13 @@
     true,
     true,
     true
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 2.5458914370942183,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.7490837663567842,
+   "conv_s_post_design": 0.6388187763027916,
+   "conversion_ratio": 0.8528001873671975
   },
   {
    "family": "airfoil",
@@ -5922,7 +6072,13 @@
     true,
     true,
     true
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 2.4963748767843668,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.6658665154047464,
+   "conv_s_post_design": 0.5729053790620509,
+   "conversion_ratio": 0.8603907326888345
   },
   {
    "family": "airfoil",
@@ -5981,7 +6137,13 @@
     true,
     true,
     false
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 2.818909739546985,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.7198216987690671,
+   "conv_s_post_design": 0.5525232881153933,
+   "conversion_ratio": 0.7675835405632216
   },
   {
    "family": "airfoil",
@@ -6040,7 +6202,13 @@
     false,
     false,
     false
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 2.3212345579762608,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.5554604089577058,
+   "conv_s_post_design": 0.0325990675990676,
+   "conversion_ratio": 0.05868837287654425
   },
   {
    "family": "airfoil",
@@ -6099,7 +6267,13 @@
     true,
     false,
     true
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 2.525061548971083,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.6720047925930278,
+   "conv_s_post_design": 0.2615735653235653,
+   "conversion_ratio": 0.38924360094850785
   },
   {
    "family": "airfoil",
@@ -6158,7 +6332,13 @@
     true,
     true,
     true
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 2.6227873600101144,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.7690213428828989,
+   "conv_s_post_design": 0.7194790174547039,
+   "conversion_ratio": 0.9355774376268007
   },
   {
    "family": "airfoil",
@@ -6217,7 +6397,13 @@
     true,
     true,
     true
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 2.4929021871794417,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.7794928020895512,
+   "conv_s_post_design": 0.861325356789753,
+   "conversion_ratio": 1.1049817964718045
   },
   {
    "family": "airfoil",
@@ -6276,7 +6462,13 @@
     true,
     true,
     true
-   ]
+   ],
+   "acq_n": 20,
+   "mean_I_bits": 2.6683218411918914,
+   "acq_conv_n": 20,
+   "acq_s_post_bayes": 0.7566615402748714,
+   "conv_s_post_design": 0.6758415417525072,
+   "conversion_ratio": 0.8931887056225895
   }
  ],
  "contrasts": [

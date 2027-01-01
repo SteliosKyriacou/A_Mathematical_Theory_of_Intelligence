@@ -210,7 +210,7 @@ def figures():
                   ("fig_p2x_pooled.pdf", "pooled ranking (s and s / set reference) per model and condition"),
                   ("fig_p2x_cost.pdf", "pooled success vs list-price cost per task (scaling with spend)"),
                   ("fig_p2x_gamma.pdf", "Γ = log2(s/s0) per cell vs the reference's Γ"),
-                  ("fig_p2x_acq_conv.pdf", "acquisition vs conversion per cell (logic, noisy logic, hydraulics, airfoil)"),
+                  ("fig_p2x_acq_conv.pdf", "acquisition vs conversion per cell (logic, noisy logic, hydraulics, airfoil); colours = models as in the grid, open = A, filled = B, circle = tier a, triangle = tier b"),
                   ("fig_p2d_gallery_hard.pdf", "P2d: every successful hard-tier design, one panel per task"),
                   ("fig_p2d_gallery_medium.pdf", "P2d: every successful medium-tier design")):
         if os.path.exists(os.path.join(HERE, "figs", fn)):
@@ -288,7 +288,16 @@ def notes():
     if acq:
         L.append("7. **Acquisition vs conversion** (posterior success of the Bayes decision on the player's own "
                  "observations vs posterior success of the submitted design; games pooled over models and tiers): "
-                 + "; ".join(acq) + ".  Per cell values are in §3 and fig_p2x_acq_conv.pdf.")
+                 + "; ".join(acq) + ".  Per cell values are in §3 and fig_p2x_acq_conv.pdf.  Reading: the scratchpad "
+                 "raises both sides — players acquire more useful information (Bayes-on-own-data is higher in B in every "
+                 "family) and convert it almost completely in logic and hydraulics, whereas reasoning-only players lose "
+                 "a large part at conversion (noisy logic, hydraulics).  In the airfoil family the conversion gap "
+                 "persists with code because the Bayes converter evaluates the library with XFOIL, which the players "
+                 "were not allowed to run (their own panel/boundary-layer codes approximate it): there the gap measures "
+                 "the price of computation by design.  Hydraulics values use the exact posterior and are restricted to "
+                 "games with at most 1000 consistent worlds (161 of 397 games; the more informative games), so they are "
+                 "not comparable across cells with different coverage; logic uses the prior table, airfoil the "
+                 "108-world posterior (400/400 games; the analysis reproduces every referee symbol and grade).")
     return "\n".join(L) + "\n"
 
 
