@@ -12,38 +12,39 @@ cell); they check that every probe runs end to end and give measured costs.
 | lg | knowledge | A | low | 2 | 0.037 | 18 | 1146 | 15253 | 7 / 0 | 0.001, 0.000, 0.000 |
 | ct | knowledge | A | low | 2 | 0.053 | 24 | 1502 | 29786 | 8 / 0 | 0.016, –, 0.007 |
 | af | knowledge | A | low | 2 | 0.152 | 26 | 1226 | 121422 | 9 / 0 | 0.116, 0.116, 0.056 |
-| hy | knowledge | A | low | 2 | 0.072 | 29 | 1882 | 37574 | 8 / 0 | –, –, – |
+| hy | knowledge | A | low | 2 | 0.072 | 29 | 1882 | 37574 | 8 / 0 | 0.088, 0.026, 0.059 |
 | bs | acq | A | low | 2 | 0.064 | 31 | 1912 | 41398 | 12 / 0 | 0.355, 0.325, – |
 | ct | dec | A | low | 2 | 0.077 | 26 | 1694 | 36130 | 6 / 0 | 0.500, –, 0.417 |
-| hy | acq | A | low | 2 | 0.066 | 29 | 1746 | 51765 | 14 / 0 | –, –, – |
+| hy | acq | A | low | 2 | 0.066 | 29 | 1746 | 51765 | 14 / 0 | 0.172, 0.039, – |
 | bs | interp_noisy | A | low | 2 | 0.071 | 29 | 2356 | 18533 | 8 / 0 | 0.778, 0.756, – |
 | af | dec_k4 | A | low | 2 | 0.216 | 48 | 2771 | 225262 | 13 / 0 | 0.240, –, 0.202 |
 | lg | acq | A | low | 2 | 0.108 | 54 | 2995 | 115257 | 27 / 0 | 0.120, 0.002, – |
 | bs | dec_pair | A | low | 2 | 0.131 | 20 | 1156 | 59226 | 6 / 0 | 0.749, –, 0.749 |
-| hy | interp | A | low | 2 | 0.062 | 26 | 1740 | 27790 | 10 / 0 | –, –, – |
+| hy | interp | A | low | 2 | 0.062 | 26 | 1740 | 27790 | 10 / 0 | 0.300, 0.063, – |
 | lg | dec | A | low | 2 | 0.031 | 14 | 720 | 16618 | 6 / 0 | 0.106, –, 0.106 |
 | bs | interp_noisy | B | low | 2 | 0.050 | 22 | 1479 | 18290 | 5 / 0 | 0.778, 0.778, – |
 | af | full | A | low | 2 | 0.169 | 31 | 1674 | 143552 | 11 / 0 | 0.314, 0.279, 0.244 |
 | lgn | interp | A | low | 2 | 0.061 | 24 | 1980 | 17990 | 8 / 0 | 0.434, 0.002, – |
 | lgn | full | A | low | 2 | 0.195 | 86 | 6325 | 103032 | 54 / 0 | 0.332, 0.046, 0.046 |
 | af | dec_k4 | A | medium | 2 | 0.291 | 74 | 5714 | 237882 | 13 / 0 | 0.240, –, 0.202 |
-| bs | dec_pair | B | low | 2 | 0.027 | 12 | 629 | 18767 | 6 / 0 | –, –, – |
-| bs | interp_noisy | A | medium | 2 | 0.498 | 175 | 19139 | 76502 | 8 / 0 | –, –, – |
+| bs | dec_pair | B | low | 2 | 0.027 | 12 | 629 | 18767 | 6 / 0 | 0.749, –, 0.749 |
+| bs | interp_noisy | A | medium | 2 | 0.498 | 175 | 19139 | 76502 | 8 / 0 | 0.778, 0.778, – |
 | hf | full_K3_scalar | B | low | 1 | 0.169 | 80 | 3709 | 111686 | 8 / 0 | –, –, – |
 | hf | full_K1_images | B | low | 1 | 0.168 | 74 | 2840 | 112659 | 8 / 0 | –, –, – |
 | hf | full_K1_fields | A | low | 1 | 0.174 | 82 | 4286 | 63695 | 6 / 0 | –, –, – |
 | lg | acq | A | medium | 2 | 0.123 | 61 | 3688 | 108412 | 25 / 0 | –, –, – |
-| hy | full | A | low | 2 | 0.082 | 29 | 2125 | 48538 | 12 / 0 | –, –, – |
-| hy | dec | A | low | 2 | 0.166 | 59 | 5437 | 45054 | 6 / 0 | –, –, – |
-| hy | dec | B | low | 2 | 0.077 | 63 | 2248 | 35000 | 6 / 0 | –, –, – |
-| hf | dec | A | low | 1 | 0.288 | 78 | 3624 | 98550 | 5 / 0 | –, –, – |
-| hf | knowledge | A | low | 2 | 0.074 | 41 | 2079 | 38928 | 9 / 0 | –, –, – |
-| hf | interp | A | low | 1 | 0.296 | 87 | 4973 | 124434 | 5 / 0 | –, –, – |
-| bs | full_fresh | A | low | 1 | 0.340 | 238 | 9488 | 386781 | 38 / 0 | –, –, – |
-| hf | acq | A | low | 2 | 0.308 | 150 | 3358 | 244317 | 14 / 0 | –, –, – |
-| bs | full_human | A | low | 1 | 0.415 | 270 | 11967 | 447600 | 40 / 0 | –, –, – |
-| bs | full_fresh | B | low | 1 | 0.194 | 682 | 4218 | 109088 | 6 / 0 | –, –, – |
-| bs | knowledge_public | A | low | 2 | 0.043 | 31 | 1338 | 15614 | 8 / 0 | –, –, – |
+| hy | full | A | low | 2 | 0.082 | 29 | 2125 | 48538 | 12 / 0 | 0.203, 0.157, 0.043 |
+| hy | dec | A | low | 2 | 0.166 | 59 | 5437 | 45054 | 6 / 0 | 0.633, –, 0.080 |
+| hy | dec | B | low | 2 | 0.077 | 63 | 2248 | 35000 | 6 / 0 | 0.633, –, 0.633 |
+| hf | dec | A | low | 1 | 0.288 | 78 | 3624 | 98550 | 5 / 0 | 0.000, –, 0.000 |
+| hf | knowledge | A | low | 2 | 0.074 | 41 | 2079 | 38928 | 9 / 0 | 0.042, –, 0.000 |
+| hf | interp | A | low | 1 | 0.296 | 87 | 4973 | 124434 | 5 / 0 | 0.998, 0.000, – |
+| bs | full_fresh | A | low | 1 | 0.340 | 238 | 9488 | 386781 | 38 / 0 | 0.688, –, 0.678 |
+| hf | acq | A | low | 2 | 0.308 | 150 | 3358 | 244317 | 14 / 0 | 0.001, 0.000, – |
+| bs | full_human | A | low | 1 | 0.415 | 270 | 11967 | 447600 | 40 / 0 | 0.515, –, 0.511 |
+| bs | full_fresh | B | low | 1 | 0.194 | 682 | 4218 | 109088 | 6 / 0 | 0.503, –, 0.502 |
+| bs | knowledge_public | A | low | 2 | 0.043 | 31 | 1338 | 15614 | 8 / 0 | 0.200, 0.193, 0.200 |
+| hf | dec | B | low | 1 | 0.578 | 1137 | 13361 | 307248 | 17 / 0 | 0.000, –, 0.000 |
 
 ## Reference agents on the pilot items (exact scoring; oracle = exact beliefs + Bayes actions)
 
@@ -63,16 +64,40 @@ cell); they check that every probe runs end to end and give measured costs.
 | bs | dec_pair | ref_random | 3 | 0.808 | – | 0.240 | – |
 | bs | dec_single | ref_oracle | 3 | 0.479 | – | 0.479 | – |
 | bs | dec_single | ref_random | 3 | 0.479 | – | 0.180 | – |
+| bs | full_fresh | ref_oracle | 3 | 0.413 | – | 0.413 | – |
+| bs | full_fresh | ref_random | 3 | 0.847 | – | 0.242 | – |
+| bs | full_human | ref_oracle | 3 | 0.333 | – | 0.333 | – |
+| bs | full_human | ref_random | 3 | 0.677 | – | 0.166 | – |
 | bs | interp_exact | ref_oracle | 3 | 0.514 | 0.514 | – | 0.000 |
 | bs | interp_exact | ref_random | 3 | 0.514 | 0.164 | – | 23.438 |
 | bs | interp_noisy | ref_oracle | 3 | 0.852 | 0.852 | – | 0.000 |
 | bs | interp_noisy | ref_random | 3 | 0.852 | 0.168 | – | 29.171 |
 | bs | knowledge | ref_oracle | 3 | 0.216 | 0.216 | 0.216 | 0.000 |
 | bs | knowledge | ref_random | 3 | 0.216 | 0.167 | 0.150 | 23.188 |
+| bs | knowledge_public | ref_oracle | 3 | 0.209 | 0.209 | 0.209 | 0.000 |
+| bs | knowledge_public | ref_random | 3 | 0.209 | 0.161 | 0.182 | 23.672 |
 | ct | dec | ref_oracle | 3 | 0.597 | – | 0.597 | – |
 | ct | dec | ref_random | 3 | 0.597 | – | 0.000 | – |
 | ct | knowledge | ref_oracle | 3 | 0.016 | – | 0.016 | 0.000 |
 | ct | knowledge | ref_random | 3 | 0.016 | – | 0.004 | 0.322 |
+| hf | acq | ref_oracle | 3 | 0.361 | 0.329 | – | 1.466 |
+| hf | acq | ref_random | 3 | 0.333 | 0.000 | – | 18.471 |
+| hf | dec | ref_oracle | 1 | 0.000 | – | 0.000 | – |
+| hf | dec | ref_random | 1 | 0.000 | – | 0.000 | – |
+| hf | interp | ref_oracle | 1 | 0.998 | 0.998 | – | 2.456 |
+| hf | interp | ref_random | 1 | 0.998 | 0.000 | – | 16.096 |
+| hf | knowledge | ref_oracle | 3 | 0.028 | – | 0.028 | 0.016 |
+| hf | knowledge | ref_random | 3 | 0.028 | – | 0.000 | 0.016 |
+| hy | acq | ref_oracle | 3 | 0.390 | 0.081 | – | 0.000 |
+| hy | acq | ref_random | 3 | 0.137 | 0.057 | – | 2.367 |
+| hy | dec | ref_oracle | 3 | 0.513 | – | 0.513 | – |
+| hy | dec | ref_random | 3 | 0.513 | – | 0.000 | – |
+| hy | full | ref_oracle | 3 | 0.535 | 0.215 | 0.535 | 0.000 |
+| hy | full | ref_random | 3 | 0.240 | 0.068 | 0.000 | 3.581 |
+| hy | interp | ref_oracle | 3 | 0.297 | 0.201 | – | 0.000 |
+| hy | interp | ref_random | 3 | 0.297 | 0.092 | – | 3.568 |
+| hy | knowledge | ref_oracle | 3 | 0.088 | 0.035 | 0.088 | 0.000 |
+| hy | knowledge | ref_random | 3 | 0.088 | 0.072 | 0.018 | 0.243 |
 | lg | acq | ref_oracle | 3 | 0.237 | 0.237 | – | 5.718 |
 | lg | acq | ref_random | 3 | 0.173 | 0.000 | – | 58.692 |
 | lg | dec | ref_oracle | 3 | 0.090 | – | 0.090 | – |
@@ -102,16 +127,47 @@ cell); they check that every probe runs end to end and give measured costs.
 | bs | acq | test_v3_bs_acq | bs-acq-002 | 0.457 | 0.455 | – | – | 1.730 |
 | bs | dec_pair | test_v3_bs_dec_pair | bs-dec_pair-001 | 0.692 | – | 0.692 | 1.000 | – |
 | bs | dec_pair | test_v3_bs_dec_pair | bs-dec_pair-002 | 0.806 | – | 0.806 | 1.000 | – |
+| bs | dec_pair | test_v3_bs_dec_pair_B | bs-dec_pair-001 | 0.692 | – | 0.692 | 1.000 | – |
+| bs | dec_pair | test_v3_bs_dec_pair_B | bs-dec_pair-002 | 0.806 | – | 0.806 | 1.000 | – |
+| bs | full_fresh | test_v3_bs_full_fresh | bs-full_fresh-001 | 0.688 | – | 0.678 | 0.812 | – |
+| bs | full_fresh | test_v3_bs_full_fresh_B | bs-full_fresh-001 | 0.503 | – | 0.502 | 0.619 | – |
+| bs | full_human | test_v3_bs_full_human | bs-full_human-001 | 0.515 | – | 0.511 | 0.556 | – |
 | bs | interp_noisy | test_v3_bs_interp_noisy | bs-interp_noisy-001 | 0.751 | 0.743 | – | – | 0.932 |
 | bs | interp_noisy | test_v3_bs_interp_noisy | bs-interp_noisy-002 | 0.805 | 0.769 | – | – | 0.984 |
 | bs | interp_noisy | test_v3_bs_interp_noisy_B | bs-interp_noisy-001 | 0.751 | 0.751 | – | – | 0.086 |
 | bs | interp_noisy | test_v3_bs_interp_noisy_B | bs-interp_noisy-002 | 0.805 | 0.805 | – | – | 0.036 |
+| bs | interp_noisy | test_v3_bs_interp_noisy_medium | bs-interp_noisy-001 | 0.751 | 0.751 | – | – | 0.022 |
+| bs | interp_noisy | test_v3_bs_interp_noisy_medium | bs-interp_noisy-002 | 0.805 | 0.805 | – | – | 0.024 |
+| bs | knowledge | test_nofeedback_bs_knowledge | bs-knowledge-001 | 0.274 | 0.203 | 0.274 | 0.000 | 0.635 |
 | bs | knowledge | test_v3_bs_knowledge | bs-knowledge-001 | 0.274 | 0.274 | 0.274 | 0.000 | 0.008 |
 | bs | knowledge | test_v3_bs_knowledge | bs-knowledge-002 | 0.228 | 0.228 | 0.228 | 0.000 | 0.009 |
+| bs | knowledge_public | test_nofeedback_bs_knowledge_public | bs-knowledge_public-001 | 0.228 | 0.172 | 0.228 | 0.000 | 0.723 |
+| bs | knowledge_public | test_v3_bs_knowledge_public | bs-knowledge_public-001 | 0.228 | 0.216 | 0.228 | 0.000 | 0.061 |
+| bs | knowledge_public | test_v3_bs_knowledge_public | bs-knowledge_public-002 | 0.171 | 0.170 | 0.171 | 0.000 | 0.011 |
 | ct | dec | test_v3_ct_dec | ct-dec-001 | 0.667 | – | 0.583 | 1.000 | – |
 | ct | dec | test_v3_ct_dec | ct-dec-002 | 0.333 | – | 0.250 | 0.000 | – |
 | ct | knowledge | test_v3_ct_knowledge | ct-knowledge-001 | 0.016 | – | 0.008 | 0.000 | 1.102 |
 | ct | knowledge | test_v3_ct_knowledge | ct-knowledge-002 | 0.016 | – | 0.006 | 0.000 | 1.328 |
+| hf | acq | test_v3_hf_acq | hf-acq-001 | 0.000 | 0.000 | – | – | 16.282 |
+| hf | acq | test_v3_hf_acq | hf-acq-002 | 0.001 | 0.000 | – | – | 14.343 |
+| hf | dec | test_nofeedback_hf_dec | hf-dec-001 | 0.000 | – | 0.000 | 0.000 | – |
+| hf | dec | test_v3_hf_dec | hf-dec-001 | 0.000 | – | 0.000 | 0.000 | – |
+| hf | dec | test_v3_hf_dec_B | hf-dec-001 | 0.000 | – | 0.000 | 0.000 | – |
+| hf | interp | test_v3_hf_interp | hf-interp-001 | 0.998 | 0.000 | – | – | 12.590 |
+| hf | knowledge | test_v3_hf_knowledge | hf-knowledge-001 | 0.000 | – | 0.000 | 0.000 | 0.019 |
+| hf | knowledge | test_v3_hf_knowledge | hf-knowledge-002 | 0.083 | – | 0.000 | 0.000 | 0.014 |
+| hy | acq | test_v3_hy_acq | hy-acq-001 | 0.134 | 0.069 | – | – | 0.558 |
+| hy | acq | test_v3_hy_acq | hy-acq-002 | 0.210 | 0.010 | – | – | 1.414 |
+| hy | dec | test_v3_hy_dec | hy-dec-001 | 0.600 | – | 0.160 | 0.000 | – |
+| hy | dec | test_v3_hy_dec | hy-dec-002 | 0.667 | – | 0.000 | 0.000 | – |
+| hy | dec | test_v3_hy_dec_B | hy-dec-001 | 0.600 | – | 0.600 | 1.000 | – |
+| hy | dec | test_v3_hy_dec_B | hy-dec-002 | 0.667 | – | 0.667 | 0.000 | – |
+| hy | full | test_v3_hy_full | hy-full-001 | 0.255 | 0.164 | 0.066 | 0.000 | 1.552 |
+| hy | full | test_v3_hy_full | hy-full-002 | 0.151 | 0.150 | 0.020 | 0.000 | 1.093 |
+| hy | interp | test_v3_hy_interp | hy-interp-001 | 0.338 | 0.020 | – | – | 3.246 |
+| hy | interp | test_v3_hy_interp | hy-interp-002 | 0.263 | 0.106 | – | – | 3.400 |
+| hy | knowledge | test_v3_hy_knowledge | hy-knowledge-001 | 0.088 | 0.026 | 0.059 | 0.000 | 0.151 |
+| hy | knowledge | test_v3_hy_knowledge | hy-knowledge-002 | 0.088 | 0.026 | 0.059 | 0.000 | 0.151 |
 | lg | acq | test_v3_lg_acq | lg-acq-001 | 0.182 | 0.004 | – | – | 39.980 |
 | lg | acq | test_v3_lg_acq | lg-acq-002 | 0.059 | 0.000 | – | – | 41.364 |
 | lg | dec | test_v3_lg_dec | lg-dec-001 | 0.106 | – | 0.106 | 1.000 | – |

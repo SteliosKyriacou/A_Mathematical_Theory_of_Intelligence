@@ -1,0 +1,2 @@
+{"K":3,"cfg":"acq","exact":false,"item":"*","m":40,"method":"reference strategy (oracle demo agent) + exact Bayes value, MC over m prior draws","se":0.017223461736357155,"sstar":0.3097026309911223,"sstar_lb":0.3097026309911223,"sstar_ub":1.0}
+{"K":4,"cfg":"full","exact":false,"item":"*","m":40,"method":"reference strategy (oracle demo agent) + exact Bayes value, MC over m prior draws","se":0.03352853078837913,"sstar":0.44173194095083723,"sstar_lb":0.44173194095083723,"sstar_ub":1.0}

@@ -32,6 +32,11 @@ session run** (by design).  Budget approved (author, 2027-01-01): Full + hydrofo
 * `mti-v3-prelaunch` (`prelaunch_pending.sh`): sample-size rule for BS/LG/LGN/AF, then (after the HY mask)
   `./score_pilots.sh hy`, HY s*_K and sample-size rule, then CT and HF (slow).  Log: `journalctl --user -u mti-v3-prelaunch`.
 
+**2027-01-01 15:40 UTC:** checklist items 1–3 done: A2-results logged (no Core family triggers; n unchanged);
+HY pilot scores complete (42 rows).  `mti-v3-prelaunch` was stopped after HY s*_K; the CT/HF steps continue in
+`mti-v3-prelaunch-ext` (`prelaunch_ext.sh`).  Operational status of the campaign: `out/STATUS.md`
+(`status_line.py --append`).
+
 ## Launch checklist (in order)
 1. `journalctl --user -u mti-v3-prelaunch` shows the core-family sample-size results; read
    `analysis/out/sample_size_rule.md`; if a family triggers (σ~_d > 0.35), multiply its probe n by 1.5 in

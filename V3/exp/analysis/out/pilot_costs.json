@@ -394,5 +394,16 @@
   "usd_per_item": 0.04255,
   "wall_per_item": 30.9,
   "out_per_item": 1338.5
+ },
+ "hf|dec|B|low": {
+  "items": 1,
+  "usd": 0.5778,
+  "wall_s": 1136.7,
+  "out_tok": 13361,
+  "in_ctx_tok": 307248,
+  "sessions": 1,
+  "usd_per_item": 0.5778,
+  "wall_per_item": 1136.7,
+  "out_per_item": 13361.0
  }
 }

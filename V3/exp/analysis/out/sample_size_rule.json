@@ -2,7 +2,7 @@
  "rule": "n x 1.5 for a family iff sigma~_d > 0.35 in any of its probe cells (amendment A2)",
  "families": {
   "bs": {
-   "status": "partial",
+   "status": "complete",
    "cells": {
     "knowledge": {
      "n": 40,
@@ -14,35 +14,228 @@
      "sd_item_oracle": 0.042169473419942434,
      "trigger": false,
      "note": ""
+    },
+    "acq": {
+     "n": 40,
+     "mean_oracle": 0.7386182660842253,
+     "mean_random": 0.3899324212593761,
+     "lambda": 0.274211643239561,
+     "sigma_d": 0.17163304423687614,
+     "sigma_d_norm": 0.116185215095469,
+     "sd_item_oracle": 0.15656843367289086,
+     "trigger": false,
+     "note": ""
+    },
+    "acq_q0": {
+     "n": 40,
+     "mean_oracle": 0.3011006447609208,
+     "mean_random": 0.3011006447609208,
+     "lambda": NaN,
+     "sigma_d": NaN,
+     "sigma_d_norm": NaN,
+     "sd_item_oracle": 0.10789335022388404,
+     "trigger": false,
+     "note": "random agent not worse than oracle on average: no delta-contrast; sigma_d not defined (rule not triggered)"
+    },
+    "acq_q1": {
+     "n": 40,
+     "mean_oracle": 0.5170247380658893,
+     "mean_random": 0.3312494430526063,
+     "lambda": 0.3602662081619244,
+     "sigma_d": 0.1024951663072598,
+     "sigma_d_norm": 0.09912017623245513,
+     "sd_item_oracle": 0.1595510478633166,
+     "trigger": false,
+     "note": ""
+    },
+    "acq_q4": {
+     "n": 40,
+     "mean_oracle": 0.80159375,
+     "mean_random": 0.427040399471207,
+     "lambda": 0.277038929851652,
+     "sigma_d": 0.19458297390780555,
+     "sigma_d_norm": 0.1213725617919336,
+     "sd_item_oracle": 0.15444975084751342,
+     "trigger": false,
+     "note": ""
+    },
+    "acq_q8": {
+     "n": 40,
+     "mean_oracle": 0.9631387499999999,
+     "mean_random": 0.6821854695210764,
+     "lambda": 0.44376690830106946,
+     "sigma_d": 0.20498657993538014,
+     "sigma_d_norm": 0.10641591356145734,
+     "sd_item_oracle": 0.07309760816134996,
+     "trigger": false,
+     "note": ""
+    },
+    "interp_noisy": {
+     "n": 40,
+     "mean_oracle": 0.6324893629729664,
+     "mean_random": 0.16880110047024907,
+     "lambda": 0.1765742167294217,
+     "sigma_d": 0.20318882613980424,
+     "sigma_d_norm": 0.16062627929798784,
+     "sd_item_oracle": 0.22850182660045326,
+     "trigger": false,
+     "note": ""
+    },
+    "interp_exact": {
+     "n": 40,
+     "mean_oracle": 0.6707518803313395,
+     "mean_random": 0.1756438954466927,
+     "lambda": 0.17537275852496553,
+     "sigma_d": 0.216678572733803,
+     "sigma_d_norm": 0.16151916907543193,
+     "sd_item_oracle": 0.278483128939143,
+     "trigger": false,
+     "note": ""
+    },
+    "dec_pair": {
+     "n": 40,
+     "mean_oracle": 0.5307382770629234,
+     "mean_random": 0.18140960153471825,
+     "lambda": 0.19667372253107182,
+     "sigma_d": 0.18402571224707923,
+     "sigma_d_norm": 0.17336766557093586,
+     "sd_item_oracle": 0.3132920142077776,
+     "trigger": false,
+     "note": ""
+    },
+    "dec_single": {
+     "n": 40,
+     "mean_oracle": 0.5738895086958653,
+     "mean_random": 0.15206619193967869,
+     "lambda": 0.17611561684695393,
+     "sigma_d": 0.2127578892263325,
+     "sigma_d_norm": 0.18536485334068398,
+     "sd_item_oracle": 0.31205067301822204,
+     "trigger": false,
+     "note": ""
+    },
+    "knowledge_public": {
+     "n": 40,
+     "mean_oracle": 0.26859379945067935,
+     "mean_random": 0.19673335144271392,
+     "lambda": 0.4838449662488914,
+     "sigma_d": 0.05098050151696844,
+     "sigma_d_norm": 0.09490260315247849,
+     "sd_item_oracle": 0.04950640169105829,
+     "trigger": false,
+     "note": ""
     }
    },
-   "multiplier": null
+   "multiplier": 1.0
   },
   "lg": {
-   "status": "pending",
-   "cells": [
-    "knowledge",
-    "acq",
-    "dec"
-   ]
+   "status": "complete",
+   "cells": {
+    "knowledge": {
+     "n": 40,
+     "mean_oracle": 0.0013992219597840983,
+     "mean_random": 1.0423804021237384e-08,
+     "lambda": 0.12945040107239641,
+     "sigma_d": 0.00046971219647414945,
+     "sigma_d_norm": 0.1678476360343239,
+     "sd_item_oracle": 0.0,
+     "trigger": false,
+     "note": ""
+    },
+    "acq": {
+     "n": 40,
+     "mean_oracle": 0.31749531747529913,
+     "mean_random": 0.15209511129153291,
+     "lambda": 0.2484857241207573,
+     "sigma_d": 0.12720669628583806,
+     "sigma_d_norm": 0.2003284604279788,
+     "sd_item_oracle": 0.18119215996461277,
+     "trigger": false,
+     "note": ""
+    },
+    "dec": {
+     "n": 40,
+     "mean_oracle": 0.13629127702316723,
+     "mean_random": 2.664782096256912e-08,
+     "lambda": 0.1294494620139776,
+     "sigma_d": 0.06033980414677721,
+     "sigma_d_norm": 0.2213634117483559,
+     "sd_item_oracle": 0.11073287727696968,
+     "trigger": false,
+     "note": ""
+    }
+   },
+   "multiplier": 1.0
   },
   "lgn": {
-   "status": "pending",
-   "cells": [
-    "interp"
-   ]
+   "status": "complete",
+   "cells": {
+    "interp": {
+     "n": 40,
+     "mean_oracle": 0.4798695814327859,
+     "mean_random": 0.0,
+     "lambda": 0.12944943670387588,
+     "sigma_d": 0.18599559259906873,
+     "sigma_d_norm": 0.19379806492810656,
+     "sd_item_oracle": 0.26170328348492256,
+     "trigger": false,
+     "note": ""
+    }
+   },
+   "multiplier": 1.0
   },
   "hy": {
-   "status": "pending",
-   "cells": [
-    "knowledge",
-    "acq",
-    "interp",
-    "dec"
-   ]
+   "status": "complete",
+   "cells": {
+    "knowledge": {
+     "n": 40,
+     "mean_oracle": 0.0877436526754364,
+     "mean_random": 0.018111415281703305,
+     "lambda": 0.16311936594756077,
+     "sigma_d": 0.02572733913391163,
+     "sigma_d_norm": 0.14660512954183139,
+     "sd_item_oracle": 0.0,
+     "trigger": false,
+     "note": ""
+    },
+    "acq": {
+     "n": 40,
+     "mean_oracle": 0.27629346754054335,
+     "mean_random": 0.16606018601884429,
+     "lambda": 0.32445767053613045,
+     "sigma_d": 0.0700882240953503,
+     "sigma_d_norm": 0.12683655664979765,
+     "sd_item_oracle": 0.08768994567486214,
+     "trigger": false,
+     "note": ""
+    },
+    "interp": {
+     "n": 40,
+     "mean_oracle": 0.14173482131607465,
+     "mean_random": 0.0904640796157228,
+     "lambda": 0.3578550294419566,
+     "sigma_d": 0.09063393845977484,
+     "sigma_d_norm": 0.31973066892876423,
+     "sd_item_oracle": 0.11689990769417004,
+     "trigger": false,
+     "note": ""
+    },
+    "dec": {
+     "n": 40,
+     "mean_oracle": 0.45891900710860084,
+     "mean_random": 0.008835470085470086,
+     "lambda": 0.13199062413130952,
+     "sigma_d": 0.16589844244919472,
+     "sigma_d_norm": 0.18074915167976002,
+     "sd_item_oracle": 0.18119150856086222,
+     "trigger": false,
+     "note": ""
+    }
+   },
+   "multiplier": 1.0
   },
   "af": {
-   "status": "partial",
+   "status": "complete",
    "cells": {
     "knowledge": {
      "n": 40,
@@ -76,9 +269,31 @@
      "sd_item_oracle": 0.19162008365932107,
      "trigger": false,
      "note": ""
+    },
+    "dec_k1": {
+     "n": 40,
+     "mean_oracle": 0.3343522278848366,
+     "mean_random": 0.0,
+     "lambda": 0.12944943670387588,
+     "sigma_d": 0.1271589618443952,
+     "sigma_d_norm": 0.19015719238484258,
+     "sd_item_oracle": 0.16821517856918383,
+     "trigger": false,
+     "note": ""
+    },
+    "dec_k16": {
+     "n": 40,
+     "mean_oracle": 0.3179984096016705,
+     "mean_random": 0.008262882447665057,
+     "lambda": 0.13290278765857197,
+     "sigma_d": 0.1250338266969001,
+     "sigma_d_norm": 0.19659505035499916,
+     "sd_item_oracle": 0.1801678739495985,
+     "trigger": false,
+     "note": ""
     }
    },
-   "multiplier": null
+   "multiplier": 1.0
   },
   "ct": {
    "status": "pending",
