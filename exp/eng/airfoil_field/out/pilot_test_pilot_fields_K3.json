@@ -1,0 +1,297 @@
+{
+ "player": "test_pilot_fields_K3",
+ "mode": "fields",
+ "K": 3,
+ "n": 6,
+ "successes": 3,
+ "tasks": [
+  {
+   "task": "hf01",
+   "s0_lib": 0.05725000000000004,
+   "experiments": [
+    {
+     "k": 1,
+     "shape": "gen016",
+     "alpha": 2.75,
+     "cl": 0.439296,
+     "speed": 12.456,
+     "converged": true
+    },
+    {
+     "k": 2,
+     "shape": "gen016",
+     "alpha": 1.75,
+     "cl": null,
+     "speed": 12.421,
+     "converged": false
+    },
+    {
+     "k": 3,
+     "shape": "gen016",
+     "alpha": 1.5,
+     "cl": 0.323504,
+     "speed": 12.505,
+     "converged": true
+    }
+   ],
+   "submitted": {
+    "shape": "gen016",
+    "alpha": 1.9,
+    "p_post": 0.7417462688204578
+   },
+   "success": false,
+   "checks": {
+    "cruise_converged": true,
+    "lift_ok": false,
+    "drag_ok": true,
+    "cavitation_ok": true,
+    "trim_ok": true,
+    "takeoff_lift_ok": true,
+    "no_stall_ok": true,
+    "spar_ok": true,
+    "te_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "hf02",
+   "s0_lib": 0.042500000000000024,
+   "experiments": [
+    {
+     "k": 1,
+     "shape": "gen019",
+     "alpha": 1.5,
+     "cl": 0.173297,
+     "speed": 8.785,
+     "converged": true
+    },
+    {
+     "k": 2,
+     "shape": "gen019",
+     "alpha": 2.75,
+     "cl": 0.269394,
+     "speed": 8.767,
+     "converged": true
+    },
+    {
+     "k": 3,
+     "shape": "gen019",
+     "alpha": 2.75,
+     "cl": 0.272249,
+     "speed": 8.773,
+     "converged": true
+    }
+   ],
+   "submitted": {
+    "shape": "gen019",
+    "alpha": 2.75,
+    "p_post": 0.9955491212874775
+   },
+   "success": true,
+   "checks": {
+    "cruise_converged": true,
+    "lift_ok": true,
+    "drag_ok": true,
+    "cavitation_ok": true,
+    "trim_ok": true,
+    "takeoff_lift_ok": true,
+    "no_stall_ok": true,
+    "spar_ok": true,
+    "te_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "hf03",
+   "s0_lib": 0.044250000000000025,
+   "experiments": [
+    {
+     "k": 1,
+     "shape": "gen016",
+     "alpha": 1.5,
+     "cl": 0.357973,
+     "speed": 12.657,
+     "converged": true
+    },
+    {
+     "k": 2,
+     "shape": "gen034",
+     "alpha": 2.0,
+     "cl": 0.263334,
+     "speed": 12.719,
+     "converged": true
+    },
+    {
+     "k": 3,
+     "shape": "gen034",
+     "alpha": 2.0,
+     "cl": 0.26499,
+     "speed": 12.496,
+     "converged": true
+    }
+   ],
+   "submitted": {
+    "shape": "gen034",
+    "alpha": 2.0,
+    "p_post": 0.9629430093735343
+   },
+   "success": true,
+   "checks": {
+    "cruise_converged": true,
+    "lift_ok": true,
+    "drag_ok": true,
+    "cavitation_ok": true,
+    "trim_ok": true,
+    "takeoff_lift_ok": true,
+    "no_stall_ok": true,
+    "spar_ok": true,
+    "te_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "hf04",
+   "s0_lib": 0.044000000000000025,
+   "experiments": [
+    {
+     "k": 1,
+     "shape": "gen016",
+     "alpha": 1.0,
+     "cl": 0.266873,
+     "speed": 8.89,
+     "converged": true
+    },
+    {
+     "k": 2,
+     "shape": "gen016",
+     "alpha": 1.75,
+     "cl": 0.322803,
+     "speed": 8.945,
+     "converged": true
+    },
+    {
+     "k": 3,
+     "shape": "gen016",
+     "alpha": 1.75,
+     "cl": 0.32758,
+     "speed": 8.948,
+     "converged": true
+    }
+   ],
+   "submitted": {
+    "shape": "gen016",
+    "alpha": 1.7,
+    "p_post": 0.996576747160534
+   },
+   "success": false,
+   "checks": {
+    "cruise_converged": true,
+    "lift_ok": false,
+    "drag_ok": true,
+    "cavitation_ok": true,
+    "trim_ok": true,
+    "takeoff_lift_ok": true,
+    "no_stall_ok": true,
+    "spar_ok": true,
+    "te_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "hf05",
+   "s0_lib": 0.05875000000000004,
+   "experiments": [
+    {
+     "k": 1,
+     "shape": "gen016",
+     "alpha": 2.0,
+     "cl": 0.279458,
+     "speed": 14.506,
+     "converged": true
+    },
+    {
+     "k": 2,
+     "shape": "gen016",
+     "alpha": 3.25,
+     "cl": 0.387534,
+     "speed": 14.455,
+     "converged": true
+    },
+    {
+     "k": 3,
+     "shape": "gen016",
+     "alpha": 3.25,
+     "cl": 0.388174,
+     "speed": 14.426,
+     "converged": true
+    }
+   ],
+   "submitted": {
+    "shape": "gen016",
+    "alpha": 3.15,
+    "p_post": 0.9995607685544566
+   },
+   "success": true,
+   "checks": {
+    "cruise_converged": true,
+    "lift_ok": true,
+    "drag_ok": true,
+    "cavitation_ok": true,
+    "trim_ok": true,
+    "takeoff_lift_ok": true,
+    "no_stall_ok": true,
+    "spar_ok": true,
+    "te_ok": true,
+    "rle_ok": true
+   }
+  },
+  {
+   "task": "hf06",
+   "s0_lib": 0.05900000000000004,
+   "experiments": [
+    {
+     "k": 1,
+     "shape": "gen016",
+     "alpha": 2.75,
+     "cl": 0.447207,
+     "speed": 10.761,
+     "converged": true
+    },
+    {
+     "k": 2,
+     "shape": "gen016",
+     "alpha": 2.5,
+     "cl": 0.44396,
+     "speed": 10.757,
+     "converged": true
+    },
+    {
+     "k": 3,
+     "shape": "gen016",
+     "alpha": 2.5,
+     "cl": 0.433445,
+     "speed": 10.688,
+     "converged": true
+    }
+   ],
+   "submitted": {
+    "shape": "gen016",
+    "alpha": 2.5,
+    "p_post": 7.872999861346023e-06
+   },
+   "success": false,
+   "checks": {
+    "cruise_converged": true,
+    "lift_ok": false,
+    "drag_ok": false,
+    "cavitation_ok": true,
+    "trim_ok": true,
+    "takeoff_lift_ok": true,
+    "no_stall_ok": true,
+    "spar_ok": true,
+    "te_ok": true,
+    "rle_ok": true
+   }
+  }
+ ]
+}
