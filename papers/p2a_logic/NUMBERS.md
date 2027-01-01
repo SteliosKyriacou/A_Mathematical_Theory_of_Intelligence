@@ -26,7 +26,7 @@ Abbreviations: **RF** = `exp/p2x/out/results_final.json` (written by `exp/p2x/an
 ## Protocol, harness (Sections 4–5)
 | number | source |
 |---|---|
-| commitments 17:19:37 UTC, pushed 17:19:53, drand round 35282704 at ~17:24:39, generated 17:25 | CM |
+| commitments 17:19:37 UTC, committed 17:19:51, pushed 17:19:53, drand round 35282704 at ~17:24:39, generated 17:25 | CM; commit time and push time from the hosting provider's public records: `exp/p2x/revealed/push_event_commitments.json` |
 | both sets MATCH on reveal | CM "Reveal"; `exp/p2x/revealed/VERIFY.log` |
 | models, reasoning medium, haiku-4-5 without thinking; A 5 tasks × 4 sessions, B 10 × 2 | PL §4; `exp/p2x/run.py` |
 | 250 turns; timeouts 150 / 240 min; 6 concurrent; ≤3 attempts | `exp/p2x/run.py` (MAX_TURNS, HARD_TIMEOUT), PL §4 |
@@ -82,3 +82,45 @@ Abbreviations: **RF** = `exp/p2x/out/results_final.json` (written by `exp/p2x/an
 | pkill l4bB1 22:03, l3bB2 05:39; six sessions; n5bB2 06:49, 26 processes, n5aB2 12 processes, ~6 min | AU §2; IN 2, 3, 5 |
 | A loops l5bA4, n1aA3, n2bA4, n5aA3, n5bA1 (empty); n1aA3 jq/grep, /tmp | AU §2 |
 | 87 of 305 scratch directories with tokens | AU §2 |
+
+## Round-1 revision (reviews/p2a/round1/R1.md)
+Abbreviations: **RJ** = `papers/p2a_logic/results/p2a_revision.json` (written by `scripts/p2a_revision.py`, which also
+writes `tab_sens_rows.tex`); **LS** = `exp/p2x/out/leak_scan.json` / `LEAK_SCAN.md` (`exp/p2x/leak_scan.py`);
+**LC** = `exp/p2x/out/leak_classification.json` (`leak_classify.py`); **RP** = `exp/p2x/out/replay_l3bB1.json`
+(`replay_l3bB1.py`); **NR** = `exp/p2x/out/noise_replay.json` (`noise_replay.py`).
+
+| number | source |
+|---|---|
+| 374,143,642 accepted draws of 10^9 | `exp/eng/logic/out/s0.json` `accepted` |
+| bracket s*_9 in [0.318, 0.347], s*_10 in [0.489, 0.548] | RJ `bracket_s_star` (RF `references.logic/a|b.ref_prior`, DJ `V`) |
+| Lean evaluator differential test: 100,000 TT + 100,000 equivalence checks, 0 mismatches | `exp/eng/logic/out/difftest.json` |
+| noise replay 7683 queries, 763 flips, 0 mismatches | NR |
+| push event 2026-12-30T17:19:53Z (commit 90f370a) | `exp/p2x/revealed/push_event_commitments.json` |
+| tie class at rank 1024: ranks 948–1058, 111 functions, contains lg04 (1006), lg09 (987), lg16 (1012); count 10–13 | RJ `tie_classes.1024` |
+| tie class at rank 512: ranks 352–578, 227 functions, contains lg03 (486); count 4–5 | RJ `tie_classes.512` |
+| sonnet-5-6 B K=10: 15 vs 9.80 expected, P=0.0073, Holm over 40 cells 0.29 | RJ `calibration.cells` (key logic/b/sonnet-5-6/B) |
+| l3bB1: 9/10 vs 4.29, P=0.0006, Holm over 120 sessions 0.068 | RJ `calibration.sessions` (key l3bB1) |
+| pooled K=10 B 53 vs 44.6, task-clustered p=0.11; without l3bB1 44 vs 40.3, p=0.27 | RJ `calibration.task_clustered` (logic K10 B); `sensitivity_sets.E3.calib_task_clustered` |
+| noisy K=16 A 31 vs 23.9, task-clustered p=0.005, Holm over 8 groups 0.041; p2an all players p=0.011 | RJ `calibration.task_clustered` (`p_signflip_holm8`); `calibration.task_clustered_by_set.p2an` |
+| smallest clustered p in the noiseless groups 0.11 | RJ `calibration.task_clustered` |
+| truth-is-MAP: noisy K=24 132 vs 116.5, K=16 96 vs 72.7 (both p=0.004); logic 49 vs 50.8 (p=0.56), 81 vs 74.4 (p=0.29) | RJ `calibration.truth_is_map` (cond AB) |
+| reference on noisy set: 16.2 vs 15.9 (K=24), 10.2 vs 9.4 (K=16) | RJ `calibration.reference` |
+| E1t noisy K=24 A 19 vs 16.0; K=10 B 23 vs 25.2 | RJ `sensitivity_sets.E1t.calib_task_clustered` |
+| l3bB1 lg01 design posterior 0.098 (table), sampler MAP share 0.1004 from 157,209 consistent samples; lg08 0.037 | RJ `successes_with_design_post_below_0.15`; `~/.hermes/cache/scratch/subjects/l3bB1/log.txt` (quoted in RP) |
+| 7 of 8 K=10 B successes outside top 1024 on lg14 (1274) / lg17 (1196); lg16 1/5; lg20 ref s_post 0.62, B designs 1.88/5 | PG logic + DJ `set_typicality_per_task.p2a`; `exp/p2x/revealed/p2a/p2x_reference_per_task.json` |
+| crossed bootstrap A 0.23 [0.15, 0.32], B 0.46 [0.34, 0.58], diff 0.23 [0.10, 0.36] | RJ `crossed_bootstrap` |
+| GEE OR 3.47 [2.53, 4.75] (function clusters), 3.40 [2.36, 4.90] (session clusters) | RJ `gee.task_id`, `gee.player` |
+| GLMM logit variances task 1.30, session 0.30; latent ICC 0.27, 0.06; within-cell ANOVA ICC mean 0.01 (37 cells) | RJ `glmm_variance_components`, `anova_icc_session_within_cell` |
+| task-level sign-flip Holm p: 8e-4, 7e-5, 0.004, 0.012, 1 | RJ `sensitivity_sets.S0.pooled[*].p_task_signflip_holm` |
+| S2: opus-5-5 noisy K=24 1/5 (p=0.22, Holm 0.66); pooled 5/11 (p=0.21, Holm 0.42; task Holm 0.48); per-tier 4 of 20; pooled 3 of 5 | RJ `sensitivity_sets.S2` |
+| E1t: 482 games, 0 significant; only-A/only-B 0/3, 4/14, 3/14, 4/12, 6/15 | RJ `sensitivity_sets.E1t` |
+| E1: 64 games remain; E3: 790 games, per-tier 4 of 20, pooled 4 of 5 | RJ `sensitivity_sets.E1`, `.E3`; `E_counts` |
+| Table 3 (sensitivity) | `tab_sens_rows.tex` from RJ |
+| power at n=20: K=10 k>=16, 0.41 at s=0.75, 0.12 at 0.65; K=9 k>=12, 0.41 at 0.55; NI 777, TOST 982 | RJ `power` |
+| Holm over the five K=10 B ceiling tests, min 0.27 | RJ `ceiling_K10_B_holm5_min` |
+| sonnet B vs reference K=10 6/0, p=0.031; vs posterior-expected reference 15 vs 9.2 (P=0.003), haiku-5-5 B 13 (P=0.047) | RJ `sonnetB_vs_ref_K10`, `cells_vs_ref_post` |
+| 123 answer files in 28 locations (76 with reveal keys), 113 in 27 scratch dirs + 10 in /tmp; 736/800 games exposed at session start, 318 via /tmp | LS (`answer_files`, `games`); RJ `E_counts` |
+| /tmp files, mtimes, sha256 | LS `tmp_sha256`; `exp/p2x/out/AUDIT.md` §5 |
+| 128 transcripts; 75 of 812 early appearances, all own outputs (70 sampler lists, 5 own design TT) | LS `context`; LC `early_answer_appearances` |
+| 30 ps/pgrep/pkill hits in 18 players; l3aB2 saw l3bB2 | LS `access_hits`, `foreign_ids` |
+| replay of l3bB1: 100 queries, 10 netlists, all log lines match | RP `all_match`, `tasks[*]` |

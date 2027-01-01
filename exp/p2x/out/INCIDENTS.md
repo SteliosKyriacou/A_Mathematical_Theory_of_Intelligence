@@ -42,3 +42,12 @@ All times PST (UTC-8), 30-31 Dec 2026.
    $263.95 (321 sessions; $264.62 with pilots).  Sets revealed and verified (COMMITMENTS.md); referee units
    mti-p2a-logic, mti-p2a-logic-noisy, mti-p2b-control, mti-p2c-hydraulics, mti-p2d-airfoil stopped and disabled
    after the reveal was recorded.
+8. Key exposure through reveals on disk (found in the P2a round-1 review, 31 Dec; not noticed during the campaign).
+   The logic referee returns the truth table and generating circuit after each valid submission.  l1aB1 (haiku-4-5,
+   logic K = 9, B) wrote the revealed keys of p2a lg01-lg10 to /tmp/reconstruct_solutions.py and /tmp/final_report.py
+   at 20:34 PST on 30 Dec; n1bB2 (haiku-4-5, noisy K = 16, B) saved its /state responses with the reveals of p2an
+   lg11, lg13-lg17, lg19, lg20 to /tmp/lg*_state.json at 05:54 on 31 Dec; 27 subjects' scratch directories also hold
+   keys.  Every later player of those tasks (K = 9/10 share p2a, K = 24/16 share p2an) ran under the same account and
+   could have read them.  The systematic scan (AUDIT.md §5, leak_scan.py, leak_classify.py, replay_l3bB1.py) found no
+   read of another subject's file and no key in any context before the player's own submission.  The /tmp files are
+   left in place; their sha256 values are recorded in AUDIT.md §5 and out/leak_scan.json.

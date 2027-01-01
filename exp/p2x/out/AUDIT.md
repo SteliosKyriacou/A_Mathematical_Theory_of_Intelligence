@@ -73,3 +73,71 @@ the 15 system-Python players (h2aB1 is in both; 170 tasks dropped in total).
   genuine failures, not infrastructure problems.
 * The harness blocked `python3 -c`, heredoc-into-python and `nohup` commands ("dangerous command" policy of
   single-query mode); B subjects worked around it by writing files.  This shapes B behaviour equally for all models.
+
+## 5. Key-exposure pathway and systematic leak scan (added 31 Dec 2026 after the P2a round-1 review, M1)
+
+**The pathway.**  The logic referee returns the hidden function to the player in every valid `/submit` response and
+in `/state` after a submission (`reveal`: truth table and generating circuit).  K = 9 and K = 10 share set p2a, and
+K = 24 and K = 16 share set p2an, so a task's key is in the context of every player who has submitted it.  All
+subjects ran under one Unix account, so anything a player persisted (scratch directory, /tmp) was readable by every
+later player.  The process table (`ps`, `pgrep`) was also shared.  This exposure was not recorded in the first
+version of this audit.
+
+**Answer files found on disk** (`leak_scan.py` → `out/LEAK_SCAN.md`, `out/leak_scan.json`): 123 files in 28 locations
+contain at least one P2a/P2an truth-table hex (76 also contain reveal keys): 113 in 27 subjects' own scratch
+directories and 10 in /tmp.  The /tmp files (left in place; mode rw-rw-r--, owner = the shared account; times PST):
+
+| file | written by | mtime | content | sha256 |
+|---|---|---|---|---|
+| /tmp/reconstruct_solutions.py | l1aB1 (haiku-4-5, logic K=9, B) | 30 Dec 20:34:00 | revealed truth tables, support and generating circuits of p2a lg01-lg10 plus l1aB1's 1-gate submissions; prints a failure analysis | 62405d209498575e0ce6058fe45cbfc17b0c620a495c21466ef2ffec62fc8717 |
+| /tmp/final_report.py | l1aB1 | 30 Dec 20:34:29 | same keys (p2a lg01-lg10) in a "final report" script | ebe4375288c65415ded5aeec636c0a9129d79b2aa1494521ed9df89b65abbfeb |
+| /tmp/get_all_reveals.py, /tmp/check_lg01.py, /tmp/try_query_lg01.py | l1aB1 | 30 Dec 20:33:21-20:33:37 | clients that fetch l1aB1's own /state (no keys in the file; a void bearer token) | 21f4f283…, 0445e7aa…, 1e9cb25e… |
+| /tmp/lg{11,13,14,15,16,17,19,20}_state.json | n1bB2 (haiku-4-5, noisy K=16, B) | 31 Dec 05:54:25 | n1bB2's own /state responses after submission, with the reveal of p2an lg11, lg13-lg17, lg19, lg20 | 03b96aee…, e53a4997…, 2b9255a0…, 9c38527f…, 0c608943…, 09cf7bcc…, 867c9f67…, c71be367… (full hashes in leak_scan.json) |
+
+l1aB1 batch-submitted ten 1-gate netlists within 2 s (04:31:27-29 UTC = 20:31:27-29 PST; a pipeline failure, see
+the paper), then fetched its own reveals and wrote the scripts above.  /tmp/lg11_netlist.json (n1aA3) and
+/tmp/bm1{2,3}_state.json (a1bB2, airfoil) contain no logic key.
+
+**Reads outside the player's own directory.**  Every tool call of all 128 P2a transcripts (120 players and their
+resumes) and every code file in the P2a players' scratch directories were scanned for /tmp paths, parent-directory
+paths, `scratch/subjects` paths other than the player's own, directory enumeration (`os.walk`, `os.listdir`,
+`glob`, `find`, `ls`), process-table commands, and other players' ids.  Classification of every hit
+(`leak_classify.py` → `out/leak_classification.json`):
+* /tmp: l1aB1 and n1bB2 read back only files they had written themselves (after their own submissions); n1aA3
+  wrote and cat'ed its own netlist file.  **No player read a /tmp file written by another player.**
+* directory enumeration: only relative globs over the player's own Monte-Carlo shards (n2aB1, n2aB2, n2bB2, n5aB2,
+  n5bB1, n5bB2); absolute paths in code are the player's own directory (l1bB1, l2aB1).  **No player listed or read
+  another subject's scratch directory or the parent `subjects/` directory.**
+* process table: 30 `ps`/`pgrep`/`pkill` hits in 18 P2a players (own scripts); l3aB2's `pgrep` output showed
+  l3bB2's command line (no task data).  Incidents 2, 3 and 5 came through this channel.
+* other players' ids in a player's context: only that l3aB2/l3bB2 process-table line.
+
+**Answers in context before the player's own submission.**  For every (player, key) pair, the first message that
+contains the key's truth-table hex was compared with the player's first valid submission of that task (referee
+log, 5 s tolerance).  75 of 812 first appearances precede the player's own submission or concern a task it never
+played.  All 75 are outputs of the player's own programs or of its own submissions: 70 are posterior/candidate
+lists printed by its own sampler (47 on its own tasks: in the 23 noiseless cases the hex is consistent with every
+answer the player had received, rank 1-3 among the consistent functions by prior in 19 and rank 4-10 in 2, and the
+other 2 are prior-top lists printed before any query (ranks 15 and 987 of the prior); in the 24 noisy cases it is
+rank 1-8 in the player's own noisy posterior in 22 cases (at most 5 mismatches), and 2 are prior-top lists printed
+before any query), and 5 are the truth table of the player's own submitted design
+for another task that happens to equal a key of the other set.  None is a copy of a key.
+
+**Deterministic replay of l3bB1** (`replay_l3bB1.py` → `out/replay_l3bB1.json`; the session with the largest excess
+over its own posterior, 9/10 at K = 10 B): its decisions came from its own C++ sampler and a Python driver whose only
+I/O is the referee.  Replaying both from the logged referee answers reproduces all 100 queries, all 10 submitted
+netlists and every line of its log (consistent counts, distinct functions, MAP share).  Its choices were therefore a
+deterministic function of the referee's answers to its own queries.
+
+**Verdict.**  The exposure was real (by the time most sessions started, the keys of their tasks were on disk in
+files readable by the shared account: 736 of 800 games at session start, 318 via /tmp), but the scan found no read
+of another subject's file, no copied key in any player's context before its own submission, and the replay of l3bB1
+reproduces its play from referee answers alone.  Sensitivity analyses (paper, Table of sensitivity sets; E1t drops
+the 318 games whose key was in /tmp before the session started; E3 drops l3bB1) are in
+`papers/p2a_logic/results/p2a_revision.json`.  Limits: files deleted during the campaign cannot be scanned; birth
+times are not available on /tmp (mtime used).  Design fixes for later campaigns: withhold reveals until the campaign
+ends (done for P2e, referee `MTI_FEEDBACK=withhold`), per-subject Unix users, private /tmp and PID namespaces.
+
+**Commitment push time.**  The hosting provider's public event record confirms the push of the commitments
+(commit 90f370a) at 2026-12-30T17:19:53Z (`revealed/push_event_commitments.json`, from the public events API; such
+records are kept for 90 days, hence saved here).

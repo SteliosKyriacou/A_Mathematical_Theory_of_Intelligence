@@ -329,7 +329,7 @@ for ax, (fam, tier, K) in zip(axs, CELLS):
     ax.axhline(ref["ref_prior"], color="k", ls=":", lw=1, label="reference (prior)")
     if fam == "logic":
         L = 512 if K == 9 else 1024
-        ax.axhline(V[L], color="#d95f02", lw=1.6, label=r"$V(2^K)$ (identification bound)")
+        ax.axhline(V[L], color="#d95f02", lw=1.6, label=r"$V(2^K)$ (upper bound)")
         if K == 9:
             ax.axhline(min(1, 2 ** 9 * 0.001397), color="#d95f02", lw=1, ls="-.", label=r"$\min(1,2^K s_0)$")
     ax.set_xticks(range(5))

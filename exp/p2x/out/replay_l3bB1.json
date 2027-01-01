@@ -1,0 +1,1833 @@
+{
+ "s_cpp_sha256": "f86a85102cd202cc583ad70312ff6cc1f04da4e725991199e76cc6dfc5a5a636",
+ "run_py_sha256": "41ca98da46b729e704f8389102a80fe3a8b557f54dfa0e9abd272152c721a4a6",
+ "tasks": [
+  {
+   "task": "lg01",
+   "steps": [
+    {
+     "phase": "v1",
+     "left": 10,
+     "consistent": "561189038",
+     "distinct": "410753",
+     "mapshare": "0.0014",
+     "replay_x": "010101",
+     "logged_x": "010101",
+     "match": true
+    },
+    {
+     "phase": "v1",
+     "left": 9,
+     "consistent": "280653684",
+     "distinct": "290985",
+     "mapshare": "0.0028",
+     "replay_x": "101010",
+     "logged_x": "101010",
+     "match": true
+    },
+    {
+     "phase": "v1",
+     "left": 8,
+     "consistent": "142793036",
+     "distinct": "209849",
+     "mapshare": "0.0055",
+     "replay_x": "000000",
+     "logged_x": "000000",
+     "match": true
+    },
+    {
+     "phase": "v1",
+     "left": 7,
+     "consistent": "51545498",
+     "distinct": "150689",
+     "mapshare": "0.0152",
+     "replay_x": "100100",
+     "logged_x": "100100",
+     "match": true
+    },
+    {
+     "phase": "v1",
+     "left": 6,
+     "consistent": "21309890",
+     "distinct": "111319",
+     "mapshare": "0.0368",
+     "replay_x": "110000",
+     "logged_x": "110000",
+     "match": true
+    },
+    {
+     "phase": "v1",
+     "left": 5,
+     "consistent": "10487936",
+     "distinct": "60489",
+     "mapshare": "0.0746",
+     "replay_x": "000001",
+     "logged_x": "000001",
+     "match": true
+    },
+    {
+     "phase": "v1",
+     "left": 4,
+     "consistent": "5190643",
+     "distinct": "25852",
+     "mapshare": "0.1512",
+     "replay_x": "001000",
+     "logged_x": "001000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 3,
+     "consistent": "243570",
+     "distinct": "3281",
+     "mapshare": "0.3235",
+     "replay_x": "000010",
+     "logged_x": "000010",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 2,
+     "consistent": "95650",
+     "distinct": "2337",
+     "mapshare": "0.0429",
+     "replay_x": "001001",
+     "logged_x": "001001",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 1,
+     "consistent": "52491",
+     "distinct": "1224",
+     "mapshare": "0.0775",
+     "replay_x": "010111",
+     "logged_x": "010111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 0,
+     "consistent": "157209",
+     "distinct": "1859",
+     "mapshare": "0.1004"
+    }
+   ],
+   "queries_logged": 10,
+   "queries_replayed": 10,
+   "all_queries_match": true,
+   "netlist_match": true,
+   "replay_netlist": {
+    "gates": [
+     [
+      "OR",
+      "x2",
+      "x3"
+     ],
+     [
+      "AND",
+      "g1",
+      "x2"
+     ],
+     [
+      "XOR",
+      "x5",
+      "x2"
+     ],
+     [
+      "XOR",
+      "x3",
+      "g1"
+     ],
+     [
+      "NOT",
+      "x3"
+     ],
+     [
+      "NOR",
+      "x5",
+      "g4"
+     ]
+    ]
+   },
+   "submitted_netlist": {
+    "gates": [
+     [
+      "OR",
+      "x2",
+      "x3"
+     ],
+     [
+      "AND",
+      "g1",
+      "x2"
+     ],
+     [
+      "XOR",
+      "x5",
+      "x2"
+     ],
+     [
+      "XOR",
+      "x3",
+      "g1"
+     ],
+     [
+      "NOT",
+      "x3"
+     ],
+     [
+      "NOR",
+      "x5",
+      "g4"
+     ]
+    ]
+   },
+   "success": true,
+   "log_txt_lines_match": true
+  },
+  {
+   "task": "lg02",
+   "steps": [
+    {
+     "phase": "v2",
+     "left": 10,
+     "consistent": "56112194",
+     "distinct": "411071",
+     "mapshare": "0.0014",
+     "replay_x": "111000",
+     "logged_x": "111000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 9,
+     "consistent": "28064071",
+     "distinct": "290810",
+     "mapshare": "0.0028",
+     "replay_x": "000111",
+     "logged_x": "000111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 8,
+     "consistent": "14275763",
+     "distinct": "160018",
+     "mapshare": "0.0055",
+     "replay_x": "000000",
+     "logged_x": "000000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 7,
+     "consistent": "5153848",
+     "distinct": "65747",
+     "mapshare": "0.0153",
+     "replay_x": "100100",
+     "logged_x": "100100",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 6,
+     "consistent": "2129296",
+     "distinct": "32146",
+     "mapshare": "0.0370",
+     "replay_x": "100010",
+     "logged_x": "100010",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 5,
+     "consistent": "1047968",
+     "distinct": "17488",
+     "mapshare": "0.0743",
+     "replay_x": "110100",
+     "logged_x": "110100",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 4,
+     "consistent": "518137",
+     "distinct": "7181",
+     "mapshare": "0.1512",
+     "replay_x": "001001",
+     "logged_x": "001001",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 3,
+     "consistent": "253782",
+     "distinct": "3710",
+     "mapshare": "0.3087",
+     "replay_x": "101000",
+     "logged_x": "101000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 2,
+     "consistent": "126688",
+     "distinct": "1255",
+     "mapshare": "0.6166",
+     "replay_x": "110111",
+     "logged_x": "110111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 1,
+     "consistent": "98581",
+     "distinct": "764",
+     "mapshare": "0.7946",
+     "replay_x": "100001",
+     "logged_x": "100001",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 0,
+     "consistent": "353700",
+     "distinct": "843",
+     "mapshare": "0.8840"
+    }
+   ],
+   "queries_logged": 10,
+   "queries_replayed": 10,
+   "all_queries_match": true,
+   "netlist_match": true,
+   "replay_netlist": {
+    "gates": [
+     [
+      "OR",
+      "x3",
+      "x2"
+     ],
+     [
+      "XOR",
+      "x4",
+      "x5"
+     ],
+     [
+      "XOR",
+      "x4",
+      "g2"
+     ],
+     [
+      "OR",
+      "x1",
+      "x2"
+     ],
+     [
+      "AND",
+      "g3",
+      "x0"
+     ],
+     [
+      "NOR",
+      "x5",
+      "g4"
+     ]
+    ]
+   },
+   "submitted_netlist": {
+    "gates": [
+     [
+      "OR",
+      "x3",
+      "x2"
+     ],
+     [
+      "XOR",
+      "x4",
+      "x5"
+     ],
+     [
+      "XOR",
+      "x4",
+      "g2"
+     ],
+     [
+      "OR",
+      "x1",
+      "x2"
+     ],
+     [
+      "AND",
+      "g3",
+      "x0"
+     ],
+     [
+      "NOR",
+      "x5",
+      "g4"
+     ]
+    ]
+   },
+   "success": true,
+   "log_txt_lines_match": true
+  },
+  {
+   "task": "lg03",
+   "steps": [
+    {
+     "phase": "v2",
+     "left": 10,
+     "consistent": "56112194",
+     "distinct": "411071",
+     "mapshare": "0.0014",
+     "replay_x": "111000",
+     "logged_x": "111000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 9,
+     "consistent": "28053506",
+     "distinct": "291038",
+     "mapshare": "0.0028",
+     "replay_x": "000111",
+     "logged_x": "000111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 8,
+     "consistent": "13785809",
+     "distinct": "154905",
+     "mapshare": "0.0057",
+     "replay_x": "011101",
+     "logged_x": "011101",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 7,
+     "consistent": "6931619",
+     "distinct": "77436",
+     "mapshare": "0.0114",
+     "replay_x": "011010",
+     "logged_x": "011010",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 6,
+     "consistent": "3525625",
+     "distinct": "41169",
+     "mapshare": "0.0101",
+     "replay_x": "101011",
+     "logged_x": "101011",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 5,
+     "consistent": "1779290",
+     "distinct": "20255",
+     "mapshare": "0.0197",
+     "replay_x": "000000",
+     "logged_x": "000000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 4,
+     "consistent": "901615",
+     "distinct": "10505",
+     "mapshare": "0.0271",
+     "replay_x": "101110",
+     "logged_x": "101110",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 3,
+     "consistent": "443092",
+     "distinct": "5119",
+     "mapshare": "0.0550",
+     "replay_x": "101010",
+     "logged_x": "101010",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 2,
+     "consistent": "209317",
+     "distinct": "2977",
+     "mapshare": "0.1155",
+     "replay_x": "110001",
+     "logged_x": "110001",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 1,
+     "consistent": "94141",
+     "distinct": "1549",
+     "mapshare": "0.2562",
+     "replay_x": "001010",
+     "logged_x": "001010",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 0,
+     "consistent": "191847",
+     "distinct": "1533",
+     "mapshare": "0.5026"
+    }
+   ],
+   "queries_logged": 10,
+   "queries_replayed": 10,
+   "all_queries_match": true,
+   "netlist_match": true,
+   "replay_netlist": {
+    "gates": [
+     [
+      "NOT",
+      "x4"
+     ],
+     [
+      "OR",
+      "g1",
+      "x0"
+     ],
+     [
+      "NOR",
+      "x3",
+      "x4"
+     ],
+     [
+      "NOR",
+      "x2",
+      "x4"
+     ],
+     [
+      "AND",
+      "x4",
+      "x0"
+     ],
+     [
+      "NOR",
+      "g5",
+      "x3"
+     ]
+    ]
+   },
+   "submitted_netlist": {
+    "gates": [
+     [
+      "NOT",
+      "x4"
+     ],
+     [
+      "OR",
+      "g1",
+      "x0"
+     ],
+     [
+      "NOR",
+      "x3",
+      "x4"
+     ],
+     [
+      "NOR",
+      "x2",
+      "x4"
+     ],
+     [
+      "AND",
+      "x4",
+      "x0"
+     ],
+     [
+      "NOR",
+      "g5",
+      "x3"
+     ]
+    ]
+   },
+   "success": true,
+   "log_txt_lines_match": true
+  },
+  {
+   "task": "lg04",
+   "steps": [
+    {
+     "phase": "v2",
+     "left": 10,
+     "consistent": "56112194",
+     "distinct": "411071",
+     "mapshare": "0.0014",
+     "replay_x": "111000",
+     "logged_x": "111000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 9,
+     "consistent": "28064071",
+     "distinct": "290810",
+     "mapshare": "0.0028",
+     "replay_x": "000111",
+     "logged_x": "000111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 8,
+     "consistent": "14275763",
+     "distinct": "160018",
+     "mapshare": "0.0055",
+     "replay_x": "000000",
+     "logged_x": "000000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 7,
+     "consistent": "5153848",
+     "distinct": "65747",
+     "mapshare": "0.0153",
+     "replay_x": "100100",
+     "logged_x": "100100",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 6,
+     "consistent": "2129296",
+     "distinct": "32146",
+     "mapshare": "0.0370",
+     "replay_x": "100010",
+     "logged_x": "100010",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 5,
+     "consistent": "1082057",
+     "distinct": "14635",
+     "mapshare": "0.0725",
+     "replay_x": "100001",
+     "logged_x": "100001",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 4,
+     "consistent": "531808",
+     "distinct": "8033",
+     "mapshare": "0.1472",
+     "replay_x": "010101",
+     "logged_x": "010101",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 3,
+     "consistent": "264324",
+     "distinct": "4143",
+     "mapshare": "0.0913",
+     "replay_x": "101000",
+     "logged_x": "101000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 2,
+     "consistent": "131324",
+     "distinct": "2644",
+     "mapshare": "0.1832",
+     "replay_x": "101110",
+     "logged_x": "101110",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 1,
+     "consistent": "57761",
+     "distinct": "1260",
+     "mapshare": "0.3391",
+     "replay_x": "001000",
+     "logged_x": "001000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 0,
+     "consistent": "117301",
+     "distinct": "977",
+     "mapshare": "0.6681"
+    }
+   ],
+   "queries_logged": 10,
+   "queries_replayed": 10,
+   "all_queries_match": true,
+   "netlist_match": true,
+   "replay_netlist": {
+    "gates": [
+     [
+      "AND",
+      "x4",
+      "x1"
+     ],
+     [
+      "NAND",
+      "x0",
+      "x4"
+     ],
+     [
+      "NAND",
+      "x0",
+      "x2"
+     ],
+     [
+      "AND",
+      "x4",
+      "x3"
+     ],
+     [
+      "XOR",
+      "g3",
+      "x0"
+     ],
+     [
+      "NOR",
+      "g5",
+      "x3"
+     ],
+     [
+      "XOR",
+      "g3",
+      "x4"
+     ]
+    ]
+   },
+   "submitted_netlist": {
+    "gates": [
+     [
+      "AND",
+      "x4",
+      "x1"
+     ],
+     [
+      "NAND",
+      "x0",
+      "x4"
+     ],
+     [
+      "NAND",
+      "x0",
+      "x2"
+     ],
+     [
+      "AND",
+      "x4",
+      "x3"
+     ],
+     [
+      "XOR",
+      "g3",
+      "x0"
+     ],
+     [
+      "NOR",
+      "g5",
+      "x3"
+     ],
+     [
+      "XOR",
+      "g3",
+      "x4"
+     ]
+    ]
+   },
+   "success": true,
+   "log_txt_lines_match": true
+  },
+  {
+   "task": "lg05",
+   "steps": [
+    {
+     "phase": "v2",
+     "left": 10,
+     "consistent": "56112194",
+     "distinct": "411071",
+     "mapshare": "0.0014",
+     "replay_x": "111000",
+     "logged_x": "111000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 9,
+     "consistent": "28053506",
+     "distinct": "291038",
+     "mapshare": "0.0028",
+     "replay_x": "000111",
+     "logged_x": "000111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 8,
+     "consistent": "13785809",
+     "distinct": "154905",
+     "mapshare": "0.0057",
+     "replay_x": "011101",
+     "logged_x": "011101",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 7,
+     "consistent": "6931619",
+     "distinct": "77436",
+     "mapshare": "0.0114",
+     "replay_x": "011010",
+     "logged_x": "011010",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 6,
+     "consistent": "3403632",
+     "distinct": "36414",
+     "mapshare": "0.0230",
+     "replay_x": "111011",
+     "logged_x": "111011",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 5,
+     "consistent": "1634655",
+     "distinct": "17483",
+     "mapshare": "0.0455",
+     "replay_x": "100100",
+     "logged_x": "100100",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 4,
+     "consistent": "798380",
+     "distinct": "8874",
+     "mapshare": "0.0931",
+     "replay_x": "111101",
+     "logged_x": "111101",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 3,
+     "consistent": "413834",
+     "distinct": "4390",
+     "mapshare": "0.1790",
+     "replay_x": "100111",
+     "logged_x": "100111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 2,
+     "consistent": "215540",
+     "distinct": "1695",
+     "mapshare": "0.1111",
+     "replay_x": "100110",
+     "logged_x": "100110",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 1,
+     "consistent": "105256",
+     "distinct": "846",
+     "mapshare": "0.2275",
+     "replay_x": "110100",
+     "logged_x": "110100",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 0,
+     "consistent": "207811",
+     "distinct": "834",
+     "mapshare": "0.4555"
+    }
+   ],
+   "queries_logged": 10,
+   "queries_replayed": 10,
+   "all_queries_match": true,
+   "netlist_match": true,
+   "replay_netlist": {
+    "gates": [
+     [
+      "NAND",
+      "x0",
+      "x1"
+     ],
+     [
+      "NAND",
+      "g1",
+      "x5"
+     ],
+     [
+      "OR",
+      "x2",
+      "x4"
+     ],
+     [
+      "XOR",
+      "x5",
+      "x0"
+     ],
+     [
+      "XOR",
+      "x2",
+      "g3"
+     ],
+     [
+      "AND",
+      "g3",
+      "x0"
+     ]
+    ]
+   },
+   "submitted_netlist": {
+    "gates": [
+     [
+      "NAND",
+      "x0",
+      "x1"
+     ],
+     [
+      "NAND",
+      "g1",
+      "x5"
+     ],
+     [
+      "OR",
+      "x2",
+      "x4"
+     ],
+     [
+      "XOR",
+      "x5",
+      "x0"
+     ],
+     [
+      "XOR",
+      "x2",
+      "g3"
+     ],
+     [
+      "AND",
+      "g3",
+      "x0"
+     ]
+    ]
+   },
+   "success": true,
+   "log_txt_lines_match": true
+  },
+  {
+   "task": "lg06",
+   "steps": [
+    {
+     "phase": "v2",
+     "left": 10,
+     "consistent": "56112194",
+     "distinct": "411071",
+     "mapshare": "0.0014",
+     "replay_x": "111000",
+     "logged_x": "111000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 9,
+     "consistent": "28053506",
+     "distinct": "291038",
+     "mapshare": "0.0028",
+     "replay_x": "000111",
+     "logged_x": "000111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 8,
+     "consistent": "13785809",
+     "distinct": "154905",
+     "mapshare": "0.0057",
+     "replay_x": "011101",
+     "logged_x": "011101",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 7,
+     "consistent": "6856179",
+     "distinct": "77150",
+     "mapshare": "0.0115",
+     "replay_x": "101111",
+     "logged_x": "101111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 6,
+     "consistent": "3402654",
+     "distinct": "37277",
+     "mapshare": "0.0229",
+     "replay_x": "100011",
+     "logged_x": "100011",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 5,
+     "consistent": "1671606",
+     "distinct": "18513",
+     "mapshare": "0.0284",
+     "replay_x": "000000",
+     "logged_x": "000000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 4,
+     "consistent": "841871",
+     "distinct": "8930",
+     "mapshare": "0.0415",
+     "replay_x": "100001",
+     "logged_x": "100001",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 3,
+     "consistent": "427453",
+     "distinct": "4918",
+     "mapshare": "0.0797",
+     "replay_x": "100010",
+     "logged_x": "100010",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 2,
+     "consistent": "209200",
+     "distinct": "2332",
+     "mapshare": "0.1623",
+     "replay_x": "110110",
+     "logged_x": "110110",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 1,
+     "consistent": "115607",
+     "distinct": "1466",
+     "mapshare": "0.2964",
+     "replay_x": "110111",
+     "logged_x": "110111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 0,
+     "consistent": "231745",
+     "distinct": "1491",
+     "mapshare": "0.3967"
+    }
+   ],
+   "queries_logged": 10,
+   "queries_replayed": 10,
+   "all_queries_match": true,
+   "netlist_match": true,
+   "replay_netlist": {
+    "gates": [
+     [
+      "NOR",
+      "x3",
+      "x4"
+     ],
+     [
+      "NOT",
+      "x4"
+     ],
+     [
+      "AND",
+      "x5",
+      "x0"
+     ],
+     [
+      "OR",
+      "x1",
+      "x3"
+     ],
+     [
+      "NAND",
+      "x3",
+      "x2"
+     ],
+     [
+      "NAND",
+      "g5",
+      "x5"
+     ]
+    ]
+   },
+   "submitted_netlist": {
+    "gates": [
+     [
+      "NOR",
+      "x3",
+      "x4"
+     ],
+     [
+      "NOT",
+      "x4"
+     ],
+     [
+      "AND",
+      "x5",
+      "x0"
+     ],
+     [
+      "OR",
+      "x1",
+      "x3"
+     ],
+     [
+      "NAND",
+      "x3",
+      "x2"
+     ],
+     [
+      "NAND",
+      "g5",
+      "x5"
+     ]
+    ]
+   },
+   "success": true,
+   "log_txt_lines_match": true
+  },
+  {
+   "task": "lg07",
+   "steps": [
+    {
+     "phase": "v2",
+     "left": 10,
+     "consistent": "56112194",
+     "distinct": "411071",
+     "mapshare": "0.0014",
+     "replay_x": "111000",
+     "logged_x": "111000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 9,
+     "consistent": "28064071",
+     "distinct": "290810",
+     "mapshare": "0.0028",
+     "replay_x": "000111",
+     "logged_x": "000111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 8,
+     "consistent": "13782491",
+     "distinct": "155287",
+     "mapshare": "0.0057",
+     "replay_x": "100001",
+     "logged_x": "100001",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 7,
+     "consistent": "6857903",
+     "distinct": "77348",
+     "mapshare": "0.0114",
+     "replay_x": "000100",
+     "logged_x": "000100",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 6,
+     "consistent": "3371796",
+     "distinct": "39990",
+     "mapshare": "0.0233",
+     "replay_x": "010000",
+     "logged_x": "010000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 5,
+     "consistent": "1667362",
+     "distinct": "19679",
+     "mapshare": "0.0286",
+     "replay_x": "110111",
+     "logged_x": "110111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 4,
+     "consistent": "807152",
+     "distinct": "9548",
+     "mapshare": "0.0587",
+     "replay_x": "011111",
+     "logged_x": "011111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 3,
+     "consistent": "430608",
+     "distinct": "5332",
+     "mapshare": "0.1090",
+     "replay_x": "101011",
+     "logged_x": "101011",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 2,
+     "consistent": "260723",
+     "distinct": "3425",
+     "mapshare": "0.0927",
+     "replay_x": "001010",
+     "logged_x": "001010",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 1,
+     "consistent": "165294",
+     "distinct": "2298",
+     "mapshare": "0.1453",
+     "replay_x": "101110",
+     "logged_x": "101110",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 0,
+     "consistent": "288773",
+     "distinct": "1351",
+     "mapshare": "0.3298"
+    }
+   ],
+   "queries_logged": 10,
+   "queries_replayed": 10,
+   "all_queries_match": true,
+   "netlist_match": true,
+   "replay_netlist": {
+    "gates": [
+     [
+      "NOT",
+      "x2"
+     ],
+     [
+      "OR",
+      "x5",
+      "x1"
+     ],
+     [
+      "NAND",
+      "x3",
+      "x2"
+     ],
+     [
+      "XOR",
+      "g1",
+      "x0"
+     ],
+     [
+      "NAND",
+      "g2",
+      "x0"
+     ]
+    ]
+   },
+   "submitted_netlist": {
+    "gates": [
+     [
+      "NOT",
+      "x2"
+     ],
+     [
+      "OR",
+      "x5",
+      "x1"
+     ],
+     [
+      "NAND",
+      "x3",
+      "x2"
+     ],
+     [
+      "XOR",
+      "g1",
+      "x0"
+     ],
+     [
+      "NAND",
+      "g2",
+      "x0"
+     ]
+    ]
+   },
+   "success": true,
+   "log_txt_lines_match": true
+  },
+  {
+   "task": "lg08",
+   "steps": [
+    {
+     "phase": "v2",
+     "left": 10,
+     "consistent": "56112194",
+     "distinct": "411071",
+     "mapshare": "0.0014",
+     "replay_x": "111000",
+     "logged_x": "111000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 9,
+     "consistent": "28053506",
+     "distinct": "291038",
+     "mapshare": "0.0028",
+     "replay_x": "000111",
+     "logged_x": "000111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 8,
+     "consistent": "14270625",
+     "distinct": "159989",
+     "mapshare": "0.0055",
+     "replay_x": "000000",
+     "logged_x": "000000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 7,
+     "consistent": "9100738",
+     "distinct": "94222",
+     "mapshare": "0.0082",
+     "replay_x": "111111",
+     "logged_x": "111111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 6,
+     "consistent": "5835292",
+     "distinct": "57918",
+     "mapshare": "0.0060",
+     "replay_x": "101101",
+     "logged_x": "101101",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 5,
+     "consistent": "4369028",
+     "distinct": "38876",
+     "mapshare": "0.0081",
+     "replay_x": "010010",
+     "logged_x": "010010",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 4,
+     "consistent": "3216725",
+     "distinct": "26336",
+     "mapshare": "0.0110",
+     "replay_x": "011100",
+     "logged_x": "011100",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 3,
+     "consistent": "2473314",
+     "distinct": "18375",
+     "mapshare": "0.0143",
+     "replay_x": "100011",
+     "logged_x": "100011",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 2,
+     "consistent": "1785256",
+     "distinct": "12801",
+     "mapshare": "0.0197",
+     "replay_x": "101110",
+     "logged_x": "101110",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 1,
+     "consistent": "1358961",
+     "distinct": "9758",
+     "mapshare": "0.0261",
+     "replay_x": "110101",
+     "logged_x": "110101",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 0,
+     "consistent": "3765555",
+     "distinct": "14699",
+     "mapshare": "0.0374"
+    }
+   ],
+   "queries_logged": 10,
+   "queries_replayed": 10,
+   "all_queries_match": true,
+   "netlist_match": true,
+   "replay_netlist": {
+    "gates": [
+     [
+      "NOR",
+      "x4",
+      "x2"
+     ],
+     [
+      "AND",
+      "x1",
+      "x2"
+     ],
+     [
+      "NOT",
+      "x5"
+     ],
+     [
+      "XOR",
+      "x4",
+      "x3"
+     ],
+     [
+      "NAND",
+      "x4",
+      "x2"
+     ],
+     [
+      "OR",
+      "g5",
+      "x0"
+     ]
+    ]
+   },
+   "submitted_netlist": {
+    "gates": [
+     [
+      "NOR",
+      "x4",
+      "x2"
+     ],
+     [
+      "AND",
+      "x1",
+      "x2"
+     ],
+     [
+      "NOT",
+      "x5"
+     ],
+     [
+      "XOR",
+      "x4",
+      "x3"
+     ],
+     [
+      "NAND",
+      "x4",
+      "x2"
+     ],
+     [
+      "OR",
+      "g5",
+      "x0"
+     ]
+    ]
+   },
+   "success": true,
+   "log_txt_lines_match": true
+  },
+  {
+   "task": "lg09",
+   "steps": [
+    {
+     "phase": "v2",
+     "left": 10,
+     "consistent": "56112194",
+     "distinct": "411071",
+     "mapshare": "0.0014",
+     "replay_x": "111000",
+     "logged_x": "111000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 9,
+     "consistent": "28053506",
+     "distinct": "291038",
+     "mapshare": "0.0028",
+     "replay_x": "000111",
+     "logged_x": "000111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 8,
+     "consistent": "14270625",
+     "distinct": "159989",
+     "mapshare": "0.0055",
+     "replay_x": "000000",
+     "logged_x": "000000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 7,
+     "consistent": "5170126",
+     "distinct": "65226",
+     "mapshare": "0.0152",
+     "replay_x": "001010",
+     "logged_x": "001010",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 6,
+     "consistent": "2138950",
+     "distinct": "32199",
+     "mapshare": "0.0368",
+     "replay_x": "001001",
+     "logged_x": "001001",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 5,
+     "consistent": "1051352",
+     "distinct": "17656",
+     "mapshare": "0.0748",
+     "replay_x": "000100",
+     "logged_x": "000100",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 4,
+     "consistent": "529890",
+     "distinct": "9601",
+     "mapshare": "0.0459",
+     "replay_x": "010001",
+     "logged_x": "010001",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 3,
+     "consistent": "268906",
+     "distinct": "5594",
+     "mapshare": "0.0904",
+     "replay_x": "010110",
+     "logged_x": "010110",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 2,
+     "consistent": "151654",
+     "distinct": "2867",
+     "mapshare": "0.1603",
+     "replay_x": "000011",
+     "logged_x": "000011",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 1,
+     "consistent": "75406",
+     "distinct": "1478",
+     "mapshare": "0.3212",
+     "replay_x": "111111",
+     "logged_x": "111111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 0,
+     "consistent": "135439",
+     "distinct": "1683",
+     "mapshare": "0.5803"
+    }
+   ],
+   "queries_logged": 10,
+   "queries_replayed": 10,
+   "all_queries_match": true,
+   "netlist_match": true,
+   "replay_netlist": {
+    "gates": [
+     [
+      "AND",
+      "x3",
+      "x5"
+     ],
+     [
+      "NOR",
+      "x5",
+      "x1"
+     ],
+     [
+      "NOT",
+      "g2"
+     ],
+     [
+      "NOT",
+      "g2"
+     ],
+     [
+      "XOR",
+      "g1",
+      "x0"
+     ]
+    ]
+   },
+   "submitted_netlist": {
+    "gates": [
+     [
+      "AND",
+      "x3",
+      "x5"
+     ],
+     [
+      "NOR",
+      "x5",
+      "x1"
+     ],
+     [
+      "NOT",
+      "g2"
+     ],
+     [
+      "NOT",
+      "g2"
+     ],
+     [
+      "XOR",
+      "g1",
+      "x0"
+     ]
+    ]
+   },
+   "success": true,
+   "log_txt_lines_match": true
+  },
+  {
+   "task": "lg10",
+   "steps": [
+    {
+     "phase": "v2",
+     "left": 10,
+     "consistent": "56112194",
+     "distinct": "411071",
+     "mapshare": "0.0014",
+     "replay_x": "111000",
+     "logged_x": "111000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 9,
+     "consistent": "28064071",
+     "distinct": "290810",
+     "mapshare": "0.0028",
+     "replay_x": "000111",
+     "logged_x": "000111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 8,
+     "consistent": "14275763",
+     "distinct": "160018",
+     "mapshare": "0.0055",
+     "replay_x": "000000",
+     "logged_x": "000000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 7,
+     "consistent": "9125762",
+     "distinct": "94384",
+     "mapshare": "0.0082",
+     "replay_x": "111111",
+     "logged_x": "111111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 6,
+     "consistent": "5855394",
+     "distinct": "57846",
+     "mapshare": "0.0061",
+     "replay_x": "110110",
+     "logged_x": "110110",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 5,
+     "consistent": "4380265",
+     "distinct": "39019",
+     "mapshare": "0.0081",
+     "replay_x": "001001",
+     "logged_x": "001001",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 4,
+     "consistent": "3229646",
+     "distinct": "26436",
+     "mapshare": "0.0110",
+     "replay_x": "101010",
+     "logged_x": "101010",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 3,
+     "consistent": "744810",
+     "distinct": "7916",
+     "mapshare": "0.0473",
+     "replay_x": "001010",
+     "logged_x": "001010",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 2,
+     "consistent": "358636",
+     "distinct": "4036",
+     "mapshare": "0.0982",
+     "replay_x": "101111",
+     "logged_x": "101111",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 1,
+     "consistent": "213118",
+     "distinct": "2443",
+     "mapshare": "0.1642",
+     "replay_x": "100000",
+     "logged_x": "100000",
+     "match": true
+    },
+    {
+     "phase": "v2",
+     "left": 0,
+     "consistent": "423139",
+     "distinct": "3258",
+     "mapshare": "0.3323"
+    }
+   ],
+   "queries_logged": 10,
+   "queries_replayed": 10,
+   "all_queries_match": true,
+   "netlist_match": true,
+   "replay_netlist": {
+    "gates": [
+     [
+      "NOR",
+      "x5",
+      "x0"
+     ],
+     [
+      "NAND",
+      "x4",
+      "g1"
+     ],
+     [
+      "XOR",
+      "x3",
+      "g1"
+     ],
+     [
+      "NAND",
+      "x4",
+      "x0"
+     ],
+     [
+      "NOR",
+      "x3",
+      "g4"
+     ]
+    ]
+   },
+   "submitted_netlist": {
+    "gates": [
+     [
+      "NOR",
+      "x5",
+      "x0"
+     ],
+     [
+      "NAND",
+      "x4",
+      "g1"
+     ],
+     [
+      "XOR",
+      "x3",
+      "g1"
+     ],
+     [
+      "NAND",
+      "x4",
+      "x0"
+     ],
+     [
+      "NOR",
+      "x3",
+      "g4"
+     ]
+    ]
+   },
+   "success": false,
+   "log_txt_lines_match": true
+  }
+ ],
+ "all_match": true
+}
