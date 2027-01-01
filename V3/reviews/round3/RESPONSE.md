@@ -90,3 +90,6 @@ commit. Round 3 touches only the archive builder, a new archive-layout check scr
 - Archive `scripts/check_outputs.py`, full run in an unzipped copy of the final archive in scratch (nice 19, about
   8 minutes): all six JSON outputs SAME, all four rendered tables SAME, "reproducibility check passed". A negative
   control (one packed table altered) failed as it should, with exit 1. The scratch copy was deleted.
+
+
+Update: `\repohash` bumped to e0961b2 (the commit containing the final make_tables.py), so the named build points at a byte-exact commit.
