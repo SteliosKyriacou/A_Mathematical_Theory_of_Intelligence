@@ -81,18 +81,22 @@ class State:
         if m != self.players_mtime:
             self.players = json.load(open(p))
             self.players_mtime = m
-            for pid, rec in self.players.items():
-                self.load_set(rec["set"])
+        for s_ in {rec["set"] for rec in self.players.values()}:
+            self.load_set(s_)
 
     def load_set(self, s):
-        if any(k[0] == s for k in self.items):
-            return
+        """(re)load a set's item file when it is new or has changed on disk."""
+        self.set_mtime = getattr(self, "set_mtime", {})
         for base in (os.path.join(paths.SETS, s), os.path.join(paths.SECRETS, "sets", s)):
             f = os.path.join(base, self.family + ".jsonl")
             if os.path.exists(f):
+                m = os.stat(f).st_mtime_ns
+                if self.set_mtime.get(f) == m:
+                    return
                 for line in open(f):
                     it = json.loads(line)
                     self.items[(s, it["id"])] = it
+                self.set_mtime[f] = m
                 return
 
     def rebuild(self):

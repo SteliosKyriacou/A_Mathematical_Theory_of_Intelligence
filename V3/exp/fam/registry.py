@@ -14,6 +14,7 @@ FAMILIES = {"bs": ("fam.bs", "BS", {}), "lg": ("fam.lg", "LG", {}), "lgn": ("fam
 
 # referee ports (systemd user units mti-v3-<family>; range 8810-8829 reserved for V3)
 PORTS = {"bs": 8810, "lg": 8811, "lgn": 8812, "hy": 8813, "af": 8814, "ct": 8815, "hf": 8816}
+HF_P2E_PORTS = {"p2e2": 8806, "p2e-pilot": 8817}     # P2e referee instances (HF full task)
 
 PROBE_CONFIGS = {
     "bs": {
@@ -53,6 +54,10 @@ PROBE_CONFIGS = {
         "full": {"probe": "full", "K": 3},
     },
     "hf": {
+        # full task = the P2e campaign, run inside the V3 sandbox on its own referee (8806 eval p2e2 / 8817 pilot)
+        **{f"full_K{K}_{m}": {"probe": "full", "K": K, "mode": m, "external": "p2e"}
+           for K in (1, 3) for m in ("fields", "scalar", "images")},
+        # probes: adapter pending (fam/hf.py)
         "knowledge": {"probe": "knowledge"},
         "acq": {"probe": "acq", "K": 3},
         "interp": {"probe": "interp", "K_transcript": 3},

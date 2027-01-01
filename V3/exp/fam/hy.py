@@ -210,6 +210,20 @@ class HY(Family):
             hist.append([q, r])
         return hist, C
 
+    def _greedy_hist_until(self, th, rng, n_max, k_max):
+        """greedy experiments until the consistent set has <= n_max worlds (or k_max experiments)."""
+        import agents as HA
+        C, hist = ALL, []
+        for _ in range(k_max):
+            closed, speed, tcv, node = HA.greedy_query(C, rng)
+            q = {"close": [W.PIPE_IDS[c] for c in closed], "pump_speed": speed, "tcv": int(tcv), "node": W.JUNCTIONS[node]}
+            r = int(W.observe(np.array([th]), closed, speed, tcv, node)[0])
+            C = C[W.observe(C, closed, speed, tcv, node) == r]
+            hist.append([q, r])
+            if len(C) <= n_max:
+                break
+        return hist, C
+
     def make_item(self, rng, probe, params):
         th = self._draw(rng)
         priv = {"theta": th}
@@ -221,10 +235,11 @@ class HY(Family):
         elif probe == "dec":
             lo, hi = params.get("C_range", (4, 40))
             for _ in range(60):
-                hist, C = self._greedy_hist(th, int(rng.integers(3, 6)), rng)
-                Cf = C[feasible_mask(C)]
-                if lo <= len(Cf) <= hi:
-                    break
+                hist, C = self._greedy_hist_until(th, rng, n_max=150, k_max=8)
+                if len(C) <= 150:
+                    Cf = C[feasible_mask(C)]
+                    if lo <= len(Cf) <= hi:
+                        break
                 th = self._draw(rng)
             priv.update(theta=th, hist=hist)
             pub["experiments"] = [{"query": q, "reading": r} for q, r in hist]

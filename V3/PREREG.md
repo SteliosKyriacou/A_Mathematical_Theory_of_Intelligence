@@ -143,3 +143,4 @@ included); sets generated after the round; raw referee logs and session records 
 | time (UTC) | change | reason |
 |---|---|---|
 | 2027-01-01 00:50 | one harness smoke-test pilot session (test_v3_bs_knowledge, 2 pilot items, opus-5-5 low) ran before this document was committed | end-to-end test of the sandboxed harness; pilot items only; its data are used for cost and harness checks only |
+| 2027-01-01 01:30 | §6 interval method refined (before any evaluation set): per-cell primary intervals are cluster-robust delta-method intervals with t_{G−1} critical values (`estimators.cluster_delta_t`); cluster BCa is used for pooled contrasts with ≥ 30 sessions; one-sided bounds use t_{G−1} likewise | estimator simulation (`analysis/test_estimators.py` §7): with 10 sessions × 10 items and a session effect, cluster-delta-t covers 0.93, cluster BCa 0.90, item-level intervals 0.86–0.88 |

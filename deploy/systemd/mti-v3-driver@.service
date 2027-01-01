@@ -1,0 +1,14 @@
+[Unit]
+Description=MTI V3 subject driver, stage %i (V3/exp/run.py run --stage %i)
+
+[Service]
+WorkingDirectory=/home/stelios/repos/mti-v3/V3/exp
+Environment=MTI_V3_COST_CAP=0
+# KillMode=process: stopping the unit never signals the Hermes subject sessions (they are separate sessions /
+# process groups); the driver itself ignores SIGTERM/SIGHUP, so stop it with:  systemctl --user kill -s KILL mti-v3-driver@core
+KillMode=process
+ExecStart=/home/stelios/repos/mti/.venv/bin/python /home/stelios/repos/mti-v3/V3/exp/run.py run --stage %i --jobs 6 --attempts 2
+Restart=no
+
+[Install]
+WantedBy=default.target

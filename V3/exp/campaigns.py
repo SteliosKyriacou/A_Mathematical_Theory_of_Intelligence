@@ -48,14 +48,22 @@ EXTENSION = [
       and FULL_N[c["cfg"].split("_")[0]] > c["n"] and c["cfg"] not in ("dec_single",)],
     # new families
     _c("ct", "knowledge", 100, models=CORE_MODELS + [O5]), _c("ct", "dec", 100, models=CORE_MODELS + [O5], conds="AB"),
-    _c("hf", "knowledge", 100, models=CORE_MODELS + [O5]), _c("hf", "acq", 120, models=CORE_MODELS + [O5], conds="AB"),
-    _c("hf", "interp", 120, models=CORE_MODELS + [O5], conds="AB"),
-    _c("hf", "dec", 100, models=CORE_MODELS + [O5], conds="AB"),
+    # HF full task = the P2e campaign (author decision): 4 models x tiers K = 1, 3 x arms A{fields, scalar},
+    # B{fields, scalar, images}; 20 tasks of the committed set p2e2; MTI_BELIEF=after_submit_half on the referee
+    *[_c("hf", f"full_K{K}_{m}", 20, models=CORE_MODELS + [O5], conds=conds)
+      for K in (1, 3) for m, conds in (("fields", "AB"), ("scalar", "AB"), ("images", "B"))],
     _c("lg", "full", 60, models=CORE_MODELS + [O5], conds="AB"), _c("ct", "full", 60, models=CORE_MODELS + [O5], conds="AB"),
     # denser ladders
     *[_c("bs", f"acq_q{q}", 60, models=[S6]) for q in (0, 1, 4, 8)],
     _c("af", "dec_k1", 60, models=[O6, S6]), _c("af", "dec_k16", 60, models=[O6, S6]),
     _c("af", "dec_k4", 60, models=[S6]),
+]
+
+# HF probes: adapter pending (fam/hf.py, REMAINING.md); part of the Full budget, not runnable yet
+EXTENSION_PENDING = [
+    _c("hf", "knowledge", 100, models=CORE_MODELS + [O5]), _c("hf", "acq", 120, models=CORE_MODELS + [O5], conds="AB"),
+    _c("hf", "interp", 120, models=CORE_MODELS + [O5], conds="AB"),
+    _c("hf", "dec", 100, models=CORE_MODELS + [O5], conds="AB"),
 ]
 
 CAMPAIGNS = {"core": {"tag": "v3core", "cells": CORE}, "full-extension": {"tag": "v3ext", "cells": EXTENSION}}
@@ -66,7 +74,7 @@ def set_cells(stage):
     items; 'O5 on core items' cells reuse the core set)."""
     need = {}
     for c in CAMPAIGNS[stage]["cells"]:
-        if c.get("note") == "O5 on core items":
+        if c.get("note") == "O5 on core items" or c["family"] == "hf":   # HF items = the committed P2e set p2e2
             continue
         k = (c["family"], c["cfg"])
         need[k] = max(need.get(k, 0), c["n"])

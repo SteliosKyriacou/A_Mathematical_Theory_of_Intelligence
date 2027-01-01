@@ -2,3 +2,6 @@ secrets/
 cache/
 data/*/v3*.jsonl
 __pycache__/
+sessions/
+campaign_t0_*.txt
+data/hf/*_get.jsonl

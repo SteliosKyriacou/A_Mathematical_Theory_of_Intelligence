@@ -1,0 +1,25 @@
+[Unit]
+Description=MTI V3 PILOT instance of the P2e hydrofoil referee (public pilot tasks hf01-hf20; 127.0.0.1:8817; MTI_BELIEF=after_submit_half)
+
+[Service]
+WorkingDirectory=%h/repos/mti/exp/eng/airfoil_field
+Environment=OMP_NUM_THREADS=1
+Environment=MTI_PORT=8817
+Environment=MTI_FEEDBACK=withhold
+Environment=MTI_REVEAL=0
+Environment=MTI_BELIEF=after_submit_half
+Environment=MTI_TASKS=%h/repos/mti/exp/eng/airfoil_field/secrets/tasks.json
+Environment=MTI_PLAYERS=%h/repos/mti-v3/V3/exp/secrets/hf_pilot/players.json
+Environment=MTI_NOISE_KEY=%h/repos/mti-v3/V3/exp/secrets/hf_pilot/noise_key.txt
+Environment=MTI_LOG=%h/repos/mti-v3/V3/exp/data/hf/p2e-pilot.jsonl
+Environment=MTI_GETLOG=%h/repos/mti-v3/V3/exp/data/hf/p2e-pilot_get.jsonl
+Environment=MTI_EVAL_CACHE=%h/repos/mti-v3/V3/exp/secrets/hf_pilot/eval_cache.jsonl
+Environment=MTI_REF_CACHE=%h/repos/mti-v3/V3/exp/secrets/hf_pilot/ref_polars_live.jsonl
+Environment=MTI_FIGDIR=%h/repos/mti-v3/V3/exp/secrets/hf_pilot/expfigs
+Nice=10
+ExecStart=%h/.local/mamba/root/envs/cfd/bin/python %h/repos/mti/exp/eng/airfoil_field/referee.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

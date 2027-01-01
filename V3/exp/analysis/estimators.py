@@ -113,6 +113,17 @@ def delta_logratio(x, y, cluster=None):
     return lr(X.sum(), Y.sum()), math.sqrt(max(var, 0)) / LOG2
 
 
+def cluster_delta_t(x, y, cluster, alpha=0.05):
+    """PRIMARY per-cell interval (few sessions): log2(sum x / sum y), cluster-robust delta-method SE, t_{G-1}
+    critical value.  Simulation (test_estimators.py §7, 10 sessions x 10 items with a session effect): coverage
+    0.93 vs 0.90 cluster-BCa and 0.86-0.88 item-level intervals that ignore the clustering."""
+    est, se = delta_logratio(x, y, cluster)
+    G = len(np.unique(cluster))
+    q = stats.t.ppf(1 - alpha / 2, max(G - 1, 1))
+    return {"est": est, "se": se, "ci": (est - q * se, est + q * se), "G": G,
+            "upper95": est + stats.t.ppf(0.95, max(G - 1, 1)) * se}
+
+
 def paired_contrast(d1, d2, stat, items1, items2, B=2000, seed=0):
     """stat(plugins(d1)) - stat(plugins(d2)) on the COMMON items (paired by item), item-level bootstrap."""
     i1 = {it: k for k, it in enumerate(items1)}

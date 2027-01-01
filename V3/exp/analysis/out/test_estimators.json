@@ -1,0 +1,309 @@
+{
+ "args": {
+  "R": 200,
+  "n": 400,
+  "B": 400
+ },
+ "results": {
+  "trusting+noise": {
+   "truth": {
+    "L_int": 0.0,
+    "L_dec": 0.1683008266044346,
+    "Gamma": -0.08102411702184013,
+    "L_acq": 0.41836029546915043,
+    "GammaStarK": 0.5056370050517448,
+    "kappa": -1.6017132519074588e-16,
+    "kappa_star": 0.0
+   },
+   "mean_est": {
+    "Gamma": -0.07787288229859665,
+    "L_int": 0.0,
+    "L_dec": 0.16589947803566857,
+    "L_acq": 0.4176104093146732,
+    "kappa": 0.0
+   },
+   "mc_se": {
+    "Gamma": 0.0016981498181446654,
+    "L_int": 0.0,
+    "L_dec": 0.001505132420485354,
+    "L_acq": 0.0009680752056489396,
+    "kappa": 0.0
+   },
+   "sd_est": {
+    "Gamma": 0.02401546503761591,
+    "L_int": 0.0,
+    "L_dec": 0.021285786822178316,
+    "L_acq": 0.013690650852258535,
+    "kappa": 0.0
+   },
+   "coverage_bca": {
+    "Gamma": 0.915,
+    "L_int": 1.0,
+    "L_dec": 0.875,
+    "L_acq": 0.905
+   },
+   "upper95_cover_L_int": 1.0,
+   "max_identity_residual": 3.885780586188048e-16
+  },
+  "conservative": {
+   "truth": {
+    "L_int": 0.08727670958259467,
+    "L_dec": 0.0,
+    "Gamma": -1.6017132519074588e-16,
+    "L_acq": 0.41836029546915043,
+    "GammaStarK": 0.5056370050517448,
+    "kappa": -1.6017132519074588e-16,
+    "kappa_star": 0.0
+   },
+   "mean_est": {
+    "Gamma": 0.001149507006049641,
+    "L_int": 0.08687708873102232,
+    "L_dec": 0.0,
+    "L_acq": 0.4176104093146732,
+    "kappa": 0.0
+   },
+   "mc_se": {
+    "Gamma": 0.0012653677333992288,
+    "L_int": 0.000551526849513603,
+    "L_dec": 0.0,
+    "L_acq": 0.0009680752056489396,
+    "kappa": 0.0
+   },
+   "sd_est": {
+    "Gamma": 0.017895002099624923,
+    "L_int": 0.007799767505950425,
+    "L_dec": 0.0,
+    "L_acq": 0.013690650852258535,
+    "kappa": 0.0
+   },
+   "coverage_bca": {
+    "Gamma": 0.92,
+    "L_int": 0.945,
+    "L_dec": 1.0,
+    "L_acq": 0.905
+   },
+   "upper95_cover_L_int": 0.93,
+   "max_identity_residual": 5.154297127996088e-16
+  },
+  "wrong_prior": {
+   "truth": {
+    "L_int": 0.09890245027613888,
+    "L_dec": 0.05900397577980407,
+    "Gamma": -0.07062971647334836,
+    "L_acq": 0.41836029546915043,
+    "GammaStarK": 0.5056370050517448,
+    "kappa": -1.6017132519074588e-16,
+    "kappa_star": 0.0
+   },
+   "mean_est": {
+    "Gamma": -0.06608188382076417,
+    "L_int": 0.09744498638583149,
+    "L_dec": 0.05666349317200464,
+    "L_acq": 0.4176104093146732,
+    "kappa": 0.0
+   },
+   "mc_se": {
+    "Gamma": 0.0016030890130913748,
+    "L_int": 0.0008178495044946461,
+    "L_dec": 0.0008949351586751396,
+    "L_acq": 0.0009680752056489396,
+    "kappa": 0.0
+   },
+   "sd_est": {
+    "Gamma": 0.022671102240051224,
+    "L_int": 0.01156613861236444,
+    "L_dec": 0.012656294388429003,
+    "L_acq": 0.013690650852258535,
+    "kappa": 0.0
+   },
+   "coverage_bca": {
+    "Gamma": 0.91,
+    "L_int": 0.92,
+    "L_dec": 0.91,
+    "L_acq": 0.905
+   },
+   "upper95_cover_L_int": 0.925,
+   "max_identity_residual": 4.996003610813204e-16
+  },
+  "fixed_set": {
+   "s_set_exact": 0.9166666666666665,
+   "bias_posterior_scores": -0.20366345780771866,
+   "bias_realised": 0.0013333333333334085,
+   "se_realised": 0.0014944341180973253
+  },
+  "luck": {
+   "true_mean": 0.41560289999999994,
+   "mean_raw": 0.41476875,
+   "mean_adj": 0.4146126680952935,
+   "sd_raw": 0.02330557118882736,
+   "sd_adj": 0.023282137017833753
+  },
+  "few_sessions": {
+   "cluster_delta_t": 0.945,
+   "cluster_bca": 0.91,
+   "item_delta": 0.87
+  }
+ },
+ "checks": [
+  {
+   "check": "identity exact [trusting+noise]",
+   "pass": true
+  },
+  {
+   "check": "recover Gamma [trusting+noise] (true -0.0810, mean -0.0779)",
+   "pass": true
+  },
+  {
+   "check": "recover L_int [trusting+noise] (true 0.0000, mean 0.0000)",
+   "pass": true
+  },
+  {
+   "check": "recover L_dec [trusting+noise] (true 0.1683, mean 0.1659)",
+   "pass": true
+  },
+  {
+   "check": "recover L_acq [trusting+noise] (true 0.4184, mean 0.4176)",
+   "pass": true
+  },
+  {
+   "check": "recover kappa [trusting+noise] (true -0.0000, mean 0.0000)",
+   "pass": true
+  },
+  {
+   "check": "coverage Gamma [trusting+noise] = 0.915 in [0.87, 0.99] (40 clusters)",
+   "pass": true
+  },
+  {
+   "check": "coverage L_int [trusting+noise] degenerate (sd 0)",
+   "pass": true
+  },
+  {
+   "check": "coverage L_dec [trusting+noise] = 0.875 in [0.87, 0.99] (40 clusters)",
+   "pass": true
+  },
+  {
+   "check": "coverage L_acq [trusting+noise] = 0.905 in [0.87, 0.99] (40 clusters)",
+   "pass": true
+  },
+  {
+   "check": "one-sided upper bound L_int [trusting+noise] covers 1.000 >= 0.92",
+   "pass": true
+  },
+  {
+   "check": "identity exact [conservative]",
+   "pass": true
+  },
+  {
+   "check": "recover Gamma [conservative] (true -0.0000, mean 0.0011)",
+   "pass": true
+  },
+  {
+   "check": "recover L_int [conservative] (true 0.0873, mean 0.0869)",
+   "pass": true
+  },
+  {
+   "check": "recover L_dec [conservative] (true 0.0000, mean 0.0000)",
+   "pass": true
+  },
+  {
+   "check": "recover L_acq [conservative] (true 0.4184, mean 0.4176)",
+   "pass": true
+  },
+  {
+   "check": "recover kappa [conservative] (true -0.0000, mean 0.0000)",
+   "pass": true
+  },
+  {
+   "check": "coverage Gamma [conservative] = 0.920 in [0.87, 0.99] (40 clusters)",
+   "pass": true
+  },
+  {
+   "check": "coverage L_int [conservative] = 0.945 in [0.87, 0.99] (40 clusters)",
+   "pass": true
+  },
+  {
+   "check": "coverage L_dec [conservative] degenerate (sd 0)",
+   "pass": true
+  },
+  {
+   "check": "coverage L_acq [conservative] = 0.905 in [0.87, 0.99] (40 clusters)",
+   "pass": true
+  },
+  {
+   "check": "one-sided upper bound L_int [conservative] covers 0.930 >= 0.92",
+   "pass": true
+  },
+  {
+   "check": "identity exact [wrong_prior]",
+   "pass": true
+  },
+  {
+   "check": "recover Gamma [wrong_prior] (true -0.0706, mean -0.0661)",
+   "pass": true
+  },
+  {
+   "check": "recover L_int [wrong_prior] (true 0.0989, mean 0.0974)",
+   "pass": true
+  },
+  {
+   "check": "recover L_dec [wrong_prior] (true 0.0590, mean 0.0567)",
+   "pass": true
+  },
+  {
+   "check": "recover L_acq [wrong_prior] (true 0.4184, mean 0.4176)",
+   "pass": true
+  },
+  {
+   "check": "recover kappa [wrong_prior] (true -0.0000, mean 0.0000)",
+   "pass": true
+  },
+  {
+   "check": "coverage Gamma [wrong_prior] = 0.910 in [0.87, 0.99] (40 clusters)",
+   "pass": true
+  },
+  {
+   "check": "coverage L_int [wrong_prior] = 0.920 in [0.87, 0.99] (40 clusters)",
+   "pass": true
+  },
+  {
+   "check": "coverage L_dec [wrong_prior] = 0.910 in [0.87, 0.99] (40 clusters)",
+   "pass": true
+  },
+  {
+   "check": "coverage L_acq [wrong_prior] = 0.905 in [0.87, 0.99] (40 clusters)",
+   "pass": true
+  },
+  {
+   "check": "one-sided upper bound L_int [wrong_prior] covers 0.925 >= 0.92",
+   "pass": true
+  },
+  {
+   "check": "fixed-set: posterior scores biased (|bias| 0.204 > 10 SE)",
+   "pass": true
+  },
+  {
+   "check": "fixed-set: realised outcomes unbiased (|bias| 0.0013 < 3 SE)",
+   "pass": true
+  },
+  {
+   "check": "luck-adjusted mean unbiased (|0.4146 - 0.4156| < 3 SE)",
+   "pass": true
+  },
+  {
+   "check": "luck adjustment reduces SD (0.0233 -> 0.0233)",
+   "pass": true
+  },
+  {
+   "check": "few sessions: cluster delta-t coverage 0.945 >= 0.90",
+   "pass": true
+  },
+  {
+   "check": "holm",
+   "pass": true
+  },
+  {
+   "check": "tost equivalent",
+   "pass": true
+  }
+ ]
+}

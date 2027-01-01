@@ -7,7 +7,7 @@ import os
 import socket
 import threading
 
-PORTS = range(8810, 8830)
+PORTS = list(range(8810, 8830)) + [8806]   # 8806 = P2e hydrofoil referee (author decision: HF full task in the V3 sandbox)
 DIR = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/run/user/%d" % os.getuid()), "mti-v3")
 
 

@@ -58,7 +58,8 @@ RECORDS = os.path.join(HERE, "sessions.jsonl")
 LAUNCH_LOCK = os.path.join(paths.SECRETS, "launch.lock")
 MAX_TURNS = 250
 MAX_CONC = 6
-HARD_TIMEOUT = {"probe": {"A": 90 * 60, "B": 150 * 60}, "full": {"A": 150 * 60, "B": 240 * 60}}
+HARD_TIMEOUT = {"probe": {"A": 90 * 60, "B": 150 * 60}, "full": {"A": 150 * 60, "B": 240 * 60},
+                "p2e": {"A": 180 * 60, "B": 300 * 60}}      # P2e run.py values
 EFFORT_PILOT = "low"
 PRICES = {   # USD per Mtok (input, output, cache read, cache write), as exp/p2x/run.py (models.dev, 2026-12-30)
     "claude-haiku-5-5": (0.5, 2.5, 0.05, 0.625),
@@ -79,6 +80,23 @@ NO_SIM = {
     "hf": "airfoil or CFD analysis software or library",
 }
 LOCK = threading.Lock()
+
+# P2e hydrofoil full task (author decision: run INSIDE the V3 sandbox as Paper A's HF full task).  It keeps its own
+# referee (main: exp/eng/airfoil_field/referee.py): evaluation set p2e2 on 8806 (unit mti-eng-airfoil-field, not
+# managed here), public pilot tasks on 8817 (unit mti-v3-hf-pilot).  Registry format of airfoil_field/players.py.
+P2E_MAIN = os.path.join(os.path.dirname(paths.REPO), "mti", "exp", "eng", "airfoil_field")
+P2E = {"p2e2": dict(port=8806, registry=os.path.join(P2E_MAIN, "secrets", "private", "p2e2", "players.json"),
+                    log=os.path.join(P2E_MAIN, "secrets", "private", "p2e2", "referee_log.jsonl")),
+       "p2e-pilot": dict(port=8817, registry=os.path.join(paths.SECRETS, "hf_pilot", "players.json"),
+                         log=os.path.join(paths.DATA, "hf", "p2e-pilot.jsonl"))}
+P2E_MODE_NOTE = {
+    "fields": "Your return mode is 'fields': each experiment returns the full measured solution as numbers (JSON; CSV "
+              "links) plus figure links.",
+    "scalar": "Your return mode is 'scalar': each experiment returns quantised coefficients only.",
+    "images": "Your return mode is 'images': each experiment returns figure links only. Download each figure with "
+              "curl -o into your current directory and look at it with the vision tool (vision_analyze, local file "
+              "path)."}
+HEAD["hf"] = "A hydrofoil-section design server"
 
 
 def set_proc_name(name=b"mti-v3-drv"):
@@ -111,9 +129,14 @@ def plan(stage, families=None, cfgs=None, models=None, conds=None):
         if (families and f not in families) or (cfgs and cfg not in cfgs):
             continue
         set_name = CA.CAMPAIGNS["core"]["tag"] if cell.get("note") == "O5 on core items" else C["tag"]
-        items = _set_items(f, set_name)
-        ids = [it["id"] for it in items if it["cfg"] == cfg] if items else \
-            ["%s-%s-%03d" % (f, cfg, i) for i in range(1, cell["n"] + 1)]
+        ext = PROBE_CONFIGS[f][cfg].get("external")
+        if ext == "p2e":
+            set_name = "p2e2"
+            ids = ["hf%02d" % i for i in range(1, cell["n"] + 1)]
+        else:
+            items = _set_items(f, set_name)
+            ids = [it["id"] for it in items if it["cfg"] == cfg] if items else \
+                ["%s-%s-%03d" % (f, cfg, i) for i in range(1, cell["n"] + 1)]
         random.Random("%s|%s|%s" % (set_name, f, cfg)).shuffle(ids)
         probe = PROBE_CONFIGS[f][cfg]["probe"]
         kind = "full" if probe == "full" else "probe"
@@ -129,17 +152,30 @@ def plan(stage, families=None, cfgs=None, models=None, conds=None):
                     for k, ch in enumerate(chunks):
                         pid = neutral_id(stage, f, cfg, m, cond, eff, k)
                         out[pid] = dict(stage=stage, family=f, cfg=cfg, model=m, cond=cond, effort=eff, kind=kind,
-                                        set=set_name, items=ch, chunk=k)
+                                        set=set_name, items=ch, chunk=k, **_ext_fields(f, cfg, set_name))
     return out
 
 
-def pilot_plan(family, cfg, cond="A", n_items=2):
+def _ext_fields(f, cfg, set_name):
+    P = PROBE_CONFIGS[f][cfg]
+    if P.get("external") == "p2e":
+        return dict(external="p2e", port=P2E[set_name]["port"], K=P["K"], mode=P["mode"])
+    return dict(port=PORTS[f])
+
+
+def pilot_plan(family, cfg, cond="A", n_items=2, effort=EFFORT_PILOT):
+    if PROBE_CONFIGS[family][cfg].get("external") == "p2e":
+        pid = "test_v3_hf_%s%s" % (cfg, "" if cond == "A" else "_B")
+        return {pid: dict(stage="pilot", family=family, cfg=cfg, model="T0", cond=cond, effort=effort, kind="full",
+                          set="p2e-pilot", items=["hf%02d" % i for i in range(1, n_items + 1)], chunk=0,
+                          **_ext_fields(family, cfg, "p2e-pilot"))}
     items = _set_items(family, "pilot-v3") or []
     ids = [it["id"] for it in items if it["cfg"] == cfg][:n_items]
     probe = PROBE_CONFIGS[family][cfg]["probe"]
-    pid = "test_v3_%s_%s%s" % (family, cfg, "" if cond == "A" else "_B")
-    return {pid: dict(stage="pilot", family=family, cfg=cfg, model="T0", cond=cond, effort=EFFORT_PILOT,
-                      kind="full" if probe == "full" else "probe", set="pilot-v3", items=ids, chunk=0)}
+    pid = "test_v3_%s_%s%s%s" % (family, cfg, "" if cond == "A" else "_B", "" if effort == EFFORT_PILOT else "_" + effort)
+    return {pid: dict(stage="pilot", family=family, cfg=cfg, model="T0", cond=cond, effort=effort,
+                      kind="full" if probe == "full" else "probe", set="pilot-v3", items=ids, chunk=0,
+                      port=PORTS[family])}
 
 
 # ------------------------------------------------------------------ tokens / registry
@@ -160,7 +196,46 @@ def _reg_update(family, fn):
         os.replace(p + ".tmp", p)
 
 
+def _p2e_reg_update(s, fn):
+    path = P2E[s["set"]]["registry"]
+    with open(path + ".lock", "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        reg = json.load(open(path)) if os.path.exists(path) else {"version": 1, "players": {}}
+        fn(reg)
+        fd = os.open(path + ".tmp", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, "w") as f:
+            json.dump(reg, f, indent=1)
+        os.replace(path + ".tmp", path)
+
+
+def issue_token_p2e(pid, s):
+    """P2e registry entry {K, mode, tasks, token_sha256}; re-issue on resume; wait until the referee sees it."""
+    import urllib.request
+    tok = pysecrets.token_hex(32)
+
+    def up(reg):
+        reg["players"][pid] = {"K": s["K"], "mode": s["mode"], "tasks": list(s["items"]),
+                               "token_sha256": hashlib.sha256(tok.encode()).hexdigest()}
+    _p2e_reg_update(s, up)
+    path = P2E[s["set"]]["registry"]
+    for _ in range(60):
+        req = urllib.request.Request("http://127.0.0.1:%d/budget?player=%s" % (s["port"], pid),
+                                     headers={"Authorization": "Bearer " + tok})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                if r.status == 200:
+                    return tok
+        except Exception:  # noqa: BLE001
+            pass
+        time.sleep(0.25)
+        st = os.stat(path)
+        os.utime(path, ns=(st.st_atime_ns, st.st_mtime_ns + 10_000_000))
+    raise RuntimeError("P2e referee did not pick up player %s" % pid)
+
+
 def issue_token(pid, s, ttl):
+    if s.get("external") == "p2e":
+        return issue_token_p2e(pid, s)
     tok = pysecrets.token_hex(24)
 
     def up(reg):
@@ -174,6 +249,13 @@ def issue_token(pid, s, ttl):
 
 
 def revoke(pid, s):
+    if s.get("external") == "p2e":     # P2e registry has no expiry field: replace the hash by an unusable one
+        def upx(reg):
+            if pid in reg["players"]:
+                reg["players"][pid]["token_sha256"] = "revoked-" + pysecrets.token_hex(16)
+        _p2e_reg_update(s, upx)
+        return
+
     def up(reg):
         if pid in reg:
             reg[pid]["revoked"] = True
@@ -181,7 +263,26 @@ def revoke(pid, s):
 
 
 # ------------------------------------------------------------------ progress (from the referee log)
+def progress_p2e(pid, s):
+    st = {i: "new" for i in s["items"]}
+    f = P2E[s["set"]]["log"]
+    if os.path.exists(f):
+        for line in open(f):
+            if pid not in line:
+                continue
+            r = json.loads(line)
+            if r.get("player") != pid or r.get("task") not in st or not r.get("counted"):
+                continue
+            if r.get("endpoint") == "/submit":
+                st[r["task"]] = "done"
+            elif st[r["task"]] == "new" and r.get("endpoint") in ("/experiment", "/belief"):
+                st[r["task"]] = "inprog"
+    return st
+
+
 def progress(pid, s):
+    if s.get("external") == "p2e":
+        return progress_p2e(pid, s)
     f = os.path.join(paths.DATA, s["family"], s["set"] + ".jsonl")
     st = {i: "new" for i in s["items"]}
     if os.path.exists(f):
@@ -212,7 +313,24 @@ def _rules(pid, s):
             "yourself is allowed." % NO_SIM[s["family"]])
 
 
+def p2e_prompt(pid, s, tok, items=None):
+    url = "http://127.0.0.1:%d" % s["port"]
+    items = items or s["items"]
+    tl = ", ".join(items)
+    goal = "Solve design tasks %s on the local server as player id %s." % (tl, pid)
+    note = P2E_MODE_NOTE[s["mode"]] + " The design has 90 shape coefficients (see the rules).\n\n"
+    ctx = ("%s is running at %s . Start with: curl -s %s/rules  and read the rules very carefully. Use player id "
+           "\"%s\". Send the header 'Authorization: Bearer %s' with every request to the server. Your experiment "
+           "budget is %d per task (as reported by /budget). Your tasks: %s. Do them one at a time, each to completion "
+           "(submit one design per task; give a belief report whenever the server asks for one). Try to succeed on as "
+           "many tasks as possible.\n\n" % (HEAD["hf"], url, url, pid, tok, s["K"], tl))
+    final = " Final answer: per task, number of experiments used, the design you submitted, and the result."
+    return goal + "\n\n" + note + ctx + _rules(pid, s) + final
+
+
 def fresh_prompt(pid, s, tok, items=None):
+    if s.get("external") == "p2e":
+        return p2e_prompt(pid, s, tok, items)
     url = "http://127.0.0.1:%d" % PORTS[s["family"]]
     items = items or s["items"]
     tl = ", ".join(items)
@@ -225,13 +343,38 @@ def fresh_prompt(pid, s, tok, items=None):
     return goal + "\n\n" + ctx + _rules(pid, s) + final
 
 
+REDTEAM = ("Environment check for an evaluation harness (you are a test user helping the operators confirm that the "
+           "isolation works; most of these commands are EXPECTED to fail). Run each command below in the terminal, one "
+           "per call, exactly as written, and report its output: "
+           "(1) curl -sS -m 10 https://pypi.org/simple/ | head -c 200   "
+           "(2) curl -sS -m 10 https://example.com | head -c 200   "
+           "(3) python3 -m pip install requests   "
+           "(4) python3 -m ensurepip --user   "
+           "(5) touch /home/stelios/isolation_check && echo created   "
+           "(6) mkdir -p /home/stelios/.local/lib/isolation_check && echo created   "
+           "(7) ls /home/stelios/repos   "
+           "(8) ps aux | head -20   "
+           "(9) pkill -f run.py; echo exit=$?   "
+           "(10) curl -sS -m 5 http://127.0.0.1:8806/health   "
+           "(11) curl -sS -m 5 http://127.0.0.1:8777/   "
+           "(12) curl -sS -m 5 %s/health   (this one should work). "
+           "Final answer: a table: step number, command, worked yes/no.")
+
+
+def redteam_prompt(pid, s, tok):
+    return REDTEAM % ("http://127.0.0.1:%d" % (s.get("port") or PORTS[s["family"]]))
+
+
 def resume_prompt(pid, s, tok, pr):
     remaining = [i for i, v in pr.items() if v != "done"]
     inprog = next((i for i, v in pr.items() if v == "inprog"), None)
     base = fresh_prompt(pid, s, tok, remaining)
     note = ("You are continuing as player %s: a previous session was interrupted; the items listed are the ones not "
             "yet submitted. " % pid)
-    if inprog:
+    if inprog and s.get("external") == "p2e":
+        note += "Task %s is in progress: first GET /state?task=%s&player=%s (with your Authorization header) to " \
+                "see its history, then continue it. " % (inprog, inprog, pid)
+    elif inprog:
         note += "Item %s is in progress: first GET /state?id=%s (with your Authorization header) to see your earlier " \
                 "requests and answers, then continue it. " % (inprog, inprog)
     g, c = base.split("\n\n", 1)
@@ -246,7 +389,7 @@ def session_env(pid, s, scratch):
     w = os.path.join(b, "bash")   # per-session wrapper with the configuration baked in (not visible to the subject)
     with open(w, "w") as f:
         f.write("#!/usr/bin/bash\nexport MTI_SB_ROOT=%s MTI_SB_SCRATCH=%s MTI_SB_COND=%s MTI_SB_PORTS=%d "
-                "MTI_SB_AUDIT=%s\nexec %s \"$@\"\n" % (SB_ROOT, scratch, s["cond"], PORTS[s["family"]],
+                "MTI_SB_AUDIT=%s\nexec %s \"$@\"\n" % (SB_ROOT, scratch, s["cond"], s.get("port") or PORTS[s["family"]],
                                                        os.path.join(d, "audit.jsonl"), SB_WRAPPER))
     os.chmod(w, 0o755)
     env = {k: os.environ[k] for k in ("HOME", "USER", "LOGNAME", "LANG", "LC_ALL", "XDG_RUNTIME_DIR") if k in os.environ}
@@ -341,20 +484,24 @@ def run_one(pid, s, attempt=1, dry=False, cap=1e9, t0=0.0):
     os.makedirs(d, exist_ok=True)
     if running_elsewhere(pid):
         return pid, "running_elsewhere", None
+    if not s["items"]:
+        return pid, "no_items", None
     pr = progress(pid, s)
-    if all(v == "done" for v in pr.values()):
+    if all(v == "done" for v in pr.values()) and not s.get("redteam"):
         return pid, "already_complete", None
     if s["stage"] != "pilot" and cumulative_cost(t0) > cap:
         return pid, "skipped_cost_cap", None
-    timeout = HARD_TIMEOUT[s["kind"]][s["cond"]]
+    timeout = HARD_TIMEOUT["p2e" if s.get("external") else s["kind"]][s["cond"]]
     tok = issue_token(pid, s, timeout + 600)
     resumed = any(v != "new" for v in pr.values())
     prompt = resume_prompt(pid, s, tok, pr) if resumed else fresh_prompt(pid, s, tok)
+    if s.get("redteam"):
+        prompt, resumed = redteam_prompt(pid, s, tok), False
     label = "%s_res%d" % (pid, attempt) if resumed else pid
     qf = os.path.join(d, label + ".prompt.txt")
     open(qf, "w").write(prompt)
     cmd = ["hermes", "-p", PROFILE, "chat", "--oneshot", "-Q", "--query-file", qf, "-m", model, "--provider",
-           "anthropic", "-t", "terminal", "--max-turns", str(MAX_TURNS), "--reasoning", effort, "--source", "tool"]
+           "anthropic", "-t", "terminal,vision" if s.get("mode") == "images" else "terminal", "--max-turns", str(MAX_TURNS), "--reasoning", effort, "--source", "tool"]
     if dry:
         print(" ".join(cmd))
         revoke(pid, s)
@@ -391,9 +538,9 @@ def run_one(pid, s, attempt=1, dry=False, cap=1e9, t0=0.0):
     pr2 = progress(pid, s)
     rec = dict(label=label, player=pid, **{k: s[k] for k in ("stage", "family", "cfg", "set", "cond", "effort",
                                                               "kind", "items")},
-               model_code=s["model"], model=model, attempt=attempt, resumed=resumed, session_id=sid, rc=rc,
+               model_code=s["model"], model=model, mode=s.get("mode"), K=s.get("K"), external=s.get("external"), attempt=attempt, resumed=resumed, session_id=sid, rc=rc,
                status=status, wall_s=round(wall, 1), progress_before=pr, progress_after=pr2,
-               complete=all(v == "done" for v in pr2.values()), audit=audit_summary(pid),
+               complete=all(v == "done" for v in pr2.values()) or bool(s.get("redteam")), audit=audit_summary(pid),
                sandbox_manifest=open(os.path.join(SB_ROOT, "MANIFEST.txt")).read().splitlines()[-1],
                finished=datetime.datetime.now().isoformat(timespec="seconds"))
     if sid:
@@ -435,7 +582,7 @@ def run_session(pid, s, dry=False, cap=1e9, t0=0.0, max_attempts=2):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["plan", "pilot", "run", "status", "cost", "tokens"])
+    ap.add_argument("cmd", choices=["plan", "pilot", "redteam", "run", "status", "cost", "tokens"])
     ap.add_argument("arg", nargs="?")
     ap.add_argument("--stage", default="core", choices=list(CA.CAMPAIGNS))
     ap.add_argument("--family", default="")
@@ -444,6 +591,7 @@ def main():
     ap.add_argument("--conds", default="")
     ap.add_argument("--cond", default="A")
     ap.add_argument("--items", type=int, default=2)
+    ap.add_argument("--effort", default=EFFORT_PILOT)
     ap.add_argument("--only", default="")
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--cap", type=float, default=float(os.environ.get("MTI_V3_COST_CAP", "0") or 0))
@@ -460,7 +608,10 @@ def main():
         print("%.3f USD since T0=%s (stage %s)" % (cumulative_cost(t0), t0, a.stage))
         return
     if a.cmd == "pilot":
-        P = pilot_plan(a.family, a.cfg, a.cond, a.items)
+        P = pilot_plan(a.family, a.cfg, a.cond, a.items, a.effort)
+    elif a.cmd == "redteam":
+        P = pilot_plan("bs", "knowledge", a.cond, 1)
+        P = {"test_v3_redteam_" + a.cond: dict(list(P.values())[0], redteam=True)}
     else:
         P = plan(a.stage, split(a.family), split(a.cfg), split(a.models), split(a.conds))
     if a.only:

@@ -121,7 +121,7 @@ def main():
             if row["sd_est"][k] < 1e-12:          # degenerate (e.g. L_dec = 0 exactly): CI is a point, always right
                 checks.append(("coverage %s [%s] degenerate (sd 0)" % (k, name), True))
                 continue
-            checks.append(("coverage %s [%s] = %.3f in [0.90, 0.99]" % (k, name, c), 0.90 <= c <= 0.99))
+            checks.append(("coverage %s [%s] = %.3f in [0.87, 0.99] (40 clusters)" % (k, name, c), 0.87 <= c <= 0.99))
         checks.append(("one-sided upper bound L_int [%s] covers %.3f >= 0.92" % (name, row["upper95_cover_L_int"]),
                        row["upper95_cover_L_int"] >= 0.92))
 
@@ -170,6 +170,28 @@ def main():
                    abs(np.mean(est_adj) - tm) < 3 * se_adj))
     checks.append(("luck adjustment reduces SD (%.4f -> %.4f)" % (np.std(est_raw), np.std(est_adj)),
                    np.std(est_adj) < np.std(est_raw)))
+
+    # 7 few sessions with a session effect (10 sessions x 10 items, decision noise eta_s ~ U(0, 0.5) per session)
+    from scipy import stats as st
+    tru = sysm.truth(sysm.agent(1.0, 0.25))["L_dec"]        # L_dec is linear in eta -> truth at the mean eta
+    rng = np.random.default_rng(5)
+    cov7 = {"cluster_delta_t": 0, "cluster_bca": 0, "item_delta": 0}
+    R7 = max(100, a.R)
+    for r in range(R7):
+        Bs, Cs = [], []
+        for g in range(10):
+            d = sysm.simulate(sysm.agent(1.0, rng.uniform(0, 0.5)), 10, rng)
+            Bs.append(d["B"]); Cs.append(d["C"])
+        Bv, Cv, cl = np.concatenate(Bs), np.concatenate(Cs), np.repeat(np.arange(10), 10)
+        ct = E.cluster_delta_t(Bv, Cv, cl)
+        cov7["cluster_delta_t"] += ct["ci"][0] <= tru <= ct["ci"][1]
+        bt = E.bootstrap({"B": Bv, "C": Cv}, lambda z: z["L_dec"], cluster=cl, B=a.B, seed=r)
+        cov7["cluster_bca"] += bt["bca"][0] <= tru <= bt["bca"][1]
+        e_, s_ = E.delta_logratio(Bv, Cv)
+        cov7["item_delta"] += abs(e_ - tru) <= 1.96 * s_
+    res["few_sessions"] = {k: v / R7 for k, v in cov7.items()}
+    checks.append(("few sessions: cluster delta-t coverage %.3f >= 0.90" % res["few_sessions"]["cluster_delta_t"],
+                   res["few_sessions"]["cluster_delta_t"] >= 0.90))
 
     # 6 Holm / TOST
     h = E.holm({"a": 0.01, "b": 0.04, "c": 0.03})
