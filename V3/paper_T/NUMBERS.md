@@ -10,19 +10,24 @@ Abbreviations:
 * **RC** = `theory/interp/out/random_checks.json` (`theory/interp/random_checks.py`)
 * **EE** = `V3/paper_T/scripts/out/engineering_example.json` (`V3/paper_T/scripts/engineering_example.py`, exact)
 * **LC** = `V3/paper_T/scripts/out/lean_coverage.json` (`lean_coverage.py`) and `lean/axioms_output.txt`
-* **P1N:row** = the row of `papers/p1_theory/NUMBERS.md` that traces the number to its script/output
-  (Battleship enumeration `papers/p1_theory/scripts/battleship_example.py`; value LP `scripts/value_bits.py`;
-  α-family `scripts/alpha_family.py`; rates `scripts/rates/e1–e8*.py`, logs in `scripts/rates/results/`)
-* **P4N:row** = the row of `papers/p4_compute/NUMBERS.md` (scripts in `papers/p4_compute/scripts/`, outputs in `results/`)
+* **BN:row** = the row of `papers/p1_theory/NUMBERS.md` that traces the number to its script/output
+  (Battleship enumeration `papers/p1_theory/scripts/battleship_example.py`; value LP `papers/p1_theory/scripts/value_bits.py`;
+  α-family `papers/p1_theory/scripts/alpha_family.py`; rates `papers/p1_theory/scripts/rates/e1–e8*.py`, logs in
+  `papers/p1_theory/scripts/rates/results/`)
+* **CN:row** = the row of `papers/p4_compute/NUMBERS.md` (scripts in `papers/p4_compute/scripts/`, outputs in
+  `papers/p4_compute/results/`)
 * *arith* = closed-form arithmetic shown inline.
 
+<!-- repo-only -->
 **Self-containment (anonymous build).** In the anonymized archive (`anon_archive/`, built by
 `scripts/make_anon_archive.py`) every path in this file is rewritten to the archive layout printed in the anonymous
 PDFs: `V3/theory/scripts/` and `V3/paper_T/scripts/` → `scripts/`, `papers/p1_theory/scripts/` → `aux/bounds/`,
-`papers/p4_compute/scripts/` → `aux/compute/`, `theory/interp/` → `aux/interp/`, `lean/MTI/` → `lean/`. The files
-behind P1N and P4N rows (`papers/p1_theory/NUMBERS.md`, `papers/p4_compute/NUMBERS.md`) are packed as
-`aux/bounds/NUMBERS.md` and `aux/compute/NUMBERS.md` together with the scripts and outputs they cite, so every number
-can be traced inside the archive.
+`papers/p4_compute/scripts/` and `papers/p4_compute/results/` → `aux/compute/` and `aux/compute/results/`,
+`theory/interp/` → `aux/interp/`, `lean/MTI/` → `lean/`. The rows behind BN and CN citations are packed as extracts
+`aux/bounds/NUMBERS.md` and `aux/compute/NUMBERS.md` (cited rows only, with their original row numbers) together
+with the scripts and outputs they cite, so every number can be traced inside the archive; this paragraph is replaced
+there by a short note.
+<!-- /repo-only -->
 
 Tables 2 (mini-Battleship), 3 (engineering), 4 (coverage) and S1 (Lean, in the supplement) are rendered by
 `scripts/make_tables.py` / `scripts/lean_coverage.py` directly from BX, EE, MS and LC; no hand-typed numbers.
@@ -36,20 +41,20 @@ Tables 2 (mini-Battleship), 3 (engineering), 4 (coverage) and S1 (Lean, in the s
 ## §4 Control and its ceiling (was §3)
 | number | source |
 |---|---|
-| log2 9 = 3.17, log2 5 = 2.32, 40·log2 9 + 15 = 141.8 | P1N:34; *arith* 40·3.1699+15 = 141.80 |
-| board uncertainty 21.5–29.2 bits | P1N:35 |
-| s0 = 0.146–0.371; ceiling log2(1/s0) = 1.43–2.78 | P1N:36, P1N:37 |
-| M = 512,497,728 boards, β = 0.01: R = 22.3, I ≤ 0.29 | P1N:46 |
+| log2 9 = 3.17, log2 5 = 2.32, 40·log2 9 + 15 = 141.8 | BN:34; *arith* 40·3.1699+15 = 141.80 |
+| board uncertainty 21.5–29.2 bits | BN:35 |
+| s0 = 0.146–0.371; ceiling log2(1/s0) = 1.43–2.78 | BN:36, BN:37 |
+| M = 512,497,728 boards, β = 0.01: R = 22.3, I ≤ 0.29 | BN:46 |
 
 ## §4.5 Why R, and supplement S2 (was §4)
 | number | source |
 |---|---|
 | Theorem 4.1 necessity examples | CC `uniq_*` (F(1,½)=1; ratio−1 violates A1; a·log s − log s0 fails A3; failure measure infinite at s=1, s0=½, R=1) |
-| C1(BSC0.1)=0.531, C∞(BSC0.1)=0.848; C1(BEC0.6)=0.600, C2=0.640, C∞=0.678 | P1N:106, P1N:108 |
-| α* ≈ 1.354 | P1N:109 |
+| C1(BSC0.1)=0.531, C∞(BSC0.1)=0.848; C1(BEC0.6)=0.600, C2=0.640, C∞=0.678 | BN:106, BN:108 |
+| α* ≈ 1.354 | BN:109 |
 | three-world channel Λ = 1.5, flagged mixtures ≥ 1.75 | `theory/alpha_family.md` §7 (TV count); *arith* Λ = 3·½ = 1.5 |
 | fogged shot s* = (1+β)/2, Γ* = log2 1.6 = 0.678 | *arith* |
-| supplement S2: C∞/C1 = 2.25, 5.04, 12.0, 27.0; 34,332 instances, max violation 5e−32; n-sequence 0.678…0.601 | P1N:113 and `papers/p1_theory/scripts/out/alpha_family.json` (28 checks) |
+| supplement S2: C∞/C1 = 2.25, 5.04, 12.0, 27.0; 34,332 instances, max violation 5e−32; n-sequence 0.678…0.601 | BN:113 and `papers/p1_theory/scripts/out/alpha_family.json` (28 checks) |
 
 ## §3 Decomposition (was §5)
 | number | source |
@@ -67,17 +72,17 @@ Tables 2 (mini-Battleship), 3 (engineering), 4 (coverage) and S1 (Lean, in the s
 |---|---|
 | innate counterexample κ = log2(0.81/0.1) = 3.02 | CC `knowledge_counterexample_maxent_reference_needs_innate_term` (3.0179) |
 | 4,000 instances; max ratios 0.996, 0.9985, 0.836 | CC `knowledge_theorem_*` (0.99609, 0.99853, 0.83587) |
-| ship-length multisets: log2 35 = 5.13 bits, worth 0 for first shot | P1N:40 |
-| certificate: s0 = 0.292, s1 = 0.299, 0.035 bits, kl = 0.00017, R = 22.3 | P1N:45, P1N:46 |
+| ship-length multisets: log2 35 = 5.13 bits, worth 0 for first shot | BN:40 |
+| certificate: s0 = 0.292, s1 = 0.299, 0.035 bits, kl = 0.00017, R = 22.3 | BN:45, BN:46 |
 
 ## §6 Acquisition (was §7)
 | number | source |
 |---|---|
-| 2,973 systems, 14,865 channels | P1N:82 (value_bits.json) |
-| hedge: V(Λc)=0.911, R = 0.152, Γ* = 0.018 | P1N:90 |
-| K4 gap 1/6 | Lean `subset_gap` (s* ≤ 5/6); P1 |
+| 2,973 systems, 14,865 channels | BN:82 (value_bits.json) |
+| hedge: V(Λc)=0.911, R = 0.152, Γ* = 0.018 | BN:90 |
+| K4 gap 1/6 | Lean `subset_gap` (s* ≤ 5/6); BN:88 |
 | strip: 1, 0.585, 0 bits | Lean `Battleship.strip_*`; *arith* log2 1.5 |
-| 1×12 strip "name a ship tile" at k = 1.5: 0.047 / 0.125 / 0.377 | P1N:141 |
+| 1×12 strip "name a ship tile" at k = 1.5: 0.047 / 0.125 / 0.377 | BN:141 |
 | greedy counterexample 2/(j+2) | *arith* (proof in text) |
 
 ## §7 Interpretation (was §8)
@@ -97,26 +102,26 @@ Tables 2 (mini-Battleship), 3 (engineering), 4 (coverage) and S1 (Lean, in the s
 ## §9 Computation and supplement S6 (was §10)
 | number | source |
 |---|---|
-| Blackwell curve Γ*_T = 0,0,0.32,0.32,0.58,0.58,0.58,0.81,0.81,1; parity formula size 10 | P4N:54 |
+| Blackwell curve Γ*_T = 0,0,0.32,0.32,0.58,0.58,0.58,0.81,0.81,1; parity formula size 10 | CN:54 |
 | Δ_int = 0.140 = −Δ_dec (T_i = T_d = 2) | AC `compute_price_decision_stage_price_can_be_negative.example` |
 | fixed algorithm non-monotone 17%; 2,286 strict splits in 300 instances; non-nested 0.7% | AC (frac 0.1667; strict_cases 2286; 0.0067) |
-| tight instance: β = 0.25, r_exp = 0.322; targets 5.5/6/6.5/7 → 2/4/5/8 vs 2/4/5/7 | P4N:40; *arith* log2 1.25 = 0.3219 |
-| multi-fidelity: 324 worlds, s0 = 0.318, Γ_sim(∞) = 1.171, 0.731/1.165/1.488 | P4N:35, P4N:37 |
-| parity n = 12: R = 11.29/11.82/11.99; Γ*_pred = 0.69/0.91/0.99 | P4N:61 |
+| tight instance: β = 0.25, r_exp = 0.322; targets 5.5/6/6.5/7 → 2/4/5/8 vs 2/4/5/7 | CN:40; *arith* log2 1.25 = 0.3219 |
+| multi-fidelity: 324 worlds, s0 = 0.318, Γ_sim(∞) = 1.171, 0.731/1.165/1.488 | CN:35, CN:37 |
+| parity n = 12: R = 11.29/11.82/11.99; Γ*_pred = 0.69/0.91/0.99 | CN:61 |
 | menu gap log2(e/(e−1)) = 0.66 | *arith* 0.6617 |
 | Raz constants c < 1/20 | Raz 2019, Thm 1 |
 
 ## §10 Rates and supplement S7 (was §11)
 | number | source |
 |---|---|
-| sonar BSC0.2, k = 2: 0.200 / 0.152 / 0.127; hard budget DP to 0.136 at n = 6 | P1N:133, P1N:134 |
+| sonar BSC0.2, k = 2: 0.200 / 0.152 / 0.127; hard budget DP to 0.136 at n = 6 | BN:133, BN:134 |
 | tempered belief γ = 0.3: L_int = 0.193, Δ^Sh_int = 0 | AC `anatomy_blind_to_invertible_misreading` (0.1926) |
 | Δ^Sh_dec = −1; forgetting belief Δ^Sh_int = 1, L_int = 0 | AC `anatomy_decision_term_can_be_negative`, `anatomy_garbling_without_interpretation_loss` |
-| cells: density 0.17, h = 0.658; D* 0.085 vs 0.023; price 0.262 = 0.171 + 0.079 + 0.011; split decision/interpretation | P1N:125, P1N:127; AC `anatomy_components_identity_battleship_cell_k0.5` (posterior vs forget_coin) |
-| BSC0.2: 0.350/0.284, 0.200, 0.127/0.092 | P1N:129 |
-| erasure M = 4, β = ½: D* = 0.375, D_π(1) = 0.189, slack 0.549 | P1N:136 |
-| D*(4) = 0.0347 vs D_na(4) = 0.0810; exponent factor 3.7 | P1N:129, P1N:131; P1N:130; `papers/p1_theory/scripts/rates/results/e1_bsc.json` ["0.2"].rows k=4: D_adaptive 0.03468, D_nonadaptive 0.08096 |
-| S7 numbers (e.g. 0.1286, 0.0031, 0.49/0.67/0.98; curtailed majority 2.32…6.20; slopes 0.8295/0.8318, 0.2279/0.2231; 0.880 vs 0.898; γ2 = 0.71/0.32/0.12; 900 strategies, −1.5e−4; 0.342, 0.451) | P1N rows 125–147 and `scripts/rates/results/e1–e8.log` (as cited inline in S7) |
+| cells: density 0.17, h = 0.658; D* 0.085 vs 0.023; price 0.262 = 0.171 + 0.079 + 0.011; split decision/interpretation | BN:125, BN:127; AC `anatomy_components_identity_battleship_cell_k0.5` (posterior vs forget_coin) |
+| BSC0.2: 0.350/0.284, 0.200, 0.127/0.092 | BN:129 |
+| erasure M = 4, β = ½: D* = 0.375, D_π(1) = 0.189, slack 0.549 | BN:136 |
+| D*(4) = 0.0347 vs D_na(4) = 0.0810; exponent factor 3.7 | BN:129, BN:131; BN:130; `papers/p1_theory/scripts/rates/results/e1_bsc.json` ["0.2"].rows k=4: D_adaptive 0.03468, D_nonadaptive 0.08096 |
+| S7 numbers (e.g. 0.1286, 0.0031, 0.49/0.67/0.98; curtailed majority 2.32…6.20; slopes 0.8295/0.8318, 0.2279/0.2231; 0.880 vs 0.898; γ2 = 0.71/0.32/0.12; 900 strategies, −1.5e−4; 0.342, 0.451) | BN rows 125–147 and `papers/p1_theory/scripts/rates/results/e1–e8.log` (as cited inline in S7) |
 
 ## §11 Measurement (was §12)
 | number | source |
@@ -147,15 +152,15 @@ Tables 2 (mini-Battleship), 3 (engineering), 4 (coverage) and S1 (Lean, in the s
 ## §13–§16, supplement S1, S4, S6, S8, S9
 | number | source |
 |---|---|
-| 57 numbered results, 41 with Lean, 16 paper only; 176 audited theorems (168 for this paper, 8 circuit) | LC (n_results, n_with_lean, n_paper_only); `lean/axioms_output.txt` 176 lines, 8 `MTI.Circuit.*` |
-| toolchain v4.38.0-rc2; commit f97f8c1 | `lean/MTI/lean-toolchain`; V3 commit containing the Lean development (Lean files unchanged since e20790f; `lake build` and `lake env lean Axioms.lean` re-run for this paper: output identical to `lean/axioms_output.txt`) |
+| 59 entries (41 numbered results of the paper, 17 of the supplement, the Battleship strip), 42 with a machine-checked part, 17 paper only; twelve files plus Circuit; 181 audited theorems (173 for the theory, 8 circuit) | LC (n_results, n_main, n_supp, n_with_lean, n_paper_only); `lean/MTI/MTI.lean` imports; `lean/axioms_output.txt` (`grep -c 'depends on axioms'` = 181, 8 `MTI.Circuit.*`) |
+| toolchain v4.38.0-rc2; commit of the described development | `lean/MTI/lean-toolchain`; `\repohash` in `main.tex` (named build only; withheld in the anonymous build) |
 | S1 product facts: 2,000 pairs, 1.8e−15 | CC `uniq_product_task_multiplies_s0_sstar_Lambda` |
-| S4 numerics (2,120 / 838 / 15 / 12 of 11,889 / 9e−11 / 8e−9) | P1N rows 82–92 (value_bits.json) |
-| S6 memory lemma check (900 channels) | P4N (parity_memory.py) |
+| S4 numerics (2,120 / 838 / 15 / 12 of 11,889 / 9e−11 / 8e−9) | BN:83, BN:84, BN:86 (value_bits.json) |
+| S6 memory lemma check (900 channels) | CN:62 (parity_memory.py) |
 | S9 Gaussian Λ = 1 + 2B/(σ√(2π)) | *arith* |
 
 
-## Round-1 additions (revision of 2026-12)
+## Further numbers (knowledge conversion, engineering example, luck)
 | number | source |
 |---|---|
 | abstract: 200 words (math counted as one word) | word count of the abstract in `main.tex` |

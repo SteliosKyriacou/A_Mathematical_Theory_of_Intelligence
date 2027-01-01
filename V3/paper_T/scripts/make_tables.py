@@ -15,6 +15,7 @@ def find(*cands):
 
 if not os.path.exists(os.path.join(P, "main.tex")):      # running inside the anonymized archive
     P = os.path.join(H, "out_tables"); os.makedirs(P, exist_ok=True)
+    ROOT = os.path.join(H, "__no_repository__")            # read only the packed outputs
 m = json.load(open(find(os.path.join(ROOT, "V3/theory/scripts/out/measurement.json"), os.path.join(H, "out/measurement.json"))))
 cov = m["ci_coverage_table_computed"]
 t = cov["table"]; truth = cov["truth"]
