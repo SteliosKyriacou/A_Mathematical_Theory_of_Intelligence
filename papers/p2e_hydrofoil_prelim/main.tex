@@ -1,0 +1,396 @@
+% P2e preliminary report.  Build: ../../tectonic main.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,multirow,makecell}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\setlist{itemsep=1pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figs/}}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.8}
+\setlength{\emergencystretch}{3em}
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpbot}{0pt plus 1fil}\makeatother
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\Ncrit}{N_{\mathrm{crit}}}
+\newcommand{\Cl}{C_l}
+\newcommand{\Cd}{C_d}
+\newcommand{\Cm}{C_m}
+\newcommand{\Cp}{C_p}
+\newcommand{\E}{\mathbb{E}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textsc{Preliminary report} --- P2e hydrofoil family}
+\rhead{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+\begin{center}
+{\small\textsc{\color{red!60!black}Preliminary report --- not peer reviewed --- 31 December 2026}}\\[6pt]
+{\Large\bfseries Hydrofoil Section Design under Hidden Operating Conditions\\[3pt]
+with Full-Flow-Field Experiments (P2e)}\\[6pt]
+{\large Family, solver, information accounting and reference agents at $K=1$ and $K=3$}\\[10pt]
+{\large Stylianos Kyriacou}\\
+{\small \url{https://stylianoskyriacou.ai/}, Palo Alto, CA, USA}\\[4pt]
+{\large Claude (Anthropic) agents}\textsuperscript{$\ast$}\\
+{\small orchestration, family construction, references, figures and report}
+\end{center}
+\begingroup\renewcommand{\thefootnote}{$\ast$}%
+\footnotetext{AI system (Claude, Anthropic). Listed at the direction of the human author; the human author takes responsibility for the work.}%
+\endgroup
+
+\begin{abstract}\noindent
+P2e is the most realistic hidden-world engineering family of the project. An agent designs the main-wing section of a
+foiling boat --- 90 cubic B-spline shape coefficients plus the angle of attack --- for operating conditions it cannot see:
+cruise speed ($\pm10\,\%$), submergence depth (0.4--1.2\,m), water temperature (5--28\,$^\circ$C), inflow turbulence
+($\Ncrit$ 2--9) and an installation offset ($\pm1.5^\circ$). Before submitting it may run $K$ experiments; each returns the
+measured flow solution in the true conditions (surface $\Cp$, $C_f$, boundary-layer integrals, wake and an off-body
+pressure/velocity field, as numbers and as figures), or, in control arms, only the figures or only quantised
+coefficients. The design is graded by live XFOIL in the true world against ten requirements derived from the application
+(cruise lift $\pm4\,\%$, drag $\le 0.95\times$ the incumbent NACA~63-412 in the same flow, no cavitation with a 15\,\% margin,
+trim, take-off lift without stall, spar depth, 1\,mm trailing edge, leading-edge radius). This report documents the
+family, the solver choice (SU2 RANS was benchmarked and rejected for grading; XFOIL with a reconstructed off-body field is
+used), the information each return mode carries ($\ge 8.4/7.6/6.8$ bits after one experiment for fields/images/scalar,
+well above $\log_2(1/s_0)=4.2$ bits, so the information ceiling does not bind), and the reference ladder on 40 prior tasks:
+blind 0.075 ($s_0=0.053$), field-reading engineer 0.70 [0.55, 0.82], images reader 0.55, scalar reader 0.40, and GP-BO
+0/12 in 91 dimensions even at $K=10$. $K=3$ gives no gain for the references because they do not correct their model
+from the measured performance of their own candidate. New CFD-style figures show the blind, engineer, scalar-reader and
+GP-BO designs on three representative prior tasks. No AI subject has been run; Section~\ref{sec:ai} states what the runs
+will test.
+\end{abstract}
+
+
+%=====================================================================================================
+\section{The application, the hidden world and the specification}\label{sec:app}
+
+\paragraph{Application.} A hydrofoil craft (foiling sail- or motor-boat) carries its weight on a submerged main wing.
+The section (chord $c\in[0.12,0.25]$\,m, public per task) must lift the craft's load per span $W'$ at the cruise speed
+$V_{\rm nom}\in[9,15]$\,m/s with minimum drag and without cavitating, trim with a stabiliser sized for the incumbent
+section, lift the same load at take-off after the craft pitches up, and be buildable. Chord Reynolds numbers are
+$6.5\times10^5$--$4.9\times10^6$, with free laminar--turbulent transition. The family lives in
+\file{exp/eng/airfoil\_field/} (world and spec: \file{world.py}).
+
+\paragraph{Hidden world $\theta$.} Five independent uniforms, published as the prior (Table~\ref{tab:world}). The
+temperature sets density $\rho(T)$, viscosity $\nu(T)$ and vapour pressure $p_v(T)$ (standard fresh-water correlations). Derived
+quantities: $Re=Vc/\nu$, $q=\tfrac12\rho V^2$, the cavitation number $\sigma=(p_{\rm atm}+\rho g h-p_v)/q$, and the take-off
+Reynolds number at the public take-off speed $v_{\rm to}=0.70\,V_{\rm nom}$.
+
+\begin{table}[!htbp]\centering\small
+\caption{Hidden world (independent uniforms) and what each parameter does to the flow.}\label{tab:world}
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular}{@{}llll@{}}\toprule
+parameter & prior & physical origin & enters through \\\midrule
+speed factor $\varepsilon$ & $[-0.10,0.10]$, $V=V_{\rm nom}(1+\varepsilon)$ & sea state, load, propulsion & $q$ (lift window, $\propto V^2$), $Re$, $\sigma\propto 1/V^2$\\
+submergence $h$ & $[0.4,1.2]$\,m & ride height, waves & $\sigma$ only\\
+water temperature $T$ & $[5,28]^\circ$C & season, site & $\nu$ ($Re$ by a factor $\approx1.8$), $\rho$, $p_v$\\
+$\Ncrit$ & $[2,9]$ & inflow turbulence & transition location, drag\\
+offset $\delta$ & $[-1.5,1.5]^\circ$ & installation / trim & incidence seen by the section: $\alpha+\delta$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Specification (all ten must hold in the true world).} Per task the public spec gives $c$, $V_{\rm nom}$,
+$C_{l,\rm nom}$ (hence $W'=C_{l,\rm nom}\tfrac12\rho_{15}V_{\rm nom}^2c$), $t_{\rm spar}\in\{0.09,0.10,0.11\}$ and the trim cap.
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \textbf{Cruise converged} at incidence $\alpha+\delta$, $(Re,\Ncrit)$ of the true world.
+\item \textbf{Lift:} $|\Cl q c-W'|\le0.04\,W'$, i.e.\ $\Cl$ within $\pm4\,\%$ of $C_{l,\rm req}=W'/(qc)$.
+\item \textbf{Drag:} $\Cd\le0.95\,C_{d,\rm ref}$, where $C_{d,\rm ref}$ is the drag of the public reference section (NACA 63-412 fitted in
+this parametrisation) at $C_{l,\rm req}$ \emph{in the same true flow} --- a new section must beat the incumbent by 5\,\% to be worth
+retooling. The threshold is not derived from the hidden optimum, so it leaks nothing about it.
+\item \textbf{Cavitation:} $C_{p,\min}\ge-\sigma/1.15$ (15\,\% margin on inception).
+\item \textbf{Trim:} $|\Cm|\le|C_{m,\rm ref}(C_{l,\rm nom})|+0.01$ in the nominal flow.
+\item \textbf{Take-off lift:} at $v_{\rm to}=0.70V_{\rm nom}$ and incidence $\alpha+\delta+6^\circ$: converged and $\Cl q_{\rm to}c\ge W'$.
+\item \textbf{No stall:} the point $1.5^\circ$ beyond the take-off incidence converges with a higher $\Cl$.
+\item \textbf{Spar depth} $t(0.35)\ge t_{\rm spar}$; \ 9.\ \textbf{trailing edge} $t(0.95)\ge1\,{\rm mm}/c$; \ 10.\ \textbf{LE radius} $r_{\rm le}\ge0.005c$.
+\end{enumerate}
+
+\paragraph{The spec fix.} Every requirement was first set from the application without tuning. The first version (4$^\circ$
+take-off pitch, $v_{\rm to}=0.65V_{\rm nom}$, stall check $+2^\circ$) was infeasible: a library oracle that knows the true world met
+every requirement in only 10\,\% of worlds, and $s_0=0.009$. Per-criterion diagnostics traced this to one physical
+inconsistency: the take-off lift coefficient $C_{l,\rm req}(V_{\rm nom}/v_{\rm to})^2$ is 2.0--2.4 times the cruise value, and
+4$^\circ$ of pitch adds only $\approx0.44$ in $\Cl$. A ride-height-controlled foil pitches up about 6$^\circ$ at take-off; the final
+spec uses 6$^\circ$, $v_{\rm to}=0.70V_{\rm nom}$ and a $+1.5^\circ$ stall check, keeping the 5\,\% drag improvement. A code bug
+(\file{world.derived} ignored the spec's $v_{\rm to}$) was fixed at the same time. The committed evaluation set \texttt{p2e} was
+withdrawn before any evaluation and \texttt{p2e2} committed (drand commit--reveal; \file{exp/p2e/COMMITMENTS.md}).
+Table~\ref{tab:fix} summarises the diagnostics.
+
+\begin{table}[!htbp]\centering\small
+\caption{Spec diagnostics (78-shape library, 12 prior specs, 1000 world particles each; \file{out/spec\_diagnostics.md}).}\label{tab:fix}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+variant & $\rho_d$ & $v_{\rm to}/V_{\rm nom}$ & take-off pitch & stall check & $s_0$ (mean, max) & known-world oracle feasible\\\midrule
+first version & 0.95 & 0.65 & 4$^\circ$ & $+2^\circ$ & 0.009, 0.046 & 0.10\\
+ & 1.00 & 0.70 & 5$^\circ$ & $+2^\circ$ & 0.028, 0.053 & 0.45\\
+ & 1.00 & 0.70 & 6$^\circ$ & $+1.5^\circ$ & 0.060, 0.079 & 0.83\\
+\textbf{final} & \textbf{0.95} & \textbf{0.70} & \textbf{6}$^\circ$ & $\mathbf{+1.5^\circ}$ & \textbf{0.056, 0.064} & \textbf{0.66}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The blind value is limited mainly by the cruise lift window: $\pm4\,\%$ on lift against $\pm10\,\%$ speed
+(lift $\propto V^2$, i.e.\ $\pm20\,\%$) and $\pm1.5^\circ$ incidence, so the best single design meets the window in only 13--16\,\% of worlds.
+
+%=====================================================================================================
+\section{Geometry representation and conditioning}\label{sec:geom}
+
+\paragraph{Parametrisation} (\file{geom.py}). Camber $z_c(x)=\sum_j c_jN_j(x)$ is a cubic clamped B-spline on uniform knots in $x$ with 47
+basis functions, $c_0=c_{46}=0$ and $c_1..c_{45}$ free. The half thickness is a CST-type class/shape split with a B-spline
+shape function, $y_t=s(1-s^2)S(s)$, $s=\sqrt{x}$, $S=\sum_j t_jM_j(s)$ (cubic clamped, $t_1..t_{45}$). This gives a round
+leading edge of radius $r_{\rm le}=t_1^2/2$, a curvature-continuous nose, a sharp trailing edge with half-wedge angle $\arctan t_{45}$,
+and $y_t\ge0$ by the convex-hull property. Surfaces are $z_c\pm y_t$ at 321 cosine-spaced points. The design vector is 90 shape
+coefficients plus $\alpha\in[-2,10]^\circ$.
+
+\paragraph{Conditioning.} The B-spline basis is local (one coefficient moves four knot intervals) and its collocation
+matrix stays well conditioned for any number of coefficients, whereas a single Bernstein (B\'ezier/CST) polynomial of the same
+size is numerically useless (Table~\ref{tab:cond}).
+
+\begin{table}[!htbp]\centering\small
+\caption{Collocation condition numbers on 400 points (\file{geom.cond\_report()}).}\label{tab:cond}
+\begin{tabular}{@{}lcccc@{}}\toprule
+coefficients & 9 & 15 & 25 & 45\\\midrule
+cubic B-spline (this family) & 5.2 & 5.0 & 4.9 & \textbf{4.8}\\
+Bernstein / B\'ezier / CST of degree $n-1$ & $1.5\times10^{2}$ & $8.5\times10^{3}$ & $7.6\times10^{6}$ & $\mathbf{7.1\times10^{12}}$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Validity and smoothness caps.} $|\Delta^2c_j|\le0.0025$ (ends included), $|\Delta^2t_j|\le0.025$, $|z_c|\le0.1$,
+$t_{\max}\in[0.06,0.22]$, unimodal $y_t$, $r_{\rm le}\ge0.002$, $c_j\in[-0.06,0.14]$, $t_j\in[0.03,0.60]$. Invalid designs are rejected and
+not counted. Published sections fit within $1$--$3\times10^{-4}c$ and satisfy the caps (NACA 63-412: $\Delta^2t=0.019$,
+$\Delta^2c=0.0013$; fit error $2.9\times10^{-4}c$, $r_{\rm le}=0.0104$ against the published 0.0109). Figure~\ref{fig:gallery}
+shows the public reference, an Eppler hydrofoil fit, generator shapes and a random 90-coefficient perturbation.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.82\linewidth]{fig_geometry_gallery.pdf}
+\caption{90-coefficient B-spline sections. Top: shapes and the camber control polygon of the reference. Bottom: thickness-shape
+coefficients $t_j$ at their Greville abscissae ($x=s^2$); the rise at the LE sets $r_{\rm le}$, the value at $x=1$ the TE wedge.}\label{fig:gallery}
+\end{figure}
+
+\paragraph{Convergence statistics} (\file{live\_check.py}; canonical protocol: pass 1 ITER 100, $0.25^\circ$ steps; pass 2 ITER 300,
+$0.125^\circ$; pass 3 with 240 panels). The caps admit shapes with small-scale waviness and about a quarter of those do not converge
+(Table~\ref{tab:conv}); panel refinement rescues a fifth of them, pass 2 never does. Smooth shapes converge essentially
+always. A non-converged cruise point fails the spec, so agents must produce smooth coefficient sequences; the caps are public and
+the returns report convergence, so this is part of the design problem, not a hidden trap.
+
+\begin{table}[!htbp]\centering\small
+\caption{XFOIL robustness for 90-coefficient shapes (three graded points per shape at random prior worlds, $\alpha\in[-1,4]^\circ$).}\label{tab:conv}
+\begin{tabular}{@{}llccccc@{}}\toprule
+shapes & point & pass 1 & pass 2 & pass 3 & not converged & CPU median / p90 (s)\\\midrule
+40 random smooth perturbations & cruise & 21 & 0 & 8 & \textbf{11} & 1.0 / 47\\
+of the reference (valid) & take-off & 20 & 0 & 9 & 11 & 7.2 / 58\\
+ & take-off $+1.5^\circ$ & 21 & 0 & 8 & 11 & 2.8 / 48\\
+20 generator shapes & cruise & 20 & 0 & 0 & 0 & 0.3 / 1.0\\
+ & take-off & 19 & 1 & 0 & 0 & 1.5 / 2.4\\
+ & take-off $+1.5^\circ$ & 18 & 1 & 0 & 1 & 1.9 / 3.0\\\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================================================
+\section{Solver choice and validation}\label{sec:solver}
+
+\paragraph{Requirements.} Realistic $Re$ ($6.5\times10^5$--$4.9\times10^6$) with transition; real pressure and velocity fields;
+at most a few CPU-minutes per evaluation; robustness for 90-parameter shapes; $10^3$--$10^4$ solves per task for the references.
+\textbf{Decision:} XFOIL 6.99 (viscous panel method, integral boundary layer, $e^N$ transition) for grading, experiment returns
+and references (\file{exp/p2e/SOLVER.md}). A GPU lattice-Boltzmann / immersed-boundary solver was not built: such laminar
+2-D solvers are credible only to $Re\sim10^4$, two orders below the problem. SU2 8.3 incompressible RANS with automated gmsh
+meshing (22.3k nodes, BL quads at $y^+\approx1$, far field $30c$) was installed, scripted and benchmarked (Table~\ref{tab:su2}).
+
+\begin{table}[!htbp]\centering\small
+\caption{SU2 RANS vs XFOIL at $Re=3\times10^6$ (SU2: last iterate after 760--980 iterations, 8 cases at nice 19 on a loaded machine).}\label{tab:su2}
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular}{@{}lccccc@{}}\toprule
+case & SU2 SA $\Cl/\Cd$ & SU2 SST $\Cl/\Cd$ & SU2 SST+LM (Tu 0.1\,\%) & XFOIL $\Ncrit{=}9$ & XFOIL $\Ncrit{=}3$\\\midrule
+0012, $\alpha=0^\circ$ & 0.000 / 0.0101 & --- & --- & 0.000 / 0.0050 & 0.000 / 0.0069\\
+0012, $\alpha=4^\circ$ & 0.433 / 0.0117 & 0.433 / 0.0118 & 0.430 / 0.0071 & 0.402 / 0.0060 & 0.415 / 0.0077\\
+0012, $\alpha=8^\circ$ & 0.856 / 0.0168 & --- & 0.851 / 0.0133 & 0.868 / 0.0092 & 0.807 / 0.0092\\
+4412, $\alpha=4^\circ$ & 0.857 / 0.0134 & --- & 0.896 / 0.0077 & 0.934 / 0.0056 & 0.854 / 0.0078\\\midrule
+cost per case & \multicolumn{3}{c}{$\ge7$ CPU-min ($>1000$ it.\ at 0.43 CPU-s; 15--20 min wall)} & \multicolumn{2}{c}{point 0.1--1.4 CPU-s; polar 2--8 CPU-s}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Findings: (i) lift agrees within 0.03--0.08; (ii) fully turbulent SA/SST drag is 30--100\,\% above XFOIL's and above the
+$\approx0.008$ expected for a smooth section at this $Re$; a mesh and iteration study would be needed before RANS drag is trustworthy
+at the 5\,\% level the drag criterion requires; (iii) SST+LM transition brings drag into XFOIL's range but had not converged
+($\Cl$, $\Cd$ still drifting by $10^{-3}$, $10^{-4}$ per 100 iterations at $\approx870$ iterations); (iv) a multi-fidelity split
+(RANS for agents and grading, XFOIL for the references) would add a model gap much larger than the 5\,\% drag margin, so reference
+successes would no longer bound what the information allows. The upgrade path (SST+LM, mesh study, $\ge3000$ iterations, Tu
+matched to $\Ncrit$ by Mack's relation, $\approx30$ CPU-min per graded design) is scripted but not exposed.
+
+\paragraph{Off-body field reconstruction} (\file{fieldrec.py}). XFOIL gives only surface and wake quantities. The off-body field is
+the outer inviscid flow consistent with XFOIL's viscous solution: a vortex sheet of strength $U_e$ on the surface, transpiration
+source sheets of strength ${\rm d}(U_e\delta^*)/{\rm d}s$ on the foil and wake, and the freestream, integrated exactly over straight
+panels. It is not a Navier--Stokes field. Self-check (NACA 63-412 fit, $Re=2\times10^6$, $\Ncrit=5$, $\alpha=0,3,6^\circ$): the
+speed inside the foil is 0.002--0.008\,$V$; the reconstructed $\Cp$ at $0.5\,\%c$ outside the displacement surface matches XFOIL's
+surface $\Cp$ with rms error 0.012 and max 0.055 (mostly the real normal gradient over $0.005c$). Inside $\delta_{99}$ (Green's
+correlation) the inviscid field is blanked; velocity profiles there are drawn from a power-law/Pohlhausen model as a visual aid only.
+
+%=====================================================================================================
+\section{Experiments and what an agent sees}\label{sec:modes}
+
+An experiment is a design (90 coefficients $+\,\alpha$) and a condition (cruise or take-off), evaluated in the \emph{true} world --- the
+analogue of a towing-tank or sea trial. Three return modes are served to different players (\file{returns.py}, \file{viz2.py}):
+\begin{itemize}[leftmargin=*]
+\item \textbf{fields}: $\Cl,\Cd,C_{dp},\Cm$, transition locations; at every surface node $s,x,y,\Cp,U_e,C_f,\delta^*,\theta,H$; the wake; a
+$61\times31$ off-body $u,v,\Cp$ grid; observed cavitation intervals (where the noise-free $\Cp<-\sigma_{\rm true}$); the logged speed;
+the four figures and CSV files. Gaussian instrument noise (e.g.\ $\Cl$ 0.003, $\Cd$ 1.5\,\%, $\Cp$ 0.01). About 9000 noisy floats,
+$\approx63$\,kB, $\approx4$\,s wall per experiment.
+\item \textbf{images}: the four PNG figures only (Figure~\ref{fig:example}), with the scalar values in the titles.
+\item \textbf{scalar}: $\Cl$ (quantised to 0.05), $\Cd$ (0.0005), $\Cm$ (0.01), cavitating yes/no, speed (0.1\,m/s).
+\end{itemize}
+After its experiments the agent submits a \textbf{belief report} (5 quantiles per hidden parameter plus 20 plausible worlds), scored
+privately (log score on a 20-bin grid, energy score, coverage) and never used for grading.
+
+\begin{figure}[t]\centering
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{example_exp_cp.png}\caption{$-\Cp$, cavitation shading, outline inset}\end{subfigure}
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{example_exp_cf.png}\caption{$C_f$ with measured transition}\end{subfigure}\\[2pt]
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{example_exp_bl.png}\caption{$\delta^*,\theta$ (log), $H$, $|U_e|/V$}\end{subfigure}
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{example_exp_field.png}\caption{off-body $\Cp$ + streamlines; $|V|$ with BL band}\end{subfigure}
+\caption{What an agent sees: the four figures of one fields/images-mode experiment, exactly as the referee renders them (prior
+task pr000, generator section gen020 at $\alpha=2^\circ$; true world $Re=1.55\times10^6$, $\Ncrit=6.1$, $\delta=-1.05^\circ$, $\sigma=2.23$).
+The scalar arm receives only the title line: $V=9.8$\,m/s, $\Cl=0.40$, $\Cd=0.0060$, $\Cm=-0.06$, no cavitation.}\label{fig:example}
+\end{figure}
+
+\paragraph{How the hidden world shows up in the fields.} Figure~\ref{fig:worldfields} holds one design fixed and varies one hidden
+parameter at a time. $\Ncrit$ moves upper-surface transition from $x=0.14$ ($\Ncrit=2$) to $0.46$ ($\Ncrit=9$) and the drag by 50\,\%;
+the temperature moves transition through $Re$ (a factor 1.8 in $\nu$); $\delta$ shifts lift by $\pm0.14$ and deepens the suction peak; speed
+and depth move the cavitation line $\sigma/1.15$ between 0.84 and 1.40 (at 5\,$^\circ$C). In the fields, $Re$ (hence $T$ given the
+logged speed), $\Ncrit$ and $\delta$ are identifiable; the depth $h$ enters only through $\sigma$ and is seen only when the foil cavitates.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.93\linewidth]{prelim_world_fields.pdf}
+\caption{Fingerprints of the hidden world in the returned fields (one fixed design, section gen034 at $\alpha=3.55^\circ$, spec of prior
+task pr007). (a) $C_f$ and transition vs $\Ncrit$; (b) shape factor $H$ --- the laminar plateau ends at transition, which $\Ncrit$
+and the temperature ($Re$) move; (c) $-\Cp$ for $\delta=\pm1.5^\circ$ with the cavitation limit at nominal and $+10\,\%$ speed;
+(d) allowed $-C_{p,\min}=\sigma/1.15$ over speed error $\times$ depth at 5\,$^\circ$C (filled) and 28\,$^\circ$C (red).}\label{fig:worldfields}
+\end{figure}
+
+%=====================================================================================================
+\section{Information per experiment, ceiling and \texorpdfstring{$\Gamma^*$}{Gamma*}}\label{sec:info}
+
+The references do approximate Bayes over 4000 world particles with the library model (78 shapes $\times$ 12 flows; \file{refs2.py}).
+Two information estimates are computed: `bits' $=\log_2M-H(\text{posterior weights})$ (information about the continuous world as seen
+by the particles, capped at $\log_24000=12$) and `grid' (entropy reduction on the $5\times4\times5\times7\times6=4200$-cell belief grid).
+Both use summary statistics only ($\Cl,\Cd,\Cm$, transition, cavitation edges, speed), so by data processing they are
+\emph{lower bounds} on the information in the full fields (Table~\ref{tab:bits}, Figure~\ref{fig:bits}).
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[b]{0.42\linewidth}\centering\small
+\captionof{table}{Cumulative information (bits, lower bounds; 40 prior tasks). Grid estimate in brackets.}\label{tab:bits}
+\begin{tabular}{@{}lccc@{}}\toprule
+mode & after 1 & after 2 & after 3\\\midrule
+fields & \textbf{8.4} (7.8) & 10.0 & \textbf{10.5} (9.8)\\
+images & \textbf{7.6} (7.1) & 9.4 & \textbf{10.2} (9.5)\\
+scalar & \textbf{6.8} (6.4) & 8.5 & \textbf{9.3} (8.6)\\\bottomrule
+\end{tabular}
+\vspace{18pt}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.54\linewidth}\centering
+\includegraphics[width=\linewidth]{prelim_bits.pdf}
+\caption{Information per return mode; every mode exceeds $\log_2(1/s_0)=4.2$ bits after one experiment.}\label{fig:bits}
+\end{minipage}
+\end{figure}
+
+\paragraph{Ceiling.} The information ceiling is $\E_{\rm spec}[\min(1,2^{KR}s_0)]$. The effective information per experiment ($\ge6.8$ bits
+scalar, $\ge8.4$ bits fields) exceeds $\log_2(1/s_0)=4.2$ bits, so the ceiling is 1 for every mode at every $K\ge1$: \textbf{in P2e the
+ceiling does not bind}. Nominal alphabet sizes are larger still (scalar $\approx23.6$ bits from $40\times60\times30\times2\times90$ symbols;
+fields effectively unbounded). This is the design intent: the fields carry enough information, and the question is whether an agent can
+read and use them --- an interpretation/computation gap, not an information gap.
+
+\paragraph{$\Gamma^*$ bracket.} The references bound $\Gamma^*_K$ from below: $\Gamma_{\rm ref}=\log_2(s_{\rm ref}/s_0)=3.72$ bits (engineer,
+$K=1$ and 3), 3.38 (images), 2.92 (scalar, $K=1$). From above, $\Gamma^*_K\le\log_2(1/s_0)=4.24$ bits. Hence
+$\Gamma^*_K\in[3.72,\,4.24]$ bits for $K\in\{1,3\}$.
+
+%=====================================================================================================
+\section{Reference agents and baselines}\label{sec:refs}
+
+All final designs are graded by live XFOIL in the true world of each of 40 prior tasks (\file{references.py}; 95\,\% Wilson CIs).
+\begin{itemize}[leftmargin=*]
+\item \textbf{Blind} ($K=0$): argmax over (library shape, $\alpha$ on a $0.25^\circ$ grid) of prior success probability. The library
+blind value averaged over the prior is $s_0=0.053$ (sd 0.007 over specs); the realised blind design succeeded on 3/40
+$=0.075$ [0.03, 0.20]. Blind failures are mostly the lift window (34/40) and drag (14/40).
+\item \textbf{Readers} (fields = `field-reading engineer', images, scalar): experiment 1 is the blind design; particle weights are
+multiplied by the likelihood of the return; later experiments test the posterior-best design; the submission is posterior-best with
+$\alpha$ refined to $0.05^\circ$ on the 5 best shapes.
+\item \textbf{GP-BO} (\file{gpbo.py}, 12 prior tasks): expected improvement on a hinge score of the cruise returns against
+prior-nominal estimates of the hidden quantities; 91-D coefficient space (smooth perturbations of the reference) and 8-D generator space.
+\item \textbf{Known-world library oracle}: 23/40 = 0.575 (the library is feasible in the true world in 27/40 tasks).
+\end{itemize}
+
+\begin{table}[!htbp]\centering\small
+\caption{Reference ladder (success rate, 40 prior tasks; GP-BO $n=12$).}\label{tab:ladder}
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular}{@{}lccccc@{}}\toprule
+agent & $K=0$ & $K=1$ & $K=2$ & $K=3$ & $K=10$\\\midrule
+blind (library $s_0$ design) & 0.075 [0.03, 0.20] & & & & \\
+\textbf{field-reading engineer} (fields) & & \textbf{0.70} [0.55, 0.82] & 0.65 [0.50, 0.78] & \textbf{0.70} [0.55, 0.82] & \\
+images reader & & 0.55 [0.40, 0.69] & 0.53 [0.38, 0.67] & 0.57 [0.42, 0.72] & \\
+scalar reader & & 0.40 [0.26, 0.55] & 0.47 [0.33, 0.63] & 0.45 [0.31, 0.60] & \\
+GP-BO 91-D & & 0/12 [0, 0.24] & & 0/12 [0, 0.24] & 0/12 [0, 0.24]\\
+GP-BO 8-D & & 0/12 [0, 0.24] & & 0/12 [0, 0.24] & 2/12 [0.05, 0.45]\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.78\linewidth]{prelim_ladder.pdf}
+\caption{Reference ladder with 95\,\% CIs. Right axis: control $\Gamma=\log_2(s/s_0)$. The information ceiling is 1 at every $K\ge1$.}\label{fig:ladder}
+\end{figure}
+
+\paragraph{Why GP-BO fails.} An isotropic GP in 91 dimensions with at most 10 points has no usable model: the 91-D runs never leave the
+neighbourhood of the reference; all 12 final designs fail drag (the reference cannot beat its own drag by 5\,\%), 9 fail lift, 8 fail the
+TE thickness. The 8-D generator space helps only at budgets far above the tiers. Reading the fields with a simulator model is what works.
+
+\paragraph{Why $K=3$ gives no gain.} The engineer's remaining failures at $K=1$ are lift (10/40) and drag (6/40); they are library-model
+errors (pass-1 library polars vs canonical live XFOIL), not world uncertainty --- after one experiment the posterior already pins $Re$,
+$\Ncrit$ and $\delta$. Extra experiments would help only if the reader \emph{corrected its model from the measured performance of its
+own candidate} (e.g.\ re-setting $\alpha$ by the measured ${\rm d}\Cl/{\rm d}\alpha$ when the tested design misses the lift window). The
+references do not, so $K=3$ is a lower bound on what the information allows; a verify-and-adjust engineer is an open item.
+
+%=====================================================================================================
+\section{Designs on representative prior tasks}\label{sec:cases}
+
+\input{cases.tex}
+
+%=====================================================================================================
+%\FloatBarrier
+\section{What the AI runs will test, and open items}\label{sec:ai}
+
+\paragraph{Protocol.} Evaluation set \texttt{p2e2}: 20 tasks, committed before a drand beacon round and generated after it
+(tasks\_sha256 \texttt{e3aacb8a\ldots}); both tiers $K=1$ and $K=3$ are served to different players on the same tasks. Nothing in
+this report uses \texttt{p2e2} items; every new figure uses prior draws (seeds 9000+$i$). Subjects run in the clean V3 sandbox (bwrap
+isolation, outbound network only to the referee, numpy/scipy pre-installed, no airfoil/CFD software such as XFOIL, AeroSandbox,
+NeuralFoil or gmsh-based solvers). Models: \texttt{claude-haiku-5-5}, \texttt{claude-sonnet-5-6}, \texttt{claude-opus-5-6},
+\texttt{claude-opus-5-5}, all at medium reasoning. Arms: condition A (reasoning only, curl) with fields and scalar returns;
+condition B (private Python scratchpad) with fields, scalar and images returns; images-only sessions get vision. 112 sessions, central
+cost estimate $\approx$US\$365 (factor-2 uncertainty); \texttt{run.py} stays disabled until approved.
+
+\paragraph{Belief reports.} Requested \emph{after} \texttt{/submit} on a seeded, randomised half of the tasks\footnote{Referee setting \texttt{MTI\_BELIEF=after\_submit\_half}; the default is a belief before \texttt{/submit}.},
+so that the elicitation cannot change the design on the other half (a built-in test of whether asking for a belief alters behaviour).
+With beliefs and the stored transcripts, the analysis separates acquisition, interpretation and decision losses
+($L_{\rm acq},L_{\rm int},L_{\rm dec}$): $B_i$ (the belief-optimal design) from the common optimiser on the reported ensemble, $A_i$ from
+posterior particles evaluated with live XFOIL on the agent's own designs.
+
+\paragraph{What the runs test.} (1) Whether agents can read full flow fields at all: fields vs images vs scalar at the same
+information-rich budget, against the reference gaps 0.70/0.55/0.40; (2) whether agents beat the references' $K=3$ plateau by
+verifying and correcting their own tested design --- the one thing the references do not do; (3) whether they produce smooth
+90-coefficient designs that converge (GP-BO-like shotgun designs fail, Section~\ref{sec:cases}); (4) calibration of their beliefs about
+$(\varepsilon,h,T,\Ncrit,\delta)$, in particular whether they recognise that $h$ is unidentified unless the foil cavitates.
+
+\paragraph{Open items} (\file{exp/p2e/REMAINING.md}).
+\begin{itemize}[leftmargin=*]
+\item References on the evaluation set \texttt{p2e2} (aggregates only; outputs kept in the private set directory).
+\item A stronger, verify-and-adjust engineer (and continuous 90-D refinement, e.g.\ CMA-ES on the identified world) to tighten the lower end of the $\Gamma^*$ bracket and test the $K=3$ plateau.
+\item Full-field information by a Fisher/Laplace estimate with finite-difference XFOIL on the full arrays over $(\log Re,\Ncrit,\delta)$ on $\approx10$ tasks (the reported bits are summary-statistic lower bounds).
+\item Post-hoc component analysis of AI sessions from the referee log; the campaign itself (pilot, then approval).
+\end{itemize}
+
+\paragraph{Reproducibility.} Family code, referee and references: \file{exp/eng/airfoil\_field/}; plan, solver note, commitments:
+\file{exp/p2e/}; figures of this report: \file{papers/p2e\_hydrofoil\_prelim/scripts/\{compute,figs\}.py} (XFOIL at nice 19), repository
+\url{https://github.com/SteliosKyriacou/A_Mathematical_Theory_of_Intelligence}.
+
+\end{document}

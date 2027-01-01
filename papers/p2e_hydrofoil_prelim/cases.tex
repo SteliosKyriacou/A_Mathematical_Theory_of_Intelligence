@@ -1,0 +1,99 @@
+% Section 7: designs on three representative prior tasks.  Numbers: data/designs_summary.json (scripts/compute.py, figs.py)
+Three prior tasks (seeds 9000+$i$; none is an evaluation item) were chosen to span the hidden world: \textbf{pr007} (high
+$Re=3.06\times10^6$, low $\Ncrit=3.5$, the lowest cavitation number of the three, $\sigma=1.31$), \textbf{pr002} (quiet water,
+$\Ncrit=8.4$, positive offset $\delta=+0.75^\circ$) and \textbf{pr009} (very turbulent inflow, $\Ncrit=2.9$, speed $+7.5\,\%$). On each we show
+four designs: the \textbf{blind} design, the \textbf{engineer}'s $K=1$ submission (fields mode), the \textbf{scalar reader}'s $K=1$
+submission, and a \textbf{GP-BO 91-D} design (best of 10 experiments). Blind, engineer and scalar designs come from the recorded reference
+run. The GP-BO design is a re-run of \file{gpbo.py} with a fixed seed that also stores the design; its outcome (fail) matches the logged run.
+Every design was re-graded by live XFOIL in the true world (the outcomes reproduce the recorded ones), and fields and polars were computed
+with the canonical protocol. Figure~\ref{fig:checklist} summarises the verdicts; Figures~\ref{fig:geom007}--\ref{fig:polar009} show the flow.
+
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{The three prior tasks (public spec and hidden world) and the cruise values of the four designs in the true world.}\label{tab:cases}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lccc@{}}\toprule
+ & pr007 & pr002 & pr009\\\midrule
+spec: $c$, $V_{\rm nom}$, $C_{l,\rm nom}$, $t_{\rm spar}$ & 0.22\,m, 13.2\,m/s, 0.26, 0.09 & 0.24\,m, 10.8\,m/s, 0.34, 0.10 & 0.18\,m, 9.8\,m/s, 0.31, 0.09\\
+world: $\varepsilon$, $h$, $T$, $\Ncrit$, $\delta$ & $-0.044$, 0.58\,m, 24.3$^\circ$C, 3.5, $-1.29^\circ$ & $-0.014$, 0.57\,m, 18.7$^\circ$C, 8.4, $+0.75^\circ$ & $+0.075$, 1.00\,m, 21.6$^\circ$C, 2.9, $-0.38^\circ$\\
+derived: $Re$, $\sigma$, $C_{l,\rm req}$, $C_{l,\rm req,to}$ & $3.06\times10^6$, 1.31, 0.285, 0.53 & $2.46\times10^6$, 1.85, 0.350, 0.69 & $1.96\times10^6$, 1.96, 0.268, 0.63\\
+drag cap $0.95C_{d,\rm ref}$; allowed $C_{p,\min}$ & 0.00514; $-1.14$ & 0.00441; $-1.61$ & 0.00554; $-1.70$\\\midrule
+blind: shape, $\alpha$ $\to$ $\Cl$, $\Cd$ & gen034, 2.50$^\circ$ $\to$ 0.190, 0.00517 & gen016, 1.00$^\circ$ $\to$ 0.373, 0.00401 & gen016, 1.00$^\circ$ $\to$ 0.272, 0.00568\\
+engineer ($K{=}1$) & gen034, 3.55$^\circ$ $\to$ \textbf{0.279, 0.00489} & gen016, 0.65$^\circ$ $\to$ \textbf{0.346, 0.00401} & gen034, 2.50$^\circ$ $\to$ \textbf{0.265, 0.00526}\\
+scalar reader ($K{=}1$) & gen034, 3.30$^\circ$ $\to$ 0.256, 0.00483 & gen016, 1.05$^\circ$ $\to$ 0.377, 0.00402 & gen034, 2.80$^\circ$ $\to$ 0.295, 0.00536\\
+GP-BO 91-D ($K{=}10$) & 1.27$^\circ$ $\to$ 0.304, 0.00826 & 1.01$^\circ$ $\to$ not converged & 0.53$^\circ$ $\to$ 0.360, 0.00896\\\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.9\linewidth]{prelim_checklist.pdf}
+\caption{Pass/fail checklist for all twelve designs (live XFOIL, true world). The engineer passes all three tasks; the scalar reader fails
+only the lift window each time; the blind design fails lift or drag; GP-BO fails lift and drag (and convergence or TE).}\label{fig:checklist}
+\end{figure}
+
+\paragraph{What the figures show.}
+\begin{itemize}[leftmargin=*]
+\item \textbf{The lift window decides most tasks.} In all three tasks the blind design is a sensible section at the wrong incidence
+or in the wrong drag regime. On pr007 the true offset $\delta=-1.29^\circ$ leaves it at $\Cl=0.190$ against $0.285\pm4\,\%$; on pr002 it is 7\,\%
+high. The engineer keeps (or swaps) the library section and re-sets $\alpha$ after identifying $\delta$ and $Re$ from the return: $\Cl=0.279$,
+0.346 and 0.265, all inside the window. The scalar reader, seeing $\Cl$ quantised to 0.05, makes the right kind of correction but misses
+by 8--10\,\% (0.256, 0.377, 0.295); the quantisation step of the lift coefficient is as wide as the whole window.
+\item \textbf{Drag is decided by transition.} On pr009 ($\Ncrit=2.9$) the blind section gen016 transitions at $x\approx0.55$ on both surfaces and
+misses the drag cap (0.00568 vs 0.00554). Having identified the low $\Ncrit$, the engineer switches to gen034, whose lower surface stays laminar
+to $x=0.80$ (Figures~\ref{fig:surf009}, \ref{fig:polar009}), and passes with a 5\,\% margin.
+\item \textbf{GP-BO produces wavy shapes.} Smooth random perturbations in 91 dimensions, admitted by the smoothness caps, give wavy
+pressure distributions, multiple transition events, and drag about 60\,\% above the cap (Figure~\ref{fig:surf007}, bottom row). On pr009 the
+thinned trailing edge also violates the 1\,mm TE requirement. On pr002 the best-scoring design does not converge at all: the GP-BO
+objective scores a non-converged point at $-100$, which is above the hinge penalty of its converged but far-off designs.
+\item \textbf{Cavitation does not bind on these tasks.} $C_{p,\min}$ is $-0.57$ to $-0.81$, against allowed values of $-1.14$ to $-1.70$. For the
+engineer's pr007 section the suction peak reaches $-1.32$ only at $\alpha+\delta\approx5^\circ$ (Figure~\ref{fig:worldfields}c), about $3^\circ$
+above the cruise incidence. Across the 40 prior tasks, blind failures are lift (34) and drag (14).
+\item \textbf{Take-off and stall} are met by every converged design with margin: the library sections reach the take-off lift at
+$+6^\circ$ well below $C_{l,\max}$ (Figure~\ref{fig:polar007}).
+\end{itemize}
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.78\linewidth]{prelim_geom_pr007.pdf}
+\caption{pr007 geometry: blind, engineer and scalar reader share section gen034 (they differ only in $\alpha$; dashed copies). The GP-BO
+section is a smooth perturbation of the reference with visible waviness; its camber control polygon ($c_j$, dots) is irregular.}\label{fig:geom007}
+\vspace{4pt}
+\includegraphics[width=0.85\linewidth]{prelim_polar_pr007.pdf}
+\caption{pr007 polars in the true world. Left: $\Cl$--$\alpha$ at the cruise (solid) and take-off (dashed) Reynolds numbers, with the cruise
+point (o), take-off point ($\blacktriangle$, $+6^\circ$), stall check ($\triangledown$, $+7.5^\circ$), the $\pm4\,\%$ cruise window (grey band) and the
+take-off requirement (dotted). The three library designs lie on one curve; only the engineer's point is inside the window. No stall occurs
+below $14^\circ$. Right: drag polar with the drag cap $0.95\,C_{d,\rm ref}(\Cl)$ and the reference section; $\star$ = cap at $C_{l,\rm req}$.}\label{fig:polar007}
+\end{figure}
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.88\linewidth]{prelim_surface_pr007.pdf}
+\caption{pr007 cruise in the true world, one row per design: $-\Cp$ (upper solid, lower dashed) with the cavitation limit $\sigma/1.15$;
+$C_f$ with the transition locations; $\delta^*$ and $\theta$ (log scale); shape factor $H$. The column-3 title compares $\Cd$ with the drag cap
+(red = fail); the column-4 title is the overall verdict.}\label{fig:surf007}
+\end{figure}
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.85\linewidth]{prelim_field_pr007.pdf}
+\caption{pr007 off-body fields of the four designs (the fields-mode return contains the same quantities on a $61\times31$ grid): pressure
+coefficient with streamlines (left) and velocity magnitude with the $\delta_{99}$ band (right). The blind design's weaker suction
+(lower $\alpha+\delta$) is visible directly in the upper-surface $\Cp$ lobe.}\label{fig:field007}
+\end{figure}
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.88\linewidth]{prelim_surface_pr002.pdf}
+\caption{pr002 (quiet water, $\Ncrit=8.4$): long laminar runs on all library designs. Blind, engineer and scalar reader share section
+gen016; only the engineer's $\alpha=0.65^\circ$ puts $\Cl$ in the window. The GP-BO design did not converge.}\label{fig:surf002}
+\end{figure}
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.88\linewidth]{prelim_surface_pr009.pdf}
+\caption{pr009 (turbulent inflow, $\Ncrit=2.9$): the blind section gen016 passes the lift window but misses the drag cap; the engineer and
+the scalar reader switch to gen034 (lower drag), but only the engineer sets $\alpha$ inside the lift window.}\label{fig:surf009}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.78\linewidth]{prelim_geom_pr009.pdf}
+\caption{pr009 geometry: blind gen016 (thick aft section), engineer and scalar reader gen034, GP-BO perturbation of the reference.
+Bottom: thickness-shape coefficients; the GP-BO design's thin aft coefficients give a $0.45\,\%c$ TE (requirement $0.56\,\%c$ = 1\,mm).}\label{fig:geom009}
+\vspace{4pt}
+\includegraphics[width=0.85\linewidth]{prelim_polar_pr009.pdf}
+\caption{pr009 polars (as Figure~\ref{fig:polar007}). Near $C_{l,\rm req}$, gen034 lies below the drag cap and gen016 above it.}\label{fig:polar009}
+\end{figure}
+
