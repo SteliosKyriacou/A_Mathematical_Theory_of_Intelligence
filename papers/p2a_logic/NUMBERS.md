@@ -84,7 +84,7 @@ Abbreviations: **RF** = `exp/p2x/out/results_final.json` (written by `exp/p2x/an
 | 87 of 305 scratch directories with tokens | AU §2 |
 
 ## Round-1 revision (reviews/p2a/round1/R1.md)
-Abbreviations: **RJ** = `papers/p2a_logic/results/p2a_revision.json` (written by `scripts/p2a_revision.py`, which also
+Abbreviations: **RJ** = `papers/p2a_logic/results/p2a_stats.json` (written by `scripts/p2a_stats.py`, which also
 writes `tab_sens_rows.tex`); **LS** = `exp/p2x/out/leak_scan.json` / `LEAK_SCAN.md` (`exp/p2x/leak_scan.py`);
 **LC** = `exp/p2x/out/leak_classification.json` (`leak_classify.py`); **RP** = `exp/p2x/out/replay_l3bB1.json`
 (`replay_l3bB1.py`); **NR** = `exp/p2x/out/noise_replay.json` (`noise_replay.py`).
@@ -124,3 +124,25 @@ writes `tab_sens_rows.tex`); **LS** = `exp/p2x/out/leak_scan.json` / `LEAK_SCAN.
 | 128 transcripts; 75 of 812 early appearances, all own outputs (70 sampler lists, 5 own design TT) | LS `context`; LC `early_answer_appearances` |
 | 30 ps/pgrep/pkill hits in 18 players; l3aB2 saw l3bB2 | LS `access_hits`, `foreign_ids` |
 | replay of l3bB1: 100 queries, 10 netlists, all log lines match | RP `all_match`, `tasks[*]` |
+
+## Round-2 revision (reviews/p2a/round2/R2.md)
+Abbreviations: **NC** = `papers/p2a_logic/results/p2a_noisy_checks.json` (`scripts/p2a_noisy_checks.py`; macros in
+`nc_numbers.tex` written by `scripts/p2a_noisy_macros.py`); **GL** = `papers/p2a_logic/results/p2a_glmm_laplace.json`
+(`scripts/p2a_glmm_laplace.py`); **LX** = `exp/p2x/out/leak_scan_ext.json` / `LEAK_SCAN_EXT.md` (`exp/p2x/leak_scan_ext.py`).
+
+| number | source |
+|---|---|
+| 763 of 7,683 flipped (0.0993); 59 of 562 repeats flipped (0.105); no duplicate query number; dispersion 1.09 | NC `noise` |
+| recomputed posteriors match ai_per_game.csv within 3e-7 (400 games) | NC `max_abs_diff_pmap_csv`, `max_abs_diff_pdesign_csv` |
+| set typicality p2an mean 0.38, 8 of 20 below 0.21, normal p=0.03, KS p=0.12; p2a mean 0.48 | NC `typicality_p2an`, `typicality_p2a` |
+| K=16: 5 truths of rank <= 100 carry 5.9 of 13.3 excess successes; largest shortfalls lg14 (rank 1,429), lg20 (8,339) | NC `games` + `typicality_p2an.per_task` (macros NChighn/NChighex/NCallex/NClowprior) |
+| noise redraw given truth: 116.0 (K=24), 78.2 (K=16) | NC `nulls.K24_AB_truth_is_map.E_redraw_given_truth`, `K16_AB_...` |
+| parametric nulls: independent p = 0.002, 1e-4, 0.016; comonotone 0.097, 0.043, 0.074 (range 0.04-0.10) | NC `nulls.{K24_AB_truth_is_map,K16_AB_truth_is_map,K16_A_success}.p_param_*`; `headline_p_*_range` |
+| sign-flip size at 0.05 under both nulls 0.03-0.11 | NC `signflip_size_range` |
+| t / Wilcoxon for K=16 A: 0.005 / 0.007 (sign-flip 0.005) | RJ `calibration.task_clustered` (noisy K16 A: `p_t`, `p_wilcoxon`) |
+| per-model GEE, session clusters, Holm: haiku-5-5 1.8e-4, sonnet-5-6 2.5e-7, opus-5-5 0.003, opus-5-6 0.031, haiku-4-5 0.72 | RJ `gee.player.per_model` |
+| Laplace GLMM: task 1.37, session 0.28; ICC 0.28, 0.06 | GL `var_logit`, `icc_task`, `icc_session` |
+| circuits: 758 first appearances in contexts, 0 before own submission; no binary encodings | LX `contexts` |
+| 154,802 candidate files; 44 hits outside earlier scope before campaign end (keys, live logs, 37 driver logs, 3 process records) | LX `n_candidate_files`, `files` |
+| pilot driver log: l1aB1/lg01 would leave E1 (64 -> 63) | LX `extra_exposed_games` |
+| 5 extra access hits, all benign | LX `access`; AUDIT.md §5b |

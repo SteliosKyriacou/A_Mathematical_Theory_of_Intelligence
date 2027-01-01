@@ -1,0 +1,12 @@
+{
+ "source": "public event record of the code-hosting service (repository location, event id, push id and commit SHAs withheld for anonymous review; the full record is exp/p2x/revealed/push_event_commitments.json in the public repository and is available to the editors on request)",
+ "event": {
+  "type": "PushEvent",
+  "created_at": "2026-12-30T17:19:53Z"
+ },
+ "payload": {
+  "ref": "<withheld>",
+  "head": "<withheld>",
+  "before": "<withheld>"
+ }
+}

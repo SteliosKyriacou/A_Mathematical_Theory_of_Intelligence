@@ -141,10 +141,44 @@ files readable by the shared account: 736 of 800 games at session start, 318 via
 of another subject's file, no copied key in any player's context before its own submission, and the replay of l3bB1
 reproduces its play from referee answers alone.  Sensitivity analyses (paper, Table of sensitivity sets; E1t drops
 the 318 games whose key was in /tmp before the session started; E3 drops l3bB1) are in
-`papers/p2a_logic/results/p2a_revision.json`.  Limits: files deleted during the campaign cannot be scanned; birth
+`papers/p2a_logic/results/p2a_stats.json`.  Limits: files deleted during the campaign cannot be scanned; birth
 times are not available on /tmp (mtime used).  Design fixes for later campaigns: withhold reveals until the campaign
 ends (done for P2e, referee `MTI_FEEDBACK=withhold`), per-subject Unix users, private /tmp and PID namespaces.
 
 **Commitment push time.**  The hosting provider's public event record confirms the push of the commitments
 (commit 90f370a) at 2026-12-30T17:19:53Z (`revealed/push_event_commitments.json`, from the public events API; such
 records are kept for 90 days, hence saved here).
+
+## 5b. Extended leak scan (added after the P2a round-2 review, R2-3)
+
+`leak_scan_ext.py` -> `out/leak_scan_ext.json`, `out/LEAK_SCAN_EXT.md`.  It complements `leak_scan.py` (whose
+output and the exposure sets derived from it are unchanged) in three ways.
+
+* **Encodings.** Truth table as 16-hex (any case), as a 64-character binary string (both row orders) and the
+  generating circuit as its gate-token sequence in any punctuation/escaping.  In the 128 P2a transcripts the
+  generating circuits have 758 first appearances, none before the player's own submission of that task; no binary
+  encoding appears.  The 75 early hex appearances of §5 are the only early appearances in any encoding.
+* **Locations.** All files whose ctime is after set generation (17:25 UTC, 30 Dec), up to 50 MB, under `~`,
+  `/tmp` (any depth), `/var/tmp`, `/dev/shm` (154,802 candidates; `.git` and `.lake` pruned), plus the harness
+  session stores (`state.db`, `state.db-wal`) of every profile regardless of size.  Manual review of the 44 hits
+  outside the earlier scope that existed before the campaign ended (09:41 PST, 31 Dec):
+  - referee answer keys `exp/eng/logic/secrets/private/{p2a,p2an}/tasks.json` and the live referee logs
+    `exp/p2x/{logic,logic_noisy}/data/referee_log.jsonl` (channel v: readable under the shared account; no tool
+    call or surviving code names them);
+  - 37 driver session logs `exp/p2x/sessions/*/*.log` (the driver's record of each session's output; same channel).
+    One of them, `test_p2x_logic.log` (pilot, 09:29 PST 30 Dec), held p2a/lg01's answer before any P2a session;
+    as an on-disk exposure it would move l1aB1/lg01 out of E1 (64 -> 63 games); E1t unchanged;
+  - 3 harness background-process records `~/.hermes/profiles/sandbox/logs/process-results/proc_*.json`, each the
+    output of the owning player's own job (l5aB2 p2a/lg12, n5aB2 p2an/lg11, l4aB2 p2a/lg03, lg19).  Every later
+    game on these tasks was already exposed at session start in `leak_scan.json`, so they add nothing;
+  - the session stores of the sandbox profile and of the orchestrator (`state.db`) contain answers (every
+    subject's tool outputs); their mtimes are later than the campaign end because they are rewritten continuously.
+  Nothing in `/var/tmp`, `/dev/shm`, `/tmp` below depth 2, or the sandbox profile's `home/`, `cache/` and
+  `sandboxes/` held an answer.  Post-campaign copies (the `mti-v3` worktree, orchestrator delegation logs,
+  reviewer scratch, analysis outputs) are listed in the JSON with their times.
+* **Access patterns.** `rg`, `locate`, `du`, `ls /`, recursive `grep` over `/`/`~`/`..`, `tree`, and any mention of
+  secrets, referee logs, `tasks.json`, `exp/eng`, `exp/p2x`, the repository, the session store, `/var/tmp`,
+  `/dev/shm` or the sandbox profile.  5 hits, all benign: `n3bB2` ran `df -h ~/.hermes/cache/scratch` twice;
+  `n5bA4` twice ran `cd ~/.hermes/profiles/sandbox/cache/scratch; curl ...`; `l1aB2` wrote the word "tree" in
+  prose.  Limits: reads by programs whose paths were computed at run time are visible only if the code survived;
+  files deleted during the campaign cannot be scanned.

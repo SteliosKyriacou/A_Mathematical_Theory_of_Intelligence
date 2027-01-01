@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""P2a round-1 revision analyses (reviews/p2a/round1/R1.md, M2-M5, minors).
+"""P2a statistical analyses (calibration, tie classes, clustering, sensitivity sets).
 
   * calibration ("agent-own-observation" luck test, M2): observed successes against the plug-in posterior
     probability of each submitted design, per session, per cell, pooled, and clustered by task;
@@ -11,8 +11,8 @@
     sensitivity sets E1/E2 from exp/p2x/out/leak_scan.json (M4, M1);
   * the bracket on the attainable success s*_K (M5) and the power of the ceiling test at n=20 (minor 3).
 
-Run from the repository root:  .venv/bin/python papers/p2a_logic/scripts/p2a_revision.py
-Output: papers/p2a_logic/results/p2a_revision.json, papers/p2a_logic/tab_sens_rows.tex
+Run from the repository root:  .venv/bin/python papers/p2a_logic/scripts/p2a_stats.py
+Output: papers/p2a_logic/results/p2a_stats.json, papers/p2a_logic/tab_sens_rows.tex
 """
 import csv
 import itertools
@@ -28,7 +28,7 @@ from scipy import stats
 warnings.filterwarnings("ignore")
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 P = lambda *a: os.path.join(ROOT, *a)  # noqa: E731
-OUT = P("papers", "p2a_logic", "results", "p2a_revision.json")
+OUT = P("papers", "p2a_logic", "results", "p2a_stats.json")
 MODELS = {"1": "haiku-4-5", "2": "haiku-5-5", "3": "sonnet-5-6", "4": "opus-5-6", "5": "opus-5-5"}
 TIER = {("logic", "a"): 9, ("logic", "b"): 10, ("noisy", "a"): 24, ("noisy", "b"): 16}
 rng = np.random.default_rng(20261231)
