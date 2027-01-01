@@ -24,6 +24,8 @@ of the ignorant reference `s_∅`, `s₀` the blind value, `s_K = s*_K`, `s_star
 * `knowledge_conversion`, `knowledge_conversion_hilbert`: knowledge available from the training data
   (`s*_Z`, Bayes after the data) versus knowledge used, `κ̄ = κ*_μ + K*_Z − L^Z_int − L^Z_dec` with
   `0 ≤ K*_Z ≤ R(P_Z)`, `L^Z_int ≥ 0`, `L^Z_int + L^Z_dec ≥ 0`, and `L^Z_int ≤ max_z d_H`.
+* `knowledge_single_run_tail`: for one trained agent the ceiling `K*(z) ≤ R(P_Z)` holds only on
+  average; training sets with `K*(z) ≥ R(P_Z) + log c` have probability at most `1/c`.
 * `pipeline_price_le`: chained prices of computation and the decision-stage correction (log
   algebra).
 * `gamma_unique`: the log-ratio is the only additive, monotone, blind-zero, normalised control
@@ -215,6 +217,57 @@ theorem knowledge_conversion_hilbert (μ : Φ → ℝ) (πφ : Φ → Θ → ℝ
   rw [e_bv, e_sq, e_s]
   exact ⟨interp_bound_avg _ ρ S hS hW c₁ c₂ C hc₁ hp hq hC aρ haq,
     agent_gain_avg _ ρ S hS hW c₁ c₂ C hc₁ hp hq hC aρ haq Q hQ hQ1⟩
+
+/-- **Knowledge conversion for one trained agent (single-training-run tail bound).**
+Per training set `z`, the Bayes value after the data is `s*(z) = b(z)/P(z)` with
+`b(z) = max_a Σ_φ μ(φ) P_Z(z|φ) S̄(φ,a)` and `P(z) = Σ_φ μ(φ) P_Z(z|φ)`.  The ceiling
+`K*(z) = log(s*(z)/s₀(π_μ)) ≤ R(P_Z)` can fail for a single `z`, but only with small probability:
+the training sets on which `s*(z) ≥ c·Λ(P_Z)·s₀(π_μ)` (i.e. `K*(z) ≥ R(P_Z) + log c`) have total
+probability at most `1/c`.  (Markov's inequality applied to `Σ_z b(z) = s*_Z ≤ Λ(P_Z) s₀(π_μ)`.) -/
+theorem knowledge_single_run_tail (μ : Φ → ℝ) (πφ : Φ → Θ → ℝ) (S : Θ → A → ℝ)
+    (PZ : Φ → Z → ℝ) (hμ : ∀ φ, 0 ≤ μ φ) (hπ : ∀ φ θ, 0 ≤ πφ φ θ) (hS : ∀ θ a, 0 ≤ S θ a)
+    (hP : ∀ φ z, 0 ≤ PZ φ z) (c : ℝ) (hc : 0 < c)
+    (h0 : 0 < revelation PZ * blindValue (marginal μ πφ) S) :
+    ∑ z ∈ univ.filter (fun z => c * (revelation PZ * blindValue (marginal μ πφ) S) *
+        ∑ φ, μ φ * PZ φ z ≤
+          univ.sup' univ_nonempty (fun a => ∑ φ, μ φ * PZ φ z * metaGain πφ S φ a)),
+      ∑ φ, μ φ * PZ φ z ≤ 1 / c := by
+  classical
+  have hSm : ∀ φ a, 0 ≤ metaGain πφ S φ a := fun φ a =>
+    sum_nonneg fun θ _ => mul_nonneg (hπ φ θ) (hS θ a)
+  have hb : ∀ z, 0 ≤ univ.sup' univ_nonempty
+      (fun a => ∑ φ, μ φ * PZ φ z * metaGain πφ S φ a) := by
+    intro z
+    obtain ⟨a⟩ := (inferInstance : Nonempty A)
+    exact le_trans (sum_nonneg fun φ _ => mul_nonneg (mul_nonneg (hμ φ) (hP φ z)) (hSm φ a))
+      (le_sup' (fun a => ∑ φ, μ φ * PZ φ z * metaGain πφ S φ a) (mem_univ a))
+  have hBV : bayesValue μ (metaGain πφ S) PZ
+      ≤ revelation PZ * blindValue (marginal μ πφ) S := by
+    have := bayesValue_le_revelation_mul μ (metaGain πφ S) PZ hμ hSm hP
+    rwa [blindValue_meta] at this
+  have hcL : 0 < c * (revelation PZ * blindValue (marginal μ πφ) S) := mul_pos hc h0
+  calc ∑ z ∈ univ.filter (fun z => c * (revelation PZ * blindValue (marginal μ πφ) S) *
+        ∑ φ, μ φ * PZ φ z ≤
+          univ.sup' univ_nonempty (fun a => ∑ φ, μ φ * PZ φ z * metaGain πφ S φ a)),
+        ∑ φ, μ φ * PZ φ z
+      ≤ ∑ z ∈ univ.filter (fun z => c * (revelation PZ * blindValue (marginal μ πφ) S) *
+        ∑ φ, μ φ * PZ φ z ≤
+          univ.sup' univ_nonempty (fun a => ∑ φ, μ φ * PZ φ z * metaGain πφ S φ a)),
+        univ.sup' univ_nonempty (fun a => ∑ φ, μ φ * PZ φ z * metaGain πφ S φ a) /
+          (c * (revelation PZ * blindValue (marginal μ πφ) S)) := by
+        refine sum_le_sum fun z hz => ?_
+        rw [le_div_iff₀ hcL]
+        have h := (mem_filter.mp hz).2
+        linarith [h, mul_comm (∑ φ, μ φ * PZ φ z)
+          (c * (revelation PZ * blindValue (marginal μ πφ) S))]
+    _ ≤ ∑ z, univ.sup' univ_nonempty (fun a => ∑ φ, μ φ * PZ φ z * metaGain πφ S φ a) /
+          (c * (revelation PZ * blindValue (marginal μ πφ) S)) :=
+        sum_le_sum_of_subset_of_nonneg (filter_subset _ _) fun z _ _ => div_nonneg (hb z) hcL.le
+    _ = bayesValue μ (metaGain πφ S) PZ / (c * (revelation PZ * blindValue (marginal μ πφ) S)) := by
+        rw [← sum_div]; rfl
+    _ ≤ (revelation PZ * blindValue (marginal μ πφ) S) /
+          (c * (revelation PZ * blindValue (marginal μ πφ) S)) := by gcongr
+    _ = 1 / c := by rw [div_mul_eq_div_div_swap, div_self h0.ne']
 
 end Knowledge
 

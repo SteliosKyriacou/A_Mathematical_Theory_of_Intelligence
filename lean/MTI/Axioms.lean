@@ -169,6 +169,7 @@ open MTI MTI.DTree MTI.Circuit
 #print axioms MTI.Decomp.meta_val
 #print axioms MTI.Decomp.knowledge_conversion
 #print axioms MTI.Decomp.knowledge_conversion_hilbert
+#print axioms MTI.Decomp.knowledge_single_run_tail
 #print axioms MTI.Decomp.bv_null
 #print axioms MTI.Decomp.zero_budget_reduction
 #print axioms MTI.Decomp.wrong_prior_bound

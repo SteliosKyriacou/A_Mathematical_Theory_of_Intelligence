@@ -1,6 +1,6 @@
 {\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}l>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
-\caption{Lean coverage of every numbered result of the paper and of this supplement (S-numbers; names below the namespace \lean{MTI}; ``---'' means a paper proof only). The last column says which part is machine-checked. Generated and checked against \anonpath{lean/axioms\_output.txt}{axioms\_output.txt} by \ptscript{lean\_coverage.py}.}\label{tab:lean}\\
+\caption{Lean coverage of every numbered result of the paper and of this supplement (S-numbers; names below the namespace \lean{MTI}; ``---'' means a paper proof only). The last column says which part is machine-checked. Generated and checked against \anonpath{lean/axioms\_output.txt}{lean/axioms\_output.txt} by \ptscript{lean\_coverage.py}.}\label{tab:lean}\\
 \toprule result & name & Lean declarations & checked part\\\midrule\endfirsthead
 \toprule result & name & Lean declarations & checked part\\\midrule\endhead
 \ref{thm:experience} & Experience theorem & \lean{experience\_theorem}, \lean{experience\_theorem\_det}, \lean{control\_le\_revelation\_log} & full\\
@@ -21,7 +21,7 @@
 \ref{thm:zero} & Zero-budget reduction & \lean{Decomp.zero\_budget\_reduction}, \lean{Decomp.bv\_null}, \lean{Decomp.wrong\_prior\_bound} & identity and signs for any action ($\rho$-optimality not encoded), (ii)--(iii); (i), (iv) numerics\\
 \ref{thm:dual} & Sequential decomposition & \lean{Decomp.hybrid\_telescope}, \lean{Decomp.step\_split} & (a)--(b) abstract telescoping only; (c)--(f) paper\\
 \ref{thm:knowledge} & Knowledge theorem & \lean{Decomp.knowledge\_theorem}, \lean{Decomp.knowledge\_theorem\_joint}, \lean{Decomp.blindValue\_meta}, \lean{certificate\_pre} & (a), (d), (e); (b) innate term paper\\
-\ref{thm:knowconv} & Knowledge conversion & \lean{Decomp.knowledge\_conversion}, \lean{Decomp.knowledge\_conversion\_hilbert}, \lean{Decomp.meta\_val} & (a), (b), multiplicative (c); (d)--(f) paper\\
+\ref{thm:knowconv} & Knowledge conversion & \lean{Decomp.knowledge\_conversion}, \lean{Decomp.knowledge\_conversion\_hilbert}, \lean{Decomp.meta\_val}, \lean{Decomp.knowledge\_single\_run\_tail} & (a), (b), multiplicative (c), uncontaminated form; tail bound of (g); (d)--(f) and the rest of (g) paper\\
 \ref{prop:certificate} & Certificate of outside knowledge & \lean{certificate}, \lean{certificate\_pre} & expectation form; statistical form paper\\
 \ref{cor:wrongprior} & Wrong-prior propagation & \lean{Interp.wrong\_prior\_ratio}, \lean{Decomp.wrong\_prior\_bound} & prior part; likelihood and tempering paper\\
 \ref{thm:value} & Value of $r$ revealable bits & \lean{revelation\_garble\_le}, \lean{bayes\_recommendation}, \lean{recValue\_le\_bayesValue}, \lean{budget\_value\_le}, \lean{bayesValue\_le\_full}, \lean{revelation\_mix\_le}, \lean{budget\_mix}, \lean{det\_channel\_menu} & (i) principle, (ii) bound, mixing, (iv) deterministic menus; LP form, corner test, stochastic channels paper\\

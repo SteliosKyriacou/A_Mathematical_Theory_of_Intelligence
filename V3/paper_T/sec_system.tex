@@ -56,12 +56,12 @@ For a task, a menu with budget $K$ and an agent $(\tau,q,Q)$:
 \item $s^*_K$: the best success of any budget-$K$ strategy followed by the Bayes decision, $s^*_K=\max_\tau s^*(S,P_\tau)$;
 \item $\stau=s^*(S,P_\tau)$: the Bayes value of the agent's own transcript channel;
 \item $s_q=\sum_hm(h)\,v_h(a_q(h))$: the value of acting belief-optimally on the agent's own beliefs;
-\item $s=\sum_hm(h)\sum_aQ(a\mid h)v_h(a)$: the agent's success;
-\item $s_\rho$: the agent's success at $K=0$ (the \emph{knowledge probe}), and $s_q^0=\sum_\theta\pi(\theta)S(\theta,a_\rho)$, with $a_\rho$ the belief-optimal action for the prior $\rho$ under the tie convention.
+\item $s=\E\,S(\theta,a)$: the agent's success, the expectation under the joint law of the world, the transcript, the agent's private coins and any outside input, as in~\eqref{eq:success}; for a closed agent $\theta$ given $(h,a)$ has law $p_h$, so $s=\sum_hm(h)\sum_aQ(a\mid h)v_h(a)$;
+\item $s_\rho$: the agent's success $\E\,S(\theta,a)$ at $K=0$ (the \emph{knowledge probe}), equal to $\sum_aQ(a)\sum_\theta\pi(\theta)S(\theta,a)$ for a closed agent with blind action law $Q$, and $s_q^0=\sum_\theta\pi(\theta)S(\theta,a_\rho)$, with $a_\rho$ the belief-optimal action for the prior $\rho$ under the tie convention.
 \end{itemize}
 \end{definition}
 
-The randomized tie rule makes $\sN$ independent of how actions are labelled. For dual-role sequential tasks (Section~\ref{sec:dual}) we also use the open-loop blind value $\sOL$, the success of the best fixed action sequence. $\sN\le s_0\le s^*_K$ for every agent, and $s,s_q\le\stau\le s^*_K$ for closed agents (Theorem~\ref{thm:five}).
+The randomized tie rule makes $\sN$ independent of how actions are labelled. For dual-role sequential tasks (Section~\ref{sec:dual}) we also use the open-loop blind value $\sOL$, the success of the best fixed action sequence. $\sN\le s_0\le s^*_K$ and $s_q\le\stau\le s^*_K$ for every agent, since $\stau$ and $s_q$ are computed from the transcript alone; $s\le\stau$ and $s_\rho\le s_0$ hold for closed agents and can fail for open ones (Theorem~\ref{thm:five}).
 
 \paragraph{Why two references.} $s_0$ credits the generator's knowledge to everybody: control $\Gamma=\log(s/s_0)$ measures only what the task's own experience adds. $\sN$ credits nothing beyond the published world space: it is the success of an agent that knows which worlds are possible but not how likely they are. The gap $\kst=\log(s_0/\sN)\ge0$ is the knowledge in the generator, and the agent's own knowledge is $\kappa=\log(s_\rho/\sN)$, which can be negative (a wrong prior can be worse than ignorance). The choice of the ignorant prior is part of the measurement and is reported with every number, as is $\pi$.
 

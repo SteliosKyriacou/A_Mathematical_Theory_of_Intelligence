@@ -3,8 +3,22 @@ Inputs: V3/theory/scripts/out/measurement.json, theory/interp/out/battleship_exa
         V3/paper_T/scripts/out/engineering_example.json.  Outputs: tab_coverage.tex, tab_minibs.tex, tab_eng.tex"""
 import json, os
 H = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(H); ROOT = os.path.dirname(os.path.dirname(P))
-m = json.load(open(os.path.join(ROOT, "V3/theory/scripts/out/measurement.json")))
-t = m["ci_coverage_table_computed"]["table"]; truth = m["ci_coverage_table_computed"]["truth"]
+
+
+def find(*cands):
+    """first existing path: repository layout first, then the layout of the anonymized archive"""
+    for c in cands:
+        if os.path.exists(c):
+            return c
+    raise FileNotFoundError(cands)
+
+
+if not os.path.exists(os.path.join(P, "main.tex")):      # running inside the anonymized archive
+    P = os.path.join(H, "out_tables"); os.makedirs(P, exist_ok=True)
+m = json.load(open(find(os.path.join(ROOT, "V3/theory/scripts/out/measurement.json"), os.path.join(H, "out/measurement.json"))))
+cov = m["ci_coverage_table_computed"]
+t = cov["table"]; truth = cov["truth"]
+mcse = max(c["mc_se"] for cell in t.values() for c in cell.values())
 rows = []
 names = {"trust+noisy": "trusting + decision noise", "conservative": "conservative ($\\gamma=0.5$)"}
 for ag in ["trust+noisy", "conservative"]:
@@ -21,10 +35,10 @@ open(os.path.join(P, "tab_coverage.tex"), "w").write(
 agent (true $\\Lint$, $\\Ldec$) & $n_s$ & $\\Gamma$: delta / pct / BCa & $\\Gamma$ CP, realised (width) & $\\Lint$: delta / pct / BCa & $\\Ldec$: delta / pct / BCa\\\\\\midrule
 """ + "\n".join(rows) + """
 \\bottomrule\\end{tabular}}
-\\caption{Coverage of nominal 95\\% intervals on a $4\\times4$ Battleship testbed (ships 3 and 2; two random tile questions with persistent answer noise 0.2; goal ``the shot hits''; 300 replications, 400 bootstrap draws): delta method, percentile and BCa bootstrap on posterior-expected scores, and Clopper--Pearson on realised binary outcomes (with mean width in bits). Source: \\thscript{out/measurement.json} (rendered by \\ptscript{make\\_tables.py}).}
+\\caption{Coverage of nominal 95\\% intervals on a $4\\times4$ Battleship testbed (ships 3 and 2; two random tile questions with persistent answer noise 0.2; goal ``the shot hits''; @R@ replications, @B@ bootstrap draws; Monte-Carlo standard error of every coverage at most @MCSE@): delta method, percentile and BCa bootstrap on posterior-expected scores, and Clopper--Pearson on realised binary outcomes (with mean width in bits). Source: \\thscript{out/measurement.json} (rendered by \\ptscript{make\\_tables.py}).}
 \\label{tab:coverage}\\end{table}
-""")
-b = json.load(open(os.path.join(ROOT, "theory/interp/out/battleship_exact.json")))
+""".replace("@R@", f"{cov['R']:,}".replace(",", "{,}")).replace("@B@", f"{cov['B']:,}".replace(",", "{,}")).replace("@MCSE@", f"{mcse:.3f}"))
+b = json.load(open(find(os.path.join(ROOT, "theory/interp/out/battleship_exact.json"), os.path.join(os.path.dirname(H), "aux/interp/out/battleship_exact.json"))))
 lab = {"bayes": "exact Bayes", "trusting": "trusting (answers taken as true)", "conservative": "conservative ($\\gamma=0.5$)",
        "overconf": "overconfident ($\\gamma=3$)", "sampler": "posterior sampler (one board)", "noisychoice": "correct belief, 30\\% random shots",
        "trust+noisy": "trusting + 30\\% random shots"}
@@ -41,13 +55,13 @@ open(os.path.join(P, "tab_minibs.tex"), "w").write(
 agent & $\\Gamma$ & $\\Lint$ & $\\Ldec$ & $\\E D(p\\|q)$ (boards) & $\\max_h\\dH$\\\\\\midrule
 """ + "\n".join(rows) + """
 \\bottomrule\\end{tabular}
-\\caption{Mini-Battleship ($5\\times5$, ships 3 and 2, %d boards; three yes/no tile questions answered wrongly with probability %.1f; goal ``the next shot hits''). All agents ask three uniformly random distinct tiles; $s_0=%.4f$, $s^*_K=%.4f$, $\\Gs_K=%.3f$, $\\Lacq=%.3f$ bits for every agent. Exact enumeration; identity error below $10^{-15}$. An agent that takes answers as true rules out boards that the posterior keeps, so its divergences are infinite; the implementation gives contradicted boards likelihood $10^{-9}$ (needed when answers conflict), for which they are %.1f and %.1f bits. Source: \\reused{theory/interp/out/battleship\\_exact.json}{battleship\\_exact.json}.}
+\\caption{Mini-Battleship ($5\\times5$, ships 3 and 2, %d boards; three yes/no tile questions answered wrongly with probability %.1f; goal ``the next shot hits''). All agents ask three uniformly random distinct tiles; $s_0=%.4f$, $s^*_K=%.4f$, $\\Gs_K=%.3f$, $\\Lacq=%.3f$ bits for every agent. Exact enumeration; identity error below $10^{-15}$. An agent that takes answers as true rules out boards that the posterior keeps, so its divergences are infinite; the implementation gives contradicted boards likelihood $10^{-9}$ (needed when answers conflict), for which they are %.1f and %.1f bits. Source: \\reused{theory/interp/out/battleship\\_exact.json}{interp/out/battleship\\_exact.json}.}
 \\label{tab:minibs}\\end{table}
 """ % (b["nBoards"], b["eps"], b["s0"], b["sK"], b["Gamma_star_K"], b["L_acq"], b["agents"]["trusting"]["EKL_boards"], b["agents"]["trusting"]["dH_max"]))
-e = json.load(open(os.path.join(P, "scripts/out/engineering_example.json")))
+e = json.load(open(find(os.path.join(H, "out/engineering_example.json"))))
 lab = {"bayes": "exact Bayes, optimal tests", "repeat_test": "Bayes, repeats the mid-range test", "trusting": "trusts the tests as noiseless",
-       "ignorant_prior": "Bayes with the uniform prior", "decision_noise_0.2": "exact posterior, 20\\% wrong design",
-       "trusting+noise_0.2": "trusting + 20\\% wrong design"}
+       "ignorant_prior": "Bayes with the uniform prior", "decision_noise_0.2": "exact posterior, random design w.p.\\ 0.2",
+       "trusting+noise_0.2": "trusting + random design w.p.\\ 0.2"}
 rows = []
 for k, v in e["agents"].items():
     rows.append(f"{lab[k]} & {v['kappa']:.3f} & {v['Gamma']:.3f} & {v['L_acq']:.3f} & {v['L_int']:.3f} & {v['L_dec']:.3f} & {v['s']:.3f}\\\\")
@@ -60,4 +74,13 @@ agent & $\\kappa$ & $\\Gamma$ & $\\Lacq$ & $\\Lint$ & $\\Ldec$ & $s$\\\\\\midrul
 \\caption{Profiles in the controller-tuning example ($\\sN=%.2f$, $s_0=%.2f$, $s^*_K=%.4f$, $\\kst=%.3f$, $\\Gs_K=%.3f$, $R_K=%.3f$ bits; $K=2$ threshold tests through $\\mathrm{BSC}_{%.2f}$). $\\kappa$ is the knowledge-probe value of the same agent at $K=0$. Exact; identity error 0. Source: \\ptscript{out/engineering\\_example.json}.}
 \\label{tab:eng}\\end{table}
 """ % (e["s_null"], e["s0"], e["sK"], e["kappa_star"], e["Gamma_star_K"], e["R_K"], e["setup"]["eps"]))
+# derived numbers quoted in the prose (macros), so that no number is typed by hand
+k = json.load(open(find(os.path.join(ROOT, "V3/theory/scripts/out/knowledge_conversion.json"), os.path.join(H, "out/knowledge_conversion.json"))))
+sr = k["knowledge_conversion_single_training_set"]
+macros = {"KCsingleInst": f"{sr['instances']:,}".replace(",", "{,}"), "KCsingleZ": f"{sr['training_sets']:,}".replace(",", "{,}"),
+          "KCmaxK": f"{sr['max_Kz_minus_R']:.2f}", "KCminK": f"${sr['min_Kz']:.2f}$".replace("-", "-"),
+          "KCfracAbove": f"{100 * sr['frac_z_above_R']:.2f}", "KCfracNeg": f"{100 * sr['frac_z_negative']:.0f}"}
+open(os.path.join(P, "derived_numbers.tex"), "w").write(
+    "% generated by scripts/make_tables.py from the committed JSON outputs; do not edit\n" +
+    "".join(f"\\newcommand{{\\{n}}}{{{v}}}\n" for n, v in macros.items()))
 print("ok")

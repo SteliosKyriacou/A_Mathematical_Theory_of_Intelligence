@@ -12,7 +12,7 @@ Hilbert's projective metric \citep{birkhoff1957extensions,bushell1973hilbert} ($
 \begin{theorem}[Hilbert bound and its tightness]\label{thm:hilbert}
 \leavevmode
 \begin{enumerate}[label=(\roman*)]
-\item For every goal $S\ge0$, history $h$ and action $a$, $v_h(a)\le2^{\dH(p_h,q_h)}v_h(a_q(h))$. Hence $\ell_{\mathrm{int}}(h)\le\dH(p_h,q_h)$, any action's gain over the belief-optimal one is bounded likewise, $\Lint\le\log\sum_hw_h2^{\dH(p_h,q_h)}\le\max_h\dH(p_h,q_h)$ with $w_h\propto m(h)v_h(a_q(h))$, and $\Ldec\ge-\max_h\dH(p_h,q_h)$.
+\item For every goal $S\ge0$, history $h$ and action $a$, $v_h(a)\le2^{\dH(p_h,q_h)}v_h(a_q(h))$. Hence $\ell_{\mathrm{int}}(h)\le\dH(p_h,q_h)$, any action's gain over the belief-optimal one is bounded likewise, $\Lint\le\log\sum_hw_h2^{\dH(p_h,q_h)}\le\max_h\dH(p_h,q_h)$ with $w_h\propto m(h)v_h(a_q(h))$, and, for closed agents, $\Ldec\ge-\max_h\dH(p_h,q_h)$.
 \item For all $p,q$ with the same support, the supremum of $\log(\max_av_p(a)/v_p(a_q))$ over finite action sets and goals $S:\Theta\times A\to[0,1]$ equals $\dH(p,q)$; two actions suffice, and it is attained when ties are broken against the agent. If the supports differ the supremum is $+\infty$.
 \item Neither one-sided divergence bounds the loss: with $p=(\frac12,\frac12)$ and $q=(1-10^{-6},10^{-6})$, $D_\infty(q\|p)=1.000$ bit but some goal loses 9.97 bits; with the roles exchanged, $D_\infty(p\|q)=1.000$ bit but some goal loses 19.9 bits; both losses are unbounded in the limit.
 \end{enumerate}

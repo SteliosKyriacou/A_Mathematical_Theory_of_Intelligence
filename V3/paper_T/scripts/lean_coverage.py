@@ -29,7 +29,7 @@ ROWS = [
  ("thm:zero", "Zero-budget reduction", ["Decomp.zero_budget_reduction", "Decomp.bv_null", "Decomp.wrong_prior_bound"], "identity and signs for any action ($\\rho$-optimality not encoded), (ii)--(iii); (i), (iv) numerics"),
  ("thm:dual", "Sequential decomposition", ["Decomp.hybrid_telescope", "Decomp.step_split"], "(a)--(b) abstract telescoping only; (c)--(f) paper"),
  ("thm:knowledge", "Knowledge theorem", ["Decomp.knowledge_theorem", "Decomp.knowledge_theorem_joint", "Decomp.blindValue_meta", "certificate_pre"], "(a), (d), (e); (b) innate term paper"),
- ("thm:knowconv", "Knowledge conversion", ["Decomp.knowledge_conversion", "Decomp.knowledge_conversion_hilbert", "Decomp.meta_val"], "(a), (b), multiplicative (c); (d)--(f) paper"),
+ ("thm:knowconv", "Knowledge conversion", ["Decomp.knowledge_conversion", "Decomp.knowledge_conversion_hilbert", "Decomp.meta_val", "Decomp.knowledge_single_run_tail"], "(a), (b), multiplicative (c), uncontaminated form; tail bound of (g); (d)--(f) and the rest of (g) paper"),
  ("prop:certificate", "Certificate of outside knowledge", ["certificate", "certificate_pre"], "expectation form; statistical form paper"),
  ("cor:wrongprior", "Wrong-prior propagation", ["Interp.wrong_prior_ratio", "Decomp.wrong_prior_bound"], "prior part; likelihood and tempering paper"),
  ("thm:value", "Value of $r$ revealable bits", ["revelation_garble_le", "bayes_recommendation", "recValue_le_bayesValue", "budget_value_le", "bayesValue_le_full", "revelation_mix_le", "budget_mix", "det_channel_menu"], "(i) principle, (ii) bound, mixing, (iv) deterministic menus; LP form, corner test, stochastic channels paper"),
@@ -93,7 +93,7 @@ for lab, name, ns, rem in ROWS:
     lean = ", ".join("\\lean{%s}" % n.replace("_", "\\_") for n in ns) if ns else "---"
     lines.append(f"{ref} & {name} & {lean} & {rem}\\\\")
 tex = ("{\\footnotesize\\setlength{\\tabcolsep}{3pt}\n\\begin{longtable}{@{}l>{\\raggedright\\arraybackslash}p{0.2\\textwidth}>{\\raggedright\\arraybackslash}p{0.44\\textwidth}>{\\raggedright\\arraybackslash}p{0.22\\textwidth}@{}}\n"
-       "\\caption{Lean coverage of every numbered result of the paper and of this supplement (S-numbers; names below the namespace \\lean{MTI}; ``---'' means a paper proof only). The last column says which part is machine-checked. Generated and checked against \\anonpath{lean/axioms\\_output.txt}{axioms\\_output.txt} by \\ptscript{lean\\_coverage.py}.}\\label{tab:lean}\\\\\n"
+       "\\caption{Lean coverage of every numbered result of the paper and of this supplement (S-numbers; names below the namespace \\lean{MTI}; ``---'' means a paper proof only). The last column says which part is machine-checked. Generated and checked against \\anonpath{lean/axioms\\_output.txt}{lean/axioms\\_output.txt} by \\ptscript{lean\\_coverage.py}.}\\label{tab:lean}\\\\\n"
        "\\toprule result & name & Lean declarations & checked part\\\\\\midrule\\endfirsthead\n\\toprule result & name & Lean declarations & checked part\\\\\\midrule\\endhead\n"
        + "\n".join(lines) + "\n\\bottomrule\n\\end{longtable}}\n")
 open(os.path.join(P, "tab_lean.tex"), "w").write(tex)

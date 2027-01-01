@@ -7,12 +7,21 @@ flipped with prob EPS once per session salt), then shoots one tile; goal G1 = th
 Agents: bayes; trusting (treats answers as exact); conservative (gamma=0.5); decision noise (0.3).
 Every population quantity is computed exactly by enumeration (tile pairs x answer patterns x boards).
 Run: nice -n 19 python measurement.py  (-> out/measurement.json)
+
+Determinism: every test draws from its own random stream, seeded by (12, crc32(test name)), and every cell of
+the coverage table from its own stream; adding, removing or reordering tests cannot change any other test's
+output, and the coverage cells can be computed in parallel with bit-identical results.
 """
-import itertools, json, math, os
+import itertools, json, math, os, sys, zlib
+from multiprocessing import Pool
 import numpy as np
 from scipy import stats
 
-rng = np.random.default_rng(12)
+
+def stream(name):
+    """independent, name-keyed random stream (stable across Python runs and test order)"""
+    return np.random.default_rng([12, zlib.crc32(name.encode())])
+
 L2 = np.log2
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 res = {}
@@ -81,7 +90,7 @@ EX = {a: exact(a) for a in AGENTS}
 print("s0", s0, {a: {k: round(v, 4) for k, v in EX[a].items() if v is not None} for a in AGENTS})
 
 
-def simulate(name, n, salt=None, boards_idx=None):
+def simulate(name, n, rng, salt=None, boards_idx=None):
     """n trials. Returns per-trial arrays: Y (realised hit), Z=v_h(a) (RB), A=max v_h, B=v_h(a_q), C=v_h(a),
     M = errors received - EPS*K (luck martingale). salt: fixed flip table [nB, NT] (persistent, shared)."""
     th = rng.integers(nB, size=n) if boards_idx is None else boards_idx
@@ -101,10 +110,11 @@ def simulate(name, n, salt=None, boards_idx=None):
 
 # ------------------------------------------------------------- 12.3 Rao-Blackwell
 def rb_checks(n=40000):
+    rng = stream("rb_checks")
     rows = {}
     ok = True
     for a in ["trusting", "noisy", "trust+noisy"]:
-        d = simulate(a, n)
+        d = simulate(a, n, rng)
         se = lambda x: x.std() / math.sqrt(n)
         zY = (d["Y"].mean() - EX[a]["s"]) / se(d["Y"]); zZ = (d["Z"].mean() - EX[a]["s"]) / se(d["Z"])
         vr = d["Z"].var() / d["Y"].var()
@@ -134,16 +144,17 @@ def rb_checks(n=40000):
 def luck_checks(R=300, n=100):
     """Persistent noise with ONE salt per session shared by all agents (the round-4 P3 design). For each
     salt realisation we evaluate each agent on the same n boards; compare estimators across salts."""
+    rng = stream("luck_checks")
     out = {}
     for a in ["trusting", "bayes", "trust+noisy"]:
         est = {k: [] for k in ["Y", "Z", "Y_adj", "Z_adj", "Mbar"]}
         # optimal beta estimated on an independent pilot (cross-fitting)
-        pil = simulate(a, 20000)
+        pil = simulate(a, 20000, rng)
         bY = np.cov(pil["Y"], pil["M"])[0, 1] / pil["M"].var(); bZ = np.cov(pil["Z"], pil["M"])[0, 1] / pil["M"].var()
         for r in range(R):
             salt = rng.random((nB, NT)) < EPS
             idx = rng.integers(nB, size=n)
-            d = simulate(a, n, salt=salt, boards_idx=idx)
+            d = simulate(a, n, rng, salt=salt, boards_idx=idx)
             est["Y"].append(d["Y"].mean()); est["Z"].append(d["Z"].mean()); est["Mbar"].append(d["M"].mean())
             est["Y_adj"].append((d["Y"] - bY * d["M"]).mean()); est["Z_adj"].append((d["Z"] - bZ * d["M"]).mean())
         e = {k: np.array(v) for k, v in est.items()}
@@ -160,6 +171,7 @@ def luck_checks(R=300, n=100):
 def fixed_set_luck(R=400, reps=10, agent="trust+noisy"):
     """Fixed (curated) evaluation set: the 10 least typical boards, each played `reps` times per session salt.
     Only Y - chi*M is unbiased for the set's success; Z - chi*M inherits the bias of Z on non-prior sets."""
+    rng = stream("fixed_set_luck")
     sY = np.zeros(nB); sZ = np.zeros(nB)
     for tiles in pairs:
         for flips in itertools.product([0, 1], repeat=K):
@@ -173,12 +185,12 @@ def fixed_set_luck(R=400, reps=10, agent="trust+noisy"):
     idx = np.repeat(atyp, reps)
     target = float(sY[atyp].mean()); z_target = float(sZ[atyp].mean())
     # control-variate coefficients cross-fitted on independent sessions of the same set
-    pil = [simulate(agent, len(idx), salt=rng.random((nB, NT)) < EPS, boards_idx=idx) for _ in range(40)]
+    pil = [simulate(agent, len(idx), rng, salt=rng.random((nB, NT)) < EPS, boards_idx=idx) for _ in range(40)]
     Yp = np.concatenate([d["Y"] for d in pil]); Zp = np.concatenate([d["Z"] for d in pil]); Mp = np.concatenate([d["M"] for d in pil])
     cY = np.cov(Yp, Mp)[0, 1] / Mp.var(); cZ = np.cov(Zp, Mp)[0, 1] / Mp.var()
     est = {k: [] for k in ["Y", "Y_adj", "Z", "Z_adj"]}
     for _ in range(R):
-        d = simulate(agent, len(idx), salt=rng.random((nB, NT)) < EPS, boards_idx=idx)
+        d = simulate(agent, len(idx), rng, salt=rng.random((nB, NT)) < EPS, boards_idx=idx)
         est["Y"].append(d["Y"].mean()); est["Z"].append(d["Z"].mean())
         est["Y_adj"].append((d["Y"] - cY * d["M"]).mean()); est["Z_adj"].append((d["Z"] - cZ * d["M"]).mean())
     e = {k: np.array(v) for k, v in est.items()}
@@ -209,14 +221,17 @@ def identification_checks():
 
 
 # ------------------------------------------------------------- 12.5 CI coverage
-def bca(stat, data_cols, B, alpha=.05):
-    n = len(data_cols[0])
-    th = stat(*data_cols)
+def bca(fmean, cols, B, rng, alpha=.05):
+    """percentile and BCa bootstrap intervals for a statistic that is a function of column means.
+    cols: array (k, n). Bootstrap and jackknife are vectorised (leave-one-out means in closed form)."""
+    n = cols.shape[1]
+    th = fmean(cols.mean(1))
     idx = rng.integers(n, size=(B, n))
-    boot = np.array([stat(*[c[i] for c in data_cols]) for i in idx])
+    boot = fmean(cols[:, idx].mean(2))                       # (B,)
     pct = np.quantile(boot, [alpha / 2, 1 - alpha / 2])
     z0 = stats.norm.ppf(np.clip((boot < th).mean() + 0.5 * (boot == th).mean(), 1e-6, 1 - 1e-6))
-    jk = np.array([stat(*[np.delete(c, i) for c in data_cols]) for i in range(n)])
+    loo = (cols.sum(1, keepdims=True) - cols) / (n - 1)      # (k, n) leave-one-out means
+    jk = fmean(loo)
     d = jk.mean() - jk
     acc = (d ** 3).sum() / (6 * ((d ** 2).sum()) ** 1.5 + 1e-300)
     zs = stats.norm.ppf([alpha / 2, 1 - alpha / 2])
@@ -224,48 +239,61 @@ def bca(stat, data_cols, B, alpha=.05):
     return th, pct, np.quantile(boot, adj)
 
 
-def coverage(R=300, B=400, sizes=(50, 100, 400)):
-    out = {}
-    for agent in ["trust+noisy", "conservative"]:
-        true = EX[agent]
-        for n in sizes:
-            hits = {k: 0 for k in ["Gamma_delta", "Gamma_pct", "Gamma_bca", "Gamma_CP_realised", "Lint_delta", "Lint_pct",
-                                   "Lint_bca", "Ldec_delta", "Ldec_pct", "Ldec_bca"]}
-            width = {k: [] for k in hits}
-            for r in range(R):
-                d = simulate(agent, n)
-                A, Bq, C, Y = d["A"], d["B"], d["C"], d["Y"]
-                z = 1.959964
-                # Gamma from RB scores Z (mean): delta method on log
-                g = L2(C.mean() / s0); se = C.std(ddof=1) / math.sqrt(n) / C.mean() / math.log(2)
-                ci = (g - z * se, g + z * se); hits["Gamma_delta"] += ci[0] <= true["Gamma"] <= ci[1]; width["Gamma_delta"].append(ci[1] - ci[0])
-                th, pct, bc = bca(lambda c: L2(c.mean() / s0), [C], B)
-                hits["Gamma_pct"] += pct[0] <= true["Gamma"] <= pct[1]; width["Gamma_pct"].append(pct[1] - pct[0])
-                hits["Gamma_bca"] += bc[0] <= true["Gamma"] <= bc[1]; width["Gamma_bca"].append(bc[1] - bc[0])
-                k = int(Y.sum()); lo = stats.beta.ppf(.025, k, n - k + 1) if k > 0 else 1e-12; hi = stats.beta.ppf(.975, k + 1, n - k) if k < n else 1
-                ci = (L2(lo / s0), L2(hi / s0)); hits["Gamma_CP_realised"] += ci[0] <= true["Gamma"] <= ci[1]; width["Gamma_CP_realised"].append(ci[1] - ci[0])
-                for nm, X1, X2, tv in [("Lint", A, Bq, true["L_int"]), ("Ldec", Bq, C, true["L_dec"])]:
-                    est = L2(X1.mean() / X2.mean())
-                    infl = (X1 / X1.mean() - X2 / X2.mean()) / math.log(2)
-                    se = infl.std(ddof=1) / math.sqrt(n)
-                    ci = (est - z * se, est + z * se)
-                    hits[nm + "_delta"] += ci[0] - 1e-12 <= tv <= ci[1] + 1e-12; width[nm + "_delta"].append(ci[1] - ci[0])
-                    th, pct, bc = bca(lambda x1, x2: L2(x1.mean() / x2.mean()), [X1, X2], B)
-                    hits[nm + "_pct"] += pct[0] - 1e-12 <= tv <= pct[1] + 1e-12; width[nm + "_pct"].append(pct[1] - pct[0])
-                    hits[nm + "_bca"] += bc[0] - 1e-12 <= tv <= bc[1] + 1e-12; width[nm + "_bca"].append(bc[1] - bc[0])
-            out[f"{agent}_n{n}"] = {k: dict(coverage=hits[k] / R, mean_width=float(np.mean(width[k]))) for k in hits}
-            print(agent, n, {k: round(v["coverage"], 3) for k, v in out[f"{agent}_n{n}"].items()})
-    check("ci_coverage_table_computed", True, truth={a: EX[a] for a in ["trust+noisy", "conservative"]}, table=out, R=R, B=B)
+COV_R, COV_B, COV_SIZES, COV_AGENTS = 2000, 1000, (50, 100, 400), ("trust+noisy", "conservative")
+COV_KEYS = ["Gamma_delta", "Gamma_pct", "Gamma_bca", "Gamma_CP_realised", "Lint_delta", "Lint_pct", "Lint_bca",
+            "Ldec_delta", "Ldec_pct", "Ldec_bca"]
+
+
+def coverage_cell(args):
+    agent, n, R, B = args
+    rng = stream(f"coverage/{agent}/n{n}")
+    true = EX[agent]
+    hits = {k: 0 for k in COV_KEYS}
+    width = {k: [] for k in COV_KEYS}
+    z = 1.959964
+    gfun = lambda m: L2(m[0] / s0)
+    rfun = lambda m: L2(m[0] / m[1])
+    for r in range(R):
+        d = simulate(agent, n, rng)
+        A, Bq, C, Y = d["A"], d["B"], d["C"], d["Y"]
+        # Gamma from RB scores (mean): delta method on log
+        g = L2(C.mean() / s0); se = C.std(ddof=1) / math.sqrt(n) / C.mean() / math.log(2)
+        ci = (g - z * se, g + z * se); hits["Gamma_delta"] += ci[0] <= true["Gamma"] <= ci[1]; width["Gamma_delta"].append(ci[1] - ci[0])
+        th, pct, bc = bca(gfun, C[None], B, rng)
+        hits["Gamma_pct"] += pct[0] <= true["Gamma"] <= pct[1]; width["Gamma_pct"].append(pct[1] - pct[0])
+        hits["Gamma_bca"] += bc[0] <= true["Gamma"] <= bc[1]; width["Gamma_bca"].append(bc[1] - bc[0])
+        k = int(Y.sum()); lo = stats.beta.ppf(.025, k, n - k + 1) if k > 0 else 1e-12; hi = stats.beta.ppf(.975, k + 1, n - k) if k < n else 1
+        ci = (L2(lo / s0), L2(hi / s0)); hits["Gamma_CP_realised"] += ci[0] <= true["Gamma"] <= ci[1]; width["Gamma_CP_realised"].append(ci[1] - ci[0])
+        for nm, X1, X2, tv in [("Lint", A, Bq, true["L_int"]), ("Ldec", Bq, C, true["L_dec"])]:
+            est = L2(X1.mean() / X2.mean())
+            infl = (X1 / X1.mean() - X2 / X2.mean()) / math.log(2)
+            se = infl.std(ddof=1) / math.sqrt(n)
+            ci = (est - z * se, est + z * se)
+            hits[nm + "_delta"] += ci[0] - 1e-12 <= tv <= ci[1] + 1e-12; width[nm + "_delta"].append(ci[1] - ci[0])
+            th, pct, bc = bca(rfun, np.stack([X1, X2]), B, rng)
+            hits[nm + "_pct"] += pct[0] - 1e-12 <= tv <= pct[1] + 1e-12; width[nm + "_pct"].append(pct[1] - pct[0])
+            hits[nm + "_bca"] += bc[0] - 1e-12 <= tv <= bc[1] + 1e-12; width[nm + "_bca"].append(bc[1] - bc[0])
+    cell = {}
+    for k in COV_KEYS:
+        c = hits[k] / R
+        cell[k] = dict(coverage=c, mc_se=math.sqrt(c * (1 - c) / R), mean_width=float(np.mean(width[k])))
+    return f"{agent}_n{n}", cell
+
+
+def coverage(R=COV_R, B=COV_B, sizes=COV_SIZES, procs=6):
+    jobs = [(a, n, R, B) for a in COV_AGENTS for n in sizes]
+    with Pool(procs) as pool:
+        cells = pool.map(coverage_cell, jobs)
+    out = dict(cells)
+    for key, cell in cells:
+        print(key, {k: round(v["coverage"], 3) for k, v in cell.items()})
+    check("ci_coverage_table_computed", True, truth={a: EX[a] for a in COV_AGENTS}, table=out, R=R, B=B,
+          note="each cell uses its own random stream (12, crc32('coverage/<agent>/n<n>')); mc_se = sqrt(c(1-c)/R)")
 
 
 if __name__ == "__main__":
-    import sys
-    identification_checks(); rb_checks(); luck_checks(); fixed_set_luck()
-    if "nocov" not in sys.argv:
-        coverage()
-    else:  # keep the (slow) coverage table of the previous full run
-        old = json.load(open(os.path.join(OUT, "measurement.json")))
-        res["ci_coverage_table_computed"] = old["ci_coverage_table_computed"]
+    outdir = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else OUT
+    identification_checks(); rb_checks(); luck_checks(); fixed_set_luck(); coverage()
     res["_exact"] = dict(pass_=True, s0=s0, nB=nB, agents=EX)
-    json.dump(res, open(os.path.join(OUT, "measurement.json"), "w"), indent=1, default=float)
+    json.dump(res, open(os.path.join(outdir, "measurement.json"), "w"), indent=1, default=float)
     print(sum(r["pass_"] for r in res.values()), "/", len(res), "PASS")

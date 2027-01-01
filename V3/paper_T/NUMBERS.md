@@ -16,6 +16,14 @@ Abbreviations:
 * **P4N:row** = the row of `papers/p4_compute/NUMBERS.md` (scripts in `papers/p4_compute/scripts/`, outputs in `results/`)
 * *arith* = closed-form arithmetic shown inline.
 
+**Self-containment (anonymous build).** In the anonymized archive (`anon_archive/`, built by
+`scripts/make_anon_archive.py`) every path in this file is rewritten to the archive layout printed in the anonymous
+PDFs: `V3/theory/scripts/` and `V3/paper_T/scripts/` → `scripts/`, `papers/p1_theory/scripts/` → `aux/bounds/`,
+`papers/p4_compute/scripts/` → `aux/compute/`, `theory/interp/` → `aux/interp/`, `lean/MTI/` → `lean/`. The files
+behind P1N and P4N rows (`papers/p1_theory/NUMBERS.md`, `papers/p4_compute/NUMBERS.md`) are packed as
+`aux/bounds/NUMBERS.md` and `aux/compute/NUMBERS.md` together with the scripts and outputs they cite, so every number
+can be traced inside the archive.
+
 Tables 2 (mini-Battleship), 3 (engineering), 4 (coverage) and S1 (Lean, in the supplement) are rendered by
 `scripts/make_tables.py` / `scripts/lean_coverage.py` directly from BX, EE, MS and LC; no hand-typed numbers.
 
@@ -117,8 +125,8 @@ Tables 2 (mini-Battleship), 3 (engineering), 4 (coverage) and S1 (Lean, in the s
 | κ = 0.49 vs −0.74 | MS `ident_knowledge_needs_zero_budget_probe` (0.4854, −0.7370) |
 | variance ratios 0.051, 0.116; Var Y − Var Z vs E v(1−v) within 1e−3 | MS `rb_unbiased_and_lower_variance` (0.0513, 0.1156; 0.2310 vs 0.2304, 0.2211 vs 0.2211) |
 | fixed-set bias: 0.121 max per board, +0.093 atypical set, prior average 0 | MS `rb_fixed_evaluation_set_is_biased` |
-| luck: corr −0.52; SD 0.048 → 0.041; posterior SD 0.0118; change < 2% | MS `luck_adjusted_unbiased_not_worse.trusting` (corr_Y_M −0.521, sd_Y 0.0478, sd_Y_adj 0.0408, sd_Z 0.01182, sd_Z_adj 0.01163) |
-| coverage table, widths 0.04–0.15 bits, CP 5–7× wider | MS `ci_coverage_table_computed` (Table 4 rendered from it) |
+| luck: corr −0.52; SD 0.046 → 0.040; posterior SD 0.0122 (almost 4× smaller); change < 3% | MS `luck_adjusted_unbiased_not_worse.rows.trusting` (corr_Y_M −0.517, sd_Y 0.0456, sd_Y_adj 0.0399, sd_Z 0.0122, sd_Z_adj 0.0119; 0.0456/0.0122 = 3.7) |
+| coverage table (2,000 replications, 1,000 bootstrap draws, MC SE ≤ 0.009); Γ, L_dec coverage 0.93–0.96; Γ widths 0.04–0.16 bits; near-zero L_int: delta/pct 0.82–0.91 at n_s ≤ 100, BCa 0.80/0.91 at n_s = 50 and 0.93–0.95 from n_s = 100, all within 0.02 of 0.95 at n_s = 400; CP 4–7× wider | MS `ci_coverage_table_computed` (Table 4 and its caption rendered from it by `make_tables.py`; MC SE = max mc_se 0.0089; CP/delta width ratios 7.0, 6.8, 6.6, 4.8, 4.6, 4.5) |
 | sample sizes 200 (s = 0.5) and 600 (s = 0.25) at ±0.2 bits | *arith* n = (1.96/(0.2·ln 2))²·(1−s)/s = 199.9 and 599.8 |
 
 ## §12 Worked examples (was §13)
@@ -152,12 +160,13 @@ Tables 2 (mini-Battleship), 3 (engineering), 4 (coverage) and S1 (Lean, in the s
 |---|---|
 | abstract: 200 words (math counted as one word) | word count of the abstract in `main.tex` |
 | §5.2 / §12 knowledge-conversion example: BSC_0.1 reading of the generator, Λ = 1.8, R(P_Z) = 0.848; s*_Z = 0.7675; s0(π_μ) = 0.75; κ*_μ = 0.049; K*_Z = 0.033; κ^av = κ̄(Bayes) = 0.082; bound 0.848 + 0.049 = 0.897 | EE `knowledge_conversion` (s_star_Z, K_star_Z 0.03328, kappa_star_mu 0.04891, available 0.08219); *arith* 0.75/2^0.0333 check |
-| §5.2 four agents: ignores data L^Z_int = 0.033 (d_H max 0.788); trusts data L^Z_int = 0 (d_H 0.212); wrong design 20%: L^Z_dec = 0.185, κ̄ = −0.103 | EE `knowledge_conversion.agents.*` (identity errors ≤ 1e−16) |
-| knowledge-conversion random checks: 8,000 meta-worlds (half contaminated), 2,000 reduction instances, identity error < 1e−15; identification instance K*_Z = R(P_Z) = 2 | `V3/theory/scripts/knowledge_conversion.py` (exit 0; printed summary) |
+| §5.2 four agents: ignores data L^Z_int = 0.033 (d_H max 0.788); trusts data L^Z_int = 0 (d_H 0.212); uniformly random design with probability 0.2 (the intended one included; `noisy_policy`): L^Z_dec = 0.185, κ̄ = −0.103 | EE `knowledge_conversion.agents.*` (identity errors ≤ 1e−16) |
+| knowledge-conversion random checks: 8,000 meta-worlds (half contaminated), 2,000 reduction instances, identity error < 1e−15; identification instance K*_Z = R(P_Z) = 2 | KCJ = `V3/theory/scripts/out/knowledge_conversion.json` (`knowledge_conversion.py`, 4/4 PASS) |
+| §5.2 one trained agent (Thm 5.2(g)): 6,000 meta-worlds (half contaminated), 14,959 training sets; per-z identity/bounds to 1e−15; K*(z) from −1.18 to R + 0.49 bits; 0.19% of training sets above R, 46% negative; averaged and tail forms hold | KCJ `knowledge_conversion_single_training_set` (min_Kz −1.178, max_Kz_minus_R 0.493, frac_z_above_R 0.00187, frac_z_negative 0.463); rendered as macros in `derived_numbers.tex` by `make_tables.py` |
 | §12 engineering: κ_q = κ* = 0.206, L_dec^0 = 0.191, κ = 0.015 (decision noise 0.2) | EE `agents.decision_noise_0.2` (kappa_q 0.20645, L_dec0 0.19110, kappa 0.01535) |
-| §11 fixed-set luck test: 10 atypical boards × 10 plays, 400 sessions; set success 0.402; mean Y−χ̂Υ 0.400 (z = −0.7); Z, Z−χ̂Υ 0.494 (z ≈ 109) | MS `luck_fixed_set_only_Y_adjusted_unbiased` (set_success 0.40168, mean_Y_adj 0.40016, z_Y_adj −0.68, mean_Z_adj 0.49354, z_Z_adj 109.8) |
+| §11 fixed-set luck test: 10 atypical boards × 10 plays, 400 sessions; set success 0.402; mean Y−χ̂Υ 0.400 (z = −0.9); Z, Z−χ̂Υ 0.494 (z > 100) | MS `luck_fixed_set_only_Y_adjusted_unbiased` (set_success 0.40168, mean_Y_adj 0.39962, z_Y_adj −0.87, mean_Z_adj 0.49386, z_Z_adj 114.5) |
 | §9 / S6 prices of computation: 300 systems; C_dec < 0 in 218 of 6,000 cells (most negative C_dec = −Δ_int = −0.416); Δ_comp ≤ sum in 30,000 triples, strict in 15,171; fixed top-T algorithm non-monotone 11% | AC `compute_price_*` (negative_correction_cases 218; pairs 30000, strict 15171; frac 0.1133) |
 | S2 α-control for [0,1] gains: 20,000 further instances incl. s = 1, α < 1 | CC `alpha_control_*` |
 | §7 Birkhoff–Hopf contraction tanh(ln2·Δ/4): 20,000 random kernels, no violation | CC `birkhoff_hopf` |
 | S3 innate example: uniform-prior action values 0.3, 1/3, 0.267 (unique ignorant action) | *arith* with S = diag(0.9, 1, 0.8); CC |
-| §15 / S1: 180 audited theorems (172 + 8 circuit); coverage: 59 entries (41 main, 17 supplement, strip), 42 with Lean part, 17 paper only | `lean/axioms_output.txt`; LC |
+| §15 / S1: 181 audited theorems (173 + 8 circuit); coverage: 59 entries (41 main, 17 supplement, strip), 42 with Lean part, 17 paper only | `lean/axioms_output.txt`; LC |

@@ -1,12 +1,12 @@
 \begin{table}[!tb]\centering\footnotesize
 \resizebox{\textwidth}{!}{\begin{tabular}{@{}lrcccc@{}}\toprule
 agent (true $\Lint$, $\Ldec$) & $n_s$ & $\Gamma$: delta / pct / BCa & $\Gamma$ CP, realised (width) & $\Lint$: delta / pct / BCa & $\Ldec$: delta / pct / BCa\\\midrule
-trusting + decision noise (0.0009, 0.217) & 50 & 0.92 / 0.92 / 0.93 & 0.96 (0.86) & 0.82 / 0.81 / 0.81 & 0.93 / 0.93 / 0.93\\
- & 100 & 0.95 / 0.93 / 0.93 & 0.97 (0.60) & 0.88 / 0.87 / 0.95 & 0.95 / 0.93 / 0.93\\
- & 400 & 0.95 / 0.96 / 0.95 & 0.96 (0.29) & 0.91 / 0.92 / 0.94 & 0.95 / 0.95 / 0.96\\
-conservative ($\gamma=0.5$) (0.0042, 0.000) & 50 & 0.94 / 0.93 / 0.94 & 0.95 (0.74) & 0.83 / 0.83 / 0.90 & 1 (width 0)\\
- & 100 & 0.96 / 0.95 / 0.96 & 0.95 (0.50) & 0.90 / 0.90 / 0.93 & 1 (width 0)\\
- & 400 & 0.94 / 0.94 / 0.94 & 0.95 (0.25) & 0.94 / 0.93 / 0.96 & 1 (width 0)\\
+trusting + decision noise (0.0009, 0.217) & 50 & 0.94 / 0.93 / 0.94 & 0.97 (0.86) & 0.82 / 0.82 / 0.80 & 0.94 / 0.94 / 0.94\\
+ & 100 & 0.94 / 0.94 / 0.94 & 0.96 (0.59) & 0.88 / 0.88 / 0.95 & 0.94 / 0.94 / 0.94\\
+ & 400 & 0.95 / 0.95 / 0.95 & 0.95 (0.29) & 0.93 / 0.94 / 0.95 & 0.95 / 0.95 / 0.95\\
+conservative ($\gamma=0.5$) (0.0042, 0.000) & 50 & 0.95 / 0.95 / 0.96 & 0.98 (0.74) & 0.85 / 0.85 / 0.91 & 1 (width 0)\\
+ & 100 & 0.94 / 0.94 / 0.95 & 0.95 (0.51) & 0.89 / 0.91 / 0.93 & 1 (width 0)\\
+ & 400 & 0.95 / 0.95 / 0.95 & 0.95 (0.25) & 0.94 / 0.94 / 0.95 & 1 (width 0)\\
 \bottomrule\end{tabular}}
-\caption{Coverage of nominal 95\% intervals on a $4\times4$ Battleship testbed (ships 3 and 2; two random tile questions with persistent answer noise 0.2; goal ``the shot hits''; 300 replications, 400 bootstrap draws): delta method, percentile and BCa bootstrap on posterior-expected scores, and Clopper--Pearson on realised binary outcomes (with mean width in bits). Source: \thscript{out/measurement.json} (rendered by \ptscript{make\_tables.py}).}
+\caption{Coverage of nominal 95\% intervals on a $4\times4$ Battleship testbed (ships 3 and 2; two random tile questions with persistent answer noise 0.2; goal ``the shot hits''; 2{,}000 replications, 1{,}000 bootstrap draws; Monte-Carlo standard error of every coverage at most 0.009): delta method, percentile and BCa bootstrap on posterior-expected scores, and Clopper--Pearson on realised binary outcomes (with mean width in bits). Source: \thscript{out/measurement.json} (rendered by \ptscript{make\_tables.py}).}
 \label{tab:coverage}\end{table}

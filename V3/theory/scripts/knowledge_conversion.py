@@ -15,14 +15,29 @@ Q(.|z).  With joint weights W(z, theta) = sum_phi mu(phi) P_Z(z|phi[,theta]) pi_
   L^Z_dec >= -max_z d_H(pi_z, rho_z),  L^Z_int + L^Z_dec >= 0,
   uninformative data (R(P_Z) = 0, single generator) => K*_Z = 0 and (L^Z_int, L^Z_dec) = (L_int^0, L_dec^0).
 
+One trained agent (a single training set z): with P(z) = sum_theta W(z,theta), pi_z = W(z,.)/P(z),
+  s*(z) = max_a E_{pi_z} S,  s_q(z) = E_{pi_z} S(., a_rho(z)),  s_rho(z) = sum_a Q(a|z) E_{pi_z} S(., a),
+  kappa(z) = log(s_rho(z)/E s_null), K*(z) = log(s*(z)/s_0(pi_mu)):
+  kappa(z) = kappa*_mu + K*(z) - L_int(z) - L_dec(z),  L_int(z) >= 0,  L_know(z) >= 0,
+  L_int(z) <= d_H(pi_z, rho_z),  L_dec(z) >= -d_H(pi_z, rho_z);
+  but K*(z) can be negative or exceed R(P_Z): only sum_z P(z) 2^{K*(z)} = 2^{K*_Z} <= 2^{R(P_Z)} holds, so
+  E_z K*(z) <= K*_Z <= R(P_Z) and P_Z(K*(z) >= R(P_Z) + t) <= 2^{-t} (Markov); kappa_bar = log E_z 2^{kappa(z)}.
+
+Each test draws from its own random stream (seed (31, crc32(test name))), so adding a test changes no other output.
 Checks on random instances (closed and contaminated agents) and prints PASS/FAIL.
 Run: nice -n 19 python knowledge_conversion.py   (-> out/knowledge_conversion.json)
 """
-import json, os
+import json, os, zlib
 import numpy as np
 
 L2 = np.log2
-rng = np.random.default_rng(31)
+rng = None   # set per test by use_stream()
+
+
+def use_stream(name):
+    global rng
+    rng = np.random.default_rng([31, zlib.crc32(name.encode())])
+
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 res = {}
 TOL = 1e-10
@@ -100,6 +115,7 @@ def random_instance(contaminated=False):
 
 
 def random_checks(n=4000):
+    use_stream("random_checks")
     worst = dict(identity=0.0, int_neg=0.0, conv_neg=0.0, int_over_dH=-np.inf, dec_under=-np.inf, K_over_R=-np.inf,
                  K_neg=0.0)
     for contaminated in (False, True):
@@ -122,6 +138,7 @@ def random_checks(n=4000):
 
 def reduction_check(n=2000):
     """single generator, uninformative data: K*_Z = 0 and L^Z = averaged zero-budget losses."""
+    use_stream("reduction_check")
     err = 0.0
     for _ in range(n):
         nth, na, nz = rng.integers(2, 5), rng.integers(2, 5), rng.integers(1, 4)
@@ -147,7 +164,54 @@ def tightness_example():
     check("knowledge_conversion_identification_instance", ok, bayes=bayes, ignore=ignore)
 
 
-random_checks(); reduction_check(); tightness_example()
+def single_run_checks(n=3000):
+    """per-training-set form: what holds for one trained agent, and the failure of the ceiling per z."""
+    use_stream("single_run_checks")
+    worst = dict(identity=0.0, int_neg=0.0, know_neg=0.0, int_over_dH=-np.inf, dec_under=-np.inf,
+                 avg_identity=0.0, jensen_excess=-np.inf, tail_excess=-np.inf, kappa_tail_excess=-np.inf,
+                 kappa_bar_identity=0.0)
+    maxK_over_R = -np.inf; minK = np.inf; n_over = 0; n_neg = 0; nz_total = 0
+    for contaminated in (False, True):
+        for _ in range(n):
+            W, S, rho, Q, pi_mu, pn, Lam = random_instance(contaminated)
+            p = profile(W, S, rho, Q, pi_mu, pn)
+            R = L2(Lam); s0 = p["s0"]; sN = p["s_null"]
+            Pz = W.sum(1); keep = Pz > 0
+            Kz = []; kz = []
+            for z in np.flatnonzero(keep):
+                piz = W[z] / Pz[z]; v = piz @ S
+                u = rho[z] @ S; opt = np.flatnonzero(u >= u.max() - 1e-12)
+                ss, sq, sr = float(v.max()), float(v[opt].mean()), float(Q[z] @ v)
+                K, Li, Ld = L2(ss / s0), L2(ss / sq), L2(sq / sr)
+                kap = L2(sr / sN)
+                worst["identity"] = max(worst["identity"], abs(p["kappa_star"] + K - Li - Ld - kap))
+                worst["int_neg"] = min(worst["int_neg"], Li)
+                worst["know_neg"] = min(worst["know_neg"], Li + Ld)
+                d = dH(piz, rho[z])
+                if np.isfinite(d):
+                    worst["int_over_dH"] = max(worst["int_over_dH"], Li - d)
+                    worst["dec_under"] = max(worst["dec_under"], -d - Ld)
+                Kz.append(K); kz.append(kap)
+                maxK_over_R = max(maxK_over_R, K - R); minK = min(minK, K)
+                n_over += K > R + 1e-12; n_neg += K < -1e-12; nz_total += 1
+            Kz = np.array(Kz); kz = np.array(kz); w = Pz[keep]
+            worst["avg_identity"] = max(worst["avg_identity"], abs(L2(w @ 2.0 ** Kz) - p["K_star"]))
+            worst["kappa_bar_identity"] = max(worst["kappa_bar_identity"], abs(L2(w @ 2.0 ** kz) - p["kappa_bar"]))
+            worst["jensen_excess"] = max(worst["jensen_excess"], float(w @ Kz) - p["K_star"], p["K_star"] - R)
+            for t in (0.0, 0.25, 0.5, 1.0, 2.0):
+                worst["tail_excess"] = max(worst["tail_excess"], float(w[Kz >= R + t - 1e-12].sum()) - 2.0 ** -t)
+                worst["kappa_tail_excess"] = max(worst["kappa_tail_excess"],
+                                                 float(w[kz >= p["kappa_star"] + R + t - 1e-12].sum()) - 2.0 ** -t)
+    ok = (worst["identity"] < 1e-10 and worst["int_neg"] > -TOL and worst["know_neg"] > -TOL
+          and worst["int_over_dH"] < TOL and worst["dec_under"] < TOL and worst["avg_identity"] < 1e-10
+          and worst["kappa_bar_identity"] < 1e-10 and worst["jensen_excess"] < TOL and worst["tail_excess"] < TOL
+          and worst["kappa_tail_excess"] < TOL and maxK_over_R > 0 and minK < 0)
+    check("knowledge_conversion_single_training_set", ok, instances=2 * n, training_sets=nz_total,
+          max_Kz_minus_R=maxK_over_R, min_Kz=minK, frac_z_above_R=n_over / nz_total, frac_z_negative=n_neg / nz_total,
+          **worst)
+
+
+random_checks(); reduction_check(); tightness_example(); single_run_checks()
 os.makedirs(OUT, exist_ok=True)
 json.dump(res, open(os.path.join(OUT, "knowledge_conversion.json"), "w"), indent=1, default=float)
 print(sum(r["pass_"] for r in res.values()), "/", len(res), "PASS")

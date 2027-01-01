@@ -30,7 +30,7 @@ coverage study R = 300, B = 400). Interpretation numerics: `theory/interp/random
 | 12.2 identification | **PROVED**: from (θ,h,a): Γ, L_acq, L_conv identified; L_int, L_dec need belief reports; κ needs the K = 0 probe; Γ*_K only by computation or bracket | V `split_not_identified` | new |
 | 12.3 Rao–Blackwell scores | **PROVED**: unbiased, variance lower by E Var(S∣h,a) (= E v(1−v) for binary goals); variance ratio 0.05–0.12; biased on fixed (non-prior) evaluation sets (finding) | V `rb_unbiased`, `rb_second_moment` | known principle (Rao–Blackwell; Zinkevich et al. 2006; AIVAT 2018); application new |
 | 12.4 answer-luck adjustment | **PROVED**: luck martingale M has E[M∣θ] = 0, so Y − βM is unbiased (even on fixed sets) with variance factor 1−ρ²; posterior scores already remove most answer luck (finding) | — | control variates known (AIVAT); application new |
-| 12.5 CI coverage | **DONE** (simulation): Γ and L_dec covered (0.92–0.97); near-zero L_int under-covered at n_s ≤ 100 (0.81–0.90), BCa at n_s ≥ 400 recommended | — | methods known; study new |
+| 12.5 CI coverage | **DONE** (simulation, 2,000 replications, MC SE ≤ 0.009): Γ and L_dec covered (0.93–0.96); near-zero L_int: delta/percentile under-cover at n_s ≤ 100 (0.82–0.91), BCa under-covers at n_s = 50 and is near nominal from n_s ≈ 100 | — | methods known; study new |
 | 5.2 five-term identity | identity + signs | V `five_term_identity` | identity elementary |
 
 ---------------------------------------------------------------------------------------------------------
@@ -478,27 +478,27 @@ chosen from the past answers (earlier bits) and coins, so ξ_{x_t} is independen
 E[ξ_{x_t} − ε | past, θ] = 0: M is a sum of at most K bounded martingale differences (optional stopping).
 (b) Standard control-variate algebra. ∎
 **Numerics** (300 salt realisations × 100 items, `measurement.py`): realised scores: corr(Y, M) = −0.52, SD of the
-per-salt estimate 0.048 → 0.041 after adjustment; posterior scores: SD 0.0118 (4× smaller than Y) and the
-adjustment changes it by < 2%. **Finding:** posterior-expected scoring already removes most answer luck; the
+per-salt estimate 0.046 → 0.040 after adjustment; posterior scores: SD 0.0122 (almost 4× smaller than Y) and the
+adjustment changes it by < 3%. **Finding:** posterior-expected scoring already removes most answer luck; the
 adjustment matters for realised outcomes (humans, families without exact posteriors). Known/new: control variates
 for luck in poker evaluation (DIVAT; AIVAT, Burch et al. 2018); the martingale construction for persistent noisy
 answers is new as stated.
 
-### 12.5 CI coverage — DONE (simulation; `measurement.py`, R = 300 replications, B = 400 bootstrap draws)
+### 12.5 CI coverage — DONE (simulation; `measurement.py`, R = 2,000 replications, B = 1,000 bootstrap draws; each cell its own random stream; MC SE ≤ 0.009)
 
 | agent (true L_int, L_dec) | n_s | Γ: delta / pct / BCa | Γ CP (realised) | L_int: delta / pct / BCa | L_dec: delta / pct / BCa |
 |---|---|---|---|---|---|
-| trusting+noise (0.0009, 0.217) | 50 | 0.92 / 0.92 / 0.93 | 0.96 (width 0.86) | 0.82 / 0.81 / 0.81 | 0.93 / 0.93 / 0.93 |
-| | 100 | 0.95 / 0.93 / 0.93 | 0.97 (0.60) | 0.88 / 0.87 / 0.95 | 0.95 / 0.93 / 0.93 |
-| | 400 | 0.95 / 0.96 / 0.95 | 0.96 (0.29) | 0.91 / 0.92 / 0.94 | 0.95 / 0.95 / 0.96 |
-| conservative (0.0042, 0) | 50 | 0.94 / 0.93 / 0.94 | 0.95 (0.74) | 0.83 / 0.83 / 0.90 | 1 (width 0: B = C exactly) |
-| | 100 | 0.96 / 0.95 / 0.96 | 0.95 (0.50) | 0.90 / 0.90 / 0.93 | 1 |
-| | 400 | 0.94 / 0.94 / 0.94 | 0.95 (0.25) | 0.94 / 0.93 / 0.96 | 1 |
+| trusting+noise (0.0009, 0.217) | 50 | 0.94 / 0.93 / 0.94 | 0.97 (width 0.86) | 0.82 / 0.82 / 0.80 | 0.94 / 0.94 / 0.94 |
+| | 100 | 0.94 / 0.94 / 0.94 | 0.96 (0.59) | 0.88 / 0.88 / 0.95 | 0.94 / 0.94 / 0.94 |
+| | 400 | 0.95 / 0.95 / 0.95 | 0.95 (0.29) | 0.93 / 0.94 / 0.95 | 0.95 / 0.95 / 0.95 |
+| conservative (0.0042, 0) | 50 | 0.95 / 0.95 / 0.96 | 0.98 (0.74) | 0.85 / 0.85 / 0.91 | 1 (width 0: B = C exactly) |
+| | 100 | 0.94 / 0.94 / 0.95 | 0.95 (0.51) | 0.89 / 0.91 / 0.93 | 1 |
+| | 400 | 0.95 / 0.95 / 0.95 | 0.95 (0.25) | 0.94 / 0.94 / 0.95 | 1 |
 
 RB-based Γ intervals have width 0.04–0.16 bits vs 0.25–0.86 for the exact interval on realised binary outcomes.
-Recommendations: Γ and L_dec — delta or BCa from posterior scores; near-zero L_int (rare decisive histories) —
-BCa with n_s ≥ 400 or a one-sided upper bound; realised binary outcomes — Clopper–Pearson transformed (covers,
-5–7× wider). Consistent with the interp note's mini-Battleship study (0.76–0.78 at n = 100).
+Recommendations: Γ and L_dec — delta, percentile or BCa from posterior scores; near-zero L_int (rare decisive
+histories) — BCa with n_s ≥ 100 or a one-sided upper bound (delta/percentile under-cover at n_s ≤ 100, BCa at
+n_s = 50); realised binary outcomes — Clopper–Pearson transformed (covers, 4–7× wider).
 
 | # | statement | proof / Lean | known / new |
 |---|---|---|---|
@@ -539,7 +539,7 @@ term (one line), 8.4 (finite-α Rényi), 10.11(a),(b),(e), 11.5 (mutual informat
 | item | status | script / Lean | paper |
 |---|---|---|---|
 | 10.11 prices of computation | **REVISED.** Explicit computation model (acquisition class 𝒮_{T_a} by planning cost; belief-representation class ℬ_{T_i}; decision class 𝒟_{T_d}). Prices are *chained*: Δ_acq = log s*_K/s*(𝒮_{T_a}); Δ_int = log s*(𝒮_{T_a})/s*(𝒮_{T_a},ℬ_{T_i}, unbounded decision); Δ_dec measured against the best *unbounded* decision map of the same class. Each ≥ 0, nonincreasing, vanishes at full budget. The old signed Δ_dec is renamed the decision-stage correction C_dec ∈ [−Δ_int, 0] (not a price). Agent-relative residuals (c) ≥ 0. Joint ≤ sum (d). Stage split depends on belief representation (e); inversion example reworded. | `anatomy_compute.py` (`compute_price_*`, 218/6000 negative C_dec; 15,171/30,000 strict in (d)); V `pipeline_price_le` (log algebra) | Thm 9.3, S6 |
-| 12.3(a) luck adjustment | **CORRECTED.** E[Υ|θ]=0 for closed agents, so Y−χΥ is unbiased conditionally on θ (fixed sets); Z−χΥ only for prior draws. The earlier claim for Z on fixed sets was false. | `measurement.py` `fixed_set_luck` (Y_adj 0.400 vs 0.402, z=−0.7; Z_adj 0.494, z≈110) | Thm 11.3 |
+| 12.3(a) luck adjustment | **CORRECTED.** E[Υ|θ]=0 for closed agents, so Y−χΥ is unbiased conditionally on θ (fixed sets); Z−χΥ only for prior draws. The earlier claim for Z on fixed sets was false. | `measurement.py` `fixed_set_luck` (Y_adj 0.400 vs 0.402, z=−0.9; Z_adj 0.494, z≈115) | Thm 11.3 |
 | closed agents | Definition added (action depends on θ only through the transcript and independent coins). Needed for κ ≤ κ*, L_conv ≥ 0, L_int⁰+L_dec⁰ ≥ 0, RB unbiasedness; contamination treated separately (knowledge theorem (e), certificate with realised outcomes). | Lean: policies typed on transcripts | Def 2.4 |
 | knowledge conversion | **NEW, PROVED.** Meta-world W(z,θ)=Σ_φ μ(φ)P_Z(z|φ)π_φ(θ). s*_Z = Bayes value after the data, s_{q,Z} = value of acting on ρ_z. Identity κ̄ = κ*_μ + K*_Z − L^Z_int − L^Z_dec; 0 ≤ K*_Z ≤ R(P_Z); 0 ≤ L^Z_int ≤ log Σ_z w_z 2^{d_H(π_z,ρ_z)} ≤ max_z d_H; L^Z_dec ≥ −max_z d_H; L_know ≥ 0 for closed agents; reduces to κ = κ* − L_int⁰ − L_dec⁰ when P_Z is uninformative. | `knowledge_conversion.py` (8,000 + 2,000 instances); `engineering_example.py` (`knowledge_conversion`); V `knowledge_conversion`, `knowledge_conversion_hilbert`, `meta_val` | Thm 5.2, §12 |
 | 4.4 α-control for [0,1] gains | **PROOF WRITTEN** (auxiliary Bernoulli Z, data processing for D_α, Sibson minimisation; α=∞ and s=1 cases). | `core_checks.py` `alpha_control_bound_unit_gains` | S2 |
@@ -547,4 +547,13 @@ term (one line), 8.4 (finite-α Rényi), 10.11(a),(b),(e), 11.5 (mutual informat
 | regret_bregman | **ENCODED** with the Bayes value G = sup' and the subgradient property (no longer a definitional identity). | V/I `regret_bregman`, `bayesG`, `val_le_sup` | Prop 7.3 |
 | tie convention | ignorant action = uniform mixture over π_∅-optimal actions (Def 2.3); innate example made tie-free. | `core_checks.py`, `measurement.py` | Def 2.3 |
 
-Axiom audit: 180 theorems (172 papers + 8 circuit), standard axioms only.
+Round-2 revision (referee report `V3/reviews/round2/R_round2.md`):
+
+| item | status | evidence | paper |
+|---|---|---|---|
+| knowledge conversion, one trained agent | **NEW, PROVED.** Per training set z (π_z the Bayes predictive prior after z): identity κ(z) = κ*_μ + K*(z) − L_int(z) − L_dec(z); L_int(z) ≥ 0, L_know(z) ≥ 0, L_int(z) ≤ d_H(π_z,ρ_z), L_dec(z) ≥ −d_H(π_z,ρ_z). The ceiling fails per z (K*(z) from −1.18 bits to R + 0.49 bits on random meta-worlds) and holds only on average: Σ_z P(z) 2^{K*(z)} = 2^{K*_Z} ≤ 2^R, E K*(z) ≤ K*_Z ≤ R, P(K*(z) ≥ R + t) ≤ 2^{−t}, P(κ(z) ≥ κ_innate + R + t) ≤ 2^{−t}; κ̄ = log E 2^{κ(z)}. Identifying κ̄ needs independent training runs on generators drawn from μ, or a model of π_z. | `knowledge_conversion.py` `knowledge_conversion_single_training_set` (6,000 meta-worlds, 14,959 training sets); V `knowledge_single_run_tail` (tail bound) | Thm 5.2(g) |
+| definition of s | s = E S(θ,a) under the joint law (outside input included); s = Σ_h m(h) Σ_a Q(a|h) v_h(a) only for closed agents. Closedness added to Prop 3.3(i),(iv), Thm 7.1(i) (L_dec ≥ −max d_H), §8 intro, S4 population form. | — | Def 2.5 |
+| measurement reproducibility | every test of `measurement.py` and `knowledge_conversion.py` draws from its own named random stream; coverage table recomputed with 2,000 replications × 1,000 bootstrap draws (MC SE ≤ 0.011); `build.sh --check` re-runs all scripts and diffs the outputs. | `measurement.json` | Table 4, §11.4 |
+| prices of computation | Δ_int, C_dec, Δ_dec hold for every choice of maximizers; the representation statement is a remark (no conservation law). | — | Thm 9.3, Rem 9.4 |
+
+Axiom audit: 181 theorems (173 papers + 8 circuit), standard axioms only.

@@ -1,9 +1,9 @@
 # Lean formalisation report — A Mathematical Theory of Intelligence
 
 **Status (final submission version): `lake build` succeeds; no `sorry`, `admit`, new `axiom` or `native_decide`.
-`Axioms.lean` audits 180 theorems (124 for the P1 results and the Battleship running example — Theory,
+`Axioms.lean` audits 181 theorems (124 for the P1 results and the Battleship running example — Theory,
 Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Alpha, Coding —, 12 for the P4 price-of-computation
-core — Compute —, 14 for interpretation vs decision — Interp —, 22 for the V3 decomposition, knowledge, knowledge
+core — Compute —, 14 for interpretation vs decision — Interp —, 23 for the V3 decomposition, knowledge, knowledge
 conversion, measurement and uniqueness of control — Decomp, `V3/theory/THEOREMS.md` — and 8 for the circuit
 checker of the companion benchmark);
 every one depends only on `propext`, `Classical.choice`, `Quot.sound` (or a subset).**
@@ -104,7 +104,7 @@ export PATH=$HOME/.local/mamba/root/envs/git/bin:$HOME/.elan/bin:$PATH
 cd lean/MTI
 lake build                      # library MTI: Theory, Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Alpha, Coding, Compute, Interp, Decomp, Circuit
 lake build circuit_eval         # executable
-lake env lean Axioms.lean > ../axioms_output.txt   # #print axioms for 180 theorems
+lake env lean Axioms.lean > ../axioms_output.txt   # #print axioms for 181 theorems
 grep -rnwE 'sorry|admit|axiom|native_decide' MTI/*.lean *.lean   # no output
 ```
 
@@ -566,6 +566,7 @@ table (`shot_strip`, `mem_occupied_strip`) and `norm_num` on the resulting ratio
 'MTI.Decomp.meta_val' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Decomp.knowledge_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Decomp.knowledge_conversion_hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.knowledge_single_run_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Decomp.bv_null' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Decomp.zero_budget_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Decomp.wrong_prior_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -740,24 +741,25 @@ log-score results of interpretation.md are paper proofs only (checked numericall
 
 | V3 result | Lean | line |
 |---|---|---|
-| five-term identity log(s/s_∅) = κ* + Γ*_K − L_acq − L_int − L_dec (log algebra; orderings are hypotheses, discharged by `sqv_le_bv`, `sav_le_bv`, `le_blindValue`, `blindValue_le_bayesValue`) | `five_term_identity` | Decomp.lean:46 |
-| s₀ of the meta-world = s₀(π_μ) | `blindValue_meta` | Decomp.lean:71 |
-| knowledge theorem E s_ρ ≤ Λ(P_Z) s₀(π_μ) (instance of T1) | `knowledge_theorem` | Decomp.lean:85 |
-| contamination form (data depend on (φ,θ)) | `knowledge_theorem_joint` | Decomp.lean:97 |
-| meta-level values are values of the predictive joint weights W(z,θ) | `meta_val` | Decomp.lean:121 |
-| **knowledge conversion**: κ̄ = κ*_μ + K*_Z − L^Z_int − L^Z_dec with 0 ≤ K*_Z ≤ R(P_Z), L^Z_int ≥ 0, L^Z_int + L^Z_dec ≥ 0 (inequalities proved, not assumed) | `knowledge_conversion` | Decomp.lean:142 |
-| knowledge conversion, Hilbert bound: s*_Z ≤ C s_{q,Z}, E s_ρ ≤ C s_{q,Z} | `knowledge_conversion_hilbert` | Decomp.lean:196 |
-| Bayes value at budget 0 = blind value | `bv_null` | Decomp.lean:228 |
-| zero-budget reduction κ = κ* − L_int⁰ − L_dec⁰ (the K = 0 policy Q : A → ℝ is θ-independent; `aq` is any action, ρ-optimality is not encoded) | `zero_budget_reduction` | Decomp.lean:236 |
-| wrong prior, right likelihood: s*_τ ≤ c₁c₂ s_q for every goal and channel | `wrong_prior_bound` | Decomp.lean:272 |
-| instance: split (L_int, L_dec) not identified | `split_not_identified` | Decomp.lean:313 |
-| instance: negative decision loss | `negative_decision_loss` | Decomp.lean:327 |
-| Rao–Blackwell unbiasedness | `rb_unbiased` | Decomp.lean:358 |
-| Rao–Blackwell second-moment bound (Cauchy–Schwarz) | `rb_second_moment` | Decomp.lean:371 |
-| hybrid telescoping (abstract: any positive nonincreasing sequence; the content x_t = E V*(h_t) is on paper) | `hybrid_telescope` | Decomp.lean:399 |
-| per-step split (three-real log algebra) | `step_split` | Decomp.lean:410 |
-| chained prices of computation and decision-stage correction (log algebra; orderings are hypotheses) | `pipeline_price_le` | Decomp.lean:429 |
-| **uniqueness of Γ** under (A1)–(A4) on (0,1]² | `gamma_unique` | Decomp.lean:462 |
+| five-term identity log(s/s_∅) = κ* + Γ*_K − L_acq − L_int − L_dec (log algebra; orderings are hypotheses, discharged by `sqv_le_bv`, `sav_le_bv`, `le_blindValue`, `blindValue_le_bayesValue`) | `five_term_identity` | Decomp.lean:48 |
+| s₀ of the meta-world = s₀(π_μ) | `blindValue_meta` | Decomp.lean:73 |
+| knowledge theorem E s_ρ ≤ Λ(P_Z) s₀(π_μ) (instance of T1) | `knowledge_theorem` | Decomp.lean:87 |
+| contamination form (data depend on (φ,θ)) | `knowledge_theorem_joint` | Decomp.lean:99 |
+| meta-level values are values of the predictive joint weights W(z,θ) | `meta_val` | Decomp.lean:123 |
+| **knowledge conversion**: κ̄ = κ*_μ + K*_Z − L^Z_int − L^Z_dec with 0 ≤ K*_Z ≤ R(P_Z), L^Z_int ≥ 0, L^Z_int + L^Z_dec ≥ 0 (inequalities proved, not assumed) | `knowledge_conversion` | Decomp.lean:144 |
+| knowledge conversion, Hilbert bound: s*_Z ≤ C s_{q,Z}, E s_ρ ≤ C s_{q,Z} | `knowledge_conversion_hilbert` | Decomp.lean:198 |
+| knowledge conversion for one trained agent: training sets with K*(z) ≥ R(P_Z) + log c have probability ≤ 1/c (the ceiling holds only on average over training runs) | `knowledge_single_run_tail` | Decomp.lean:227 |
+| Bayes value at budget 0 = blind value | `bv_null` | Decomp.lean:281 |
+| zero-budget reduction κ = κ* − L_int⁰ − L_dec⁰ (the K = 0 policy Q : A → ℝ is θ-independent; `aq` is any action, ρ-optimality is not encoded) | `zero_budget_reduction` | Decomp.lean:289 |
+| wrong prior, right likelihood: s*_τ ≤ c₁c₂ s_q for every goal and channel | `wrong_prior_bound` | Decomp.lean:325 |
+| instance: split (L_int, L_dec) not identified | `split_not_identified` | Decomp.lean:366 |
+| instance: negative decision loss | `negative_decision_loss` | Decomp.lean:380 |
+| Rao–Blackwell unbiasedness | `rb_unbiased` | Decomp.lean:411 |
+| Rao–Blackwell second-moment bound (Cauchy–Schwarz) | `rb_second_moment` | Decomp.lean:424 |
+| hybrid telescoping (abstract: any positive nonincreasing sequence; the content x_t = E V*(h_t) is on paper) | `hybrid_telescope` | Decomp.lean:452 |
+| per-step split (three-real log algebra) | `step_split` | Decomp.lean:463 |
+| chained prices of computation and decision-stage correction (log algebra; orderings are hypotheses) | `pipeline_price_le` | Decomp.lean:482 |
+| **uniqueness of Γ** under (A1)–(A4) on (0,1]² | `gamma_unique` | Decomp.lean:515 |
 
 Substantive: `gamma_unique`, `knowledge_theorem(_joint)`, `knowledge_conversion(_hilbert)`, `wrong_prior_bound`, `rb_*`.
 Log algebra with the content in hypotheses: `five_term_identity`, `zero_budget_reduction`, `hybrid_telescope`, `step_split`,
