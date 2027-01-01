@@ -1,0 +1,64 @@
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\caption{Lean coverage of every numbered result (names below the namespace \lean{MTI}; ``---'' means a paper proof only). The third column says which part is machine-checked. Generated and checked against \file{lean/axioms\_output.txt} by \file{V3/paper\_T/scripts/lean\_coverage.py}.}\label{tab:lean}\\
+\toprule result & name & Lean declarations & checked part\\\midrule\endfirsthead
+\toprule result & name & Lean declarations & checked part\\\midrule\endhead
+\ref{thm:experience} & Experience theorem & \lean{experience\_theorem}, \lean{experience\_theorem\_det}, \lean{control\_le\_revelation\_log} & full\\
+\ref{cor:card} & Cardinality & \lean{one\_le\_revelation}, \lean{revelation\_le\_card}, \lean{revelation\_det} & multiplicative forms\\
+\ref{thm:attainable} & Attainable control & \lean{success\_le\_bayesValue}, \lean{bayesValue\_attained}, \lean{blindValue\_le\_bayesValue}, \lean{bayesValue\_le\_revelation\_mul} & full\\
+\ref{prop:tight-any} & Identification attains $R$ & \lean{ml\_attains}, \lean{tightness} & first sentence; $2^k$ instance\\
+\ref{thm:chain} & Adaptive chain rule & \lean{chain\_rule\_bound}, \lean{chain\_rule\_rounds} & product forms\\
+\ref{thm:tree} & Path-maximum chain rule & \lean{DTree.revelation\_tree\_le}, \lean{DTree.revelation\_tree\_le\_paths}, \lean{DTree.tree\_experience\_theorem} & product forms\\
+\ref{lem:random} & Private randomness & \lean{randomized\_experience\_theorem}, \lean{revelation\_coinMix\_le}, \lean{revelation\_indep\_coin} & full\\
+\ref{thm:sequential} & Sequential experience theorem & \lean{DTree.sequential\_experience\_theorem} & deterministic agents\\
+\ref{cor:battleship} & Battleship ceiling & \lean{Battleship.battleship\_ceiling}, \lean{Battleship.battleship\_ceiling\_pow}, \lean{Battleship.shot\_revelation\_le}, \lean{Battleship.question\_revelation\_le\_two}, \lean{Battleship.first\_shot\_revelation\_le} & deterministic, fixed schedule\\
+\ref{prop:mi} & $I\le R$ & --- & paper proof (known)\\
+\ref{prop:fano} & Generalized Fano & --- & paper proof (known)\\
+\ref{thm:unique} & Uniqueness of control & \lean{Decomp.gamma\_unique}, \lean{revelation\_tensor} & uniqueness; product facts for $s_0,s^*$ on paper\\
+\ref{thm:nonunique} & Axioms admit a continuum & \lean{revelation\_tensor}, \lean{R\_garble\_le}, \lean{revelation\_id\_bool} & (i) for $R$ only\\
+\ref{thm:charR} & Operational characterization of $R$ & \lean{revelation\_isGreatest}, \lean{prior\_uniform\_attains}, \lean{success\_le\_blind\_mul\_revelation\_garble}, \lean{kAction\_bound}, \lean{kAction\_attained}, \lean{revelation\_two\_rows} & (i)--(ii); (iii)--(iv) paper\\
+\ref{thm:alphacontrol} & $\alpha$-control bound & --- & paper proof (known)\\
+\ref{thm:twolevel} & Two levels & \lean{revelation\_tensor}, \lean{revelation\_bec}, \lean{bec\_shannon\_lt\_R} & (a) and fogged-shot facts; (b)--(c) paper\\
+\ref{thm:five} & Exact decomposition & \lean{Decomp.five\_term\_identity}, \lean{Interp.interp\_identity}, \lean{Interp.sqv\_le\_bv}, \lean{Interp.sav\_le\_bv} & identity and signs\\
+\ref{prop:dec-sign} & Sign of decision loss & \lean{Interp.sav\_consistent}, \lean{Decomp.negative\_decision\_loss}, \lean{Interp.agent\_gain\_avg} & (i)--(iii); (iv) paper\\
+\ref{thm:zero} & Zero-budget reduction & \lean{Decomp.zero\_budget\_reduction}, \lean{Decomp.bv\_null}, \lean{Decomp.wrong\_prior\_bound} & identity, signs, (ii)--(iii); (i),(iv) numerics\\
+\ref{thm:dual} & Sequential decomposition & \lean{Decomp.hybrid\_telescope}, \lean{Decomp.step\_split} & (a)--(b) abstract form; (c)--(f) paper\\
+\ref{thm:knowledge} & Knowledge theorem & \lean{Decomp.knowledge\_theorem}, \lean{Decomp.knowledge\_theorem\_joint}, \lean{Decomp.blindValue\_meta}, \lean{certificate\_pre} & (a),(d),(e); (b) innate term paper\\
+\ref{prop:certificate} & Certificate of outside knowledge & \lean{certificate}, \lean{certificate\_pre} & expectation form; statistical form paper\\
+\ref{cor:wrongprior} & Wrong-prior propagation & \lean{Interp.wrong\_prior\_ratio}, \lean{Decomp.wrong\_prior\_bound} & prior part; likelihood and tempering paper\\
+\ref{thm:value} & Value of $r$ revealable bits & \lean{revelation\_garble\_le}, \lean{bayes\_recommendation}, \lean{recValue\_le\_bayesValue}, \lean{budget\_value\_le}, \lean{bayesValue\_le\_full}, \lean{revelation\_mix\_le}, \lean{budget\_mix}, \lean{det\_channel\_menu} & (i) principle, (ii) bound, mixing, (iv) menus; LP form, corner test paper\\
+\ref{cor:acqcap} & Acquisition capped by $V$ & \lean{budget\_value\_le} & via (i); rest paper\\
+\ref{prop:value-cases} & Exact cases and a gap & \lean{ident\_value}, \lean{subset\_gap} & (a), (b) $K_4$; (c) paper\\
+\S\ref{sec:strip} & Strip Battleship & \lean{Battleship.strip\_blind}, \lean{Battleship.strip\_full}, \lean{Battleship.strip\_question}, \lean{Battleship.strip\_value\_le}, \lean{Battleship.strip\_shot} & values; LP check numerics\\
+\ref{prop:goaldep} & Goal-dependent exploration & --- & paper proof\\
+\ref{prop:greedy} & No greedy guarantee & --- & paper proof\\
+\ref{thm:hilbert} & Hilbert bound and tightness & \lean{Interp.hilbert\_bound}, \lean{Interp.interp\_bound\_avg}, \lean{Interp.agent\_gain\_avg}, \lean{Interp.hilbert\_tight} & (i)--(ii) same support; (iii) paper\\
+\ref{thm:goalbound} & Goal-coarsened bound & \lean{Interp.goal\_bound} & first two inequalities\\
+\ref{thm:alphainterp} & $\alpha$-interpretation bound & --- & paper proof\\
+\ref{prop:bregman} & Regret is Bregman & \lean{Interp.regret\_bregman} & identity; TV bounds paper\\
+\ref{prop:logscore} & Log-score decomposition & --- & paper proof (known)\\
+\ref{prop:subjective} & Subjective decision loss & --- & paper proof\\
+\ref{thm:action} & Action theorem & \lean{control\_converse}, \lean{control\_converse\_avg}, \lean{input\_output}, \lean{input\_output\_sharp} & full\\
+\ref{prop:gT} & Bounded control & \lean{Compute.chain\_value\_later}, \lean{Compute.chain\_value\_earlier}, \lean{Compute.chain\_bayes\_later}, \lean{Compute.control\_decomposition} & (iv) two-block; (i)--(iii),(v) paper\\
+\ref{thm:prices} & Per-component prices & \lean{Decomp.pipeline\_price\_le} & (d); (a)--(c),(e) paper/numerics\\
+\ref{thm:count} & Transcript count & \lean{Compute.card\_image\_run\_le}, \lean{Compute.lsum\_succ}, \lean{Compute.LdimLe.mono} & binary, deterministic\\
+\ref{thm:simpriced} & Simulator-priced control & \lean{Compute.sim\_priced\_control}, \lean{Compute.det\_experience}, \lean{Compute.needle\_ldim}, \lean{Compute.needle\_control} & deterministic binary calls; needle class\\
+\ref{thm:reschain} & Resource chain rule & \lean{Compute.chain\_value\_later} & two-block form (i); rest paper\\
+\ref{thm:memory} & Memory binds & --- & paper proof (Raz known)\\
+\ref{prop:oracle} & Oracle versus computation & --- & paper proof (conditional)\\
+\ref{thm:coding} & Uncooperative coding theorem & \lean{Coding.lagrangian\_converse}, \lean{Coding.converse\_convexity}, \lean{Coding.MStrat.sim\_dist}, \lean{Coding.MStrat.sim\_cost}, \lean{Coding.sum\_resample}, \lean{Coding.expected\_budget\_counterexample}, \lean{Coding.noiseless\_cell\_lagrangian} & (a) Lagrangian form, (d); (b)--(c) paper\\
+\ref{thm:coopbound} & Cooperative bound & --- & paper proof\\
+\ref{thm:anatomy} & Decomposition of the price & \lean{Coding.price\_split}, \lean{Coding.zero\_price\_iff} & algebraic identity only\\
+\ref{thm:anatomycomp} & Price by component & --- & paper proof\\
+\ref{cor:strictgap} & Strict gap & --- & paper proof\\
+\ref{prop:grv} & Matched points isolated & \lean{Coding.grv\_garbling\_strict}, \lean{Coding.qary\_grv\_garbling\_strict}, \lean{Coding.qaryEntropy\_max} & key strict inequalities\\
+\ref{prop:erasure} & Erasures & \lean{Coding.erasure\_converse}, \lean{Coding.erasure\_repeat\_cost}, \lean{Coding.erasure\_repeat\_dist}, \lean{Coding.erasure\_repeat\_tight} & converse line and attainment\\
+\ref{prop:noisy} & Noisy probes & --- & paper proof\\
+\ref{prop:universal} & Locality creates the price & --- & paper proof\\
+\ref{prop:adaptivity} & Adaptivity first-order & \lean{Coding.bsc\_potential}, \lean{Coding.bsc\_chord\_lower\_bound} & lower bound in (i)\\
+\ref{prop:oneshot-rates} & One-shot versus rates & \lean{revelation\_tensor} & multiplicativity; rest paper\\
+\ref{thm:ident} & Identification & \lean{Decomp.split\_not\_identified} & (b) instance; rest paper\\
+\ref{thm:rb} & Rao--Blackwellized scores & \lean{Decomp.rb\_unbiased}, \lean{Decomp.rb\_second\_moment} & finite unbiasedness, second moment\\
+\ref{thm:luck} & Answer-luck adjustment & --- & paper proof\\
+\bottomrule
+\end{longtable}}

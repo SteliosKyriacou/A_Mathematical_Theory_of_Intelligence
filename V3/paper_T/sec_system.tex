@@ -1,0 +1,65 @@
+\section{The Agent--World System}
+\label{sec:system}
+
+Unless stated otherwise all sets are finite and nonempty (\supp{9} extends the main bound to measurable spaces). Logarithms are to base 2, so information and control are in bits; $\ln$ is the natural logarithm. Notation is fixed once and used throughout.
+
+\begin{definition}[Task and agent--world system]\label{def:system}
+A \emph{task} consists of a set $\Theta$ of worlds with a \emph{reference prior} $\pi$ (the task generator), a set $A$ of actions and a \emph{goal}, or gain function, $S:\Theta\times A\to[0,1]$, the probability that $a$ achieves the goal in world $\theta$. An \emph{experience channel} is a kernel $P(o\mid\theta)$ to a set $O$ of observations, and a \emph{policy} is a kernel $Q(a\mid o)$. The \emph{success} of the agent is
+\begin{equation}\label{eq:success}
+s(P,Q)=\sum_\theta\pi(\theta)\sum_oP(o\mid\theta)\sum_aQ(a\mid o)\,S(\theta,a).
+\end{equation}
+\end{definition}
+
+All successes below are expectations under $\pi$: $\pi$ is the analyst's model of how tasks arise, and every quantity is relative to it. Identification of the world is $S(\theta,a)=\ind{a=\theta}$; reaching a set $g$ of outcomes through a stochastic world $W_\theta(y\mid a)$ is $S(\theta,a)=\sum_{y\in g}W_\theta(y\mid a)$.
+
+\begin{definition}[Blind value, revealable information, control]\label{def:quantities}
+The \emph{blind value} is $s_0=\max_a\sum_\theta\pi(\theta)S(\theta,a)$. The \emph{revelation factor} and \emph{revealable information} of a channel are
+\begin{equation}\label{eq:revealable}
+\Lk(P)=\sum_{o\in O}\max_{\theta\in\Theta}P(o\mid\theta),\qquad R(P)=\log\Lk(P).
+\end{equation}
+When $s_0>0$ the \emph{control} of an agent with success $s$ is $\Gamma=\log(s/s_0)$ ($-\infty$ if $s=0$).
+\end{definition}
+
+A randomized blind policy is an average of actions and cannot beat $s_0$; a channel whose output does not depend on $\theta$ gives success at most $s_0$. So control measures what experience adds, against a baseline that knows $\pi$ and has unlimited computation. $R$ depends on the prior only through its support (taking the maximum over $\spt\pi$ gives a value that is no larger and for which every result remains valid) and does not depend on the goal. For a stochastic channel $1\le\Lk(P)\le\min(|O|,|\Theta|)$; for a deterministic channel $\Lk$ is the number of observations that can occur. $R$ is the maximal leakage of quantitative information flow \citep{issa2020operational}, the multiplicative Bayes capacity \citep{alvim2020qif}, Sibson's information of order $\infty$ for every full-support prior and the R\'enyi capacity $C_\infty$ \citep{sibson1969,csiszar1995}; $\Lk$ is the Shtarkov sum of universal coding \citep{shtarkov1987universal}. Its units are \emph{worst-case} bits, distinguished from Shannon bits when necessary (Proposition~\ref{prop:fano}).
+
+\begin{definition}[Bayes value and attainable control]\label{def:bayes}
+The \emph{Bayes value} of goal $S$ under channel $P$ is $s^*(S,P)=\max_Qs(P,Q)=\sum_o\max_a\sum_\theta\pi(\theta)P(o\mid\theta)S(\theta,a)$, attained by a deterministic Bayes policy; the \emph{attainable control} is $\Gs(S,P)=\log(s^*(S,P)/s_0)$.
+\end{definition}
+
+In quantitative information flow $s_0$ and $s^*$ are the prior and posterior $g$-vulnerabilities with gain function $g=S$, and $\Gs$ is the multiplicative $g$-leakage \citep{alvim2012gain}.
+
+\subsection{Experiments, histories, beliefs}
+\label{sec:strategies}
+
+An \emph{experiment menu} $E$ is a finite set of channels $P_e(y\mid\theta)$. An \emph{experiment strategy} $\tau$ with budget $K$ is a finite decision tree: at each internal node it runs an experiment (or draws a private coin, recorded in the history), the child depends on the outcome, and every root--leaf path has at most $K$ experiments. It induces the \emph{transcript channel} $P_\tau(h\mid\theta)$ to histories $h$. We write $m(h)=\sum_\theta\pi(\theta)P_\tau(h\mid\theta)$, $J(h,\theta)=\pi(\theta)P_\tau(h\mid\theta)$ for the joint weights and $p_h=J(h,\cdot)/m(h)$ for the Bayes posterior under $\pi$. After $h$ the agent holds a \emph{belief} $q_h\in\Delta(\Theta)$ and acts by a (possibly randomized) policy $Q(a\mid h)$. The \emph{posterior value} and \emph{belief value} of an action are
+\[
+v_h(a)=\E_{p_h}S(\cdot,a),\qquad u_h(a)=\E_{q_h}S(\cdot,a),
+\]
+and $a_q(h)\in\argmax_au_h(a)$ is the \emph{belief-optimal action}, with the convention that if $Q(\cdot\mid h)$ is supported on $\argmax_au_h$ then $a_q(h)$ denotes that distribution, so that a belief-consistent agent is not charged for how it breaks ties. The agent's \emph{prior} is its belief $\rho=q_\emptyset$ at the null history.
+
+\subsection{The seven successes}
+\label{sec:seven}
+
+Everything in this paper is built from seven success probabilities.
+
+\begin{definition}[The seven successes]\label{def:seven}
+For a task, a menu with budget $K$ and an agent $(\tau,q,Q)$:
+\begin{itemize}
+\item $\sN$: the $\pi$-success of an action that is optimal under the \emph{ignorant prior} $\piN$, the uniform (maximum-entropy) prior over the published world space; when several actions are $\piN$-optimal, a fixed convention (stated with the task) chooses one;
+\item $s_0$: the blind value under $\pi$;
+\item $s^*_K$: the best success of any budget-$K$ strategy followed by the Bayes decision, $s^*_K=\max_\tau s^*(S,P_\tau)$;
+\item $\stau=s^*(S,P_\tau)$: the Bayes value of the agent's own transcript channel;
+\item $s_q=\sum_hm(h)\,v_h(a_q(h))$: the value of acting belief-optimally on the agent's own beliefs;
+\item $s=\sum_hm(h)\sum_aQ(a\mid h)v_h(a)$: the agent's success;
+\item $s_\rho$: the agent's success at $K=0$ (the \emph{knowledge probe}), and $s_q^0=\sum_\theta\pi(\theta)S(\theta,a_\rho)$ with $a_\rho\in\argmax_a\sum_\theta\rho(\theta)S(\theta,a)$.
+\end{itemize}
+\end{definition}
+
+For dual-role sequential tasks (Section~\ref{sec:dual}) we also use the open-loop blind value $\sOL$, the success of the best fixed action sequence. $\sN\le s_0\le s^*_K$ and $s,s_q\le\stau\le s^*_K$ (Theorem~\ref{thm:five}).
+
+\paragraph{Why two references.} $s_0$ credits the generator's knowledge to everybody: control $\Gamma=\log(s/s_0)$ measures only what the task's own experience adds. $\sN$ credits nothing beyond the published world space: it is the success of an agent that knows which worlds are possible but not how likely they are. The gap $\kst=\log(s_0/\sN)\ge0$ is the knowledge in the generator, and the agent's own knowledge is $\kappa=\log(s_\rho/\sN)$, which can be negative (a wrong prior can be worse than ignorance). The choice of the ignorant prior is part of the measurement and is reported with every number, as is $\pi$.
+
+\subsection{Resources}
+\label{sec:resources}
+
+The theory prices four resources: \emph{experiments} (the budget $K$ and the revealable information of the strategy), \emph{computation} (a budget $T$ in a stated cost model, such as Boolean circuit size or chain-of-thought steps), \emph{simulator calls} ($n_c$ calls to a fully determined but unknown map) and \emph{memory} ($M$ bits). Experiments and simulator calls carry information about the world; computation and memory do not, and enter as restrictions on the classes of strategies, belief maps and policies (Section~\ref{sec:compute}). Until Section~\ref{sec:compute}, computation is unlimited.

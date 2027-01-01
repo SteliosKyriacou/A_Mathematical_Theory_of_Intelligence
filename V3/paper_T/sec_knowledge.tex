@@ -1,0 +1,58 @@
+\section{Knowledge}
+\label{sec:knowledge}
+
+What an agent knows when a task begins came from somewhere: training data, instruction, a designer, evolution. Relative to the reference prior this is earlier experience, and the experience theorem applies to it one level up, on a world of task generators.
+
+\subsection{The knowledge theorem}
+
+A \emph{generator} $\phi\in\Phi$ is drawn from a meta-prior $\mu$, and the task's world from $\pi_\phi$; write $\pi_\mu=\sum_\phi\mu(\phi)\pi_\phi$. Before the task the agent's state was formed from data $z\sim P_Z(\cdot\mid\phi)$, and then it acts blind (the knowledge probe) by any randomized policy $Q(a\mid z)$. Its expected knowledge-probe success is $\E_\mu s_\rho=\sum_\phi\mu(\phi)\sum_zP_Z(z\mid\phi)\sum_aQ(a\mid z)\sum_\theta\pi_\phi(\theta)S(\theta,a)$, and with $\sN(\phi)$ the $\pi_\phi$-success of the ignorant action, $\bar\kappa=\log(\E_\mu s_\rho/\E_\mu\sN)$.
+
+\begin{theorem}[Knowledge theorem]\label{thm:knowledge}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item $\E_\mu s_\rho\le\Lk(P_Z)\,s_0(\pi_\mu)$, i.e.\ $\log\big(\E_\mu s_\rho/s_0(\pi_\mu)\big)\le R(P_Z)$: no agent can know more than its past experience revealed.
+\item If the ignorant reference is the marginal, $\piN=\pi_\mu$ (the agent that has not seen the data), then $\bar\kappa\le R(P_Z)$. For a general ignorant reference,
+\[
+\bar\kappa\le R(P_Z)+\kappa_{\mathrm{innate}},\qquad\kappa_{\mathrm{innate}}=\log\frac{s_0(\pi_\mu)}{\E_\mu\sN}\ge0,
+\]
+the knowledge built into the generator family. The innate term cannot be dropped: with three worlds, action $i$ succeeding only in world $i$ (with probability $0.9$ for $i=0$ and $1$ otherwise), $\pi_\phi\equiv(0.9,0.1,0)$ for every $\phi$, uninformative data ($R(P_Z)=0$) and the uniform reference, $\kappa=\log(0.81/0.1)=3.02$ bits.
+\item The Bayes agent attains $s^*(P_Z)$ on the meta-world, $s_0(\pi_\mu)\le s^*(P_Z)\le\Lk(P_Z)s_0(\pi_\mu)$, and the bound is tight (with $\Phi=\Theta$, $\pi_\phi=\delta_\phi$, $z=\phi$ and identification, $\E s_\rho=1=\Lk s_0$).
+\item \emph{Contamination.} If the data may depend on the evaluated instance, $z\sim P_Z(\cdot\mid\phi,\theta)$ (for example, public test boards in a training corpus), (a) holds with $\Lk$ of the channel from $\omega=(\phi,\theta)$ to $z$.
+\item \emph{Knowledge, then experience.} If the task then runs an experiment strategy with budget $K$, $\log\big(\E_\mu s/s_0(\pi_\mu)\big)\le R(P_Z)+R_K$.
+\item The bound concerns a ratio of expectations over generators; a single generator can exceed it by luck, as a single task can exceed the experience theorem.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Define the meta-goal $\bar S(\phi,a)=\sum_\theta\pi_\phi(\theta)S(\theta,a)\in[0,1]$. Then $\E_\mu s_\rho$ is the success of the policy $Q$ on the meta-world $(\Phi,\mu,A,\bar S)$ with channel $P_Z$, and Theorem~\ref{thm:experience} bounds it by $\Lk(P_Z)\,s_0(\mu,\bar S)$. Exchanging sums, $s_0(\mu,\bar S)=\max_a\sum_\theta\pi_\mu(\theta)S(\theta,a)=s_0(\pi_\mu)$. (b) $\E_\mu\sN=\sum_\theta\pi_\mu(\theta)S(\theta,a_\varnothing)\le s_0(\pi_\mu)$, with equality when $a_\varnothing$ is $\pi_\mu$-optimal; divide. In the example the uniform reference chooses action~1 (uniform value $1/3>0.3$), whose $\pi$-success is $0.1$, while $s_0=0.81$ (\file{V3/theory/scripts/core\_checks.py}). (c) Theorem~\ref{thm:attainable} and Proposition~\ref{prop:tight-any} on the meta-world. (d) The experience theorem on the world $(\phi,\theta)$ with prior $\mu(\phi)\pi_\phi(\theta)$ and goal $S(\theta,a)$, whose blind value is $s_0(\pi_\mu)$. (e) The two-stage chain rule (Theorem~\ref{thm:chain}) with $P_Z$ first. (f) is a remark.
+\end{proof}
+
+On 4{,}000 random hierarchical instances the largest ratio of the two sides of (a) was 0.996 for random agents, 0.9985 for Bayes agents and 0.836 in the contamination form. The inequality itself is the maximal-leakage bound on the probability of an event, $P_{XY}(E)\le2^{L(X\to Y)}\max_yP_X(E_y)$, used for generalization error by \citet{issa2020operational} and \citet{esposito2021generalization}. What is new is its reading: training, instruction and design as an earlier experience channel on a world of task generators, the innate term and its necessity, the contamination form as a knowledge certificate, and the combination with the zero-budget reduction (Theorem~\ref{thm:zero}), which together give $\kappa=\kst-\Lint^0-\Ldec^0$ with $\bar\kappa\le R(P_Z)+\kappa_{\mathrm{innate}}$.
+
+\paragraph{What counts as innate.} The number of innate bits depends on the reference: ``good inductive bias'' is knowledge of $\pi$ and is free against $s_0$, but it is counted against an ignorant reference, as $\kst$ in the identity and as $\kappa_{\mathrm{innate}}$ in the theorem. In Battleship, a player shown the multiset $\mathcal L$ of ship lengths has received $R=\log_235=5.13$ bits about the generator's unconditional prior (35 multisets), yet for the goal ``the first shot hits'' it is worth exactly 0 bits: for every $\mathcal L$ the best first shot is one of the four central tiles, so the best blind shot is already optimal given $\mathcal L$.
+
+\subsection{Certificates of outside knowledge}
+
+\begin{proposition}[Certificate of outside knowledge]\label{prop:certificate}
+Let $\theta\sim\pi$ and let the action be any function of the modelled experience $o$ and an outside input $o'$. (a) If $o\sim P(\cdot\mid\theta)$ and then $o'\sim P'(\cdot\mid\theta,o)$, then $\max_oR(P'(\cdot\mid\cdot,o))\ge\log(s/s_0)-R(P)$. (b) If the outside input comes first (training data that may change which experiments are run), $o'\sim P'(\cdot\mid\theta)$ and then $o\sim P(\cdot\mid\theta,o')$, then $R(P')\ge\log(s/s_0)-\max_{o'}R(P(\cdot\mid\cdot,o'))$. Any bound $\Lk$ on the modelled channel that holds uniformly over strategies, such as $9^{n_{\mathrm{sh}}}2^{n_q}$ in Battleship, may replace the maximum. \emph{Statistical form:} if items are drawn i.i.d.\ from $\pi$, the agent carries no state across items and $p_{\mathrm{lo}}$ is a one-sided $(1-\delta)$ lower confidence bound for $s$ \citep{clopper1934}, then with confidence $1-\delta$ the outside channel has revealable information at least $\log(p_{\mathrm{lo}}/s_0)-\log\Lk$.
+\end{proposition}
+
+\begin{proof}
+$s\le\Lk(P)\Lk(P')s_0$ by Theorems~\ref{thm:experience} and~\ref{thm:chain}, with the stages in either order; under the sampling model the outcomes are i.i.d.\ Bernoulli$(s)$.
+\end{proof}
+
+Success beyond what a probe can reveal certifies an outside channel. If in a fraction $\beta=0.01$ of Battleship games the player has seen the board and hits with the first shot, and otherwise shoots blind, then for $\mathcal L=\{2,3,4,5\}$ ($s_0=0.292$) the first-shot hit rate is $0.299$ and the certificate is $0.035$ worst-case bits, against a Fano-type Shannon bound $\kl(0.299\|0.292)=0.00017$ bits and a peeking channel with $R=22.3$ bits. The certificate is a lower bound: no probe can certify the absence of contamination. It inverts a family of one-sided binomial tests, gives a magnitude that composes with the information the task provides, and needs items drawn from the reference prior; the exchangeability test of \citet{oren2024proving} needs no prior but gives no magnitude. A prior that differs from the true distribution of items can create apparent excess by itself.
+
+\subsection{A wrong prior}
+
+\begin{corollary}[Wrong-prior propagation]\label{cor:wrongprior}
+A Bayesian updater with prior $\rho$ and the correct likelihood has $\dH(p_h,q_h)\le\dH(\pi,\rho)$ after every history, with equality on histories of full support, hence $\Lint\le\dH(\pi,\rho)$ at every budget, for every goal and experiment strategy; at $K=0$, $\kst-\kappa\ge\Lint^0$ and $\Lint^0\le\dH(\pi,\rho)$. If it also uses a wrong likelihood $P'$, $\dH(p_h,q_h)\le\dH(\pi,\rho)+\dH(P_\tau(h\mid\cdot),P'(h\mid\cdot))$, and the likelihood term is at most the sum of per-observation terms. For tempered updating $q_h\propto\pi P_\tau(h\mid\cdot)^\gamma$, $\dH(p_h,q_h)=|\gamma-1|\log\big(\max_\theta P_\tau(h\mid\theta)/\min_\theta P_\tau(h\mid\theta)\big)$.
+\end{corollary}
+
+\begin{proof}
+$p_h/q_h$ is $(\pi/\rho)(P_\tau/P')$ up to a constant, which cancels in $\dH$; the maximum of a product is at most the product of maxima. Then apply Theorem~\ref{thm:hilbert}. For tempering $p/q\propto P^{1-\gamma}$.
+\end{proof}
+
+The Hilbert distance of a wrong prior is a permanent budget for interpretation loss: experience never makes it larger, though it can make the loss of a particular goal larger before it shrinks (Theorem~\ref{thm:zero}(iv)). Misreading errors add up along a transcript, as revealable information does along a strategy.
+
+\paragraph{Knowledge as description length.} For the log-loss goal, the mixture code $\xi=\sum_\theta\pi(\theta)P_\theta$ has regret at most $\log(1/\pi(\theta))$ against every $P_\theta$, and no code beats $\log\Lk$ in the worst case (the learning theorem and the Shtarkov identity, \supp{9}); knowledge of the generator shortens descriptions of the world by exactly the bits it is worth for that goal. We use this only as a reading.

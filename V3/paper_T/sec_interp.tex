@@ -1,0 +1,71 @@
+\section{Interpretation}
+\label{sec:interp}
+
+Interpretation turns a transcript into a belief. Its loss $\Lint=\log(\stau/s_q)\ge0$ compares the Bayes value of the transcript with the value of acting optimally on the agent's belief. This section bounds it by divergences between belief and posterior, worst case and average case. Throughout, $p$ and $q$ are the posterior and belief after one history, $v=S^{\mathsf T}p$ and $u=S^{\mathsf T}q$ the action-value vectors, $a_p$ a posterior-optimal and $a_q$ a belief-optimal action, and
+\[
+\dH(p,q)=D_\infty(p\|q)+D_\infty(q\|p)=\log\max_\theta\frac{p(\theta)}{q(\theta)}+\log\max_\theta\frac{q(\theta)}{p(\theta)},
+\]
+Hilbert's projective metric \citep{bushell1973hilbert} ($+\infty$ if the supports differ).
+
+\subsection{The goal-uniform interpretation loss is the Hilbert distance}
+
+\begin{theorem}[Hilbert bound and its tightness]\label{thm:hilbert}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item For every goal $S\ge0$, history $h$ and action $a$, $v_h(a)\le2^{\dH(p_h,q_h)}v_h(a_q(h))$. Hence $\ell_{\mathrm{int}}(h)\le\dH(p_h,q_h)$, any action's gain over the belief-optimal one is bounded likewise, $\Lint\le\log\sum_hw_h2^{\dH(p_h,q_h)}\le\max_h\dH(p_h,q_h)$ with $w_h\propto m(h)v_h(a_q(h))$, and $\Ldec\ge-\max_h\dH(p_h,q_h)$.
+\item For all $p,q$ with the same support, the supremum of $\log(\max_av_p(a)/v_p(a_q))$ over finite action sets and goals $S:\Theta\times A\to[0,1]$ equals $\dH(p,q)$; two actions suffice, and it is attained when ties are broken against the agent. If the supports differ the supremum is $+\infty$.
+\item Neither one-sided divergence bounds the loss: with $p=(\frac12,\frac12)$ and $q=(1-10^{-6},10^{-6})$, $D_\infty(q\|p)=1.000$ bit but some goal loses 9.97 bits; with the roles exchanged, $D_\infty(p\|q)=1.000$ bit but some goal loses 19.9 bits; both losses are unbounded in the limit.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) With $c_1=2^{D_\infty(p\|q)}$ and $c_2=2^{D_\infty(q\|p)}$, $p\le c_1q$ and $q\le c_2p$ pointwise, so, since $S\ge0$, $v(a)\le c_1u(a)\le c_1u(a_q)\le c_1c_2v(a_q)$; sum with weights $m(h)$. (ii) Let $\theta_1,\theta_2$ maximize and minimize $p/q$, and take $S(\cdot,a_1)=t\ind{\cdot=\theta_1}q(\theta_2)$, $S(\cdot,a_2)=t\ind{\cdot=\theta_2}q(\theta_1)$ with $t=1/\max(q(\theta_1),q(\theta_2))$: the belief is indifferent and $v(a_1)/v(a_2)=2^{\dH(p,q)}$. Unequal supports: \supp{5}. (iii) Gains $(10^{-3},0)$ and $(0,1)$ in the first case and $(1-10^{-3},0)$, $(0,1)$ in the second.
+\end{proof}
+
+Theorem~\ref{thm:hilbert} is the interpretation counterpart of Theorem~\ref{thm:charR}(i): $R=C_\infty$ is the largest attainable control over all goals, and $\dH$ is the largest interpretation loss over all goals. Both are of order $\infty$, and here the order must be $\infty$ in \emph{both} directions: overconfidence ($q$ too sharp) and dismissing a decisive world both cost without limit. An agent that treats noisy answers as noiseless puts zero belief on worlds the posterior keeps, so $\dH=\infty$ and some goal is ruined after that history; whether \emph{this} goal suffers depends on the goal. Ratio bounds of this kind are standard for max-divergence in differential privacy \citep{mcsherry2007mechanism} and for density-ratio classes in robust Bayesian analysis; the characterization as the goal-uniform interpretation loss, with two-action tightness and the failure of each one-sided order, is new.
+
+\subsection{Decision-relevant interpretation}
+
+\begin{theorem}[Goal-coarsened bound]\label{thm:goalbound}
+$\ell_{\mathrm{int}}\le\log\frac{v(a_p)}{u(a_p)}+\log\frac{u(a_q)}{v(a_q)}\le d_S(p,q):=\dH(S^{\mathsf T}p,S^{\mathsf T}q)\le\dH(p,q)$, where $\dH$ on $\R_+^A$ is the Hilbert metric over actions. If $S$ depends on $\theta$ only through a statistic $f$, $\ell_{\mathrm{int}}\le\dH(f_\#p,f_\#q)$. Moreover $\ell_{\mathrm{int}}=0$ if and only if $a_q\in\argmax v$, and $d_S=0$ if and only if $S^{\mathsf T}q\propto S^{\mathsf T}p$.
+\end{theorem}
+
+\begin{proof}
+$v(a_p)\le c_1u(a_p)\le c_1u(a_q)\le c_1c_2v(a_q)$ with $c_1=v(a_p)/u(a_p)$ and $c_2=u(a_q)/v(a_q)$; each ratio $v(a)/u(a)$ is a weighted average of $p/q$, which is Birkhoff's contraction for nonnegative linear maps.
+\end{proof}
+
+Belief errors in directions the goal does not read are free. In Battleship the goal ``the next shot hits'' reads the board only through the tile-occupancy marginals; on a $5\times5$ board an agent that trusts noisy answers holds a belief 15.2 bits from the posterior in Kullback--Leibler divergence and loses only 0.0013 bits of control (Section~\ref{sec:examples}).
+
+\subsection{The \texorpdfstring{$\alpha$}{alpha}-family}
+
+\begin{theorem}[$\alpha$-interpretation bound]\label{thm:alphainterp}
+For $\alpha,\tilde\alpha\in(1,\infty]$, $a=1-1/\alpha$ and $\tilde a=1-1/\tilde\alpha$ ($a=1$ at $\alpha=\infty$), every goal $S\in[0,1]$ and every history with $v(a_q)>0$,
+\[
+\ell_{\mathrm{int}}\le a\,D_\alpha(p\|q)+a\tilde a\,D_{\tilde\alpha}(q\|p)+(1-a\tilde a)\log\frac1{v(a_q)}.
+\]
+At $\alpha=\tilde\alpha=\infty$ this is Theorem~\ref{thm:hilbert}(i).
+\end{theorem}
+
+\begin{proof}
+\emph{Lemma: for $f:\Theta\to[0,1]$, $\E_pf\le\big[2^{D_\alpha(p\|q)}\E_qf\big]^a$.} If $\spt p\not\subseteq\spt q$ then $D_\alpha(p\|q)=\infty$. Otherwise, by H\"older's inequality with exponents $(\alpha,\alpha')$, $\alpha'=\alpha/(\alpha-1)$, under $q$, $\E_pf=\E_q[(p/q)f]\le\|p/q\|_{L^\alpha(q)}\|f\|_{L^{\alpha'}(q)}$; here $\|p/q\|_{L^\alpha(q)}=(\sum_\theta p^\alpha q^{1-\alpha})^{1/\alpha}=2^{aD_\alpha(p\|q)}$, and since $0\le f\le1$ and $\alpha'\ge1$, $f^{\alpha'}\le f$, so $\|f\|_{L^{\alpha'}(q)}\le(\E_qf)^{1/\alpha'}=(\E_qf)^a$. (At $\alpha=\infty$, $\E_pf\le\max(p/q)\E_qf$.) Apply the lemma to $f=S(\cdot,a_p)$: $v(a_p)\le[2^{D_\alpha(p\|q)}u(a_p)]^a\le[2^{D_\alpha(p\|q)}u(a_q)]^a$. Apply it with $p,q$ exchanged to $f=S(\cdot,a_q)$: $u(a_q)\le[2^{D_{\tilde\alpha}(q\|p)}v(a_q)]^{\tilde a}$. Combining, $v(a_p)\le2^{aD_\alpha(p\|q)+a\tilde aD_{\tilde\alpha}(q\|p)}v(a_q)^{a\tilde a}$; divide by $v(a_q)$ and take logarithms.
+\end{proof}
+
+The penalty $(1-a\tilde a)\log(1/v(a_q))$ mirrors $\frac{1}{\alpha-1}\log\frac1s$ in the $\alpha$-control bound (Theorem~\ref{thm:alphacontrol}): finite orders bound the loss only at a price that grows as the belief-optimal action becomes unlikely to succeed, and by Theorem~\ref{thm:hilbert}(ii) no smaller goal-uniform quantity than $\dH$ works. The bound held on 30{,}000 random instances with largest excess $-8\times10^{-8}$ bits. It is new.
+
+\subsection{Average case: scoring rules and Shannon bits}
+
+\begin{proposition}[Regret is a Bregman divergence]\label{prop:bregman}
+With $G(p)=\max_av_p(a)$, the additive regret is $\max_av_p(a)-v_p(a_q)=G(p)-G(q)-\langle S(\cdot,a_q),p-q\rangle$, the Bregman divergence of $G$ with subgradient $S(\cdot,a_q)$ at $q$. It is at most $2\TV(p,q)\le\sqrt{2\ln2\,D(p\|q)}$ ($D$ in bits), and its supremum over $[0,1]$ goals lies in $[\TV,2\TV]$. At population level $\Lint\le-\log\big(1-\sqrt{2\ln2\,\E_hD(p_h\|q_h)}\,/\stau\big)$.
+\end{proposition}
+
+\begin{proof}
+The identity is algebra with $u(a_q)=G(q)$. For TV, the regret is $(\E_p-\E_q)[S(\cdot,a_p)-S(\cdot,a_q)]+[u(a_p)-u(a_q)]$, whose second term is $\le0$ and first $\le2\TV$; the goal with indicator of $\{p>q\}$ gives $\TV$. Pinsker's and Jensen's inequalities give the Kullback--Leibler form.
+\end{proof}
+
+Every goal thus induces the proper scoring rule $(q,\theta)\mapsto S(\theta,a_q)$, and proper scores are exactly the supergradients of convex entropies \citep{grunwald2004game,dawid2007geometry,gneiting2007strictly}; the Bregman form is known, and the TV bounds are new as stated.
+
+\begin{proposition}[Log-score decomposition; known in substance]\label{prop:logscore}
+For the log score, $\E[-\log q_H(\theta)]=H(\pi)-I(\theta;H)+\E_HD(p_H\|q_H)=[H(\pi)-I^*_K]+[I^*_K-I(\theta;H)]+\E_HD(p_H\|q_H)$, with $I^*_K$ the largest mutual information of a budget-$K$ strategy: irreducible uncertainty, Shannon acquisition shortfall and Shannon interpretation loss. When tasks are prior draws, $\log p_H(\theta)-\log q_H(\theta)$ is an unbiased per-task estimate of $\E_HD(p_H\|q_H)$.
+\end{proposition}
+
+This refines the calibration--refinement decompositions of proper scores \citep{murphy1973vector,degroot1983comparison,brocker2009reliability}. Elicited beliefs scored by a proper rule are truthful for an agent maximizing the score, and strategic reports cannot raise the expected score \citep{gneiting2007strictly}; this is what makes the split of conversion into interpretation and decision measurable (Section~\ref{sec:measure}). In the log-score accounting KL controls interpretation on average; in the bits of control $\dH$ controls it in the worst case, and the conversion between the two is loose and depends on $\stau$, as Fano-type bounds do.

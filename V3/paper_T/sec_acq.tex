@@ -1,0 +1,69 @@
+\section{Acquisition}
+\label{sec:acq}
+
+Acquisition is the choice of experiments. Its loss $\Lacq=\log(s^*_K/\stau)$ compares the Bayes value of the agent's transcript with the best budget-$K$ strategy, and its ceiling is $\Gs_K\le R_K\le\max_{\text{paths}}\sum_v\log b_v$ (Theorem~\ref{thm:tree}). The goal-uniform ceiling is attained only for the most favourable goal; this section gives the exact fixed-goal value of a budget of revealable information, and with it a ceiling on what any acquisition can buy for the goal at hand.
+
+\subsection{The value of a revelation level}
+
+For a fixed prior and goal and a level $\Lk\ge1$, let
+\[
+V(\Lk)=\sup\big\{s^*(S,P):P\text{ stochastic, finite }O,\ \Lk(P)\le\Lk\big\},
+\]
+so that $V(2^r)$ is the \emph{value of $r$ revealable bits}. Let $s_{\mathrm{full}}=\sum_\theta\pi(\theta)\max_aS(\theta,a)$ and, for an integer $b$, $\mathcal M(b)=\max_{B\subseteq A,|B|\le b}\sum_\theta\pi(\theta)\max_{a\in B}S(\theta,a)$, the value of the best \emph{menu} of $b$ actions.
+
+\begin{theorem}[Value of $r$ revealable bits]\label{thm:value}
+Fix $\pi$ and $S$ with $s_0>0$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Revelation principle.} Every channel can be replaced by the channel that outputs its Bayes action without lowering $s^*$ or raising $\Lk$. Hence
+\begin{equation}\label{eq:valuelp}
+V(\Lk)=\max\Big\{\sum_{\theta,a}\pi(\theta)x(a\mid\theta)S(\theta,a):x(\cdot\mid\theta)\in\Delta(A),\ \sum_a\max_\theta x(a\mid\theta)\le\Lk\Big\},
+\end{equation}
+a linear program with $|\Theta||A|+|A|$ variables.
+\item \emph{Shape.} $V(1)=s_0$; $V$ is nondecreasing, concave and piecewise linear; $V(\Lk)/\Lk$ is nonincreasing, so one more revealable bit at most doubles the attainable success; $V(\Lk)\le\min(\Lk s_0,s_{\mathrm{full}})$, with equality to $s_{\mathrm{full}}$ for $\Lk\ge b_{\mathrm{full}}=\min\{b:\mathcal M(b)=s_{\mathrm{full}}\}$.
+\item \emph{Corner test.} If $V(\Lk')=\Lk's_0$ for some $\Lk'>1$, then $V(\Lk)=\Lk s_0$ on $[1,\Lk']$. Hence $V(\Lk)=\min(\Lk s_0,s_{\mathrm{full}})$ for every $\Lk$ if and only if $V(\Lk_c)=s_{\mathrm{full}}$ at $\Lk_c=s_{\mathrm{full}}/s_0$.
+\item \emph{Integrality gap.} For an integer $b$, the best channel with at most $b$ outputs, deterministic or not, has value $\mathcal M(b)$, and $\big(1-(1-\frac1b)^b\big)V(b)\le\mathcal M(b)\le V(b)$; the constant cannot be improved.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Acquisition is capped by the value of its revealable bits]\label{cor:acqcap}
+For every strategy $\tau$, $\Gs(S,P_\tau)\le\log\big(V(\Lk(P_\tau))/s_0\big)$, and $\Gs_K\le\log(V(2^{R_K})/s_0)\le\min(R_K,\log(s_{\mathrm{full}}/s_0))$.
+\end{corollary}
+
+The linear program is that of \citet{wu2020optimal}, who minimize expected cost under a maximal-leakage constraint and prove its convexity in the budget; replacing a signal by the action it recommends is the revelation-principle step of information design \citep{kamenica2011bayesian,bergemann2019information}, and that it does not increase $\Lk$ is data processing for maximal leakage. The menu problem is the $b$-location problem, whose greedy algorithm attains $1-(1-1/b)^b$ of the linear-programming bound, a constant that cannot be improved \citep{cornuejols1977location,nemhauser1978analysis,ageev2004pipage}. New are the reading of $V$ as the fixed-goal value of revealable information, the observation that $V(b)$ \emph{is} the $b$-location relaxation (so stochastic experiments with at most $b$ outcomes are no better than menus), the corner test, and the interpretation of the gap: at an integer budget of $r$ bits the best experiment may need more than $2^r$ outcomes and must then be noisy. Computing $\mathcal M(b)$ with $b$ part of the input is NP-hard, and approximating it within $1-1/e+\delta$ is NP-hard as well \citep{feige1998threshold}; $V$ itself is a linear program. On 2{,}973 random systems all 14{,}865 random channels satisfied $s^*(S,P)\le V(\Lk(P))$, and the shape statements, the corner test and (iv) held (\supp{4}).
+
+\begin{proposition}[Exact cases and a gap]\label{prop:value-cases}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Identification, known \citep{saeidian2021optimal}.} For $\pi$ uniform on $M$ worlds and $S=\ind{a=\theta}$, $V(\Lk)=\min(1,\Lk/M)$ for every real $\Lk\ge1$.
+\item \emph{Name a member of a hidden set.} For $\theta$ a uniformly random edge of $K_4$ and the goal of naming a vertex of it, one revealable bit buys certainty (a probe that reveals a random endpoint has $\Lk=2$ and $s^*=1$), while every two-outcome experiment fails with probability at least $1/6$; in the $m$-subset family the gap tends to $1-(1-1/b)^b$.
+\item \emph{A goal far from the converse.} With two equally likely worlds, two specialist actions and a safe action that succeeds with probability $0.9$ in both, $V(\Lk)=0.9+0.1(\Lk-1)$ on $[1,2]$: at the corner $\Lk_c=10/9$ the converse allows $s=1$ but $V(\Lk_c)=0.911$, so $R=0.152$ bits buy only $\Gs=0.018$ bits.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Battleship on a strip}
+\label{sec:strip}
+
+Let the board be a $1\times5$ strip with one ship of length two, uniform over its four positions, and the goal ``the shot hits''. Tiles 2--4 are hit with probability $\frac12$, so $s_0=\frac12$, $s_{\mathrm{full}}=1$ and the ceiling is one bit.
+\begin{itemize}
+\item \emph{One question attains the ceiling.} Ask ``does the ship cover tile 2?''; if yes shoot 2, otherwise shoot 4. This always hits: $s^*=1=\Lk s_0$, $\Gs=R=1$ bit, and by the corner test $V(\Lk)=\min(\Lk/2,1)$.
+\item \emph{One shot does not.} A first shot also has $\Lk=2$, but the next shot must go elsewhere: a shot at tile 2 partitions the worlds exactly as the question does, yet when it hits, the tile it certifies has been used. Its Bayes value for the next shot is $\frac34$, so $\Gs=\log\frac32=0.585$ bits (the same for tiles 1, 4, 5), and a shot at the centre tile 3 has $\Gs=0$.
+\end{itemize}
+Experiments with the same revealable information buy 1, 0.585 or 0 bits for the same goal: acquisition is choosing experiments whose revealable bits the goal can use. Every value here is machine-checked except the linear-programming check.
+
+\subsection{Goal-dependent acquisition}
+
+\begin{proposition}[Goal-dependent exploration]\label{prop:goaldep}
+For log-loss the Bayes risk is $H(\theta\mid H)=H(\pi)-I(\theta;H)$, so maximizing the expected information gathered (``learning the world'') is the optimal acquisition. For other goals it can be strictly suboptimal: with $\theta$ uniform on $\{0,1,2,3\}$, one experiment that reveals the parity and one that reveals the partition $\{0\},\{1\},\{2,3\}$, and budget one, the goal ``name the parity'' is solved by the first ($D=0$) while information maximization picks the second ($D=\frac14$).
+\end{proposition}
+
+That the best experiment depends on the decision problem is Blackwell's and DeGroot's \citep{blackwell1953,degroot1962}; with an encoder, the channel code would depend on neither source nor goal (separation), whereas an agent has no goal-agnostic exploration phase. On a $1\times12$ Battleship strip with ships of lengths 2 and 3 and $1.5$ shots per board on average, the goal ``name a ship tile'' fails with probability 0.047 under acquisition designed for it, 0.125 under greedy information maximization \citep{golovin2011adaptive} and 0.377 under acquisition optimal for log-loss.
+
+\begin{proposition}[No constant-factor guarantee for greedy acquisition]\label{prop:greedy}
+Let $\theta=(b_1,b_2,b_3)$ be uniform on $\{0,1\}^3$, the goal ``name $b_1\oplus b_2$'', and the menu ``reveal $b_i$'' ($i=1,2,3$), budget $K=2$. Then $s^*_2=1$ and $s_0=\frac12$, but every single experiment has one-step value $\frac12$, so a myopic strategy that maximizes the one-step Bayes value is indifferent among all three first experiments; with the first choice $b_3$ it reaches $s=\frac12$, $\Gs=0$ against $\Gs_2=1$ bit. With $j$ irrelevant bits in place of $b_3$, a greedy strategy that breaks ties uniformly finds the pair with probability $2/(j+2)$, so its control tends to zero while $\Gs_2=1$ bit.
+\end{proposition}
+
+\begin{proof}
+The parity is independent of any single bit, so every one-step posterior leaves it uniform; two experiments on $b_1,b_2$ determine it. After a relevant first bit the partner has one-step value $1$ and greedy takes it; after an irrelevant first bit every remaining one-step value is $\frac12$, and no single further bit determines the parity. A uniformly random first choice is relevant with probability $2/(j+2)$, so the success is $\frac{2}{j+2}+\frac{j}{j+2}\cdot\frac12\to\frac12=s_0$.
+\end{proof}
+
+Greedy guarantees of the Golovin--Krause type \citep{golovin2011adaptive} need adaptive submodularity, which fails for $0/1$ goals of this kind: the value of revealing $b_2$ increases after $b_1$ is known. Whether a natural class of goals with a greedy guarantee for $\Gs_K$ exists is open; Section~\ref{sec:rates} adds that without an encoder adaptivity changes the distortion--budget function itself (Proposition~\ref{prop:adaptivity}).

@@ -1,0 +1,101 @@
+\section{Computation}
+\label{sec:compute}
+
+Thinking reveals nothing new about the world, so it cannot raise $R$ or $\Gs_K$. What computation can do is close the gap between an agent and the attainable value. This section makes computation a priced resource that cuts across all components. Experiments and simulator calls reveal information; computation and memory restrict which strategies, belief maps and policies are available.
+
+\subsection{Computation models and bounded control}
+
+\begin{definition}[Computation model]\label{def:compmodel}
+A \emph{computation model} is a family $(\cQ_T)_{T\ge0}$ of classes of policies (and, for adaptive tasks, of strategies and belief maps) with (M1) \emph{monotonicity} $\cQ_T\subseteq\cQ_{T'}$ for $T\le T'$; (M2) \emph{constants}: every constant policy lies in $\cQ_{T_0}$; (M3) \emph{hard-wiring}: if $Q\in\cQ_T$ reads $(o_1,o_2)$, then $Q(\cdot,o_2)\in\cQ_T$ for each fixed $o_2$; (M4) \emph{composition}: if $K:O\to O'$ is deterministic and computable at cost $c(K)$ and $Q\in\cQ_T$ acts on $O'$, then $Q\circ K\in\cQ_{T+c(K)}$. The bounded Bayes value is $s^*_T=\sup_{Q\in\cQ_T}s(P,Q)$ and $\Gs_T=\log(s^*_T/s_0)$; with an experiment budget, $s^*_{K,T}$ is the best success of an agent of total cost at most $T$ and $\Gs_{K,T}=\log(s^*_{K,T}/s_0)$.
+\end{definition}
+
+Boolean circuits of size $T$ satisfy (M1)--(M4). Uniform algorithms that receive the instance satisfy (M1), (M2), (M4) but not (M3): they must compute the prior-optimal action themselves, a cost that hard-wiring hides. Decoder-only transformers with $T$ chain-of-thought steps compute every function computed by circuits of size $T$ \citep{li2024chain}, and with polynomially many steps recognize exactly the languages in P \citep{merrill2024cot}; for a production model's effort setting the correspondence is an analogy, not a theorem.
+
+\begin{proposition}[Properties of bounded control]\label{prop:gT}
+(i) $s^*_T$ is nondecreasing in $T$; (ii) $s^*_T\le s^*\le\Lk(P)s_0$, so $\Gs_T\le\Gs\le R(P)$; (iii) $\Gs_T\ge0$ for $T\ge T_0$; (iv) under (M3), for a first block $P_1$ and a second block $P_2$ that may adapt to it, $\Gs_T(P_1\text{ then }P_2)\le\Gs_T(P_1)+\bar R(P_2)$ with $\bar R(P_2)=\log\sum_{o_2}\max_{\theta,o_1}P_2(o_2\mid\theta,o_1)$; (v) under (M4), $\Gs_T(K\circ P)\le\Gs_{T+c(K)}(P)$, but Blackwell-equivalent channels can have different $\Gs_T$.
+\end{proposition}
+
+The last point is the familiar fact that computation can create usable information \citep{xu2020usable}. For $x$ uniform on $\{0,1\}^3$ and the goal ``output $x_1$'' with De Morgan formulas as policies, the channel $o=x$ gives $\Gs_1=1$ bit, while the Blackwell-equivalent $o'=(x_1\oplus x_2\oplus x_3,x_2,x_3)$ gives $\Gs_T=0,0,0.32,0.32,0.58,0.58,0.58,0.81,0.81,1$ bits for $T=1,\dots,10$: recovering $x_1$ needs a formula for three-bit parity, of minimum size 10.
+
+\subsection{The price of computation, component by component}
+
+Let a computation model assign costs to experiment strategies, belief maps $h\mapsto q_h$ and decision maps $(h,q_h)\mapsto Q(\cdot\mid h)$, with nested classes $\mathcal S_{T_a}$, $\mathcal B_{T_i}$, $\mathcal D_{T_d}$ that contain every map once the budget exceeds some $T_{\max}$ (finite systems). Define, best in class and evaluated by the true $\pi$-success,
+\[
+\Dacq(T_a)=\log\frac{s^*_K}{\max_{\tau\in\mathcal S_{T_a}}s^*(S,P_\tau)},\qquad\Dint(T_i)=\log\frac{\stau}{\max_{b\in\mathcal B_{T_i}}s_q(b)},\qquad\Ddec(T_d)=\log\frac{s_q}{\max_{d\in\mathcal D_{T_d}}s(q,d)},
+\]
+and the joint price $\Dcomp(T)=\log(s^*_K/s^*_{K,T})$.
+
+\begin{theorem}[Per-component prices of computation]\label{thm:prices}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item $\Dacq\ge0$ and $\Dint\ge0$; both are nonincreasing and vanish for budgets $\ge T_{\max}$.
+\item $\Ddec$ is signed: a bounded decision rule can beat acting optimally on a wrong belief (an exact example has $\Dint=0.140$ and $\Ddec=-0.140$ bits). Along the pipeline (decision class applied to the best bounded belief) $\Dint+\Ddec=\log(\stau/s(T_d))\ge0$, the sign structure of $\Lint+\Ldec$.
+\item \emph{Agent decomposition.} $\Lacq=\Dacq(T_a)+\log\frac{s^*_K(T_a)}{\stau}$, $\Lint=\Dint(T_i)+\log\frac{s_q(T_i)}{s_q}$, $\Ldec=\Ddec(T_d)+\log\frac{s(T_d)}{s}$, and the residuals are $\ge0$ when the agent's component lies in its class: the price of computation is the part of each loss that no $T$-bounded component avoids.
+\item \emph{Joint versus pipeline.} If composing components adds costs and the pipeline of best stage-wise components is admissible at $T=T_a+T_i+T_d$, then $\Dcomp(T)\le\Dacq(T_a)+\Dint(T_i)+\Ddec(T_d)$. Strict inequality occurs: the joint optimum reallocates budget or skips explicit beliefs.
+\item \emph{Envelopes, not algorithms.} The loss of a fixed algorithm need not be monotone in its budget (a posterior restricted to the $T$ highest-prior worlds fails monotonicity in 17\% of random instances), so prices must be defined as best-in-class envelopes.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Nested classes make each maximum nondecreasing in the budget; the full class contains the unrestricted optimum (the Bayes value for acquisition; the posterior, whose value is $\stau$, for interpretation), and every class value is at most the unrestricted optimum. (b) The pipeline success is that of a policy on the channel $\tau$, so it is at most $\stau$; the example is exact (\file{V3/theory/scripts/anatomy\_compute.py}). (c) Telescoping; each residual compares the class optimum with one member of the class. (d) The pipeline agent has success at most $s^*_{K,T}$. (e) Numerical (same script; in 2{,}286 budget splits of 300 random instances (d) is strict).
+\end{proof}
+
+``Query choice is computation'' is $\Dacq$: an agent that cannot compute which experiment is informative pays at the acquisition stage. The identity $\log(s_{\mathrm{full}}/s_0)-\Gamma=\log(s_{\mathrm{full}}/s^*)+(\Gs-\Gs_T)+(\Gs_T-\Gamma)$ (information shortfall, computation shortfall, agent residual) is the joint version; (d) says that per-stage prices over-count it when stages share computation. Resource-rational analysis and rational metareasoning price computation in utility \citep{lieder2020resource,russell1991right}; the per-stage prices in bits of control, with the envelope definition, the sign structure and the sub-additivity, are new.
+
+\subsection{Simulator calls}
+
+A simulator is a fully determined map $f:X\to Y$ that the agent cannot evaluate in its head (a flow solver, a hidden Boolean function). We put it into the world: $\omega=(\theta,f)$ with a joint prior on $\Theta\times\cF$, where $\cF$ is the class of maps the agent cannot rule out; a call at $x$ returns $f(x)$ quantized to $\ell$ levels, or through a noise channel. This is the stance of information-based complexity \citep{traub1988ibc,novak2008tractability} and of probabilistic numerics \citep{hennig2015probabilistic,cockayne2019bayesian}. Let $N_\cF(n_c)$ be the largest number of distinct answer transcripts of a call-only strategy of depth $n_c$ over the support, $\Rsim(n_c)=\log N_\cF(n_c)$, and $\Ldim$ the (multiclass) Littlestone dimension \citep{littlestone1988,daniely2015multiclass}.
+
+\begin{theorem}[Transcript count; adaptive Sauer--Shelah, known in essence]\label{thm:count}
+If $\Ldim(\cF)\le d$ and calls have $\ell$ answer levels, then $N_\cF(n_c)\le\sum_{i=0}^{d}\binom{n_c}{i}(\ell-1)^i$.
+\end{theorem}
+
+This is the size bound of a sequential cover at scale 0 \citep{rakhlin2010online,rakhlin2015sequential}, and for $\ell=2$ it follows from the expert construction of \citet{bendavid2009agnostic}; it is the online analogue of the Sauer--Shelah lemma \citep{sauer1972}. We claim no novelty for it.
+
+\begin{theorem}[Simulator-priced control]\label{thm:simpriced}
+For every strategy interleaving experiments (node bounds $b_v$) with at most $n_c$ calls on every path, every goal $S\ge0$ and every policy on the transcript, $s\le\Lk_{\mathrm{exp}}(\tau)\,N_\cF(n_c)\,s_0$, i.e.\ $\Gamma\le\Rexp+\Rsim(n_c)$, with $\Rexp=\log\max_{\text{paths}}\prod_vb_v$ and $\Rsim(n_c)\le\min\{n_c\log\ell,\ d\log(en_c(\ell-1)/d)\}$ (the latter for $n_c\ge d\ge1$).
+\end{theorem}
+
+At a simulator node the answer is a deterministic function of the world and splits the world set; at an experiment node the column-maximum argument applies (\supp{6}). On a class of finite Littlestone dimension, $n_c$ calls are worth $O(d\log n_c)$ worst-case bits in total, not $n_c\log\ell$. For bump (needle) priors over $L$-Lipschitz functions on $[0,1]^D$ with $N=n^D$ cells, $n_c$ exact real-valued calls give $\Gamma\le\log(n_c+1)$ for every goal and every prior on the bumps, so success $s$ at finding an $\varepsilon$-maximizer needs $n_c\ge sN-1$ calls: the classical lower bound of Lipschitz optimization \citep{nemirovsky1983problem,novak1988deterministic} in control units. (Over the whole Lipschitz class one exact call can reveal $\log N$ bits; the bound holds because on bumps every answer is a relabelling of one binary indicator.) A noisy call with outputs in $[0,B]$ has $\Lk=1+B/(2\delta)$ under uniform noise on $[-\delta,\delta]$ and $\Lk=1+B/(\sigma\sqrt{2\pi})$ under Gaussian noise.
+
+\begin{theorem}[Resource chain rule]\label{thm:reschain}
+Let $s^*(m,n_c)$ be the best success with at most $m$ experiments and $n_c$ calls on every path, $s^*_{\mathrm{sim}}(n_c)=s^*(0,n_c)$, $s^*_{\mathrm{exp}}(m)=s^*(m,0)$ and $\Rexp(m)$ the largest $\Rexp$ of a tree with $m$ experiments per path. Then $s^*(m,n_c)\le2^{\Rexp(m)}s^*_{\mathrm{sim}}(n_c)$ and, for deterministic calls, $s^*(m,n_c)\le N_\cF(n_c)\,s^*_{\mathrm{exp}}(m)$. Consequently a target $\gamma>\Gs_{\mathrm{sim}}(\infty)$ needs at least $\lceil(\gamma-\Gs_{\mathrm{sim}}(\infty))/r_{\mathrm{exp}}\rceil$ real experiments however many calls are made ($r_{\mathrm{exp}}=\log\max_vb_v$), and the number $\kappa_{\mathrm{ex}}(m)$ of calls that buy the control of $m$ experiments satisfies $\Rsim(\kappa_{\mathrm{ex}}(m))\ge\Gs_{\mathrm{exp}}(m)$, infinite if $\Gs_{\mathrm{exp}}(m)>\Gs_{\mathrm{sim}}(\infty)$.
+\end{theorem}
+
+The counts are tight in an instance with unmodelled physics: the world is a design $\theta$ uniform on $\{0,1\}^8$ to be named, the simulator reproduces five of its bits, and a real experiment reads one bit through an erasure channel with $\beta=0.25$ ($r_{\mathrm{exp}}=0.322$ bits). Exact dynamic programming gives the minimum numbers of experiments for targets $5.5$, $6$, $6.5$ and $7$ bits with unlimited calls as 2, 4, 5 and 8, against the bound's 2, 4, 5 and 7. In a multi-fidelity instance (four designs, a simulator that can miss or invent an optimum, 324 worlds, $s_0=0.318$) the simulator saturates at $\Gs_{\mathrm{sim}}(\infty)=1.171$ bits, one experiment ($0.731$ bits) is matched by two calls, two experiments ($1.165$) by four, and three experiments ($1.488$) by no number of calls. If a simulator is \emph{known} and computable at cost $c_f$ per evaluation, and the model allows oracle substitution, a call is worth at most $c_f$ steps of computation; the converse exchange rate can be super-polynomial (Proposition~\ref{prop:oracle}).
+
+\subsection{Memory}
+
+\begin{theorem}[Memory binds while information does not]\label{thm:memory}
+Let $x$ be uniform on $\{0,1\}^n$ and the experience a stream of samples $(a_t,\langle a_t,x\rangle\bmod2)$ with $a_t$ uniform. With $m$ samples, $R\to n$ bits and, for predicting the label of a fresh $a^*$, $\Gs_{\mathrm{pred}}\to1$ bit, both attained by Gaussian elimination with $n^2+O(n)$ bits of memory. Let $c<1/20$ and $\alpha>0$ be as in \citet[Theorem~1]{raz2019fast} and $m\le2^{\alpha n}$. Every agent with at most $cn^2$ bits of memory has (a) $\Gamma\le(1-\alpha)n+O(1)$ for every goal, and (b) $\Gamma_{\mathrm{pred}}\le\log(1+O(2^{-\alpha n/2}))\to0$.
+\end{theorem}
+
+Part~(a) restates Raz's theorem as a bound on the revealable information of the final memory state; (b) is known in substance \citep[Section~4.4]{garg2018extractor}, and we give a short derivation by Fourier sampling (\supp{6}). For $n=12$ the information is plentiful: $R=11.29$, $11.82$ and $11.99$ bits and $\Gs_{\mathrm{pred}}=0.69$, $0.91$ and $0.99$ bits at $m=12$, $14$ and $18$ samples.
+
+\subsection{Conditional instances and P versus NP}
+
+The examples below assume one-way permutations secure against non-uniform polynomial-size circuits, and take agents to be such circuits.
+
+\begin{example}[Hard-core goal]\label{ex:owf}
+$\theta=(x,r)$ uniform on $\{0,1\}^{2n}$, $o=(f(x),r)$ for a one-way permutation $f$, and $S=\ind{a=\langle x,r\rangle\bmod2}$ \citep{goldreich1989hardcore}. The channel is injective ($R=2n$) and $\Gs=1-O(2^{-n})$, but every polynomial-size circuit family has $s\le\frac12+\mathrm{negl}(n)$: computation costs all of the attainable control, about one bit.
+\end{example}
+
+\begin{example}[Inversion goal]\label{ex:invert}
+$\theta=x$ uniform on $\{0,1\}^n$, $o=f(x)$, $S=\ind{a=x}$. Then $R=\Gs=n$, and one-wayness gives a price of computation $\log(1/s^*_T)=\omega(\log n)$; under exponential hardness ($s^*_T\le2^{-cn}$) the price is at least $cR$. The whole price sits at the decision stage: the posterior is a point mass, so interpretation is free, and only finding the action is hard.
+\end{example}
+
+\begin{proposition}[One oracle call can be worth more than any polynomial computation]\label{prop:oracle}
+In Example~\ref{ex:invert}, one call to an $f^{-1}$ oracle gives $s=1$, $\Gamma=n$, while polynomial-size circuits without it have $\Gs_T=n-\omega(\log n)$. The exchange rate of oracle calls into computation steps therefore has no polynomial bound without assumptions on the oracle.
+\end{proposition}
+
+\begin{proof}
+The oracle returns $f^{-1}(o)=x$. Without it, a circuit family of polynomial size $T(n)$ with $s^*_T\ge n^{-c}$ for some $c$ and infinitely many $n$ would invert $f$ with non-negligible probability, contradicting one-wayness; so $s^*_T=\mathrm{negl}(n)$ and $\Gs_T=n-\log(1/s^*_T)=n-\omega(\log n)$.
+\end{proof}
+
+Here the oracle's answer is determined by the observation, so the call carries no information about $(\theta,o)$: it is pure computation, and Theorem~\ref{thm:simpriced} correctly assigns it no information value.
+
+\paragraph{Where P versus NP enters.} A complete theory of computation-bounded control would include lower bounds of the kind the P versus NP question asks for \citep{cook1971complexity,karp1972reducibility}. If P $=$ NP constructively, approximate counting \citep{stockmeyer1983approximate} would make posterior values approximable within factors $1+1/\mathrm{poly}(n)$ for efficiently specified worlds and goals, and near-Bayes decisions computable; up to such factors intelligence would reduce to information for one decision with a given channel, and NP-hard menu selection (Section~\ref{sec:acq}) would become easy. P $\neq$ NP alone gives worst-case gaps for uniform agents (for menus, the $1-1/e$ threshold costs up to $\log\frac{e}{e-1}\approx0.66$ bits), not gaps on natural distributions \citep{impagliazzo1995personal}; those need one-way functions, as in the examples above. Unconditional lower bounds exist for memory (Theorem~\ref{thm:memory}), oracle calls (Theorem~\ref{thm:simpriced}) and, through \citet{merrill2024cot}, thinking tokens as a budget $T$. \supp{8} expands this discussion. Shannon's random codes had no efficient decoder either; capacity-approaching codes with practical decoders took decades \citep{berrou1993turbo,arikan2009polar}, and the gap set the agenda without diminishing the theorem.
+
+\begin{openproblem}[Memory and exchange rates]\label{op:memory}
+(i) Define a memory-bounded revealable information $R_M$ for natural goal classes that satisfies a chain rule and reduces to $R$ as $M\to\infty$. (ii) Find per-letter exchange rates between experiments, simulator calls and computation for natural classes (for example, ratios of capacities), beyond the worst-case counts of Theorem~\ref{thm:reschain}. (iii) Characterize the exchange rate between oracle calls and computation for oracle classes that are not cryptographic, and characterize the computation-bounded attainable control by computational-entropy notions of $(\theta,O)$, as is known for identification \citep{hsiao2007conditional,dodis2008fuzzy}.
+\end{openproblem}

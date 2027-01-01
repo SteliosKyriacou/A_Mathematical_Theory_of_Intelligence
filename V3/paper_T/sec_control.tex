@@ -1,0 +1,82 @@
+\section{Control and Its Ceiling}
+\label{sec:control}
+
+Results marked \emph{known} restate known results with attribution; proofs not given here are in \supp{1}.
+
+\subsection{The experience theorem}
+
+\begin{theorem}[Experience theorem; known: \citealp{alvim2012gain}, Thm.~5.1]\label{thm:experience}
+For every prior $\pi$, goal $S$, channel $P$ and policy $Q$, $s(P,Q)\le\Lk(P)\,s_0$. Equivalently, whenever $s>0$, $\Gamma\le R(P)$: no agent can gain more control than its experience can reveal about the world.
+\end{theorem}
+
+\begin{proof}
+Exchange sums in~\eqref{eq:success}: $s=\sum_o\sum_aQ(a\mid o)\sum_\theta\pi(\theta)P(o\mid\theta)S(\theta,a)$. Bound $P(o\mid\theta)\le\max_{\theta'}P(o\mid\theta')$; since $\pi,S\ge0$ the inner sum is at most $\max_{\theta'}P(o\mid\theta')\,s_0$. Summing over $a$ (weights sum to one) and $o$ gives $\Lk(P)s_0$.
+\end{proof}
+
+The proof uses only nonnegativity and $\sum_aQ(a\mid o)=1$: neither normalization of $\pi$ or $P$ nor $S\le1$ is needed, which is the form proved in Lean. The ceiling is goal-uniform: whatever the agent wants, its multiplicative advantage over blind action is bounded by one number of the channel.
+
+\begin{corollary}[Cardinality]\label{cor:card}
+For a stochastic channel $1\le\Lk(P)\le\min(|O|,|\Theta|)$, so $\Gamma\le\log\min(|O|,|\Theta|)$; for a deterministic channel $o=f(\theta)$, $\Lk(P)=|f(\Theta)|$.
+\end{corollary}
+
+\begin{theorem}[Attainable control; known: \citealp{alvim2012gain}]\label{thm:attainable}
+$s(P,Q)\le s^*(S,P)\le\Lk(P)\,s_0$, the Bayes value is attained by the deterministic Bayes policy, and $s_0\le s^*(S,P)$ for stochastic $P$. Hence $\Gamma\le\Gs(S,P)\le R(P)$ and $\Gs\ge0$.
+\end{theorem}
+
+\begin{proposition}[Identification attains $R$; known: \citealp{braun2009oneTry}]\label{prop:tight-any}
+For every channel $P$, with $\pi$ uniform on $\Theta$, $A=\Theta$ and $S(\theta,a)=\ind{a=\theta}$, the maximum-likelihood policy attains $s^*=\Lk(P)s_0$. Hence $\Lk(P)=\max_{A,\pi,S}s^*(S,P)/s_0$: $R(P)$ is the largest attainable control over all goals. On $\Theta=A=O=\{1,\dots,2^k\}$ with identity channel, $s=1=\Lk s_0$ with $\Lk=2^k$.
+\end{proposition}
+
+For a given goal the ceiling can be far from attainable; Section~\ref{sec:acq} gives the exact fixed-goal value of a budget of revealable information.
+
+\subsection{Interaction: chain rules}
+
+\begin{theorem}[Adaptive chain rule; known]\label{thm:chain}
+For a two-stage channel $P((o_1,o_2)\mid\theta)=P_1(o_1\mid\theta)P_2(o_2\mid\theta,o_1)$, $\Lk(P)\le\Lk(P_1)\max_{o_1}\Lk(P_2(\cdot\mid\cdot,o_1))$. If round $t$ of an $n$-round interaction has $\Lk\le B_t$ after every history, the $n$-round channel has $\Lk\le\prod_tB_t$; with a common alphabet $\Gamma\le n\log|O|$.
+\end{theorem}
+
+This is the adaptive composition of maximal leakage \citep{issa2020operational,esposito2021generalization} and of max-information \citep{dwork2015generalization,rogers2016maxinfo}. Real strategies stop when done and use experiments with different alphabets; the realized $\sum\log|O_t|$ along the path taken, or its average, is \emph{not} a valid bound, since a strategy can stop early in most worlds and run long in a few.
+
+\begin{theorem}[Variable-length chain rule; path-maximum form]\label{thm:tree}
+Let a strategy be a finite decision tree whose node $v$ runs a channel with $\Lk(P_v)\le b_v$ and at most $|O_v|$ outcomes. Its transcript channel satisfies
+\[
+\Lk(P_\tau)\le\max_{\text{root--leaf paths }p}\ \prod_{v\in p}b_v\le\max_p\prod_{v\in p}|O_v|\le\big(\max_v|O_v|\big)^{K}.
+\]
+Hence every policy on the transcript has $s\le\max_p\prod_{v\in p}|O_v|\cdot s_0$, and $R(P_\tau)\le\min\big(K\log\max_v|O_v|,\ \log|\spt\pi|\big)$.
+\end{theorem}
+
+For deterministic experiments $\Lk\le\#$leaves is the counting argument for adaptive side-channel attacks \citep{kopf2007adaptive}; for fixed depth the stochastic case follows from adaptive composition after padding. The path maximum of products of node bounds, when alphabets and depths vary by branch, is the form we need. Write $R_K=\max_\tau R(P_\tau)$ for the \emph{budget-$K$ revealable information}; then $\Gs_K=\log(s^*_K/s_0)\le R_K$.
+
+\begin{lemma}[Private randomness cannot buy revelation]\label{lem:random}
+If an agent draws a coin $r\sim\nu$ independent of $\theta$, then runs a strategy with channel $P_r$ and observes $(r,o)$, its channel has $\Lk=\sum_r\nu(r)\Lk(P_r)\le\max_r\Lk(P_r)$. A coin that is not observed gives the mixture channel, with $\Lk(\sum_r\nu(r)P_r)\le\sum_r\nu(r)\Lk(P_r)$.
+\end{lemma}
+
+\begin{theorem}[Sequential experience theorem]\label{thm:sequential}
+Let an agent take actions $a_1,\dots,a_n$, observing after each of $a_1,\dots,a_{n-1}$ an outcome whose law may depend on $\theta$ and the past, and let the goal $S(\theta,a_1\cdots a_n)\in[0,1]$ depend on the world and the whole action sequence. For a deterministic agent whose observation-history channel is $P_{\mathrm{pol}}$, $s\le\Lk(P_{\mathrm{pol}})\,\sOL$, where $\sOL=\max_{\bar a}\sum_\theta\pi(\theta)S(\theta,\bar a)$ is the best open-loop value; $\Lk(P_{\mathrm{pol}})$ is bounded by Theorem~\ref{thm:tree}, and randomized agents are mixtures of deterministic ones \citep{kuhn1953extensive}.
+\end{theorem}
+
+The theorem is the experience theorem with action set $A^n$. It covers goals whose conditional value given $\theta$ and the actions does not depend on realized outcomes beyond $\theta$; any goal is covered once $\theta$ includes all randomness of the world.
+
+\subsection{Battleship: two experiments, two revelation factors}
+\label{sec:battleship}
+
+We use the Battleship of the BattleshipQA study \citep{grand2026battleship}: $m=4$ labelled ships on an $8\times8$ grid, each a horizontal or vertical line of 2--5 tiles, without overlap, placed by a published generator; the player sees the multiset $\mathcal L$ of ship lengths, so the reference prior is $\pi_{\mathcal L}=\pi(\cdot\mid\mathcal L)$. A \emph{shot} returns water, a hit on a named ship, or a hit that sinks it; a \emph{question} is any yes/no function of the board, answered truthfully. A game allows 40 shots and 15 questions.
+
+\begin{corollary}[Battleship ceiling]\label{cor:battleship}
+With $m$ ships and any prior over boards, a question has $\Lk\le2$, a shot $\Lk\le2m+1$, and a first shot $\Lk\le m+1$ when every ship has at least two tiles. An agent, possibly randomized, that makes $n_{\mathrm{sh}}$ shots and $n_q$ questions in any adaptive order and then takes any action succeeds, for every goal, with probability at most $\min\big(1,(2m+1)^{n_{\mathrm{sh}}}2^{n_q}s_0\big)$.
+\end{corollary}
+
+This is the decision-tree counting bound of Mastermind \citep{knuth1976mastermind,chvatal1983mastermind} with two experiment types. A question reveals at most one worst-case bit, a shot $\log_29=3.17$ bits, a first shot $\log_25=2.32$ bits. Over a whole game the chain rule allows $40\log_29+15=141.8$ bits, and in any case no more than the logarithm of the number of boards consistent with $\mathcal L$, between 21.5 and 29.2 bits. Revealable information is not what is scarce. For the goal ``this shot hits'', the blind value $s_0=\max_x\pi_{\mathcal L}(x\text{ occupied})$, computed by exact enumeration, lies between 0.146 and 0.371 depending on $\mathcal L$, so no agent's control exceeds $\log(1/s_0)$, between 1.43 and 2.78 bits per shot, while the ceiling is vacuous after one shot ($9s_0>1$). What limits a player is how much of what it could learn is relevant to its goal, and how well it uses it: the subject of the decomposition.
+
+\subsection{Worst-case and Shannon bits}
+\label{sec:shannon}
+
+\begin{proposition}[Known: \citealp{issa2020operational,verdu2015alpha}]\label{prop:mi}
+For every prior and channel, $I(\theta;O)\le R(P)$.
+\end{proposition}
+
+\begin{proposition}[Generalized Fano; known: \citealp{chen2016bayes}, extended to {$[0,1]$} gains]\label{prop:fano}
+If an agent with experience $O$ attains $s\ge s_0$ with $s_0<1$, then $I(\theta;O)\ge\kl(s\|s_0)$, where $\kl$ is the binary relative entropy.
+\end{proposition}
+
+So $\kl(s\|s_0)\le I(\theta;O)\le R(P)$, and the two ends can be far apart. A channel that reveals one of $M$ worlds completely with probability $\beta$ and otherwise nothing has $R=\log(1+\beta(M-1))$ but $I\le\beta\log M$: for the $M=512{,}497{,}728$ Battleship boards with lengths $\{2,3,4,5\}$ and $\beta=0.01$, $R=22.3$ worst-case bits and $I\le0.29$ Shannon bits. A board seen in advance in a small fraction of games (contamination) is such a channel: rare but decisive, large in $R$ and small in $I$ (Section~\ref{sec:knowledge}).

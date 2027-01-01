@@ -1,0 +1,59 @@
+\documentclass[twoside,11pt]{article}
+% Supplement to "A Mathematical Theory of Intelligence: Theory" (full proofs).
+% Build after main.tex (xr reads main.aux): tectonic --keep-intermediates main.tex && tectonic supplement.tex
+% supplement_anon.tex defines \anonymousbuild and reads main_anon.aux.
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{fontspec}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage[htt]{hyphenat}
+\usepackage{xr}
+\newif\ifanonymous
+\anonymousfalse
+\ifdefined\anonymousbuild \anonymoustrue \fi
+\ifanonymous\externaldocument{labels_main_anon}\else\externaldocument{labels_main}\fi
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{3em}
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.80, ItalicFont=DejaVuSansMono.ttf, ItalicFeatures={FakeSlant=0.2}, BoldFont=DejaVuSansMono-Bold.ttf]
+\input{macros}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetheorem}{S\arabic{section}.\arabic{theorem}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\newcommand{\supp}[1]{Section~S#1}
+\input{mtititle}
+\ifanonymous
+\ShortHeadings{\mtititle: \mtisubtitle. Supplement}{Anonymous}
+\else
+\ShortHeadings{\mtititle: \mtisubtitle. Supplement}{Kyriacou and Claude}
+\fi
+\firstpageno{1}
+\begin{document}
+\title{\mtititle: \mtisubtitle\\ Supplementary Material}
+\ifanonymous
+\author{\name Anonymous}
+\else
+\author{\name Stylianos Kyriacou \\ \addr \url{https://stylianoskyriacou.ai/}\\ Palo Alto, CA, USA
+\AND \name Claude (Anthropic) \\ \addr AI system; see the author contributions of the main paper}
+\fi
+\editor{}
+\maketitle
+\noindent This supplement gives the full proofs of the results of the main paper that are not proved in its text, the deviations of the Lean statements, and the details of the numerical checks. Theorem, section and equation numbers without the prefix S refer to the main paper. Sections: S1 control and its ceiling (and Lean deviations); S2 why these quantities; S3 decomposition and knowledge; S4 acquisition and the value of revealable bits; S5 interpretation and decision; S6 computation; S7 rates in an uncooperative world; S8 computation and P versus NP; S9 measurable worlds and the learning theorem.
+
+\input{supp_control}
+\input{supp_alpha}
+\input{supp_decomp}
+\input{supp_value}
+\input{supp_interp}
+\input{supp_compute}
+\input{supp_rates}
+\input{supp_pnp}
+\input{supp_measurable}
+
+\vskip 0.2in
+{\footnotesize\bibliography{refs}}
+\end{document}

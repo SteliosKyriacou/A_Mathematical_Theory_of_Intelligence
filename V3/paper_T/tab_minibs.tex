@@ -1,0 +1,13 @@
+\begin{table}[!tb]\centering\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+agent & $\Gamma$ & $\Lint$ & $\Ldec$ & $\E D(p\|q)$ (boards) & $\max_h\dH$\\\midrule
+exact Bayes & 0.720 & 0.0000 & 0.000 & 0.000 & 0.000\\
+trusting (answers taken as true) & 0.719 & 0.0013 & 0.000 & 15.222 & 83.692\\
+conservative ($\gamma=0.5$) & 0.692 & 0.0276 & 0.000 & 0.126 & 3.000\\
+overconfident ($\gamma=3$) & 0.719 & 0.0012 & 0.000 & 1.280 & 12.000\\
+posterior sampler (one board) & -0.183 & 0.9029 & 0.000 & $\infty$ & $\infty$\\
+correct belief, 30\% random shots & 0.451 & 0.0000 & 0.269 & 0.000 & 0.000\\
+trusting + 30\% random shots & 0.450 & 0.0013 & 0.269 & 15.222 & 83.692\\
+\bottomrule\end{tabular}
+\caption{Mini-Battleship ($5\times5$, ships 3 and 2, 956 boards; three yes/no tile questions answered wrongly with probability 0.2; goal ``the next shot hits''). All agents ask three uniformly random distinct tiles; $s_0=0.2803$, $s^*_K=0.5456$, $\Gs_K=0.961$, $\Lacq=0.241$ bits for every agent. Exact enumeration; identity error below $10^{-15}$. Source: \file{theory/interp/out/battleship\_exact.json}.}
+\label{tab:minibs}\end{table}

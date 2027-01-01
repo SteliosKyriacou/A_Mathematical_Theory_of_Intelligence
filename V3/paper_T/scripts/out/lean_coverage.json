@@ -1,0 +1,30 @@
+{
+ "n_results": 57,
+ "n_with_lean": 41,
+ "n_paper_only": 16,
+ "n_audited": 174,
+ "missing_labels": [],
+ "missing_lean_names": [],
+ "nonstandard_axioms": [],
+ "decomp_decls": [
+  "Decomp.blindValue_meta",
+  "Decomp.bv_Jx",
+  "Decomp.bv_null",
+  "Decomp.five_term_identity",
+  "Decomp.gamma_unique",
+  "Decomp.hybrid_telescope",
+  "Decomp.knowledge_theorem",
+  "Decomp.knowledge_theorem_joint",
+  "Decomp.negative_decision_loss",
+  "Decomp.pipeline_price_le",
+  "Decomp.rb_second_moment",
+  "Decomp.rb_unbiased",
+  "Decomp.split_not_identified",
+  "Decomp.step_split",
+  "Decomp.val_Jx",
+  "Decomp.val_eq_zero_of_mass",
+  "Decomp.val_qx",
+  "Decomp.wrong_prior_bound",
+  "Decomp.zero_budget_reduction"
+ ]
+}

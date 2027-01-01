@@ -1,0 +1,41 @@
+% Shared macros (main.tex and supplement.tex). Notation follows V3/NOTATION.md (frozen).
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Lk}{\Lambda}
+\newcommand{\bits}{\ \text{bits}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\ind}[1]{[\![#1]\!]}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator{\spt}{supp}
+\newcommand{\sN}{s_{\varnothing}}
+\newcommand{\piN}{\pi_{\varnothing}}
+\newcommand{\Gs}{\Gamma^*}
+\newcommand{\kst}{\kappa^*}
+\newcommand{\Lacq}{L_{\mathrm{acq}}}
+\newcommand{\Lint}{L_{\mathrm{int}}}
+\newcommand{\Ldec}{L_{\mathrm{dec}}}
+\newcommand{\Lconv}{L_{\mathrm{conv}}}
+\newcommand{\sOL}{s_0^{\mathrm{OL}}}
+\newcommand{\stau}{s^*_\tau}
+\newcommand{\dH}{d_{H}}
+\newcommand{\kl}{\mathrm{kl}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Rexp}{R_{\mathrm{exp}}}
+\newcommand{\Rsim}{R_{\mathrm{sim}}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\Dacq}{\Delta_{\mathrm{acq}}}
+\newcommand{\Dint}{\Delta_{\mathrm{int}}}
+\newcommand{\Ddec}{\Delta_{\mathrm{dec}}}
+\newcommand{\Dcomp}{\Delta_{\mathrm{comp}}}
+\newcommand{\Ldim}{d_L}
+\newcommand{\Vs}{\mathcal{V}^*}
+% numbering within sections (Theorem 4.1, ...); examples and open problems have their own counters
+\makeatletter
+\@addtoreset{theorem}{section}
+\@addtoreset{example}{section}
+\makeatother
+\renewcommand{\thetheorem}{\thesection.\arabic{theorem}}
+\renewcommand{\theexample}{\thesection.\arabic{example}}
+\newtheorem{openproblem}{Open Problem}

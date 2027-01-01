@@ -1,0 +1,28 @@
+\section{Measurable worlds, and knowledge as description length}
+\label{app:measurable}
+
+\begin{proposition}[Arbitrary measurable worlds and actions]\label{prop:general-theta}
+Let $\Theta$ and $A$ be measurable spaces, $\pi$ a probability measure on $\Theta$, $S:\Theta\times A\to[0,1]$ jointly measurable, $Q(\cdot\mid o)$ a probability kernel to $A$, and $s_0=\sup_a\int S(\theta,a)\,\pi(d\theta)$.
+\begin{enumerate}[label=(\alph*)]
+\item If $O$ is countable and $\theta\mapsto P(o\mid\theta)$ is measurable and stochastic, then $s\le\Lk(P)s_0$ with $\Lk(P)=\sum_o\sup_\theta P(o\mid\theta)$ (or the $\pi$-essential supremum). For a deterministic quantized simulator $o=f(\theta)$, $\Lk(P)=|f(\Theta)|$, the number of reachable transcripts.
+\item If $P(\cdot\mid\theta)$ has a density $p(o\mid\theta)$ with respect to a $\sigma$-finite measure $\mu$, jointly measurable, and $m$ is measurable with $m(o)\ge p(o\mid\theta)$ for all $\theta$, then $s\le(\int m\,d\mu)s_0$. For the Gaussian location model $o=\theta+\sigma Z$ with $\theta\in[-B,B]$, $\Lk=1+2B/(\sigma\sqrt{2\pi})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) For fixed $o,a$, $\int P(o\mid\theta)S(\theta,a)\,\pi(d\theta)\le m(o)s_0$ with $m(o)=\sup_\theta P(o\mid\theta)$; by Tonelli's theorem integrating over $Q(da\mid o)$ keeps the bound, and summing over $o$ gives $\Lk(P)s_0$. (b) The same with $\int\cdot\,\mu(do)$ and the majorant $m$; for the Gaussian model $\sup_\theta p(o\mid\theta)$ is $1/(\sigma\sqrt{2\pi})$ on $[-B,B]$ and $\varphi_\sigma(|o|-B)$ outside. Attainment of $s^*$ is not claimed on general spaces.
+\end{proof}
+
+\begin{theorem}[Learning theorem; known: \citealp{solomonoff1978,cesabianchi2006prediction}]\label{thm:learning}
+For a finite class $\{P_\theta\}$ of sequence models with prior $\pi>0$ and mixture $\xi=\sum_\theta\pi(\theta)P_\theta$, $-\log\xi(x)\le-\log P_\theta(x)+\log(1/\pi(\theta))$ for every $\theta$ and sequence $x$. For $M$ deterministic worlds with distinct outputs, every sub-probability predictor has regret at least $\log M$ on some world.
+\end{theorem}
+
+\begin{theorem}[Shtarkov identity; known: \citealp{shtarkov1987universal}]\label{thm:shtarkov}
+For a channel $P$ with finite $O$, every sub-probability $q$ on $O$ has an outcome with $\max_\theta P(o\mid\theta)\ge\Lk(P)q(o)$, and the normalized maximum-likelihood distribution $q^*(o)=\max_\theta P(o\mid\theta)/\Lk(P)$ has equality everywhere. Hence $R(P)=\min_q\max_{o,\theta}\log(P(o\mid\theta)/q(o))$, the minimax pointwise log-loss regret of the class.
+\end{theorem}
+
+\begin{proof}
+$\xi(x)$ is a sum of nonnegative terms, one of which is $\pi(\theta)P_\theta(x)$. If $q(x_i)>1/M$ for all $i$ then $\sum_xq(x)>1$. For the Shtarkov identity, if $\max_\theta P(o\mid\theta)<\Lk(P)q(o)$ for every $o$ with a positive column maximum, summing gives $\Lk(P)<\Lk(P)\sum_oq(o)\le\Lk(P)$.
+\end{proof}
+
+So the largest value of information that $P$ confers over all goals equals the minimax regret of predicting the experience itself, a coincidence of maximal leakage and stochastic complexity noted by \citet{rosas2020learning}. The identity concerns log-loss and the goal-uniform maximum; it does not link $\Gs$ for a given goal to the mixture regret. Lean: \lean{mixture\_regret\_bits}, \lean{learning\_converse}, \lean{nml\_regret}, \lean{shtarkov\_lower}.

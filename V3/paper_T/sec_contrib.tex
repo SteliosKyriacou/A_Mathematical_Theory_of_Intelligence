@@ -1,0 +1,25 @@
+\section*{Author Contributions}
+\addcontentsline{toc}{section}{Author Contributions}
+\ifanonymous
+Contributions are itemized in Table~\ref{tab:contrib}; AI systems (Claude, Anthropic) contributed substantially, as described there.
+\else
+Authors 2--4 are agents of Claude, a large language model developed by Anthropic (model identifier \texttt{claude-opus-5-5}). Table~\ref{tab:contrib} gives each author's contributions in CRediT terms. Policies of arXiv, COPE and TMLR do not allow AI systems as authors; the listing follows the human author's direction, and the human author takes full responsibility for the content.
+\fi
+\emph{Verification.} Correctness of the formalized results rests on the Lean kernel (Section~\ref{sec:formal}); the paper proofs of the results that are not machine-checked are given in full in the supplement, and the new ones were checked numerically by the scripts named with each result (all checks pass). Every number is traced in \file{V3/paper\_T/NUMBERS.md}.
+
+\begin{table}[!tb]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}@{}}
+\toprule
+contributor & CRediT roles & contribution\\
+\midrule
+\ifanonymous Human author\else Stylianos Kyriacou (\url{https://stylianoskyriacou.ai/})\fi{} & Conceptualization (lead), Supervision, Project administration, Writing -- review \& editing & Research question; the definition of intelligence and the choice of components; direction and constraints of the project; final responsibility.\\
+Claude, orchestrating agent & Conceptualization, Methodology, Formal analysis, Writing -- review \& editing & Formal framework with the human author, theorem statements and proofs, the decomposition and its bounds, measurement theory, integration.\\
+Claude, formal-proof agents (Lean) & Formal analysis, Software, Validation & Lean~4/Mathlib formalization and axiom audit (Section~\ref{sec:formal}).\\
+Claude, manuscript agents & Writing -- original draft, Writing -- review \& editing, Validation & Drafting, supplement proofs, examples and scripts, bibliography and attribution checks, provenance of numbers.\\
+\bottomrule
+\end{tabular}
+\caption{Contributions to this paper.}
+\label{tab:contrib}
+\end{table}

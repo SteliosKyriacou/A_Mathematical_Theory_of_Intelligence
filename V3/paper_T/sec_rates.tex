@@ -1,0 +1,114 @@
+\section{Rates in an Uncooperative World}
+\label{sec:rates}
+
+Theorem~\ref{thm:twolevel}(b) reached Shannon capacity only by placing a codebook in the analyst's prior; that reliable rates need coding, ``of which there is generally none in the side-channel setting'', is the observation of \citet[Section~VI-A]{issa2020operational}. This section removes the codebook. The world is a long i.i.d.\ sequence of components, the agent runs experiments of its own choosing, each on one component, and nobody encodes anything. The headline is that the converse holds at every block length: without an encoder, long blocks buy no coding gain, only the pooling of the budget. Battleship enters in an i.i.d.\ idealization (cells or small independent boards, shots reporting hit or miss). Full proofs are in \supp{7}.
+
+\subsection{Model and the coding theorem}
+
+\begin{definition}[Uncooperative world]\label{def:uncoop}
+The world is $\theta^n=(\theta_1,\dots,\theta_n)$ with $\theta_j$ i.i.d.\ $\pi$ on a finite $\Theta$ of full support. Experiment $e$ of a finite menu acts \emph{locally}: run on component $j$ it returns $Y\sim P_e(\cdot\mid\theta_j)$, independently of everything else given $\theta_j$. A strategy chooses the next pair $(j_t,e_t)$ or stops, as a function of past outcomes and a private coin; it stops at time $N$ and chooses $a^n\in A^n$. The budget is \emph{hard} if $N\le kn$ almost surely and \emph{expected} if $\E N\le kn$. A distortion $d:\Theta\times A\to[0,d_{\max}]$ is scored per letter, $d_n=\frac1n\sum_jd(\theta_j,a_j)$; with $d_{\max}\le1$, gains $S=1-d$ give additive goals.
+\end{definition}
+
+A \emph{single-component strategy} runs experiments on one $\theta\sim\pi$ with stopping time $N$ and final action $a$. Let $D^*(k)=\inf\{\E d(\theta,a):\E N\le k\}$, $W_\lambda(p)=\inf_\tau\E_p[d(\theta,a)+\lambda N]$, $D_{\max}=\min_a\sum_\theta\pi(\theta)d(\theta,a)$, $D_{\min}=\sum_\theta\pi(\theta)\min_ad(\theta,a)$, $R_\pi(D)$ the rate--distortion function of $(\pi,d)$ \citep{shannon1959ratedistortion}, $D_\pi(\cdot)$ its inverse and $C=\max_eC_1(P_e)$. $D^*$ is nonincreasing, convex and continuous with $D^*(0)=D_{\max}$; $D^*(k)=\sup_{\lambda\ge0}[W_\lambda(\pi)-\lambda k]$; and in the local model the posterior after any history is a product of single-component posteriors. An encoder that sees $\theta^n$ and may choose each channel input, with feedback, achieves $D_{\mathrm{coop}}(k)=D_\pi(kC)$ by source--channel separation \citep{shannon1956zero,massey1990causality}; the agent is the special case in which the input is the component itself.
+
+\begin{theorem}[Uncooperative coding theorem]\label{thm:coding}
+In the local model:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Converse for every $n$.} Every strategy with $\E N\le kn$ has $\E d_n\ge D^*(k)$.
+\item \emph{Achievability.} For every $D>D^*(k)$ some strategies with hard budget $kn$ have $\Pr(d_n\le D)\to1$ exponentially fast.
+\item \emph{Strong converse under a hard budget.} If $N\le kn$ almost surely and $D<D^*(k)$, then $\Pr(d_n\le D)\le2e^{-cn}$ for some $c>0$.
+\item \emph{(c) fails under an expected budget.} For a fair cell with a noiseless shot and Hamming distortion, some strategy has $\E N=n/2$ and $\Pr(d_n=0)\ge\frac12$ for every $n$, while $D^*(\frac12)=\frac14$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}\emph{(Sketch.)} (a) A single-component strategy can draw the other components privately, simulate their outcomes, run the given strategy and output $a_j$; by independence and locality it reproduces the law of $(\theta_j,a_j)$ with $\E N_j$ real experiments, so $\E d(\theta_j,a_j)\ge D^*(\E N_j)$, and convexity finishes. (b) Run truncated copies of a near-optimal single-component strategy on the components in turn; Hoeffding's inequality. (c) $\sum_jW_\lambda(p_j(t))+\lambda t$ is a submartingale with bounded increments; Azuma's inequality, then Hoeffding's given the history. (d) A coin decides before any experiment whether to shoot every cell or none.
+\end{proof}
+
+Parts (a)--(b) are weak duality and asymptotic tightness of the Lagrangian relaxation of a weakly coupled dynamic program \citep{whittle1988restless,hawkins2003lagrangian,adelman2008relaxations}, with the expected per-coordinate budget of \citet{malloy2014sequential}; we claim none of this as new. The strong converse with an explicit exponent and the dichotomy between hard and expected budgets appear to be new in this setting; their coding analogue is that variable-length feedback codes under an average length constraint have $\epsilon$-capacity $C/(1-\epsilon)$ \citep{polyanskiy2011feedback}. For a fair cell observed through a sonar that lies with probability $0.2$ ($\mathrm{BSC}_{0.2}$) at $k=2$, two looks per cell give distortion 0.200, pre-allocated unequal budgets 0.152 and adaptive pooling $D^*(2)=0.127$; the exact optimum with hard budget $2n$ decreases from 0.200 towards $D^*(2)$ ($0.136$ at $n=6$) and never goes below it.
+
+\subsection{The price of an indifferent world}
+
+\begin{theorem}[Single-letter cooperative bound]\label{thm:coopbound}
+Every single-component strategy has $\E d(\theta,a)\ge D_\pi(C\,\E N)$; hence $D^*(k)\ge D_\pi(kC)$.
+\end{theorem}
+
+\begin{theorem}[Decomposition of the price; an identity with a characterization]\label{thm:anatomy}
+For every single-component strategy with $k=\E N$ and $D=\E d$,
+\[
+kC-R_\pi(D)=\underbrace{\E\sum_{t\le N}\big[C-I(p_{t-1};P_{e_t})\big]}_{\Delta_{\mathrm{drift}}\ge0}+\underbrace{I(\theta;H_N)-I(\theta;a)}_{\Delta_{\mathrm{garble}}\ge0}+\underbrace{I(\theta;a)-R_\pi(D)}_{\Delta_{\mathrm{mismatch}}\ge0},
+\]
+where $I(p;P)$ is the mutual information of $P$ with input law $p$. If $0<kC\le R_\pi(D_{\min})$, then $D^*(k)=D_\pi(kC)$ if and only if some strategies with $\E N\le k$, $\E N\to k$ have all three terms tending to zero.
+\end{theorem}
+
+An indifferent world is free only if every posterior the agent visits is capacity-achieving for its next experiment, the action keeps all the information gathered, and the world-to-action channel is a rate--distortion test channel; for one uncoded channel use these are the conditions of \citet{gastpar2003code}. The new term is drift: once anything is learned, the indifferent world's posterior moves away from the input distribution the experiment needs.
+
+\begin{theorem}[The price of an indifferent world, component by component]\label{thm:anatomycomp}
+For every single-component strategy with $\E N=k$, belief map $q$ (a function of $H_N$) and action $a\sim Q(\cdot\mid H_N)$, with $I^*_k=\sup\{I(\theta;H_N):\E N\le k\}$,
+\[
+kC-R_\pi(D)=\Delta_{\mathrm{world}}+\Delta^{\mathrm{Sh}}_{\mathrm{acq}}+\Delta^{\mathrm{Sh}}_{\mathrm{int}}+\Delta^{\mathrm{Sh}}_{\mathrm{dec}}+\Delta_{\mathrm{mismatch}},
+\]
+with $\Delta_{\mathrm{world}}=kC-I^*_k\ge0$, $\Delta^{\mathrm{Sh}}_{\mathrm{acq}}=I^*_k-I(\theta;H_N)\ge0$, $\Delta^{\mathrm{Sh}}_{\mathrm{int}}=I(\theta;H_N)-I(\theta;q_{H_N})\ge0$, $\Delta^{\mathrm{Sh}}_{\mathrm{dec}}=I(\theta;q_{H_N})-I(\theta;a)$; so $\Delta_{\mathrm{drift}}=\Delta_{\mathrm{world}}+\Delta^{\mathrm{Sh}}_{\mathrm{acq}}$ and $\Delta_{\mathrm{garble}}=\Delta^{\mathrm{Sh}}_{\mathrm{int}}+\Delta^{\mathrm{Sh}}_{\mathrm{dec}}$. Moreover:
+\begin{enumerate}[label=(\roman*)]
+\item $\Delta^{\mathrm{Sh}}_{\mathrm{dec}}\ge0$ if the action depends on $H_N$ only through $q$; otherwise it can be negative (constant belief, action equal to the observation: $-1$ bit), the sign structure of $\Ldec$;
+\item the decomposition is blind to invertible misreading: a tempered belief ($\gamma=0.3$) is an injective function of the history, so $\Delta^{\mathrm{Sh}}_{\mathrm{int}}=0$, while $\Lint=0.193$ bits (prior $(0.7,0.3)$, one $\mathrm{BSC}_{0.2}$ look, identification);
+\item conversely a belief that forgets goal-irrelevant information has $\Delta^{\mathrm{Sh}}_{\mathrm{int}}=1$ bit and $\Lint=0$;
+\item a distortion-optimal strategy can have $\Delta^{\mathrm{Sh}}_{\mathrm{acq}}>0$ (goal-dependent exploration), so $\Delta_{\mathrm{world}}$ is the part of the price no strategy avoids at the Shannon level;
+\item without belief reports only $\Delta_{\mathrm{garble}}$ is identified, not its split.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The identity telescopes. $\Delta_{\mathrm{drift}}=kC-I(\theta;H_N)$ by the chain rule $I(\theta;H_N)=\E\sum_{t\le N}I(p_{t-1};P_{e_t})$; $\Delta_{\mathrm{world}}\ge0$ by the same chain rule, $\Delta^{\mathrm{Sh}}_{\mathrm{acq}}\ge0$ by definition of $I^*_k$, $\Delta^{\mathrm{Sh}}_{\mathrm{int}}\ge0$ by data processing, and if $a$ depends on $H_N$ only through $q$ then $\theta\to q\to a$ is Markov. (ii)--(v) are exact instances (\file{V3/theory/scripts/anatomy\_compute.py}).
+\end{proof}
+
+Drift is the price of an indifferent world at the acquisition stage, garbling is information gathered but not carried to the action, split between belief and action, and mismatch is the goal stage. The control-level losses $\Lint$, $\Ldec$ measure \emph{misuse} of information, which mutual information cannot see (ii).
+
+\paragraph{Battleship cells.} Let each cell hold a ship with probability $0.17$ and the goal be the per-cell map (Hamming distortion). A cell must be shot to be known, so $D^*(k)=0.17(1-k)^+$, while an encoder needs only $h(0.17)=0.658$ bits per cell. At $k=0.5$ the distortions are 0.085 against 0.023. The optimal strategies shoot a coin-decided half of the cells and guess water elsewhere, and the price of $0.262$ bits splits into drift $0.171$ (all of it $\Delta_{\mathrm{world}}$), garbling $0.079$ and mismatch $0.011$. The garbling is decision with the exact posterior and interpretation with a belief that forgets the coin: the same $0.079$ bits, assigned differently, identical in the data unless beliefs are reported.
+
+\begin{corollary}[A strict gap from the first experiment]\label{cor:strictgap}
+If no experiment of capacity $C$ has $\pi$ as a capacity-achieving input, then $D^*(k)>D_\pi(kC)$ for every $k$ with $0<kC\le R_\pi(D_{\min})$.
+\end{corollary}
+
+\begin{proposition}[Matched points are isolated]\label{prop:grv}
+For a uniform bit observed through $\mathrm{BSC}_\varepsilon$ ($0<\varepsilon<\frac12$), and for a uniform $M$-ary symbol through the $M$-ary symmetric channel, with Hamming distortion, $D^*(1)=D_\pi(C)$ and $D^*(k)>D_\pi(kC)$ for every $k\in(0,\infty)\setminus\{1\}$. (A general sufficient condition is in \supp{7}.)
+\end{proposition}
+
+The matched point of \citet{gastpar2003code}, where uncoded transmission is optimal, is thus an isolated budget of zero price. For the sonar cell $D^*$ and $D_\pi(kC)$ are $0.350$ and $0.284$ at $k=0.5$, equal (0.200) at $k=1$, and $0.127$ and $0.092$ at $k=2$.
+
+\begin{proposition}[Erasures: the whole loss is garbling]\label{prop:erasure}
+For $\pi$ uniform on $M$ symbols, one experiment that reveals $\theta$ with probability $\beta$, and Hamming distortion, $D^*(k)=(1-\frac1M)(1-k\beta)$ on $[0,1/\beta]$, attained by repeating until revealed; equality with $D_\pi(kC)$ holds only at $k=0$ and $k=1/\beta$, and in between the optimal strategy that guesses uniformly when nothing was revealed has zero drift and zero mismatch: its whole slack is garbling.
+\end{proposition}
+
+For $M=4$, $\beta=\frac12$ at $k=1$, $D^*=0.375$ against $D_\pi(1)=0.189$, and the slack of $0.549$ bits is all garbling: the agent knows whether it saw $\theta$; its action forgets it.
+
+\begin{proposition}[Noisy probes: no reliable rate without an encoder]\label{prop:noisy}
+If every experiment has full support, with $\eta=\min_{e,y,\theta,\theta'}P_e(y\mid\theta')/P_e(y\mid\theta)>0$, then (a) $D^*_{\mathrm{Ham}}(k)\ge(\pi_{\min}/|\Theta|)\eta^k>0$ for every $k$, and (b) under a hard or an expected budget $kn$, $\Pr(\hat\theta^n=\theta^n)\to0$.
+\end{proposition}
+
+With an encoder, exact identification is reliable whenever $H(\pi)<kC$; without one, at no finite budget. For coordinate-wise procedures (b) follows from \citet{malloy2014sequential}; the proposition removes that restriction.
+
+\subsection{What creates the price, and what an agent should do}
+
+\begin{proposition}[Locality creates the price]\label{prop:universal}
+If the menu contains ``observe $f(\theta^n)$ through $W$'' for every $f$, the uncooperative distortion tends to $D_\pi(kC(W))$: there is no price.
+\end{proposition}
+
+The agent can compute any encoder and ask for its output, following the posterior as in posterior matching \citep{horstein1963sequential,shayevitz2011posterior}. Battleship's questions are universal and its shots local; region questions are group tests and sit in between \citep{ungar1960cutoff,aldridge2019rates}.
+
+\begin{proposition}[Adaptivity is first-order without an encoder]\label{prop:adaptivity}
+Let $D_{\mathrm{na}}(k)$ be the best distortion of non-adaptive strategies. For a uniform bit, $\mathrm{BSC}_\varepsilon$ and Hamming distortion: (i) $D^*(k)=D_{\mathrm{na}}(k)=\frac12-(\frac12-\varepsilon)k$ on $[0,1]$; (ii) $D^*(k)<D_{\mathrm{na}}(k)$ for every $k>1$; (iii) \emph{(classical)} $-\frac1k\ln D^*(k)\to D(\varepsilon\|1-\varepsilon)$, while $-\frac1k\ln D_{\mathrm{na}}(k)\to-\ln(2\sqrt{\varepsilon(1-\varepsilon)})$.
+\end{proposition}
+
+In the cooperative problem feedback changes neither capacity nor $D_\pi(kC)$; without an encoder adaptivity changes the distortion--budget function itself. For the sonar cell $D^*(4)=0.0347$ against $D_{\mathrm{na}}(4)=0.0810$, and the exponent improves by a factor 3.7. The exponents are Chernoff's and Wald and Wolfowitz's \citep{chernoff1952measure,chernoff1959sequential,waldwolfowitz1948optimum}.
+
+\begin{proposition}[One-shot ceiling versus rates]\label{prop:oneshot-rates}
+In the local model with budget $kn$: (a) for every goal on $\Theta^n$, $s\le2^{kn\max_eR(P_e)}s_0$, attained for $k\le1$ by some goal and prior; (b) reliability requires $R_\pi(D)\le kC_1$, so the one-shot ceiling never binds for reliable control; (c) repetition gives the repetition channel, whose revelation factor is at most $\min(\Lk(P)^k,M)$ and is 2 for a noiseless bit at every $k$.
+\end{proposition}
+
+\subsection{The components at the rate level}
+
+Theorem~\ref{thm:anatomycomp} maps the price of an indifferent world onto the components. Acquisition at the rate level is $\Delta_{\mathrm{drift}}$, of which only $\Delta^{\mathrm{Sh}}_{\mathrm{acq}}$ is the agent's fault; interpretation and decision share $\Delta_{\mathrm{garble}}$; and the goal adds $\Delta_{\mathrm{mismatch}}$. Knowledge enters through the prior: the per-letter rate of reliable control is $R_\pi(D^*(k))$, a property of $\pi$, so an agent whose prior is wrong operates at a different point of the same curve. Computation enters through $D^*$, the value of a one-component dynamic program, whose computation is the agent's acquisition problem.
+
+\begin{openproblem}[Rates beyond independent components]\label{op:rates}
+(i) \emph{Dependent components}: the tiles of one Battleship board are not independent; is there a single-letter (or finite-letter) characterization of the best distortion for stationary dependent worlds probed locally? (ii) \emph{Experiments on several components}: is $\lim_mD^{*(m)}(k)$, with blocks of $m$ components, the answer, and does it single-letterize? (iii) \emph{Interleaved goals}: when probes are scored actions, by how much does interleaving beat explore-then-commit at the rate level? (iv) Under an expected budget, is the best distortion achieved with probability $\nu$ exactly $D^*(k/\nu)$?
+\end{openproblem}

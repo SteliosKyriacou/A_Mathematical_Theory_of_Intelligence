@@ -1,0 +1,57 @@
+\section{Introduction}
+\label{sec:intro}
+
+\begin{quote}
+\emph{Intelligence is how well you turn what you know and can learn about the world into a better chance of reaching your goal.}
+\end{quote}
+
+This paper turns that sentence into a mathematical theory. Every word has a formal counterpart. \emph{The world} is an unknown state $\theta$ drawn from a reference prior $\pi$ (the task generator). \emph{Your goal} is a gain function $S(\theta,a)\in[0,1]$, the probability that action $a$ reaches it in world $\theta$; \emph{a chance of reaching it} is the expected gain, the success $s$. \emph{What you can learn} is the transcript of experiments you choose under a budget $K$; \emph{what you know} is the state you start the task in, formed by earlier experience (training, instruction, design). \emph{How well you turn} these into success is measured in bits, against two references: the best action of an agent that knows nothing about the world beyond its published description (the ignorant reference, success $\sN$), and the best blind action under the generator (success $s_0$).
+
+\paragraph{The measure.} \emph{Control} is the gain in success in bits, $\Gamma=\log_2(s/s_0)$. Section~\ref{sec:why} shows that it is the only measure of the credit due to an agent with success $s$ on a task with blind value $s_0$ that adds up over independent tasks played jointly, is monotone, is zero for blind play and gives one bit for resolving one fair binary choice (Theorem~\ref{thm:unique}).
+
+\paragraph{The ceiling.} \emph{No agent can gain more control than its experience can reveal about the world}: for every prior, goal and policy, $\Gamma\le R(P)$, where $R(P)=\log_2\sum_o\max_\theta P(o\mid\theta)$ is the revealable information of the experience channel (Theorem~\ref{thm:experience}; known in quantitative information flow as the bound on multiplicative $g$-leakage, with $R$ the maximal leakage). The bound is attained for the most favourable goal, adds up along adaptive strategies at most path by path, and cannot be bought with private coins (Section~\ref{sec:control}).
+
+\paragraph{Why $R$.} The natural axioms for an information measure (additivity, monotonicity under garbling, normalization) admit a continuum of solutions, including every R\'enyi capacity $C_\alpha$. What singles out $R=C_\infty$ is exactness: it is the least quantity that bounds control for every goal, and no capacity of finite order does so even up to constants. Over many independent uses $R$ still governs control when no reliability is demanded, and Shannon's capacity $C_1$ governs the rate at any fixed reliability (Section~\ref{sec:why}).
+
+\paragraph{The components.} Write $\kappa=\log_2(s_\rho/\sN)$ for the agent's \emph{knowledge}, its blind success $s_\rho$ (at budget $K=0$) over the ignorant reference. Measured against the ignorant reference, \emph{total control is knowledge plus control from new experience},
+\begin{equation}\label{eq:headline}
+\log_2\frac{s}{\sN}=\underbrace{\kappa}_{\text{what you know}}+\underbrace{\log_2\frac{s}{s_\rho}}_{\text{control from new experience}},\qquad
+\log_2\frac{s}{s_\rho}=\big(\kst-\kappa\big)+\Gamma,\qquad
+\Gamma=\Gs_K-\Lacq-\Lint-\Ldec ,
+\end{equation}
+where $\kst=\log_2(s_0/\sN)\ge\kappa$ is the knowledge contained in the generator, $\Gs_K$ the best control any budget-$K$ strategy can attain, and the three losses are those of \emph{acquisition} (choosing what to find out), \emph{interpretation} (turning observations into a belief) and \emph{decision} (turning the belief into an action). The middle identity says that new experience also repairs whatever part $\kst-\kappa$ of the generator's knowledge the agent lacked. Measured against the best blind action instead, knowledge drops out and the measure is $\Gamma$, control from new experience alone. Knowledge itself is bounded by the experience that produced it: in expectation over task generators, $\kappa\le R(P_Z)+\kappa_{\mathrm{innate}}$, where $P_Z$ is the channel through which the agent's past data depended on the generator and $\kappa_{\mathrm{innate}}$ the knowledge built into the generator family (Theorem~\ref{thm:knowledge}). \emph{Computation} is the resource that cuts across all components: each loss has a price of computation, the part that no agent with bounded computation can avoid (Section~\ref{sec:compute}).
+
+\paragraph{What the identities do not say, and what the theorems do.} Equation~\eqref{eq:headline} is a telescoping identity; its content lies in the bounds on its terms and in what can be measured. The main results are: the uniqueness of $\Gamma$ (Theorem~\ref{thm:unique}); the experience theorem and its path-maximum and sequential forms (Section~\ref{sec:control}); the operational characterization of $R$ and the sharp threshold in the R\'enyi order (Theorem~\ref{thm:charR}); the sign structure of the decomposition, the zero-budget reduction (knowledge is the interpretation of the null experiment) and the dual-role form for actions that are also experiments (Section~\ref{sec:decomp}); the knowledge theorem with its innate term and contamination form (Theorem~\ref{thm:knowledge}); the value of $r$ revealable bits for a fixed goal (Theorem~\ref{thm:value}); the Hilbert-metric interpretation bound with its tightness, its goal-coarsened and $\alpha$-family forms and the wrong-prior bound (Section~\ref{sec:interp}); the signed decision loss (Section~\ref{sec:decision}); per-component prices of computation, simulator-priced control and the resource chain rule (Section~\ref{sec:compute}); the uncooperative coding theorem and the price of an indifferent world mapped onto the components (Section~\ref{sec:rates}); and an identification and estimation theory for the components (Section~\ref{sec:measure}).
+
+\paragraph{How far the analogy with Shannon goes.} Communication has an encoder; intelligence does not. Shannon's sender sees the message and shapes the channel input. An agent's world sees nothing and chooses nothing; the agent decides only where to look and sees the world uncoded. The one-shot theory has an exact converse ($R$) and an exact fixed-goal value (a linear program), and the rate theory is single-letter, but the single-letter value is a one-component dynamic program with closed forms only in examples. Where Shannon's theory needs long blocks and an encoder to reach its limit, the agent's optimum needs neither and cannot use them (Theorem~\ref{thm:coding}).
+
+\paragraph{Known and new.} Much of the one-shot mathematics is known, in quantitative information flow, universal coding, robust Bayesian analysis and the theory of proper scoring rules; every known result is attributed where it is stated, and Section~\ref{sec:prior} gives a ledger, theorem by theorem, of what is known and what is new. The definition and its decomposition are organizing devices; we do not identify intelligence with any single number, and report the components together as a profile of one agent on one task.
+
+\paragraph{Organization.} Section~\ref{sec:system} defines the agent--world system and the seven successes on which everything rests. Sections~\ref{sec:control}--\ref{sec:why} give the measure, its ceiling and the reasons for both. Section~\ref{sec:decomp} defines the intelligence profile and proves the decomposition; Sections~\ref{sec:knowledge}--\ref{sec:decision} bound each component; Section~\ref{sec:compute} prices computation; Section~\ref{sec:rates} treats rates in an uncooperative world; Section~\ref{sec:measure} is the measurement theory; Section~\ref{sec:examples} works the examples; Section~\ref{sec:prior} is the prior-art ledger; Section~\ref{sec:formal} lists exactly what is machine-checked in Lean~4; Section~\ref{sec:discussion} states the open problems. Full proofs not given in the text are in the supplement (Sections~S1--S9). The paper contains no experiments with human or AI subjects; every number is computed exactly or by a stated simulation, and is traced in \file{V3/paper\_T/NUMBERS.md}.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, thick, rounded corners=2pt, minimum height=11mm, minimum width=17mm, align=center, font=\small},
+  chan/.style={draw, thick, minimum height=10mm, minimum width=17mm, align=center, font=\small, fill=gray!10},
+  arr/.style={-{Latex[length=2.5mm]}, thick},
+  lab/.style={font=\footnotesize, midway, above}
+]
+\node[box] (gen) {GENERATOR\\ $\phi\sim\mu$};
+\node[box, right=8mm of gen] (world) {WORLD\\ $\theta\sim\pi_\phi$};
+\node[chan, right=8mm of world] (exp) {EXPERIMENTS\\ $\tau$, budget $K$\\ $P_\tau(h\mid\theta)$};
+\node[box, right=8mm of exp] (agent) {AGENT\\ belief $q_h$\\ policy $Q(a\mid h)$};
+\node[box, right=8mm of agent] (goal) {GOAL\\ $S(\theta,a)$};
+\node[chan, above=8mm of world] (past) {PAST DATA\\ $P_Z(z\mid\phi)$};
+\draw[arr] (gen) -- (world);
+\draw[arr] (world) -- node[lab]{$\theta$} (exp);
+\draw[arr] (exp) -- node[lab]{$h$} (agent);
+\draw[arr] (agent) -- node[lab]{$a$} (goal);
+\draw[arr] (gen) |- (past);
+\draw[arr] (past) -| node[pos=0.25, above, font=\footnotesize]{$z$: prior $\rho$ (knowledge)} (agent);
+\draw[arr, dashed] (world.south) |- ++(0,-8mm) -| (goal.south);
+\node[font=\footnotesize, align=center, below=11mm of exp] {acquisition \hspace{12mm} interpretation $h\mapsto q_h$ \hspace{6mm} decision $q_h\mapsto a$};
+\end{tikzpicture}
+\caption{The agent--world system. A generator $\phi$ produces the world $\theta$. Before the task the agent's state (its prior $\rho$) was formed from data $z$ that depended on the generator; this is its \emph{knowledge}. During the task it chooses experiments (acquisition), forms a belief from the transcript (interpretation) and acts (decision); the world grades the action through the goal $S$. Computation is spent at every stage.}
+\label{fig:diagram}
+\end{figure}

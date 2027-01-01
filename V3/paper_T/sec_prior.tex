@@ -1,0 +1,43 @@
+\section{What Is Known and What Is New}
+\label{sec:prior}
+
+Much of the mathematics of this paper is known in neighbouring fields, under other names. This section lists, result by result, what we take from the literature and what we add; each known result is also attributed where it is stated.
+
+\paragraph{Neighbouring fields.} \emph{Quantitative information flow.} Min-entropy leakage \citep{smith2009foundations}, one-try capacity \citep{braun2009oneTry}, $g$-leakage \citep{alvim2012gain,alvim2014additive,alvim2020qif}, maximal leakage and its operational meaning \citep{issa2016operational,issa2020operational}, adaptive attacks as decision trees \citep{kopf2007adaptive}: our $s_0$, $s^*$, $\Gs$ and $R$ are prior and posterior $g$-vulnerabilities, multiplicative $g$-leakage and maximal leakage, with the agent as the adversary and the world as the secret. \emph{Universal coding}: $\Lk$ is the Shtarkov sum \citep{shtarkov1987universal,grunwald2007mdl}. \emph{Generalization}: maximal leakage and Sibson's $I_\alpha$ bound event probabilities in adaptive data analysis \citep{esposito2021generalization,dwork2015generalization}. \emph{Value of information and experimental design}: Blackwell's order and DeGroot's uncertainty functions \citep{blackwell1953,degroot1962}, Bayesian design \citep{lindley1956}, adaptive submodularity \citep{golovin2011adaptive}, the cost--leakage linear program \citep{wu2020optimal}, information design \citep{kamenica2011bayesian}. \emph{Robust Bayes and scoring rules}: density-ratio classes \citep{derobertis1981bayesian,wasserman1992invariance}, proper scores as Bregman divergences \citep{grunwald2004game,dawid2007geometry,gneiting2007strictly}. \emph{Sequential experimentation}: \citet{wald1945sequential,chernoff1959sequential,naghshvar2013active,malloy2014sequential}; weakly coupled dynamic programs \citep{whittle1988restless,adelman2008relaxations}. \emph{Computation}: usable information \citep{xu2020usable}, bounded optimality and metareasoning \citep{russell1995bounded,russell1991right}, resource-rational analysis \citep{lieder2020resource}, information-based complexity \citep{traub1988ibc}, memory--sample trade-offs \citep{raz2019fast,garg2018extractor}. \emph{Evaluation}: unbiased agent evaluation \citep{zinkevich2006optimal,burch2018aivat}. \emph{Measures of intelligence}: universal intelligence \citep{legg2007universal}, psychometric measurement \citep{hernandezorallo2017measure}, skill-acquisition efficiency \citep{chollet2019measure}, and ``optimization power'' \citep{yudkowsky2008optimization}, a close informal antecedent of $\Gamma$. Those address breadth over environments; our profile is per task, and we do not aggregate it.
+
+{\footnotesize\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
+\caption{Ledger of known and new results.}\label{tab:ledger}\\
+\toprule result & status\\\midrule\endfirsthead
+\toprule result & status\\\midrule\endhead
+Experience theorem, cardinality, attainable control (Thms~\ref{thm:experience}, \ref{thm:attainable}) & known \citep{alvim2012gain} \\
+Identification attains $R$ (Prop.~\ref{prop:tight-any}), Thm.~\ref{thm:charR}(i) & known \citep{braun2009oneTry,alvim2014additive,issa2020operational} \\
+Chain rules (Thms~\ref{thm:chain}, \ref{thm:tree}) & known; the path-maximum form with varying alphabets and depths is ours \\
+Private coins, sequential form (Lem.~\ref{lem:random}, Thm.~\ref{thm:sequential}) & elementary forms, ours \\
+$I\le R$, generalized Fano (Props~\ref{prop:mi}, \ref{prop:fano}) & known \citep{verdu2015alpha,chen2016bayes} \\
+Uniqueness of control (Thm.~\ref{thm:unique}) & new as stated; standard functional-equation argument \citep{aczel1966lectures}, parallel to \citet{good1985weight} \\
+Non-uniqueness of the axioms, $b$-action form, sharp threshold, gap (Thms~\ref{thm:nonunique}, \ref{thm:charR}(ii)--(iv)) & new as stated (elementary); (i) of Thm.~\ref{thm:nonunique} classical \\
+$\alpha$-control bound, two levels (Thms~\ref{thm:alphacontrol}, \ref{thm:twolevel}) & known \citep{esposito2021generalization,issa2020operational}; $[0,1]$-gain form and every-$n$ converse ours \\
+Exact decomposition (Thm.~\ref{thm:five}) & identity; the five-component profile and its sign structure are new \\
+Signs of decision loss, zero-budget reduction (Prop.~\ref{prop:dec-sign}, Thm.~\ref{thm:zero}) & new (elementary); density-ratio invariance known \citep{derobertis1981bayesian} \\
+Sequential decomposition (Thm.~\ref{thm:dual}) & new; additive analogue \citep{kakade2002approximately} \\
+Knowledge theorem (Thm.~\ref{thm:knowledge}) & inequality = maximal-leakage event bound \citep{issa2020operational,esposito2021generalization}; reading, innate term, contamination form new \\
+Certificate, wrong-prior propagation (Prop.~\ref{prop:certificate}, Cor.~\ref{cor:wrongprior}) & new forms of known ingredients \\
+Value of $r$ bits (Thm.~\ref{thm:value}, Prop.~\ref{prop:value-cases}) & LP known \citep{wu2020optimal}; gap constant known \citep{cornuejols1977location,ageev2004pipage}; reading, corner test, menu equivalence new; (a) known \citep{saeidian2021optimal} \\
+Goal-dependent exploration, no greedy guarantee (Props~\ref{prop:goaldep}, \ref{prop:greedy}) & known in substance \citep{blackwell1953}; instances ours \\
+Hilbert bound and tightness, goal-coarsened and $\alpha$-interpretation bounds (Thms~\ref{thm:hilbert}--\ref{thm:alphainterp}) & new as characterizations; ratio steps standard \\
+Bregman regret, log-score decomposition (Props~\ref{prop:bregman}, \ref{prop:logscore}) & known \citep{grunwald2004game,degroot1983comparison}; TV bounds ours \\
+Action theorem (Thm.~\ref{thm:action}) & known \citep{polyanskiy2010channel,ashby1956} \\
+Bounded control, transcript count (Prop.~\ref{prop:gT}, Thm.~\ref{thm:count}) & count known \citep{rakhlin2015sequential}; computation-model properties ours \\
+Per-component prices, simulator-priced control, resource chain rule (Thms~\ref{thm:prices}, \ref{thm:simpriced}, \ref{thm:reschain}) & new \\
+Memory, oracle versus computation (Thm.~\ref{thm:memory}, Prop.~\ref{prop:oracle}) & ingredients known \citep{raz2019fast,garg2018extractor}; control-unit statements ours; conditional \\
+Uncooperative coding theorem (Thm.~\ref{thm:coding}) & (a)--(b) known in substance (Lagrangian relaxation); strong converse and hard/expected dichotomy new in this setting \\
+Price of an indifferent world and its components (Thms~\ref{thm:anatomy}, \ref{thm:anatomycomp}) & identities; the five-way reading, its signs and blind spots new; single-use conditions known \citep{gastpar2003code} \\
+Strict gap, isolated matched points, erasures, noisy probes, locality, adaptivity (Cor.~\ref{cor:strictgap}, Props~\ref{prop:grv}--\ref{prop:adaptivity}) & new as stated; exponents classical \citep{chernoff1959sequential} \\
+Identification, Rao--Blackwellized scores, luck adjustment (Thms~\ref{thm:ident}--\ref{thm:luck}) & principles known \citep{blackwell1947conditional,zinkevich2006optimal,burch2018aivat}; statements for the profile and the fixed-set pitfall new \\
+\bottomrule
+\end{longtable}}
+
+\paragraph{Terminology.} Because here the ``secret'' is the world and revealing it is the point, we say \emph{experience theorem} for the miracle theorem of quantitative information flow, \emph{revelation factor} for the multiplicative Bayes capacity (Shtarkov sum), and \emph{revealable information} for maximal leakage.
+
+\paragraph{What the paper does not claim.} The decomposition identities are not main results; the theory concerns one task at a time and does not define a measure of general intelligence across tasks; and the bounds are information bounds plus computation-indexed versions, not computational lower bounds for natural problems, which would touch P versus NP.

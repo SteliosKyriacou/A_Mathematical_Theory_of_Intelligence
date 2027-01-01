@@ -1,0 +1,22 @@
+\section{Decision}
+\label{sec:decision}
+
+Decision turns a belief into an action. Its loss $\Ldec=\log(s_q/s)$ compares the agent's success with the value of acting optimally on its own belief. Unlike the other components it is signed (Proposition~\ref{prop:dec-sign}): an agent can act better than its belief warrants, and the gain is bounded by the belief error, $\Ldec\ge-\max_h\dH(p_h,q_h)$. A belief-consistent agent has $\Ldec=0$, but $\Ldec=0$ does not imply consistency, because errors cancel across histories.
+
+\begin{proposition}[Subjective and objective decision loss]\label{prop:subjective}
+Let $\ell^{\mathrm{subj}}_{\mathrm{dec}}(h)=\log\big(u_h(a_q)/\sum_aQ(a\mid h)u_h(a)\big)\ge0$ be the shortfall of the agent's action by its own lights. For deterministic actions, $|\ell_{\mathrm{dec}}(h)-\ell^{\mathrm{subj}}_{\mathrm{dec}}(h)|\le\dH(p_h,q_h)$: an agent that is near-optimal by its own beliefs is near-optimal by the posterior's, up to the belief error.
+\end{proposition}
+
+\begin{proof}
+For actions $a,b$, $v(b)/v(a)\le c_1u(b)/(u(a)/c_2)$ with $c_1=\max p/q$, $c_2=\max q/p$, and symmetrically.
+\end{proof}
+
+\paragraph{Decision is where the goal enters.} Acquisition and interpretation can be judged against the world alone (what was revealed, how faithfully it is believed); decision is judged against the goal. Two further limits act at this stage. The first is the world itself as a channel from actions to outcomes.
+
+\begin{theorem}[Action theorem; known]\label{thm:action}
+Let $W:A\to\Delta(Y)$ be a known world channel, and let the agent receive a goal $g$ uniform on $G\subseteq Y$, $|G|=M$, choose $a\sim Q(\cdot\mid g)$ and succeed if the outcome is $g$. Then $s\le\frac1M\sum_y\max_aW(y\mid a)=2^{C_\infty(W)}/M$: an agent cannot reliably steer the world to more than $2^{C_\infty(W)}$ distinct futures. With an unknown world, $\theta\sim\pi$, world channels $W_\theta$ and experience $P$, $s\le\Lk(P)\frac1M\sum_{g\in G}\max_a\bar W_\pi(g\mid a)\le\Lk(P)2^{C_\infty(\bar W_\pi)}/M$, where $\bar W_\pi=\sum_\theta\pi(\theta)W_\theta$.
+\end{theorem}
+
+This is the one-shot converse for communication over $W$ with a trivial decoder \citep{polyanskiy2010channel}; for a deterministic world it is Ashby's law of requisite variety \citep{ashby1956}. The second limit is computation: the Bayes action may be infeasible to find. For identification of the preimage of a one-way permutation, the decision stage alone loses $\omega(\log n)$ of the $n$ attainable bits against every polynomial-size circuit (Example~\ref{ex:invert}); Section~\ref{sec:compute} prices this in general and shows that the price of computation at the decision stage is itself signed.
+
+\paragraph{Decision loss in the examples.} An agent with the exact posterior that implements its chosen design wrongly 20\% of the time loses $\Ldec=0.211$ bits in the engineering example of Section~\ref{sec:examples}, all of it decision; an agent that shoots at random 30\% of the time in mini-Battleship loses $0.269$ bits, whatever its belief. Shooting optimally for a wrong belief is zero decision loss: the loss is interpretation.

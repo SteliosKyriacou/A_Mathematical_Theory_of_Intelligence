@@ -1,0 +1,93 @@
+\section{The Decomposition}
+\label{sec:decomp}
+
+\begin{definition}[Intelligence profile]\label{def:profile}
+For a task $(\Theta,\pi,A,S)$, a menu with budget $K$, a computation budget $T$ (Section~\ref{sec:compute}) and an agent, the \emph{intelligence profile} is the vector of bits
+\[
+\big(\Gamma;\ \kappa,\ \kst,\ \Gs_K,\ \Lacq,\ \Lint,\ \Ldec\big)_{K,T},
+\]
+with $\Gamma=\log\frac{s}{s_0}$, $\kappa=\log\frac{s_\rho}{\sN}$ (knowledge), $\kst=\log\frac{s_0}{\sN}$ (reference knowledge), $\Gs_K=\log\frac{s^*_K}{s_0}$ (attainable control), and the acquisition, interpretation and decision losses
+\[
+\Lacq=\log\frac{s^*_K}{\stau},\qquad\Lint=\log\frac{\stau}{s_q},\qquad\Ldec=\log\frac{s_q}{s}.
+\]
+$\Lconv=\Lint+\Ldec=\log(\stau/s)$ is the \emph{conversion} loss. \emph{Intelligence}, for this task, is the profile: how much the agent knows ($\kappa$), how close its control from new experience comes to what the budget allows ($\Gamma$ against $\Gs_K$), and where the shortfall arises.
+\end{definition}
+
+\begin{theorem}[Exact decomposition]\label{thm:five}
+If $s,s_q,s_\rho>0$ then
+\begin{equation}\label{eq:five}
+\log\frac{s}{\sN}=\kst+\Gs_K-\Lacq-\Lint-\Ldec,\qquad\text{equivalently}\qquad\log\frac{s}{\sN}=\kappa+\log\frac{s}{s_\rho},\quad\log\frac{s}{s_\rho}=(\kst-\kappa)+\Gamma,
+\end{equation}
+with $\Gamma=\Gs_K-\Lacq-\Lint-\Ldec$, $\kst\ge0$, $\Gs_K\ge0$, $\Lacq\ge0$, $\Lint\ge0$, $\Lconv\ge0$ and $\kappa\le\kst$. $\Ldec$ alone can be negative, and so can $\kappa$.
+\end{theorem}
+
+\begin{proof}
+The identities telescope. $\sN\le s_0$ because $s_0$ is the best blind value under $\pi$; $s_0\le s^*_K$ because the null strategy is a budget-$K$ strategy; $\stau\le s^*_K$ because $\tau$ is one; $s_q\le\stau$ and $s\le\stau$ because $v_h(a_q(h))\le\max_av_h(a)$ and $\sum_aQ(a\mid h)v_h(a)\le\max_av_h(a)$ for every $h$. $\kappa\le\kst$ is $s_\rho\le s_0$ (a randomized blind action is an average of actions). The examples of signed terms are Proposition~\ref{prop:dec-sign} and Theorem~\ref{thm:zero}.
+\end{proof}
+
+The identity is bookkeeping; its value is that every term is separately bounded (Sections~\ref{sec:knowledge}--\ref{sec:decision}) and separately identifiable from suitable observations (Section~\ref{sec:measure}). It is exact for ratios of expectations, the level at which $\Gamma$ is defined, and therefore also for plug-in estimates on any finite set of tasks. Per-history logarithms do not average to it: with $\ell_{\mathrm{int}}(h)=\log(\max_av_h(a)/v_h(a_q(h)))$, $2^{\Lint}=\sum_hw_h2^{\ell_{\mathrm{int}}(h)}$ with weights $w_h=m(h)v_h(a_q(h))/s_q$, so $\sum_hw_h\ell_{\mathrm{int}}(h)\le\Lint\le\max_h\ell_{\mathrm{int}}(h)$, and similarly for $\Ldec$.
+
+\paragraph{Reading the identity.} Measured against the ignorant reference, total control is knowledge plus control from new experience, $\log(s/\sN)=\kappa+\log(s/s_\rho)$. Control from new experience is $\Gamma$ plus the repair $\kst-\kappa\ge0$ of the generator's knowledge that the agent lacked at the start. Measured against the best blind action, knowledge drops out entirely and the measure is $\Gamma=\Gs_K-\Lacq-\Lint-\Ldec$, bounded by $\Gs_K\le R_K$. An agent that knows everything the generator knows ($\kappa=\kst$) has $\log(s/s_\rho)=\Gamma$.
+
+\subsection{Signs}
+\label{sec:signs}
+
+\begin{proposition}[Sign of the decision loss]\label{prop:dec-sign}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item A belief-consistent agent ($Q(\cdot\mid h)$ supported on $\argmax_au_h$ for every $h$) has $\Ldec=0$.
+\item $\Ldec<0$ is possible: with posterior $(0.6,0.4)$, belief $(0.4,0.6)$ and the goal of naming the world, the belief-optimal action has value $0.4$ and an agent acting against its belief gets $0.6$, so $\Lint=\log1.5=0.585=-\Ldec$.
+\item $\Ldec\ge-\max_h\dH(p_h,q_h)$, with $\dH$ the Hilbert distance of Section~\ref{sec:interp}; always $\Ldec\ge-\Lint$.
+\item \emph{$\Ldec=0$ does not imply belief-consistency.} With two equally likely histories, posterior $(0.6,0.4)$ in both, belief $(0.4,0.6)$ in $h_1$ where the agent names world~0, and the correct belief in $h_2$ where the agent names world~1: $s_q=s=0.5$, so $\Ldec=0$, although the agent is inconsistent in both histories. What is true: per history, $\ell_{\mathrm{dec}}(h)=0$ if and only if $\sum_aQ(a\mid h)v_h(a)=v_h(a_q(h))$; and if $q_h=p_h$ for $m$-almost every $h$, then $\Ldec=0$ if and only if $Q(\cdot\mid h)$ is supported on $\argmax_av_h$ for $m$-almost every $h$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Under the tie convention $a_q(h)$ is $Q(\cdot\mid h)$, so $s_q=s$. (ii) is the computation stated. (iii) is Theorem~\ref{thm:hilbert}(i) applied to the agent's actions. (iv) The example gives $s_q=\frac12(0.4+0.6)=0.5$ and $s=\frac12(0.6+0.4)=0.5$. If $q=p$, every per-history term $v_h(a_q)-\sum_aQ(a\mid h)v_h(a)$ is nonnegative, and their $m$-weighted sum $s_q-s$ vanishes if and only if each does.
+\end{proof}
+
+Interpretation and decision errors can cancel, which is why they must be measured separately: an agent with zero conversion loss can have positive $\Lint$ and negative $\Ldec$.
+
+\subsection{Knowledge is the interpretation of the null experiment}
+
+\begin{theorem}[Zero-budget reduction]\label{thm:zero}
+At $K=0$ the only history is the null history, the agent's belief is its prior $\rho$, $s^*_0=\stau=s_0$ (so $\Lacq=0$) and $s=s_\rho$. With $\Lint^0=\log(s_0/s_q^0)$ and $\Ldec^0=\log(s_q^0/s_\rho)$,
+\[
+\kappa=\kst-\Lint^0-\Ldec^0,\qquad\Lint^0\ge0,\qquad\Lint^0+\Ldec^0=\log\frac{s_0}{s_\rho}\ge0 .
+\]
+Moreover (i) $\kappa<0$ is possible; (ii) $\Lint^0\le\dH(\pi,\rho)$; (iii) a Bayesian agent with prior $\rho$ and the correct likelihood has $\Lint(K)\le\dH(\pi,\rho)$ at every budget $K$, for every goal and every experiment strategy; (iv) $\Lint(K)$ is not monotone in $K$: experience can make a wrong prior costlier before it washes out.
+\end{theorem}
+
+\begin{proof}
+The Bayes value of a one-history channel is $\max_a\sum_\theta\pi(\theta)S(\theta,a)=s_0$, and the identity is Theorem~\ref{thm:five} with $s^*_K=\stau=s_0$, $s=s_\rho$. (i)--(iv) are proved in \supp{3}: (iii) composes the invariance of density-ratio bounds under Bayesian updating with the Hilbert bound (Theorem~\ref{thm:hilbert}); (i) and (iv) are exhibited on random instances (in 55\% of random instances with random policies $\kappa<0$, and in 59\% some $K\ge1$ has $\Lint(K)>\Lint(0)$; \file{V3/theory/scripts/core\_checks.py}).
+\end{proof}
+
+So the agent's knowledge is exactly the reference knowledge minus the interpretation and decision losses of the \emph{null} experiment: an agent knows as much as the generator to the extent that it acts on its prior as it would act on the generator's. The shortfall $\kst-\kappa$ is the price of a wrong prior plus the price of acting badly on it. The invariance in (iii) is classical in robust Bayesian analysis \citep{derobertis1981bayesian,wasserman1992invariance}; the reduction and (iv) are new and elementary.
+
+\begin{remark}[Computation-indexed decomposition]\label{rem:compindex}
+Every optimum in Definition~\ref{def:profile} can be indexed by a computation budget $T$: $s^*_{K,T}$, the best success of an agent of total cost at most $T$, gives $\Gs_{K,T}\le\Gs_K$, and each loss acquires a price of computation, the part of it that no agent with budget $T$ for that stage avoids (Theorem~\ref{thm:prices}).
+\end{remark}
+
+\subsection{Dual-role actions}
+\label{sec:dual}
+
+In Battleship a shot is both an experiment and a scored action, and the goal (sink every ship within the move budget) depends on the whole sequence. A per-shot accounting charges each shot against the best next shot; it penalizes exploration as conversion loss and is not a decomposition. The right accounting compares the agent, step by step, with optimal play from that step on.
+
+Consider a sequential task with steps $t=0,\dots,n_t-1$: at step $t$ the agent chooses $a_t$ from a step menu (pure experiments, scored actions or both), observes $y_t\sim P(\cdot\mid\theta,h_t,a_t)$, and the goal is a terminal $S(\theta,h_{n_t})\in[0,1]$. Its whole-game policy $\sigma$ (beliefs $q_{h_t}$, possibly randomized choices with recorded coins) has success $s$. Let $\Vs_p(h)$ be the optimal continuation value from $h$ when $\theta$ has law $p$ (with exact Bayes updates thereafter) and $\Vs_p(h,a)$ the value of playing $a$ first; $s^*=\Vs_\pi(\emptyset)$ is the best closed-loop success.
+
+\begin{theorem}[Sequential decomposition]\label{thm:dual}
+Let $\sigma_t$ follow $\sigma$ for $t$ steps and then play optimally, and $x_t=s(\sigma_t)$.
+\begin{enumerate}[label=(\alph*)]
+\item $x_t=\E_\sigma\Vs_\pi(h_t)$, $x_0=s^*$, $x_{n_t}=s$ and $x_{t+1}=\E_\sigma\Vs_\pi(h_t,a_t)\le x_t$; hence $\log(s^*/s)=\sum_t\delta_t$ with $\delta_t=\log(x_t/x_{t+1})\ge0$.
+\item With $a_q(h_t)\in\argmax_a\Vs_{q_{h_t}}(h_t,a)$, the action the agent would take if it planned optimally from its current belief, $\delta_t=\delta_t^{\mathrm{int}}+\delta_t^{\mathrm{dec}}$ with $\delta_t^{\mathrm{int}}=\log\frac{\E_\sigma\Vs_\pi(h_t)}{\E_\sigma\Vs_\pi(h_t,a_q)}\ge0$ and $\delta_t^{\mathrm{dec}}=\log\frac{\E_\sigma\Vs_\pi(h_t,a_q)}{\E_\sigma\Vs_\pi(h_t,a_t)}$ (signed).
+\item Per history, $\Vs_p(h,a)\le2^{\dH(p_h,q_h)}\Vs_p(h,a_q(h))$ for every $a$: the Hilbert bound holds stepwise.
+\item \emph{Static reduction.} If steps $0,\dots,K-1$ are pure experiments and step $K$ is a single scored action with goal $S(\theta,a_K)$, then $\sum_{t<K}\delta_t=\Lacq$, $\delta_K^{\mathrm{int}}=\Lint$ and $\delta_K^{\mathrm{dec}}=\Ldec$; the question-step terms refine $\Lacq$ into interpretation-driven and decision-driven acquisition loss.
+\item \emph{Ceiling.} $\log(s/\sOL)\le\log(s^*/\sOL)\le R(P_{\sigma^*})\le\max_{\text{paths}}\sum_t\log|Y_t|$.
+\item \emph{Per-shot accounting is not a decomposition.} Charging each shot $\log(\max_x\Pr(x\text{ hits}\mid h)/\Pr(a_t\text{ hits}\mid h))$ does not sum to $\log(s^*/s)$: on a $1\times5$ strip with one ship of length two, three shots and the goal ``sink it'', an optimal policy ($s=s^*=0.75$) is charged 0.415 bits.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}\emph{(Sketch; full proof in \supp{3}.)} (a) Given $h_t$, $\theta\sim p_{h_t}$ (the agent's coins are independent of $\theta$ given $h_t$), so optimal continuation from $h_t$ earns $\Vs_\pi(h_t)$ in conditional expectation, and after the agent's action it earns $\Vs_\pi(h_t,a_t)\le\max_a\Vs_\pi(h_t,a)$. (b) is algebra with $\Vs_\pi(h_t,a_q)\le\Vs_\pi(h_t)$. (c) For a fixed continuation policy the value is a nonnegative linear functional of the law, so $\Vs_p(h,a)$ is a maximum of such functionals, and the density-ratio argument of Theorem~\ref{thm:hilbert} applies to the maximum. (d) evaluates the hybrids. (e) is Theorems~\ref{thm:tree} and~\ref{thm:sequential}. (f) is an exact computation.
+\end{proof}
+
+On a $3\times3$ board with one ship of length two, a non-uniform generator and three steps (shots or questions answered wrongly with probability 0.2), exact computation gives $s^*=0.637$; a wrong-prior agent loses $(\delta_0,\delta_1,\delta_2)=(0.496,0.961,0)$ bits, all of it interpretation; decision noise 0.3 costs 0.648 bits, all of it decision; and the ceiling holds with $s^*=0.637\le\Lk\sOL=7\times0.546$ (\file{V3/theory/scripts/dual\_role.py}). The additive performance-difference lemma \citep{kakade2002approximately} telescopes value differences along hybrid policies; the multiplicative form, the stage split with the belief-planned action, the stepwise Hilbert bound and the static reduction are new.
