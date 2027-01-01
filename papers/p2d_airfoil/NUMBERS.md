@@ -144,3 +144,21 @@ reads G, the revealed set, `exp/eng/airfoil_bez/out/references_tasks.json` (RT) 
 | grade stability: 139 near-threshold submissions (cd 32, cl 84, cm 21, off 20); |ΔCd| 0.19 % / 0.62 % / 1.9 %; |ΔCl| 0.0012 / 0.0054 / 0.014 (median/p90/max) | | `regrade.n_near`, `regrade_dcd`, `regrade_dcl` (RG) |
 | grades changed 8 (200 panels) / 7 (240); 11 either, 4 both; 7 success→fail, 4 fail→success; 3 via non-convergence | | `regrade.n_flip_200`, `regrade.n_flip_240`, `regrade_n_flip_either`, `regrade_n_flip_both`, `regrade_n_s2f`, `regrade_n_f2s`, `regrade_flip_details` |
 | max cell change 2 (opus-5-6 medium A at 200); tier totals hard 34/32/33, medium 94/94/94 | | `regrade_max_cell_change`, `regrade_cell_changes`, `regrade_total_<tier>` |
+
+## Round 2 (reviews/p2d/round2)
+
+Sources: `exp/p2x/out/analysis/airfoil/r1_prior.json` (PRIOR; re-run with `r1_prior.py --bound-only` reading only deposited caches, incl. `p2d_worldmap_cache.jsonl`), `exp/p2x/out/analysis/airfoil/r2_regrade.json` (R2; `exp/eng/airfoil_bez/r2_regrade.py`, MTI_XFOIL_TIMEOUT=3000, nice 10, 6 workers).
+
+| number in paper | where | key |
+|---|---|---|
+| ceiling with submitted designs ≥ 0.588; set s0 ≥ 0.118; bh10 a4aB1 12/108 vs library 11/108 | §4, Table 1, Fig. 10 | PRIOR `set_ceiling_cont_lb_hard`, `set_s0_cont_lb_hard`, `per_task.bh10` |
+| bound loose: 50/400 games exact; median hard game graded in 43 of 108 worlds | §4 | PRIOR `n_exact`; median of `games[tier=hard].n_graded` |
+| best cell ≤ 0.66 of true ceiling (0.390/0.588); reference ≤ 0.74 (0.435/0.588) | abstract, §1, §6.2, §8 | numbers_r1 `cells.hard_opus-5-6_B.s_post`, `hard_ref_post_mean` / PRIOR |
+| sign-flip p per cell (Table 2 "vs. ref. (p)") | Table 2 | numbers_r1 `cells.*.vs_ref_p` |
+| A position: first 0.225 / 0.245 (post), later 0.269 / 0.262 | §6.4 | numbers_r1 `position_A` |
+| headline s̄_post 0.390 / 0.364 / 0.384 (160/200/240) | §3.5, Table 6 | R2 `head_mean_{160,200,240}` |
+| 31 (20 s→f) / 27 (14 s→f) of 547 world grades change; 13 / 12 games; max 0.17 | §3.5, Table 6 | R2 `head_flips_{200,240}`; per-game from `rows[kind=head]` |
+| design points not converged 0 / 28 / 19 | §3.5, Table 6 | R2 `rows[kind=head][npan].n_nonconv` (sum), `head_flips_*.nonconv` |
+| library s0 0.109 / 0.106 / 0.102; ceiling 0.546 / 0.528 / 0.509 | §3.5, Table 6 | R2 `blind_mean_*`, `ceiling_lib_*` |
+| 14 (11 s→f) / 20 (18 s→f) of 2,160 blind world grades change | §3.5, Table 6 | R2 `blind_flips_{200,240}` |
+| headline / library ceiling 0.71 / 0.69 / 0.75 | §3.5, Table 6 | R2 `head_mean_*` / `ceiling_lib_*` |

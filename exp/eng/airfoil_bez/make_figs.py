@@ -5,9 +5,9 @@
   gallery  : figs/fig_geometry_gallery.pdf  reference + library shapes with camber line and Bezier control polygons
   worlds   : figs/fig_world_effects.pdf     reference airfoil polars (Cl-alpha, Cl-Cd, Cm-alpha, Xtr-alpha) in all 12
                                             flows: what the hidden condition changes (no new XFOIL runs)
-  overlay  : figs/fig_overlay_<task>.pdf    blind design vs posterior-optimal design after K experiments (decision-
+  overlay  : figs/fig_overlay_pilot_<task>.pdf blind design vs posterior-optimal design after K experiments (decision-
                                             greedy Bayes agent) vs reference, in the task's true world (live XFOIL)
-  slices   : figs/fig_slices_<task>.pdf     success-region slices around the overlay design (true world)
+  slices   : figs/fig_slices_pilot_<task>.pdf success-region slices around the overlay design (true world)
   alphabet : figs/fig_symbols.pdf           how the 4 quantised channels partition the 108 worlds for one design
 """
 import json
@@ -103,7 +103,7 @@ def overlay(task=None, K=None):
     wd = W.world_dict(wi)
     pb = {k: blind_d[k] for k in bez.SHAPE_KEYS}
     pd = {k: bayes_d[k] for k in bez.SHAPE_KEYS}
-    res = viz.fig_design(pd, bayes_d["alpha"], wd, os.path.join(W.FIGS, f"fig_overlay_{task}.pdf"), spec=spec,
+    res = viz.fig_design(pd, bayes_d["alpha"], wd, os.path.join(W.FIGS, f"fig_overlay_pilot_{task}.pdf"), spec=spec,
                          label=f"Bayes K={K} ({'ok' if S[si, ai, wi] else 'fail'})",
                          compare={"blind s0 design": (pb, blind_d["alpha"]),
                                   "reference": (bez.REFERENCE, viz.ref_alpha(spec, wi))},
@@ -116,13 +116,13 @@ def overlay(task=None, K=None):
                                                        for (q, s_, a_), sy in log],
                  "bayes_design": bayes_d, "blind_design": blind_d, "bayes_success": bool(S[si, ai, wi]),
                  "blind_success": t["blind_success_true_world"]},
-                os.path.join(W.OUT, f"overlay_{task}.json"))
+                os.path.join(W.OUT, f"overlay_pilot_{task}.json"))
     return pd, bayes_d["alpha"], spec, wi, task
 
 
 def slices(task=None):
     pd, al, spec, wi, task = overlay(task)
-    viz.fig_slices(spec, wi, {**pd, "alpha": al}, os.path.join(W.FIGS, f"fig_slices_{task}.pdf"),
+    viz.fig_slices(spec, wi, {**pd, "alpha": al}, os.path.join(W.FIGS, f"fig_slices_pilot_{task}.pdf"),
                    n_c=11, keys=("c2", "b3", "r_le"))
 
 

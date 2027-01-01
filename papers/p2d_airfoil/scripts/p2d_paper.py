@@ -41,6 +41,9 @@ CHECKS = ["converged", "cl_ok", "cd_ok", "cm_ok", "off_converged", "stall_margin
 CHECK_LABEL = {"converged": "design pt.\nconverged", "cl_ok": "Cl in\nwindow", "cd_ok": "Cd ≤ ρ·Cd_ref",
                "cm_ok": "|Cm| ≤ cap", "off_converged": "off-design\nconverged", "stall_margin_ok": "lift margin\nat +3°",
                "t_ok": "t_max", "xt_ok": "x_tmax", "rle_ok": "r_le"}
+FM_CHECKS = ["cl_ok", "cd_ok", "cm_ok", "stall_margin_ok", "t_ok"]
+FM_LABEL = {"cl_ok": "$C_l$\nwindow", "cd_ok": "drag\ncap", "cm_ok": "moment\ncap", "stall_margin_ok": "lift\nmargin",
+            "t_ok": "min.\nthickness"}
 RE_TEX = {3e5: "$3{\\times}10^5$", 1e6: "$10^6$", 3e6: "$3{\\times}10^6$"}
 TIERS = {"hard": ("a", "bh", 1), "medium": ("b", "bm", 2)}
 plt.rcParams.update({"font.size": 7, "axes.titlesize": 7, "axes.labelsize": 7, "legend.fontsize": 6,
@@ -224,6 +227,10 @@ def fmt_g(x):
     return f"{x:.2f}"
 
 
+def fmt_p(p):
+    return "$<$.001" if p < 0.001 else f"{p:.3f}".lstrip("0") if p < 0.01 else f"{p:.2f}".lstrip("0")
+
+
 def write_tables(N):
     r1p = os.path.join(PAPER, "numbers_r1.json")
     N1 = json.load(open(r1p)) if os.path.exists(r1p) else None
@@ -244,11 +251,11 @@ def write_tables(N):
                 plo, phi = c1["ci"]
                 rows.append(f"{SHORT[m]} & {cond} & {c['k']}/20 & {c['s']:.2f} [{lo:.2f}, {hi:.2f}] & {g} & "
                             f"\\textbf{{{c1['s_post']:.2f}}} [{max(0, plo):.2f}, {min(1, phi):.2f}] & {c1['ratio']:.2f} & "
-                            f"{c1['vs_ref_diff']:+.2f} & {c['I_bits']:.2f} & {c['acq']:.2f} & {c['usd_task']:.3f}\\\\")
+                            f"{c1['vs_ref_diff']:+.2f} ({fmt_p(c1['vs_ref_p'])}) & {c['I_bits']:.2f} & {c['acq']:.2f} & {c['usd_task']:.3f}\\\\")
     tab = ("\\begin{tabular}{@{}llrcrcrrrrr@{}}\n\\toprule\n & & \\multicolumn{3}{c}{realised} & "
            "\\multicolumn{3}{c}{posterior-expected (headline)} & & & \\\\\n\\cmidrule(lr){3-5}\\cmidrule(lr){6-8}\n"
            "model & cond. & $k/n$ & $s$ [95\\% CI] & $\\Gamma$ (bits) & $\\bar s_{\\mathrm{post}}$ [95\\% CI] & "
-           "$\\bar s_{\\mathrm{post}}/\\bar c$ & vs.\\ ref. & $\\bar I$ (bits) & acq.\\ (lib.) & USD/task\\\\\n"
+           "$\\bar s_{\\mathrm{post}}/\\bar c$ & vs.\\ ref.\\ ($p$) & $\\bar I$ (bits) & acq.\\ (lib.) & USD/task\\\\\n"
            + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
     open(os.path.join(PAPER, "tab_results.tex"), "w").write(tab)
     # failure-mode table (round 1: conditional on the lift window, so that one root cause is not counted twice)
@@ -300,21 +307,22 @@ def figs():
                        label=f"Bayes reference, posterior-expected = {N1[tier + '_ref_post_mean']:.3f}")
         ax.axhline(t["gpbo_set"], color="tab:brown", ls="-.", lw=0.8, label=f"GP-BO reference (set) = {t['gpbo_set']:.2f}")
         ax.axhline(t["ceiling"], color="k", lw=1.2,
-                   label=("library information ceiling = %.3f" % t["ceiling"]) if tier == "hard"
-                   else "library information ceiling = 1")
+                   label=("library ceiling = %.3f" % t["ceiling"]) if tier == "hard"
+                   else "library ceiling = 1")
         ax.set_xticks(x)
         ax.set_xticklabels([SHORT[m] for m in MODELS], rotation=20)
-        ax.set_ylim(0, 1.6)
         ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
         ax.set_title(f"({'a' if tier == 'hard' else 'b'}) {tier} tier, K = {t['K']} "
                      f"($R_{{\\max}}$ = {t['Rmax']:.2f} bits)")
-        ax.legend(loc="upper left", fontsize=5.2, frameon=True, framealpha=0.95, edgecolor="none")
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, fontsize=5.4, frameon=False)
     axs[0].set_ylabel("success rate (20 tasks per bar)")
+    axs[0].set_ylim(0, 1.05)
     fig.tight_layout()
     fig.savefig(os.path.join(FIGS, "fig_p2d_success.pdf"), bbox_inches="tight")
     plt.close(fig)
 
-    # (2) failure modes: fraction of failed submissions violating each criterion, per model x condition
+    # (2) failure modes (columns that are zero in every row -- design/off-design convergence, x_tmax, r_le -- are
+    # omitted; Table 3 states that no submission violated them): fraction of failed submissions violating each criterion, per model x condition
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.6))
     fig.subplots_adjust(wspace=0.55)
     for ax, tier in zip(axs, ("hard", "medium")):
@@ -323,7 +331,7 @@ def figs():
             for m in MODELS:
                 c = N[tier]["cells"][SHORT[m] + "_" + cond]
                 nf = max(1, c["n_fail"])
-                rows.append([c["fail_checks"][k] / nf for k in CHECKS])
+                rows.append([c["fail_checks"][k] / nf for k in FM_CHECKS])
                 labs.append(f"{SHORT[m]} {cond} ({c['n_fail']})")
         Z = np.array(rows)
         im = ax.imshow(Z, cmap="Reds", vmin=0, vmax=1, aspect="auto")
@@ -332,8 +340,8 @@ def figs():
                 ax.text(j, i, f"{100 * Z[i, j]:.0f}", ha="center", va="center", fontsize=4.6,
                         color="w" if Z[i, j] > 0.6 else "k")
         ax.axhline(4.5, color="k", lw=0.8)
-        ax.set_xticks(range(len(CHECKS)))
-        ax.set_xticklabels([CHECK_LABEL[k] for k in CHECKS], rotation=60, fontsize=5)
+        ax.set_xticks(range(len(FM_CHECKS)))
+        ax.set_xticklabels([FM_LABEL[k] for k in FM_CHECKS], rotation=0, fontsize=5.5)
         ax.set_yticks(range(len(labs)))
         ax.set_yticklabels(labs, fontsize=5.5)
         ax.set_title(f"({'a' if tier == 'hard' else 'b'}) {tier} tier (K = {TIERS[tier][2]})")
@@ -432,7 +440,7 @@ def worldmap(tasks=("bh10", "bm02")):
     import cfd_figs as CF
     R, G, T, SR, subs, exps, pm = load()
     L = RF.Lib()
-    scratch = os.path.join(os.environ.get("TMPDIR", "/tmp"), "p2d_worldmap_cache.jsonl")
+    scratch = os.path.join(P2X, "out", "analysis", "airfoil", "p2d_worldmap_cache.jsonl")  # deposited (R2-1)
     if not os.path.exists(scratch):
         with open(scratch, "w") as fh:
             for src in (os.path.join(P2X, "out", "analysis", "airfoil", "analysis_cache.jsonl"),

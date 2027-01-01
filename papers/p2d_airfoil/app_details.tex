@@ -4,7 +4,9 @@
 \subsection{XFOIL protocol and robustness}
 \label{app:xfoil}
 
-\begin{table}[h]
+Table~\ref{tab:xfoil} summarises the robustness checks of the canonical evaluation; the protocol itself is described below the table, and Figure~\ref{fig:symbols} shows how the four experiment channels partition the worlds.
+
+\begin{table}[h!]
 \centering\footnotesize
 \begin{tabular}{@{}p{0.62\linewidth}r@{}}
 \toprule
@@ -23,19 +25,43 @@ CPU per canonical polar & 12 s median, 38 s p90, 325 s p99\\
 campaign: CPU per experiment / per graded submission (mean) & 0.8 s / 2.3 s\\
 \bottomrule
 \end{tabular}
-\caption{Robustness of the canonical XFOIL evaluation. Failure modes: post-stall angles (no attached solution), laminar separation bubbles at low $Re$ and high $N_{\mathrm{crit}}$, very thin or strongly cambered shapes. An abnormal XFOIL exit raises an error in the referee (HTTP 500, nothing counted) rather than being reported as ``not converged''. Sources: \file{exp/eng/airfoil\_bez/out/live\_check.json}, README; campaign CPU from \file{exp/p2x/revealed/p2d/referee\_log.jsonl}.}
+\caption{Robustness of the canonical XFOIL evaluation. Failure modes: post-stall angles (no attached solution), laminar separation bubbles at low $Re$ and high $N_{\mathrm{crit}}$, very thin or strongly cambered shapes. An abnormal XFOIL exit raises an error in the referee (HTTP 500, nothing counted) rather than being reported as ``not converged''.}
 \label{tab:xfoil}
 \end{table}
 
 The canonical evaluation at true angle $a$ loads 241 cosine-spaced points ($x_k=(1-\cos\pi k/120)/2$ per surface, Selig order, 8 decimals), repanels (\texttt{PPAR N 160}), sets \texttt{VISC} $Re$, \texttt{MACH} $M$ and \texttt{VPAR N} $N_{\mathrm{crit}}$, and marches \texttt{ALFA 0} and then every multiple of $0.25^\circ$ between 0 and $a$ before \texttt{ALFA} $a$, carrying the boundary layer. Passes 2 and 3 restart in a fresh process. The path from 0 makes the result independent of the order in which designs are evaluated, which is what allows a shared cache across players and the offline posterior analysis.
 
-\subsection{Grade stability under discretisation}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.72\linewidth]{fig_symbols.pdf}
+\caption{Experiment outcomes of the reference section at $\alpha=3^\circ$ in each of the 108 worlds (rows: the 12 flows; columns: offset $\delta$; colour: symbol, 4 = NC), for the four measurable quantities. A lift measurement mainly reveals $\delta$ (and $Re$ through the lift slope); drag mainly $Re$ and $N_{\mathrm{crit}}$.}
+\label{fig:symbols}
+\end{figure}
 
-\begin{table}[h]
-\centering\footnotesize
+\subsection{The evaluation tasks}
+
+Table~\ref{tab:tasks} lists the 40 evaluation tasks after the reveal.
+
+\begin{table}[tbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{tab_tasks}
+\caption{The 40 evaluation tasks after the reveal: public specification ($C_l^*$, $\rho$, $c_m^{\max}$, $t_{\min}$; the lift tolerance is 0.03 in bh and 0.05 in bm), hidden world, task blind value, number of library designs that succeed in the true world, whether the blind design and the Bayes decision-greedy reference succeed, and the number of models (of five) that succeed in A and in B.}
+\label{tab:tasks}
+\end{table}
+
+
+
+\subsection{Grade stability under discretisation}
+\label{app:regrade}
+
+Table~\ref{tab:regrade} gives the two re-gradings at 200 and 240 panels discussed in Section~\ref{sec:xfoil}: round~1, the true-world grades of all near-threshold submissions; round~2, every grade behind the headline cell's $s_{\mathrm{post}}$ and behind the library $s_0$ and ceiling of the hard tier.
+
+\begin{table}[tbp]
+\centering\scriptsize
 \begin{tabular}{@{}p{0.62\linewidth}r@{}}
 \toprule
-check (139 near-threshold submissions, true world, 200 and 240 panels) & result\\
+\emph{Round 1:} 139 near-threshold submissions, true world & result\\
 \midrule
 near the drag cap (within 1\%) / a lift-window edge (0.01) / the moment cap (0.002) / the lift-margin level (0.01) & 32 / 84 / 21 / 20\\
 $|\Delta C_d|/C_d$ against 160 panels: median, 90th percentile, maximum & 0.19\%, 0.62\%, 1.9\%\\
@@ -46,15 +72,32 @@ submissions changed at either / both & 11 / 4\\
 \quad of which from non-convergence at the other panel count & 3\\
 largest change of a cell's $k/20$ (opus-5-6 medium A, 200 panels) & 2\\
 tier totals (160 / 200 / 240 panels), hard; medium & 34 / 32 / 33; 94 / 94 / 94\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Round 2: headline quantities (canonical 160 / 200 / 240 panels)}}\\
+opus-5-6 hard B: $\bar s_{\mathrm{post}}$ (all worlds of each game's $C$; 547 world grades) & 0.390 / 0.364 / 0.384\\
+\quad world grades changed (success $\to$ failure) at 200 / 240 panels & 31 (20) / 27 (14)\\
+\quad games whose $s_{\mathrm{post}}$ changes; largest change & 13 / 12; 0.17\\
+\quad design points not converged (two-pass re-grading protocol) & 0 / 28 / 19\\
+library blind designs, 20 hard tasks $\times$ 108 worlds: set $\bar s_0$ & 0.109 / 0.106 / 0.102\\
+\quad library ceiling $5\bar s_0$ & 0.546 / 0.528 / 0.509\\
+\quad world grades changed (success $\to$ failure) at 200 / 240 panels & 14 (11) / 20 (18)\\
+headline cell / library ceiling & 0.71 / 0.69 / 0.75\\
 \bottomrule
 \end{tabular}
-\caption{Re-grading of all submissions near a threshold with the canonical protocol at 200 and 240 panels (passes 1--2 at that panel count). Source: \file{exp/eng/airfoil\_bez/r1\_regrade.py} $\to$ \file{exp/p2x/out/analysis/airfoil/r1\_regrade.json}; summary in \file{numbers\_r1.json} (\texttt{regrade\_*}).}
+\caption{Re-grading with the canonical protocol at 200 and 240 panels (passes 1--2 at that panel count). Round 1: true-world grades of all 139 submissions near a threshold. Round 2: every grade behind the headline cell's $s_{\mathrm{post}}$ and behind the hard tier's library $s_0$ and ceiling (the consistent sets $C$ are kept as observed).}
 \label{tab:regrade}
 \end{table}
 
 \subsection{Reference ladders on the prior}
+\label{app:ladders}
 
-\begin{table}[h]
+Table~\ref{tab:ladders} lists the values plotted in Figure~\ref{fig:ladder}.
+
+\paragraph{The prior ladder's blind rung.} On the same 300 hard prior specifications the blind design's realised success is 44/300 = 0.147, against an expected $\bar s_0=0.106$. The reference code draws each task's world uniformly \emph{after} the specification has been accepted, and the blind design depends on the specification only, so world and design are independent; the excess is chance (Poisson-binomial tail $P=0.017$ one-sided, 0.034 two-sided; the medium rung, 0.173 against 0.180, shows no excess). The $K=1$ rung is hardly affected: the decision-greedy agent's realised 0.420 matches its posterior-expected 0.409 on the same sample.
+
+\paragraph{Local optimisation of the blind design.} A $(1{+}6)$ evolution strategy over the eight shape numbers, started from the library's blind design on one hard prior specification (12 live polars per candidate, five generations, 12{,}240 CPU-seconds), raised $s_0$ from 0.093 to 0.102 (one world in 108). We did not run it on the evaluation specifications; the bound from the submitted designs (Section~\ref{sec:info}) already exceeds this gain.
+
+\begin{table}[tbp]
 \centering\small
 \begin{tabular}{@{}llrrrrrr@{}}
 \toprule
@@ -75,23 +118,7 @@ medium & Bayes decision-greedy & 0.173 & 0.573 & \textbf{0.910} & 1.000 & 1.000 
  & ceiling & 0.180 & 0.886 & \textbf{1} & 1 & 1 & 1\\
 \bottomrule
 \end{tabular}
-\caption{Reference success on 300 prior specifications per tier (the $K=0$ entry of the Bayes agents is the realised success of the blind design on that sample; the ceiling row's $K=0$ entry is the expected blind value $s_0$). Bold: the served budget. Source: \file{exp/eng/airfoil\_bez/out/references.json}.}
+\caption{Reference success on 300 prior specifications per tier (the $K=0$ entry of the Bayes agents is the realised success of the blind design on that sample; the ceiling row's $K=0$ entry is the expected blind value $s_0$). Bold: the served budget.}
 \label{tab:ladders}
 \end{table}
 
-\subsection{The evaluation tasks}
-
-\begin{table}[h]
-\centering\scriptsize
-\setlength{\tabcolsep}{3pt}
-\input{tab_tasks}
-\caption{The 40 evaluation tasks after the reveal: public specification ($C_l^*$, $\rho$, $c_m^{\max}$, $t_{\min}$; the lift tolerance is 0.03 in bh and 0.05 in bm), hidden world, task blind value, number of library designs that succeed in the true world, whether the blind design and the Bayes decision-greedy reference succeed, and the number of models (of five) that succeed in A and in B. Sources: \file{exp/p2x/revealed/p2d/tasks.json}, \file{set\_refs.json}, referee log.}
-\label{tab:tasks}
-\end{table}
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=0.85\linewidth]{fig_overlay_bh19.pdf}
-\caption{Reference-agent illustration on a \emph{pilot} task (bh19, not in the evaluation set): the decision-greedy Bayes design after one experiment against the blind design and the reference section, in the true world. Panels as in Figure~\ref{fig:cfd-bh10}. Source: \file{exp/eng/airfoil\_bez/make\_figs.py overlay}.}
-\label{fig:overlay-pilot}
-\end{figure}

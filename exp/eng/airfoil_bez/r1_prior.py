@@ -3,7 +3,7 @@
 
   nice -n 19 python r1_prior.py [--tiers hard,medium] [--workers 10] [--count] [--bound-only]
 Each submitted design is graded (design point + off-design point, canonical XFOIL protocol, world.check) in all 108
-worlds; points already in the P2d analysis cache (and the paper's world-map cache, if present) are reused, new ones
+worlds; points already in the P2d analysis cache (and the paper's deposited world-map cache exp/p2x/out/analysis/airfoil/p2d_worldmap_cache.jsonl) are reused, new ones
 are appended to exp/p2x/out/analysis/airfoil/r1_prior_cache.jsonl.  --bound-only computes nothing new: worlds whose
 points are not cached count as failures, so s_prior is a LOWER BOUND (exact where all 108 worlds are cached; the
 consistent set of every game is always cached).  Output: exp/p2x/out/analysis/airfoil/r1_prior.json with, per
@@ -43,7 +43,7 @@ def main():
     T = json.load(open(TASKS))["tasks"]
     G = A.parse_log(LOG)
     C = A.load_cache([os.path.join(AN, "analysis_cache.jsonl"), CACHE_NEW,
-                      os.path.join(os.environ.get("TMPDIR", "/tmp"), "p2d_worldmap_cache.jsonl")])
+                      os.path.join(AN, "p2d_worldmap_cache.jsonl")])
     need = {}
     for (pid, t), g in G.items():
         if T[t]["tier"] not in tiers or g["submission"] is None:

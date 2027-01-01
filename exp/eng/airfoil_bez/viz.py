@@ -193,8 +193,9 @@ def fig_design(p, alpha, world, out, spec=None, label="design", compare=None, ti
             for a_ in (axl, axp):
                 a_.axhspan(t - tol, t + tol, color="0.85", zorder=0)
             axl.axhline(t + spec["dcl_off"], color="0.5", ls=":", lw=0.8)
-            axl.text(0.98, t + spec["dcl_off"] + 0.03, "lift-margin level $C_l^*+0.20$", fontsize=6.5,
-                     color="0.35", ha="right", transform=axl.get_yaxis_transform())
+            # label in the right margin (outside the data area, so that it never covers curves or markers)
+            axl.text(1.01, t + spec["dcl_off"], "$C_l^*{+}0.2$", fontsize=6, color="0.35", ha="left", va="center",
+                     transform=axl.get_yaxis_transform(), clip_on=False)
             if (re, nc, m) in W.FLOWS:
                 cr = SL.cd_ref(W.FLOWS.index((re, nc, m)), t)
                 cap = spec["rho"] * cr

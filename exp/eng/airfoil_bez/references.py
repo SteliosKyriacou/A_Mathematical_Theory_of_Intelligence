@@ -190,9 +190,9 @@ def plot(s):
             c = np.array(v["ci95"])
             ax.errorbar(K, m, yerr=[m - c[:, 0], c[:, 1] - m], marker="o", ms=3, capsize=2, lw=1,
                         label=AGENT_LABEL.get(ag, ag))
-        ax.plot(K, t["ceiling_mean"], "k--", lw=1, label="library ceiling min(1, 2^R s0)")
+        ax.plot(K, t["ceiling_mean"], "k--", lw=1, label="library ceiling $\\min(1,2^{R_{\\max}}s_0)$")
         ax.axvline(t["K_tier"], color="0.7", ls=":")
-        ax.set_title(f"{tier} tier (s0 = {t['s0_mean']:.3f})", fontsize=8)
+        ax.set_title(f"{tier} tier ($s_0$ = {t['s0_mean']:.3f})", fontsize=8)
         ax.set_xlabel("experiments K")
         ax.set_ylim(0, 1.02)
     axs[0].set_ylabel("success rate")
