@@ -21,8 +21,9 @@ Game sources:  players   referee log of the revealed set (as control_acq.py)
                refseed   reference seed re-runs (ref_seeds.jsonl, reps given on the command line)
                kg        decision-aware reference runs (ref_kg.jsonl)
 
-usage: nice -n 19 .venv/bin/python exp/p2x/control_crossfit.py <source> [n_proc] [reps e.g. 1,2 | players: games per cell]
-       CF_NPART=<particles per posterior> (default 64)
+usage: nice -n 19 .venv/bin/python exp/p2x/control_crossfit.py <source> [n_proc] [reps e.g. 0,1,2 | players: games per cell]
+       CF_NPART=<particles per posterior> (default 64; round 2: 256)  CF_OUT=<output file name> (default crossfit.jsonl)
+       players with games per cell = 4: the balanced random subsample of stratified_keys() (80 games, every plant 4x)
        -> exp/p2x/out/analysis/control/crossfit.jsonl (resumable; key = source, player, task, rep)
 """
 import hashlib
@@ -34,7 +35,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 CTRL = os.path.join(HERE, "..", "eng", "control")
 AN = os.path.join(HERE, "out", "analysis", "control")
-OUT = os.path.join(AN, "crossfit.jsonl")
+OUT = os.path.join(AN, os.environ.get("CF_OUT", "crossfit.jsonl"))   # round 2: CF_OUT=crossfit256.jsonl
 R_BY_SOURCE = {}              # independent posteriors per game: 2 (the first 7 reference games were run with 3)
 N_PART = int(os.environ.get("CF_NPART", "64"))   # particles per posterior
 
@@ -160,6 +161,33 @@ def games(source, reps):
     return out
 
 
+def stratified_keys(per_cell, seed=20261231):
+    """balanced random subsample of the 400 player games (review round 2): every model x tier x condition cell
+    (player id minus session digit) gets per_cell=4 distinct plants, drawn at random with a fixed seed, so that
+    every plant appears exactly 4 times in the 80 games, the two tiers of a model x condition get disjoint plants
+    (8 distinct plants per model and condition) and the two conditions of a model get the same plants (paired).
+    Construction: a seeded random permutation of the 20 plants cut into 5 blocks of 4; a seeded random order of
+    the 5 models; model i gets block i in tier a and block i+1 (mod 5) in tier b, in both conditions.
+    Returns the set of (player, task) keys."""
+    import random
+    allg = games("players", None)
+    tasks = sorted({g["task"] for g in allg})
+    models = sorted({g["player"][1] for g in allg})
+    assert len(tasks) == 5 * per_cell == 20 and len(models) == 5, (len(tasks), models)
+    rnd = random.Random(seed)
+    perm = tasks[:]; rnd.shuffle(perm)
+    blocks = [perm[per_cell * b: per_cell * (b + 1)] for b in range(5)]
+    mord = models[:]; rnd.shuffle(mord)
+    want = {}
+    for i, m in enumerate(mord):
+        for tier, b in (("a", i), ("b", (i + 1) % 5)):
+            for cond in "AB":
+                want[m + tier + cond] = set(blocks[b])
+    keys = {(g["player"], g["task"]) for g in allg if g["task"] in want[g["player"][1:4]]}
+    assert len(keys) == 20 * per_cell, len(keys)
+    return keys
+
+
 def main():
     source = sys.argv[1]
     nproc = int(sys.argv[2]) if len(sys.argv) > 2 else 8
@@ -174,21 +202,7 @@ def main():
     # interleave tiers/players so partial results are balanced
     todo.sort(key=lambda g: (g["task"], g["player"]))
     if per_cell:
-        # compute-limited stratified subsample: per model x tier x condition cell (player id minus session digit),
-        # games already done count first; the rest drawn with a fixed seed
-        import random
-        cell = lambda g: g["player"][1:4]
-        have = {}
-        for (src, pl, t, rp) in done:
-            if src == "players":
-                have[pl[1:4]] = have.get(pl[1:4], 0) + 1
-        rnd = random.Random(20261231)
-        rnd.shuffle(todo)
-        keep = []
-        for g in todo:
-            if have.get(cell(g), 0) < per_cell:
-                keep.append(g); have[cell(g)] = have.get(cell(g), 0) + 1
-        todo = keep
+        todo = [g for g in todo if (g["player"], g["task"]) in stratified_keys(per_cell)]
     print(f"{len(todo)} games to do ({len(done)} done)", flush=True)
     import multiprocessing as mp
     with mp.get_context("fork").Pool(nproc) as pool, open(OUT, "a") as f:

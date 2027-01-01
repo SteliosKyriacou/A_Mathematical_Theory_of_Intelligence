@@ -94,18 +94,23 @@ Table rows `tab_cells_rows.tex`, `tab_pooled_rows.tex`, `tab_tasks_rows.tex` and
 | S2-excluded control players | c5aB2, c5bB1, c5bB2 | RF `sensitivity.S2_excluded` |
 | commitment / answer key | MATCH / MATCH | RV VERIFY.log |
 
-## Acquisition and conversion (Section 6, Figure 5) — cross-fitted (review round 1)
+## Acquisition and conversion (Section 6, Figure 5) — cross-fitted (review rounds 1–2)
 
-Source **CF** = `exp/p2x/out/analysis/control/crossfit.jsonl` (`exp/p2x/control_crossfit.py`: 80 player games, stratified 4 per tier cell, and the 40 recorded-reference games; 2 independent 64-particle posteriors per game, 3 for 7 reference games). PN `split`, `acq`, `ref_acq.K*_crossfit` are computed from CF by `p2b_figs.py` (`acq_source`). Macros in `rev_numbers.tex` (written by `p2b_revision.py`); **RJ** = `exp/p2x/out/analysis/control/p2b_revision.json`.
+Source **CF** = `exp/p2x/out/analysis/control/crossfit256.jsonl` (`exp/p2x/control_crossfit.py`, driver `control_crossfit_r2.sh`: 80 player games from the balanced random subsample `stratified_keys(4)` (4 per tier cell, every plant exactly 4 times, A and B of a model on the same plants, seed 20261231), the 40 recorded-reference games and the 200 seed-run games (reps 1–5); 2 independent 256-particle posteriors per game; 31.7 worker-hours). The round-1 file `crossfit.jsonl` (64 particles, non-random subsample) is superseded and kept for provenance. PN `split` (acquisition against the mean over all 6 reference runs), `split_recorded` (against the recorded run), `acq`, `ref_acq.K*_crossfit(_allruns)` are computed from CF by `p2b_figs.py` (`acq_source`, `split_ref`). Macros in `rev_numbers.tex` (written by `p2b_revision.py`); **RJ** = `exp/p2x/out/analysis/control/p2b_revision.json`.
 
 | number (macro) | source |
 |---|---|
 | subsampled player games `\PlN` | RJ `players_crossfit_bias.n_games` |
-| in-sample (legacy 64) / cross-fitted / realized Bayes design, players `\PlLegacy`, `\PlPcf`, `\PlBayesReal` | RJ `players_crossfit_bias.{legacy_in_sample_64,p_cf,bayes_realized}` |
+| in-sample (legacy 64) / in-sample (256) / cross-fitted / realized Bayes design, players `\PlLegacy`, `\PlPin`, `\PlPcf`, `\PlBayesReal` | RJ `players_crossfit_bias.{legacy_in_sample_64,p_in,p_cf,bayes_realized}` |
 | MC sd of p_sub between posteriors `\PlMCsd` | RJ `players_crossfit_bias.mc_sd_sub` |
 | reference in-sample / cross-fitted / actual design on fresh posteriors `\RefPin*`, `\RefPcf*`, `\RefAct*` | RJ `ref_crossfit.{K3,K2,pooled}.{p_in,p_cf,actual_design_fresh}` |
 | ref* realized (mean over posteriors, out of 20) `\RefStarKthree`, `\RefStarKtwo` | RJ `ref_crossfit.K*.refstar_realized_mean` |
-| matched p_ref of Table 3 `\SpPref` | PN `split.*.p_ref` (mean) |
+| matched p_ref of Table 3 (6-run mean) `\SpPref`; recorded run only `\SpPrefRec` | PN `split.*.p_ref`, `split_recorded.*.p_ref` (mean) |
+| acquisition vs the recorded run only (`\SpR<model><cond>{a,alo,ahi}`) | PN `split_recorded.*` |
+| reference p_cf over all 6 runs, per K / pooled (`\RefAllPcf*`), per-run pooled range and recorded run's rank (`\RefAllRunMin`, `\RefAllRunMax`, `\RefAllRec`, `\RefAllRank`) | RJ `ref_crossfit.allruns.{K3,K2,pooled,per_run_pooled,recorded_rank}` |
+| reference games with an inconsistent posterior `\RefAllBad`, p_ref without them `\RefAllPcfCons`, posteriors with < 32 distinct particles `\RefAllLowU` | RJ `ref_crossfit.allruns.{n_games_inconsistent_posterior,pooled_consistent_only,n_posteriors_lt32_unique}` |
+| ref* over all 6 runs (out of 40) `\RefStarAll` | RJ `ref_crossfit.allruns.refstar_allruns_realized_mean` |
+| particles per posterior `\CFnpart` | RJ `ref_crossfit.n_part` |
 | per-model p_Bayes, p_sub, s, acq/conv bits with CIs (Table 3; macros `\Sp<model><cond>{a,c,alo,ahi,clo,chi,pb,ps}`) | PN `split.*` (`tab_split_rows.tex`) |
 | pooled Bayes-only vs player-only, McNemar (`\AllBayesOnly*`, `\AllPlayerOnly*`, `\AllMcN*`) | PN `acq.all/*` |
 | pooled p_Bayes, p_sub, realized (`\AllPb*`, `\AllPs*`, `\AllS*`) | PN `acq.all/*` |
@@ -121,7 +126,9 @@ Source **CF** = `exp/p2x/out/analysis/control/crossfit.jsonl` (`exp/p2x/control_
 | further seeds `\RefSeeds` (reps 1–2 run by the round-1 referee, 3–5 by `control_ref_seeds.py`) | `exp/p2x/out/analysis/control/ref_seeds.jsonl`; RJ `ref_seeds.reps` |
 | seed totals mean/min/max per K, pooled (`\RefSeedMean*`, `\RefSeedMin*`, `\RefSeedMax*`) | RJ `ref_seeds.K3/K2/pooled.seed_totals` |
 | per-plant mean over all seeds incl. recorded (`\RefMeanKthree`, `\RefMeanKtwo`, `\RefMeanPooled`) | RJ `ref_seeds.K*.mean_all_seeds_per_task`, `ref_seeds.pooled.mean` |
-| recorded run below all further seeds; P(≤21) `\RefPpbPooled` | RJ `ref_seeds.pooled.{recorded_rank_le,p_le_recorded_poibin}` |
+| recorded run lowest of `\RefNRunsPooled` runs (rank `\RefRankOfPooled`); P(≤21) with smoothed (k+½)/(n+1) frequencies `\RefPpbSmPooled` (the raw plug-in value 0.006, `\RefPpbPooled`, is no longer quoted) | RJ `ref_seeds.pooled.{recorded_rank_of,n_runs,p_le_recorded_poibin_smoothed,p_le_recorded_poibin}` |
+| simulated size of the sign-flip test at 0.05 / 0.01 (`\SFsize*`) | RJ `signflip_size` |
+| within-stratum exchangeability test, Holm over 5 models / over all 10 tests; sign-flip Holm over 10 (`\VsG<model><cond>{pe,peh,peht,pht}`) | RJ `vs_greedy_multiseed.*.{p_exch,p_exch_holm,p_exch_holm10,p_holm10}` (exch. column of `tab_vsref_rows.tex`) |
 | plants with mixed outcomes `\RefMixed*` | RJ `ref_seeds.K*.tasks_mixed` |
 | calibration on p2b (predicted / realized / n / p) `\RefCalPred`, `\RefCalReal`, `\RefCalN`, `\RefCalP` | RJ `ref_seeds.calib_pooled` |
 | companion calibration K = 1–8: 126.6 predicted vs 109 realized (180 runs) | `exp/eng/control/out/ref_runs.jsonl` (greedy_post, calib, sum of post_success vs success) |
@@ -129,7 +136,7 @@ Source **CF** = `exp/p2x/out/analysis/control/crossfit.jsonl` (`exp/p2x/control_
 | classical model-fit rules per K (Table refs), best `\ClassBestKthree`, `\ClassBestKtwo` | `classical.json` (`control_classical.py`); RJ `classical`, `classical_best` |
 | fixed-sweep reference 12/20, 3/20 | `ref_sweep.jsonl` (round-1 referee run, copied) |
 | reachable outcomes of one test: 115–2648 distinct, 6.28–10.99 bits (freq); 32–230, 0.20–6.55 bits (step); 11,891 plants | `outcomes.json` (`control_outcomes.py`) |
-| model vs reference Δ, plant-cluster CI, Holm p (plant-clustered permutation), session CI (macros `\Vs{G,S,KG,R}<model><cond>{d,p,lo,hi,slo,shi,dKthree,dKtwo}`) | RJ `vs_greedy_multiseed`, `vs_refstar`, `vs_kg`, `vs_greedy_recorded` (`tab_vsref_rows.tex`) |
+| model vs reference Δ, plant-cluster CI, Holm p (plant-clustered permutation), session CI (computed, no longer shown: 2 sessions per B tier cell) (macros `\Vs{G,S,KG,R}<model><cond>{d,p,lo,hi,slo,shi,dKthree,dKtwo}`) | RJ `vs_greedy_multiseed`, `vs_refstar`, `vs_kg`, `vs_greedy_recorded` (`tab_vsref_rows.tex`) |
 | S2: opus-5-5 B remaining session vs recorded reference 4 won / 0 lost, p = 0.125 | exact binomial on RV (c5aB1 10/10; reference K=3 6/10) |
 | gain window: median α-ratio `\GWmed`, quartiles, share < 2, featured (`\GW*`) | RJ `gain_window`; `gain_window.json` |
 | fine-grid margin check: verdict changes `\MFchanges`, max |ΔPM| `\MFpm`, max |ΔGM| `\MFgm` | RJ `margins_fine`; `margins_fine.json` |

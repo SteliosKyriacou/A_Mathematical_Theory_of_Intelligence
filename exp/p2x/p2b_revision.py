@@ -1,6 +1,6 @@
 """P2b control, review round 1: reference seed distribution, calibration, stronger references, cluster-aware tests.
 
-Inputs (out/analysis/control/): ref_seeds.jsonl (control_ref_seeds.py), crossfit.jsonl (control_crossfit.py),
+Inputs (out/analysis/control/): ref_seeds.jsonl (control_ref_seeds.py), crossfit256.jsonl (control_crossfit.py, PF.CF_FILE),
 ref_kg.jsonl (control_ref_kg.py), classical.json (control_classical.py), ref_sweep.jsonl (the referee's sweep_post
 run, copied), the recorded reference run (revealed/p2b/p2x_ref_runs.jsonl, ref_acq.jsonl), the revealed referee log.
 Outputs: out/analysis/control/p2b_revision.json and papers/p2b_control/tab_refs_rows.tex, tab_vsref_rows.tex,
@@ -13,6 +13,11 @@ analysis, exp/p2x/PLAN.md):
   sign-flip permutation test on D_t = sum_K d(t, K) (2^20 sign patterns; the two tiers of a plant flip together);
   95% intervals: plant-cluster bootstrap; session-cluster bootstrap (sessions resampled within each tier cell);
   Holm over the five models within a condition.
+  Second test (review round 2), greedy reference only: within-stratum exchangeability -- under H0 the model's outcome
+  on (t, K) is exchangeable with the reference's runs there; statistic sum_(t,K) [y - mean(others)], the model's slot
+  drawn at random among the n+1 outcomes of each stratum (200k Monte Carlo draws), Holm over the five models.
+  Size of the sign-flip test under H0 (p_ref estimated from the runs): simulated with model and reference outcomes
+  Bernoulli(p), p = smoothed per-stratum frequencies (k + 1/2)/(n + 1) and the raw frequencies.
 usage: .venv/bin/python exp/p2x/p2b_revision.py
 """
 import itertools
@@ -98,6 +103,7 @@ def main():
             n_seeds_per_task=int(np.median([len(outc[(K, t)]) for t in tasks])),
             recorded_rank_le=sum(x <= tot_rec for x in tots), recorded_rank_lt=sum(x < tot_rec for x in tots),
             p_le_recorded_poibin=poibin_cdf(pn, tot_rec),
+            p_le_recorded_poibin_smoothed=poibin_cdf([(sum(outc_new[(K, t)]) + 0.5) / (len(outc_new[(K, t)]) + 1) for t in tasks], tot_rec),
             tasks_mixed=mixed, tasks_always=sum(1 for t in tasks if np.mean(outc[(K, t)]) == 1),
             tasks_never=sum(1 for t in tasks if np.mean(outc[(K, t)]) == 0),
             calib_pred=float(np.sum(post)), calib_real=int(np.sum(real)), calib_n=len(post),
@@ -108,14 +114,18 @@ def main():
     N["ref_seeds"]["pooled"] = dict(recorded=rec_pooled, seed_totals=pooled_tot,
                                     mean=float(np.mean([pref[(K, t)] for K in (2, 3) for t in tasks])),
                                     recorded_rank_le=sum(x <= rec_pooled for x in pooled_tot),
-                                    p_le_recorded_poibin=poibin_cdf([float(np.mean(outc_new[(K, t)])) for K in (2, 3) for t in tasks], rec_pooled))
+                                    p_le_recorded_poibin=poibin_cdf([float(np.mean(outc_new[(K, t)])) for K in (2, 3) for t in tasks], rec_pooled),
+                                    p_le_recorded_poibin_smoothed=poibin_cdf([(sum(outc_new[(K, t)]) + 0.5) / (len(outc_new[(K, t)]) + 1)
+                                                                              for K in (2, 3) for t in tasks], rec_pooled),
+                                    recorded_rank_of=1 + sum(x < rec_pooled for x in pooled_tot), n_runs=1 + len(pooled_tot),
+                                    recorded_is_lowest=all(x > rec_pooled for x in pooled_tot))
     allpost = [r["post_success"] for r in seeds if r["post_success"] is not None]
     allreal = [r["success"] for r in seeds if r["post_success"] is not None]
     N["ref_seeds"]["calib_pooled"] = dict(pred=float(np.sum(allpost)), real=int(np.sum(allreal)), n=len(allpost),
                                           p_le=poibin_cdf(allpost, int(np.sum(allreal))))
 
     # ------------------------------------------------ 2. cross-fit of the reference's own data (M1, M3)
-    cf = jl("crossfit.jsonl")
+    cf = jl(PF.CF_FILE)
     cf_ref = {(r["K"], r["task"]): r for r in cf if r["source"] == "ref"}
     cf_pl = {(r["player"], r["task"]): r for r in cf if r["source"] == "players"}
     cf_seed = defaultdict(list)
@@ -140,6 +150,25 @@ def main():
                             realized=sum(ref_rec[K][t] for K in (2, 3) for t in tasks),
                             refstar_realized_mean=float(np.mean([np.mean(x["bayes_true"]) for x in v])) * 40)
         N["ref_crossfit"] = rr
+        N["ref_crossfit"]["n_part"] = int(v[0].get("n_part", 64))
+        # all 6 runs of the information-greedy reference (recorded + seed runs), review round 2
+        if len(cf_seed) == 40 and len({len(x) for x in cf_seed.values()}) == 1:
+            allr = {k: [cf_ref[k]] + sorted(cf_seed[k], key=lambda x: x["rep"]) for k in cf_ref}
+            ra = dict(n_runs=len(allr[(3, tasks[0])]))
+            for K in (3, 2):
+                ra[f"K{K}"] = float(np.mean([np.mean([x["p_cf"] for x in allr[(K, t)]]) for t in tasks]))
+            ra["pooled"] = float(np.mean([np.mean([x["p_cf"] for x in v_]) for v_ in allr.values()]))
+            per_run = [float(np.mean([allr[k][i]["p_cf"] for k in allr])) for i in range(ra["n_runs"])]
+            ra["per_run_pooled"] = per_run
+            ra["recorded_rank"] = 1 + sum(x < per_run[0] for x in per_run[1:])
+            # sensitivity: runs where a posterior kept no particle consistent with every reading (MCMC failure)
+            bad = [x for v_ in allr.values() for x in v_ if min(x["consistent"]) < 1]
+            ra["n_games_inconsistent_posterior"] = len(bad)
+            ra["pooled_consistent_only"] = float(np.mean([np.mean([x["p_cf"] for x in v_ if min(x["consistent"]) == 1])
+                                                          for v_ in allr.values()]))
+            ra["n_posteriors_lt32_unique"] = sum(u < 32 for v_ in allr.values() for x in v_ for u in x["n_unique"])
+            ra["refstar_allruns_realized_mean"] = float(np.mean([np.mean(x["bayes_true"]) for v_ in allr.values() for x in v_])) * 40
+            N["ref_crossfit"]["allruns"] = ra
     if cf_pl:
         # winner's-curse check on the players' games: in-sample vs cross-fitted vs realized Bayes-design success
         v = list(cf_pl.values())
@@ -161,12 +190,9 @@ def main():
         kgo[(r["K"], r["task"])].append(bool(r["success"]))
     sweep = {(r["K"], r["task"]): bool(r["success"]) for r in jl("ref_sweep.jsonl")}
     cls = json.load(open(os.path.join(AN, "classical.json"))) if os.path.exists(os.path.join(AN, "classical.json")) else None
-    refstar = {}
+    refstar = {}          # ref*: the recorded run's observations, cold-start converter (mean over its posteriors)
     for (K, t), x in cf_ref.items():
-        vals = list(x["bayes_true"])
-        for y in cf_seed.get((K, t), []):
-            vals += list(y["bayes_true"])
-        refstar[(K, t)] = float(np.mean(vals))
+        refstar[(K, t)] = float(np.mean(x["bayes_true"]))
     N["kg"] = {}
     for K in (3, 2):
         if kg:
@@ -199,7 +225,7 @@ def main():
     for g in games:
         sess[g["player"]].append(g)
 
-    def compare(pr, name):
+    def compare(pr, name, runs=None):
         res = {}
         for c in "AB":
             rows = []
@@ -235,13 +261,26 @@ def main():
             for r, q in zip(rows, ph):
                 r["p_holm"] = q
                 res[f'{r["model"]}/{c}'] = r
+            if runs is not None and rows:
+                pe = []
+                for m in PF.MODELS:
+                    ys = {(g["K"], g["task"]): int(g["grade"]["success"]) for g in games if g["model"] == m and g["cond"] == c}
+                    pe.append(exch_test(ys, runs))
+                for r, p_, q in zip(rows, pe, PF.holm(pe)):
+                    r["p_exch"] = p_; r["p_exch_holm"] = q
         res["ref_mean"] = float(np.mean(list(pr.values())))
         res["ref_mean_K3"] = float(np.mean([pr[(3, t)] for t in tasks if (3, t) in pr]))
         res["ref_mean_K2"] = float(np.mean([pr[(2, t)] for t in tasks if (2, t) in pr]))
         N[f"vs_{name}"] = res
         return res
 
-    compare(pref, "greedy_multiseed")
+    compare(pref, "greedy_multiseed", runs=outc)
+    allp = [(k, c) for c in "AB" for k in N["vs_greedy_multiseed"] if k.endswith("/" + c)]
+    for k, q in zip(allp, PF.holm([N["vs_greedy_multiseed"][k]["p_exch"] for k, _ in allp])):
+        N["vs_greedy_multiseed"][k[0]]["p_exch_holm10"] = q
+    for k, q in zip(allp, PF.holm([N["vs_greedy_multiseed"][k]["p"] for k, _ in allp])):
+        N["vs_greedy_multiseed"][k[0]]["p_holm10"] = q
+    N["signflip_size"] = signflip_size(outc, tasks)
     compare({k: float(v) for k, v in ((k, ref_rec[k[0]][k[1]]) for k in pref)}, "greedy_recorded")
     if len(refstar) == 40:
         compare(refstar, "refstar")
@@ -318,7 +357,7 @@ def main():
                 f"{ks['K3']['calib_pred'] / ks['K3']['calib_n']:.2f} / {ks['K2']['calib_pred'] / ks['K2']['calib_n']:.2f}\\\\")
     if "ref_crossfit" in N:
         rc = N["ref_crossfit"]
-        rows.append(f"ref$^*$: recorded run's data, cold-start converter (3 posteriors) & {rc['K3']['refstar_realized_mean']:.1f} & "
+        rows.append(f"ref$^*$: recorded run's data, cold-start converter (2 posteriors of {rc['n_part']} particles) & {rc['K3']['refstar_realized_mean']:.1f} & "
                     f"{rc['K2']['refstar_realized_mean']:.1f} & {rc['K3']['p_cf']:.2f} / {rc['K2']['p_cf']:.2f}\\\\")
     if N.get("kg", {}).get("K3"):
         k3, k2 = N["kg"]["K3"], N["kg"]["K2"]
@@ -348,7 +387,7 @@ def main():
                 continue
             fp = lambda v: (f"{v:.2g}" if v >= 1e-3 else f"{v:.1e}")
             cells = [f"{e['s']:.3f}", f"{e['delta']:+.3f} [{e['ci_plant'][0]:+.2f}, {e['ci_plant'][1]:+.2f}]", fp(e["p_holm"]),
-                     f"[{e['ci_session'][0]:+.2f}, {e['ci_session'][1]:+.2f}]"]
+                     (fp(e["p_exch_holm"]) if e["p_exch_holm"] > 0 else "$<10^{-5}$")]          # round 2: the 2-session-cluster interval is dropped (uninformative)
             for nm in ("refstar", "kg"):
                 x = N.get(f"vs_{nm}", {}).get(f"{sm}/{c}")
                 cells.append("--" if x is None else f"{x['delta']:+.2f}, {fp(x['p_holm'])}")
@@ -362,6 +401,40 @@ def main():
         if f"vs_{nm}" in N:
             print(nm, {k: (round(v["delta"], 3), round(v["p_holm"], 4)) for k, v in N[f"vs_{nm}"].items() if isinstance(v, dict)},
                   round(N[f"vs_{nm}"]["ref_mean"], 3))
+
+
+def exch_test(ys, runs, B=200000, seed=0):
+    """within-stratum exchangeability test: under H0 the model's outcome on each (K, task) is one of n+1 exchangeable
+    draws with the reference's n runs; two-sided Monte Carlo p of sum [y - mean(reference runs)]"""
+    rng = np.random.default_rng(seed)
+    obs = sum(ys[k] - np.mean(runs[k]) for k in ys)
+    st = np.zeros(B)
+    for k in sorted(ys):
+        v = np.array(list(runs[k]) + [ys[k]], float); n = len(v)
+        y = v[rng.integers(0, n, B)]
+        st += y - (v.sum() - y) / (n - 1)
+    return float(np.mean(np.abs(st) >= abs(obs) - 1e-9))
+
+
+def signflip_size(runs, tasks, reps=2000, n_signs=4000, seed=11):
+    """size of the plant-clustered sign-flip test when p_ref is the frequency over n reference runs: model outcome
+    and n reference outcomes Bernoulli(p) per (task, K), p = raw or smoothed per-stratum frequencies"""
+    rng = np.random.default_rng(seed)
+    n = len(runs[(3, tasks[0])])
+    P = np.array([[np.mean(runs[(K, t)]) for K in (2, 3)] for t in tasks])
+    signs = rng.choice([-1.0, 1.0], size=(n_signs, len(tasks)))
+    out = {}
+    for lab, Pt in (("raw", P), ("smoothed", (P * n + 0.5) / (n + 1))):
+        rej05 = rej01 = 0
+        for _ in range(reps):
+            y = rng.random(Pt.shape) < Pt
+            r = (rng.random(Pt.shape + (n,)) < Pt[:, :, None]).mean(2)
+            D = (y - r).sum(1)
+            p = np.mean(np.abs(signs @ D) >= abs(D.sum()) - 1e-9)
+            rej05 += p <= 0.05; rej01 += p <= 0.01
+        out[lab] = dict(size05=rej05 / reps, size01=rej01 / reps)
+    out["reps"] = reps; out["n_runs"] = n
+    return out
 
 
 MS = {"haiku-4-5": "hfour", "haiku-5-5": "hfive", "sonnet-5-6": "son", "opus-5-6": "osix", "opus-5-5": "ofive"}
@@ -393,6 +466,14 @@ def write_macros(N):
     put("RefSeedMinPooled", str(min(ks["pooled"]["seed_totals"]))); put("RefSeedMaxPooled", str(max(ks["pooled"]["seed_totals"])))
     put("RefSeedMeanPooled", float(np.mean(ks["pooled"]["seed_totals"])), "{:.1f}")
     put("RefRankPooled", str(ks["pooled"]["recorded_rank_le"])); put("RefPpbPooled", ks["pooled"]["p_le_recorded_poibin"], "{:.1g}")
+    put("RefPpbSmPooled", ks["pooled"]["p_le_recorded_poibin_smoothed"], "{:.3f}")
+    put("RefRankOfPooled", str(ks["pooled"]["recorded_rank_of"])); put("RefNRunsPooled", str(ks["pooled"]["n_runs"]))
+    sz = N["signflip_size"]
+    put("SFsize", f'{sz["reps"]:,}'.replace(",", "{,}"))
+    put("SFsizeLo", min(sz["raw"]["size05"], sz["smoothed"]["size05"]), "{:.3f}")
+    put("SFsizeHi", max(sz["raw"]["size05"], sz["smoothed"]["size05"]), "{:.3f}")
+    put("SFsizeOneLo", min(sz["raw"]["size01"], sz["smoothed"]["size01"]), "{:.3f}")
+    put("SFsizeOneHi", max(sz["raw"]["size01"], sz["smoothed"]["size01"]), "{:.3f}")
     c = ks["calib_pooled"]
     put("RefCalPred", c["pred"], "{:.1f}"); put("RefCalReal", str(c["real"])); put("RefCalN", str(c["n"])); put("RefCalP", c["p_le"], "{:.2f}")
     put("RefPlaceMed", ks["placement_median_log10"], "{:+.2f}")
@@ -404,6 +485,15 @@ def write_macros(N):
         put("RefPin", rc["pooled"]["p_in"]); put("RefPcf", rc["pooled"]["p_cf"]); put("RefAct", rc["pooled"]["actual_design_fresh"])
         put("RefStar", rc["pooled"]["refstar_realized_mean"], "{:.1f}")
         put("RefMCsdSub", rc["K3"]["mc_sd_sub"]); put("RefMCsdCf", rc["K3"]["mc_sd_cf"])
+        put("CFnpart", str(rc["n_part"]))
+        if "allruns" in rc:
+            a = rc["allruns"]
+            put("RefAllN", str(a["n_runs"])); put("RefAllPcf", a["pooled"]); put("RefAllPcfKthree", a["K3"]); put("RefAllPcfKtwo", a["K2"])
+            put("RefAllRank", str(a["recorded_rank"]))
+            put("RefAllBad", str(a["n_games_inconsistent_posterior"])); put("RefAllPcfCons", a["pooled_consistent_only"])
+            put("RefAllLowU", str(a["n_posteriors_lt32_unique"]))
+            put("RefAllRunMin", min(a["per_run_pooled"][1:])); put("RefAllRunMax", max(a["per_run_pooled"][1:]))   # the other runs
+            put("RefAllRec", a["per_run_pooled"][0]); put("RefStarAll", a["refstar_allruns_realized_mean"], "{:.1f}")
     if "players_crossfit_bias" in N:
         b = N["players_crossfit_bias"]
         put("PlPin", b["p_in"], "{:.3f}"); put("PlPcf", b["p_cf"], "{:.3f}"); put("PlBayesReal", b["bayes_realized"], "{:.3f}")
@@ -423,6 +513,9 @@ def write_macros(N):
             put(base + "lo", e["ci_plant"][0], "{:+.2f}"); put(base + "hi", e["ci_plant"][1], "{:+.2f}")
             put(base + "slo", e["ci_session"][0], "{:+.2f}"); put(base + "shi", e["ci_session"][1], "{:+.2f}")
             put(base + "dKthree", e["delta_K3"], "{:+.2f}"); put(base + "dKtwo", e["delta_K2"], "{:+.2f}")
+            for f_, nm_ in (("p_exch", "pe"), ("p_exch_holm", "peh"), ("p_exch_holm10", "peht"), ("p_holm10", "pht")):
+                if f_ in e:
+                    put(base + nm_, e[f_], "{:.2g}")
     kg = N.get("kg", {})
     if kg.get("K3"):
         for K, w in ((3, "three"), (2, "two")):
@@ -457,6 +550,16 @@ def write_macros(N):
                     put(base + nm_ + "lo", ci[0], "{:+.2f}"); put(base + nm_ + "hi", ci[1], "{:+.2f}")
             put(base + "pb", e["p_bayes"]); put(base + "ps", e["p_sub"])
         put("SpPref", float(np.mean([e["p_ref"] for e in PN["split"].values()])), "{:.3f}")
+        if PN.get("split_recorded"):
+            put("SpPrefRec", float(np.mean([e["p_ref"] for e in PN["split_recorded"].values()])), "{:.3f}")
+            for k, e in PN["split_recorded"].items():
+                m, cnd = k.split("/")
+                v = e.get("acq_bits")
+                if isinstance(v, (int, float)) and math.isfinite(v):
+                    put(f"SpR{MS[m]}{cnd}a", float(v), "{:+.2f}")
+                ci = e.get("acq_bits_ci")
+                if ci:
+                    put(f"SpR{MS[m]}{cnd}alo", ci[0], "{:+.2f}"); put(f"SpR{MS[m]}{cnd}ahi", ci[1], "{:+.2f}")
         put("AcqSource", PN.get("acq_source", ""))
         for cnd in "AB":
             a = PN["acq"].get(f"all/{cnd}")

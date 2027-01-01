@@ -2,7 +2,7 @@
 
 Inputs: revealed set + referee log (revealed/p2b/), out/results_final.json (campaign analysis), the control
 simulator and plant model (exp/eng/control/{plant,sim}.py), optional out/analysis/control/acq_conv.jsonl
-(control_acq.py, in-sample; legacy) or, when complete, out/analysis/control/crossfit.jsonl (control_crossfit.py,
+(control_acq.py, in-sample; legacy) or, when complete, out/analysis/control/crossfit256.jsonl (CF_FILE; control_crossfit.py,
 cross-fitted, review round 1): the acquisition-conversion numbers, table rows and figure then use the cross-fitted
 Bayes value p_cf (design selected on one posterior, scored on two independent ones), the submitted design's value
 averaged over three independent posteriors, and intervals that resample the posteriors within each game (particle
@@ -671,8 +671,12 @@ def fig_acq(acq, games, N):
     ra = N.get("ref_acq")
     if ra:
         pr = (ra["K3"]["acq_post"] + ra["K2"]["acq_post"]) / 2
+        lab_ = "reference, Bayes value of its own data"
+        if "K3_crossfit_allruns" in ra:
+            pr = (ra["K3_crossfit_allruns"]["acq_post"] + ra["K2_crossfit_allruns"]["acq_post"]) / 2
+            lab_ = f"reference, Bayes value ({ra['K3_crossfit_allruns']['n_runs']} runs)"
         ax.axhline(pr, color="0.3", lw=0.8, ls="--")
-        ax.text(-0.6, pr + 0.015, "reference, Bayes value of its own data", fontsize=5, ha="left")
+        ax.text(-0.6, pr + 0.015, lab_, fontsize=5, ha="left")
     ax.set_ylim(0, 1.05)
     ax.set_ylabel("success (both tiers pooled)")
     ax.set_title("wide: acquisition; narrow: conversion; –: realized")
@@ -849,21 +853,28 @@ def ref_acq_numbers(games, N):
     return out
 
 
-def split_table(acq, games, N, refcf=None):
+CF_FILE = os.environ.get("P2B_CF_FILE", "crossfit256.jsonl")      # review round 2: 256 particles per posterior (round 1: crossfit.jsonl, 64)
+
+
+def split_table(acq, games, N, refcf=None, write=True):
     """acquisition / conversion split in bits on the posterior scale (companion P2, Eq. split-est), per model x
     condition pooled over both tiers.  With the cross-fitted inputs (acq entries carry M and sub, refcf maps
     (K, task) -> the reference's cross-fit record): p_ref = cross-fitted Bayes value of the reference's own
     observations; p_Bayes = cross-fitted Bayes value of the player's observations; p_sub = value of the submitted
     design.  Intervals: 2000 bootstrap replicates resampling tasks (paired with the reference) and, within each game,
     the posteriors (ordered selection/scoring pairs for p_cf, posteriors for p_sub), so they include the particle
-    Monte Carlo error.  Legacy in-sample inputs (no refcf): task bootstrap only."""
+    Monte Carlo error.  Legacy in-sample inputs (no refcf): task bootstrap only.
+    refcf values may be one record or a list of records (review round 2: all 6 runs of the information-greedy
+    reference on that plant and budget); p_ref is then the mean over the runs, and each bootstrap replicate averages
+    one posterior-resampled draw per run."""
     fp = os.path.join(HERE, "out", "analysis", "control", "ref_acq.jsonl")
     if not acq or (refcf is None and not os.path.exists(fp)):
         return None
     if refcf is None:
         rr = {(r["K"], r["task"]): dict(p_cf=r["acq_post"]) for r in (json.loads(l) for l in open(fp))}
     else:
-        rr = refcf
+        rr = {k: (v if isinstance(v, list) else [v]) for k, v in refcf.items()}
+    rr = {k: (v if isinstance(v, list) else [v]) for k, v in rr.items()}
     rng = np.random.default_rng(12345)
     out, rows = {}, []
 
@@ -889,7 +900,7 @@ def split_table(acq, games, N, refcf=None):
             pb = np.array([a["acq_post"] for a in A])
             ps = np.array([a["conv_post"] for a in A])
             sr = np.array([float(g["grade"]["success"]) for g in gs])
-            pr = np.array([r["p_cf"] for r in Rr])
+            pr = np.array([np.mean([x["p_cf"] for x in r]) for r in Rr])
             lg = lambda a, b: (math.log2(a / b) if a > 0 and b > 0 else (math.inf if b == 0 and a > 0 else None))
             est = dict(p_ref=pr.mean(), p_bayes=pb.mean(), p_sub=ps.mean(), s=sr.mean(),
                        acq_bits=lg(pr.mean(), pb.mean()), conv_bits=lg(pb.mean(), ps.mean()),
@@ -899,7 +910,7 @@ def split_table(acq, games, N, refcf=None):
             for _ in range(2000):
                 i = rng.integers(0, len(gs), len(gs))
                 pb_ = np.mean([cf_draw(A[k]) for k in i]); ps_ = np.mean([sub_draw(A[k]) for k in i])
-                pr_ = np.mean([cf_draw(Rr[k]) for k in i])
+                pr_ = np.mean([np.mean([cf_draw(x) for x in Rr[k]]) for k in i])
                 a_ = lg(pr_, pb_); c_ = lg(pb_, ps_)
                 bs["p_bayes"].append(pb_); bs["p_sub"].append(ps_)
                 if a_ is not None and np.isfinite(a_):
@@ -918,20 +929,23 @@ def split_table(acq, games, N, refcf=None):
                    else f"{f2(est['conv_bits'])} (undef.)")
             pv = N["acq"][f"{SHORT[m]}/{c}"]["player_vs_bayes_own"]
             est["n"] = len(gs)
+            est["n_ref_runs"] = int(np.median([len(r) for r in Rr])) if Rr else 0
             rows.append(f"{c} & {SHORT[m]} ({len(gs)}) & {est['p_bayes']:.2f} & {est['p_sub']:.2f} & {est['s']:.2f} & "
                         f"{f2(est['acq_bits'])}{ci(est.get('acq_bits_ci'))} & {cvs} & "
                         f"{pv['player_only']}/{pv['bayes_only']} & {pv['p_holm']:.2g}\\\\")
-    open(os.path.join(FIG, "..", "tab_split_rows.tex"), "w").write("\n".join(rows) + "\n")
+    if write:
+        open(os.path.join(FIG, "..", "tab_split_rows.tex"), "w").write("\n".join(rows) + "\n")
     return out
 
 
 def load_crossfit():
     """cross-fitted records (control_crossfit.py): players keyed (player, task) in the acq_conv format, the
-    recorded reference keyed (K, task); None if the 400 player games are not all present"""
-    fp = os.path.join(HERE, "out", "analysis", "control", "crossfit.jsonl")
+    recorded reference keyed (K, task), and all information-greedy runs (recorded + seed runs) keyed (K, task) ->
+    list of records (None unless every plant and budget has the recorded run and all seed runs)"""
+    fp = os.path.join(HERE, "out", "analysis", "control", CF_FILE)
     if not os.path.exists(fp):
-        return None, None
-    acq, ref = {}, {}
+        return None, None, None
+    acq, ref, seeds = {}, {}, {}
     for r in map(json.loads, open(fp)):
         if r["source"] == "players":
             acq[(r["player"], r["task"])] = dict(r, acq_post=r["p_cf"], conv_post=r["p_sub"],
@@ -940,9 +954,15 @@ def load_crossfit():
                                                  consistent=float(np.mean(r["consistent"])))
         elif r["source"] == "ref":
             ref[(r["K"], r["task"])] = dict(r, acq_post=r["p_cf"], conv_post=r["p_sub"])
-    if not acq or len(ref) < 40:          # players: all 400 games or the stratified subsample (compute-limited)
-        return None, None
-    return acq, ref
+        elif r["source"] == "refseed":
+            seeds.setdefault((r["K"], r["task"]), {})[r["rep"]] = r
+    if not acq or len(ref) < 40:          # players: the balanced random subsample (compute-limited)
+        return None, None, None
+    nrep = max((len(v) for v in seeds.values()), default=0)
+    refall = None
+    if nrep and len(seeds) == 40 and all(len(v) == nrep for v in seeds.values()):
+        refall = {k: [ref[k]] + [seeds[k][rp] for rp in sorted(seeds[k])] for k in ref}
+    return acq, ref, refall
 
 
 def main():
@@ -956,7 +976,7 @@ def main():
     if os.path.exists(ap):
         for line in open(ap):
             r = json.loads(line); acq[(r["player"], r["task"])] = r
-    cf_acq, cf_ref = load_crossfit()
+    cf_acq, cf_ref, cf_refall = load_crossfit()
     N["acq_source"] = "in-sample (control_acq.py)"
     if cf_acq is not None:
         acq = cf_acq
@@ -975,7 +995,18 @@ def main():
                                                   conv_post=float(np.mean([r["p_sub"] for r in v])))
         N["ref_acq"]["K3_insample"], N["ref_acq"]["K2_insample"] = dict(N["ref_acq"]["K3"]), dict(N["ref_acq"]["K2"])
         N["ref_acq"]["K3"].update(N["ref_acq"]["K3_crossfit"]); N["ref_acq"]["K2"].update(N["ref_acq"]["K2_crossfit"])
-    N["split"] = split_table(acq, games, N, refcf=cf_ref)
+    if cf_refall is not None:
+        # primary: acquisition against all 6 runs of the information-greedy reference (review round 2)
+        for K in (2, 3):
+            v = [r for (k, _), r in cf_refall.items() if k == K]
+            N["ref_acq"][f"K{K}_crossfit_allruns"] = dict(n=len(v), n_runs=len(v[0]),
+                                                          acq_post=float(np.mean([np.mean([x["p_cf"] for x in r]) for r in v])))
+        N["split"] = split_table(acq, games, N, refcf=cf_refall)
+        N["split_recorded"] = split_table(acq, games, N, refcf=cf_ref, write=False)
+        N["split_ref"] = "all information-greedy runs (recorded + seeds)"
+    else:
+        N["split"] = split_table(acq, games, N, refcf=cf_ref)
+        N["split_ref"] = "recorded run"
     fig_acq(acq, games, N)
     N["task_figs"] = {}
     for t, fn in (("c03", "fig_p2b_task_c03.pdf"), ("c06", "fig_p2b_task_c06.pdf"), ("c10", "fig_p2b_task_c10.pdf")):
