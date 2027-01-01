@@ -36,6 +36,14 @@ cell); they check that every probe runs end to end and give measured costs.
 | hy | full | A | low | 2 | 0.082 | 29 | 2125 | 48538 | 12 / 0 | –, –, – |
 | hy | dec | A | low | 2 | 0.166 | 59 | 5437 | 45054 | 6 / 0 | –, –, – |
 | hy | dec | B | low | 2 | 0.077 | 63 | 2248 | 35000 | 6 / 0 | –, –, – |
+| hf | dec | A | low | 1 | 0.288 | 78 | 3624 | 98550 | 5 / 0 | –, –, – |
+| hf | knowledge | A | low | 2 | 0.074 | 41 | 2079 | 38928 | 9 / 0 | –, –, – |
+| hf | interp | A | low | 1 | 0.296 | 87 | 4973 | 124434 | 5 / 0 | –, –, – |
+| bs | full_fresh | A | low | 1 | 0.340 | 238 | 9488 | 386781 | 38 / 0 | –, –, – |
+| hf | acq | A | low | 2 | 0.308 | 150 | 3358 | 244317 | 14 / 0 | –, –, – |
+| bs | full_human | A | low | 1 | 0.415 | 270 | 11967 | 447600 | 40 / 0 | –, –, – |
+| bs | full_fresh | B | low | 1 | 0.194 | 682 | 4218 | 109088 | 6 / 0 | –, –, – |
+| bs | knowledge_public | A | low | 2 | 0.043 | 31 | 1338 | 15614 | 8 / 0 | –, –, – |
 
 ## Reference agents on the pilot items (exact scoring; oracle = exact beliefs + Bayes actions)
 

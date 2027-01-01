@@ -306,5 +306,93 @@
   "usd_per_item": 0.07685,
   "wall_per_item": 62.85,
   "out_per_item": 2248.0
+ },
+ "hf|dec|A|low": {
+  "items": 1,
+  "usd": 0.2877,
+  "wall_s": 78.3,
+  "out_tok": 3624,
+  "in_ctx_tok": 98550,
+  "sessions": 1,
+  "usd_per_item": 0.2877,
+  "wall_per_item": 78.3,
+  "out_per_item": 3624.0
+ },
+ "hf|knowledge|A|low": {
+  "items": 2,
+  "usd": 0.1483,
+  "wall_s": 82.7,
+  "out_tok": 4158,
+  "in_ctx_tok": 77856,
+  "sessions": 1,
+  "usd_per_item": 0.07415,
+  "wall_per_item": 41.35,
+  "out_per_item": 2079.0
+ },
+ "hf|interp|A|low": {
+  "items": 1,
+  "usd": 0.2959,
+  "wall_s": 86.7,
+  "out_tok": 4973,
+  "in_ctx_tok": 124434,
+  "sessions": 1,
+  "usd_per_item": 0.2959,
+  "wall_per_item": 86.7,
+  "out_per_item": 4973.0
+ },
+ "bs|full_fresh|A|low": {
+  "items": 1,
+  "usd": 0.3399,
+  "wall_s": 238.3,
+  "out_tok": 9488,
+  "in_ctx_tok": 386781,
+  "sessions": 1,
+  "usd_per_item": 0.3399,
+  "wall_per_item": 238.3,
+  "out_per_item": 9488.0
+ },
+ "hf|acq|A|low": {
+  "items": 2,
+  "usd": 0.6167,
+  "wall_s": 300.9,
+  "out_tok": 6716,
+  "in_ctx_tok": 488634,
+  "sessions": 1,
+  "usd_per_item": 0.30835,
+  "wall_per_item": 150.45,
+  "out_per_item": 3358.0
+ },
+ "bs|full_human|A|low": {
+  "items": 1,
+  "usd": 0.4146,
+  "wall_s": 270.1,
+  "out_tok": 11967,
+  "in_ctx_tok": 447600,
+  "sessions": 1,
+  "usd_per_item": 0.4146,
+  "wall_per_item": 270.1,
+  "out_per_item": 11967.0
+ },
+ "bs|full_fresh|B|low": {
+  "items": 1,
+  "usd": 0.1942,
+  "wall_s": 681.5,
+  "out_tok": 4218,
+  "in_ctx_tok": 109088,
+  "sessions": 1,
+  "usd_per_item": 0.1942,
+  "wall_per_item": 681.5,
+  "out_per_item": 4218.0
+ },
+ "bs|knowledge_public|A|low": {
+  "items": 2,
+  "usd": 0.0851,
+  "wall_s": 61.8,
+  "out_tok": 2677,
+  "in_ctx_tok": 31229,
+  "sessions": 1,
+  "usd_per_item": 0.04255,
+  "wall_per_item": 30.9,
+  "out_per_item": 1338.5
  }
 }

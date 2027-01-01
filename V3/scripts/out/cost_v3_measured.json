@@ -3,9 +3,9 @@
   "effort_med_over_low": 2.206600944050908,
   "n_eff": 3,
   "wall_med_over_low": 2.185284313989732,
-  "B_over_A_measured": 0.4058573957667667,
+  "B_over_A_measured": 0.4420838130980234,
   "B_over_A": 1.0,
-  "n_bva": 3,
+  "n_bva": 4,
   "model": {
    "claude-haiku-5-5|A": 0.116,
    "claude-sonnet-5-6|A": 0.214,
@@ -335,6 +335,94 @@
    "usd_per_item": 0.07685,
    "wall_per_item": 62.85,
    "out_per_item": 2248.0
+  },
+  "hf|dec|A|low": {
+   "items": 1,
+   "usd": 0.2877,
+   "wall_s": 78.3,
+   "out_tok": 3624,
+   "in_ctx_tok": 98550,
+   "sessions": 1,
+   "usd_per_item": 0.2877,
+   "wall_per_item": 78.3,
+   "out_per_item": 3624.0
+  },
+  "hf|knowledge|A|low": {
+   "items": 2,
+   "usd": 0.1483,
+   "wall_s": 82.7,
+   "out_tok": 4158,
+   "in_ctx_tok": 77856,
+   "sessions": 1,
+   "usd_per_item": 0.07415,
+   "wall_per_item": 41.35,
+   "out_per_item": 2079.0
+  },
+  "hf|interp|A|low": {
+   "items": 1,
+   "usd": 0.2959,
+   "wall_s": 86.7,
+   "out_tok": 4973,
+   "in_ctx_tok": 124434,
+   "sessions": 1,
+   "usd_per_item": 0.2959,
+   "wall_per_item": 86.7,
+   "out_per_item": 4973.0
+  },
+  "bs|full_fresh|A|low": {
+   "items": 1,
+   "usd": 0.3399,
+   "wall_s": 238.3,
+   "out_tok": 9488,
+   "in_ctx_tok": 386781,
+   "sessions": 1,
+   "usd_per_item": 0.3399,
+   "wall_per_item": 238.3,
+   "out_per_item": 9488.0
+  },
+  "hf|acq|A|low": {
+   "items": 2,
+   "usd": 0.6167,
+   "wall_s": 300.9,
+   "out_tok": 6716,
+   "in_ctx_tok": 488634,
+   "sessions": 1,
+   "usd_per_item": 0.30835,
+   "wall_per_item": 150.45,
+   "out_per_item": 3358.0
+  },
+  "bs|full_human|A|low": {
+   "items": 1,
+   "usd": 0.4146,
+   "wall_s": 270.1,
+   "out_tok": 11967,
+   "in_ctx_tok": 447600,
+   "sessions": 1,
+   "usd_per_item": 0.4146,
+   "wall_per_item": 270.1,
+   "out_per_item": 11967.0
+  },
+  "bs|full_fresh|B|low": {
+   "items": 1,
+   "usd": 0.1942,
+   "wall_s": 681.5,
+   "out_tok": 4218,
+   "in_ctx_tok": 109088,
+   "sessions": 1,
+   "usd_per_item": 0.1942,
+   "wall_per_item": 681.5,
+   "out_per_item": 4218.0
+  },
+  "bs|knowledge_public|A|low": {
+   "items": 2,
+   "usd": 0.0851,
+   "wall_s": 61.8,
+   "out_tok": 2677,
+   "in_ctx_tok": 31229,
+   "sessions": 1,
+   "usd_per_item": 0.04255,
+   "wall_per_item": 30.9,
+   "out_per_item": 1338.5
   }
  },
  "core": {
@@ -371,7 +459,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 100,
-   "usd": 1.5942907317577404,
+   "usd": 1.5942907317577402,
    "wall_h": 0.5784419553995862,
    "basis": "pilot bs/knowledge A low"
   },
@@ -395,8 +483,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 100,
-   "usd": 7.1966977686236655,
-   "wall_h": 0.693597156839927,
+   "usd": 7.196697768623664,
+   "wall_h": 0.6935971568399267,
    "basis": "pilot bs/knowledge A low"
   },
   {
@@ -407,7 +495,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 100,
-   "usd": 0.9435337289793202,
+   "usd": 0.94353372897932,
    "wall_h": 0.4335295657378945,
    "basis": "pilot lg/knowledge A low"
   },
@@ -431,8 +519,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 100,
-   "usd": 4.259152328183051,
-   "wall_h": 0.5198358649384839,
+   "usd": 4.25915232818305,
+   "wall_h": 0.5198358649384838,
    "basis": "pilot lg/knowledge A low"
   },
   {
@@ -467,8 +555,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 100,
-   "usd": 8.333625964629167,
-   "wall_h": 0.8412942549561536,
+   "usd": 8.333625964629165,
+   "wall_h": 0.8412942549561535,
    "basis": "pilot hy/knowledge A low"
   },
   {
@@ -479,7 +567,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 100,
-   "usd": 3.8892000048171984,
+   "usd": 3.8892000048171975,
    "wall_h": 0.6231232755452746,
    "basis": "pilot af/knowledge A low"
   },
@@ -503,8 +591,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 100,
-   "usd": 17.556018133242336,
-   "wall_h": 0.7471735551762053,
+   "usd": 17.556018133242333,
+   "wall_h": 0.7471735551762052,
    "basis": "pilot af/knowledge A low"
   },
   {
@@ -539,8 +627,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 100,
-   "usd": 7.329435578309587,
-   "wall_h": 0.8992146855899681,
+   "usd": 7.329435578309586,
+   "wall_h": 0.8992146855899679,
    "basis": "pilot bs/acq A low"
   },
   {
@@ -551,7 +639,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 100,
-   "usd": 2.7230278863971105,
+   "usd": 2.723027886397111,
    "wall_h": 4.317821973452875,
    "basis": "pilot bs/acq A low x B/A"
   },
@@ -564,7 +652,7 @@
    "effort": "medium",
    "n": 100,
    "usd": 3.001609509206072,
-   "wall_h": 1.5947022364485022,
+   "wall_h": 1.594702236448502,
    "basis": "pilot bs/acq A low x B/A"
   },
   {
@@ -576,7 +664,7 @@
    "effort": "medium",
    "n": 100,
    "usd": 8.280636286323684,
-   "wall_h": 2.5317155279819263,
+   "wall_h": 2.531715527981926,
    "basis": "pilot bs/acq A low x B/A"
   },
   {
@@ -587,7 +675,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 100,
-   "usd": 1.421843597258981,
+   "usd": 1.4218435972589807,
    "wall_h": 0.6747330566409043,
    "basis": "pilot lg/acq A medium"
   },
@@ -611,8 +699,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 100,
-   "usd": 6.418263896224192,
-   "wall_h": 0.8090577202145655,
+   "usd": 6.418263896224191,
+   "wall_h": 0.8090577202145652,
    "basis": "pilot lg/acq A medium"
   },
   {
@@ -623,7 +711,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 100,
-   "usd": 2.3845098827794122,
+   "usd": 2.3845098827794127,
    "wall_h": 3.8849089745928325,
    "basis": "pilot lg/acq A medium x B/A"
   },
@@ -636,7 +724,7 @@
    "effort": "medium",
    "n": 100,
    "usd": 2.628459140907509,
-   "wall_h": 1.4348143736060086,
+   "wall_h": 1.4348143736060084,
    "basis": "pilot lg/acq A medium x B/A"
   },
   {
@@ -648,7 +736,7 @@
    "effort": "medium",
    "n": 100,
    "usd": 7.251214414320948,
-   "wall_h": 2.2778809400304616,
+   "wall_h": 2.277880940030461,
    "basis": "pilot lg/acq A medium x B/A"
   },
   {
@@ -683,8 +771,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 100,
-   "usd": 7.583368779447872,
-   "wall_h": 0.8499823195512258,
+   "usd": 7.583368779447869,
+   "wall_h": 0.8499823195512257,
    "basis": "pilot hy/acq A low"
   },
   {
@@ -695,7 +783,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 100,
-   "usd": 2.8173690100203173,
+   "usd": 2.8173690100203177,
    "wall_h": 4.081419482152718,
    "basis": "pilot hy/acq A low x B/A"
   },
@@ -708,7 +796,7 @@
    "effort": "medium",
    "n": 100,
    "usd": 3.1056022796037626,
-   "wall_h": 1.5073916470133184,
+   "wall_h": 1.5073916470133182,
    "basis": "pilot hy/acq A low x B/A"
   },
   {
@@ -731,8 +819,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 60,
-   "usd": 4.397661346985752,
-   "wall_h": 0.5395288113539808,
+   "usd": 4.3976613469857515,
+   "wall_h": 0.5395288113539807,
    "basis": "pilot bs/acq A low"
   },
   {
@@ -743,8 +831,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 60,
-   "usd": 4.397661346985752,
-   "wall_h": 0.5395288113539808,
+   "usd": 4.3976613469857515,
+   "wall_h": 0.5395288113539807,
    "basis": "pilot bs/acq A low"
   },
   {
@@ -755,8 +843,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 60,
-   "usd": 4.397661346985752,
-   "wall_h": 0.5395288113539808,
+   "usd": 4.3976613469857515,
+   "wall_h": 0.5395288113539807,
    "basis": "pilot bs/acq A low"
   },
   {
@@ -767,8 +855,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 60,
-   "usd": 4.397661346985752,
-   "wall_h": 0.5395288113539808,
+   "usd": 4.3976613469857515,
+   "wall_h": 0.5395288113539807,
    "basis": "pilot bs/acq A low"
   },
   {
@@ -779,7 +867,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 100,
-   "usd": 5.773125347631819,
+   "usd": 5.773125347631818,
    "wall_h": 1.9335716340593967,
    "basis": "pilot bs/interp_noisy A medium"
   },
@@ -791,7 +879,7 @@
    "model": "H5",
    "effort": "low",
    "n": 100,
-   "usd": 2.6162978689900482,
+   "usd": 2.616297868990048,
    "wall_h": 0.8762670202205749,
    "basis": "pilot bs/interp_noisy A medium"
   },
@@ -803,7 +891,7 @@
    "model": "H5",
    "effort": "high",
    "n": 100,
-   "usd": 11.546250695263637,
+   "usd": 11.546250695263636,
    "wall_h": 3.8671432681187934,
    "basis": "pilot bs/interp_noisy A medium"
   },
@@ -851,7 +939,7 @@
    "model": "O6",
    "effort": "medium",
    "n": 100,
-   "usd": 26.060139145060248,
+   "usd": 26.06013914506024,
    "wall_h": 2.3185036552258507,
    "basis": "pilot bs/interp_noisy A medium"
   },
@@ -863,7 +951,7 @@
    "model": "O6",
    "effort": "low",
    "n": 100,
-   "usd": 11.81008247790318,
+   "usd": 11.810082477903178,
    "wall_h": 1.0507127088278636,
    "basis": "pilot bs/interp_noisy A medium"
   },
@@ -875,7 +963,7 @@
    "model": "O6",
    "effort": "high",
    "n": 100,
-   "usd": 52.120278290120496,
+   "usd": 52.12027829012048,
    "wall_h": 4.637007310451701,
    "basis": "pilot bs/interp_noisy A medium"
   },
@@ -887,7 +975,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 100,
-   "usd": 9.681848603102715,
+   "usd": 9.681848603102717,
    "wall_h": 11.132920968141132,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
@@ -911,7 +999,7 @@
    "model": "H5",
    "effort": "high",
    "n": 100,
-   "usd": 19.36369720620543,
+   "usd": 19.363697206205433,
    "wall_h": 22.265841936282264,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
@@ -923,8 +1011,8 @@
    "model": "S6",
    "effort": "medium",
    "n": 100,
-   "usd": 10.672358141810276,
-   "wall_h": 4.111724400694042,
+   "usd": 10.672358141810278,
+   "wall_h": 4.11172440069404,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
   {
@@ -935,8 +1023,8 @@
    "model": "S6",
    "effort": "low",
    "n": 100,
-   "usd": 4.836560126824661,
-   "wall_h": 1.8633747129400218,
+   "usd": 4.836560126824662,
+   "wall_h": 1.863374712940021,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
   {
@@ -947,8 +1035,8 @@
    "model": "S6",
    "effort": "high",
    "n": 100,
-   "usd": 21.344716283620553,
-   "wall_h": 8.223448801388084,
+   "usd": 21.344716283620556,
+   "wall_h": 8.22344880138808,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
   {
@@ -960,7 +1048,7 @@
    "effort": "medium",
    "n": 100,
    "usd": 29.442176212018712,
-   "wall_h": 6.52768665779409,
+   "wall_h": 6.5276866577940895,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
   {
@@ -972,7 +1060,7 @@
    "effort": "low",
    "n": 100,
    "usd": 13.342773323557255,
-   "wall_h": 2.9582542667685416,
+   "wall_h": 2.958254266768541,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
   {
@@ -984,7 +1072,7 @@
    "effort": "high",
    "n": 100,
    "usd": 58.884352424037424,
-   "wall_h": 13.05537331558818,
+   "wall_h": 13.055373315588179,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
   {
@@ -995,7 +1083,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 100,
-   "usd": 5.773125347631819,
+   "usd": 5.773125347631818,
    "wall_h": 1.9335716340593967,
    "basis": "pilot bs/interp_noisy A medium"
   },
@@ -1019,7 +1107,7 @@
    "model": "O6",
    "effort": "medium",
    "n": 100,
-   "usd": 26.060139145060248,
+   "usd": 26.06013914506024,
    "wall_h": 2.3185036552258507,
    "basis": "pilot bs/interp_noisy A medium"
   },
@@ -1031,7 +1119,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 100,
-   "usd": 9.681848603102715,
+   "usd": 9.681848603102717,
    "wall_h": 11.132920968141132,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
@@ -1043,8 +1131,8 @@
    "model": "S6",
    "effort": "medium",
    "n": 100,
-   "usd": 10.672358141810276,
-   "wall_h": 4.111724400694042,
+   "usd": 10.672358141810278,
+   "wall_h": 4.11172440069404,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
   {
@@ -1056,7 +1144,7 @@
    "effort": "medium",
    "n": 100,
    "usd": 29.442176212018712,
-   "wall_h": 6.52768665779409,
+   "wall_h": 6.5276866577940895,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
   {
@@ -1067,7 +1155,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 100,
-   "usd": 1.5623282070633189,
+   "usd": 1.5623282070633187,
    "wall_h": 0.579649558646767,
    "basis": "pilot lgn/interp A low"
   },
@@ -1091,8 +1179,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 100,
-   "usd": 7.052417540704186,
-   "wall_h": 0.6950451676057723,
+   "usd": 7.052417540704184,
+   "wall_h": 0.6950451676057722,
    "basis": "pilot lgn/interp A low"
   },
   {
@@ -1103,7 +1191,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 100,
-   "usd": 2.6201102969899757,
+   "usd": 2.620110296989976,
    "wall_h": 3.3374469360022223,
    "basis": "pilot lgn/interp A low x B/A"
   },
@@ -1115,8 +1203,8 @@
    "model": "S6",
    "effort": "medium",
    "n": 100,
-   "usd": 2.888162850590409,
-   "wall_h": 1.23262008614377,
+   "usd": 2.8881628505904096,
+   "wall_h": 1.2326200861437695,
    "basis": "pilot lgn/interp A low x B/A"
   },
   {
@@ -1128,7 +1216,7 @@
    "effort": "medium",
    "n": 100,
    "usd": 7.967667355816961,
-   "wall_h": 1.9568815675222617,
+   "wall_h": 1.9568815675222615,
    "basis": "pilot lgn/interp A low x B/A"
   },
   {
@@ -1139,7 +1227,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 100,
-   "usd": 1.5827842228677484,
+   "usd": 1.5827842228677482,
    "wall_h": 0.6315764982755399,
    "basis": "pilot hy/interp A low"
   },
@@ -1163,8 +1251,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 100,
-   "usd": 7.144756886572651,
-   "wall_h": 0.7573096305371226,
+   "usd": 7.144756886572649,
+   "wall_h": 0.7573096305371225,
    "basis": "pilot hy/interp A low"
   },
   {
@@ -1188,7 +1276,7 @@
    "effort": "medium",
    "n": 100,
    "usd": 2.9259784034622967,
-   "wall_h": 1.343042302194149,
+   "wall_h": 1.3430423021941487,
    "basis": "pilot hy/interp A low x B/A"
   },
   {
@@ -1235,8 +1323,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 80,
-   "usd": 12.073369472302089,
-   "wall_h": 0.46104662784516226,
+   "usd": 12.073369472302087,
+   "wall_h": 0.4610466278451622,
    "basis": "pilot bs/dec_pair A low"
   },
   {
@@ -1247,7 +1335,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 80,
-   "usd": 0.9193971320370715,
+   "usd": 0.9193971320370717,
    "wall_h": 0.6730517987604482,
    "basis": "pilot bs/dec_pair B low"
   },
@@ -1259,8 +1347,8 @@
    "model": "S6",
    "effort": "medium",
    "n": 80,
-   "usd": 1.0134568169665854,
-   "wall_h": 0.24857838403899354,
+   "usd": 1.0134568169665856,
+   "wall_h": 0.2485783840389935,
    "basis": "pilot bs/dec_pair B low"
   },
   {
@@ -1272,7 +1360,7 @@
    "effort": "medium",
    "n": 80,
    "usd": 2.795855779193382,
-   "wall_h": 0.3946377827836562,
+   "wall_h": 0.394637782783656,
    "basis": "pilot bs/dec_pair B low"
   },
   {
@@ -1307,8 +1395,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 40,
-   "usd": 6.036684736151044,
-   "wall_h": 0.23052331392258113,
+   "usd": 6.036684736151043,
+   "wall_h": 0.2305233139225811,
    "basis": "pilot bs/dec_pair A low"
   },
   {
@@ -1343,8 +1431,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 80,
-   "usd": 2.8486688200422137,
-   "wall_h": 0.334780089063447,
+   "usd": 2.8486688200422132,
+   "wall_h": 0.3347800890634469,
    "basis": "pilot lg/dec A low"
   },
   {
@@ -1355,7 +1443,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 80,
-   "usd": 1.0583358777367036,
+   "usd": 1.0583358777367038,
    "wall_h": 1.6075369408410702,
    "basis": "pilot lg/dec A low x B/A"
   },
@@ -1367,7 +1455,7 @@
    "model": "S6",
    "effort": "medium",
    "n": 80,
-   "usd": 1.1666098060977297,
+   "usd": 1.16660980609773,
    "wall_h": 0.593712008159249,
    "basis": "pilot lg/dec A low x B/A"
   },
@@ -1380,7 +1468,7 @@
    "effort": "medium",
    "n": 80,
    "usd": 3.218363835377456,
-   "wall_h": 0.9425646216898894,
+   "wall_h": 0.9425646216898892,
    "basis": "pilot lg/dec A low x B/A"
   },
   {
@@ -1391,7 +1479,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 80,
-   "usd": 3.4038810298571027,
+   "usd": 3.403881029857102,
    "wall_h": 1.1448078783273647,
    "basis": "pilot hy/dec A low"
   },
@@ -1403,7 +1491,7 @@
    "model": "H5",
    "effort": "low",
    "n": 80,
-   "usd": 1.5425902173359045,
+   "usd": 1.5425902173359043,
    "wall_h": 0.518810563103318,
    "basis": "pilot hy/dec A low"
   },
@@ -1415,7 +1503,7 @@
    "model": "H5",
    "effort": "high",
    "n": 80,
-   "usd": 6.8077620597142054,
+   "usd": 6.807762059714204,
    "wall_h": 2.2896157566547295,
    "basis": "pilot hy/dec A low"
   },
@@ -1463,8 +1551,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 80,
-   "usd": 15.365267152512946,
-   "wall_h": 1.3727142060214002,
+   "usd": 15.365267152512942,
+   "wall_h": 1.3727142060214,
    "basis": "pilot hy/dec A low"
   },
   {
@@ -1487,8 +1575,8 @@
    "model": "O6",
    "effort": "high",
    "n": 80,
-   "usd": 30.73053430502589,
-   "wall_h": 2.7454284120428003,
+   "usd": 30.730534305025884,
+   "wall_h": 2.7454284120428,
    "basis": "pilot hy/dec A low"
   },
   {
@@ -1499,7 +1587,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 80,
-   "usd": 2.6364055819794388,
+   "usd": 2.636405581979439,
    "wall_h": 3.495975665462328,
    "basis": "pilot hy/dec B low"
   },
@@ -1511,7 +1599,7 @@
    "model": "H5",
    "effort": "low",
    "n": 80,
-   "usd": 1.1947813169786328,
+   "usd": 1.194781316978633,
    "wall_h": 1.5843261895122585,
    "basis": "pilot hy/dec B low"
   },
@@ -1523,7 +1611,7 @@
    "model": "H5",
    "effort": "high",
    "n": 80,
-   "usd": 5.2728111639588775,
+   "usd": 5.272811163958878,
    "wall_h": 6.991951330924656,
    "basis": "pilot hy/dec B low"
   },
@@ -1535,7 +1623,7 @@
    "model": "S6",
    "effort": "medium",
    "n": 80,
-   "usd": 2.906125238204556,
+   "usd": 2.906125238204557,
    "wall_h": 1.2911695402355987,
    "basis": "pilot hy/dec B low"
   },
@@ -1547,8 +1635,8 @@
    "model": "S6",
    "effort": "low",
    "n": 80,
-   "usd": 1.3170144089893534,
-   "wall_h": 0.5851395757427947,
+   "usd": 1.3170144089893538,
+   "wall_h": 0.5851395757427946,
    "basis": "pilot hy/dec B low"
   },
   {
@@ -1559,7 +1647,7 @@
    "model": "S6",
    "effort": "high",
    "n": 80,
-   "usd": 5.812250476409112,
+   "usd": 5.812250476409114,
    "wall_h": 2.5823390804711974,
    "basis": "pilot hy/dec B low"
   },
@@ -1572,7 +1660,7 @@
    "effort": "medium",
    "n": 80,
    "usd": 8.017220769813859,
-   "wall_h": 2.0498334419795694,
+   "wall_h": 2.049833441979569,
    "basis": "pilot hy/dec B low"
   },
   {
@@ -1584,7 +1672,7 @@
    "effort": "low",
    "n": 80,
    "usd": 3.6332898304193306,
-   "wall_h": 0.928955209371232,
+   "wall_h": 0.9289552093712319,
    "basis": "pilot hy/dec B low"
   },
   {
@@ -1596,7 +1684,7 @@
    "effort": "high",
    "n": 80,
    "usd": 16.034441539627718,
-   "wall_h": 4.099666883959139,
+   "wall_h": 4.099666883959138,
    "basis": "pilot hy/dec B low"
   },
   {
@@ -1607,7 +1695,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 80,
-   "usd": 2.7004599177280597,
+   "usd": 2.7004599177280593,
    "wall_h": 0.6551707714606518,
    "basis": "pilot af/dec_k4 A medium"
   },
@@ -1631,8 +1719,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 80,
-   "usd": 12.189993629796948,
-   "wall_h": 0.7856010098987624,
+   "usd": 12.189993629796946,
+   "wall_h": 0.7856010098987621,
    "basis": "pilot af/dec_k4 A medium"
   },
   {
@@ -1655,7 +1743,7 @@
    "model": "S6",
    "effort": "medium",
    "n": 80,
-   "usd": 4.992144402584237,
+   "usd": 4.992144402584238,
    "wall_h": 1.3932153327987582,
    "basis": "pilot af/dec_k4 A medium x B/A"
   },
@@ -1668,7 +1756,7 @@
    "effort": "medium",
    "n": 80,
    "usd": 13.771988648030593,
-   "wall_h": 2.2118391830467776,
+   "wall_h": 2.2118391830467767,
    "basis": "pilot af/dec_k4 A medium x B/A"
   },
   {
@@ -1679,7 +1767,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 60,
-   "usd": 2.025344938296045,
+   "usd": 2.0253449382960445,
    "wall_h": 0.49137807859548893,
    "basis": "pilot af/dec_k4 A medium"
   },
@@ -1703,8 +1791,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 60,
-   "usd": 9.142495222347712,
-   "wall_h": 0.5892007574240717,
+   "usd": 9.14249522234771,
+   "wall_h": 0.5892007574240716,
    "basis": "pilot af/dec_k4 A medium"
   },
   {
@@ -1715,7 +1803,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 40,
-   "usd": 1.9903703377710102,
+   "usd": 1.99037033777101,
    "wall_h": 0.8288988688648766,
    "basis": "pilot lgn/full A low"
   },
@@ -1751,7 +1839,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 40,
-   "usd": 3.337960483104741,
+   "usd": 3.337960483104742,
    "wall_h": 4.7725491184831785,
    "basis": "pilot lgn/full A low x B/A"
   },
@@ -1763,8 +1851,8 @@
    "model": "S6",
    "effort": "medium",
    "n": 40,
-   "usd": 3.6794532944346554,
-   "wall_h": 1.7626467231855905,
+   "usd": 3.679453294434656,
+   "wall_h": 1.7626467231855902,
    "basis": "pilot lgn/full A low x B/A"
   },
   {
@@ -1776,7 +1864,7 @@
    "effort": "medium",
    "n": 40,
    "usd": 10.150625646101346,
-   "wall_h": 2.7983406415568344,
+   "wall_h": 2.798340641556834,
    "basis": "pilot lgn/full A low x B/A"
   },
   {
@@ -1811,8 +1899,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 40,
-   "usd": 3.778987729667022,
-   "wall_h": 0.3394137235141521,
+   "usd": 3.7789877296670205,
+   "wall_h": 0.33941372351415205,
    "basis": "pilot hy/full A low"
   },
   {
@@ -1823,7 +1911,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 40,
-   "usd": 1.4039674488289982,
+   "usd": 1.4039674488289986,
    "wall_h": 1.629786587081085,
    "basis": "pilot hy/full A low x B/A"
   },
@@ -1848,7 +1936,7 @@
    "effort": "medium",
    "n": 40,
    "usd": 4.2694178269958645,
-   "wall_h": 0.9556104988067046,
+   "wall_h": 0.9556104988067042,
    "basis": "pilot hy/full A low x B/A"
   },
   {
@@ -1883,7 +1971,7 @@
    "model": "O6",
    "effort": "medium",
    "n": 40,
-   "usd": 7.781898373065076,
+   "usd": 7.781898373065074,
    "wall_h": 0.35736905701063454,
    "basis": "pilot af/full A low"
   },
@@ -1895,7 +1983,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 40,
-   "usd": 2.891126615762097,
+   "usd": 2.891126615762098,
    "wall_h": 1.7160039662611426,
    "basis": "pilot af/full A low x B/A"
   },
@@ -1907,8 +1995,8 @@
    "model": "S6",
    "effort": "medium",
    "n": 40,
-   "usd": 3.1869057182783207,
-   "wall_h": 0.6337721609589215,
+   "usd": 3.186905718278321,
+   "wall_h": 0.6337721609589214,
    "basis": "pilot af/full A low x B/A"
   },
   {
@@ -1920,33 +2008,33 @@
    "effort": "medium",
    "n": 40,
    "usd": 8.791818872817995,
-   "wall_h": 1.006163272634363,
+   "wall_h": 1.0061632726343628,
    "basis": "pilot af/full A low x B/A"
   }
  ],
  "full-extension": {
-  "usd": 2264.7,
-  "subject_h": 328.6,
-  "elapsed_h": 60.2,
-  "items": 10040,
+  "usd": 3337.7,
+  "subject_h": 608.4,
+  "elapsed_h": 111.5,
+  "items": 13880,
   "by_probe": {
-   "acq": 120.2,
-   "dec": 490.2,
-   "full": 871.3,
-   "interp": 689.8,
-   "knowledge": 93.2
+   "acq": 434.7,
+   "dec": 734.8,
+   "full": 1043.7,
+   "interp": 991.7,
+   "knowledge": 132.9
   },
   "by_model": {
-   "H5": 101.5,
-   "O5": 1549.6,
-   "O6": 446.5,
-   "S6": 167.1
+   "H5": 185.1,
+   "O5": 2109.8,
+   "O6": 755.8,
+   "S6": 287.0
   },
   "by_family": {
    "af": 229.6,
-   "bs": 726.8,
+   "bs": 908.6,
    "ct": 186.4,
-   "hf": 518.6,
+   "hf": 1409.8,
    "hy": 341.0,
    "lg": 157.5,
    "lgn": 104.8
@@ -2489,8 +2577,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 20,
-   "usd": 1.4658871156619173,
-   "wall_h": 0.1798429371179936,
+   "usd": 1.465887115661917,
+   "wall_h": 0.17984293711799357,
    "basis": "pilot bs/acq A low"
   },
   {
@@ -2525,7 +2613,7 @@
    "model": "S6",
    "effort": "medium",
    "n": 20,
-   "usd": 0.6003219018412144,
+   "usd": 0.6003219018412145,
    "wall_h": 0.3189404472897004,
    "basis": "pilot bs/acq A low x B/A"
   },
@@ -2538,7 +2626,7 @@
    "effort": "medium",
    "n": 20,
    "usd": 1.6561272572647368,
-   "wall_h": 0.5063431055963853,
+   "wall_h": 0.5063431055963852,
    "basis": "pilot bs/acq A low x B/A"
   },
   {
@@ -2561,7 +2649,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 20,
-   "usd": 0.2843687194517962,
+   "usd": 0.28436871945179615,
    "wall_h": 0.13494661132818084,
    "basis": "pilot lg/acq A medium"
   },
@@ -2585,7 +2673,7 @@
    "model": "O6",
    "effort": "medium",
    "n": 20,
-   "usd": 1.2836527792448384,
+   "usd": 1.2836527792448382,
    "wall_h": 0.16181154404291306,
    "basis": "pilot lg/acq A medium"
   },
@@ -2609,7 +2697,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 20,
-   "usd": 0.47690197655588246,
+   "usd": 0.4769019765558825,
    "wall_h": 0.7769817949185664,
    "basis": "pilot lg/acq A medium x B/A"
   },
@@ -2622,7 +2710,7 @@
    "effort": "medium",
    "n": 20,
    "usd": 0.5256918281815018,
-   "wall_h": 0.28696287472120174,
+   "wall_h": 0.2869628747212017,
    "basis": "pilot lg/acq A medium x B/A"
   },
   {
@@ -2634,7 +2722,7 @@
    "effort": "medium",
    "n": 20,
    "usd": 1.4502428828641898,
-   "wall_h": 0.4555761880060923,
+   "wall_h": 0.45557618800609223,
    "basis": "pilot lg/acq A medium x B/A"
   },
   {
@@ -2681,7 +2769,7 @@
    "model": "O6",
    "effort": "medium",
    "n": 20,
-   "usd": 1.5166737558895744,
+   "usd": 1.5166737558895738,
    "wall_h": 0.16999646391024514,
    "basis": "pilot hy/acq A low"
   },
@@ -2717,7 +2805,7 @@
    "model": "S6",
    "effort": "medium",
    "n": 20,
-   "usd": 0.6211204559207525,
+   "usd": 0.6211204559207526,
    "wall_h": 0.30147832940266367,
    "basis": "pilot hy/acq A low x B/A"
   },
@@ -2730,7 +2818,7 @@
    "effort": "medium",
    "n": 20,
    "usd": 1.7135048945243023,
-   "wall_h": 0.47862061672315326,
+   "wall_h": 0.47862061672315315,
    "basis": "pilot hy/acq A low x B/A"
   },
   {
@@ -2753,7 +2841,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 20,
-   "usd": 1.1546250695263638,
+   "usd": 1.1546250695263636,
    "wall_h": 0.38671432681187934,
    "basis": "pilot bs/interp_noisy A medium"
   },
@@ -2777,7 +2865,7 @@
    "model": "H5",
    "effort": "high",
    "n": 20,
-   "usd": 2.3092501390527276,
+   "usd": 2.309250139052727,
    "wall_h": 0.7734286536237587,
    "basis": "pilot bs/interp_noisy A medium"
   },
@@ -2825,7 +2913,7 @@
    "model": "O6",
    "effort": "medium",
    "n": 20,
-   "usd": 5.212027829012049,
+   "usd": 5.212027829012048,
    "wall_h": 0.4637007310451702,
    "basis": "pilot bs/interp_noisy A medium"
   },
@@ -2837,7 +2925,7 @@
    "model": "O6",
    "effort": "low",
    "n": 20,
-   "usd": 2.362016495580636,
+   "usd": 2.3620164955806358,
    "wall_h": 0.21014254176557276,
    "basis": "pilot bs/interp_noisy A medium"
   },
@@ -2849,7 +2937,7 @@
    "model": "O6",
    "effort": "high",
    "n": 20,
-   "usd": 10.424055658024098,
+   "usd": 10.424055658024097,
    "wall_h": 0.9274014620903404,
    "basis": "pilot bs/interp_noisy A medium"
   },
@@ -2897,7 +2985,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 20,
-   "usd": 1.936369720620543,
+   "usd": 1.9363697206205432,
    "wall_h": 2.2265841936282262,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
@@ -2921,7 +3009,7 @@
    "model": "H5",
    "effort": "high",
    "n": 20,
-   "usd": 3.872739441241086,
+   "usd": 3.8727394412410865,
    "wall_h": 4.4531683872564525,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
@@ -2933,8 +3021,8 @@
    "model": "S6",
    "effort": "medium",
    "n": 20,
-   "usd": 2.1344716283620553,
-   "wall_h": 0.8223448801388082,
+   "usd": 2.1344716283620557,
+   "wall_h": 0.8223448801388081,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
   {
@@ -2945,8 +3033,8 @@
    "model": "S6",
    "effort": "low",
    "n": 20,
-   "usd": 0.9673120253649323,
-   "wall_h": 0.3726749425880043,
+   "usd": 0.9673120253649324,
+   "wall_h": 0.37267494258800427,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
   {
@@ -2957,8 +3045,8 @@
    "model": "S6",
    "effort": "high",
    "n": 20,
-   "usd": 4.268943256724111,
-   "wall_h": 1.6446897602776165,
+   "usd": 4.2689432567241115,
+   "wall_h": 1.6446897602776163,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
   {
@@ -2970,7 +3058,7 @@
    "effort": "medium",
    "n": 20,
    "usd": 5.888435242403743,
-   "wall_h": 1.3055373315588183,
+   "wall_h": 1.305537331558818,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
   {
@@ -2994,7 +3082,7 @@
    "effort": "high",
    "n": 20,
    "usd": 11.776870484807485,
-   "wall_h": 2.6110746631176367,
+   "wall_h": 2.611074663117636,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
   {
@@ -3041,7 +3129,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 20,
-   "usd": 1.1546250695263638,
+   "usd": 1.1546250695263636,
    "wall_h": 0.38671432681187934,
    "basis": "pilot bs/interp_noisy A medium"
   },
@@ -3065,7 +3153,7 @@
    "model": "O6",
    "effort": "medium",
    "n": 20,
-   "usd": 5.212027829012049,
+   "usd": 5.212027829012048,
    "wall_h": 0.4637007310451702,
    "basis": "pilot bs/interp_noisy A medium"
   },
@@ -3089,7 +3177,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 20,
-   "usd": 1.936369720620543,
+   "usd": 1.9363697206205432,
    "wall_h": 2.2265841936282262,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
@@ -3101,8 +3189,8 @@
    "model": "S6",
    "effort": "medium",
    "n": 20,
-   "usd": 2.1344716283620553,
-   "wall_h": 0.8223448801388082,
+   "usd": 2.1344716283620557,
+   "wall_h": 0.8223448801388081,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
   {
@@ -3114,7 +3202,7 @@
    "effort": "medium",
    "n": 20,
    "usd": 5.888435242403743,
-   "wall_h": 1.3055373315588183,
+   "wall_h": 1.305537331558818,
    "basis": "pilot bs/interp_noisy A medium x B/A"
   },
   {
@@ -3161,8 +3249,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 20,
-   "usd": 1.4104835081408371,
-   "wall_h": 0.13900903352115446,
+   "usd": 1.4104835081408367,
+   "wall_h": 0.13900903352115443,
    "basis": "pilot lgn/interp A low"
   },
   {
@@ -3185,7 +3273,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 20,
-   "usd": 0.5240220593979951,
+   "usd": 0.5240220593979952,
    "wall_h": 0.6674893872004445,
    "basis": "pilot lgn/interp A low x B/A"
   },
@@ -3198,7 +3286,7 @@
    "effort": "medium",
    "n": 20,
    "usd": 0.5776325701180819,
-   "wall_h": 0.24652401722875397,
+   "wall_h": 0.24652401722875394,
    "basis": "pilot lgn/interp A low x B/A"
   },
   {
@@ -3210,7 +3298,7 @@
    "effort": "medium",
    "n": 20,
    "usd": 1.5935334711633922,
-   "wall_h": 0.3913763135044524,
+   "wall_h": 0.3913763135044523,
    "basis": "pilot lgn/interp A low x B/A"
   },
   {
@@ -3233,7 +3321,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 20,
-   "usd": 0.3165568445735497,
+   "usd": 0.3165568445735496,
    "wall_h": 0.12631529965510796,
    "basis": "pilot hy/interp A low"
   },
@@ -3257,7 +3345,7 @@
    "model": "O6",
    "effort": "medium",
    "n": 20,
-   "usd": 1.4289513773145301,
+   "usd": 1.42895137731453,
    "wall_h": 0.1514619261074245,
    "basis": "pilot hy/interp A low"
   },
@@ -3281,7 +3369,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 20,
-   "usd": 0.5308832320251374,
+   "usd": 0.5308832320251375,
    "wall_h": 0.7272853114704843,
    "basis": "pilot hy/interp A low x B/A"
   },
@@ -3293,8 +3381,8 @@
    "model": "S6",
    "effort": "medium",
    "n": 20,
-   "usd": 0.5851956806924593,
-   "wall_h": 0.2686084604388298,
+   "usd": 0.5851956806924594,
+   "wall_h": 0.26860846043882974,
    "basis": "pilot hy/interp A low x B/A"
   },
   {
@@ -3353,8 +3441,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 20,
-   "usd": 3.018342368075522,
-   "wall_h": 0.11526165696129057,
+   "usd": 3.0183423680755217,
+   "wall_h": 0.11526165696129055,
    "basis": "pilot bs/dec_pair A low"
   },
   {
@@ -3377,7 +3465,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 20,
-   "usd": 0.22984928300926788,
+   "usd": 0.22984928300926794,
    "wall_h": 0.16826294969011205,
    "basis": "pilot bs/dec_pair B low"
   },
@@ -3389,8 +3477,8 @@
    "model": "S6",
    "effort": "medium",
    "n": 20,
-   "usd": 0.25336420424164635,
-   "wall_h": 0.062144596009748386,
+   "usd": 0.2533642042416464,
+   "wall_h": 0.06214459600974837,
    "basis": "pilot bs/dec_pair B low"
   },
   {
@@ -3402,7 +3490,7 @@
    "effort": "medium",
    "n": 20,
    "usd": 0.6989639447983454,
-   "wall_h": 0.09865944569591405,
+   "wall_h": 0.098659445695914,
    "basis": "pilot bs/dec_pair B low"
   },
   {
@@ -3449,8 +3537,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 20,
-   "usd": 0.7121672050105534,
-   "wall_h": 0.08369502226586174,
+   "usd": 0.7121672050105533,
+   "wall_h": 0.08369502226586173,
    "basis": "pilot lg/dec A low"
   },
   {
@@ -3473,7 +3561,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 20,
-   "usd": 0.2645839694341759,
+   "usd": 0.26458396943417595,
    "wall_h": 0.40188423521026756,
    "basis": "pilot lg/dec A low x B/A"
   },
@@ -3485,7 +3573,7 @@
    "model": "S6",
    "effort": "medium",
    "n": 20,
-   "usd": 0.2916524515244324,
+   "usd": 0.2916524515244325,
    "wall_h": 0.14842800203981224,
    "basis": "pilot lg/dec A low x B/A"
   },
@@ -3498,7 +3586,7 @@
    "effort": "medium",
    "n": 20,
    "usd": 0.804590958844364,
-   "wall_h": 0.23564115542247235,
+   "wall_h": 0.2356411554224723,
    "basis": "pilot lg/dec A low x B/A"
   },
   {
@@ -3521,7 +3609,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 20,
-   "usd": 0.8509702574642757,
+   "usd": 0.8509702574642755,
    "wall_h": 0.2862019695818412,
    "basis": "pilot hy/dec A low"
   },
@@ -3533,7 +3621,7 @@
    "model": "H5",
    "effort": "low",
    "n": 20,
-   "usd": 0.38564755433397613,
+   "usd": 0.3856475543339761,
    "wall_h": 0.1297026407758295,
    "basis": "pilot hy/dec A low"
   },
@@ -3545,7 +3633,7 @@
    "model": "H5",
    "effort": "high",
    "n": 20,
-   "usd": 1.7019405149285514,
+   "usd": 1.701940514928551,
    "wall_h": 0.5724039391636824,
    "basis": "pilot hy/dec A low"
   },
@@ -3593,8 +3681,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 20,
-   "usd": 3.8413167881282364,
-   "wall_h": 0.34317855150535004,
+   "usd": 3.8413167881282355,
+   "wall_h": 0.34317855150535,
    "basis": "pilot hy/dec A low"
   },
   {
@@ -3617,8 +3705,8 @@
    "model": "O6",
    "effort": "high",
    "n": 20,
-   "usd": 7.682633576256473,
-   "wall_h": 0.6863571030107001,
+   "usd": 7.682633576256471,
+   "wall_h": 0.6863571030107,
    "basis": "pilot hy/dec A low"
   },
   {
@@ -3665,7 +3753,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 20,
-   "usd": 0.6591013954948597,
+   "usd": 0.6591013954948598,
    "wall_h": 0.873993916365582,
    "basis": "pilot hy/dec B low"
   },
@@ -3677,7 +3765,7 @@
    "model": "H5",
    "effort": "low",
    "n": 20,
-   "usd": 0.2986953292446582,
+   "usd": 0.29869532924465825,
    "wall_h": 0.3960815473780646,
    "basis": "pilot hy/dec B low"
   },
@@ -3689,7 +3777,7 @@
    "model": "H5",
    "effort": "high",
    "n": 20,
-   "usd": 1.3182027909897194,
+   "usd": 1.3182027909897196,
    "wall_h": 1.747987832731164,
    "basis": "pilot hy/dec B low"
   },
@@ -3701,7 +3789,7 @@
    "model": "S6",
    "effort": "medium",
    "n": 20,
-   "usd": 0.726531309551139,
+   "usd": 0.7265313095511392,
    "wall_h": 0.3227923850588997,
    "basis": "pilot hy/dec B low"
   },
@@ -3713,8 +3801,8 @@
    "model": "S6",
    "effort": "low",
    "n": 20,
-   "usd": 0.32925360224733835,
-   "wall_h": 0.14628489393569868,
+   "usd": 0.32925360224733846,
+   "wall_h": 0.14628489393569866,
    "basis": "pilot hy/dec B low"
   },
   {
@@ -3725,7 +3813,7 @@
    "model": "S6",
    "effort": "high",
    "n": 20,
-   "usd": 1.453062619102278,
+   "usd": 1.4530626191022784,
    "wall_h": 0.6455847701177994,
    "basis": "pilot hy/dec B low"
   },
@@ -3738,7 +3826,7 @@
    "effort": "medium",
    "n": 20,
    "usd": 2.0043051924534647,
-   "wall_h": 0.5124583604948924,
+   "wall_h": 0.5124583604948922,
    "basis": "pilot hy/dec B low"
   },
   {
@@ -3750,7 +3838,7 @@
    "effort": "low",
    "n": 20,
    "usd": 0.9083224576048327,
-   "wall_h": 0.232238802342808,
+   "wall_h": 0.23223880234280797,
    "basis": "pilot hy/dec B low"
   },
   {
@@ -3762,7 +3850,7 @@
    "effort": "high",
    "n": 20,
    "usd": 4.0086103849069294,
-   "wall_h": 1.0249167209897847,
+   "wall_h": 1.0249167209897845,
    "basis": "pilot hy/dec B low"
   },
   {
@@ -3809,7 +3897,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 20,
-   "usd": 0.6751149794320149,
+   "usd": 0.6751149794320148,
    "wall_h": 0.16379269286516296,
    "basis": "pilot af/dec_k4 A medium"
   },
@@ -3833,8 +3921,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 20,
-   "usd": 3.047498407449237,
-   "wall_h": 0.1964002524746906,
+   "usd": 3.0474984074492366,
+   "wall_h": 0.19640025247469053,
    "basis": "pilot af/dec_k4 A medium"
   },
   {
@@ -3869,7 +3957,7 @@
    "model": "S6",
    "effort": "medium",
    "n": 20,
-   "usd": 1.2480361006460592,
+   "usd": 1.2480361006460594,
    "wall_h": 0.34830383319968955,
    "basis": "pilot af/dec_k4 A medium x B/A"
   },
@@ -3882,7 +3970,7 @@
    "effort": "medium",
    "n": 20,
    "usd": 3.4429971620076483,
-   "wall_h": 0.5529597957616944,
+   "wall_h": 0.5529597957616942,
    "basis": "pilot af/dec_k4 A medium x B/A"
   },
   {
@@ -3905,7 +3993,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 40,
-   "usd": 1.3502299588640299,
+   "usd": 1.3502299588640296,
    "wall_h": 0.3275853857303259,
    "basis": "pilot af/dec_k4 A medium"
   },
@@ -3929,8 +4017,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 40,
-   "usd": 6.094996814898474,
-   "wall_h": 0.3928005049493812,
+   "usd": 6.094996814898473,
+   "wall_h": 0.39280050494938107,
    "basis": "pilot af/dec_k4 A medium"
   },
   {
@@ -3953,7 +4041,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 20,
-   "usd": 0.9951851688855051,
+   "usd": 0.995185168885505,
    "wall_h": 0.4144494344324383,
    "basis": "pilot lgn/full A low"
   },
@@ -4001,7 +4089,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 20,
-   "usd": 1.6689802415523705,
+   "usd": 1.668980241552371,
    "wall_h": 2.3862745592415893,
    "basis": "pilot lgn/full A low x B/A"
   },
@@ -4013,8 +4101,8 @@
    "model": "S6",
    "effort": "medium",
    "n": 20,
-   "usd": 1.8397266472173277,
-   "wall_h": 0.8813233615927952,
+   "usd": 1.839726647217328,
+   "wall_h": 0.8813233615927951,
    "basis": "pilot lgn/full A low x B/A"
   },
   {
@@ -4026,7 +4114,7 @@
    "effort": "medium",
    "n": 20,
    "usd": 5.075312823050673,
-   "wall_h": 1.3991703207784172,
+   "wall_h": 1.399170320778417,
    "basis": "pilot lgn/full A low x B/A"
   },
   {
@@ -4073,8 +4161,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 20,
-   "usd": 1.889493864833511,
-   "wall_h": 0.16970686175707606,
+   "usd": 1.8894938648335102,
+   "wall_h": 0.16970686175707603,
    "basis": "pilot hy/full A low"
   },
   {
@@ -4097,7 +4185,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 20,
-   "usd": 0.7019837244144991,
+   "usd": 0.7019837244144993,
    "wall_h": 0.8148932935405425,
    "basis": "pilot hy/full A low x B/A"
   },
@@ -4122,7 +4210,7 @@
    "effort": "medium",
    "n": 20,
    "usd": 2.1347089134979322,
-   "wall_h": 0.4778052494033523,
+   "wall_h": 0.4778052494033521,
    "basis": "pilot hy/full A low x B/A"
   },
   {
@@ -4169,7 +4257,7 @@
    "model": "O6",
    "effort": "medium",
    "n": 20,
-   "usd": 3.890949186532538,
+   "usd": 3.890949186532537,
    "wall_h": 0.17868452850531727,
    "basis": "pilot af/full A low"
   },
@@ -4193,7 +4281,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 20,
-   "usd": 1.4455633078810486,
+   "usd": 1.445563307881049,
    "wall_h": 0.8580019831305713,
    "basis": "pilot af/full A low x B/A"
   },
@@ -4205,8 +4293,8 @@
    "model": "S6",
    "effort": "medium",
    "n": 20,
-   "usd": 1.5934528591391603,
-   "wall_h": 0.31688608047946076,
+   "usd": 1.5934528591391606,
+   "wall_h": 0.3168860804794607,
    "basis": "pilot af/full A low x B/A"
   },
   {
@@ -4218,7 +4306,7 @@
    "effort": "medium",
    "n": 20,
    "usd": 4.3959094364089975,
-   "wall_h": 0.5030816363171815,
+   "wall_h": 0.5030816363171814,
    "basis": "pilot af/full A low x B/A"
   },
   {
@@ -4241,7 +4329,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 100,
-   "usd": 1.362882052970129,
+   "usd": 1.3628820529701289,
    "wall_h": 0.5784419553995862,
    "basis": "pilot ct/knowledge A low"
   },
@@ -4265,8 +4353,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 100,
-   "usd": 6.152108918486629,
-   "wall_h": 0.693597156839927,
+   "usd": 6.152108918486627,
+   "wall_h": 0.6935971568399267,
    "basis": "pilot ct/knowledge A low"
   },
   {
@@ -4337,7 +4425,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 100,
-   "usd": 3.29765109392028,
+   "usd": 3.2976510939202806,
    "wall_h": 3.6016614851023983,
    "basis": "pilot ct/dec A low x B/A"
   },
@@ -4349,8 +4437,8 @@
    "model": "S6",
    "effort": "medium",
    "n": 100,
-   "usd": 3.6350200198101876,
-   "wall_h": 1.3302025096301513,
+   "usd": 3.635020019810188,
+   "wall_h": 1.330202509630151,
    "basis": "pilot ct/dec A low x B/A"
   },
   {
@@ -4362,7 +4450,7 @@
    "effort": "medium",
    "n": 100,
    "usd": 10.028046148319547,
-   "wall_h": 2.111801358284441,
+   "wall_h": 2.11180135828444,
    "basis": "pilot ct/dec A low x B/A"
   },
   {
@@ -4386,8 +4474,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 2.72,
-   "wall_h": 0.3803145159787954,
-   "basis": "max(measured HF pilots scaled 0.044, P2e estimate 0.136)"
+   "wall_h": 0.409204986044682,
+   "basis": "max(measured HF pilots scaled 0.054, P2e estimate 0.136)"
   },
   {
    "family": "hf",
@@ -4398,8 +4486,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 6.5,
-   "wall_h": 0.30267637055966357,
-   "basis": "max(measured HF pilots scaled 0.080, P2e estimate 0.325)"
+   "wall_h": 0.3256690838427733,
+   "basis": "max(measured HF pilots scaled 0.100, P2e estimate 0.325)"
   },
   {
    "family": "hf",
@@ -4410,8 +4498,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 13.360000000000001,
-   "wall_h": 0.45602685719023167,
-   "basis": "max(measured HF pilots scaled 0.197, P2e estimate 0.668)"
+   "wall_h": 0.4906687909407415,
+   "basis": "max(measured HF pilots scaled 0.244, P2e estimate 0.668)"
   },
   {
    "family": "hf",
@@ -4422,8 +4510,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 15.16,
-   "wall_h": 0.9558595462303235,
-   "basis": "max(measured HF pilots scaled 0.376, P2e estimate 0.758)"
+   "wall_h": 1.0284711096792944,
+   "basis": "max(measured HF pilots scaled 0.466, P2e estimate 0.758)"
   },
   {
    "family": "hf",
@@ -4434,8 +4522,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 4.2,
-   "wall_h": 1.0948680087273956,
-   "basis": "max(measured HF pilots scaled 0.073, P2e estimate 0.210)"
+   "wall_h": 1.1780393053864984,
+   "basis": "max(measured HF pilots scaled 0.090, P2e estimate 0.210)"
   },
   {
    "family": "hf",
@@ -4446,8 +4534,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 4.82,
-   "wall_h": 0.40436786714883105,
-   "basis": "max(measured HF pilots scaled 0.081, P2e estimate 0.241)"
+   "wall_h": 0.4350855423114615,
+   "basis": "max(measured HF pilots scaled 0.100, P2e estimate 0.241)"
   },
   {
    "family": "hf",
@@ -4458,8 +4546,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 20.6,
-   "wall_h": 0.6419658697899421,
-   "basis": "max(measured HF pilots scaled 0.222, P2e estimate 1.030)"
+   "wall_h": 0.690732600917084,
+   "basis": "max(measured HF pilots scaled 0.275, P2e estimate 1.030)"
   },
   {
    "family": "hf",
@@ -4470,8 +4558,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 14.36,
-   "wall_h": 0.9558595462303235,
-   "basis": "max(measured HF pilots scaled 0.376, P2e estimate 0.718)"
+   "wall_h": 1.0284711096792944,
+   "basis": "max(measured HF pilots scaled 0.466, P2e estimate 0.718)"
   },
   {
    "family": "hf",
@@ -4482,8 +4570,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 2.72,
-   "wall_h": 0.3803145159787954,
-   "basis": "max(measured HF pilots scaled 0.044, P2e estimate 0.136)"
+   "wall_h": 0.409204986044682,
+   "basis": "max(measured HF pilots scaled 0.054, P2e estimate 0.136)"
   },
   {
    "family": "hf",
@@ -4494,8 +4582,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 6.5,
-   "wall_h": 0.30267637055966357,
-   "basis": "max(measured HF pilots scaled 0.080, P2e estimate 0.325)"
+   "wall_h": 0.3256690838427733,
+   "basis": "max(measured HF pilots scaled 0.100, P2e estimate 0.325)"
   },
   {
    "family": "hf",
@@ -4506,8 +4594,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 13.360000000000001,
-   "wall_h": 0.45602685719023167,
-   "basis": "max(measured HF pilots scaled 0.197, P2e estimate 0.668)"
+   "wall_h": 0.4906687909407415,
+   "basis": "max(measured HF pilots scaled 0.244, P2e estimate 0.668)"
   },
   {
    "family": "hf",
@@ -4518,8 +4606,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 15.16,
-   "wall_h": 0.9558595462303235,
-   "basis": "max(measured HF pilots scaled 0.376, P2e estimate 0.758)"
+   "wall_h": 1.0284711096792944,
+   "basis": "max(measured HF pilots scaled 0.466, P2e estimate 0.758)"
   },
   {
    "family": "hf",
@@ -4530,8 +4618,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 4.2,
-   "wall_h": 1.0948680087273956,
-   "basis": "max(measured HF pilots scaled 0.073, P2e estimate 0.210)"
+   "wall_h": 1.1780393053864984,
+   "basis": "max(measured HF pilots scaled 0.090, P2e estimate 0.210)"
   },
   {
    "family": "hf",
@@ -4542,8 +4630,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 4.82,
-   "wall_h": 0.40436786714883105,
-   "basis": "max(measured HF pilots scaled 0.081, P2e estimate 0.241)"
+   "wall_h": 0.4350855423114615,
+   "basis": "max(measured HF pilots scaled 0.100, P2e estimate 0.241)"
   },
   {
    "family": "hf",
@@ -4554,8 +4642,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 20.6,
-   "wall_h": 0.6419658697899421,
-   "basis": "max(measured HF pilots scaled 0.222, P2e estimate 1.030)"
+   "wall_h": 0.690732600917084,
+   "basis": "max(measured HF pilots scaled 0.275, P2e estimate 1.030)"
   },
   {
    "family": "hf",
@@ -4566,8 +4654,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 14.36,
-   "wall_h": 0.9558595462303235,
-   "basis": "max(measured HF pilots scaled 0.376, P2e estimate 0.718)"
+   "wall_h": 1.0284711096792944,
+   "basis": "max(measured HF pilots scaled 0.466, P2e estimate 0.718)"
   },
   {
    "family": "hf",
@@ -4578,8 +4666,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 4.2,
-   "wall_h": 1.0948680087273956,
-   "basis": "max(measured HF pilots scaled 0.073, P2e estimate 0.210)"
+   "wall_h": 1.1780393053864984,
+   "basis": "max(measured HF pilots scaled 0.090, P2e estimate 0.210)"
   },
   {
    "family": "hf",
@@ -4590,8 +4678,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 4.82,
-   "wall_h": 0.40436786714883105,
-   "basis": "max(measured HF pilots scaled 0.081, P2e estimate 0.241)"
+   "wall_h": 0.4350855423114615,
+   "basis": "max(measured HF pilots scaled 0.100, P2e estimate 0.241)"
   },
   {
    "family": "hf",
@@ -4602,8 +4690,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 20.6,
-   "wall_h": 0.6419658697899421,
-   "basis": "max(measured HF pilots scaled 0.222, P2e estimate 1.030)"
+   "wall_h": 0.690732600917084,
+   "basis": "max(measured HF pilots scaled 0.275, P2e estimate 1.030)"
   },
   {
    "family": "hf",
@@ -4614,8 +4702,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 14.36,
-   "wall_h": 0.9558595462303235,
-   "basis": "max(measured HF pilots scaled 0.376, P2e estimate 0.718)"
+   "wall_h": 1.0284711096792944,
+   "basis": "max(measured HF pilots scaled 0.466, P2e estimate 0.718)"
   },
   {
    "family": "hf",
@@ -4626,8 +4714,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 4.08,
-   "wall_h": 0.3803145159787954,
-   "basis": "max(measured HF pilots scaled 0.044, P2e estimate 0.204)"
+   "wall_h": 0.409204986044682,
+   "basis": "max(measured HF pilots scaled 0.054, P2e estimate 0.204)"
   },
   {
    "family": "hf",
@@ -4638,8 +4726,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 9.75,
-   "wall_h": 0.30267637055966357,
-   "basis": "max(measured HF pilots scaled 0.080, P2e estimate 0.488)"
+   "wall_h": 0.3256690838427733,
+   "basis": "max(measured HF pilots scaled 0.100, P2e estimate 0.488)"
   },
   {
    "family": "hf",
@@ -4650,8 +4738,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 20.04,
-   "wall_h": 0.45602685719023167,
-   "basis": "max(measured HF pilots scaled 0.197, P2e estimate 1.002)"
+   "wall_h": 0.4906687909407415,
+   "basis": "max(measured HF pilots scaled 0.244, P2e estimate 1.002)"
   },
   {
    "family": "hf",
@@ -4662,8 +4750,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 22.740000000000002,
-   "wall_h": 0.9558595462303235,
-   "basis": "max(measured HF pilots scaled 0.376, P2e estimate 1.137)"
+   "wall_h": 1.0284711096792944,
+   "basis": "max(measured HF pilots scaled 0.466, P2e estimate 1.137)"
   },
   {
    "family": "hf",
@@ -4674,8 +4762,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 6.3,
-   "wall_h": 1.0948680087273956,
-   "basis": "max(measured HF pilots scaled 0.073, P2e estimate 0.315)"
+   "wall_h": 1.1780393053864984,
+   "basis": "max(measured HF pilots scaled 0.090, P2e estimate 0.315)"
   },
   {
    "family": "hf",
@@ -4686,8 +4774,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 7.2299999999999995,
-   "wall_h": 0.40436786714883105,
-   "basis": "max(measured HF pilots scaled 0.081, P2e estimate 0.361)"
+   "wall_h": 0.4350855423114615,
+   "basis": "max(measured HF pilots scaled 0.100, P2e estimate 0.361)"
   },
   {
    "family": "hf",
@@ -4698,8 +4786,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 30.9,
-   "wall_h": 0.6419658697899421,
-   "basis": "max(measured HF pilots scaled 0.222, P2e estimate 1.545)"
+   "wall_h": 0.690732600917084,
+   "basis": "max(measured HF pilots scaled 0.275, P2e estimate 1.545)"
   },
   {
    "family": "hf",
@@ -4710,8 +4798,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 21.54,
-   "wall_h": 0.9558595462303235,
-   "basis": "max(measured HF pilots scaled 0.376, P2e estimate 1.077)"
+   "wall_h": 1.0284711096792944,
+   "basis": "max(measured HF pilots scaled 0.466, P2e estimate 1.077)"
   },
   {
    "family": "hf",
@@ -4722,8 +4810,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 4.08,
-   "wall_h": 0.3803145159787954,
-   "basis": "max(measured HF pilots scaled 0.044, P2e estimate 0.204)"
+   "wall_h": 0.409204986044682,
+   "basis": "max(measured HF pilots scaled 0.054, P2e estimate 0.204)"
   },
   {
    "family": "hf",
@@ -4734,8 +4822,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 9.75,
-   "wall_h": 0.30267637055966357,
-   "basis": "max(measured HF pilots scaled 0.080, P2e estimate 0.488)"
+   "wall_h": 0.3256690838427733,
+   "basis": "max(measured HF pilots scaled 0.100, P2e estimate 0.488)"
   },
   {
    "family": "hf",
@@ -4746,8 +4834,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 20.04,
-   "wall_h": 0.45602685719023167,
-   "basis": "max(measured HF pilots scaled 0.197, P2e estimate 1.002)"
+   "wall_h": 0.4906687909407415,
+   "basis": "max(measured HF pilots scaled 0.244, P2e estimate 1.002)"
   },
   {
    "family": "hf",
@@ -4758,8 +4846,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 22.740000000000002,
-   "wall_h": 0.9558595462303235,
-   "basis": "max(measured HF pilots scaled 0.376, P2e estimate 1.137)"
+   "wall_h": 1.0284711096792944,
+   "basis": "max(measured HF pilots scaled 0.466, P2e estimate 1.137)"
   },
   {
    "family": "hf",
@@ -4770,8 +4858,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 6.3,
-   "wall_h": 1.0948680087273956,
-   "basis": "max(measured HF pilots scaled 0.073, P2e estimate 0.315)"
+   "wall_h": 1.1780393053864984,
+   "basis": "max(measured HF pilots scaled 0.090, P2e estimate 0.315)"
   },
   {
    "family": "hf",
@@ -4782,8 +4870,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 7.2299999999999995,
-   "wall_h": 0.40436786714883105,
-   "basis": "max(measured HF pilots scaled 0.081, P2e estimate 0.361)"
+   "wall_h": 0.4350855423114615,
+   "basis": "max(measured HF pilots scaled 0.100, P2e estimate 0.361)"
   },
   {
    "family": "hf",
@@ -4794,8 +4882,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 30.9,
-   "wall_h": 0.6419658697899421,
-   "basis": "max(measured HF pilots scaled 0.222, P2e estimate 1.545)"
+   "wall_h": 0.690732600917084,
+   "basis": "max(measured HF pilots scaled 0.275, P2e estimate 1.545)"
   },
   {
    "family": "hf",
@@ -4806,8 +4894,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 21.54,
-   "wall_h": 0.9558595462303235,
-   "basis": "max(measured HF pilots scaled 0.376, P2e estimate 1.077)"
+   "wall_h": 1.0284711096792944,
+   "basis": "max(measured HF pilots scaled 0.466, P2e estimate 1.077)"
   },
   {
    "family": "hf",
@@ -4818,8 +4906,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 6.3,
-   "wall_h": 1.0948680087273956,
-   "basis": "max(measured HF pilots scaled 0.073, P2e estimate 0.315)"
+   "wall_h": 1.1780393053864984,
+   "basis": "max(measured HF pilots scaled 0.090, P2e estimate 0.315)"
   },
   {
    "family": "hf",
@@ -4830,8 +4918,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 7.2299999999999995,
-   "wall_h": 0.40436786714883105,
-   "basis": "max(measured HF pilots scaled 0.081, P2e estimate 0.361)"
+   "wall_h": 0.4350855423114615,
+   "basis": "max(measured HF pilots scaled 0.100, P2e estimate 0.361)"
   },
   {
    "family": "hf",
@@ -4842,8 +4930,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 30.9,
-   "wall_h": 0.6419658697899421,
-   "basis": "max(measured HF pilots scaled 0.222, P2e estimate 1.545)"
+   "wall_h": 0.690732600917084,
+   "basis": "max(measured HF pilots scaled 0.275, P2e estimate 1.545)"
   },
   {
    "family": "hf",
@@ -4854,8 +4942,8 @@
    "effort": "medium",
    "n": 20,
    "usd": 21.54,
-   "wall_h": 0.9558595462303235,
-   "basis": "max(measured HF pilots scaled 0.376, P2e estimate 1.077)"
+   "wall_h": 1.0284711096792944,
+   "basis": "max(measured HF pilots scaled 0.466, P2e estimate 1.077)"
   },
   {
    "family": "lg",
@@ -4865,7 +4953,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 60,
-   "usd": 2.9855555066565156,
+   "usd": 2.985555506656515,
    "wall_h": 1.243348303297315,
    "basis": "pilot lgn/full A low"
   },
@@ -4889,7 +4977,7 @@
    "model": "O6",
    "effort": "medium",
    "n": 60,
-   "usd": 13.476927529502792,
+   "usd": 13.47692752950279,
    "wall_h": 1.4908718845143816,
    "basis": "pilot lgn/full A low"
   },
@@ -4913,7 +5001,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 60,
-   "usd": 5.006940724657111,
+   "usd": 5.006940724657112,
    "wall_h": 7.158823677724767,
    "basis": "pilot lgn/full A low x B/A"
   },
@@ -4925,8 +5013,8 @@
    "model": "S6",
    "effort": "medium",
    "n": 60,
-   "usd": 5.519179941651983,
-   "wall_h": 2.6439700847783856,
+   "usd": 5.519179941651984,
+   "wall_h": 2.643970084778385,
    "basis": "pilot lgn/full A low x B/A"
   },
   {
@@ -4938,7 +5026,7 @@
    "effort": "medium",
    "n": 60,
    "usd": 15.225938469152018,
-   "wall_h": 4.197510962335252,
+   "wall_h": 4.197510962335251,
    "basis": "pilot lgn/full A low x B/A"
   },
   {
@@ -4961,7 +5049,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 60,
-   "usd": 2.9855555066565156,
+   "usd": 2.985555506656515,
    "wall_h": 1.243348303297315,
    "basis": "pilot lgn/full A low"
   },
@@ -4985,7 +5073,7 @@
    "model": "O6",
    "effort": "medium",
    "n": 60,
-   "usd": 13.476927529502792,
+   "usd": 13.47692752950279,
    "wall_h": 1.4908718845143816,
    "basis": "pilot lgn/full A low"
   },
@@ -5009,7 +5097,7 @@
    "model": "H5",
    "effort": "medium",
    "n": 60,
-   "usd": 5.006940724657111,
+   "usd": 5.006940724657112,
    "wall_h": 7.158823677724767,
    "basis": "pilot lgn/full A low x B/A"
   },
@@ -5021,8 +5109,8 @@
    "model": "S6",
    "effort": "medium",
    "n": 60,
-   "usd": 5.519179941651983,
-   "wall_h": 2.6439700847783856,
+   "usd": 5.519179941651984,
+   "wall_h": 2.643970084778385,
    "basis": "pilot lgn/full A low x B/A"
   },
   {
@@ -5034,7 +5122,7 @@
    "effort": "medium",
    "n": 60,
    "usd": 15.225938469152018,
-   "wall_h": 4.197510962335252,
+   "wall_h": 4.197510962335251,
    "basis": "pilot lgn/full A low x B/A"
   },
   {
@@ -5105,8 +5193,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 60,
-   "usd": 9.142495222347712,
-   "wall_h": 0.5892007574240717,
+   "usd": 9.14249522234771,
+   "wall_h": 0.5892007574240716,
    "basis": "pilot af/dec_k4 A medium"
   },
   {
@@ -5129,8 +5217,8 @@
    "model": "O6",
    "effort": "medium",
    "n": 60,
-   "usd": 9.142495222347712,
-   "wall_h": 0.5892007574240717,
+   "usd": 9.14249522234771,
+   "wall_h": 0.5892007574240716,
    "basis": "pilot af/dec_k4 A medium"
   },
   {
@@ -5156,36 +5244,612 @@
    "usd": 3.7367243424634156,
    "wall_h": 0.39106720136382095,
    "basis": "pilot af/dec_k4 A medium"
+  },
+  {
+   "family": "bs",
+   "cfg": "full_fresh",
+   "probe": "full",
+   "cond": "A",
+   "model": "H5",
+   "effort": "medium",
+   "n": 36,
+   "usd": 3.1288498973665453,
+   "wall_h": 2.071957347382869,
+   "basis": "pilot bs/full_fresh A low"
+  },
+  {
+   "family": "bs",
+   "cfg": "full_fresh",
+   "probe": "full",
+   "cond": "A",
+   "model": "S6",
+   "effort": "medium",
+   "n": 36,
+   "usd": 5.772670795148655,
+   "wall_h": 1.6489839422675119,
+   "basis": "pilot bs/full_fresh A low"
+  },
+  {
+   "family": "bs",
+   "cfg": "full_fresh",
+   "probe": "full",
+   "cond": "A",
+   "model": "O6",
+   "effort": "medium",
+   "n": 36,
+   "usd": 14.1237646473114,
+   "wall_h": 2.484438951606833,
+   "basis": "pilot bs/full_fresh A low"
+  },
+  {
+   "family": "bs",
+   "cfg": "full_fresh",
+   "probe": "full",
+   "cond": "A",
+   "model": "O5",
+   "effort": "medium",
+   "n": 36,
+   "usd": 27.00085179178453,
+   "wall_h": 5.207532520237532,
+   "basis": "pilot bs/full_fresh A low"
+  },
+  {
+   "family": "bs",
+   "cfg": "full_fresh",
+   "probe": "full",
+   "cond": "B",
+   "model": "H5",
+   "effort": "medium",
+   "n": 36,
+   "usd": 2.99798937942984,
+   "wall_h": 17.058525651641357,
+   "basis": "pilot bs/full_fresh B low"
+  },
+  {
+   "family": "bs",
+   "cfg": "full_fresh",
+   "probe": "full",
+   "cond": "B",
+   "model": "S6",
+   "effort": "medium",
+   "n": 36,
+   "usd": 3.304701165474251,
+   "wall_h": 6.300229415302343,
+   "basis": "pilot bs/full_fresh B low"
+  },
+  {
+   "family": "bs",
+   "cfg": "full_fresh",
+   "probe": "full",
+   "cond": "B",
+   "model": "O6",
+   "effort": "medium",
+   "n": 36,
+   "usd": 9.11678494566081,
+   "wall_h": 10.002110911998159,
+   "basis": "pilot bs/full_fresh B low"
+  },
+  {
+   "family": "bs",
+   "cfg": "full_fresh",
+   "probe": "full",
+   "cond": "B",
+   "model": "O5",
+   "effort": "medium",
+   "n": 36,
+   "usd": 15.42678852004871,
+   "wall_h": 14.892712599840022,
+   "basis": "pilot bs/full_fresh B low"
+  },
+  {
+   "family": "bs",
+   "cfg": "full_human",
+   "probe": "full",
+   "cond": "A",
+   "model": "H5",
+   "effort": "medium",
+   "n": 54,
+   "usd": 5.724718302948675,
+   "wall_h": 3.522675280286065,
+   "basis": "pilot bs/full_human A low"
+  },
+  {
+   "family": "bs",
+   "cfg": "full_human",
+   "probe": "full",
+   "cond": "A",
+   "model": "S6",
+   "effort": "medium",
+   "n": 54,
+   "usd": 10.562000492800674,
+   "wall_h": 2.803549493116586,
+   "basis": "pilot bs/full_human A low"
+  },
+  {
+   "family": "bs",
+   "cfg": "full_human",
+   "probe": "full",
+   "cond": "A",
+   "model": "O6",
+   "effort": "medium",
+   "n": 54,
+   "usd": 25.841627638019894,
+   "wall_h": 4.22396324483218,
+   "basis": "pilot bs/full_human A low"
+  },
+  {
+   "family": "bs",
+   "cfg": "full_human",
+   "probe": "full",
+   "cond": "A",
+   "model": "O5",
+   "effort": "medium",
+   "n": 54,
+   "usd": 49.40226457578935,
+   "wall_h": 8.853679398129401,
+   "basis": "pilot bs/full_human A low"
+  },
+  {
+   "family": "bs",
+   "cfg": "knowledge_public",
+   "probe": "knowledge",
+   "cond": "A",
+   "model": "H5",
+   "effort": "medium",
+   "n": 54,
+   "usd": 0.5875223439229766,
+   "wall_h": 0.4030013556491647,
+   "basis": "pilot bs/knowledge_public A low"
+  },
+  {
+   "family": "bs",
+   "cfg": "knowledge_public",
+   "probe": "knowledge",
+   "cond": "A",
+   "model": "S6",
+   "effort": "medium",
+   "n": 54,
+   "usd": 1.0839679714632624,
+   "wall_h": 0.32073187462903546,
+   "basis": "pilot bs/knowledge_public A low"
+  },
+  {
+   "family": "bs",
+   "cfg": "knowledge_public",
+   "probe": "knowledge",
+   "cond": "A",
+   "model": "O6",
+   "effort": "medium",
+   "n": 54,
+   "usd": 2.652101437524714,
+   "wall_h": 0.4832301527779131,
+   "basis": "pilot bs/knowledge_public A low"
+  },
+  {
+   "family": "bs",
+   "cfg": "knowledge_public",
+   "probe": "knowledge",
+   "cond": "A",
+   "model": "O5",
+   "effort": "medium",
+   "n": 54,
+   "usd": 5.0701069891457715,
+   "wall_h": 1.012879279534241,
+   "basis": "pilot bs/knowledge_public A low"
+  },
+  {
+   "family": "hf",
+   "cfg": "knowledge",
+   "probe": "knowledge",
+   "cond": "A",
+   "model": "H5",
+   "effort": "medium",
+   "n": 100,
+   "usd": 1.896016964873078,
+   "wall_h": 0.9986878854184923,
+   "basis": "pilot hf/knowledge A low"
+  },
+  {
+   "family": "hf",
+   "cfg": "knowledge",
+   "probe": "knowledge",
+   "cond": "A",
+   "model": "S6",
+   "effort": "medium",
+   "n": 100,
+   "usd": 3.498116598511594,
+   "wall_h": 0.794813796950175,
+   "basis": "pilot hf/knowledge A low"
+  },
+  {
+   "family": "hf",
+   "cfg": "knowledge",
+   "probe": "knowledge",
+   "cond": "A",
+   "model": "O6",
+   "effort": "medium",
+   "n": 100,
+   "usd": 8.558703120183555,
+   "wall_h": 1.1975049033541116,
+   "basis": "pilot hf/knowledge A low"
+  },
+  {
+   "family": "hf",
+   "cfg": "knowledge",
+   "probe": "knowledge",
+   "cond": "A",
+   "model": "O5",
+   "effort": "medium",
+   "n": 100,
+   "usd": 16.361946000137483,
+   "wall_h": 2.5100418439854284,
+   "basis": "pilot hf/knowledge A low"
+  },
+  {
+   "family": "hf",
+   "cfg": "acq",
+   "probe": "acq",
+   "cond": "A",
+   "model": "H5",
+   "effort": "medium",
+   "n": 120,
+   "usd": 9.46141870994385,
+   "wall_h": 4.360413804920304,
+   "basis": "pilot hf/acq A low"
+  },
+  {
+   "family": "hf",
+   "cfg": "acq",
+   "probe": "acq",
+   "cond": "A",
+   "model": "S6",
+   "effort": "medium",
+   "n": 120,
+   "usd": 17.4561443530851,
+   "wall_h": 3.4702704450153465,
+   "basis": "pilot hf/acq A low"
+  },
+  {
+   "family": "hf",
+   "cfg": "acq",
+   "probe": "acq",
+   "cond": "A",
+   "model": "O6",
+   "effort": "medium",
+   "n": 120,
+   "usd": 42.70925594781281,
+   "wall_h": 5.228477273314421,
+   "basis": "pilot hf/acq A low"
+  },
+  {
+   "family": "hf",
+   "cfg": "acq",
+   "probe": "acq",
+   "cond": "A",
+   "model": "O5",
+   "effort": "medium",
+   "n": 120,
+   "usd": 81.64864813177171,
+   "wall_h": 10.959200834658507,
+   "basis": "pilot hf/acq A low"
+  },
+  {
+   "family": "hf",
+   "cfg": "acq",
+   "probe": "acq",
+   "cond": "B",
+   "model": "H5",
+   "effort": "medium",
+   "n": 120,
+   "usd": 15.867319346845026,
+   "wall_h": 25.10594457607672,
+   "basis": "pilot hf/acq A low x B/A"
+  },
+  {
+   "family": "hf",
+   "cfg": "acq",
+   "probe": "acq",
+   "cond": "B",
+   "model": "S6",
+   "effort": "medium",
+   "n": 120,
+   "usd": 17.49063859206978,
+   "wall_h": 9.272384598016506,
+   "basis": "pilot hf/acq A low x B/A"
+  },
+  {
+   "family": "hf",
+   "cfg": "acq",
+   "probe": "acq",
+   "cond": "B",
+   "model": "O6",
+   "effort": "medium",
+   "n": 120,
+   "usd": 48.25198486087385,
+   "wall_h": 14.720641591686213,
+   "basis": "pilot hf/acq A low x B/A"
+  },
+  {
+   "family": "hf",
+   "cfg": "acq",
+   "probe": "acq",
+   "cond": "B",
+   "model": "O5",
+   "effort": "medium",
+   "n": 120,
+   "usd": 81.64864813177171,
+   "wall_h": 21.918401669317014,
+   "basis": "pilot hf/acq A low x B/A"
+  },
+  {
+   "family": "hf",
+   "cfg": "interp",
+   "probe": "interp",
+   "cond": "A",
+   "model": "H5",
+   "effort": "medium",
+   "n": 120,
+   "usd": 9.079402614796123,
+   "wall_h": 2.512780836733735,
+   "basis": "pilot hf/interp A low"
+  },
+  {
+   "family": "hf",
+   "cfg": "interp",
+   "probe": "interp",
+   "cond": "A",
+   "model": "S6",
+   "effort": "medium",
+   "n": 120,
+   "usd": 16.751331649352622,
+   "wall_h": 1.9998168666190135,
+   "basis": "pilot hf/interp A low"
+  },
+  {
+   "family": "hf",
+   "cfg": "interp",
+   "probe": "interp",
+   "cond": "A",
+   "model": "O6",
+   "effort": "medium",
+   "n": 120,
+   "usd": 40.984818663719174,
+   "wall_h": 3.013020801571023,
+   "basis": "pilot hf/interp A low"
+  },
+  {
+   "family": "hf",
+   "cfg": "interp",
+   "probe": "interp",
+   "cond": "A",
+   "model": "O5",
+   "effort": "medium",
+   "n": 120,
+   "usd": 78.35198632135963,
+   "wall_h": 6.315471667430326,
+   "basis": "pilot hf/interp A low"
+  },
+  {
+   "family": "hf",
+   "cfg": "interp",
+   "probe": "interp",
+   "cond": "B",
+   "model": "H5",
+   "effort": "medium",
+   "n": 120,
+   "usd": 15.226657352785606,
+   "wall_h": 14.467832467569634,
+   "basis": "pilot hf/interp A low x B/A"
+  },
+  {
+   "family": "hf",
+   "cfg": "interp",
+   "probe": "interp",
+   "cond": "B",
+   "model": "S6",
+   "effort": "medium",
+   "n": 120,
+   "usd": 16.78443314218728,
+   "wall_h": 5.343408073433241,
+   "basis": "pilot hf/interp A low x B/A"
+  },
+  {
+   "family": "hf",
+   "cfg": "interp",
+   "probe": "interp",
+   "cond": "B",
+   "model": "O6",
+   "effort": "medium",
+   "n": 120,
+   "usd": 46.3037532684695,
+   "wall_h": 8.483081595209004,
+   "basis": "pilot hf/interp A low x B/A"
+  },
+  {
+   "family": "hf",
+   "cfg": "interp",
+   "probe": "interp",
+   "cond": "B",
+   "model": "O5",
+   "effort": "medium",
+   "n": 120,
+   "usd": 78.35198632135963,
+   "wall_h": 12.630943334860651,
+   "basis": "pilot hf/interp A low x B/A"
+  },
+  {
+   "family": "hf",
+   "cfg": "dec",
+   "probe": "dec",
+   "cond": "A",
+   "model": "H5",
+   "effort": "medium",
+   "n": 100,
+   "usd": 7.356494683668031,
+   "wall_h": 1.8911066850850775,
+   "basis": "pilot hf/dec A low"
+  },
+  {
+   "family": "hf",
+   "cfg": "dec",
+   "probe": "dec",
+   "cond": "A",
+   "model": "S6",
+   "effort": "medium",
+   "n": 100,
+   "usd": 13.572598049788073,
+   "wall_h": 1.5050524861233059,
+   "basis": "pilot hf/dec A low"
+  },
+  {
+   "family": "hf",
+   "cfg": "dec",
+   "probe": "dec",
+   "cond": "A",
+   "model": "O6",
+   "effort": "medium",
+   "n": 100,
+   "usd": 33.207537257947514,
+   "wall_h": 2.267584859313832,
+   "basis": "pilot hf/dec A low"
+  },
+  {
+   "family": "hf",
+   "cfg": "dec",
+   "probe": "dec",
+   "cond": "A",
+   "model": "O5",
+   "effort": "medium",
+   "n": 100,
+   "usd": 63.48390916034462,
+   "wall_h": 4.752993382927667,
+   "basis": "pilot hf/dec A low"
+  },
+  {
+   "family": "hf",
+   "cfg": "dec",
+   "probe": "dec",
+   "cond": "B",
+   "model": "H5",
+   "effort": "medium",
+   "n": 100,
+   "usd": 12.337246030180294,
+   "wall_h": 10.888420628707252,
+   "basis": "pilot hf/dec A low x B/A"
+  },
+  {
+   "family": "hf",
+   "cfg": "dec",
+   "probe": "dec",
+   "cond": "B",
+   "model": "S6",
+   "effort": "medium",
+   "n": 100,
+   "usd": 13.599418201552549,
+   "wall_h": 4.021423031044049,
+   "basis": "pilot hf/dec A low x B/A"
+  },
+  {
+   "family": "hf",
+   "cfg": "dec",
+   "probe": "dec",
+   "cond": "B",
+   "model": "O6",
+   "effort": "medium",
+   "n": 100,
+   "usd": 37.51715054449328,
+   "wall_h": 6.384326114041379,
+   "basis": "pilot hf/dec A low x B/A"
+  },
+  {
+   "family": "hf",
+   "cfg": "dec",
+   "probe": "dec",
+   "cond": "B",
+   "model": "O5",
+   "effort": "medium",
+   "n": 100,
+   "usd": 63.48390916034462,
+   "wall_h": 9.505986765855335,
+   "basis": "pilot hf/dec A low x B/A"
   }
  ],
- "hf_probes_pending": {
-  "usd": 1205.7,
-  "subject_h": 259.9,
-  "elapsed_h": 47.6,
+ "hf_probes": {
+  "usd": 891.2,
+  "subject_h": 196.5,
+  "elapsed_h": 36.0,
   "items": 3120,
   "by_probe": {
-   "acq": 392.3,
-   "dec": 326.9,
-   "interp": 392.3,
-   "knowledge": 94.3
+   "acq": 314.5,
+   "dec": 244.6,
+   "interp": 301.8,
+   "knowledge": 30.3
   },
   "by_model": {
-   "H5": 100.9,
-   "O5": 439.4,
-   "O6": 495.3,
-   "S6": 170.2
+   "H5": 71.2,
+   "O5": 463.3,
+   "O6": 257.5,
+   "S6": 99.2
   },
   "by_family": {
-   "hf": 1205.7
+   "hf": 891.2
   }
  },
- "full_total": {
-  "usd": 3188.4,
-  "subject_h": 581.6,
-  "elapsed_h": 106.6,
-  "items": 20780
+ "bs_games_public": {
+  "usd": 181.8,
+  "subject_h": 81.3,
+  "elapsed_h": 14.9,
+  "items": 720,
+  "by_probe": {
+   "full": 172.4,
+   "knowledge": 9.4
+  },
+  "by_model": {
+   "H5": 12.4,
+   "O5": 96.9,
+   "O6": 51.7,
+   "S6": 20.7
+  },
+  "by_family": {
+   "bs": 181.8
+  }
  },
- "full_total_incl_hf_probes": {
-  "usd": 4394.1
+ "full_extension_excl_hf_probes_bs_games": {
+  "usd": 2264.7,
+  "subject_h": 330.6,
+  "elapsed_h": 60.6,
+  "items": 10040,
+  "by_probe": {
+   "acq": 120.2,
+   "dec": 490.2,
+   "full": 871.3,
+   "interp": 689.8,
+   "knowledge": 93.2
+  },
+  "by_model": {
+   "H5": 101.5,
+   "O5": 1549.6,
+   "O6": 446.5,
+   "S6": 167.1
+  },
+  "by_family": {
+   "af": 229.6,
+   "bs": 726.8,
+   "ct": 186.4,
+   "hf": 518.6,
+   "hy": 341.0,
+   "lg": 157.5,
+   "lgn": 104.8
+  }
+ },
+ "caps": {
+  "core_stage": 1000.0,
+  "total": 4400.0
+ },
+ "full_total": {
+  "usd": 4261.4,
+  "subject_h": 861.4,
+  "elapsed_h": 157.9,
+  "items": 24620
  }
 }

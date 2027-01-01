@@ -11,8 +11,9 @@ Bases:
   * model factors relative to O5 at medium: P2a-d per-task costs (exp/p2x/sessions.jsonl, same harness family),
     pooled over the families every model played, by condition;
   * cells without their own pilot use the piloted cell of the same family and probe type (mapping below);
-  * HF cells (Full extension): P2e per-task estimate (cost_v3.HF_COST) for decision/acquisition/interpretation
-    probes x 0.8 and knowledge x 0.5 (assumption; no HF probe piloted);
+  * HF probe cells (Full extension): measured HF probe pilots (2027-01-01) where piloted; otherwise the P2e per-task
+    estimate (cost_v3.HF_COST) x 0.8 (knowledge x 0.5);
+  * BS full games and the public-board arm: measured pilots (per game / per item);
   * elapsed time: subject wall per item measured on the pilots, x model wall factors from P2a-d, / 6 concurrent, +10%.
 -> V3/scripts/out/cost_v3_measured.json and a markdown table on stdout.
 """
@@ -105,7 +106,7 @@ def build(stage, F, cells=None):
                         wall = sum(v["wall_per_item"] for v in hp) / len(hp) * F["wall_med_over_low"] * \
                             F["model_wall"][(model, cond)] * ef
                         src = "max(measured HF pilots scaled %.3f, P2e estimate %.3f)" % (meas, p2e)
-                    elif fam == "hf":
+                    elif fam == "hf" and unit(fam, cfg, cond, F) is None:
                         usd = CV.HF_COST[cond][model] * (0.5 if probe == "knowledge" else 0.8) * ef
                         wall, src = CV.HF_WALL[cond] * 0.8 * ef, "P2e estimate x probe factor"
                     else:
@@ -136,17 +137,22 @@ def main():
         rows = build(st, F)
         out[st] = summarise(rows)
         out[st + "_rows"] = rows
-    pend = build("pending", F, CA.EXTENSION_PENDING)
-    out["hf_probes_pending"] = summarise(pend)
+    ext_rows = out["full-extension_rows"]
+    is_hfp = lambda r: r["family"] == "hf" and r["probe"] != "full"  # noqa: E731
+    is_bsg = lambda r: r["family"] == "bs" and r["cfg"] in ("full_fresh", "full_human", "knowledge_public")  # noqa
+    out["hf_probes"] = summarise([r for r in ext_rows if is_hfp(r)])
+    out["bs_games_public"] = summarise([r for r in ext_rows if is_bsg(r)])
+    out["full_extension_excl_hf_probes_bs_games"] = summarise([r for r in ext_rows if not is_hfp(r) and not is_bsg(r)])
+    out["caps"] = {"core_stage": CA.STAGE_CAP_USD["core"], "total": CA.TOTAL_CAP_USD}
     core, ext = out["core"], out["full-extension"]
     out["full_total"] = {"usd": round(core["usd"] + ext["usd"], 1), "subject_h": round(core["subject_h"] + ext["subject_h"], 1),
                          "elapsed_h": round(core["elapsed_h"] + ext["elapsed_h"], 1), "items": core["items"] + ext["items"]}
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     json.dump(out, open(os.path.join(HERE, "out", "cost_v3_measured.json"), "w"), indent=1)
     print("factors:", json.dumps(out["factors"], indent=0)[:800])
-    out["full_total_incl_hf_probes"] = {"usd": round(out["full_total"]["usd"] + out["hf_probes_pending"]["usd"], 1)}
     json.dump(out, open(os.path.join(HERE, "out", "cost_v3_measured.json"), "w"), indent=1)
-    for k in ("core", "full-extension", "hf_probes_pending", "full_total", "full_total_incl_hf_probes"):
+    for k in ("core", "full_extension_excl_hf_probes_bs_games", "hf_probes", "bs_games_public", "full-extension",
+              "full_total", "caps"):
         print(k, json.dumps(out[k]))
 
 
