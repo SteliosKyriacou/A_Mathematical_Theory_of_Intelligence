@@ -97,7 +97,7 @@ def main():
     jobs = [(todo[k:k + a.chunk].tolist(), order) for k in range(0, len(todo), a.chunk)]
     print("todo", len(todo), "worlds in", len(jobs), "chunks", flush=True)
     t0 = time.time()
-    with get_context("fork").Pool(a.workers) as pool:
+    with get_context("spawn").Pool(a.workers) as pool:
         for idx, feas in pool.imap_unordered(chunk_feasible, jobs):
             n = merge(idx, feas)
             el = time.time() - t0
