@@ -282,72 +282,80 @@
      "queries_recorded": 3
     },
     "fn03": {
-     "queries_matched": 1,
+     "queries_matched": 3,
      "queries_diverged": 0,
-     "submit": null,
+     "submit": true,
      "source": "round2",
      "queries_recorded": 3
     },
     "fn04": {
-     "queries_matched": 1,
+     "queries_matched": 3,
      "queries_diverged": 0,
-     "submit": null,
+     "submit": true,
      "source": "round2",
      "queries_recorded": 3
     },
     "fn05": {
-     "queries_matched": 1,
+     "queries_matched": 3,
      "queries_diverged": 0,
-     "submit": null,
+     "submit": true,
      "source": "round2",
      "queries_recorded": 3
     },
     "fn06": {
-     "queries_matched": 1,
+     "queries_matched": 3,
      "queries_diverged": 0,
-     "submit": null,
+     "submit": true,
      "source": "round2",
      "queries_recorded": 3
     },
     "fn07": {
-     "queries_matched": 1,
+     "queries_matched": 3,
      "queries_diverged": 0,
-     "submit": null,
+     "submit": true,
      "source": "round2",
      "queries_recorded": 3
     },
     "fn08": {
-     "queries_matched": 1,
+     "queries_matched": 3,
      "queries_diverged": 0,
-     "submit": null,
+     "submit": true,
      "source": "round2",
      "queries_recorded": 3
     },
     "fn09": {
-     "queries_matched": 1,
+     "queries_matched": 3,
      "queries_diverged": 0,
-     "submit": null,
+     "submit": true,
      "source": "round2",
      "queries_recorded": 3
     },
     "fn10": {
-     "queries_matched": 1,
+     "queries_matched": 3,
      "queries_diverged": 0,
-     "submit": null,
+     "submit": true,
      "source": "round2",
      "queries_recorded": 3
     }
    },
    "tasks_replayed": 10,
-   "tasks_identical": 2,
+   "tasks_identical": 10,
    "tasks_identical_list": [
     "fn01",
-    "fn02"
+    "fn02",
+    "fn03",
+    "fn04",
+    "fn05",
+    "fn06",
+    "fn07",
+    "fn08",
+    "fn09",
+    "fn10"
    ],
    "tasks_diverged": [],
-   "queries_matched": 14,
+   "queries_matched": 30,
    "queries_diverged": 0,
-   "submissions_identical": 2
+   "submissions_identical": 10
   }
  },
  "h5aB1_printed_output_vs_campaign": {
@@ -395,10 +403,10 @@
   }
  },
  "totals": {
-  "queries_matched": 114,
+  "queries_matched": 130,
   "queries_diverged": 0,
-  "submissions_identical": 29,
-  "tasks_identical": 29
+  "submissions_identical": 37,
+  "tasks_identical": 37
  },
  "h5bB2_numpy_outputs": "records/h5bB2_rerun_numpy117.txt (compare with records/h5bB2_campaign_outputs.json)"
 }

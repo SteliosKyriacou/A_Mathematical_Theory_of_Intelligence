@@ -16,3 +16,47 @@ V1 ((6, 14), 1.2, 0) J2 0.3525
 V1 ((14,), 1.0, 0) J3 0.3515
 V1 ((5, 14), 1.05, 0) J3 0.351
 V1 ((5,), 0.9, 9) J3 0.349
+V2 ((0, 14), 1.2, 0) J9 0.544
+V2 ((0, 14), 1.15, 0) J9 0.527
+V2 ((0, 8), 1.2, 9) J10 0.5255
+V2 ((0, 4), 1.2, 9) J10 0.5245
+V2 ((1, 8), 1.2, 9) J10 0.5235
+V2 ((0, 4), 1.2, 6) J10 0.5225
+V2 ((0, 14), 1.05, 0) J9 0.5045
+V2 ((6, 14), 1.2, 0) J2 0.503
+{'task': 'fn04', 'player': 'h5bB1', 'close': ['P1', 'P15'], 'pump_speed': 1.2, 'tcv': 0, 'node': 'J9'} {'valid': True, 'task': 'fn04', 'query': {'close': ['P1', 'P15'], 'pump_speed': 1.2, 'tcv': 0, 'node': 'J9'}, 'reading': 10, 'pressure_interval_m': [40.0, 44.0], 'queries_used': 2, 'queries_left': 1, 'leakage_bits_used': 8.0}
+hist [(((5, 14), 1.15, 0), 3, 10), (((0, 14), 1.2, 0), 8, 10)]
+$ run_task.py fn04 query
+posterior size 14539
+cfg press 312.781049489975
+v1 1096.7899532318115
+current best (no exp) 0.329
+V1 ((0,), 0.85, 8) J4 0.438
+V1 ((5, 6), 0.8, 9) J2 0.438
+V1 ((0, 9), 0.8, 6) J3 0.4365
+V1 ((4, 6), 0.8, 9) J2 0.434
+V1 ((7, 8), 1.2, 0) J12 0.4275
+V1 ((0, 7), 0.85, 6) J3 0.4275
+V1 ((8, 14), 0.95, 0) J3 0.4265
+V1 ((0,), 1.05, 9) J4 0.4255
+{'task': 'fn04', 'player': 'h5bB1', 'close': ['P6', 'P7'], 'pump_speed': 0.8, 'tcv': 9, 'node': 'J2'} {'valid': True, 'task': 'fn04', 'query': {'close': ['P6', 'P7'], 'pump_speed': 0.8, 'tcv': 9, 'node': 'J2'}, 'reading': 4, 'pressure_interval_m': [16.0, 20.0], 'queries_used': 3, 'queries_left': 0, 'leakage_bits_used': 12.0}
+hist [(((5, 14), 1.15, 0), 3, 10), (((0, 14), 1.2, 0), 8, 10), (((5, 6), 0.8, 9), 1, 4)]
+# exit 0 after 1419 s
+$ run_task.py fn04 design
+posterior size 6179
+SM best ((1, 350), (12, 200)) 0.99 0.44764525004045963
+full search 184.6884207725525
+((1, 350), (12, 200)) 0.99 0.44764525004045963
+((1, 350), (12, 250)) 0.99 0.44764525004045963
+((1, 300), (12, 250)) 1.0 0.3876031720343098
+((1, 300), (12, 200)) 1.0 0.3876031720343098
+((1, 300), (12, 300)) 1.0 0.3876031720343098
+((1, 300), (12, 250)) 0.99 0.37627447807088527
+((1, 300), (12, 200)) 0.99 0.37627447807088527
+((1, 300), (12, 300)) 0.99 0.37627447807088527
+CHOSEN ((1, 350), (12, 200)) 0.99 0.44764525004045963
+# exit 0 after 1927 s
+$ run_task.py fn04 submit
+{"task": "fn04", "player": "h5bB1", "upgrades": [{"pipe": "P2", "diameter_mm": 350}, {"pipe": "P13", "diameter_mm": 200}], "pump_speed": 0.99}
+{"valid": true, "task": "fn04", "design": {"upgrades": [{"pipe": "P2", "diameter_mm": 350}, {"pipe": "P13", "diameter_mm": 200}], "pump_speed": 0.99}, "success": false, "min_pressure_m": 23.92, "max_pressure_m": 30.205, "tank_flow_lps": 5.7, "cost_eur": 284000.0, "pressures_m": {"J1": 28.498, "J2": 25.801, "J3": 27.169, "J4": 28.011, "J5": 28.758, "J6": 24.176, "J7": 26.083, "J8": 28.002, "J9": 30.205, "J10": 23.92, "J11": 27.693, "J12": 28.19}, "criteria": {"pressure_min": true, "pressure_max": true, "tank_flow": false}, "queries_used": 3}
+# exit 0 after 1927 s

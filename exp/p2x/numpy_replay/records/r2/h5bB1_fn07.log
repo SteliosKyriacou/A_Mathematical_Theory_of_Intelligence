@@ -5,3 +5,59 @@ hist [(((5, 14), 1.15, 0), 3, 9)]
 # exit 0 after 1 s
 $ run_task.py fn07 query
 posterior size 26585
+cfg press 425.4109332561493
+v1 1825.9741532802582
+current best (no exp) 0.2035
+V1 ((3, 14), 1.2, 0) J2 0.3315
+V1 ((4, 6), 1.0, 9) J2 0.3225
+V1 ((6, 8), 1.0, 9) J2 0.321
+V1 ((3, 14), 1.15, 0) J2 0.3175
+V1 ((3, 7), 1.2, 9) J2 0.315
+V1 ((5, 6), 1.0, 9) J2 0.3135
+V1 ((5, 6), 1.05, 9) J2 0.313
+V1 ((6, 14), 1.2, 0) J2 0.308
+V2 ((7, 8), 1.2, 6) J9 0.4915
+V2 ((0, 1), 1.2, 6) J10 0.4915
+V2 ((0, 8), 1.2, 6) J10 0.4885
+V2 ((1, 8), 1.2, 9) J10 0.4865
+V2 ((0, 4), 1.2, 9) J10 0.485
+V2 ((0, 4), 1.2, 6) J10 0.485
+V2 ((0, 14), 1.2, 0) J9 0.479
+V2 ((7, 8), 1.15, 9) J9 0.474
+{'task': 'fn07', 'player': 'h5bB1', 'close': ['P1', 'P2'], 'pump_speed': 1.2, 'tcv': 6, 'node': 'J10'} {'valid': True, 'task': 'fn07', 'query': {'close': ['P1', 'P2'], 'pump_speed': 1.2, 'tcv': 6, 'node': 'J10'}, 'reading': 8, 'pressure_interval_m': [32.0, 36.0], 'queries_used': 2, 'queries_left': 1, 'leakage_bits_used': 8.0}
+hist [(((5, 14), 1.15, 0), 3, 9), (((0, 1), 1.2, 6), 9, 8)]
+# exit 0 after 7774 s
+$ run_task.py fn07 query
+posterior size 6889
+cfg press 178.68976593017578
+v1 808.8664720058441
+current best (no exp) 0.2475
+V1 ((3, 14), 1.2, 0) J2 0.414
+V1 ((3, 14), 1.15, 0) J2 0.4115
+V1 ((3, 14), 1.1, 0) J2 0.4005
+V1 ((6, 7), 0.85, 9) J2 0.396
+V1 ((6, 14), 1.15, 0) J2 0.3955
+V1 ((5, 6), 1.05, 9) J2 0.388
+V1 ((6, 14), 1.2, 0) J2 0.388
+V1 ((4, 14), 1.15, 0) J4 0.387
+{'task': 'fn07', 'player': 'h5bB1', 'close': ['P4', 'P15'], 'pump_speed': 1.2, 'tcv': 0, 'node': 'J2'} {'valid': True, 'task': 'fn07', 'query': {'close': ['P4', 'P15'], 'pump_speed': 1.2, 'tcv': 0, 'node': 'J2'}, 'reading': 10, 'pressure_interval_m': [40.0, 44.0], 'queries_used': 3, 'queries_left': 0, 'leakage_bits_used': 12.0}
+hist [(((5, 14), 1.15, 0), 3, 9), (((0, 1), 1.2, 6), 9, 8), (((3, 14), 1.2, 0), 1, 10)]
+# exit 0 after 8767 s
+$ run_task.py fn07 design
+posterior size 4495
+SM best ((1, 350), (12, 200)) 1.03 0.3615127919911012
+full search 167.24059176445007
+((1, 350), (12, 200)) 1.03 0.3615127919911012
+((1, 350), (12, 250)) 1.03 0.3615127919911012
+((1, 300), (12, 200)) 1.04 0.29410456062291435
+((1, 300), (12, 300)) 1.04 0.29410456062291435
+((1, 300), (12, 250)) 1.04 0.29410456062291435
+((1, 300), (12, 250)) 1.03 0.285650723025584
+((1, 300), (12, 200)) 1.03 0.285650723025584
+((1, 300), (12, 300)) 1.03 0.285650723025584
+CHOSEN ((1, 350), (12, 200)) 1.03 0.3615127919911012
+# exit 0 after 9115 s
+$ run_task.py fn07 submit
+{"task": "fn07", "player": "h5bB1", "upgrades": [{"pipe": "P2", "diameter_mm": 350}, {"pipe": "P13", "diameter_mm": 200}], "pump_speed": 1.03}
+{"valid": true, "task": "fn07", "design": {"upgrades": [{"pipe": "P2", "diameter_mm": 350}, {"pipe": "P13", "diameter_mm": 200}], "pump_speed": 1.03}, "success": false, "min_pressure_m": 23.193, "max_pressure_m": 29.366, "tank_flow_lps": 11.214, "cost_eur": 284000.0, "pressures_m": {"J1": 29.366, "J2": 26.561, "J3": 27.739, "J4": 28.038, "J5": 27.57, "J6": 26.678, "J7": 26.526, "J8": 28.142, "J9": 26.918, "J10": 26.282, "J11": 27.202, "J12": 23.193}, "criteria": {"pressure_min": true, "pressure_max": true, "tank_flow": false}, "queries_used": 3}
+# exit 0 after 9116 s

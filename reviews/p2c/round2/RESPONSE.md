@@ -88,8 +88,8 @@ only if it is the recorded experiment at that position. The replay records and l
   directory. The stub now caps every multiprocessing pool at `REPLAY_MAX_PROCS`, as the referee suggested. This
   cannot change a value: the drivers' chunking is independent of pool size and `Pool.map` preserves order. It let
   the replays run within the host's 8-worker limit at `nice 19`, with one worker per task.
-- **(a) h5bB1 (opus-5-5, K = 3): 2/10 tasks identical** (14 experiments,
-  2 designs; the remaining tasks were still running when this response was written, and every experiment they had requested by then matched the record).
+- **(a) h5bB1 (opus-5-5, K = 3): 10/10 tasks identical** (30 experiments,
+  10 designs).
 - **(b) h5aB1 (top cell, fn01–fn10): 9 tasks replayed, all identical** (fn02–fn10;
   36 experiments, 9 designs). We wrote the numpy-only stand-in the
   referee outlined (`exp/p2x/numpy_replay/scipy_shim/`, about 150 lines, documented in its README).
@@ -108,7 +108,7 @@ only if it is the recorded experiment at that position. The replay records and l
     `best_design`). `auto.py` reproduces that sequence, and the replay matches all 4 experiments and the design.
   - fn01 was played with an earlier pipeline (`step.py`, code edited during the task) and is not replayed.
 - **Coverage, as a number:** 19 of the top cell's 20 task decisions (h5aB1 fn02–fn10 and h5aB2 fn11–fn20). Over
-  all replayed players: 29 task decisions, 114 experiments and 29 designs, none different.
+  all replayed players: 37 task decisions, 130 experiments and 37 designs, none different.
   - This number is now in the abstract, §6 (audit), the limitations and the conclusion. The text also says that the
     replays check decisions given the players' precomputed tables, not the sessions themselves.
   - No opus-5-5 session was re-run (author decision). The V3 campaign reruns the family in a clean sandbox.

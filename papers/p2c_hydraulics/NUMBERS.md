@@ -118,3 +118,5 @@ PN = `exp/p2x/out/analysis/hydraulics/p2c_numbers.json`, key `rev2` (written by 
 | MC clamp active: 16 of 74 MC B games, 8 of 162 MC A games | `rev2.mc_clamp` |
 | MC shortfall bias: A K=4 acq 0.226 (held-out) vs 0.240 (in-sample) | R1 `split_all_games["all/a/A"].acq`, `.acq_hi` |
 | MC validation on the 14 largest exact games (see summary) | `out/analysis/hydraulics/p2c_r2_mccheck.json` (`p2c_r2_mccheck.py`), `rev2.mc_validation` |
+| numpy replay (rounds 1+2): h5aB1 fn02–fn10 9/9 identical with scipy_shim (36/36 experiments, 9/9 designs; printed rankings fn04–fn10 identical to campaign logs); h5aB2 fn11–fn20 10/10 (40/40, 10/10); h5bB1 fn01–fn10 10/10 (30/30, 10/10); h3bB2 8/8 (24/24, 8/8); top cell 19/20; total 37 tasks, 130 experiments, 37 designs, 0 divergent | `exp/p2x/numpy_replay/REPLAY.json` (`players`, `totals`, `h5aB1_printed_output_vs_campaign`), `records/r2/` |
+| scipy shim vs scipy 1.10.1: 92 checks identical (values and dtypes) on h5aB1's M.npz | `exp/p2x/numpy_replay/test_scipy_shim.py` |
