@@ -1,0 +1,11 @@
+\section{Rules Served to the Players (Summary)}
+\label{app:rules}
+
+The referee served the control family's rules (version 2) verbatim as in the companion benchmark \citep{companionP2}, with the player's budget set by its token; the prompt added ``Your experiment budget is $K$ per task (as reported by /state; it replaces the default budget stated in the rules)''. In brief:
+\begin{itemize}
+  \item \textbf{Plant class and prior} as in Eq.~\eqref{eq:plant} and Section~\ref{sec:task}, including the redraw condition $T^*\le100$~s. Parameters are not disclosed to players.
+  \item \textbf{Experiments} (\texttt{POST /query}): \texttt{\{"type":"freq","w":$\omega$\}} with $\omega\in[0.01,100]$ rounded to 3 significant digits, returning \texttt{gain\_db} (integer dB in $[-60,20]$ or \texttt{below}/\texttt{above}) and \texttt{phase\_deg} (multiple of $10^\circ$ wrapped into $[-180,170]$); or \texttt{\{"type":"step","t":$t$\}} with $t\in[0,200]$ rounded to 0.01~s, returning the open-loop step response rounded to 0.05 in $[-2,10]$ (or \texttt{below}/\texttt{above}). Deterministic; invalid requests do not count.
+  \item \textbf{Design} (\texttt{POST /submit}, once per task): $K_p,K_i,K_d,T_f$ rounded to 3 significant digits with $0\le K_p\le100$, $0<K_i\le100$, $0\le K_d\le100$, $0.02\le T_f\le20$, $K_p+K_d/T_f\le200$.
+  \item \textbf{Success}: overshoot $\le0.1$; $|y-1|\le0.02$ on $[T_s,300]$~s; gain margin $\ge6$~dB at every phase crossover; phase margin $\ge45^\circ$ at every gain crossover; $T_s=1.5\,T^*$ rounded up to 0.1~s, with $T^*$ the best settling time over the published grid (25 values of $K_p$ on $[0.02,50]$, 15 of $T_i=K_p/K_i$ on $[0.3,30]$, $T_d=K_d/K_p\in\{0\}\cup$ 9 values on $[0.05,5]$, $T_f=\max(T_d/N,0.02)$ with $N\in\{5,15\}$) among designs meeting the other three specifications. Numerics: exact ZOH plant with exact delay, Tustin controller, $\Delta t=0.01$~s, margins on 3000 log-spaced frequencies on $[10^{-3},10^3]$~rad/s with linear interpolation of crossings.
+  \item \textbf{Feedback}: the \texttt{/submit} response reports success, overshoot, settling time, $T_s$, margins, the specifications met, the true plant parameters and $T^*$.
+\end{itemize}

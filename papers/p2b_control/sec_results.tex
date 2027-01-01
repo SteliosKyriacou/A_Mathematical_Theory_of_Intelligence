@@ -1,0 +1,37 @@
+\section{Results}
+\label{sec:results}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_p2b_success.pdf}
+\caption{Success per model and condition in the two tiers (20 plants each; Wilson 95\% intervals). Solid line: the information-greedy reference on the same 20 plants at the same budget; dashed: the same reference on 60 calibration plants; dotted: the blind value $s_0$. The information ceiling is 1 in both tiers and is not drawn. Source: \file{exp/p2x/p2b\_figs.py}.}
+\label{fig:success}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Pooled over the two tiers (40 tasks per model and condition, paired by plant and budget with the reference, which solves 21/40 = 0.525). $\Delta$: success minus the reference's. Won/lost: tasks the model solved and the reference did not, and vice versa; $p_{\mathrm{Holm}}$: exact McNemar test, Holm over the five models within a condition. A/B: tasks solved only in A / only in B, and the Holm-adjusted exact McNemar $p$ over the five models. Cost: list price of the cell's sessions in USD. Source: \file{exp/p2x/out/analysis/control/p2b\_numbers.json}.}
+\label{tab:pooled}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccrcccr}
+\toprule
+cond & model & $k$ & $s$ [95\% CI] & $\Delta$ & won/lost vs ref. & $p_{\mathrm{Holm}}$ & A/B, $p_{\mathrm{Holm}}$ & USD\\
+\midrule
+\csname @@input\endcsname tab_pooled_rows.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:success} shows each cell; Table~\ref{tab:pooled} pools the two tiers; the full per-cell table, with $\Gamma$, $\eref$, the acquisition--conversion estimates, cost and time, is Table~\ref{tab:cells} (Appendix~\ref{app:tables}).
+
+\paragraph{With code, the strong models beat the reference as run.} In condition B, \m{opus-5-6} solves 19/20 plants at $K=3$ and 15/20 at $K=2$, against the reference's 13/20 and 8/20; \m{sonnet-5-6} 17/20 and 15/20; \m{opus-5-5} 19/20 and 13/20. Pooled over the two tiers, all three beat the reference on paired plants after Holm correction: \m{opus-5-6} won 13 tasks and lost none ($p_{\mathrm{Holm}}=0.00098$), \m{sonnet-5-6} 12 and 1 ($0.010$), \m{opus-5-5} 14 and 3 ($0.025$). In control units, the best cells reach $\Gamma=5.98$ bits at $K=3$ (reference 5.44) and 5.64 bits at $K=2$ (reference 4.74), i.e.\ $\eref=1.10$ and 1.19; $\log_2(1/s_0)=6.07$ bits is the most any agent can have. Per tier the same comparisons have 20 pairs and do not survive Holm correction individually (smallest $p_{\mathrm{Holm}}=0.0625$ for \m{sonnet-5-6} and \m{opus-5-6} at $K=2$, each 7 tasks won and 0 lost), so the claim rests on the pooled test. Two qualifications follow from Section~\ref{sec:acq}. The reference's realized 21/40 is an unlucky draw from its own posterior (posterior-expected success 0.65 pooled); against a re-conversion of the reference's own observations, which happens to realize 28/40, the strong B models stay ahead on paired tasks (6/0, 6/2, 7/3) but not significantly after Holm correction. On the posterior scale, which removes this luck, they remain above it: posterior success of their submitted designs 0.80--0.90 against the reference's 0.65. And because the reference is a myopic grid-restricted designer (Section~\ref{sec:noceiling}), all of this says that these agents chose better experiments and better designs than that procedure, not that they are near the attainable optimum.
+
+\paragraph{Without code, they match it.} In condition A the same three models solve 0.50--0.625 of the 40 tasks, within 0.1 of the reference (won/lost 6/6, 7/3, 7/8; all $p_{\mathrm{Holm}}=1$). Reasoning alone, with two or three frequency readings, they design by hand from a fitted low-order model and margin rules, and do about as well as a particle-posterior grid search.
+
+\paragraph{The scratchpad helps every model that can use it.} Pooled over the tiers (paired by tier and plant), B is better than A for \m{haiku-5-5} (tasks solved only in A / only in B: 1/13, $p_{\mathrm{Holm}}=0.0092$), \m{sonnet-5-6} (2/13, 0.030), \m{opus-5-5} (3/15, 0.030) and \m{opus-5-6} (2/11, 0.045); never significantly the other way. Per cell only \m{haiku-5-5} at $K=3$ survives Holm correction (0.10$\to$0.65, 0/11 discordant, $p_{\mathrm{Holm}}=0.0049$), with \m{opus-5-5} at $K=3$ (0.60$\to$0.95, 0/7, $p_{\mathrm{Holm}}=0.062$) the next. \m{haiku-5-5} gains at $K=3$ but hardly at $K=2$ (0.10$\to$0.15), where it spent the most wall time of any cell (2214~s per task) on code that did not pay off.
+
+\paragraph{The smallest model without extended thinking fails every task.} \m{haiku-4-5} (no thinking) solves 0 of its 80 tasks, in both conditions and both tiers; its failures are qualitatively different (Section~\ref{sec:anatomy}). Within each cell, every significant model contrast (exact McNemar, Holm over 10 pairs) involves one of the two Haiku models: \m{haiku-4-5} is below all three of \m{sonnet-5-6}, \m{opus-5-6}, \m{opus-5-5} in three of the four tier--condition cells and below \m{opus-5-6} in all four; \m{haiku-5-5} is below \m{sonnet-5-6} and \m{opus-5-6} in A at $K=3$, below \m{opus-5-6} in A at $K=2$ and below all three in B at $K=2$, and above \m{haiku-4-5} in B at $K=3$.\footnote{Per-cell contrasts: \file{exp/p2x/RESULTS.md}, Section ``P2b control''.} The three strong configurations are never separated from one another in any cell.
+
+\paragraph{Tiers.} Going from $K=3$ to $K=2$ costs the reference 5 of 20 plants (0.65$\to$0.40). It costs the strong B players less: \m{sonnet-5-6} 2, \m{opus-5-6} 4, \m{opus-5-5} 6; their advantage over the reference is therefore larger at the smaller budget ($\eref=1.19$, 1.19, 1.15 at $K=2$ vs 1.07, 1.10, 1.10 at $K=3$). In A the drop is larger for \m{sonnet-5-6} (0.65$\to$0.40) and \m{opus-5-5} (0.60$\to$0.40) than for \m{opus-5-6} (0.70$\to$0.55).
+
+\paragraph{Cost.} The 400 control tasks cost \$58.06 at list price. Success did not scale with spend across models: \m{sonnet-5-6} reached 32/40 in B for \$1.53 (\$0.038 per task), \m{opus-5-5} the same 32/40 for \$30.41 (\$0.51 and \$1.01 per task at $K=3$ and 2), and \m{opus-5-6} 34/40 for \$6.81. Condition B was cheaper than A only for \m{sonnet-5-6} (\$1.53 vs \$1.88 for 40 tasks) and 1.7 to 4.1 times more expensive for the others (Table~\ref{tab:cells}); \citet{companionP4} prices the computation these differences buy.

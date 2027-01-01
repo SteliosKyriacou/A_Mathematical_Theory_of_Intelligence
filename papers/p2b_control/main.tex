@@ -1,0 +1,127 @@
+% ---- Build variants -------------------------------------------------------
+% main.tex            -> main.pdf            : full, non-anonymous version (JMLR style; human author + Claude agent
+%                                              roles, as in the companion papers)
+% main_submission.tex -> main_submission.pdf : ANONYMIZED TMLR submission (official tmlr.sty, anonymous mode);
+%                                              defines \submissionbuild before \input{main}
+\newif\ifsubmission
+\submissionfalse
+\ifdefined\submissionbuild \submissiontrue \fi
+
+\ifsubmission
+\documentclass[10pt]{article}
+\usepackage{tmlr}
+\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\else
+\documentclass[twoside,11pt]{article}
+% JMLR style (jmlr2e.sty from https://github.com/JmlrOrg/jmlr-style-file); 'preprint' removes the volume header.
+\usepackage[preprint]{jmlr2e}
+\fi
+
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{makecell}
+\usepackage{url}
+\usepackage[htt]{hyphenat}
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 4pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.80, BoldFont=DejaVuSansMono-Bold.ttf]
+
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\Rmax}{R_{\max}}
+\newcommand{\eref}{\varepsilon_{\mathrm{ref}}}
+\newcommand{\sref}{s_{\mathrm{ref}}}
+\newcommand{\Gref}{\Gamma_{\mathrm{ref}}}
+\newcommand{\m}[1]{\texttt{#1}}
+\input{title}
+
+\ifsubmission
+\newcommand{\repo}{the anonymized code and data archive supplied as supplementary material (a public repository will be linked on acceptance)}
+\else
+\newcommand{\repo}{the public repository \url{https://github.com/SteliosKyriacou/A_Mathematical_Theory_of_Intelligence}}
+\ShortHeadings{Tuning an Unknown Plant from Two or Three Experiments}{Kyriacou and Claude}
+\firstpageno{1}
+\fi
+
+\newcommand{\aimark}{\textsuperscript{$\ast$}}
+
+\begin{document}
+
+\title{\ptitle}
+
+\ifsubmission
+\author{}
+\else
+\author{\name Stylianos Kyriacou \\
+       \addr \url{https://stylianoskyriacou.ai/}, Palo Alto, CA, USA
+       \AND
+       \begin{tabular}{@{}l@{\hspace{0.9em}}l@{\hspace{0.9em}}l@{}}
+       \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark\\
+       \addr orchestrating agent & \addr experiment and campaign agents & \addr analysis and manuscript agent
+       \end{tabular}}
+\fi
+
+\ifsubmission\else\editor{}\fi
+
+\maketitle
+
+\ifsubmission\else
+\begingroup\renewcommand{\thefootnote}{$\ast$}%
+\footnotetext{AI system (Claude, Anthropic; model \texttt{claude-opus-5-5}). Listed as an author at the direction of the human author to reflect its contribution; the human author takes responsibility for the work. Contributions are itemized in the Author Contributions section.}%
+\endgroup
+\fi
+
+\input{sec_abstract}
+
+\ifsubmission\else
+\begin{keywords}
+  agent evaluation, PID control, system identification, Bayesian experimental design, hidden-world tasks, large language models, tool use
+\end{keywords}
+\fi
+
+\input{sec_intro}
+\input{sec_task}
+\input{sec_protocol}
+\input{sec_results}
+\input{sec_anatomy}
+\input{sec_acq}
+\input{sec_audit}
+\input{sec_discussion}
+
+\input{sec_ethics}
+\input{sec_contrib}
+
+\ifsubmission\else
+\acks{The 61 Claude subject sessions of the control family (60 player-sessions, one resumed; and the 260 sessions of the other four families of the same campaign) were experimental subjects: they were blind to the study, its hypotheses, this paper and the repository, and they are not authors. No external funding was received. \emph{Competing interests:} the human author is a co-founder of Saisho.ai, which develops AI models for drug-development decision support; no Saisho.ai product is evaluated in this paper, and the author declares no other competing interests. The evaluated models are products of Anthropic, whose model Claude also contributed to this work; Anthropic had no role in the design, analysis or reporting.}
+\fi
+
+\input{sec_repro}
+
+\appendix
+\input{app_rules}
+\input{app_tables}
+\input{app_figs}
+
+\clearpage
+\vskip 0.2in
+\ifsubmission
+\bibliographystyle{tmlr}
+{\small\bibliography{refs,companions_anon}}
+\else
+{\small\bibliography{refs,companions_full}}
+\fi
+
+\end{document}

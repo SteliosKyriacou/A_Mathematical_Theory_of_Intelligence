@@ -1,0 +1,53 @@
+\section{Task Family, Hard Tiers and References}
+\label{sec:task}
+
+\subsection{The control family}
+
+The family is specified in full in the companion benchmark paper \citep[Appendix ``Control'']{companionP2}; the rules served to the players are summarized in Appendix~\ref{app:rules}. We restate what the results depend on.
+
+\paragraph{World and prior.} Each task hides a plant
+\begin{equation}\label{eq:plant}
+G(s)=\frac{k\,N(s)\,e^{-\tau s}}{(T_1s+1)(T_2s+1)}\,R(s),\qquad N(s)=1-s/z,\quad R(s)=\frac{\omega_r^2}{s^2+2\zeta_r\omega_rs+\omega_r^2},
+\end{equation}
+with $k\sim\mathrm{logU}[0.1,10]$, $T_1\sim\mathrm{logU}[0.5,20]$~s, $T_2=r_2T_1$, $r_2\sim\mathrm{logU}[0.05,0.5]$, $\tau\sim\mathrm{logU}[0.05,2]$~s (rounded to 0.01~s), the resonance $R$ present with probability 0.3 ($\omega_r\sim\mathrm{logU}[0.5,5]$~rad/s, $\zeta_r\sim\mathrm{logU}[0.03,0.3]$) and the right-half-plane (RHP) zero $N$ with probability 0.25 ($z\sim\mathrm{logU}[0.2,2]$~rad/s), all independent, and plants whose best reference settling time $T^*$ exceeds 100~s redrawn. The prior is published in the rules; the parameters of each task are not.
+
+\paragraph{Experiments.} A \emph{frequency test} at a chosen $\omega\in[0.01,100]$~rad/s returns $20\log_{10}|G(j\omega)|$ rounded to 1~dB (clipped to $[-60,20]$~dB) and $\arg G(j\omega)$ rounded to $10^\circ$ and known only modulo $360^\circ$: $83\times36=2988$ outcomes, 11.54 bits. A \emph{step test} at a chosen $t\in[0,200]$~s returns the open-loop unit-step response rounded to 0.05 (clipped to $[-2,10]$): 243 outcomes, 7.92 bits. Experiments are exact and deterministic; repeating one wastes budget.
+
+\paragraph{Design and success.} The player submits $C(s)=K_p+K_i/s+K_ds/(T_fs+1)$ within published bounds (integral action required; $K_p+K_d/T_f\le200$). The design succeeds iff, on the true plant with unity feedback and a unit reference step, (i) overshoot $\le10\%$, (ii) the output stays within 2\% of the reference from $T_s$ on, (iii) the gain margin is at least 6~dB at every phase crossover and (iv) the phase margin at least $45^\circ$ at every gain crossover. The settling bound $T_s=1.5\,T^*$ (rounded up to 0.1~s) is plant-specific: $T^*$ is the shortest settling time any design of a published 6364-design reference grid achieves on that plant while meeting (i), (iii) and (iv); it is revealed only after submission. The numerics (exact zero-order-hold plant with exact delay, Tustin controller, 0.01~s step on $[0,300]$~s, margins on 3000 log-spaced frequencies) are part of the rules, so a player can in principle reproduce the grader exactly.
+
+\paragraph{Blind value.} The best design chosen without experiments succeeds on $s_0=0.0149$ of prior plants (95\% CI 0.0116--0.0192; held-out estimate over 11,891 prior plants; a continuous search found nothing better out of sample; \citealp{companionP2}). The maximum attainable control is therefore $\log_2(1/s_0)=6.07$ bits, and the campaign analysis uses $s_0=0.015$.
+
+\subsection{Why the ceiling does not bind, and what replaces it}
+\label{sec:noceiling}
+
+For any agent with $K$ adaptive experiments, the success is at most $\min(1,2^{\Rmax}s_0)$ with $\Rmax=\min(K\log_2\max_q|O_q|,\log_2|\mathrm{supp}\,\pi|)$ \citep{alvim2012gain,companionP1}. Here $\Rmax=34.6$ bits at $K=3$ and 23.1 bits at $K=2$, and even one frequency test (11.54 bits) or one step test (7.92 bits) exceeds $\log_2(1/s_0)$; the ceiling is 1 at every $K\ge1$. Coarser experiments (pass/fail probes) would make it bind, but they are not what an engineer runs, and we did not implement them. The ceiling therefore plays no role in grading; it remains a consistency check only at $K=0$.
+
+What replaces it is a reference ladder. The \emph{information-greedy reference} \citep{companionP2} chooses each experiment to maximize the entropy of its quantized outcome under a particle posterior (64--400 particles, tempered MCMC on the quantization-cell likelihood, with candidates 33 log-spaced frequencies and 24 log-spaced step times), and then submits the \emph{posterior design}: the reference-grid design that succeeds on the most posterior particles. It is a myopic, grid-restricted Bayesian designer, so its success $\sref\le s^*_K$ is a lower bound on the attainable success; an agent can beat it by choosing better experiments, by inferring better, or by designing off the grid. We report the reference's control $\Gref=\log_2(\sref/s_0)$ and an agent's ratio $\eref=\Gamma/\Gref$; $\eref>1$ means ``better than this reference'', not ``better than optimal''.
+
+\subsection{Tiers and the reference ladder}
+
+\begin{table}[t]
+\centering
+\caption{Reference ladder of the control family (no AI players). Set p2b: the 20 evaluation tasks; calibration: 60 independent calibration plants (budget ladder of the companion paper on its first 30 plants in the lower rows). Classical engineers at $K=10$ from \citet{companionP2}: Ziegler--Nichols and Tyreus--Luyben tuning after a bisection search for the phase crossover; SIMC PI tuning after a two-point step fit. Sources: \file{exp/p2x/PLAN.md}, \file{exp/p2x/out/ladders.json}, \file{exp/p2x/revealed/p2b/p2x\_ref\_runs.jsonl}, \file{exp/eng/control/out/analysis.json}.}
+\label{tab:ladder}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\toprule
+agent & $K$ & set p2b (20) & calibration & $\Gamma$ (bits, set)\\
+\midrule
+blind $s_0$ design & 0 & -- & 0.0149 (prior) & 0\\
+info-greedy + posterior design & 1 & 2/20 = 0.10 & 6/60 = 0.10 & 2.74\\
+info-greedy + posterior design & \textbf{2} (secondary) & 8/20 = 0.40 & 22/60 = 0.37 & 4.74\\
+info-greedy + posterior design & \textbf{3} (primary) & 13/20 = 0.65 & 42/60 = 0.70 & 5.44\\
+\midrule
+info-greedy + posterior design & 10 & -- & 57/60 (P2 set 20/20) & 6.01 (pooled)\\
+random + posterior design & 10 & -- & 43/60 (P2 set 14/20) & 5.58 (pooled)\\
+SIMC (step fit) & 10 & -- & 1/60 (P2 set 2/20) & 1.33 (pooled)\\
+Ziegler--Nichols / Tyreus--Luyben & 10 & -- & 0/60 (P2 set 0/20) & $-\infty$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ladder} shows the ladder. One experiment buys little (0.10), two buy 0.37--0.40 and three 0.65--0.70, so the hard tiers sit inside the 0.4--0.8 band in which the reference neither saturates nor fails. The evaluation set p2b is close to the calibration plants at both budgets (0.65 vs 0.70; 0.40 vs 0.37). The classical tuning rules are not competitive even with ten experiments: they target a generic robustness--speed trade-off \citep{ziegler1942optimum,tyreus1992tuning,skogestad2003simple}, whereas the specification here asks for a settling time within 50\% of the best reference-grid design on that particular plant \emph{and} both margins \emph{and} low overshoot. With two or three experiments they cannot even complete their identification procedures (a bisection for the phase crossover takes about five frequency tests). We do not run them at $K\le3$ and do not use them as references; they explain why the family needs model-based design rather than a tuning table.
+
+The tiers share the set: each task is played at $K=3$ by one group of players and at $K=2$ by another, so tier contrasts are paired by plant.
