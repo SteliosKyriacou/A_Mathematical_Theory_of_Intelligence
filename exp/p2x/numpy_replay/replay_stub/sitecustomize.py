@@ -167,3 +167,19 @@ def check_output(cmd, *a, **k):
 
 
 subprocess.run, subprocess.check_output = run, check_output
+
+
+# Round-2 addition: cap the size of every multiprocessing pool a player script creates (REPLAY_MAX_PROCS), so that
+# several replays can share the host within a fixed worker budget.  The players' drivers split their work into chunks
+# whose number does not depend on the pool size and collect results with Pool.map (order-preserving), so the pool size
+# does not change any computed value.
+import multiprocessing.pool as _mpp
+_CAP = int(os.environ.get("REPLAY_MAX_PROCS", "0") or 0)
+if _CAP > 0:
+    _pool_init = _mpp.Pool.__init__
+
+    def _capped_init(self, processes=None, *a, **k):
+        processes = min(processes or os.cpu_count() or 1, _CAP)
+        _pool_init(self, processes, *a, **k)
+
+    _mpp.Pool.__init__ = _capped_init

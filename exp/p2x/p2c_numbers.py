@@ -287,6 +287,8 @@ def main():
     res["cost_by_model"] = {SHORT[m]: float(sum(c["cost_usd"] for c in cells if c["model"] == m)) for m in MODELS.values()}
     res["cost_by_cond"] = {cond: float(sum(c["cost_usd"] for c in cells if c["cond"] == cond)) for cond in "AB"}
     res["rev1"] = rev1(vec, tasks, sub, post, games)
+    if "_rev2" in res["rev1"]:
+        res["rev2"] = res["rev1"].pop("_rev2")
     os.makedirs(os.path.dirname(DST), exist_ok=True)
     json.dump(res, open(DST, "w"), indent=1, default=float)
     print("wrote", DST)
@@ -539,6 +541,135 @@ def rev1(vec, tasks, sub, post, games):
         for x, ph in zip(bp, holm([x["p"] for x in bp])):
             x["p_holm_B_cells"] = ph
     R["vs_reference_posterior"] = pe
+    R["_rev2"] = rev2(rows, P, post, gp, tids, ms)
+    return R
+
+
+# ==================================================================== round-2 revision analyses (review R2)
+def rev2(rows, P, post, gp, tids, ms):
+    """R2 item 1: the feasibility-conditioned scale next to the uniform-on-C scale; item 2: Monte Carlo clamp and
+    exact validation; item 4: task-level test of 'Bayes design on A data vs own'.
+
+    Conditioned scale: a posterior quantity divided by the feasible fraction f of the consistent set C (true worlds are
+    drawn from feasible worlds only).  f is exact (f_C) for games with |C| <= 1000 and, for the Monte Carlo games, the
+    feasible fraction of the 60-world stage-A sample (f_hat_A; unbiased but noisy).  The Bayes argmax is the same on
+    both scales.  Reference: exact conditioned value where exact, acq_uncond / f_hat_A otherwise (all 20 tasks).
+    """
+    R = {"scale_note": "cond = uncond / f; f = f_C (exact games) or f_hat_A (MC games, 60-world stage-A sample)"}
+    gq = {}
+    for r in rows:
+        k = (r["player"], r["task"])
+        pr, x = post[k], gp[k]
+        f = pr["f_C"] if r["exact"] else x["f_hat_A"]
+        r["f"] = f
+        r["acq_c"] = r["acq"] / f if f > 0 else float("nan")
+        r["conv_c"] = r["conv"] / f if f > 0 else float("nan")
+        r["blind_c"] = r["blind"] / f if f > 0 else float("nan")
+        r["clamped"] = (not r["exact"]) and r["conv"] > x["mc_out"]
+        gq[k] = r
+    R["n_f_zero"] = int(sum(not r["f"] > 0 for r in rows))
+    ref_u, ref_c, ref_f = {}, {}, {}
+    for rr in P["ref"]:
+        for K in ("3", "4"):
+            v = rr["K"][K]
+            ref_u[(rr["instance"], int(K))] = v["acq_uncond"]
+            if v.get("acq_exact"):
+                ref_c[(rr["instance"], int(K))] = v["acq"]
+                ref_f[(rr["instance"], int(K))] = v["f_C"]
+            else:
+                ref_c[(rr["instance"], int(K))] = v["acq_uncond"] / v["f_hat_A"]
+                ref_f[(rr["instance"], int(K))] = v["f_hat_A"]
+    R["reference"] = {str(K): {"post_uncond": float(np.mean([ref_u[(t, K)] for t in tids])),
+                               "post_cond": float(np.mean([ref_c[(t, K)] for t in tids])),
+                               "mean_f": float(np.mean([ref_f[(t, K)] for t in tids])),
+                               "n_exact": int(sum(bool(rr["K"][str(K)].get("acq_exact")) for rr in P["ref"])),
+                               "realised": float(np.mean([rr["K"][str(K)]["ref_success"] for rr in P["ref"]]))}
+                      for K in (3, 4)}
+    # per cell, both scales against the reference (paired per task, Wilcoxon over tasks, Holm over the 5 B cells)
+    pe = []
+    for tr, K in (("a", 4), ("b", 3)):
+        for m in ms:
+            for cond in "AB":
+                xs = {r["task"]: r for r in rows if r["model"] == SHORT[m] and r["tier"] == tr and r["cond"] == cond}
+                ts = [t for t in tids if t in xs]
+                if not ts:
+                    continue
+                du = [xs[t]["acq"] - ref_u[(t, K)] for t in ts]
+                dc = [xs[t]["acq_c"] - ref_c[(t, K)] for t in ts]
+                pe.append({"tier": tr, "K": K, "model": SHORT[m], "cond": cond, "n": len(ts),
+                           "acq_uncond": float(np.mean([xs[t]["acq"] for t in ts])),
+                           "ref_uncond": float(np.mean([ref_u[(t, K)] for t in ts])),
+                           "acq_cond": float(np.mean([xs[t]["acq_c"] for t in ts])),
+                           "ref_cond": float(np.mean([ref_c[(t, K)] for t in ts])),
+                           "mean_f": float(np.mean([xs[t]["f"] for t in ts])),
+                           "conv_cond": float(np.mean([xs[t]["conv_c"] for t in ts])),
+                           "realised": float(np.mean([xs[t]["success"] for t in ts])),
+                           "test_uncond": _wilcoxon(du), "test_cond": _wilcoxon(dc)})
+        for sc in ("test_uncond", "test_cond"):
+            bp = [x for x in pe if x["tier"] == tr and x["cond"] == "B"]
+            for x, ph in zip(bp, holm([x[sc]["p"] for x in bp])):
+                x[sc]["p_holm_B_cells"] = ph
+    R["vs_reference_both_scales"] = pe
+    # calibration of the conditioned scale against realized success
+    cal = {}
+    for cond in "AB":
+        for lab, filt in (("all", lambda r: True), ("exact", lambda r: r["exact"]), ("mc", lambda r: not r["exact"])):
+            xs = [r for r in rows if r["cond"] == cond and filt(r)]
+            cal[f"{cond}/{lab}"] = {"n": len(xs), "conv_cond": float(np.nanmean([r["conv_c"] for r in xs])),
+                                    "conv_uncond": float(np.mean([r["conv"] for r in xs])),
+                                    "realised": float(np.mean([r["success"] for r in xs])),
+                                    "acq_cond": float(np.nanmean([r["acq_c"] for r in xs])),
+                                    "acq_uncond": float(np.mean([r["acq"] for r in xs])),
+                                    "blind_cond": float(np.nanmean([r["blind_c"] for r in xs])),
+                                    "mean_f": float(np.mean([r["f"] for r in xs]))}
+    R["calibration_cond"] = cal
+    # conditioned versions of the pooled split (for the text)
+    sp = {}
+    for cond in "AB":
+        for tr in ("a", "b", None):
+            xs = [r for r in rows if r["cond"] == cond and (tr is None or r["tier"] == tr)]
+            K = {"a": 4, "b": 3}.get(tr)
+            ra = [ref_c[(r["task"], KT[r["tier"]])] for r in xs]
+            short = [a - r["acq_c"] for a, r in zip(ra, xs)]
+            closs = [r["acq_c"] - r["conv_c"] for r in xs]
+            bt = defaultdict(list)
+            for r, a_, c_ in zip(xs, short, closs):
+                bt[r["task"]].append(c_ - a_)
+            sp[f"{cond}/{tr or 'all'}"] = {"acq_cond": float(np.nanmean([r["acq_c"] for r in xs])),
+                                          "conv_cond": float(np.nanmean([r["conv_c"] for r in xs])),
+                                          "ref_acq_cond": float(np.mean(ra)), "K": K,
+                                          "acq_shortfall_cond": float(np.mean(short)),
+                                          "conv_loss_cond": float(np.mean(closs)),
+                                          "conv_kept_frac_cond": float(np.mean([r["conv_c"] for r in xs]) /
+                                                                       np.mean([r["acq_c"] for r in xs])),
+                                          "task_wilcoxon_convloss_minus_acqshort":
+                                              _wilcoxon([float(np.mean(v)) for v in bt.values()])}
+    R["split_cond"] = sp
+    # MC clamp (acquisition set to the submitted design's value when the MC estimate falls below it)
+    R["mc_clamp"] = {cond: {"n_mc": int(sum((not r["exact"]) for r in rows if r["cond"] == cond)),
+                            "n_clamped": int(sum(r["clamped"] for r in rows if r["cond"] == cond))} for cond in "AB"}
+    R["mc_clamp"]["per_cell_B"] = {f"{SHORT[m]}/{tr}": {"n_mc": int(sum((not r["exact"]) for r in rows if r["cond"] == "B"
+                                                                      and r["model"] == SHORT[m] and r["tier"] == tr)),
+                                                       "n_clamped": int(sum(r["clamped"] for r in rows if r["cond"] == "B"
+                                                                            and r["model"] == SHORT[m] and r["tier"] == tr))}
+                                   for m in ms for tr in "ab"}
+    # item 4: Bayes design on A players' own data vs their own designs, per task (10 A games per task)
+    for lab, filt in (("all", lambda r: True), ("exact", lambda r: r["exact"])):
+        bt, ot = defaultdict(int), defaultdict(int)
+        for r in rows:
+            if r["cond"] == "A" and filt(r):
+                bt[r["task"]] += r["bayes_truth"]
+                ot[r["task"]] += r["success"]
+        d = [bt[t] - ot[t] for t in tids]
+        R[f"bayes_vs_own_A_tasks_{lab}"] = {"bayes_per_task": [bt[t] for t in tids], "own_per_task": [ot[t] for t in tids],
+                                            "bayes": int(sum(bt.values())), "own": int(sum(ot.values())),
+                                            "sign": _sign(d), "wilcoxon": _wilcoxon(d),
+                                            "diff_ci95_task_boot": _boot(lambda i: float(np.sum(np.array(d)[i])) /
+                                                                          max(1, sum(1 for r in rows if r["cond"] == "A" and filt(r))), len(tids))}
+    # item 2: validation of the Monte Carlo estimator on exact games (p2c_r2_mccheck.py)
+    mp_ = os.path.join(OUT, "analysis", "hydraulics", "p2c_r2_mccheck.json")
+    if os.path.exists(mp_):
+        R["mc_validation"] = json.load(open(mp_)).get("summary")
     return R
 
 

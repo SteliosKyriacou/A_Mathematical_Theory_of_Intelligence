@@ -1,0 +1,18 @@
+$ run_task.py fn10 query
+posterior size 105312
+{'task': 'fn10', 'player': 'h5bB1', 'close': ['P6', 'P15'], 'pump_speed': 1.15, 'tcv': 0, 'node': 'J4'} {'valid': True, 'task': 'fn10', 'query': {'close': ['P6', 'P15'], 'pump_speed': 1.15, 'tcv': 0, 'node': 'J4'}, 'reading': 1, 'pressure_interval_m': [4.0, 8.0], 'queries_used': 1, 'queries_left': 2, 'leakage_bits_used': 4.0}
+hist [(((5, 14), 1.15, 0), 3, 1)]
+# exit 0 after 2 s
+$ run_task.py fn10 query
+posterior size 712
+cfg press 184.82032918930054
+v1 716.6502110958099
+current best (no exp) 0.2050561797752809
+V1 ((4, 7), 1.2, 0) J10 0.3933
+V1 ((4, 7), 1.2, 6) J10 0.3904
+V1 ((4, 7), 1.2, 9) J10 0.3876
+V1 ((5, 9), 1.15, 6) J10 0.382
+V1 ((5, 9), 1.15, 0) J10 0.3792
+V1 ((5, 14), 1.2, 0) J2 0.375
+V1 ((5, 9), 1.2, 9) J10 0.375
+V1 ((4, 14), 1.15, 0) J6 0.375

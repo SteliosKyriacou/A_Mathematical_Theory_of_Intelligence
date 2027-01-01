@@ -1,0 +1,5 @@
+{"ep": "query", "task": "fn16", "n": 0, "asked": {"task": "fn16", "player": "h5aB2", "close": ["P7", "P15"], "pump_speed": 1.1, "tcv": 0, "node": "J2"}, "match": true, "reading": 9}
+{"ep": "query", "task": "fn16", "n": 1, "asked": {"task": "fn16", "player": "h5aB2", "close": ["P8", "P10"], "pump_speed": 1.2, "tcv": 4, "node": "J12"}, "match": true, "reading": 0}
+{"ep": "query", "task": "fn16", "n": 2, "asked": {"task": "fn16", "player": "h5aB2", "close": ["P2", "P15"], "pump_speed": 1.1, "tcv": 0, "node": "J6"}, "match": true, "reading": 5}
+{"ep": "query", "task": "fn16", "n": 3, "asked": {"task": "fn16", "player": "h5aB2", "close": ["P6", "P10"], "pump_speed": 1.2, "tcv": 9, "node": "J7"}, "match": true, "reading": 10}
+{"ep": "submit", "task": "fn16", "asked": {"task": "fn16", "player": "h5aB2", "upgrades": [{"pipe": "P2", "diameter_mm": 350}, {"pipe": "P14", "diameter_mm": 200}], "pump_speed": 0.98}, "recorded": {"upgrades": [{"pipe": "P2", "diameter_mm": 350}, {"pipe": "P14", "diameter_mm": 200}], "pump_speed": 0.98}, "match": true}

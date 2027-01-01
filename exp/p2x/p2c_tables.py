@@ -109,20 +109,23 @@ def acq_table():
 
 
 def vsref_table():
-    """B cells against the reference on the same tasks: realised (exact McNemar) and posterior-expected (Wilcoxon)."""
+    """B cells against the reference on the same tasks: realised (exact McNemar) and posterior-expected acquisition
+    (Wilcoxon over tasks) on both posterior scales (R2 item 1): uniform on C, and feasibility-conditioned."""
     real = {(x["tier"], x["model"], x["cond"]): x for x in R1["vs_reference_realised"]}
-    post = {(x["tier"], x["model"], x["cond"]): x for x in R1.get("vs_reference_posterior", [])}
+    post = {(x["tier"], x["model"], x["cond"]): x for x in N.get("rev2", {}).get("vs_reference_both_scales", [])}
     out = []
     for tier, K in (("a", 4), ("b", 3)):
         if tier == "b":
             out.append("\\addlinespace[2pt]")
         for m in MS:
             r, p = real[(tier, m, "B")], post.get((tier, m, "B"), {})
-            out.append(" & ".join([str(K), m, f"{r['k']}/20 vs {r['k_ref']}/20", f"{r['only_model']}/{r['only_ref']}",
-                                   pv(r["p_holm_B_cells"]), f2(p.get("acq")), f2(p.get("ref_acq")),
-                                   f"{p.get('mean_diff', float('nan')):+.2f}" if p else "--",
-                                   f"{p.get('n_pos', 0)}/{p.get('n_neg', 0)}" if p else "--",
-                                   pv(p.get("p_holm_B_cells")) if p else "--"]) + "\\\\")
+            row = [str(K), m, f"{r['k']}/20 vs {r['k_ref']}/20", f"{r['only_model']}/{r['only_ref']}",
+                   pv(r["p_holm_B_cells"])]
+            for sc, tk in (("uncond", "test_uncond"), ("cond", "test_cond")):
+                t = p.get(tk, {})
+                row += [f2(p.get(f"acq_{sc}")), f2(p.get(f"ref_{sc}")), f"{t.get('n_pos', 0)}/{t.get('n_neg', 0)}",
+                        pv(t.get("p_holm_B_cells"))]
+            out.append(" & ".join(row) + "\\\\")
     open(os.path.join(DST, "vsref.tex"), "w").write("\n".join(out) + "\n")
 
 

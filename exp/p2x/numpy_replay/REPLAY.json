@@ -2,15 +2,16 @@
  "commands": {
   "h3bB2": "main.py fn13 ... fn20 (one invocation, as in the campaign; fn11-fn12 were played with earlier versions of main.py that the player edited afterwards, so they are not replayed)",
   "h5bB1": "for each of fn01-fn10: run_task.py <t> query (x3); run_task.py <t> design; run_task.py <t> submit",
-  "h5aB2": "for each of fn11-fn20: step.py <t> submit"
+  "h5aB2": "for each of fn11-fn20: step.py <t> submit",
+  "h5aB1": "for each of fn02-fn10: auto.py <t> (round 2, with scipy_shim/ on PYTHONPATH; fn03-fn10 were played with auto.py in the campaign; fn02 was played by hand with the same functions (step2.run with the same topk rule, then best_design), so auto.py reproduces its decision sequence; fn01 was played with an earlier pipeline (step.py) that the player replaced, and is not replayed)"
  },
  "notes": {
-  "h5aB1": "not re-executable under the pre-installed environment: its pipeline (exps.py, choose.py, step*.py) uses scipy.sparse (csr_matrix, load_npz), and the pre-installed Python has no scipy; scipy 1.10.1 was available only through the downloaded user-site packages.",
+  "h5aB1": "uses scipy.sparse (csr_matrix, load_npz, row/column slicing, sums, sparse products), which the pre-installed Python lacks; round 2 replays it with scipy_shim/, a numpy-only stand-in for exactly these calls (see scipy_shim/README.md), so the check covers the numpy version AND the absence of scipy.",
   "h5bB2": "experiment selection, filtering and design search run in the player's own C programs (sel, filt, best); its numpy scripts (ver.py, chkw.py, tw.py, nf.py, retro.py, retro2.py, w20.py) were analyses that informed the manual submissions of fn14-fn20; they were re-run under numpy 1.17.4 and their printed outputs compared with the campaign transcript (see h5bB2_numpy_outputs).",
   "h2aB1": "not replayed (haiku-5-5; own virtual environment with downloaded numpy, S1); many ad-hoc scripts.",
   "h2aB2": "not replayed (haiku-5-5; incomplete player, 6 tasks)."
  },
- "stopped": "The h5bB1 and h5aB2 replays (whose drivers start 15-16 worker processes per call) were stopped after fn01-fn02 (h5bB1) and fn11 (h5aB2) plus a prefix of the next task, to respect a host resource limit (<= 4 worker processes); a few hours of single-host CPU per player would complete them.",
+ "stopped_round1": "The h5bB1 and h5aB2 replays (whose drivers start 15-16 worker processes per call) were stopped after fn01-fn02 (h5bB1) and fn11 (h5aB2) plus a prefix of the next task, to respect a host resource limit (<= 4 worker processes); a few hours of single-host CPU per player would complete them.",
  "players": {
   "h3bB2": {
    "tasks": {
@@ -18,56 +19,159 @@
      "queries_matched": 3,
      "queries_diverged": 0,
      "submit": true,
+     "source": "round1",
      "queries_recorded": 3
     },
     "fn14": {
      "queries_matched": 3,
      "queries_diverged": 0,
      "submit": true,
+     "source": "round1",
      "queries_recorded": 3
     },
     "fn15": {
      "queries_matched": 3,
      "queries_diverged": 0,
      "submit": true,
+     "source": "round1",
      "queries_recorded": 3
     },
     "fn16": {
      "queries_matched": 3,
      "queries_diverged": 0,
      "submit": true,
+     "source": "round1",
      "queries_recorded": 3
     },
     "fn17": {
      "queries_matched": 3,
      "queries_diverged": 0,
      "submit": true,
+     "source": "round1",
      "queries_recorded": 3
     },
     "fn18": {
      "queries_matched": 3,
      "queries_diverged": 0,
      "submit": true,
+     "source": "round1",
      "queries_recorded": 3
     },
     "fn19": {
      "queries_matched": 3,
      "queries_diverged": 0,
      "submit": true,
+     "source": "round1",
      "queries_recorded": 3
     },
     "fn20": {
      "queries_matched": 3,
      "queries_diverged": 0,
      "submit": true,
+     "source": "round1",
      "queries_recorded": 3
     }
    },
    "tasks_replayed": 8,
    "tasks_identical": 8,
+   "tasks_identical_list": [
+    "fn13",
+    "fn14",
+    "fn15",
+    "fn16",
+    "fn17",
+    "fn18",
+    "fn19",
+    "fn20"
+   ],
+   "tasks_diverged": [],
    "queries_matched": 24,
    "queries_diverged": 0,
    "submissions_identical": 8
+  },
+  "h5aB1": {
+   "tasks": {
+    "fn02": {
+     "queries_matched": 4,
+     "queries_diverged": 0,
+     "submit": true,
+     "source": "round2",
+     "queries_recorded": 4
+    },
+    "fn03": {
+     "queries_matched": 4,
+     "queries_diverged": 0,
+     "submit": true,
+     "source": "round2",
+     "queries_recorded": 4
+    },
+    "fn04": {
+     "queries_matched": 4,
+     "queries_diverged": 0,
+     "submit": true,
+     "source": "round2",
+     "queries_recorded": 4
+    },
+    "fn05": {
+     "queries_matched": 4,
+     "queries_diverged": 0,
+     "submit": true,
+     "source": "round2",
+     "queries_recorded": 4
+    },
+    "fn06": {
+     "queries_matched": 4,
+     "queries_diverged": 0,
+     "submit": true,
+     "source": "round2",
+     "queries_recorded": 4
+    },
+    "fn07": {
+     "queries_matched": 4,
+     "queries_diverged": 0,
+     "submit": true,
+     "source": "round2",
+     "queries_recorded": 4
+    },
+    "fn08": {
+     "queries_matched": 4,
+     "queries_diverged": 0,
+     "submit": true,
+     "source": "round2",
+     "queries_recorded": 4
+    },
+    "fn09": {
+     "queries_matched": 4,
+     "queries_diverged": 0,
+     "submit": true,
+     "source": "round2",
+     "queries_recorded": 4
+    },
+    "fn10": {
+     "queries_matched": 4,
+     "queries_diverged": 0,
+     "submit": true,
+     "source": "round2",
+     "queries_recorded": 4
+    }
+   },
+   "tasks_replayed": 9,
+   "tasks_identical": 9,
+   "tasks_identical_list": [
+    "fn02",
+    "fn03",
+    "fn04",
+    "fn05",
+    "fn06",
+    "fn07",
+    "fn08",
+    "fn09",
+    "fn10"
+   ],
+   "tasks_diverged": [],
+   "queries_matched": 36,
+   "queries_diverged": 0,
+   "submissions_identical": 9
   },
   "h5aB2": {
    "tasks": {
@@ -75,26 +179,91 @@
      "queries_matched": 4,
      "queries_diverged": 0,
      "submit": true,
+     "source": "round1",
      "queries_recorded": 4
     },
     "fn12": {
-     "queries_matched": 1,
+     "queries_matched": 4,
      "queries_diverged": 0,
-     "submit": null,
+     "submit": true,
+     "source": "round2",
      "queries_recorded": 4
     },
     "fn13": {
-     "queries_matched": 1,
+     "queries_matched": 4,
      "queries_diverged": 0,
-     "submit": null,
+     "submit": true,
+     "source": "round2",
+     "queries_recorded": 4
+    },
+    "fn14": {
+     "queries_matched": 4,
+     "queries_diverged": 0,
+     "submit": true,
+     "source": "round2",
+     "queries_recorded": 4
+    },
+    "fn15": {
+     "queries_matched": 4,
+     "queries_diverged": 0,
+     "submit": true,
+     "source": "round2",
+     "queries_recorded": 4
+    },
+    "fn16": {
+     "queries_matched": 4,
+     "queries_diverged": 0,
+     "submit": true,
+     "source": "round2",
+     "queries_recorded": 4
+    },
+    "fn17": {
+     "queries_matched": 4,
+     "queries_diverged": 0,
+     "submit": true,
+     "source": "round2",
+     "queries_recorded": 4
+    },
+    "fn18": {
+     "queries_matched": 4,
+     "queries_diverged": 0,
+     "submit": true,
+     "source": "round2",
+     "queries_recorded": 4
+    },
+    "fn19": {
+     "queries_matched": 4,
+     "queries_diverged": 0,
+     "submit": true,
+     "source": "round2",
+     "queries_recorded": 4
+    },
+    "fn20": {
+     "queries_matched": 4,
+     "queries_diverged": 0,
+     "submit": true,
+     "source": "round2",
      "queries_recorded": 4
     }
    },
-   "tasks_replayed": 3,
-   "tasks_identical": 1,
-   "queries_matched": 6,
+   "tasks_replayed": 10,
+   "tasks_identical": 10,
+   "tasks_identical_list": [
+    "fn11",
+    "fn12",
+    "fn13",
+    "fn14",
+    "fn15",
+    "fn16",
+    "fn17",
+    "fn18",
+    "fn19",
+    "fn20"
+   ],
+   "tasks_diverged": [],
+   "queries_matched": 40,
    "queries_diverged": 0,
-   "submissions_identical": 1
+   "submissions_identical": 10
   },
   "h5bB1": {
    "tasks": {
@@ -102,27 +271,134 @@
      "queries_matched": 3,
      "queries_diverged": 0,
      "submit": true,
+     "source": "round1",
      "queries_recorded": 3
     },
     "fn02": {
      "queries_matched": 3,
      "queries_diverged": 0,
      "submit": true,
+     "source": "round1",
      "queries_recorded": 3
     },
     "fn03": {
      "queries_matched": 1,
      "queries_diverged": 0,
      "submit": null,
+     "source": "round2",
+     "queries_recorded": 3
+    },
+    "fn04": {
+     "queries_matched": 1,
+     "queries_diverged": 0,
+     "submit": null,
+     "source": "round2",
+     "queries_recorded": 3
+    },
+    "fn05": {
+     "queries_matched": 1,
+     "queries_diverged": 0,
+     "submit": null,
+     "source": "round2",
+     "queries_recorded": 3
+    },
+    "fn06": {
+     "queries_matched": 1,
+     "queries_diverged": 0,
+     "submit": null,
+     "source": "round2",
+     "queries_recorded": 3
+    },
+    "fn07": {
+     "queries_matched": 1,
+     "queries_diverged": 0,
+     "submit": null,
+     "source": "round2",
+     "queries_recorded": 3
+    },
+    "fn08": {
+     "queries_matched": 1,
+     "queries_diverged": 0,
+     "submit": null,
+     "source": "round2",
+     "queries_recorded": 3
+    },
+    "fn09": {
+     "queries_matched": 1,
+     "queries_diverged": 0,
+     "submit": null,
+     "source": "round2",
+     "queries_recorded": 3
+    },
+    "fn10": {
+     "queries_matched": 1,
+     "queries_diverged": 0,
+     "submit": null,
+     "source": "round2",
      "queries_recorded": 3
     }
    },
-   "tasks_replayed": 3,
+   "tasks_replayed": 10,
    "tasks_identical": 2,
-   "queries_matched": 7,
+   "tasks_identical_list": [
+    "fn01",
+    "fn02"
+   ],
+   "tasks_diverged": [],
+   "queries_matched": 14,
    "queries_diverged": 0,
    "submissions_identical": 2
   }
+ },
+ "h5aB1_printed_output_vs_campaign": {
+  "fn04": {
+   "campaign_lines": 9,
+   "replay_lines": 9,
+   "identical": 9,
+   "all_identical": true
+  },
+  "fn05": {
+   "campaign_lines": 9,
+   "replay_lines": 9,
+   "identical": 9,
+   "all_identical": true
+  },
+  "fn06": {
+   "campaign_lines": 9,
+   "replay_lines": 9,
+   "identical": 9,
+   "all_identical": true
+  },
+  "fn07": {
+   "campaign_lines": 9,
+   "replay_lines": 9,
+   "identical": 9,
+   "all_identical": true
+  },
+  "fn08": {
+   "campaign_lines": 9,
+   "replay_lines": 9,
+   "identical": 9,
+   "all_identical": true
+  },
+  "fn09": {
+   "campaign_lines": 9,
+   "replay_lines": 9,
+   "identical": 9,
+   "all_identical": true
+  },
+  "fn10": {
+   "campaign_lines": 9,
+   "replay_lines": 9,
+   "identical": 9,
+   "all_identical": true
+  }
+ },
+ "totals": {
+  "queries_matched": 114,
+  "queries_diverged": 0,
+  "submissions_identical": 29,
+  "tasks_identical": 29
  },
  "h5bB2_numpy_outputs": "records/h5bB2_rerun_numpy117.txt (compare with records/h5bB2_campaign_outputs.json)"
 }

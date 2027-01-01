@@ -1,0 +1,30 @@
+$ step.py fn17 submit
+state queries_left 4 posterior size 163800
+QUERY {'task': 'fn17', 'player': 'h5aB2', 'close': ['P7', 'P15'], 'pump_speed': 1.1, 'tcv': 0, 'node': 'J2'} -> {'valid': True, 'task': 'fn17', 'query': {'close': ['P7', 'P15'], 'pump_speed': 1.1, 'tcv': 0, 'node': 'J2'}, 'reading': 7, 'pressure_interval_m': [28.0, 32.0], 'queries_used': 1, 'queries_left': 3, 'leakage_bits_used': 4.0}
+state queries_left 3 posterior size 38064
+sample feasible 1036 / 1200 best now 0.21814671814671815 277.89561462402344
+chosen ((0, 7), 0.8, 9) 9 value 0.3445945978164673 ent 1.9639705120319166 1128.3246846199036
+QUERY {'task': 'fn17', 'player': 'h5aB2', 'close': ['P1', 'P8'], 'pump_speed': 0.8, 'tcv': 9, 'node': 'J9'} -> {'valid': True, 'task': 'fn17', 'query': {'close': ['P1', 'P8'], 'pump_speed': 0.8, 'tcv': 9, 'node': 'J9'}, 'reading': 3, 'pressure_interval_m': [12.0, 16.0], 'queries_used': 2, 'queries_left': 2, 'leakage_bits_used': 8.0}
+state queries_left 2 posterior size 13390
+sample feasible 1069 / 1200 best now 0.29186155285313375 275.28750371932983
+chosen ((4, 9), 1.2, 9) 3 value 0.4097287058830261 ent 2.42446414436447 1097.8883635997772
+QUERY {'task': 'fn17', 'player': 'h5aB2', 'close': ['P5', 'P10'], 'pump_speed': 1.2, 'tcv': 9, 'node': 'J3'} -> {'valid': True, 'task': 'fn17', 'query': {'close': ['P5', 'P10'], 'pump_speed': 1.2, 'tcv': 9, 'node': 'J3'}, 'reading': 8, 'pressure_interval_m': [32.0, 36.0], 'queries_used': 3, 'queries_left': 1, 'leakage_bits_used': 12.0}
+state queries_left 1 posterior size 6372
+sample feasible 1121 / 1200 best now 0.41213202497769846 245.69052386283875
+chosen ((14,), 1.0, 0) 4 value 0.5789473652839661 ent 1.1215826824477728 970.2123200893402
+QUERY {'task': 'fn17', 'player': 'h5aB2', 'close': ['P15'], 'pump_speed': 1.0, 'tcv': 0, 'node': 'J4'} -> {'valid': True, 'task': 'fn17', 'query': {'close': ['P15'], 'pump_speed': 1.0, 'tcv': 0, 'node': 'J4'}, 'reading': 7, 'pressure_interval_m': [28.0, 32.0], 'queries_used': 4, 'queries_left': 0, 'leakage_bits_used': 16.0}
+state queries_left 0 posterior size 2300
+final posterior 2300 sample 2300 feasible 2233 2281.7841126918793
+design {1: 350, 12: 200} 1.01 0.5790416480071653
+design {1: 350, 12: 250} 1.01 0.5790416480071653
+design {1: 300, 12: 250} 1.02 0.5118674429019257
+design {1: 300, 12: 300} 1.02 0.5118674429019257
+design {1: 300, 12: 200} 1.02 0.5118674429019257
+design {0: 350, 12: 200} 1.02 0.4800716524854456
+design {0: 350, 12: 250} 1.02 0.4800716524854456
+design {4: 250, 12: 350} 1.03 0.4657411553963278
+design {4: 250, 12: 300} 1.03 0.4657411553963278
+design {4: 250, 12: 250} 1.03 0.4657411553963278
+SUBMIT {'task': 'fn17', 'player': 'h5aB2', 'upgrades': [{'pipe': 'P2', 'diameter_mm': 350}, {'pipe': 'P13', 'diameter_mm': 200}], 'pump_speed': 1.01}
+RESULT {"valid": true, "task": "fn17", "design": {"upgrades": [{"pipe": "P2", "diameter_mm": 350}, {"pipe": "P13", "diameter_mm": 200}], "pump_speed": 1.01}, "success": true, "min_pressure_m": 25.231, "max_pressure_m": 29.163, "tank_flow_lps": 15.419, "cost_eur": 284000.0, "pressures_m": {"J1": 29.163, "J2": 26.622, "J3": 27.999, "J4": 28.068, "J5": 27.626, "J6": 26.961, "J7": 27.126, "J8": 28.551, "J9": 27.665, "J10": 26.786, "J11": 28.501, "J12": 25.231}, "criteria": {"pressure_min": true, "pressure_max": true, "tank_flow": true}, "queries_used": 4}
+# exit 0 after 5479 s
