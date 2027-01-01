@@ -68,8 +68,22 @@ floats). In this family the ceiling does not bind. References bound Γ\*_K from 
 ## Robustness of XFOIL for 90-coefficient shapes (`live_check.py` → `out/live_check.json`)
 
 Canonical protocol (pass 1 ITER 100 with 0.25° steps; pass 2 ITER 300 with 0.125° steps; pass 3 with 240 panels).
-Statistics for 40 random smooth 90-coefficient perturbations and 20 generator shapes at the three graded points are
-in the JSON file and in PLAN.md. Library polars (pass 1 only): 86.4 % of grid points converged up to 10.5°.
+Three graded points per shape (cruise, take-off, take-off + 1.5°), each at a random prior world and α ∈ [−1, 4]:
+
+| shapes | point | pass 1 | pass 2 | pass 3 | not converged | CPU median / p90 (s) |
+|---|---|---|---|---|---|---|
+| 40 random smooth 90-coefficient perturbations of the reference (valid under the caps) | cruise | 21 | 0 | 8 | **11** | 1.0 / 47 |
+| | take-off | 20 | 0 | 9 | 11 | 7.2 / 58 |
+| | take-off + 1.5° | 21 | 0 | 8 | 11 | 2.8 / 48 |
+| 20 generator shapes (smooth) | cruise | 20 | 0 | 0 | 0 | 0.3 / 1.0 |
+| | take-off | 19 | 1 | 0 | 0 | 1.5 / 2.4 |
+| | take-off + 1.5° | 18 | 1 | 0 | 1 | 1.9 / 3.0 |
+
+**90-coefficient shapes with small-scale waviness fail.** The smoothness caps admit shapes with small-scale waviness,
+and about a quarter of them do not converge in XFOIL. Panel refinement (pass 3) rescues a fifth of them; pass 2
+never does. Smooth shapes converge essentially always. A non-converged cruise point fails the spec, so agents must
+produce smooth coefficient sequences. The caps are published and the returns report convergence, so this is part of
+the design problem, not a hidden trap. Library polars (pass 1 only): 86.4 % of grid points converged up to 10.5°.
 
 ## Referee (`referee.py`; port 8806; systemd user unit `mti-eng-airfoil-field`, `Restart=always`)
 

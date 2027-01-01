@@ -31,8 +31,9 @@ benchmark: `SOLVER.md`. Commit–reveal record: `COMMITMENTS.md`. Spec diagnosti
 
 | tier | s0 | blind | field-reading engineer | images reader | scalar reader | GP-BO 91-D | GP-BO 8-D |
 |---|---|---|---|---|---|---|---|
-| K = 1 | 0.053 (library) | 0.075 [0.03, 0.20] | **0.70** [0.55, 0.82] | 0.55 [0.40, 0.69] | 0.40 [0.26, 0.55] | see §2a | see §2a |
-| K = 3 | 0.053 | 0.075 | **0.70** [0.55, 0.82] | 0.57 [0.42, 0.72] | 0.45 [0.31, 0.60] | see §2a | see §2a |
+| K = 1 | 0.053 (library) | 0.075 [0.03, 0.20] | **0.70** [0.55, 0.82] | 0.55 [0.40, 0.69] | 0.40 [0.26, 0.55] | 0/12 [0, 0.24] | 0/12 [0, 0.24] |
+| K = 3 | 0.053 | 0.075 | **0.70** [0.55, 0.82] | 0.57 [0.42, 0.72] | 0.45 [0.31, 0.60] | 0/12 [0, 0.24] | 0/12 [0, 0.24] |
+| K = 10 (GP-BO only) | | | | | | 0/12 [0, 0.24] | 2/12 = 0.17 [0.05, 0.45] |
 
 **Information per experiment** (approximate Bayes with 4000 particles; summary statistics only, so lower bounds on
 the full-field information; cap 12 bits):
@@ -57,8 +58,17 @@ intent: the fields carry enough information, and the question is whether an agen
 
 ### 2a. GP-BO baselines (`gpbo.py`, 12 prior tasks, budgets 1/3/10)
 
-GP-BO runs in the 91-D coefficient space and in the 8-D generator space, with a prior-nominal objective. The
-results are in `exp/eng/airfoil_field/out/gpbo.json`; the run had not finished when this was written (table below).
+GP-BO runs in the 91-D coefficient space and in the 8-D generator space. Its objective is a hinge score of the
+cruise returns against prior-nominal estimates of the hidden quantities.
+
+* **91-D: 0 of 12 at K = 1, 3 and 10.** It never leaves the neighbourhood of the reference. All 12 final designs fail
+  the drag criterion (the reference section itself cannot beat its own drag by 5 %), 9 fail lift and 8 fail the TE
+  thickness.
+* **8-D: 0, 0 and 2 of 12 at K = 1, 3 and 10.**
+
+An isotropic GP in 91 dimensions with at most 10 points has no usable model, so GP-BO in the full space fails as
+expected. The low-dimensional generator space helps only at budgets far above the tiers. Reading the fields with a
+simulator model (engineer: 0.70 at K = 1) is what works.
 
 ## 3. Evaluation set (commit–reveal)
 
