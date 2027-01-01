@@ -88,68 +88,130 @@ def misreading_examples():
 
 
 # ---------------------------------------------------------------- 10.11 per-component price of computation
-def value_on_subset(J, S, W, Acand):
-    """belief = posterior restricted to the world subset W (likelihood evaluated only there); decision =
-    best action among Acand under that belief. Returns s_q (value of acting on the belief among Acand)."""
-    s = 0.0
+# Computation model (explicit belief representation):
+#   acquisition class S_Ta : experiments e with planning cost c(e) <= T_a (the null experiment costs 0);
+#   belief class      B_Ti : the posterior restricted to, and renormalised on, a set of at most T_i worlds
+#                            (the representation is that explicit vector);
+#   decision class    D_Td : for T_d <= |A|, maps r -> argmax_{a in C} u_r(a) over a candidate set |C| <= T_d;
+#                            for T_d = |A| + 1, every map from representations to actions (a lookup table).
+# Decision maps read the representation only (belief-measurable).  Chained pipeline prices:
+#   Delta_acq = log s*_K / s*(tau_a),  Delta_int = log s*(tau_a) / s_q(tau_a, b_i),
+#   Delta_dec = log max_{D_inf} s(tau_a,b_i,d) / max_{D_Td} s(tau_a,b_i,d)   (all >= 0),
+#   C_dec     = log s_q(tau_a,b_i) / max_{D_inf} s(tau_a,b_i,d)  in [-Delta_int, 0]  (correction, not a price).
+def post_reps(J, W):
+    """explicit representation of the posterior restricted to W after each history (tuple, rounded)."""
+    reps = []
     for h in range(J.shape[1]):
         w = np.zeros(J.shape[0]); w[list(W)] = J[list(W), h]
-        if w.sum() == 0:
-            w = J[:, h] * 0 + 1.0 / J.shape[0]  # nothing evaluated: uniform fallback
-        a = max(Acand, key=lambda a: w @ S[:, a])
-        s += J[:, h] @ S[:, a]
-    return s
+        w = w / w.sum() if w.sum() > 0 else np.ones(J.shape[0]) / J.shape[0]
+        reps.append(w)
+    return reps
+
+
+def s_cand(J, S, reps, C):
+    """success of the decision map r -> argmax_{a in C} u_r(a)"""
+    return sum(J[:, h] @ S[:, max(C, key=lambda a: reps[h] @ S[:, a])] for h in range(J.shape[1]))
+
+
+def s_lookup(J, S, reps):
+    """best belief-measurable map: Bayes value of the statistic h -> r_h"""
+    groups = {}
+    for h in range(J.shape[1]):
+        groups.setdefault(tuple(np.round(reps[h], 12)), []).append(h)
+    return sum((J[:, hs].sum(1) @ S).max() for hs in groups.values())
+
+
+def dec_classes(na, Td):
+    if Td > na:
+        return None
+    return [C for k in range(1, Td + 1) for C in itertools.combinations(range(na), k)]
+
+
+def best_dec(J, S, reps, Td, na):
+    cl = dec_classes(na, Td)
+    return s_lookup(J, S, reps) if cl is None else max(s_cand(J, S, reps, C) for C in cl)
 
 
 def compute_price(trials=300):
-    mono_ok = True; vanish_ok = True; sub_ok = True; nonmono_fixed = 0; strict = 0; example = None
-    nonnested = 0; neg_dec = 0; neg_example = None
+    nth, na = 5, 4
+    allA = tuple(range(na))
+    subsets = lambda T: [W for k in range(1, T + 1) for W in itertools.combinations(range(nth), k)]
+    ok = dict(nonneg=True, monotone=True, vanish=True, corr_range=True, identity=True, joint_le_sum=True, agent=True)
+    strict = 0; n_pairs = 0; neg_corr = 0; nonmono_fixed = 0; ex_corr = None; ex_strict = None
     for _ in range(trials):
-        nth, na, no = 5, 4, 3
         pi = rng.dirichlet(np.ones(nth)); S = rng.random((nth, na)) ** 2
-        P = rng.dirichlet(np.full(no, .5), size=nth); J = pi[:, None] * P
-        sstar = sum((J[:, h] @ S).max() for h in range(no))
-        allA = list(range(na))
-        exact_T = [max(value_on_subset(J, S, W, allA) for W in itertools.combinations(range(nth), T)) for T in range(1, nth + 1)]
-        best_int = list(np.maximum.accumulate(exact_T))   # class B_T = subsets of size <= T (nested)
-        if any(exact_T[i + 1] < exact_T[i] - 1e-12 for i in range(nth - 1)):
-            nonnested += 1
-        d_int = [L2(sstar / v) for v in best_int]
-        mono_ok &= all(d_int[i] >= d_int[i + 1] - 1e-12 for i in range(nth - 1)) and min(d_int) > -1e-12
-        vanish_ok &= abs(d_int[-1]) < 1e-12
-        # a fixed algorithm (top-T prior worlds) need not be monotone
-        order = np.argsort(-pi)
-        fixed = [L2(sstar / value_on_subset(J, S, order[:T], allA)) for T in range(1, nth + 1)]
+        exps = [np.ones((nth, 1))] + [rng.dirichlet(np.full(3, .5), size=nth) for _ in range(3)]   # null + 3 experiments
+        cost = [0, 1, 2, 3]
+        Js = [pi[:, None] * P for P in exps]
+        sstar = [sum((J[:, h] @ S).max() for h in range(J.shape[1])) for J in Js]
+        sK = max(sstar)
+        sq_of = lambda J, W: s_cand(J, S, post_reps(J, W), allA)
+        prev_acq = np.inf
+        pipe = {}
+        for Ta in range(0, 4):
+            ea = max((e for e in range(4) if cost[e] <= Ta), key=lambda e: sstar[e])
+            J = Js[ea]; d_acq = L2(sK / sstar[ea])
+            ok["nonneg"] &= d_acq > -1e-12; ok["monotone"] &= d_acq <= prev_acq + 1e-12; prev_acq = d_acq
+            prev_int = np.inf
+            sq_all = {W: sq_of(J, W) for W in subsets(nth)}
+            for Ti in range(1, nth + 1):
+                Wb = max(subsets(Ti), key=lambda W: sq_all[W])
+                reps = post_reps(J, Wb); sq = sq_all[Wb]; sinf = s_lookup(J, S, reps)
+                d_int = L2(sstar[ea] / sq); corr = L2(sq / sinf)
+                ok["nonneg"] &= d_int > -1e-12; ok["monotone"] &= d_int <= prev_int + 1e-12; prev_int = d_int
+                ok["corr_range"] &= -d_int - 1e-12 <= corr <= 1e-12
+                if corr < -1e-9:
+                    neg_corr += 1
+                    if ex_corr is None or corr < ex_corr["C_dec"]:
+                        ex_corr = dict(T_a=Ta, T_i=Ti, D_int=d_int, C_dec=corr)
+                prev_dec = np.inf
+                for Td in range(1, na + 2):
+                    sd = best_dec(J, S, reps, Td, na); d_dec = L2(sinf / sd)
+                    ok["nonneg"] &= d_dec > -1e-12; ok["monotone"] &= d_dec <= prev_dec + 1e-12; prev_dec = d_dec
+                    ok["identity"] &= abs(L2(sK / sd) - (d_acq + d_int + corr + d_dec)) < 1e-10
+                    pipe[(Ta, Ti, Td)] = d_acq + d_int + d_dec
+                    if Td == na + 1:
+                        ok["vanish"] &= abs(d_dec) < 1e-12
+                if Ti == nth:
+                    ok["vanish"] &= abs(d_int) < 1e-12
+            if Ta == 3:
+                ok["vanish"] &= abs(d_acq) < 1e-12
+        # joint price vs pipeline (total cost T = c(e) + T_i + T_d); every agent of the model is a pipeline
+        vals = [(cost[e] + len(W) + Td, best_dec(Js[e], S, post_reps(Js[e], W), Td, na))
+                for e in range(4) for W in subsets(nth) for Td in range(1, na + 2)]
+        for T in range(2, 3 + nth + na + 2):
+            d_joint = L2(sK / max(v for c, v in vals if c <= T))
+            for (Ta, Ti, Td), tot in pipe.items():
+                if Ta + Ti + Td != T:
+                    continue
+                ok["joint_le_sum"] &= d_joint <= tot + 1e-12
+                n_pairs += 1
+                if d_joint < tot - 1e-6:
+                    strict += 1
+                    if ex_strict is None:
+                        ex_strict = dict(T=T, T_a=Ta, T_i=Ti, T_d=Td, D_comp=d_joint, sum_prices=tot)
+        # agent-relative decomposition: a random agent whose components lie in their classes
+        e = rng.integers(4); Ta = cost[e]; J = Js[e]
+        Ti = rng.integers(1, nth + 1); W = subsets(Ti)[rng.integers(len(subsets(Ti)))]
+        Td = rng.integers(1, na + 1); C = dec_classes(na, Td)[rng.integers(len(dec_classes(na, Td)))]
+        reps = post_reps(J, W); s_q = sq_of(J, W); s = s_cand(J, S, reps, C)
+        sa = max(sstar[x] for x in range(4) if cost[x] <= Ta)
+        d_int_tau = L2(sstar[e] / max(sq_of(J, Wx) for Wx in subsets(Ti)))
+        sinf = s_lookup(J, S, reps); d_dec_q = L2(sinf / best_dec(J, S, reps, Td, na)); c_q = L2(s_q / sinf)
+        r_acq = L2(sa / sstar[e]); r_int = L2(sstar[e] / s_q) - d_int_tau; r_dec = L2(s_q / s) - c_q - d_dec_q
+        ok["agent"] &= min(r_acq, r_int, r_dec) > -1e-12
+        # a fixed algorithm (top-T prior worlds, all candidate actions) need not be monotone in T
+        order = np.argsort(-pi); J = Js[int(np.argmax(sstar))]
+        fixed = [L2(max(sstar) / sq_of(J, tuple(order[:T]))) for T in range(1, nth + 1)]
         if any(fixed[i + 1] > fixed[i] + 1e-9 for i in range(nth - 1)):
             nonmono_fixed += 1
-        # pipeline vs joint: budgets T_i (worlds), T_d (candidate actions); total T = T_i + T_d
-        for T in range(2, nth + na + 1):
-            joint = max(value_on_subset(J, S, W, Ac) for Ti in range(1, min(nth, T - 1) + 1)
-                        for W in itertools.combinations(range(nth), Ti)
-                        for Ac in itertools.combinations(allA, min(na, T - Ti)))
-            d_joint = L2(sstar / joint)
-            for Ti in range(1, min(nth, T - 1) + 1):
-                Td = min(na, T - Ti)
-                # pipeline: best interpretation at T_i (with unrestricted decision), then best decision subset for it
-                Wb = max(itertools.combinations(range(nth), Ti), key=lambda W: value_on_subset(J, S, W, allA))
-                sq_b = value_on_subset(J, S, Wb, allA)
-                s_b = max(value_on_subset(J, S, Wb, Ac) for Ac in itertools.combinations(allA, Td))
-                d_int_T = L2(sstar / sq_b); d_dec_T = L2(sq_b / s_b)
-                sub_ok &= d_joint <= d_int_T + d_dec_T + 1e-12 and d_int_T + d_dec_T > -1e-12
-                if d_dec_T < -1e-9:
-                    neg_dec += 1
-                    if neg_example is None:
-                        neg_example = dict(T_i=Ti, T_d=Td, d_int=d_int_T, d_dec=d_dec_T)
-                if d_joint < d_int_T + d_dec_T - 1e-6:
-                    strict += 1
-                    if example is None:
-                        example = dict(T_i=Ti, T_d=Td, d_int=d_int_T, d_dec=d_dec_T, d_joint=d_joint)
-    check("compute_price_best_in_class_monotone_nonneg", mono_ok,
-          frac_instances_where_exact_size_T_classes_are_not_monotone=nonnested / trials)
-    check("compute_price_decision_stage_price_can_be_negative (finding)", neg_dec > 0, count=neg_dec, example=neg_example)
-    check("compute_price_vanishes_at_full_budget", vanish_ok)
+    check("compute_price_chained_prices_nonneg_monotone_vanish", ok["nonneg"] and ok["monotone"] and ok["vanish"])
+    check("compute_price_pipeline_identity_with_correction", ok["identity"] and ok["corr_range"],
+          negative_correction_cases=neg_corr, example_most_negative=ex_corr)
+    check("compute_price_joint_le_sum_of_stage_prices", ok["joint_le_sum"], pairs=n_pairs, strict_cases=strict,
+          example=ex_strict)
+    check("compute_price_agent_relative_residuals_nonneg", ok["agent"])
     check("compute_price_fixed_algorithm_not_monotone (finding)", nonmono_fixed > 0, frac=nonmono_fixed / trials)
-    check("compute_price_joint_le_sum_of_stage_prices", sub_ok, strict_cases=strict, example=example)
 
 
 battleship_cell(); misreading_examples(); compute_price()

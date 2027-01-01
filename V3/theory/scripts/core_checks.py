@@ -103,8 +103,8 @@ def knowledge_theorem(trials=4000):
     lhs = 1.0; rhs = Lam(PZ) * (mu @ S).max()
     check("knowledge_theorem_tight_identification", abs(lhs - rhs) < 1e-12, lhs=lhs, rhs=float(rhs))
     # counterexample: ignorant reference = uniform, generator marginal not uniform; data uninformative
-    S = np.array([[0.9, 0, 0], [0, 1, 0], [0, 0, 1]], float)  # rows theta, cols a
-    piu = np.ones(3) / 3; a_null = int(np.argmax(piu @ S))      # = action 1 (1/3 > 0.3)
+    S = np.array([[0.9, 0, 0], [0, 1, 0], [0, 0, 0.8]], float)  # rows theta, cols a (no tie under the uniform prior)
+    piu = np.ones(3) / 3; a_null = int(np.argmax(piu @ S))      # = action 1 (1/3 > 0.3 > 0.267), unique
     pi = np.array([0.9, 0.1, 0.0])                                # every generator = pi (R(P_Z)=0)
     s_null_maxent = pi @ S[:, a_null]; s_rho = (pi @ S).max()
     check("knowledge_counterexample_maxent_reference_needs_innate_term",
@@ -185,7 +185,52 @@ def alpha_interp(trials=30000):
     check("alpha_interpretation_bound", worst <= 1e-9, max_excess=float(worst))
 
 
+def birkhoff_hopf(trials=20000):
+    """goal-coarsened distance contracts: d_S(p,q) <= tanh(ln2 * Delta(S)/4) d_H(p,q) for S > 0, with
+    Delta(S) = max_{theta,theta'} d_H(S(theta,.), S(theta',.)) (bits), the projective diameter of the image."""
+    worst = -np.inf; worst_diam = 0.0
+    dHv = lambda x, y: L2((x / y).max()) + L2((y / x).max())
+    for _ in range(trials):
+        nth, na = rng.integers(2, 6), rng.integers(2, 6)
+        S = rng.random((nth, na)) * rng.uniform(0.01, 1) + rng.uniform(1e-3, 0.5)
+        p = simplex(nth, .7); q = simplex(nth, .7)
+        Delta = max(dHv(S[i], S[j]) for i in range(nth) for j in range(nth))
+        coef = np.tanh(np.log(2) * Delta / 4)
+        worst = max(worst, dHv(S.T @ p, S.T @ q) - coef * dHv(p, q))
+        # the diameter of the image cone is attained on generators: random interior pairs never exceed Delta
+        x = simplex(nth, .5); y = simplex(nth, .5)
+        worst_diam = max(worst_diam, dHv(S.T @ x, S.T @ y) - Delta)
+    check("birkhoff_hopf_goal_contraction", worst <= 1e-9 and worst_diam <= 1e-9, max_excess=float(worst),
+          max_interior_over_diameter=float(worst_diam))
+
+
+def alpha_control_unit_gains(trials=20000):
+    """Gamma <= I_alpha(pi,P) + log(1/s)/(alpha-1) for gains in [0,1] (Sibson I_alpha), and
+    log(1/s0) <= I_alpha when s = 1 (alpha in (0,1))."""
+    worst = -np.inf
+    for _ in range(trials):
+        nth, no, na = rng.integers(2, 5), rng.integers(2, 5), rng.integers(2, 5)
+        pi = simplex(nth); P = np.array([simplex(no, .5) for _ in range(nth)]); S = rng.random((nth, na))
+        if rng.random() < .3:
+            S = (S > .5).astype(float)
+        Q = np.array([simplex(na, .3) for _ in range(no)])
+        s = float(pi @ (P @ Q * S).sum(1)); s0 = float((pi @ S).max())
+        if s <= 0 or s0 <= 0:
+            continue
+        al = rng.choice([1.2, 1.5, 2, 3, 10])
+        Ia = al / (al - 1) * L2(((pi[:, None] * P ** al).sum(0) ** (1 / al)).sum())
+        worst = max(worst, L2(s / s0) - Ia - L2(1 / s) / (al - 1))
+    worst1 = -np.inf
+    for _ in range(trials // 4):     # s = 1: a channel that identifies a goal-achieving action
+        nth = rng.integers(2, 5); pi = simplex(nth); S = np.eye(nth); P = np.eye(nth)
+        al = rng.choice([0.3, 0.5, 0.8])
+        Ia = al / (al - 1) * L2(((pi[:, None] * P ** al).sum(0) ** (1 / al)).sum())
+        worst1 = max(worst1, L2(1 / (pi @ S).max()) - Ia)
+    check("alpha_control_bound_unit_gains", worst <= 1e-9 and worst1 <= 1e-9, max_excess=float(worst),
+          max_excess_s1=float(worst1))
+
+
 product_task_check(); uniqueness_alternatives(); knowledge_theorem(); zero_budget(); wrong_prior_propagation()
-alpha_interp()
+alpha_interp(); birkhoff_hopf(); alpha_control_unit_gains()
 json.dump(res, open(os.path.join(OUT, "core_checks.json"), "w"), indent=1, default=float)
 print(sum(r["pass_"] for r in res.values()), "/", len(res), "PASS")

@@ -1,0 +1,50 @@
+{
+ "knowledge_conversion_identity_signs_bounds_random": {
+  "pass_": true,
+  "instances": 8000,
+  "identity": 5.967448757360216e-16,
+  "int_neg": 0.0,
+  "conv_neg": 0.0,
+  "int_over_dH": -0.0008922623582671592,
+  "dec_under": -0.0020213693312095596,
+  "K_over_R": -0.0001648772207435202,
+  "K_neg": -6.406853007629837e-16
+ },
+ "knowledge_conversion_reduces_to_zero_budget": {
+  "pass_": true,
+  "max_err": 9.604947046049084e-16
+ },
+ "knowledge_conversion_identification_instance": {
+  "pass_": true,
+  "bayes": {
+   "s_star": 1.0,
+   "s_q": 1.0,
+   "s_rho": 1.0,
+   "s0": 0.25,
+   "s_null": 0.25,
+   "kappa_bar": 2.0,
+   "kappa_star": 0.0,
+   "K_star": 2.0,
+   "L_int": 0.0,
+   "L_dec": 0.0,
+   "dH_max": Infinity,
+   "available": 2.0,
+   "L_know": 0.0
+  },
+  "ignore": {
+   "s_star": 1.0,
+   "s_q": 0.25,
+   "s_rho": 0.25,
+   "s0": 0.25,
+   "s_null": 0.25,
+   "kappa_bar": 0.0,
+   "kappa_star": 0.0,
+   "K_star": 2.0,
+   "L_int": 2.0,
+   "L_dec": 0.0,
+   "dH_max": Infinity,
+   "available": 2.0,
+   "L_know": 2.0
+  }
+ }
+}

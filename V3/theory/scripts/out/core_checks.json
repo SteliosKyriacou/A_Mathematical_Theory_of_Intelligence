@@ -127,5 +127,15 @@
  "alpha_interpretation_bound": {
   "pass_": true,
   "max_excess": -7.98811527435477e-08
+ },
+ "birkhoff_hopf_goal_contraction": {
+  "pass_": true,
+  "max_excess": -8.477392882642198e-08,
+  "max_interior_over_diameter": 0.0
+ },
+ "alpha_control_bound_unit_gains": {
+  "pass_": true,
+  "max_excess": -0.00014523768457584926,
+  "max_excess_s1": -1.084176987891022e-05
  }
 }

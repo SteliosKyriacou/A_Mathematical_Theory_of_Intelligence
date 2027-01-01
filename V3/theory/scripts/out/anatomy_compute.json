@@ -38,36 +38,37 @@
   "pass_": true,
   "dec_sh": -1.0
  },
- "compute_price_best_in_class_monotone_nonneg": {
-  "pass_": true,
-  "frac_instances_where_exact_size_T_classes_are_not_monotone": 0.006666666666666667
+ "compute_price_chained_prices_nonneg_monotone_vanish": {
+  "pass_": true
  },
- "compute_price_decision_stage_price_can_be_negative (finding)": {
+ "compute_price_pipeline_identity_with_correction": {
   "pass_": true,
-  "count": 33,
-  "example": {
-   "T_i": 2,
-   "T_d": 2,
-   "d_int": 0.13997612335813772,
-   "d_dec": -0.13997612335813775
+  "negative_correction_cases": 218,
+  "example_most_negative": {
+   "T_a": 0,
+   "T_i": 1,
+   "D_int": 0.41551108518059204,
+   "C_dec": -0.4155110851805921
   }
  },
- "compute_price_vanishes_at_full_budget": {
+ "compute_price_joint_le_sum_of_stage_prices": {
+  "pass_": true,
+  "pairs": 30000,
+  "strict_cases": 15171,
+  "example": {
+   "T": 5,
+   "T_a": 0,
+   "T_i": 1,
+   "T_d": 4,
+   "D_comp": 0.0,
+   "sum_prices": 0.014931822668742455
+  }
+ },
+ "compute_price_agent_relative_residuals_nonneg": {
   "pass_": true
  },
  "compute_price_fixed_algorithm_not_monotone (finding)": {
   "pass_": true,
-  "frac": 0.16666666666666666
- },
- "compute_price_joint_le_sum_of_stage_prices": {
-  "pass_": true,
-  "strict_cases": 2286,
-  "example": {
-   "T_i": 1,
-   "T_d": 3,
-   "d_int": 0.014931822668742455,
-   "d_dec": 0.0,
-   "d_joint": 0.0
-  }
+  "frac": 0.11333333333333333
  }
 }

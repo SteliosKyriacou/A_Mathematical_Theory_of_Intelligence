@@ -25,7 +25,8 @@ Main statements:
 * `interp_bound_avg`, `agent_gain_avg`: the history-averaged forms.
 * `hilbert_tight`: a two-action goal attains `c₁ c₂ = (p θ₁ / q θ₁)(q θ₂ / p θ₂)` exactly.
 * `wrong_prior_ratio`: right likelihood, wrong prior ⇒ posterior ratio bounds equal prior ones.
-* `regret_bregman`: additive interpretation regret is a Bregman divergence of the Bayes value.
+* `regret_bregman`: additive interpretation regret is the Bregman divergence of the Bayes value
+  `G(w) = max_a val w S a` at the belief, with subgradient `S(·, a_q)` (encoded, not assumed).
 -/
 
 open Finset
@@ -107,6 +108,7 @@ theorem interp_identity (s s_q s_star s_K s₀ : ℝ) (hs : 0 < s) (hq : 0 < s_q
     have := Real.log_le_log hs h3
     linarith
 
+omit [Fintype A] in
 /-- **Goal-dependent interpretation bound.**  If the posterior value of the posterior-optimal
 action `ap` is at most `c₁` times its belief value, and the belief value of the belief-optimal
 action `aq` is at most `c₂` times its posterior value, then `max_a val p ≤ c₁ c₂ val p aq`. -/
@@ -119,6 +121,7 @@ theorem goal_bound (p q : Θ → ℝ) (S : Θ → A → ℝ) (aq ap : A) (c₁ c
     _ ≤ c₁ * (c₂ * val p S aq) := mul_le_mul_of_nonneg_left hq hc₁
     _ = c₁ * c₂ * val p S aq := by ring
 
+omit [Fintype A] in
 lemma val_le_mul (p q : Θ → ℝ) (S : Θ → A → ℝ) (c : ℝ) (hS : ∀ θ a, 0 ≤ S θ a)
     (h : ∀ θ, p θ ≤ c * q θ) (a : A) : val p S a ≤ c * val q S a := by
   unfold val
@@ -126,6 +129,7 @@ lemma val_le_mul (p q : Θ → ℝ) (S : Θ → A → ℝ) (c : ℝ) (hS : ∀ �
   exact sum_le_sum fun θ _ => by
     rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right (h θ) (hS θ a)
 
+omit [Fintype A] in
 /-- **Hilbert-metric (two-sided `D_∞`) bound.**  If `p ≤ c₁ q` and `q ≤ c₂ p` pointwise and `aq`
 maximises the belief value, then for every action `a`, `val p S a ≤ c₁ c₂ val p S aq`.
 With `c₁ = 2^{D_∞(p‖q)}`, `c₂ = 2^{D_∞(q‖p)}` this is `L_int ≤ D_∞(p‖q) + D_∞(q‖p)` for every
@@ -168,8 +172,8 @@ theorem agent_gain_avg (J q : H → Θ → ℝ) (S : Θ → A → ℝ) (hS : ∀
   have hv : 0 ≤ val (J h) S (aq h) := sum_nonneg fun θ _ => mul_nonneg (hJ h θ) (hS θ _)
   calc ∑ a, Q h a * val (J h) S a ≤ ∑ a, Q h a * (C * val (J h) S (aq h)) :=
         sum_le_sum fun a _ => mul_le_mul_of_nonneg_left
-          ((hilbert_bound (J h) (q h) S hS (c₁ h) (c₂ h) (hc₁ h) (hp h) (hq h) (aq h) (haq h) a).trans
-            (mul_le_mul_of_nonneg_right (hC h) hv)) (hQ h a)
+          ((hilbert_bound (J h) (q h) S hS (c₁ h) (c₂ h) (hc₁ h) (hp h) (hq h) (aq h) (haq h)
+            a).trans (mul_le_mul_of_nonneg_right (hC h) hv)) (hQ h a)
     _ = C * val (J h) S (aq h) := by rw [← sum_mul, hQ1 h, one_mul]
 
 /-- **Tightness.**  For worlds `θ₁, θ₂`, the two-action goal
@@ -195,6 +199,7 @@ theorem hilbert_tight [DecidableEq Θ] (p q : Θ → ℝ) (θ₁ θ₂ : Θ)
   · rw [vt, vf]
     field_simp
 
+omit [Fintype Θ] in
 /-- **Wrong prior, right likelihood.**  If the agent updates a wrong prior `π'` with the
 correct likelihood `L`, the posterior ratio bounds are those of the priors: Bayesian updating
 does not increase the Hilbert distance, so `L_int ≤ D_∞(π‖π') + D_∞(π'‖π)` after every history
@@ -205,16 +210,34 @@ theorem wrong_prior_ratio (π π' L : Θ → ℝ) (hL : ∀ θ, 0 ≤ L θ) (c�
   ⟨fun θ => by rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right (h1 θ) (hL θ),
    fun θ => by rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right (h2 θ) (hL θ)⟩
 
-/-- **Additive regret is a Bregman divergence** of the Bayes value `G(w) = max_a val w S a`,
-with subgradient `S(·, aq)` at `q`: `G(p) − val p aq = G(p) − G(q) − Σ_θ S θ aq (p θ − q θ)`
-whenever `aq` attains `G(q)`. -/
-theorem regret_bregman (p q : Θ → ℝ) (S : Θ → A → ℝ) (aq : A) (Gp Gq : ℝ)
-    (hGq : Gq = val q S aq) :
-    Gp - val p S aq = Gp - Gq - ∑ θ, S θ aq * (p θ - q θ) := by
-  rw [hGq]
-  unfold val
-  have : ∑ θ, S θ aq * (p θ - q θ) = ∑ θ, p θ * S θ aq - ∑ θ, q θ * S θ aq := by
-    rw [← sum_sub_distrib]; exact sum_congr rfl fun θ _ => by ring
-  rw [this]; ring
+/-- Bayes value of a (possibly unnormalised) law: `G(w) = max_a val w S a`. -/
+noncomputable def bayesG [Nonempty A] (w : Θ → ℝ) (S : Θ → A → ℝ) : ℝ :=
+  univ.sup' univ_nonempty (fun a => val w S a)
+
+/-- **Additive regret is a Bregman divergence** of the Bayes value `G(w) = max_a val w S a`.
+If `aq` is belief-optimal (`val q S a ≤ val q S aq` for all `a`), then
+(i) `G(q) = val q S aq`; (ii) the regret of `aq` under `p` is the Bregman divergence
+`G(p) − val p aq = G(p) − G(q) − Σ_θ S θ aq (p θ − q θ)`; (iii) `S(·, aq)` is a subgradient of `G`
+at `q`:
+`Σ_θ S θ aq · r θ ≤ G(r)` for every `r`, with equality at `r = q`; (iv) the regret is nonnegative.
+-/
+theorem regret_bregman [Nonempty A] (p q : Θ → ℝ) (S : Θ → A → ℝ) (aq : A)
+    (haq : ∀ a, val q S a ≤ val q S aq) :
+    bayesG q S = val q S aq ∧
+    bayesG p S - val p S aq = bayesG p S - bayesG q S - ∑ θ, S θ aq * (p θ - q θ) ∧
+    (∀ r : Θ → ℝ, ∑ θ, S θ aq * r θ ≤ bayesG r S) ∧
+    0 ≤ bayesG p S - val p S aq := by
+  have hG : bayesG q S = val q S aq :=
+    le_antisymm (sup'_le _ _ fun a _ => haq a) (le_sup' (fun a => val q S a) (mem_univ aq))
+  have hsub : ∀ r : Θ → ℝ, ∑ θ, S θ aq * r θ = val r S aq := fun r => by
+    unfold val; exact sum_congr rfl fun θ _ => by ring
+  refine ⟨hG, ?_, fun r => ?_, ?_⟩
+  · rw [hG]
+    have : ∑ θ, S θ aq * (p θ - q θ) = val p S aq - val q S aq := by
+      unfold val; rw [← sum_sub_distrib]; exact sum_congr rfl fun θ _ => by ring
+    rw [this]; ring
+  · rw [hsub r]; exact le_sup' (fun a => val r S a) (mem_univ aq)
+  · have := le_sup' (fun a => val p S a) (mem_univ aq)
+    unfold bayesG; linarith
 
 end MTI.Interp

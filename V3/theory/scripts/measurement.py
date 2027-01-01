@@ -157,6 +157,39 @@ def luck_checks(R=300, n=100):
     check("luck_adjusted_unbiased_not_worse", ok, rows=out)
 
 
+def fixed_set_luck(R=400, reps=10, agent="trust+noisy"):
+    """Fixed (curated) evaluation set: the 10 least typical boards, each played `reps` times per session salt.
+    Only Y - chi*M is unbiased for the set's success; Z - chi*M inherits the bias of Z on non-prior sets."""
+    sY = np.zeros(nB); sZ = np.zeros(nB)
+    for tiles in pairs:
+        for flips in itertools.product([0, 1], repeat=K):
+            pf = np.prod([EPS if f else 1 - EPS for f in flips]) / len(pairs)
+            for th in range(nB):
+                y = tuple(int(Occ[th, t]) ^ f for t, f in zip(tiles, flips))
+                J = pi * lik(tiles, y, EPS); v = (J / J.sum()) @ Occ
+                q, act, aq = policy(agent, tiles, y)
+                sY[th] += pf * (Occ[th] @ act); sZ[th] += pf * (v @ act)
+    typ = Occ @ (pi @ Occ); atyp = np.argsort(typ)[:10]
+    idx = np.repeat(atyp, reps)
+    target = float(sY[atyp].mean()); z_target = float(sZ[atyp].mean())
+    # control-variate coefficients cross-fitted on independent sessions of the same set
+    pil = [simulate(agent, len(idx), salt=rng.random((nB, NT)) < EPS, boards_idx=idx) for _ in range(40)]
+    Yp = np.concatenate([d["Y"] for d in pil]); Zp = np.concatenate([d["Z"] for d in pil]); Mp = np.concatenate([d["M"] for d in pil])
+    cY = np.cov(Yp, Mp)[0, 1] / Mp.var(); cZ = np.cov(Zp, Mp)[0, 1] / Mp.var()
+    est = {k: [] for k in ["Y", "Y_adj", "Z", "Z_adj"]}
+    for _ in range(R):
+        d = simulate(agent, len(idx), salt=rng.random((nB, NT)) < EPS, boards_idx=idx)
+        est["Y"].append(d["Y"].mean()); est["Z"].append(d["Z"].mean())
+        est["Y_adj"].append((d["Y"] - cY * d["M"]).mean()); est["Z_adj"].append((d["Z"] - cZ * d["M"]).mean())
+    e = {k: np.array(v) for k, v in est.items()}
+    zsc = {k: float((e[k].mean() - target) / (e[k].std(ddof=1) / math.sqrt(R))) for k in e}
+    ok = abs(zsc["Y_adj"]) < 4 and abs(zsc["Y"]) < 4 and abs(zsc["Z_adj"]) > 4 and abs(zsc["Z"]) > 4
+    check("luck_fixed_set_only_Y_adjusted_unbiased", ok, set_success=target, set_mean_posterior_score=z_target,
+          chi_Y=float(cY), chi_Z=float(cZ), **{f"mean_{k}": float(e[k].mean()) for k in e},
+          **{f"sd_{k}": float(e[k].std(ddof=1)) for k in e}, **{f"z_{k}": zsc[k] for k in e}, sessions=R,
+          items_per_session=len(idx))
+
+
 # ------------------------------------------------------------- 12.2 identification instances
 def identification_checks():
     # (a) same (theta,h,a) law, different beliefs -> different (L_int, L_dec), same sum
@@ -172,7 +205,7 @@ def identification_checks():
     s_K1 = s_K2 = 1.0  # both identify theta and act on it
     kap1 = L2((pi2 @ S)[np.argmax(rho1 @ S)] / .5); kap2 = L2((pi2 @ S)[np.argmax(rho2 @ S)] / .5)
     check("ident_knowledge_needs_zero_budget_probe", s_K1 == s_K2 and abs(kap1 - kap2) > .5, kappa1=kap1, kappa2=kap2,
-          note="s_null computed with the uniform reference: s_null = pi(argmax under uniform) taken as 0.5 midpoint for ties")
+          note="s_null computed with the uniform reference: s_null = pi(argmax under uniform) = the pi-success of the uniform mixture over the pi_null-optimal actions (randomised-tie convention of Def. 2.3)")
 
 
 # ------------------------------------------------------------- 12.5 CI coverage
@@ -227,9 +260,12 @@ def coverage(R=300, B=400, sizes=(50, 100, 400)):
 
 if __name__ == "__main__":
     import sys
-    identification_checks(); rb_checks(); luck_checks()
+    identification_checks(); rb_checks(); luck_checks(); fixed_set_luck()
     if "nocov" not in sys.argv:
         coverage()
+    else:  # keep the (slow) coverage table of the previous full run
+        old = json.load(open(os.path.join(OUT, "measurement.json")))
+        res["ci_coverage_table_computed"] = old["ci_coverage_table_computed"]
     res["_exact"] = dict(pass_=True, s0=s0, nB=nB, agents=EX)
     json.dump(res, open(os.path.join(OUT, "measurement.json"), "w"), indent=1, default=float)
     print(sum(r["pass_"] for r in res.values()), "/", len(res), "PASS")

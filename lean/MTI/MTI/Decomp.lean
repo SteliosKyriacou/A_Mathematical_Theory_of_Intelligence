@@ -21,7 +21,11 @@ of the ignorant reference `s_∅`, `s₀` the blind value, `s_K = s*_K`, `s_star
 * `rb_unbiased`, `rb_second_moment`: posterior-expected (Rao–Blackwellised) scores are unbiased
   for the agent's success and have second moment at most that of the realised score.
 * `hybrid_telescope`: the dual-role (sequential) decomposition `log(s*/s) = Σ_t δ_t`, `δ_t ≥ 0`.
-* `pipeline_price_le`: the joint price of computation is at most the sum of the stage prices.
+* `knowledge_conversion`, `knowledge_conversion_hilbert`: knowledge available from the training data
+  (`s*_Z`, Bayes after the data) versus knowledge used, `κ̄ = κ*_μ + K*_Z − L^Z_int − L^Z_dec` with
+  `0 ≤ K*_Z ≤ R(P_Z)`, `L^Z_int ≥ 0`, `L^Z_int + L^Z_dec ≥ 0`, and `L^Z_int ≤ max_z d_H`.
+* `pipeline_price_le`: chained prices of computation and the decision-stage correction (log
+  algebra).
 * `gamma_unique`: the log-ratio is the only additive, monotone, blind-zero, normalised control
   measure on `(0,1]²`.
 -/
@@ -108,6 +112,110 @@ theorem knowledge_theorem_joint [Nonempty Θ] (μ : Φ → ℝ) (πφ : Φ → �
   exact experience_theorem _ _ PZ Q (fun ω => mul_nonneg (hμ ω.1) (hπ ω.1 ω.2))
     (fun ω a => hS ω.2 a) hP hQ hQ1
 
+/-- Meta-level joint weight of data `z` and world `θ`: `W(z,θ) = Σ_φ μ(φ) P_Z(z|φ) π_φ(θ)`
+(unnormalised predictive prior after the training data). -/
+def metaJoint (μ : Φ → ℝ) (πφ : Φ → Θ → ℝ) (PZ : Φ → Z → ℝ) : Z → Θ → ℝ :=
+  fun z θ => ∑ φ, μ φ * PZ φ z * πφ φ θ
+
+omit [Fintype A] [Fintype Z] in
+lemma meta_val (μ : Φ → ℝ) (πφ : Φ → Θ → ℝ) (S : Θ → A → ℝ) (PZ : Φ → Z → ℝ) (z : Z) (a : A) :
+    ∑ φ, μ φ * PZ φ z * metaGain πφ S φ a = Interp.val (metaJoint μ πφ PZ z) S a := by
+  unfold metaGain metaJoint Interp.val
+  simp_rw [mul_sum, sum_mul]
+  rw [sum_comm]
+  exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring
+
+/-- **Knowledge conversion.** Knowledge available from the training experience versus knowledge
+used.
+On the meta-world (generators `φ ∼ μ`, data `z ∼ P_Z(·|φ)`, meta-gain `S̄(φ,a) = Σ_θ π_φ(θ) S(θ,a)`)
+let `s*_Z` be the Bayes value of the data channel (best blind action given the data), `s_{q,Z}` the
+value
+of the agent's prior-optimal blind actions `a_ρ(z)`, `E s_ρ` its knowledge-probe success, `s₀ =
+s₀(π_μ)`
+and `s_∅ > 0` the ignorant reference.  Then, for every agent whose blind action depends on the data
+only
+(`Q : Z → A → ℝ`),
+`log(E s_ρ/s_∅) = log(s₀/s_∅) + log(s*_Z/s₀) − log(s*_Z/s_{q,Z}) − log(s_{q,Z}/E s_ρ)`,
+i.e. `κ̄ = κ*_μ + K*_Z − L^Z_int − L^Z_dec`, with `0 ≤ K*_Z ≤ R(P_Z)`, `L^Z_int ≥ 0` and
+`L^Z_int + L^Z_dec ≥ 0` (knowledge-conversion loss).  The inequalities are the experience theorem,
+`s ≤ s*` and `s₀ ≤ s*` on the meta-world; they are not hypotheses. -/
+theorem knowledge_conversion (μ : Φ → ℝ) (πφ : Φ → Θ → ℝ) (S : Θ → A → ℝ)
+    (PZ : Φ → Z → ℝ) (Q : Z → A → ℝ) (aρ : Z → A) (s_null : ℝ)
+    (hμ : ∀ φ, 0 ≤ μ φ) (hπ : ∀ φ θ, 0 ≤ πφ φ θ) (hS : ∀ θ a, 0 ≤ S θ a)
+    (hP : ∀ φ z, 0 ≤ PZ φ z) (hP1 : ∀ φ, ∑ z, PZ φ z = 1) (hQ : ∀ z a, 0 ≤ Q z a)
+    (hQ1 : ∀ z, ∑ a, Q z a = 1) (hn : 0 < s_null)
+    (hρ : 0 < success μ (metaGain πφ S) PZ Q)
+    (hq : 0 < ∑ z, ∑ φ, μ φ * PZ φ z * metaGain πφ S φ (aρ z)) :
+    let s₀ := blindValue (marginal μ πφ) S
+    let sZ := bayesValue μ (metaGain πφ S) PZ
+    let sqZ := ∑ z, ∑ φ, μ φ * PZ φ z * metaGain πφ S φ (aρ z)
+    let sρ := success μ (metaGain πφ S) PZ Q
+    Real.log (sρ / s_null) = Real.log (s₀ / s_null) + Real.log (sZ / s₀)
+        - Real.log (sZ / sqZ) - Real.log (sqZ / sρ) ∧
+    0 ≤ Real.log (sZ / s₀) ∧ Real.log (sZ / s₀) ≤ Real.log (revelation PZ) ∧
+    0 ≤ Real.log (sZ / sqZ) ∧ 0 ≤ Real.log (sZ / sqZ) + Real.log (sqZ / sρ) := by
+  intro s₀ sZ sqZ sρ
+  classical
+  have hSm : ∀ φ a, 0 ≤ metaGain πφ S φ a := fun φ a =>
+    sum_nonneg fun θ _ => mul_nonneg (hπ φ θ) (hS θ a)
+  have h_rho_le : sρ ≤ sZ := success_le_bayesValue μ (metaGain πφ S) PZ Q hQ hQ1
+  have h_q_le : sqZ ≤ sZ := by
+    unfold sqZ sZ bayesValue
+    refine sum_le_sum fun z _ => ?_
+    have := le_sup' (fun a => ∑ φ, μ φ * PZ φ z * metaGain πφ S φ a) (mem_univ (aρ z))
+    exact this
+  have h0_le : s₀ ≤ sZ := by
+    have := blindValue_le_bayesValue μ (metaGain πφ S) PZ hP1
+    rwa [blindValue_meta] at this
+  have h_le_L : sZ ≤ revelation PZ * s₀ := by
+    have := bayesValue_le_revelation_mul μ (metaGain πφ S) PZ hμ hSm hP
+    rwa [blindValue_meta] at this
+  have hΛ0 : 0 ≤ revelation PZ := revelation_nonneg hP
+  have hZ : 0 < sZ := hq.trans_le h_q_le
+  have h0 : 0 < s₀ := by
+    by_contra h; replace h := not_lt.mp h
+    have : revelation PZ * s₀ ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hΛ0 h
+    linarith
+  have hΛ : 0 < revelation PZ := by
+    by_contra h; replace h := not_lt.mp h
+    have : revelation PZ * s₀ ≤ 0 := mul_nonpos_of_nonpos_of_nonneg h h0.le
+    linarith
+  refine ⟨?_, Real.log_nonneg ((one_le_div h0).mpr h0_le), ?_,
+    Real.log_nonneg ((one_le_div hq).mpr h_q_le), ?_⟩
+  · rw [Real.log_div hρ.ne' hn.ne', Real.log_div h0.ne' hn.ne', Real.log_div hZ.ne' h0.ne',
+      Real.log_div hZ.ne' hq.ne', Real.log_div hq.ne' hρ.ne']; ring
+  · exact Real.log_le_log (div_pos hZ h0) ((div_le_iff₀ h0).mpr h_le_L)
+  · rw [Real.log_div hZ.ne' hq.ne', Real.log_div hq.ne' hρ.ne']
+    have := Real.log_le_log hρ h_rho_le; linarith
+
+/-- **Knowledge conversion, Hilbert bound.** If after each data value `z` the agent's prior `ρ_z`
+and the Bayes predictive weights `W(z,·)` satisfy `W ≤ c₁ ρ`, `ρ ≤ c₂ W` with `c₁ c₂ ≤ C`, and the
+agent's blind action `a_ρ(z)` is optimal for `ρ_z`, then `s*_Z ≤ C · s_{q,Z}`, i.e.
+`L^Z_int ≤ log C ≤ max_z d_H(π_z, ρ_z)` (the Hilbert distance from the agent's prior to the Bayes
+posterior-predictive after its training data), and every blind policy has `E s_ρ ≤ C · s_{q,Z}`. -/
+theorem knowledge_conversion_hilbert (μ : Φ → ℝ) (πφ : Φ → Θ → ℝ) (S : Θ → A → ℝ)
+    (PZ : Φ → Z → ℝ) (ρ : Z → Θ → ℝ) (aρ : Z → A) (Q : Z → A → ℝ) (c₁ c₂ : Z → ℝ) (C : ℝ)
+    (hμ : ∀ φ, 0 ≤ μ φ) (hπ : ∀ φ θ, 0 ≤ πφ φ θ) (hS : ∀ θ a, 0 ≤ S θ a) (hP : ∀ φ z, 0 ≤ PZ φ z)
+    (hc₁ : ∀ z, 0 ≤ c₁ z) (hp : ∀ z θ, metaJoint μ πφ PZ z θ ≤ c₁ z * ρ z θ)
+    (hq : ∀ z θ, ρ z θ ≤ c₂ z * metaJoint μ πφ PZ z θ) (hC : ∀ z, c₁ z * c₂ z ≤ C)
+    (haq : ∀ z a, Interp.val (ρ z) S a ≤ Interp.val (ρ z) S (aρ z))
+    (hQ : ∀ z a, 0 ≤ Q z a) (hQ1 : ∀ z, ∑ a, Q z a = 1) :
+    bayesValue μ (metaGain πφ S) PZ ≤ C * ∑ z, ∑ φ, μ φ * PZ φ z * metaGain πφ S φ (aρ z) ∧
+    success μ (metaGain πφ S) PZ Q ≤ C * ∑ z, ∑ φ, μ φ * PZ φ z * metaGain πφ S φ (aρ z) := by
+  have hW : ∀ z θ, 0 ≤ metaJoint μ πφ PZ z θ := fun z θ =>
+    sum_nonneg fun φ _ => mul_nonneg (mul_nonneg (hμ φ) (hP φ z)) (hπ φ θ)
+  have e_bv : bayesValue μ (metaGain πφ S) PZ = bv (metaJoint μ πφ PZ) S := by
+    unfold bayesValue bv
+    exact sum_congr rfl fun z _ => by simp_rw [meta_val]
+  have e_sq : ∑ z, ∑ φ, μ φ * PZ φ z * metaGain πφ S φ (aρ z) = sqv (metaJoint μ πφ PZ) S aρ := by
+    unfold sqv; exact sum_congr rfl fun z _ => meta_val μ πφ S PZ z (aρ z)
+  have e_s : success μ (metaGain πφ S) PZ Q = sav (metaJoint μ πφ PZ) S Q := by
+    rw [success_eq]; unfold sav
+    exact sum_congr rfl fun z _ => sum_congr rfl fun a _ => by rw [meta_val]
+  rw [e_bv, e_sq, e_s]
+  exact ⟨interp_bound_avg _ ρ S hS hW c₁ c₂ C hc₁ hp hq hC aρ haq,
+    agent_gain_avg _ ρ S hS hW c₁ c₂ C hc₁ hp hq hC aρ haq Q hQ hQ1⟩
+
 end Knowledge
 
 /-! ## V3: zero-budget reduction -/
@@ -125,13 +233,14 @@ theorem bv_null (π : Θ → ℝ) (S : Θ → A → ℝ) :
 With `s_ρ` the agent's success at `K = 0`, `s_q⁰` the value of the action optimal for its prior,
 `log(s_ρ/s_∅) = log(s₀/s_∅) − log(s₀/s_q⁰) − log(s_q⁰/s_ρ)`, i.e. `κ = κ* − L_int⁰ − L_dec⁰`, with
 `L_int⁰ ≥ 0`, `L_int⁰ + L_dec⁰ ≥ 0`, hence `κ ≤ κ*`. -/
-theorem zero_budget_reduction [DecidableEq A] (π : Θ → ℝ) (S : Θ → A → ℝ) (aq : A)
+theorem zero_budget_reduction (π : Θ → ℝ) (S : Θ → A → ℝ) (aq : A)
     (Q : A → ℝ) (hQ : ∀ a, 0 ≤ Q a) (hQ1 : ∑ a, Q a = 1) (s_null : ℝ) (hn : 0 < s_null)
     (hρ : 0 < ∑ a, Q a * ∑ θ, π θ * S θ a) (hq0 : 0 < ∑ θ, π θ * S θ aq) :
     let s₀ := blindValue π S
     let s_q0 := ∑ θ, π θ * S θ aq
     let s_ρ := ∑ a, Q a * ∑ θ, π θ * S θ a
-    Real.log (s_ρ / s_null) = Real.log (s₀ / s_null) - Real.log (s₀ / s_q0) - Real.log (s_q0 / s_ρ) ∧
+    Real.log (s_ρ / s_null) =
+      Real.log (s₀ / s_null) - Real.log (s₀ / s_q0) - Real.log (s_q0 / s_ρ) ∧
     0 ≤ Real.log (s₀ / s_q0) ∧ 0 ≤ Real.log (s₀ / s_q0) + Real.log (s_q0 / s_ρ) ∧
     Real.log (s_ρ / s_null) ≤ Real.log (s₀ / s_null) := by
   intro s₀ s_q0 s_ρ
@@ -194,8 +303,7 @@ lemma bv_Jx : bv Jx Sx = 6 / 10 := by
   simp only [Fintype.univ_punit, sum_singleton]
   apply le_antisymm
   · exact sup'_le _ _ fun a _ => by rw [val_Jx]; split_ifs <;> norm_num
-  · have := le_sup' (fun a => val (Jx ()) Sx a) (mem_univ false)
-    simpa [val_Jx] using this
+  · exact le_sup' (f := fun a => val (Jx ()) Sx a) (mem_univ false) |>.trans' (by simp [val_Jx])
 
 /-- **The split is not identified without beliefs.** The agent plays `true` after the (single)
 history.  Agent 1 holds the correct belief `Jx` (belief-optimal action `false`); agent 2 holds the
@@ -208,8 +316,8 @@ theorem split_not_identified :
     sav Jx Sx (fun _ a => if a = true then 1 else 0) = 4 / 10 ∧
     sqv Jx Sx (fun _ => false) = 6 / 10 ∧ sqv Jx Sx (fun _ => true) = 4 / 10 := by
   refine ⟨fun a => ?_, fun a => ?_, bv_Jx, ?_, ?_, ?_⟩
-  · cases a <;> simp [val_Jx] <;> norm_num
-  · cases a <;> simp [val_qx] <;> norm_num
+  · cases a <;> norm_num [val_Jx]
+  · cases a <;> norm_num [val_qx]
   · simp [sav, val_Jx]
   · simp [sqv, val_Jx]
   · simp [sqv, val_Jx]
@@ -219,7 +327,7 @@ theorem split_not_identified :
 theorem negative_decision_loss :
     (∀ a, val (qx ()) Sx a ≤ val (qx ()) Sx true) ∧
     sqv Jx Sx (fun _ => true) < sav Jx Sx (fun _ a => if a = false then 1 else 0) := by
-  refine ⟨fun a => by cases a <;> simp [val_qx] <;> norm_num, ?_⟩
+  refine ⟨fun a => by cases a <;> norm_num [val_qx], ?_⟩
   simp [sav, sqv, val_Jx]
   norm_num
 
@@ -238,6 +346,7 @@ def mass (J : H → Θ → ℝ) (h : H) : ℝ := ∑ θ, J h θ
 noncomputable def rbScore (J : H → Θ → ℝ) (S : Θ → A → ℝ) (h : H) (a : A) : ℝ :=
   val (J h) S a / mass J h
 
+omit [Fintype A] [Fintype H] in
 lemma val_eq_zero_of_mass (J : H → Θ → ℝ) (S : Θ → A → ℝ) (hJ : ∀ h θ, 0 ≤ J h θ) (h : H)
     (hm : mass J h = 0) (a : A) : val (J h) S a = 0 := by
   have hz := (sum_eq_zero_iff_of_nonneg (fun θ _ => hJ h θ)).1 hm
@@ -305,20 +414,41 @@ theorem step_split (y z w : ℝ) (hz : 0 < z) (hw : 0 < w) (hzy : z ≤ y) (hwy 
   refine ⟨?_, Real.log_nonneg ((one_le_div hz).mpr hzy), Real.log_nonneg ((one_le_div hw).mpr hwy)⟩
   rw [Real.log_div hy.ne' hw.ne', Real.log_div hy.ne' hz.ne', Real.log_div hz.ne' hw.ne']; ring
 
-/-- **Joint price of computation ≤ sum of stage prices.** If the pipeline agent built from the best
-stage-wise components (strategy value `s_aT`, belief value `s_iT`, policy value `s_dT`) is itself a
-`T`-bounded agent, so `s_dT ≤ s_T ≤ s_K`, then
-`log(s*_K/s*_{K,T}) ≤ Δ_acq + (Δ_int + Δ_dec)` with `Δ_acq = log(s*_K/s_aT)`,
-`Δ_int = log(s_aT/s_iT)`, `Δ_dec = log(s_iT/s_dT)` (the last can be negative). -/
-theorem pipeline_price_le (s_K s_T s_aT s_iT s_dT : ℝ) (hd : 0 < s_dT) (hi : 0 < s_iT)
-    (ha : 0 < s_aT) (hdT : s_dT ≤ s_T) (hTK : s_T ≤ s_K) :
-    Real.log (s_K / s_T) ≤ Real.log (s_K / s_aT) + Real.log (s_aT / s_iT) + Real.log (s_iT / s_dT) := by
+/-- **Pipeline prices of computation (log algebra; the content is in the hypotheses).**
+Chained values: best budget-`K` value `s_K`, best value of a `T_a`-bounded strategy `s_a`, value
+`s_q` of
+acting belief-optimally on the best `T_i`-bounded belief, best value `s_D` of any belief-measurable
+decision map on that belief, best value `s_d` of a `T_d`-bounded decision map, and the best value
+`s_T` of a `T`-bounded agent.  If `s_q ≤ s_D ≤ s_a ≤ s_K`, `s_d ≤ s_D` and the pipeline is
+admissible
+(`s_d ≤ s_T ≤ s_K`), then `log(s_K/s_d) = Δ_acq + Δ_int + C_dec + Δ_dec` with the three prices
+`Δ_acq = log(s_K/s_a)`, `Δ_int = log(s_a/s_q)`, `Δ_dec = log(s_D/s_d)` nonnegative, the
+decision-stage
+correction `C_dec = log(s_q/s_D) ∈ [−Δ_int, 0]`, and `Δ_comp = log(s_K/s_T) ≤ Δ_acq + Δ_int +
+Δ_dec`. -/
+theorem pipeline_price_le (s_K s_T s_a s_q s_D s_d : ℝ) (hd : 0 < s_d) (hq : 0 < s_q)
+    (hqD : s_q ≤ s_D) (hDa : s_D ≤ s_a) (haK : s_a ≤ s_K) (hdD : s_d ≤ s_D)
+    (hdT : s_d ≤ s_T) (hTK : s_T ≤ s_K) :
+    Real.log (s_K / s_d) = Real.log (s_K / s_a) + Real.log (s_a / s_q) + Real.log (s_q / s_D)
+        + Real.log (s_D / s_d) ∧
+    0 ≤ Real.log (s_K / s_a) ∧ 0 ≤ Real.log (s_a / s_q) ∧ 0 ≤ Real.log (s_D / s_d) ∧
+    Real.log (s_q / s_D) ≤ 0 ∧ -Real.log (s_a / s_q) ≤ Real.log (s_q / s_D) ∧
+    0 ≤ Real.log (s_K / s_T) ∧
+    Real.log (s_K / s_T) ≤ Real.log (s_K / s_a) + Real.log (s_a / s_q) + Real.log (s_D / s_d) := by
+  have hD : 0 < s_D := hq.trans_le hqD
+  have ha : 0 < s_a := hD.trans_le hDa
+  have hK : 0 < s_K := ha.trans_le haK
   have hT : 0 < s_T := hd.trans_le hdT
-  have hK : 0 < s_K := hT.trans_le hTK
-  rw [Real.log_div hK.ne' hT.ne', Real.log_div hK.ne' ha.ne', Real.log_div ha.ne' hi.ne',
-    Real.log_div hi.ne' hd.ne']
-  have := Real.log_le_log hd hdT
-  linarith
+  have l1 := Real.log_le_log hq hqD
+  have l2 := Real.log_le_log hD hDa
+  have l3 := Real.log_le_log ha haK
+  have l4 := Real.log_le_log hd hdD
+  have l5 := Real.log_le_log hd hdT
+  have l6 := Real.log_le_log hT hTK
+  rw [Real.log_div hK.ne' hd.ne', Real.log_div hK.ne' ha.ne', Real.log_div ha.ne' hq.ne',
+    Real.log_div hq.ne' hD.ne', Real.log_div hD.ne' hd.ne', Real.log_div hK.ne' hT.ne']
+  refine ⟨by ring, by linarith, by linarith, by linarith, by linarith, by linarith, by linarith,
+    by linarith⟩
 
 /-! ## V8: uniqueness of the control measure -/
 

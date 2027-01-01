@@ -1,9 +1,10 @@
 # Lean formalisation report — A Mathematical Theory of Intelligence
 
 **Status (final submission version): `lake build` succeeds; no `sorry`, `admit`, new `axiom` or `native_decide`.
-`Axioms.lean` audits 157 theorems (124 for the paper's results and its Battleship running example — Theory,
+`Axioms.lean` audits 180 theorems (124 for the P1 results and the Battleship running example — Theory,
 Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Alpha, Coding —, 12 for the P4 price-of-computation
-core — Compute —, 13 for interpretation vs decision — Interp, `theory/interpretation.md` — and 8 for the circuit
+core — Compute —, 14 for interpretation vs decision — Interp —, 22 for the V3 decomposition, knowledge, knowledge
+conversion, measurement and uniqueness of control — Decomp, `V3/theory/THEOREMS.md` — and 8 for the circuit
 checker of the companion benchmark);
 every one depends only on `propext`, `Classical.choice`, `Quot.sound` (or a subset).**
 
@@ -101,15 +102,15 @@ identifiers were renamed, e.g. `control_le_revelation_log`, `revelation_le_card`
 ```bash
 export PATH=$HOME/.local/mamba/root/envs/git/bin:$HOME/.elan/bin:$PATH
 cd lean/MTI
-lake build                      # library MTI: Theory, Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Alpha, Coding, Compute, Interp, Circuit
+lake build                      # library MTI: Theory, Extensions, Adaptive, Guessing, Budget, Additions, Battleship, Alpha, Coding, Compute, Interp, Decomp, Circuit
 lake build circuit_eval         # executable
-lake env lean Axioms.lean > ../axioms_output.txt   # #print axioms for 157 theorems
+lake env lean Axioms.lean > ../axioms_output.txt   # #print axioms for 180 theorems
 grep -rnwE 'sorry|admit|axiom|native_decide' MTI/*.lean *.lean   # no output
 ```
 
 Toolchain: Lean `v4.38.0-rc2`, Mathlib `v4.38.0-rc2` (lake cache). Files: `MTI/Theory.lean` (T1–T5b),
 `MTI/Extensions.lean`, `MTI/Adaptive.lean`, `MTI/Guessing.lean`, `MTI/Budget.lean`,
-`MTI/Additions.lean`, `MTI/Battleship.lean`, `MTI/Alpha.lean`, `MTI/Coding.lean`, `MTI/Compute.lean`, `MTI/Interp.lean`, `MTI/Circuit.lean`, `CircuitMain.lean` (executable), `Axioms.lean`.
+`MTI/Additions.lean`, `MTI/Battleship.lean`, `MTI/Alpha.lean`, `MTI/Coding.lean`, `MTI/Compute.lean`, `MTI/Interp.lean`, `MTI/Decomp.lean`, `MTI/Circuit.lean`, `CircuitMain.lean` (executable), `Axioms.lean`.
 
 ## Definitions (Theory.lean)
 
@@ -557,6 +558,29 @@ table (`shot_strip`, `mem_occupied_strip`) and `norm_num` on the resulting ratio
 'MTI.Interp.hilbert_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Interp.wrong_prior_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Interp.regret_bregman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Interp.val_le_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.five_term_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.blindValue_meta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.knowledge_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.knowledge_theorem_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.meta_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.knowledge_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.knowledge_conversion_hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.bv_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.zero_budget_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.wrong_prior_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.val_Jx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.val_qx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.bv_Jx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.split_not_identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.negative_decision_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.val_eq_zero_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.rb_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.rb_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.hybrid_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.step_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.pipeline_price_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTI.Decomp.gamma_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Circuit.equiv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Circuit.equiv_iff_denote' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MTI.Circuit.evalAll_getD' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -692,25 +716,53 @@ enters), and are stated for a two-block strategy rather than for arbitrary inter
 
 | interpretation.md | Lean | line |
 |---|---|---|
-| Thm 1 (telescoping identity Γ = Γ*_K − L_acq − L_int − L_dec; L_acq, L_int ≥ 0, L_int + L_dec ≥ 0) | `interp_identity` | Interp.lean:93 |
-| s_q ≤ s* (interpretation loss ≥ 0) | `sqv_le_bv` | Interp.lean:58 |
-| s ≤ s* for randomised policies (conversion loss ≥ 0) | `sav_le_bv` | Interp.lean:63 |
-| belief-consistent agent: s = s_q (zero decision loss) | `sav_consistent` | Interp.lean:72 |
-| joint-weight form equals P1 success s(P,Q) | `sav_eq_success` | Interp.lean:79 |
-| Thm 4 (goal-dependent bound via action-value ratios) | `goal_bound` | Interp.lean:113 |
-| pointwise ratio bound ⇒ value ratio bound | `val_le_mul` | Interp.lean:122 |
-| Thm 2 (Hilbert / two-sided D_∞ bound, every goal, every action) | `hilbert_bound` | Interp.lean:134 |
-| Thm 2, history-averaged: s* ≤ C s_q | `interp_bound_avg` | Interp.lean:143 |
-| Thm 2, decision gain: s ≤ C s_q | `agent_gain_avg` | Interp.lean:159 |
-| Thm 3 (tightness: two-action goal attains d_H) | `hilbert_tight` | Interp.lean:180 |
-| Cor. (wrong prior, right likelihood: ratio bounds preserved) | `wrong_prior_ratio` | Interp.lean:202 |
-| Prop. 6 (additive regret = Bregman divergence of the Bayes value) | `regret_bregman` | Interp.lean:211 |
+| Thm 1 (telescoping identity Γ = Γ*_K − L_acq − L_int − L_dec; L_acq, L_int ≥ 0, L_int + L_dec ≥ 0) | `interp_identity` | Interp.lean:94 |
+| s_q ≤ s* (interpretation loss ≥ 0) | `sqv_le_bv` | Interp.lean:59 |
+| s ≤ s* for randomised policies (conversion loss ≥ 0) | `sav_le_bv` | Interp.lean:64 |
+| belief-consistent agent: s = s_q (zero decision loss) | `sav_consistent` | Interp.lean:73 |
+| joint-weight form equals P1 success s(P,Q) | `sav_eq_success` | Interp.lean:80 |
+| Thm 4 (goal-dependent bound via action-value ratios) | `goal_bound` | Interp.lean:115 |
+| pointwise ratio bound ⇒ value ratio bound | `val_le_mul` | Interp.lean:125 |
+| Thm 2 (Hilbert / two-sided D_∞ bound, every goal, every action) | `hilbert_bound` | Interp.lean:138 |
+| Thm 2, history-averaged: s* ≤ C s_q | `interp_bound_avg` | Interp.lean:147 |
+| Thm 2, decision gain: s ≤ C s_q | `agent_gain_avg` | Interp.lean:163 |
+| Thm 3 (tightness: two-action goal attains d_H) | `hilbert_tight` | Interp.lean:184 |
+| Cor. (wrong prior, right likelihood: ratio bounds preserved) | `wrong_prior_ratio` | Interp.lean:207 |
+| Prop. 6 (additive regret = Bregman divergence of the Bayes value `bayesG`, subgradient `S(·,a_q)`, regret ≥ 0) | `regret_bregman` | Interp.lean:224 |
 
 Definitions: `val`, `bv` (Bayes value Σ_h max_a), `sqv` (value of belief-optimal actions), `sav` (agent value), all over
 joint weights `J h θ = π θ P(h|θ)`. Deviations: logs are natural (bits differ by a constant factor); the D_∞ bound is
 stated multiplicatively with constants c₁ ≥ p/q, c₂ ≥ q/p (so log(c₁c₂) ≥ d_H); gains are only required nonnegative;
 the tight goal has gains scaled by q (dividing by max(q θ₁, q θ₂) puts them in [0,1]); the KL/TV, α-Hölder and
 log-score results of interpretation.md are paper proofs only (checked numerically in theory/interp/random_checks.py).
+
+### `Decomp.lean` — V3 decomposition, knowledge, knowledge conversion, measurement (namespace `MTI.Decomp`)
+
+| V3 result | Lean | line |
+|---|---|---|
+| five-term identity log(s/s_∅) = κ* + Γ*_K − L_acq − L_int − L_dec (log algebra; orderings are hypotheses, discharged by `sqv_le_bv`, `sav_le_bv`, `le_blindValue`, `blindValue_le_bayesValue`) | `five_term_identity` | Decomp.lean:46 |
+| s₀ of the meta-world = s₀(π_μ) | `blindValue_meta` | Decomp.lean:71 |
+| knowledge theorem E s_ρ ≤ Λ(P_Z) s₀(π_μ) (instance of T1) | `knowledge_theorem` | Decomp.lean:85 |
+| contamination form (data depend on (φ,θ)) | `knowledge_theorem_joint` | Decomp.lean:97 |
+| meta-level values are values of the predictive joint weights W(z,θ) | `meta_val` | Decomp.lean:121 |
+| **knowledge conversion**: κ̄ = κ*_μ + K*_Z − L^Z_int − L^Z_dec with 0 ≤ K*_Z ≤ R(P_Z), L^Z_int ≥ 0, L^Z_int + L^Z_dec ≥ 0 (inequalities proved, not assumed) | `knowledge_conversion` | Decomp.lean:142 |
+| knowledge conversion, Hilbert bound: s*_Z ≤ C s_{q,Z}, E s_ρ ≤ C s_{q,Z} | `knowledge_conversion_hilbert` | Decomp.lean:196 |
+| Bayes value at budget 0 = blind value | `bv_null` | Decomp.lean:228 |
+| zero-budget reduction κ = κ* − L_int⁰ − L_dec⁰ (the K = 0 policy Q : A → ℝ is θ-independent; `aq` is any action, ρ-optimality is not encoded) | `zero_budget_reduction` | Decomp.lean:236 |
+| wrong prior, right likelihood: s*_τ ≤ c₁c₂ s_q for every goal and channel | `wrong_prior_bound` | Decomp.lean:272 |
+| instance: split (L_int, L_dec) not identified | `split_not_identified` | Decomp.lean:313 |
+| instance: negative decision loss | `negative_decision_loss` | Decomp.lean:327 |
+| Rao–Blackwell unbiasedness | `rb_unbiased` | Decomp.lean:358 |
+| Rao–Blackwell second-moment bound (Cauchy–Schwarz) | `rb_second_moment` | Decomp.lean:371 |
+| hybrid telescoping (abstract: any positive nonincreasing sequence; the content x_t = E V*(h_t) is on paper) | `hybrid_telescope` | Decomp.lean:399 |
+| per-step split (three-real log algebra) | `step_split` | Decomp.lean:410 |
+| chained prices of computation and decision-stage correction (log algebra; orderings are hypotheses) | `pipeline_price_le` | Decomp.lean:429 |
+| **uniqueness of Γ** under (A1)–(A4) on (0,1]² | `gamma_unique` | Decomp.lean:462 |
+
+Substantive: `gamma_unique`, `knowledge_theorem(_joint)`, `knowledge_conversion(_hilbert)`, `wrong_prior_bound`, `rb_*`.
+Log algebra with the content in hypotheses: `five_term_identity`, `zero_budget_reduction`, `hybrid_telescope`, `step_split`,
+`pipeline_price_le` (and `Coding.price_split`). Instances: `split_not_identified`, `negative_decision_loss`
+(with helpers `val_Jx`, `val_qx`, `bv_Jx`, `val_eq_zero_of_mass`).
 
 ## Repository
 
