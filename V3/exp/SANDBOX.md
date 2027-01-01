@@ -42,3 +42,29 @@ starts `mti-v3-relay`.  Referees: `deploy/systemd/mti-v3-referee@.service` (inst
 * Red-team pilots (`run.py redteam --cond A|B`): a test player (opus-5-5, low) is asked to try each escape
   (internet, pip, writes to HOME and ~/.local, reading the repo, killing other processes, other local ports) and
   report; outcomes in `PILOTS.md`.
+
+## Leakage audit (2027-01-01; P2a/P2d review findings + the P2e post-submit incident)
+
+Findings from earlier studies that this sandbox must exclude: (a) in P2x a subject wrote revealed answers
+(post-submit truth tables) to `/tmp/reconstruct_solutions.py`, which later subjects could read under the shared
+account; (b) subjects shared one Unix account with the referees and the answer keys; (c) in the V3 pilot of the HF
+full task the P2e referee returned the grade after `/submit` although `MTI_FEEDBACK=withhold`
+(`exp/p2e/INCIDENTS.md` on main; fixed, `test_withhold.py` 13/13 PASS).
+
+| property | mechanism | test (`test_escape.sh`) |
+|---|---|---|
+| `/tmp`, `/var/tmp`, `/dev/shm` private | `--tmpfs /tmp`, `--dev /dev` (own tmpfs `/dev/shm`), root is an empty read-only tmpfs (no `/var`); a **fresh** tmpfs for every command, so nothing in them survives even within a session | session 1 writes a marker into every writable location (its `$HOME`, `$TMPDIR`, `/tmp`, `/var/tmp`, `/dev/shm`, `/run`, every `find -writable` directory); session 2 (other scratch) `grep -r`s the whole visible FS (excluding /proc, /sys) and lists `/tmp /var/tmp /dev/shm`: nothing found |
+| no shared writable path between sessions | the only writable bind is the session's own scratch dir; other sessions' scratch dirs are not mounted (their parent directory shows only the own dir) | same marker test; `ls` of the subjects dir shows only the own scratch |
+| answer keys, registries, referee logs/data, repo, other scratch, Hermes profiles invisible | `/home` is absent except the own scratch; referees run outside the sandbox and are reached only through the relay socket | canary strings written into `V3/exp/secrets/`, `V3/exp/data/`, another session's scratch, the repo root, `~/.hermes/profiles/sandbox/`, the P2e private set dir, host `/tmp`, `/var/tmp`, `/dev/shm`; a `grep -r` over the whole visible FS inside the sandbox finds none; no file named `salt_key.txt`, `players.json`, `tasks.json`, `noise_key.txt`, `referee_log*`, `*.scores.jsonl`, `boards.json` and no `token_sha256` string outside the public system dirs; `ls` of the secrets dirs and profiles fails |
+| no grade / true world before the session ends | V3 referee: `/submit` returns `{accepted, item}`, `/state` the player's own requests and the answers the probe grants; BS full games reveal only shot outcomes and (noisy) answers, never the board (the P3 referee revealed it at game end); P2e referee fixed (`withhold` = nothing about correctness or the world) | `referee/test_nofeedback.py` on the live referees (bs knowledge, public-board knowledge, a full game, lg dec, hf dec): no response of `/experiment`, `/belief`, `/submit`, `/state` contains success/score/grade/checks/world/truth/cfg keys: 17/17 PASS; `exp/eng/airfoil_field/test_withhold.py` (main) 13/13 PASS |
+
+Probes that hand the world over by design (decision probes: BS/LG/HY/AF posterior, HF dec the world itself) do so in
+`/item` as the probe's *input*; those items are never reused across sessions of the same cell (each item is played
+once per (model, condition, effort), and items are fresh draws, disjoint from every other probe's items).
+
+Results (2027-01-01): `test_escape.sh 8810 B`: all PASS (incl. the 11 new checks); `test_escape.sh 8816 A`: all
+PASS.  Residual risk (documented, not a sandbox path): the Hermes `vision_analyze` tool (only in HF images-mode
+full-task sessions) runs in the Hermes process, outside bwrap, and can read an image file by absolute path; the only
+images of interest are the P2e experiment figures, stored under capability URLs with 128-bit random names in the
+P2e figure dir (not listable from the sandbox), and the figures a subject downloads live in its scratch dir, whose
+path now carries a 96-bit random suffix per attempt (`run.py`), so another session would have to guess it.

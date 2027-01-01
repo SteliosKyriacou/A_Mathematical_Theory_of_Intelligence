@@ -1,0 +1,22 @@
+{
+ "family": "hy",
+ "secs": 375.7,
+ "checks": [
+  {
+   "check": "HY true world always consistent with its own readings",
+   "pass": true,
+   "n": 20
+  },
+  {
+   "check": "HY vectorised consistent set == per-world loop (300-world subsets)",
+   "pass": true,
+   "n": 20
+  },
+  {
+   "check": "HY grade_sets == referee evaluate_design (6 worlds x 60 upgrade sets x all speeds)",
+   "pass": true,
+   "mismatches": 0,
+   "designs": 2460
+  }
+ ]
+}

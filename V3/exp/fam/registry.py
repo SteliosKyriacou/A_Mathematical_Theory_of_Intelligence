@@ -25,6 +25,13 @@ PROBE_CONFIGS = {
         "interp_exact": {"probe": "interp", "eps": 0.0, "n_questions": 4, "shots": [6, 14]},
         "dec_pair": {"probe": "dec", "goal": "pair", "max_boards": 120},
         "dec_single": {"probe": "dec", "goal": "single", "shots": [6, 14]},
+        # H6 outside-knowledge arm: named public BattleshipQA boards (vs 'knowledge' on fresh boards)
+        "knowledge_public": {"probe": "knowledge", "boards": "public"},
+        # H4 full games: fresh boards / transformed human boards, human channel (noisy answers, eps = 0.075,
+        # persistent per distinct question, per-session salt), beliefs at shots 5, 15, 25 and at the end
+        **{f"full_{b}": {"probe": "full", "boards": bb, "eps": 0.075, "max_shots": 40, "max_questions": 15,
+                         "K": 55, "belief_at": [5, 15, 25]}
+           for b, bb in (("fresh", "fresh"), ("human", "human_transformed"))},
     },
     "lg": {
         "knowledge": {"probe": "knowledge"},

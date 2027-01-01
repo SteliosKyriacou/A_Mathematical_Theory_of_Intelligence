@@ -423,6 +423,12 @@ def cumulative_cost(t0):
     return sum(max(list_cost(*r[:5]), r[5] or 0.0) for r in rows)
 
 
+def total_cost():
+    """USD since the Core T0 (or the earliest stage T0): the hard cap CA.TOTAL_CAP_USD applies to this."""
+    t0s = [campaign_t0(st) for st in CA.CAMPAIGNS if campaign_t0(st) > 0]
+    return cumulative_cost(min(t0s)) if t0s else 0.0
+
+
 def token_record(sid):
     c = sqlite3.connect("file:%s?mode=ro" % PROFILE_DB, uri=True)
     c.row_factory = sqlite3.Row
@@ -478,8 +484,10 @@ def audit_summary(pid):
 def run_one(pid, s, attempt=1, dry=False, cap=1e9, t0=0.0):
     model = CA.MODELS[s["model"]]
     effort = s["effort"]
-    scratch = os.path.join(SCRATCH, pid)
-    os.makedirs(scratch, exist_ok=True)
+    # unguessable per-attempt scratch path: the Hermes vision tool (HF images sessions) runs outside the sandbox and
+    # could otherwise open another session's downloaded figures by a path derived from the public player id
+    scratch = os.path.join(SCRATCH, "%s-%s" % (pid, pysecrets.token_hex(12)))
+    os.makedirs(scratch, mode=0o700, exist_ok=True)
     d = os.path.join(SESS_DIR, pid)
     os.makedirs(d, exist_ok=True)
     if running_elsewhere(pid):
@@ -489,7 +497,7 @@ def run_one(pid, s, attempt=1, dry=False, cap=1e9, t0=0.0):
     pr = progress(pid, s)
     if all(v == "done" for v in pr.values()) and not s.get("redteam"):
         return pid, "already_complete", None
-    if s["stage"] != "pilot" and cumulative_cost(t0) > cap:
+    if s["stage"] != "pilot" and (cumulative_cost(t0) > cap or total_cost() > CA.TOTAL_CAP_USD):
         return pid, "skipped_cost_cap", None
     timeout = HARD_TIMEOUT["p2e" if s.get("external") else s["kind"]][s["cond"]]
     tok = issue_token(pid, s, timeout + 600)
@@ -635,9 +643,10 @@ def main():
     signal.signal(signal.SIGHUP, signal.SIG_IGN)
     t0 = 0.0
     if a.cmd == "run":
-        assert a.cap > 0, "set --cap (USD) or MTI_V3_COST_CAP"
+        a.cap = min(a.cap or CA.STAGE_CAP_USD[a.stage], CA.STAGE_CAP_USD[a.stage])   # never above the approved cap
         t0 = campaign_t0(a.stage, create=True)
-        print("cumulative cost since T0: %.2f USD (cap %.0f)" % (cumulative_cost(t0), a.cap), flush=True)
+        print("cumulative cost since T0: %.2f USD (stage cap %.0f); total %.2f USD (hard cap %.0f)"
+              % (cumulative_cost(t0), a.cap, total_cost(), CA.TOTAL_CAP_USD), flush=True)
     keys = list(P)
     random.Random(a.seed).shuffle(keys)      # randomised, interleaved launch order (models, conditions, efforts)
     with cf.ThreadPoolExecutor(a.jobs) as ex:

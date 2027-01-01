@@ -1,0 +1,261 @@
+{
+ "family": "bs",
+ "cells": {
+  "knowledge": {
+   "rows": [
+    {
+     "item": "bs-knowledge-001",
+     "cfg": "knowledge",
+     "X_oracle": 0.24845564156190073,
+     "X_random": 0.20080934155251723
+    },
+    {
+     "item": "bs-knowledge-002",
+     "cfg": "knowledge",
+     "X_oracle": 0.14607884583633624,
+     "X_random": 0.14436087405176157
+    },
+    {
+     "item": "bs-knowledge-003",
+     "cfg": "knowledge",
+     "X_oracle": 0.2674982292063355,
+     "X_random": 0.19714777822004645
+    },
+    {
+     "item": "bs-knowledge-004",
+     "cfg": "knowledge",
+     "X_oracle": 0.2530615092956151,
+     "X_random": 0.1986653639184194
+    },
+    {
+     "item": "bs-knowledge-005",
+     "cfg": "knowledge",
+     "X_oracle": 0.3350743010940424,
+     "X_random": 0.18817765115491297
+    },
+    {
+     "item": "bs-knowledge-006",
+     "cfg": "knowledge",
+     "X_oracle": 0.22848596848975644,
+     "X_random": 0.16342450236056688
+    },
+    {
+     "item": "bs-knowledge-007",
+     "cfg": "knowledge",
+     "X_oracle": 0.22848596848975644,
+     "X_random": 0.08623793440555232
+    },
+    {
+     "item": "bs-knowledge-008",
+     "cfg": "knowledge",
+     "X_oracle": 0.27515064517820076,
+     "X_random": 0.14698991639562792
+    },
+    {
+     "item": "bs-knowledge-009",
+     "cfg": "knowledge",
+     "X_oracle": 0.22848596848975644,
+     "X_random": 0.12675808747071426
+    },
+    {
+     "item": "bs-knowledge-010",
+     "cfg": "knowledge",
+     "X_oracle": 0.22848596848975644,
+     "X_random": 0.14929715910740485
+    },
+    {
+     "item": "bs-knowledge-011",
+     "cfg": "knowledge",
+     "X_oracle": 0.19521263224193258,
+     "X_random": 0.19521263224193247
+    },
+    {
+     "item": "bs-knowledge-012",
+     "cfg": "knowledge",
+     "X_oracle": 0.32410610281052504,
+     "X_random": 0.26917706547174153
+    },
+    {
+     "item": "bs-knowledge-013",
+     "cfg": "knowledge",
+     "X_oracle": 0.2916764003151041,
+     "X_random": 0.10715893129914886
+    },
+    {
+     "item": "bs-knowledge-014",
+     "cfg": "knowledge",
+     "X_oracle": 0.2710105333624768,
+     "X_random": 0.18463195612735933
+    },
+    {
+     "item": "bs-knowledge-015",
+     "cfg": "knowledge",
+     "X_oracle": 0.23436265220186203,
+     "X_random": 0.14494064118006536
+    },
+    {
+     "item": "bs-knowledge-016",
+     "cfg": "knowledge",
+     "X_oracle": 0.24845564156190073,
+     "X_random": 0.23717665978094143
+    },
+    {
+     "item": "bs-knowledge-017",
+     "cfg": "knowledge",
+     "X_oracle": 0.2710105333624768,
+     "X_random": 0.22996314263871143
+    },
+    {
+     "item": "bs-knowledge-018",
+     "cfg": "knowledge",
+     "X_oracle": 0.2074418908259363,
+     "X_random": 0.13221066936933185
+    },
+    {
+     "item": "bs-knowledge-019",
+     "cfg": "knowledge",
+     "X_oracle": 0.22848596848975644,
+     "X_random": 0.18415293495223634
+    },
+    {
+     "item": "bs-knowledge-020",
+     "cfg": "knowledge",
+     "X_oracle": 0.27515064517820076,
+     "X_random": 0.21083326957554527
+    },
+    {
+     "item": "bs-knowledge-021",
+     "cfg": "knowledge",
+     "X_oracle": 0.2074418908259363,
+     "X_random": 0.14449550219324414
+    },
+    {
+     "item": "bs-knowledge-022",
+     "cfg": "knowledge",
+     "X_oracle": 0.17146380187101196,
+     "X_random": 0.15698666421717888
+    },
+    {
+     "item": "bs-knowledge-023",
+     "cfg": "knowledge",
+     "X_oracle": 0.17146380187101196,
+     "X_random": 0.16820042383888048
+    },
+    {
+     "item": "bs-knowledge-024",
+     "cfg": "knowledge",
+     "X_oracle": 0.3350743010940424,
+     "X_random": 0.3072711136357587
+    },
+    {
+     "item": "bs-knowledge-025",
+     "cfg": "knowledge",
+     "X_oracle": 0.2074418908259363,
+     "X_random": 0.19399890906784995
+    },
+    {
+     "item": "bs-knowledge-026",
+     "cfg": "knowledge",
+     "X_oracle": 0.25595712919069924,
+     "X_random": 0.13547231819534414
+    },
+    {
+     "item": "bs-knowledge-027",
+     "cfg": "knowledge",
+     "X_oracle": 0.22848596848975644,
+     "X_random": 0.18415293495223664
+    },
+    {
+     "item": "bs-knowledge-028",
+     "cfg": "knowledge",
+     "X_oracle": 0.22848596848975644,
+     "X_random": 0.1492971591074045
+    },
+    {
+     "item": "bs-knowledge-029",
+     "cfg": "knowledge",
+     "X_oracle": 0.25595712919069924,
+     "X_random": 0.09262560523023297
+    },
+    {
+     "item": "bs-knowledge-030",
+     "cfg": "knowledge",
+     "X_oracle": 0.305297911415453,
+     "X_random": 0.2095712813754521
+    },
+    {
+     "item": "bs-knowledge-031",
+     "cfg": "knowledge",
+     "X_oracle": 0.28829825272179166,
+     "X_random": 0.2007166543439597
+    },
+    {
+     "item": "bs-knowledge-032",
+     "cfg": "knowledge",
+     "X_oracle": 0.2916764003151041,
+     "X_random": 0.2741300867721537
+    },
+    {
+     "item": "bs-knowledge-033",
+     "cfg": "knowledge",
+     "X_oracle": 0.2530615092956151,
+     "X_random": 0.16300833729306966
+    },
+    {
+     "item": "bs-knowledge-034",
+     "cfg": "knowledge",
+     "X_oracle": 0.27396973142058495,
+     "X_random": 0.20323755503736873
+    },
+    {
+     "item": "bs-knowledge-035",
+     "cfg": "knowledge",
+     "X_oracle": 0.21757589248792697,
+     "X_random": 0.08549686195644818
+    },
+    {
+     "item": "bs-knowledge-036",
+     "cfg": "knowledge",
+     "X_oracle": 0.23436265220186203,
+     "X_random": 0.21611154607510896
+    },
+    {
+     "item": "bs-knowledge-037",
+     "cfg": "knowledge",
+     "X_oracle": 0.21757589248792697,
+     "X_random": 0.21643239393073307
+    },
+    {
+     "item": "bs-knowledge-038",
+     "cfg": "knowledge",
+     "X_oracle": 0.2710105333624768,
+     "X_random": 0.18161902506414104
+    },
+    {
+     "item": "bs-knowledge-039",
+     "cfg": "knowledge",
+     "X_oracle": 0.22848596848975644,
+     "X_random": 0.1492971591074045
+    },
+    {
+     "item": "bs-knowledge-040",
+     "cfg": "knowledge",
+     "X_oracle": 0.22848596848975644,
+     "X_random": 0.16153753530936998
+    }
+   ],
+   "stats": {
+    "n": 40,
+    "mean_oracle": 0.24644371602546836,
+    "mean_random": 0.17727463944944694,
+    "lambda": 0.46121766832674715,
+    "sigma_d": 0.046614019370303295,
+    "sigma_d_norm": 0.0945733576048781,
+    "sd_item_oracle": 0.042169473419942434,
+    "trigger": false,
+    "note": ""
+   },
+   "secs": 196.5
+  }
+ }
+}

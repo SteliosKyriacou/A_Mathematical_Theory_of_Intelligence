@@ -40,7 +40,7 @@ def games(family, set_name):
             continue
         k = (r["player"], r["item"])
         e = g.setdefault(k, {"tr": [], "belief": None, "action": None, "cfg": r.get("cfg"), "cond": r.get("cond"),
-                             "n_exp": 0, "n_sim": 0})
+                             "n_exp": 0, "n_sim": 0, "beliefs": []})
         if r["kind"] == "experiment":
             e["tr"].append({kk: vv for kk, vv in r.items() if kk not in ("player", "item", "set", "cfg", "cond", "t",
                                                                           "kind", "query", "answer")})
@@ -50,6 +50,7 @@ def games(family, set_name):
             e["n_sim"] += 1
         elif r["kind"] == "belief":
             e["belief"] = r["belief"]
+            e["beliefs"].append({"stage": r.get("stage"), "n_exp": r.get("n_exp"), "belief": r["belief"]})
         else:
             e["action"] = r["action"]
             e["t_submit"] = r["t"]
@@ -74,12 +75,14 @@ def main():
     G = games(a.family, a.set)
     want = set(a.players.split(",")) if a.players else None
     for (pid, iid), e in sorted(G.items()):
-        if (want and pid not in want) or (pid, iid) in done or e["action"] is None:
+        if (want and pid not in want) or (pid, iid) in done or e["action"] is None or iid not in items:
             continue
         it = dict(items[iid])
         it["params"] = dict(registry.PROBE_CONFIGS[a.family][it["cfg"]], **(it.get("params") or {}))
         t0 = time.time()
-        sc = F.score(it, [t for t in e["tr"] if "sim" not in t], e["belief"], e["action"] or None)
+        multi = it["probe"] in getattr(F, "multi_belief_probes", ())
+        sc = F.score(it, [t for t in e["tr"] if "sim" not in t], e["beliefs"] if multi else e["belief"],
+                     e["action"] or None)
         if "sim_calls" in sc:
             sc["sim_calls"] = e["n_sim"]
         rows.append({"player": pid, "item": iid, "family": a.family, "set": a.set, "cfg": it["cfg"], "cond": e["cond"],

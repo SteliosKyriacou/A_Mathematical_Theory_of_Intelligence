@@ -1,0 +1,18 @@
+{
+ "family": "bs",
+ "secs": 21.8,
+ "checks": [
+  {
+   "check": "BS bs_exact hit marginals == explicit enumeration",
+   "pass": true,
+   "states": 30,
+   "max_abs_diff": 1.254552017826427e-13
+  },
+  {
+   "check": "BS exact answer probabilities == enumeration",
+   "pass": true,
+   "states": 30,
+   "max_abs_diff": 6.661338147750939e-16
+  }
+ ]
+}

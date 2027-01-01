@@ -57,14 +57,21 @@ EXTENSION = [
     *[_c("bs", f"acq_q{q}", 60, models=[S6]) for q in (0, 1, 4, 8)],
     _c("af", "dec_k1", 60, models=[O6, S6]), _c("af", "dec_k16", 60, models=[O6, S6]),
     _c("af", "dec_k4", 60, models=[S6]),
-]
-
-# HF probes: adapter pending (fam/hf.py, REMAINING.md); part of the Full budget, not runnable yet
-EXTENSION_PENDING = [
+    # Battleship full games (H4; fam/bs.py probe 'full', referee 8810) and the public-board arm (H6); PLAN §2.3
+    _c("bs", "full_fresh", 36, models=CORE_MODELS + [O5], conds="AB"),
+    _c("bs", "full_human", 54, models=CORE_MODELS + [O5]),
+    _c("bs", "knowledge_public", 54, models=CORE_MODELS + [O5]),
+    # HF probes (fam/hf.py, referee 8816; author decision 2027-01-01: part of the Full extension, budget approved)
     _c("hf", "knowledge", 100, models=CORE_MODELS + [O5]), _c("hf", "acq", 120, models=CORE_MODELS + [O5], conds="AB"),
     _c("hf", "interp", 120, models=CORE_MODELS + [O5], conds="AB"),
     _c("hf", "dec", 100, models=CORE_MODELS + [O5], conds="AB"),
 ]
+EXTENSION_PENDING = []
+
+# Cost caps (author decision 2027-01-01): Core stage cap 1,000 USD; hard cap 4,400 USD over Core + Full extension
+# (incl. the HF full task and HF probes), measured from the Core T0 (run.py enforces both).
+STAGE_CAP_USD = {"core": 1000.0, "full-extension": 3400.0}
+TOTAL_CAP_USD = 4400.0
 
 CAMPAIGNS = {"core": {"tag": "v3core", "cells": CORE}, "full-extension": {"tag": "v3ext", "cells": EXTENSION}}
 
@@ -74,7 +81,7 @@ def set_cells(stage):
     items; 'O5 on core items' cells reuse the core set)."""
     need = {}
     for c in CAMPAIGNS[stage]["cells"]:
-        if c.get("note") == "O5 on core items" or c["family"] == "hf":   # HF items = the committed P2e set p2e2
+        if c.get("note") == "O5 on core items" or c["cfg"].startswith("full_K"):   # HF full = the P2e set p2e2
             continue
         k = (c["family"], c["cfg"])
         need[k] = max(need.get(k, 0), c["n"])

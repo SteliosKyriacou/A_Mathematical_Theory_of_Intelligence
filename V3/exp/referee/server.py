@@ -108,13 +108,16 @@ class State:
     def apply(self, r):
         if r.get("kind") not in ("experiment", "sim", "belief", "submit"):
             return
-        h = self.hist.setdefault((r["player"], r["item"]), {"exp": [], "sim": [], "belief": None, "submit": None})
+        h = self.hist.setdefault((r["player"], r["item"]), {"exp": [], "sim": [], "belief": None, "submit": None,
+                                                           "beliefs": []})
         if r["kind"] == "experiment":
             h["exp"].append(r)
         elif r["kind"] == "sim":
             h["sim"].append(r)
         else:
             h[r["kind"]] = r
+            if r["kind"] == "belief":
+                h["beliefs"].append(r)
 
     def log(self, rec, set_name):
         rec["t"] = now()
@@ -221,7 +224,7 @@ class H(BaseHTTPRequestHandler):
             if u.path in ("/item", "/state"):
                 iid = q.get("id") or q.get("item")
                 it = self._item(rec, iid)
-                h = ST.hist.get((pid, iid), {"exp": [], "sim": [], "belief": None, "submit": None})
+                h = ST.hist.get((pid, iid), {"exp": [], "sim": [], "belief": None, "submit": None, "beliefs": []})
                 bud = {"experiments_used": len(h["exp"]), "experiments_left": max(0, P.get("K", 0) - len(h["exp"]))
                        if P["probe"] in ("acq", "full") else 0}
                 if P.get("sim_k"):
@@ -253,7 +256,9 @@ class H(BaseHTTPRequestHandler):
             it = self._item(rec, iid)
             it = dict(it, params=P)
             key = (pid, iid)
-            h = ST.hist.get(key, {"exp": [], "sim": [], "belief": None, "submit": None})
+            h = ST.hist.get(key, {"exp": [], "sim": [], "belief": None, "submit": None, "beliefs": []})
+            multi = P["probe"] in getattr(ST.F, "multi_belief_probes", ())
+            it["_transcript"] = h["exp"]
             if h["submit"]:
                 raise ProbeError("this item is already submitted")
             base = {"player": pid, "item": iid, "set": rec["set"], "cfg": rec["cfg"], "cond": rec.get("cond")}
@@ -262,6 +267,8 @@ class H(BaseHTTPRequestHandler):
                     raise ProbeError("no experiments in this probe")
                 if len(h["exp"]) >= P.get("K", 0):
                     raise ProbeError(f"experiment budget exhausted (K = {P.get('K', 0)})")
+                if hasattr(ST.F, "check_experiment"):
+                    ST.F.check_experiment(it, body.get("query"), h["exp"], h["beliefs"])
                 ans, priv = ST.F.experiment(it, body.get("query"), h["exp"], ST.salt(pid))
                 ST.log({**base, "kind": "experiment", "query": body.get("query"), "answer": ans, **priv}, rec["set"])
                 return self._send(200, {**ans, "experiments_used": len(h["exp"]) + 1,
@@ -277,14 +284,22 @@ class H(BaseHTTPRequestHandler):
                 ST.log({**base, "kind": "sim", "request": req, "answer": ans, **priv}, rec["set"])
                 return self._send(200, {**ans, "sim_used": len(h["sim"]) + 1, "sim_left": k - len(h["sim"]) - 1})
             if u.path == "/belief":
-                if h["belief"]:
+                stage = ST.F.belief_stage(it, h["exp"]) if multi else None
+                if h["belief"] and not multi:
                     raise ProbeError("a belief report was already recorded for this item")
+                if multi and any(bb.get("stage") == stage for bb in h["beliefs"]):
+                    raise ProbeError("a belief report was already recorded at this point of the game")
                 b = ST.F.parse_belief(it, body.get("belief"))
-                ST.log({**base, "kind": "belief", "raw": body.get("belief"), "belief": b}, rec["set"])
+                ST.log({**base, "kind": "belief", "raw": body.get("belief"), "belief": b, "n_exp": len(h["exp"]),
+                        **({"stage": stage} if multi else {})}, rec["set"])
                 return self._send(200, {"accepted": True})
             if u.path == "/submit":
                 if ST.F.needs_belief.get(P["probe"]) and not h["belief"]:
                     raise ProbeError("report your belief (POST /belief) before submitting")
+                if multi and not any(bb.get("stage") == ST.F.belief_stage(it, h["exp"]) for bb in h["beliefs"]):
+                    raise ProbeError("report your final belief (POST /belief) before submitting")
+                if multi and hasattr(ST.F, "game_over") and not ST.F.game_over(it, h["exp"]):
+                    raise ProbeError("the game is not over yet (sink all ships or use all shots)")
                 a = ST.F.parse_action(it, body.get("action"))
                 ST.log({**base, "kind": "submit", "raw": body.get("action"), "action": a}, rec["set"])
                 return self._send(200, {"accepted": True, "item": iid})

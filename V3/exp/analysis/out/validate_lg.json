@@ -1,0 +1,22 @@
+{
+ "family": "lg",
+ "secs": 129.8,
+ "checks": [
+  {
+   "check": "LG prior table top-40 masses vs fresh generator sample (|z| max < 4.5)",
+   "pass": true,
+   "n": 4117236,
+   "z_max": 3.004969959353972
+  },
+  {
+   "check": "LG fresh draws outside the table (mass omitted by the table)",
+   "pass": true,
+   "frac_in_table": 0.9975536986463734
+  },
+  {
+   "check": "LG posterior row marginals (exact and noisy histories) vs MC on the fresh sample (|z| max < 4.5)",
+   "pass": true,
+   "z_max": 1.9471618383481715
+  }
+ ]
+}

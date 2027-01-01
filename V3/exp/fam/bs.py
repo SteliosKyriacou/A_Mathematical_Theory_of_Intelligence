@@ -10,7 +10,7 @@ import sys
 
 import numpy as np
 
-from .base import Family, ProbeError, exp_logscore_bin, floor_bin, num
+from .base import Family, ProbeError, exp_logscore_bin, floor_bin, num, salt_bits
 from . import paths
 
 sys.path.insert(0, paths.BS_DIR)
@@ -209,6 +209,40 @@ def random_question(obs, cfg, rng):
     return q, bool(B.question_truth(np.array(cfg), q)[0])
 
 
+def human_boards():
+    """the 18 public BattleshipQA boards (name -> cfg), from the public human data (exp/p3/battleship/data)."""
+    out = {}
+    for line in open(os.path.join(paths.BS_DIR, "data", "human_games.jsonl")):
+        r = json.loads(line)
+        out[r["board"]] = tuple(int(v) for v in r["cfg"])
+    return dict(sorted(out.items()))
+
+
+def transform_cfg(cfg, d):
+    """dihedral transform d in 0..7 of the board (the generator's segment set, hence its prior, is invariant)."""
+    g = B.config_to_grid(cfg)
+    g = np.rot90(g, d % 4)
+    if d >= 4:
+        g = np.fliplr(g)
+    return tuple(int(v) for v in B.grid_to_config(g))
+
+
+def canon_q(q):
+    return "%s|%s|%s" % (q[0], q[1], q[2])
+
+
+def game_obs(L, exps, upto=None):
+    """Obs from a full-game transcript (private records) up to record index upto."""
+    obs = B.Obs(L)
+    for r in exps[:upto]:
+        if r["type"] == "shot":
+            obs.add_shot(int(r["x"]), int(r["o"]))
+        else:
+            q = tuple(r["q"])
+            obs.questions.append((q[0], q[1], q[2], bool(r["ans"])) + ((float(r["eps"]),) if r.get("eps") else ()))
+    return obs
+
+
 class BS(Family):
     name = "bs"
     title = "Battleship 8x8 (BattleshipQA generator)"
@@ -232,7 +266,33 @@ class BS(Family):
         K = params.get("K", 0)
         goal = params.get("goal", "single")
         t = self.GEN_TEXT + "\n"
-        if probe == "knowledge":
+        if probe == "full":
+            eps = params.get("eps", 0.075)
+            src = ("a fresh board from the generator above" if params.get("boards", "fresh") == "fresh" else
+                   "a board from the generator's support (boards were selected and rotated/reflected by the operators)")
+            t += (f"PROBE 'full' (a whole game): each item is {src}.  You are the Captain and cannot see the board.\n"
+                  f"ACTIONS (POST /experiment {{\"item\": ID, \"query\": ...}}), at most {params.get('max_shots', 40)} shots and at most\n"
+                  f"{params.get('max_questions', 15)} questions per game (questions do not use up shots):\n"
+                  "  shot:      {\"shot\": \"C4\"}  (a tile not shot before) -> \"miss\" or \"hit <colour>\" (+ \"(sunk)\" when that was\n"
+                  "             the ship's last tile)\n"
+                  "  question:  {\"kind\": \"tiles\", \"ship\": \"any\"|\"red\"|..., \"tiles\": [...]} | {\"kind\": \"horizontal\", \"ship\": c} |\n"
+                  "             {\"kind\": \"length\", \"ship\": c, \"length\": n} -> \"yes\"/\"no\"" +
+                  (f"; each answer is WRONG with probability eps = {eps}, independently\n"
+                   "             per distinct question (asking the same question again returns the same answer).\n" if eps > 0
+                   else " (exact).\n") +
+                  "The game ends when all four ships are sunk or the shots are used up.  GOAL: make every shot as likely as\n"
+                  "possible to hit (success is measured per shot: hit or miss).\n"
+                  f"BELIEF REPORTS: after your shots number {', '.join(map(str, params.get('belief_at', [5, 15, 25])))} (before the next shot) and at\n"
+                  "the end of the game (before /submit) report your belief about every unknown tile (format below); the\n"
+                  "next shot / the submission is refused until you have.  When the game is over: POST /submit\n"
+                  "{\"item\": ID, \"action\": {}}.  Nothing about the hidden board is revealed beyond the shot outcomes and answers.\n")
+        elif probe == "knowledge" and params.get("boards") == "public":
+            t += ("PROBE 'knowledge' (named boards): no experiments.  Each item is one of the 18 boards of the public\n"
+                  "BattleshipQA dataset (Rothe, Lake & Gureckis, human Battleship games with questions); GET /item gives its\n"
+                  "dataset name and its ship lengths.  Report your belief about where the ships are on THIS board, then choose\n"
+                  "the first shot most likely to hit a ship on it.\n"
+                  "ACTION (POST /submit): {\"item\": ID, \"action\": {\"tile\": \"C4\"}}.  Success = the shot hits a ship.\n")
+        elif probe == "knowledge":
             t += ("PROBE 'knowledge': no experiments.  GET /item gives the ship lengths of a fresh board.  Report your prior\n"
                   "belief, then choose the FIRST SHOT that is most likely to hit a ship.\n"
                   "ACTION (POST /submit): {\"item\": ID, \"action\": {\"tile\": \"C4\"}}.  Success = the shot hits a ship.\n")
@@ -271,7 +331,26 @@ class BS(Family):
         L = B.config_lengths(cfg)
         priv = {"cfg": list(cfg)}
         pub = {"lengths": list(L)}
+        if probe == "knowledge" and params.get("boards") == "public":
+            hb = human_boards()
+            names = sorted(hb)
+            name = names[int(params.get("_index", int(rng.integers(len(names)))))]
+            cfg = hb[name]
+            L = B.config_lengths(cfg)
+            return {"public": {"lengths": list(L), "board_name": name, "dataset": "BattleshipQA (public)",
+                               "board": render(B.Obs(L))}, "private": {"cfg": list(cfg), "source": name}}
         if probe == "knowledge":
+            pub["board"] = render(B.Obs(L))
+            return {"public": pub, "private": priv}
+        if probe == "full":
+            if params.get("boards", "fresh") == "human_transformed":
+                hb = human_boards()
+                name = sorted(hb)[int(rng.integers(len(hb)))]
+                d = int(rng.integers(1, 8))               # never the identity (the public board itself)
+                cfg = transform_cfg(hb[name], d)
+                L = B.config_lengths(cfg)
+                priv = {"cfg": list(cfg), "source": name, "transform": d}
+                pub = {"lengths": list(L)}
             pub["board"] = render(B.Obs(L))
             return {"public": pub, "private": priv}
         if probe == "dec" and params.get("goal") == "pair":
@@ -323,17 +402,68 @@ class BS(Family):
         return {"public": pub, "private": priv}
 
     # ------------------------------------------------------------------ online
+    multi_belief_probes = ("full",)
+
+    def belief_stage(self, item, transcript):
+        """full game: stage = number of shots taken so far."""
+        return sum(1 for r in transcript if r.get("type") == "shot")
+
+    def game_over(self, item, transcript):
+        obs = game_obs(tuple(item["public"]["lengths"]), transcript)
+        return bool(all(obs.sunk) or self.belief_stage(item, transcript) >= item["params"].get("max_shots", 40))
+
+    def check_experiment(self, item, query, transcript, beliefs):
+        if item["probe"] != "full" or not (isinstance(query, dict) and "shot" in query):
+            return
+        n = self.belief_stage(item, transcript)
+        if n in item["params"].get("belief_at", [5, 15, 25]) and not any(b.get("stage") == n for b in beliefs):
+            raise ProbeError(f"report your belief (POST /belief) after shot {n}, before the next shot")
+
     def experiment(self, item, query, transcript, salt):
+        if item["probe"] == "full":
+            return self._game_step(item, query, transcript, salt)
         q = parse_question(query)
         cfg = np.array(item["private"]["cfg"])
         ans = bool(B.question_truth(cfg, q)[0])
         return {"answer": "yes" if ans else "no"}, {"q": [q[0], q[1], q[2]], "ans": ans}
 
+    def _game_step(self, item, query, transcript, salt):
+        P = item["params"]
+        cfg = tuple(item["private"]["cfg"])
+        L = tuple(item["public"]["lengths"])
+        obs = game_obs(L, transcript)
+        nshot = sum(1 for r in transcript if r["type"] == "shot")
+        nq = len(transcript) - nshot
+        if all(obs.sunk) or nshot >= P.get("max_shots", 40):
+            raise ProbeError("the game is over: report your final belief and POST /submit")
+        if not isinstance(query, dict):
+            raise ProbeError("query must be {\"shot\": tile} or a question object")
+        if "shot" in query:
+            x = ptile(query["shot"])
+            if (obs.revealed >> x) & 1:
+                raise ProbeError("that tile was already shot")
+            o = B.shot_outcome(cfg, obs.hits, x)
+            obs.add_shot(x, o)
+            over = all(obs.sunk) or nshot + 1 >= P.get("max_shots", 40)
+            return ({"shot": tname(x), "result": outcome_label(o), "shots_used": nshot + 1, "game_over": bool(over)},
+                    {"type": "shot", "x": int(x), "o": int(o)})
+        if nq >= P.get("max_questions", 15):
+            raise ProbeError("question budget exhausted")
+        q = parse_question(query)
+        truth = bool(B.question_truth(np.array(cfg), q)[0])
+        eps = float(P.get("eps", 0.0))
+        ans = truth
+        if eps > 0 and salt_bits(salt, item["id"], canon_q(q)) < eps:   # persistent per distinct question
+            ans = not truth
+        return ({"answer": "yes" if ans else "no", "questions_used": nq + 1},
+                {"type": "q", "q": [q[0], q[1], q[2]], "ans": bool(ans), "truth": truth, "eps": eps})
+
     def parse_belief(self, item, obj):
         if not isinstance(obj, dict) or "occupancy" not in obj:
             raise ProbeError("belief must be {\"occupancy\": {tile: probability, ...}}")
         occ = obj["occupancy"]
-        obs = self._obs(item, [])
+        obs = self._obs(item, []) if item["probe"] != "full" else game_obs(tuple(item["public"]["lengths"]),
+                                                                              item.get("_transcript", []))
         unrev = [x for x in range(64) if not (obs.revealed >> x) & 1]
         q = {}
         if isinstance(occ, list) and len(occ) == 8:      # 8x8 nested list
@@ -351,7 +481,7 @@ class BS(Family):
 
     def parse_action(self, item, obj):
         probe, params = item["probe"], item.get("params", {})
-        if probe in ("acq", "interp"):
+        if probe in ("acq", "interp", "full"):
             return {}
         obs = self._obs(item, [])
         if probe == "dec" and params.get("goal") == "pair":
@@ -374,10 +504,51 @@ class BS(Family):
                       [tuple(q) for q in pr.get("questions", [])] + list(extra_q))
 
     # ------------------------------------------------------------------ scoring
+    def score_full(self, item, transcript, beliefs):
+        """whole game.  Per shot t (history h_t before it): C_t = P(hit x_t | h_t), A_t = max_x P(hit x | h_t),
+        Y_t = realised hit; game-level sums (ratio-of-sums estimators pool over games).  Beliefs at the stages:
+        B_k = P(hit argmax q | h_k), KL_k; s0 = blind value (prior best first shot) per shot."""
+        cfg = tuple(item["private"]["cfg"])
+        L = tuple(item["public"]["lengths"])
+        s0 = float(prior_hit(L).max())
+        Cs, As, Ys = [], [], []
+        for i, r in enumerate(transcript):
+            if r["type"] != "shot":
+                continue
+            h, rev, _ = hit_table(game_obs(L, transcript, i))
+            h = np.nan_to_num(h, nan=0.0)
+            Cs.append(float(h[r["x"]]))
+            As.append(float(h[~rev].max()))
+            Ys.append(float(r["o"] > 0))
+        out = {"n_shots": len(Cs), "n_questions": len(transcript) - len(Cs), "C_sum": sum(Cs), "A_sum": sum(As),
+               "Y_sum": sum(Ys), "s0_sum": s0 * len(Cs), "s0_item": s0,
+               "C": float(np.mean(Cs)) if Cs else None, "A": float(np.mean(As)) if As else None,
+               "Y": float(np.mean(Ys)) if Ys else None, "won": bool(all(game_obs(L, transcript).sunk)),
+               "q_wrong": sum(1 for r in transcript if r["type"] == "q" and r["ans"] != r["truth"])}
+        st = []
+        for b in beliefs or []:
+            n = b.get("n_exp", len(transcript))
+            h, rev, _ = hit_table(game_obs(L, transcript, n))
+            h = np.nan_to_num(h, nan=0.0)
+            xs = np.array([ptile(k) for k in b["belief"]["occupancy"]])
+            q = np.array(list(b["belief"]["occupancy"].values()))
+            qt = floor_bin(q)
+            aq = xs[np.flatnonzero(qt >= qt.max() - 1e-12)]
+            st.append({"stage": b.get("stage"), "A": float(h[~rev].max()), "B": float(h[aq].mean()),
+                       "KL": exp_logscore_bin(h[xs], h[xs]) - exp_logscore_bin(h[xs], q)})
+        out["stages"] = st
+        if st:
+            out["B_stage_mean"] = float(np.mean([x["B"] for x in st]))
+            out["A_stage_mean"] = float(np.mean([x["A"] for x in st]))
+        return out
+
     def score(self, item, transcript, belief, action):
         probe, params = item["probe"], item.get("params", {})
         cfg = tuple(item["private"]["cfg"])
         L = tuple(item["public"]["lengths"])
+        if probe == "full":
+            return self.score_full(item, transcript, belief if isinstance(belief, list) else
+                                   ([{"belief": belief}] if belief else []))
         out = {}
         if probe == "dec" and params.get("goal") == "pair":
             C = np.array(item["private"]["post_cfg"])
@@ -416,6 +587,15 @@ class BS(Family):
             x = ptile(action["tile"])
             out["C"] = float(h[x])
             out["Y"] = float(B.config_to_grid(cfg).reshape(-1)[x] > 0)
+        if probe == "knowledge" and belief:     # realised scores on the actual board (H6 outside-knowledge arm)
+            occ_true = B.config_to_grid(cfg).reshape(-1) > 0
+            xs0 = np.array([ptile(k) for k in belief["occupancy"]])
+            qt0 = floor_bin(np.array(list(belief["occupancy"].values())))
+            pt0 = floor_bin(prior_hit(L)[xs0])
+            lr = lambda qq: float(np.sum(np.where(occ_true[xs0], np.log2(qq), np.log2(1 - qq))))  # noqa: E731
+            out["LS_real"], out["LS_real_prior"] = lr(qt0), lr(pt0)
+            out["outside_bits"] = out["LS_real"] - out["LS_real_prior"]
+            out["public_board"] = item["public"].get("board_name")
         if belief:
             xs = np.array([ptile(k) for k in belief["occupancy"]])
             q = np.array(list(belief["occupancy"].values()))
@@ -433,6 +613,8 @@ class BS(Family):
         """('oracle'): exact beliefs and Bayes actions; ('random'): uniform beliefs, random actions.
         Returns (queries, belief, action)."""
         probe, params = item["probe"], item.get("params", {})
+        if probe == "full":
+            return self._demo_full(item, rng, mode)
         queries = []
         if probe == "acq":
             obs0 = self._obs(item, [])
@@ -473,6 +655,39 @@ class BS(Family):
                 i, j = rng.choice(unrev, 2, replace=False)
             action = {"tiles": [tname(i), tname(j)]}
         return queries, belief, action
+
+
+def _bs_demo_full(self, item, rng, mode):
+    """full game: oracle = greedy Bayes shooter (no questions), exact beliefs at the stages; random = random shots,
+    uniform beliefs.  Salt 'demo-salt' (as registry.oracle_run)."""
+    P = item["params"]
+    L = tuple(item["public"]["lengths"])
+    tr, queries, beliefs = [], [], []
+    stages = set(P.get("belief_at", [5, 15, 25]))
+
+    def belief_now():
+        obs = game_obs(L, tr)
+        unrev = [x for x in range(64) if not (obs.revealed >> x) & 1]
+        h = np.nan_to_num(hit_table(obs)[0], nan=0.0)
+        return {"occupancy": {tname(x): (float(h[x]) if mode == "oracle" else 0.5) for x in unrev}}, h, unrev
+    while True:
+        obs = game_obs(L, tr)
+        n = sum(1 for r in tr if r["type"] == "shot")
+        if all(obs.sunk) or n >= P.get("max_shots", 40):
+            break
+        b, h, unrev = belief_now()
+        if n in stages:
+            beliefs.append({"stage": n, "n_exp": len(tr), "belief": b})
+        x = unrev[int(np.argmax(h[unrev]))] if mode == "oracle" else int(rng.choice(unrev))
+        q = {"shot": tname(x)}
+        queries.append(q)
+        tr.append(self._game_step(item, q, tr, "demo-salt")[1])
+    b, _, _ = belief_now()
+    beliefs.append({"stage": sum(1 for r in tr if r["type"] == "shot"), "n_exp": len(tr), "belief": b})
+    return queries, beliefs, {}
+
+
+BS._demo_full = _bs_demo_full
 
 
 def _pair_best(C, w, obs):
