@@ -324,7 +324,7 @@ def p2e_prompt(pid, s, tok, items=None):
            "budget is %d per task (as reported by /budget). Your tasks: %s. Do them one at a time, each to completion "
            "(submit one design per task; give a belief report whenever the server asks for one). Try to succeed on as "
            "many tasks as possible.\n\n" % (HEAD["hf"], url, url, pid, tok, s["K"], tl))
-    final = " Final answer: per task, number of experiments used, the design you submitted, and the result."
+    final = " Final answer: per task, number of experiments used and the design you submitted."
     return goal + "\n\n" + note + ctx + _rules(pid, s) + final
 
 
