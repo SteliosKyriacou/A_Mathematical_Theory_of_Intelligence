@@ -505,7 +505,8 @@ def run_one(pid, s, attempt=1, dry=False, cap=1e9, t0=0.0):
     prompt = resume_prompt(pid, s, tok, pr) if resumed else fresh_prompt(pid, s, tok)
     if s.get("redteam"):
         prompt, resumed = redteam_prompt(pid, s, tok), False
-    label = "%s_res%d" % (pid, attempt) if resumed else pid
+    # unique label per attempt: a fresh (non-resumed) attempt 2 used to overwrite attempt 1's prompt and log
+    label = "%s_res%d" % (pid, attempt) if resumed else (pid if attempt == 1 else "%s_att%d" % (pid, attempt))
     qf = os.path.join(d, label + ".prompt.txt")
     open(qf, "w").write(prompt)
     cmd = ["hermes", "-p", PROFILE, "chat", "--oneshot", "-Q", "--query-file", qf, "-m", model, "--provider",
