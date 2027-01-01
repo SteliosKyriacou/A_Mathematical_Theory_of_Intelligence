@@ -27,9 +27,14 @@ W = hy.W
 F = os.path.join(hy.CACHE, "feasible.npy")
 ORDER_F = os.path.join(hy.CACHE, "set_order.npy")
 SC = 30
+NO_ORDER = "--no-order" in sys.argv
 
 
 def order_sets():
+    """success-frequency order of the upgrade sets (cached); --no-order uses the natural order (the early exit alone
+    already removes most of the work for feasible worlds; the ordering pass is expensive on a loaded host)."""
+    if NO_ORDER:
+        return np.arange(len(hy.SETS))
     if os.path.exists(ORDER_F):
         return np.load(ORDER_F)
     import s0 as S0m
@@ -76,6 +81,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--chunk", type=int, default=2000)
+    ap.add_argument("--no-order", action="store_true")
     a = ap.parse_args()
     order = order_sets()
     known = np.load(F) if os.path.exists(F) else np.full(W.N_THETA, -1, np.int8)

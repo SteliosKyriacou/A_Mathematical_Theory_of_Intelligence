@@ -1,0 +1,100 @@
+{
+ "rule": "n x 1.5 for a family iff sigma~_d > 0.35 in any of its probe cells (amendment A2)",
+ "families": {
+  "bs": {
+   "status": "partial",
+   "cells": {
+    "knowledge": {
+     "n": 40,
+     "mean_oracle": 0.24644371602546836,
+     "mean_random": 0.17727463944944694,
+     "lambda": 0.46121766832674715,
+     "sigma_d": 0.046614019370303295,
+     "sigma_d_norm": 0.0945733576048781,
+     "sd_item_oracle": 0.042169473419942434,
+     "trigger": false,
+     "note": ""
+    }
+   },
+   "multiplier": null
+  },
+  "lg": {
+   "status": "pending",
+   "cells": [
+    "knowledge",
+    "acq",
+    "dec"
+   ]
+  },
+  "lgn": {
+   "status": "pending",
+   "cells": [
+    "interp"
+   ]
+  },
+  "hy": {
+   "status": "pending",
+   "cells": [
+    "knowledge",
+    "acq",
+    "interp",
+    "dec"
+   ]
+  },
+  "af": {
+   "status": "partial",
+   "cells": {
+    "knowledge": {
+     "n": 40,
+     "mean_oracle": 0.10787037037037037,
+     "mean_random": 0.0032407407407407406,
+     "lambda": 0.13345893253098706,
+     "sigma_d": 0.036101760446230244,
+     "sigma_d_norm": 0.16733863211128183,
+     "sd_item_oracle": 0.014908004624302727,
+     "trigger": false,
+     "note": ""
+    },
+    "dec_k0": {
+     "n": 40,
+     "mean_oracle": 0.2887491815752685,
+     "mean_random": 0.0009259259259259259,
+     "lambda": 0.12986587487274523,
+     "sigma_d": 0.10570965397861358,
+     "sigma_d_norm": 0.18304753870108917,
+     "sd_item_oracle": 0.11899676746706542,
+     "trigger": false,
+     "note": ""
+    },
+    "dec_k4": {
+     "n": 40,
+     "mean_oracle": 0.33159247757073845,
+     "mean_random": 0.004166666666666667,
+     "lambda": 0.13109674927047998,
+     "sigma_d": 0.13035425296652292,
+     "sigma_d_norm": 0.1965579163940993,
+     "sd_item_oracle": 0.19162008365932107,
+     "trigger": false,
+     "note": ""
+    }
+   },
+   "multiplier": null
+  },
+  "ct": {
+   "status": "pending",
+   "cells": [
+    "knowledge",
+    "dec"
+   ]
+  },
+  "hf": {
+   "status": "pending",
+   "cells": [
+    "knowledge",
+    "acq",
+    "interp",
+    "dec"
+   ]
+  }
+ }
+}
