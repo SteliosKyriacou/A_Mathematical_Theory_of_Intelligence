@@ -98,7 +98,8 @@ def main():
         print(t["task"], sub.get("success"), round(p_f, 3), flush=True)
     n = sum(bool(r["success"]) for r in res)
     out = {"player": pid, "mode": a.mode, "K": a.K, "n": len(res), "successes": n, "tasks": res}
-    W.save_json(out, os.path.join(HERE, "out", f"pilot_{pid}.json"))
+    # private: the records concern evaluation-set tasks
+    W.save_json(out, os.path.join(os.path.dirname(os.path.abspath(a.players)), f"pilot_{pid}.json"))
     print(f"{pid}: {n}/{len(res)}")
 
 
