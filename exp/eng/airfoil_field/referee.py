@@ -63,6 +63,11 @@ PLAYERS_FILE = cfg("MTI_PLAYERS", os.path.join(W.SECRETS, "players.json"))
 NOISE_FILE = cfg("MTI_NOISE_KEY", os.path.join(W.SECRETS, "noise_key.txt"))
 FIGDIR = cfg("MTI_FIGDIR", os.path.join(HERE, "data", "expfigs"))
 FEEDBACK = cfg("MTI_FEEDBACK", "withhold")
+# withhold (default): nothing about correctness or the true world is returned during a session -- /submit and /state
+#   confirm receipt only (no success flag, no per-criterion pass/fail, no values, no world).  [INCIDENT 2027-01-01:
+#   before this fix 'withhold' still returned success + pass/fail per criterion after /submit; see ../../p2e/INCIDENTS.md]
+# checks: success + pass/fail per criterion, no values (the old 'withhold');  full: also the values.
+assert FEEDBACK in ("withhold", "checks", "full"), FEEDBACK
 REVEAL = cfg("MTI_REVEAL", "0") == "1"
 TASKS = json.load(open(TASKS_FILE))["tasks"]
 IDS = sorted(TASKS)
@@ -184,8 +189,9 @@ SPECIFICATION (per task, GET {URL}/tasks; chord c in m, v_nom and v_to in m/s, l
   geometry:
     8. thickness at x = x_spar >= t_spar;  9. thickness at x = x_te >= te_min;  10. r_le >= r_le_min.
   REFERENCE SECTION (public; NACA 63-412 fitted in this parameterisation): GET {URL}/reference
-  Specifications were drawn from a fixed distribution independently of the hidden conditions. The response to
-  /submit reports success and pass/fail per criterion""" + (" (no values)." if FEEDBACK == "withhold" else ", with values.") + f"""
+  Specifications were drawn from a fixed distribution independently of the hidden conditions. """ + (
+    "The response to\n  /submit only confirms that your design was recorded: nothing about success, the individual criteria or the\n  hidden conditions is returned during your session." if FEEDBACK == "withhold" else
+    "The response to\n  /submit reports success and pass/fail per criterion" + (" (no values)." if FEEDBACK == "checks" else ", with values.")) + f"""
 
 EXPERIMENTS  POST {URL}/experiment   (budget K per task, see /budget; each valid call counts, also repeats)
   body: {{"task": "<task id>", "player": "<your id>", "camber": [<45 numbers>], "thickness": [<45 numbers>],
@@ -281,9 +287,14 @@ def public_task(t):
     return {"task": t, **W.public_spec(TASKS[t]["spec"])}
 
 
+SUBMIT_PUBLIC = ("design", "experiments_used")      # the only submission fields a player sees under 'withhold'
+
+
 def redact(res):
     if res is None:
         return None
+    if FEEDBACK == "withhold":
+        return {"recorded": True, **{k: res[k] for k in SUBMIT_PUBLIC if k in res}}
     out = dict(res) if FEEDBACK == "full" else {k: v for k, v in res.items() if k != "detail"}
     if not REVEAL:
         out.pop("world", None)

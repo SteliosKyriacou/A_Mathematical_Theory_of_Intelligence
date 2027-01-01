@@ -125,12 +125,20 @@ def main():
     st, r = call(U, "/belief", {"task": task, "player": pf, "params": params, "ensemble": ens}, tok=toks["fields"])
     check("belief recorded at stage 2", st == 200 and r.get("recorded") and r.get("stage") == 2, str(r))
     st, r = call(U, "/submit", {"task": task, "player": pf, **des}, tok=toks["fields"])
-    check("submit graded", st == 200 and r.get("valid") and "success" in r and "checks" in r and "world" not in r,
-          str(r)[:300])
+    fb = call(U, "/health")[1].get("feedback")
+    if fb == "withhold":      # nothing about correctness or the true world during the session
+        check("submit recorded, no grade (withhold)", st == 200 and r.get("valid") and r.get("recorded")
+              and not ({"success", "checks", "detail", "world"} & set(r)), str(r)[:300])
+    else:
+        check("submit graded", st == 200 and r.get("valid") and "success" in r and "checks" in r and "world" not in r,
+              str(r)[:300])
     st, r2 = call(U, "/submit", {"task": task, "player": pf, **des}, tok=toks["fields"])
     check("second submit refused", st == 200 and r2.get("valid") is False)
     st, s = call(U, f"/state?player={pf}&task={task}", tok=toks["fields"])
     check("state consistent", st == 200 and len(s["experiments"]) == 2 and len(s["beliefs"]) == 1 and s["submission"] is not None)
+    if fb == "withhold":
+        check("state hides the grade (withhold)", not ({"success", "checks", "detail", "world"} & set(s["submission"])),
+              str(s["submission"])[:300])
     n = sum(ok for _, ok in RES)
     print(f"{n}/{len(RES)} PASS")
     sys.exit(0 if n == len(RES) else 1)

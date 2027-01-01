@@ -96,6 +96,7 @@ def main():
         res.append({"task": t["task"], "s0_lib": s0, "experiments": log, "submitted": {"shape": L.names[s_f], "alpha": a_f,
                     "p_post": p_f}, "success": sub.get("success"), "checks": sub.get("checks")})
         print(t["task"], sub.get("success"), round(p_f, 3), flush=True)
+    # under MTI_FEEDBACK=withhold the response carries no grade: success is None here; read it from the referee log
     n = sum(bool(r["success"]) for r in res)
     out = {"player": pid, "mode": a.mode, "K": a.K, "n": len(res), "successes": n, "tasks": res}
     # private: the records concern evaluation-set tasks
