@@ -533,3 +533,18 @@ term (one line), 8.4 (finite-α Rényi), 10.11(a),(b),(e), 11.5 (mutual informat
 ## Remaining (outside this step's list)
 10.10 full proof (oracle vs computation); 12.7 posterior-scored diagnostic power; 4.7, 10.12, 11.13 open; Lean for
 5.6 on explicit strategy trees (would reuse D/K tree types) and the knowledge-identification instance 12.2(c).
+
+## Round-1 revision (supersedes the rows above where they conflict)
+
+| item | status | script / Lean | paper |
+|---|---|---|---|
+| 10.11 prices of computation | **REVISED.** Explicit computation model (acquisition class 𝒮_{T_a} by planning cost; belief-representation class ℬ_{T_i}; decision class 𝒟_{T_d}). Prices are *chained*: Δ_acq = log s*_K/s*(𝒮_{T_a}); Δ_int = log s*(𝒮_{T_a})/s*(𝒮_{T_a},ℬ_{T_i}, unbounded decision); Δ_dec measured against the best *unbounded* decision map of the same class. Each ≥ 0, nonincreasing, vanishes at full budget. The old signed Δ_dec is renamed the decision-stage correction C_dec ∈ [−Δ_int, 0] (not a price). Agent-relative residuals (c) ≥ 0. Joint ≤ sum (d). Stage split depends on belief representation (e); inversion example reworded. | `anatomy_compute.py` (`compute_price_*`, 218/6000 negative C_dec; 15,171/30,000 strict in (d)); V `pipeline_price_le` (log algebra) | Thm 9.3, S6 |
+| 12.3(a) luck adjustment | **CORRECTED.** E[Υ|θ]=0 for closed agents, so Y−χΥ is unbiased conditionally on θ (fixed sets); Z−χΥ only for prior draws. The earlier claim for Z on fixed sets was false. | `measurement.py` `fixed_set_luck` (Y_adj 0.400 vs 0.402, z=−0.7; Z_adj 0.494, z≈110) | Thm 11.3 |
+| closed agents | Definition added (action depends on θ only through the transcript and independent coins). Needed for κ ≤ κ*, L_conv ≥ 0, L_int⁰+L_dec⁰ ≥ 0, RB unbiasedness; contamination treated separately (knowledge theorem (e), certificate with realised outcomes). | Lean: policies typed on transcripts | Def 2.4 |
+| knowledge conversion | **NEW, PROVED.** Meta-world W(z,θ)=Σ_φ μ(φ)P_Z(z|φ)π_φ(θ). s*_Z = Bayes value after the data, s_{q,Z} = value of acting on ρ_z. Identity κ̄ = κ*_μ + K*_Z − L^Z_int − L^Z_dec; 0 ≤ K*_Z ≤ R(P_Z); 0 ≤ L^Z_int ≤ log Σ_z w_z 2^{d_H(π_z,ρ_z)} ≤ max_z d_H; L^Z_dec ≥ −max_z d_H; L_know ≥ 0 for closed agents; reduces to κ = κ* − L_int⁰ − L_dec⁰ when P_Z is uninformative. | `knowledge_conversion.py` (8,000 + 2,000 instances); `engineering_example.py` (`knowledge_conversion`); V `knowledge_conversion`, `knowledge_conversion_hilbert`, `meta_val` | Thm 5.2, §12 |
+| 4.4 α-control for [0,1] gains | **PROOF WRITTEN** (auxiliary Bernoulli Z, data processing for D_α, Sibson minimisation; α=∞ and s=1 cases). | `core_checks.py` `alpha_control_bound_unit_gains` | S2 |
+| Birkhoff–Hopf contraction | **ADDED** d_S ≤ tanh(ln2·Δ(S)/4)·d_H for positive S. | `core_checks.py` `birkhoff_hopf_goal_contraction` | Thm 7.2(ii) |
+| regret_bregman | **ENCODED** with the Bayes value G = sup' and the subgradient property (no longer a definitional identity). | V/I `regret_bregman`, `bayesG`, `val_le_sup` | Prop 7.3 |
+| tie convention | ignorant action = uniform mixture over π_∅-optimal actions (Def 2.3); innate example made tie-free. | `core_checks.py`, `measurement.py` | Def 2.3 |
+
+Axiom audit: 180 theorems (172 papers + 8 circuit), standard axioms only.

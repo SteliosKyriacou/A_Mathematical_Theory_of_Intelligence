@@ -17,11 +17,11 @@ for ag in ["trust+noisy", "conservative"]:
                     f"{f('Lint_delta')} / {f('Lint_pct')} / {f('Lint_bca')} & {ldec}\\\\")
 open(os.path.join(P, "tab_coverage.tex"), "w").write(
 """\\begin{table}[!tb]\\centering\\footnotesize
-\\begin{tabular}{@{}lrcccc@{}}\\toprule
+\\resizebox{\\textwidth}{!}{\\begin{tabular}{@{}lrcccc@{}}\\toprule
 agent (true $\\Lint$, $\\Ldec$) & $n_s$ & $\\Gamma$: delta / pct / BCa & $\\Gamma$ CP, realised (width) & $\\Lint$: delta / pct / BCa & $\\Ldec$: delta / pct / BCa\\\\\\midrule
 """ + "\n".join(rows) + """
-\\bottomrule\\end{tabular}
-\\caption{Coverage of nominal 95\\% intervals on a $4\\times4$ Battleship testbed (ships 3 and 2; two random tile questions with persistent answer noise 0.2; goal ``the shot hits; 300 replications, 400 bootstrap draws): delta method, percentile and BCa bootstrap on posterior-expected scores, and Clopper--Pearson on realised binary outcomes (with mean width in bits). Source: \\file{V3/theory/scripts/out/measurement.json} (rendered by \\file{V3/paper\\_T/scripts/make\\_tables.py}).}
+\\bottomrule\\end{tabular}}
+\\caption{Coverage of nominal 95\\% intervals on a $4\\times4$ Battleship testbed (ships 3 and 2; two random tile questions with persistent answer noise 0.2; goal ``the shot hits''; 300 replications, 400 bootstrap draws): delta method, percentile and BCa bootstrap on posterior-expected scores, and Clopper--Pearson on realised binary outcomes (with mean width in bits). Source: \\thscript{out/measurement.json} (rendered by \\ptscript{make\\_tables.py}).}
 \\label{tab:coverage}\\end{table}
 """)
 b = json.load(open(os.path.join(ROOT, "theory/interp/out/battleship_exact.json")))
@@ -31,16 +31,19 @@ lab = {"bayes": "exact Bayes", "trusting": "trusting (answers taken as true)", "
 fmt = lambda x: "$\\infty$" if x == float("inf") else f"{x:.3f}"
 rows = []
 for k, v in b["agents"].items():
-    rows.append(f"{lab[k]} & {v['Gamma']:.3f} & {v['L_int']:.4f} & {v['L_dec']:.3f} & {fmt(v['EKL_boards'])} & {fmt(v['dH_max'])}\\\\")
+    # the trusting agents put zero belief on boards the posterior keeps: KL and d_H are infinite
+    # (the JSON values 15.2 / 83.7 come from smoothing zeros to 1e-9 in battleship_exact)
+    ekl, dh = (float("inf"), float("inf")) if k.startswith("trust") else (v['EKL_boards'], v['dH_max'])
+    rows.append(f"{lab[k]} & {v['Gamma']:.3f} & {v['L_int']:.4f} & {v['L_dec']:.3f} & {fmt(ekl)} & {fmt(dh)}\\\\")
 open(os.path.join(P, "tab_minibs.tex"), "w").write(
 """\\begin{table}[!tb]\\centering\\footnotesize
 \\begin{tabular}{@{}lrrrrr@{}}\\toprule
 agent & $\\Gamma$ & $\\Lint$ & $\\Ldec$ & $\\E D(p\\|q)$ (boards) & $\\max_h\\dH$\\\\\\midrule
 """ + "\n".join(rows) + """
 \\bottomrule\\end{tabular}
-\\caption{Mini-Battleship ($5\\times5$, ships 3 and 2, %d boards; three yes/no tile questions answered wrongly with probability %.1f; goal ``the next shot hits''). All agents ask three uniformly random distinct tiles; $s_0=%.4f$, $s^*_K=%.4f$, $\\Gs_K=%.3f$, $\\Lacq=%.3f$ bits for every agent. Exact enumeration; identity error below $10^{-15}$. Source: \\file{theory/interp/out/battleship\\_exact.json}.}
+\\caption{Mini-Battleship ($5\\times5$, ships 3 and 2, %d boards; three yes/no tile questions answered wrongly with probability %.1f; goal ``the next shot hits''). All agents ask three uniformly random distinct tiles; $s_0=%.4f$, $s^*_K=%.4f$, $\\Gs_K=%.3f$, $\\Lacq=%.3f$ bits for every agent. Exact enumeration; identity error below $10^{-15}$. An agent that takes answers as true rules out boards that the posterior keeps, so its divergences are infinite; the implementation gives contradicted boards likelihood $10^{-9}$ (needed when answers conflict), for which they are %.1f and %.1f bits. Source: \\reused{theory/interp/out/battleship\\_exact.json}{battleship\\_exact.json}.}
 \\label{tab:minibs}\\end{table}
-""" % (b["nBoards"], b["eps"], b["s0"], b["sK"], b["Gamma_star_K"], b["L_acq"]))
+""" % (b["nBoards"], b["eps"], b["s0"], b["sK"], b["Gamma_star_K"], b["L_acq"], b["agents"]["trusting"]["EKL_boards"], b["agents"]["trusting"]["dH_max"]))
 e = json.load(open(os.path.join(P, "scripts/out/engineering_example.json")))
 lab = {"bayes": "exact Bayes, optimal tests", "repeat_test": "Bayes, repeats the mid-range test", "trusting": "trusts the tests as noiseless",
        "ignorant_prior": "Bayes with the uniform prior", "decision_noise_0.2": "exact posterior, 20\\% wrong design",
@@ -54,7 +57,7 @@ open(os.path.join(P, "tab_eng.tex"), "w").write(
 agent & $\\kappa$ & $\\Gamma$ & $\\Lacq$ & $\\Lint$ & $\\Ldec$ & $s$\\\\\\midrule
 """ + "\n".join(rows) + """
 \\bottomrule\\end{tabular}
-\\caption{Profiles in the controller-tuning example ($\\sN=%.2f$, $s_0=%.2f$, $s^*_K=%.4f$, $\\kst=%.3f$, $\\Gs_K=%.3f$, $R_K=%.3f$ bits; $K=2$ threshold tests through $\\mathrm{BSC}_{%.2f}$). $\\kappa$ is the knowledge-probe value of the same agent at $K=0$. Exact; identity error 0. Source: \\file{V3/paper\\_T/scripts/out/engineering\\_example.json}.}
+\\caption{Profiles in the controller-tuning example ($\\sN=%.2f$, $s_0=%.2f$, $s^*_K=%.4f$, $\\kst=%.3f$, $\\Gs_K=%.3f$, $R_K=%.3f$ bits; $K=2$ threshold tests through $\\mathrm{BSC}_{%.2f}$). $\\kappa$ is the knowledge-probe value of the same agent at $K=0$. Exact; identity error 0. Source: \\ptscript{out/engineering\\_example.json}.}
 \\label{tab:eng}\\end{table}
 """ % (e["s_null"], e["s0"], e["sK"], e["kappa_star"], e["Gamma_star_K"], e["R_K"], e["setup"]["eps"]))
 print("ok")

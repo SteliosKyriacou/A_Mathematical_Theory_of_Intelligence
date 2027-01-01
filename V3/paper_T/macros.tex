@@ -39,3 +39,22 @@
 \renewcommand{\thetheorem}{\thesection.\arabic{theorem}}
 \renewcommand{\theexample}{\thesection.\arabic{example}}
 \newtheorem{openproblem}{Open Problem}
+% ---- round-1 additions (NOTATION.md updated accordingly)
+\newcommand{\sZ}{s^*_Z}                 % attainable knowledge: Bayes value of the training channel
+\newcommand{\sqZ}{s_{q,Z}}              % value of acting optimally on the agent's prior after its data
+\newcommand{\KZ}{K^*_Z}                 % attainable knowledge gain from the training data (bits)
+\newcommand{\LintZ}{L^Z_{\mathrm{int}}} % knowledge interpretation loss
+\newcommand{\LdecZ}{L^Z_{\mathrm{dec}}} % knowledge decision loss
+\newcommand{\Lknow}{L_{\mathrm{know}}}  % knowledge-conversion loss
+\newcommand{\kav}{\kappa^{\mathrm{av}}} % knowledge available
+\newcommand{\Cdec}{C_{\mathrm{dec}}}    % decision-stage correction (signed, not a price)
+\newcommand{\mship}{m_{\mathrm{ship}}}  % number of Battleship ships
+\newcommand{\GrowthF}{\Pi_{\cF}}        % transcript count (growth function) of a simulator class
+% ---- anonymity helpers: repository paths appear only in the named build
+\newcommand{\anonpath}[2]{\ifanonymous\file{#2}\else\file{#1}\fi}
+\newcommand{\numbersfile}{\anonpath{V3/paper\_T/NUMBERS.md}{NUMBERS.md}}
+\newcommand{\thscript}[1]{\anonpath{V3/theory/scripts/#1}{scripts/#1}}
+\newcommand{\ptscript}[1]{\anonpath{V3/paper\_T/scripts/#1}{scripts/#1}}
+\newcommand{\reused}[2]{\anonpath{#1}{reused/#2}}
+\newcommand{\leandir}{\anonpath{lean/MTI/}{lean/}}
+\newcommand{\leanfile}[1]{\anonpath{lean/MTI/MTI/#1}{lean/#1}}

@@ -10,15 +10,15 @@ Every component is a log-ratio of two of the seven successes (Definition~\ref{de
 \begin{theorem}[Identification]\label{thm:ident}
 \leavevmode
 \begin{enumerate}[label=(\alph*)]
-\item From O1, $s$ and $\stau$ are identified, hence $\Gamma$, $\Lconv=\Lint+\Ldec$ and (given $s^*_K$) $\Lacq$; $s_0$, $\sN$ and $\kst$ are functionals of the model.
+\item For closed agents, from O1, $s$ and $\stau$ are identified, hence $\Gamma$, $\Lconv=\Lint+\Ldec$ and (given $s^*_K$) $\Lacq$; $s_0$, $\sN$ and $\kst$ are functionals of the model.
 \item $\Lint$ and $\Ldec$ are not identified from O1: two agents with the same law of $(\theta,h,a)$ but different beliefs have different splits with the same sum (an exact instance has splits $(0,\log1.5)$ and $(\log1.5,0)$). With O2 and truthful reports, $s_q$ and hence both are identified.
-\item $\kappa$ is not identified from budget-$K$ data: with an identifying experiment, agents with priors $(0.7,0.3)$ and $(0.2,0.8)$ behave identically for every $K\ge1$ while $\kappa=0.49$ and $-0.74$ bits. O0 identifies $s_\rho$ and $\kappa$, and with a prior report $\Lint^0$ and $\Ldec^0$.
+\item $\kappa$ is not identified from budget-$K$ data: with an identifying experiment, agents with priors $(0.7,0.3)$ and $(0.2,0.8)$ behave identically for every $K\ge1$ while $\kappa=0.49$ and $-0.74$ bits (uniform ignorant prior, so $\sN=0.5$ by the randomized tie rule). O0 identifies $s_\rho$ and $\kappa$, and with a prior report $\kappa_q$, $\Lint^0$ and $\Ldec^0$. In the knowledge-conversion theorem, $\bar\kappa$ is identified by O0 over generators and $\LdecZ$ with prior reports, while $\sZ$, $\KZ$ and $\kav$ are functionals of the model of training $(\mu,\pi_\phi,P_Z)$: where training is not modelled, only $\bar\kappa$ and the ceiling $\kappa_{\mathrm{innate}}+R(P_Z)$ are available.
 \item $s^*_K$ (hence $\Gs_K$ and $\Lacq$) is not a functional of any agent's data: data give lower bounds (every observed agent or reference strategy has success at most $s^*_K$) and theorems give upper bounds ($2^{R_K}s_0$, $V(2^{R_K})$); it is identified only by exact computation, and otherwise bracketed.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(a) $s=\E Y$ and $\stau=\E\max_av_h(a)$, where $v_h$ is computed from the published likelihood (the agent's choice probabilities do not depend on $\theta$ given $h$ and cancel in the posterior). (b), (c) exhibit pairs of agents with equal observable laws and different estimands. (d) The law of an agent's data does not depend on strategies it did not run.
+(a) $s=\E Y$ and $\stau=\E\max_av_h(a)$, where $v_h$ is computed from the published likelihood (a closed agent's choice probabilities do not depend on $\theta$ given $h$ and cancel in the posterior). (b), (c) exhibit pairs of agents with equal observable laws and different estimands. (d) The law of an agent's data does not depend on strategies it did not run.
 \end{proof}
 
 Without belief reports, after each history the belief $q=p$ assigns the whole conversion loss to decision, and any belief to which the action is a best response (one exists unless the action is strictly dominated by a mixture, \citealp{pearce1984rationalizable}) assigns it to interpretation. Elicited beliefs scored by a proper rule are the remedy; the elicitation must not change the agent's behaviour, which can be tested by eliciting on a random half of the items.
@@ -26,30 +26,30 @@ Without belief reports, after each history the belief $q=p$ assigns the whole co
 \subsection{Posterior-expected scores}
 
 \begin{theorem}[Rao--Blackwellized scores]\label{thm:rb}
-If items are prior draws and the agent's action depends only on $(h,\text{independent coins})$, then $Z_i=v_{h_i}(a_i)$ satisfies $\E Z=\E Y=s$ and $\mathrm{Var}\,Z=\mathrm{Var}\,Y-\E\,\mathrm{Var}(Y\mid h,a)\le\mathrm{Var}\,Y$; for binary goals $\mathrm{Var}\,Y-\mathrm{Var}\,Z=\E[v(1-v)]$. The same holds for $A_i=\max_av_{h_i}(a)$ (estimating $\stau$) and $B_i=v_{h_i}(a_q(h_i))$ (estimating $s_q$). The plug-ins $\hat\Gamma=\log(\sum Z_i/(n_ss_0))$, $\hat L_{\mathrm{int}}=\log(\sum A_i/\sum B_i)$ and $\hat L_{\mathrm{dec}}=\log(\sum B_i/\sum Z_i)$ satisfy the decomposition exactly and are consistent with $O(1/n_s)$ bias.
+If items are prior draws and the agent is closed (its action depends only on $h$ and independent coins), then $Z_i=v_{h_i}(a_i)$ satisfies $\E Z=\E Y=s$ and $\mathrm{Var}\,Z=\mathrm{Var}\,Y-\E\,\mathrm{Var}(Y\mid h,a)\le\mathrm{Var}\,Y$; for binary goals $\mathrm{Var}\,Y-\mathrm{Var}\,Z=\E[v(1-v)]$. The same holds for $A_i=\max_av_{h_i}(a)$ (estimating $\stau$) and $B_i=v_{h_i}(a_q(h_i))$ (estimating $s_q$). The plug-ins $\hat\Gamma=\log(\sum Z_i/(n_ss_0))$, $\hat L_{\mathrm{int}}=\log(\sum A_i/\sum B_i)$ and $\hat L_{\mathrm{dec}}=\log(\sum B_i/\sum Z_i)$ satisfy the decomposition exactly and are consistent with $O(1/n_s)$ bias.
 \end{theorem}
 
 \begin{proof}
 $\theta\mid(h,a)\sim p_h$, so $\E[Y\mid h,a]=v_h(a)$ (tower rule); the law of total variance gives the rest.
 \end{proof}
 
-This is the Rao--Blackwell principle \citep{blackwell1947conditional}, used for unbiased low-variance evaluation of agents in games by \citet{zinkevich2006optimal} and \citet{burch2018aivat}. On a $4\times4$ Battleship testbed (ships of lengths 3 and 2, two noisy tile questions) the variance ratio $\mathrm{Var}\,Z/\mathrm{Var}\,Y$ is 0.051 for a trusting agent and 0.116 with decision noise, and $\mathrm{Var}\,Y-\mathrm{Var}\,Z$ matches $\E v(1-v)$ to within $10^{-3}$.
+This is the Rao--Blackwell principle \citep{blackwell1947conditional}, used for unbiased low-variance evaluation of agents in games by \citet{zinkevich2006optimal} and \citet{burch2018aivat}. Closedness matters: for an agent with an outside channel, $Z=v_h(a)$ scores the action by what the transcript implies and ignores what the agent knew from elsewhere, so $\E Z\ne\E Y$ and posterior scores \emph{hide} contamination; certificates of outside knowledge must use realized outcomes (Proposition~\ref{prop:certificate}). On a $4\times4$ Battleship testbed (ships of lengths 3 and 2, two noisy tile questions) the variance ratio $\mathrm{Var}\,Z/\mathrm{Var}\,Y$ is 0.051 for a trusting agent and 0.116 with decision noise, and $\mathrm{Var}\,Y-\mathrm{Var}\,Z$ matches $\E v(1-v)$ to within $10^{-3}$.
 
-\paragraph{The fixed-set pitfall.} On a fixed evaluation set whose items are not drawn from $\pi$, $Z$ is biased for the set's success: the per-board bias $\E[Z-Y\mid\theta]$ reaches 0.121 on the testbed, an atypical 10-board set is biased by $+0.093$, and the prior average is 0. Posterior scoring requires fresh prior draws; on a curated set use realized outcomes, or the luck adjustment below.
+\paragraph{The fixed-set pitfall.} On a fixed evaluation set whose items are not drawn from $\pi$, $Z$ is biased for the set's success: the per-board bias $\E[Z-Y\mid\theta]$ reaches 0.121 on the testbed, an atypical 10-board set is biased by $+0.093$, and the prior average is 0. Posterior scoring requires fresh prior draws. On a curated set, use realized outcomes $Y$, optionally with the luck adjustment $Y-\hat\chi\Upsilon$ below; no adjustment of $Z$ removes its bias there.
 
 \subsection{Answer luck}
 
-When answers are noisy and persistent (a repeated question gets the same, possibly wrong, answer, fixed per item by a session salt), each agent receives its own realization of errors. Let $\xi_x\sim\mathrm{Bernoulli}(\varepsilon)$ be the error bit of question $x$ and $M=\sum_t(\xi_{x_t}-\varepsilon)$ over the distinct questions asked.
+When answers are noisy and persistent (a repeated question gets the same, possibly wrong, answer, fixed per item by a session salt), each agent receives its own realization of errors. Let $\xi_x\sim\mathrm{Bernoulli}(\varepsilon)$ be the error bit of question $x$ and $\Upsilon=\sum_t(\xi_{x_t}-\varepsilon)$, over the distinct questions asked, the \emph{answer-luck martingale}.
 
 \begin{theorem}[Answer-luck adjustment]\label{thm:luck}
-(a) $\E[M\mid\theta]=0$ for every agent; hence for every constant (or independently estimated) $\beta$, $Y-\beta M$ and $Z-\beta M$ are unbiased, for prior draws and also conditionally on $\theta$, so on fixed evaluation sets. (b) $\mathrm{Var}(Y-\beta^*M)=(1-\rho_{YM}^2)\mathrm{Var}\,Y$ with $\beta^*=\mathrm{Cov}(Y,M)/\mathrm{Var}\,M$; cross-fitting $\beta$ on independent items preserves unbiasedness exactly.
+(a) $\E[\Upsilon\mid\theta]=0$ for every closed agent. Hence, for every constant (or independently estimated) coefficient $\chi$, $Y-\chi\Upsilon$ is unbiased for the success conditionally on $\theta$, so for the success of any fixed evaluation set as well as for prior draws; $Z-\chi\Upsilon$ is unbiased for prior draws only, and on a fixed set it inherits the bias of $Z$, since $\E[Z-\chi\Upsilon\mid\theta]=\E[Z\mid\theta]$. (b) $\mathrm{Var}(Y-\chi^*\Upsilon)=(1-r_{Y\Upsilon}^2)\mathrm{Var}\,Y$ with $\chi^*=\mathrm{Cov}(Y,\Upsilon)/\mathrm{Var}\,\Upsilon$ and $r_{Y\Upsilon}$ the correlation; cross-fitting $\chi$ on independent items preserves unbiasedness exactly.
 \end{theorem}
 
 \begin{proof}
-Given $\theta$ the error bits are i.i.d.\ and independent of the agent's coins; the $t$-th new question is chosen from earlier answers and coins, so $\xi_{x_t}$ is independent of the past and $\E[\xi_{x_t}-\varepsilon\mid\text{past},\theta]=0$: $M$ is a sum of at most $K$ bounded martingale differences. (b) is control-variate algebra.
+Given $\theta$ the error bits are i.i.d.\ and independent of the agent's coins; the $t$-th new question is chosen from earlier answers and coins, so $\xi_{x_t}$ is independent of the past and $\E[\xi_{x_t}-\varepsilon\mid\text{past},\theta]=0$: $\Upsilon$ is a sum of at most $K$ bounded martingale differences, and $\E[Y-\chi\Upsilon\mid\theta]=\E[Y\mid\theta]$. (b) is control-variate algebra.
 \end{proof}
 
-On the testbed (300 salts $\times$ 100 items) realized scores have $\mathrm{corr}(Y,M)=-0.52$ and the standard deviation of the per-salt estimate falls from 0.048 to 0.041 after adjustment; posterior scores already have standard deviation 0.0118, four times smaller than realized ones, and the adjustment changes them by less than 2\%. Posterior-expected scoring removes most answer luck; the adjustment matters for realized outcomes. Control variates for luck in game evaluation are known \citep{burch2018aivat}; the martingale construction for persistent noisy answers is new as stated.
+On the testbed (300 salts $\times$ 100 prior-drawn items) realized scores have $r_{Y\Upsilon}=-0.52$ and the standard deviation of the per-salt estimate falls from 0.048 to 0.041 after adjustment; posterior scores already have standard deviation 0.0118, four times smaller than realized ones, and the adjustment changes them by less than 2\%. On the atypical 10-board set, each board played ten times per salt (400 salts), $Y-\hat\chi\Upsilon$ averages 0.400 against the set's exact success 0.402 ($z=-0.7$), while $Z$ and $Z-\hat\chi\Upsilon$ average 0.494 ($z>100$). Posterior-expected scoring removes most answer luck on prior draws; on curated sets only adjusted realized outcomes are unbiased. Control variates for luck in game evaluation are known \citep{burch2018aivat}; the martingale construction for persistent noisy answers is new as stated.
 
 \subsection{Intervals and sample sizes}
 
@@ -57,7 +57,7 @@ For a log-ratio $\log(\bar X/\bar W)$ of means of paired item scores, the delta 
 
 \input{tab_coverage}
 
-For a precision target, $\hat\Gamma$ from realized binary outcomes has half-width $w\approx z_{1-\delta/2}\sqrt{(1-s)/(n_ss)}/\ln2$, so $n_s=(z_{1-\delta/2}/(w\ln2))^2(1-s)/s$: a half-width of 0.2 bits at 95\% needs 200 items at $s=0.5$ and 600 at $s=0.25$. Posterior-expected scores replace $(1-s)/s$ by $\mathrm{Var}\,Z/s^2$, smaller by the variance ratio of Theorem~\ref{thm:rb}. A paired contrast of two agents on the same items with item-level standard deviation $\mathrm{sd}_d$ of the difference needs $n_s=((z_{1-\delta/2}+z_{1-\beta})\mathrm{sd}_d/\delta')^2$ items for power $1-\beta$ at effect $\delta'$, inflated by the design effect of clustering.
+For a precision target, $\hat\Gamma$ from realized binary outcomes has half-width $w_{1/2}\approx z_{1-\delta_c/2}\sqrt{(1-s)/(n_ss)}/\ln2$ at level $1-\delta_c$, so $n_s=(z_{1-\delta_c/2}/(w_{1/2}\ln2))^2(1-s)/s$: a half-width of 0.2 bits at 95\% needs 200 items at $s=0.5$ and 600 at $s=0.25$. Posterior-expected scores replace $(1-s)/s$ by $\mathrm{Var}\,Z/s^2$, smaller by the variance ratio of Theorem~\ref{thm:rb}. A paired contrast of two agents on the same items with item-level standard deviation $\mathrm{sd}_d$ of the difference needs $n_s=((z_{1-\delta_c/2}+z_{\mathrm{pw}})\mathrm{sd}_d/\delta_{\mathrm{eff}})^2$ items for power $\mathrm{pw}$ at effect $\delta_{\mathrm{eff}}$, inflated by the design effect of clustering.
 
 \subsection{Bounds versus estimates, and the binding resource}
 

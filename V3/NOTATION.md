@@ -56,7 +56,7 @@ written `ln`. Local constants inside a single proof (c, c₁, c₂, γ₀, …) 
 
 | symbol | meaning |
 |---|---|
-| s_∅ | π-success of the action optimal under π_∅ (ignorant reference) |
+| s_∅ | π-success of the ignorant action: the uniform mixture over the π_∅-optimal actions (randomised-tie convention, Def. 2.3) |
 | s₀ | blind value under π: max_a Σ_θ π(θ)S(θ,a) |
 | s₀^OL | open-loop blind value of a sequential task (best fixed action sequence; dual-role games) |
 | s*_K | best success of any budget-K strategy (Bayes decision on its transcript) |
@@ -64,6 +64,7 @@ written `ln`. Local constants inside a single proof (c, c₁, c₂, γ₀, …) 
 | s_q | value of acting belief-optimally: Σ_h m(h) v_h(a_q(h)) |
 | s | the agent's success |
 | s_ρ | the agent's success at K = 0 (knowledge probe); s_q⁰ = π-value of the ρ-optimal action |
+| closed agent | the agent's action depends on the world only through its transcript (and independent coins); all bounds on agents' success assume it |
 
 | symbol | definition | sign |
 |---|---|---|
@@ -77,8 +78,27 @@ written `ln`. Local constants inside a single proof (c, c₁, c₂, γ₀, …) 
 | L_conv = L_int + L_dec | conversion loss (P1) | ≥ 0 |
 | ℓ_int(h), ℓ_dec(h) | per-history losses | |
 | L_int⁰, L_dec⁰ | losses at K = 0 | |
+| κ_q = log(s_q⁰/s_∅) | belief-based knowledge (κ = κ_q − L_dec⁰) | round 1 |
 
 Five-term identity: log(s/s_∅) = κ* + Γ*_K − L_acq − L_int − L_dec.
+
+## Knowledge conversion (round 1)
+
+Meta-world: generator φ ~ μ, worlds θ ~ π_φ, training data z ~ P_Z(·|φ); π_μ the marginal; π_z the Bayes posterior over θ given z.
+
+| symbol | macro | definition | sign |
+|---|---|---|---|
+| s*_Z | \sZ | Bayes value after the training data: Σ_z max_a Σ_θ W(z,θ)S(θ,a) | s₀(π_μ) ≤ s*_Z |
+| s_{q,Z} | \sqZ | value of acting optimally on the agent's prior ρ_z | ≤ s*_Z |
+| K*_Z = log(s*_Z/s₀(π_μ)) | \KZ | knowledge the data make attainable | 0 ≤ K*_Z ≤ R(P_Z) |
+| κ*_μ = log(s₀(π_μ)/E_μ s_∅) | | innate (built-in) reference knowledge | any |
+| κ^av = κ*_μ + K*_Z | \kav | knowledge available | |
+| κ̄ = log(E_μ s_ρ/E_μ s_∅) | | expected knowledge (meta-level) | |
+| L^Z_int = log(s*_Z/s_{q,Z}) | \LintZ | misreading of the training data | ≥ 0, ≤ max_z d_H(π_z,ρ_z) |
+| L^Z_dec = log(s_{q,Z}/E s_ρ) | \LdecZ | decision loss at budget zero (meta-level) | any; ≥ −max_z d_H |
+| L_know = L^Z_int + L^Z_dec | \Lknow | knowledge-conversion loss | ≥ 0 (closed agents) |
+
+Identity: κ̄ = κ*_μ + K*_Z − L^Z_int − L^Z_dec = κ^av − L_know.
 
 ## Sequential / dual-role (Battleship shots)
 
@@ -88,7 +108,7 @@ Five-term identity: log(s/s_∅) = κ* + Γ*_K − L_acq − L_int − L_dec.
 | 𝒱*_p(h), 𝒱*_p(h,a) | optimal continuation value from history h under world law p (action-value with first action a) | new |
 | σ, σ_t | the agent's whole-game policy; hybrid policy (agent for t steps, then optimal) | new |
 | δ_t, δ_t^int, δ_t^dec | per-step loss and its interpretation/decision parts | new |
-| m (ships), ℒ (ship multiset) | Battleship board parameters | P1 |
+| m (\mship), ℒ (ship multiset) | Battleship board parameters (m is never used for anything else) | P1 |
 | ε | answer-noise / BSC crossover probability | renames P1's BSC p (p is the posterior) |
 | β | erasure reveal probability | P1 |
 
@@ -99,10 +119,13 @@ Five-term identity: log(s/s_∅) = κ* + Γ*_K − L_acq − L_int − L_dec.
 | T | computation budget (circuit size or a stated cost model) | |
 | T_a, T_i, T_d | per-stage budgets (acquisition, interpretation, decision) | new |
 | s*_{K,T}, Γ*_{K,T} | best success / control of a T-bounded agent (P4's Γ*_T) | |
-| Δ_acq(T), Δ_int(T), Δ_dec(T) | per-component price of computation (bits) | new |
+| Δ_acq(T), Δ_int(T), Δ_dec(T) | chained prices of computation (bits): acq vs s*_K; int given the acquisition class; dec given both | round 1 |
+| 𝒮_{T_a}, ℬ_{T_i}, 𝒟_{T_d} | acquisition, belief-representation and decision classes of the computation model | round 1 |
+| C_dec (\Cdec) | signed decision-stage correction of the pipeline identity, in [−Δ_int, 0]; not a price | round 1 |
+| Π_𝓕(n_c) (\GrowthF) | transcript count (growth function) of a simulator class | round 1; replaces N_𝓕 |
 | Δ_comp(T) = log(s*_K/s*_{K,T}) | joint price of computation | |
 | n_c | simulator-call budget | renames P4's k (k = rates budget) |
-| M | memory budget | |
+| b_mem | memory budget (bits) | round 1; M is the number of worlds/symbols |
 | d_L | Littlestone dimension | renames P4's d (d = distortion) |
 
 ## Rates
@@ -125,7 +148,9 @@ Five-term identity: log(s/s_∅) = κ* + Γ*_K − L_acq − L_int − L_dec.
 | n_s, i | number of sampled items, item index | not n (block length) |
 | Y_i = S(θ_i, a_i) | realised success | |
 | Z_i = v_{h_i}(a_i) | posterior-expected (Rao–Blackwellised) score | |
-| M_i | answer-luck martingale (errors received minus their conditional expectation) | new |
+| Υ | answer-luck martingale (errors received minus their conditional expectation) | round 1; replaces M |
+| χ, χ* | luck-adjustment coefficient, its optimum | round 1; replaces β |
+| δ_c, pw, δ_eff, w_{1/2} | test level, power, effect size, CI half-width | round 1 |
 | η | margin of the binding-resource diagnostic | renames P4's ε |
 | sd_d | paired item-level SD | renames PLAN's σ_d (σ = policy) |
 

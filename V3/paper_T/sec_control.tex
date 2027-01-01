@@ -1,7 +1,7 @@
-\section{Control and Its Ceiling}
+\section{Control, Its Ceiling, and Why These Quantities}
 \label{sec:control}
 
-Results marked \emph{known} restate known results with attribution; proofs not given here are in \supp{1}.
+Results marked \emph{known} restate known results with attribution; proofs not given here are in \supp{1} and \supp{2}.
 
 \subsection{The experience theorem}
 
@@ -13,7 +13,7 @@ For every prior $\pi$, goal $S$, channel $P$ and policy $Q$, $s(P,Q)\le\Lk(P)\,s
 Exchange sums in~\eqref{eq:success}: $s=\sum_o\sum_aQ(a\mid o)\sum_\theta\pi(\theta)P(o\mid\theta)S(\theta,a)$. Bound $P(o\mid\theta)\le\max_{\theta'}P(o\mid\theta')$; since $\pi,S\ge0$ the inner sum is at most $\max_{\theta'}P(o\mid\theta')\,s_0$. Summing over $a$ (weights sum to one) and $o$ gives $\Lk(P)s_0$.
 \end{proof}
 
-The proof uses only nonnegativity and $\sum_aQ(a\mid o)=1$: neither normalization of $\pi$ or $P$ nor $S\le1$ is needed, which is the form proved in Lean. The ceiling is goal-uniform: whatever the agent wants, its multiplicative advantage over blind action is bounded by one number of the channel.
+The proof uses only nonnegativity and $\sum_aQ(a\mid o)=1$; neither normalization of $\pi$ or $P$ nor $S\le1$ is needed, which is the form proved in Lean. The ceiling is goal-uniform: whatever the agent wants, its multiplicative advantage over blind action is bounded by one number of the channel. The policy reads only the observation, so the theorem is a statement about closed agents; an outside input is a second channel (Proposition~\ref{prop:certificate}).
 
 \begin{corollary}[Cardinality]\label{cor:card}
 For a stochastic channel $1\le\Lk(P)\le\min(|O|,|\Theta|)$, so $\Gamma\le\log\min(|O|,|\Theta|)$; for a deterministic channel $o=f(\theta)$, $\Lk(P)=|f(\Theta)|$.
@@ -24,7 +24,7 @@ $s(P,Q)\le s^*(S,P)\le\Lk(P)\,s_0$, the Bayes value is attained by the determini
 \end{theorem}
 
 \begin{proposition}[Identification attains $R$; known: \citealp{braun2009oneTry}]\label{prop:tight-any}
-For every channel $P$, with $\pi$ uniform on $\Theta$, $A=\Theta$ and $S(\theta,a)=\ind{a=\theta}$, the maximum-likelihood policy attains $s^*=\Lk(P)s_0$. Hence $\Lk(P)=\max_{A,\pi,S}s^*(S,P)/s_0$: $R(P)$ is the largest attainable control over all goals. On $\Theta=A=O=\{1,\dots,2^k\}$ with identity channel, $s=1=\Lk s_0$ with $\Lk=2^k$.
+For every channel $P$, with $\pi$ uniform on $\Theta$, $A=\Theta$ and $S(\theta,a)=\ind{a=\theta}$, the maximum-likelihood policy attains $s^*=\Lk(P)s_0$. Hence $\Lk(P)=\max_{A,\pi,S}s^*(S,P)/s_0$: $R(P)$ is the largest attainable control over all goals. On $\Theta=A=O=\{1,\dots,2^r\}$ with the identity channel, $s=1=\Lk s_0$ with $\Lk=2^r$: $r$ revealable bits, $r$ bits of control.
 \end{proposition}
 
 For a given goal the ceiling can be far from attainable; Section~\ref{sec:acq} gives the exact fixed-goal value of a budget of revealable information.
@@ -55,21 +55,21 @@ If an agent draws a coin $r\sim\nu$ independent of $\theta$, then runs a strateg
 Let an agent take actions $a_1,\dots,a_n$, observing after each of $a_1,\dots,a_{n-1}$ an outcome whose law may depend on $\theta$ and the past, and let the goal $S(\theta,a_1\cdots a_n)\in[0,1]$ depend on the world and the whole action sequence. For a deterministic agent whose observation-history channel is $P_{\mathrm{pol}}$, $s\le\Lk(P_{\mathrm{pol}})\,\sOL$, where $\sOL=\max_{\bar a}\sum_\theta\pi(\theta)S(\theta,\bar a)$ is the best open-loop value; $\Lk(P_{\mathrm{pol}})$ is bounded by Theorem~\ref{thm:tree}, and randomized agents are mixtures of deterministic ones \citep{kuhn1953extensive}.
 \end{theorem}
 
-The theorem is the experience theorem with action set $A^n$. It covers goals whose conditional value given $\theta$ and the actions does not depend on realized outcomes beyond $\theta$; any goal is covered once $\theta$ includes all randomness of the world.
+The theorem is the experience theorem with action set $A^n$. It covers goals whose conditional value given $\theta$ and the actions does not depend on realized outcomes beyond $\theta$; any goal is covered once $\theta$ includes all randomness of the world. The lemma and the theorem are elementary and stated for completeness.
 
 \subsection{Battleship: two experiments, two revelation factors}
 \label{sec:battleship}
 
-We use the Battleship of the BattleshipQA study \citep{grand2026battleship}: $m=4$ labelled ships on an $8\times8$ grid, each a horizontal or vertical line of 2--5 tiles, without overlap, placed by a published generator; the player sees the multiset $\mathcal L$ of ship lengths, so the reference prior is $\pi_{\mathcal L}=\pi(\cdot\mid\mathcal L)$. A \emph{shot} returns water, a hit on a named ship, or a hit that sinks it; a \emph{question} is any yes/no function of the board, answered truthfully. A game allows 40 shots and 15 questions.
+We use the Battleship of the BattleshipQA study \citep{grand2026battleship}: $\mship=4$ labelled ships on an $8\times8$ grid, each a horizontal or vertical line of 2--5 tiles, without overlap, placed by a published generator; the player sees the multiset $\mathcal L$ of ship lengths, so the reference prior is $\pi_{\mathcal L}=\pi(\cdot\mid\mathcal L)$. A \emph{shot} returns water, a hit on a named ship, or a hit that sinks it; a \emph{question} is any yes/no function of the board, answered truthfully. A game allows 40 shots and 15 questions.
 
 \begin{corollary}[Battleship ceiling]\label{cor:battleship}
-With $m$ ships and any prior over boards, a question has $\Lk\le2$, a shot $\Lk\le2m+1$, and a first shot $\Lk\le m+1$ when every ship has at least two tiles. An agent, possibly randomized, that makes $n_{\mathrm{sh}}$ shots and $n_q$ questions in any adaptive order and then takes any action succeeds, for every goal, with probability at most $\min\big(1,(2m+1)^{n_{\mathrm{sh}}}2^{n_q}s_0\big)$.
+With $\mship$ ships and any prior over boards, a question has $\Lk\le2$, a shot $\Lk\le2\mship+1$, and a first shot $\Lk\le\mship+1$ when every ship has at least two tiles. An agent, possibly randomized, that makes $n_{\mathrm{sh}}$ shots and $n_q$ questions in any adaptive order and then takes any action succeeds, for every goal, with probability at most $\min\big(1,(2\mship+1)^{n_{\mathrm{sh}}}2^{n_q}s_0\big)$.
 \end{corollary}
 
 This is the decision-tree counting bound of Mastermind \citep{knuth1976mastermind,chvatal1983mastermind} with two experiment types. A question reveals at most one worst-case bit, a shot $\log_29=3.17$ bits, a first shot $\log_25=2.32$ bits. Over a whole game the chain rule allows $40\log_29+15=141.8$ bits, and in any case no more than the logarithm of the number of boards consistent with $\mathcal L$, between 21.5 and 29.2 bits. Revealable information is not what is scarce. For the goal ``this shot hits'', the blind value $s_0=\max_x\pi_{\mathcal L}(x\text{ occupied})$, computed by exact enumeration, lies between 0.146 and 0.371 depending on $\mathcal L$, so no agent's control exceeds $\log(1/s_0)$, between 1.43 and 2.78 bits per shot, while the ceiling is vacuous after one shot ($9s_0>1$). What limits a player is how much of what it could learn is relevant to its goal, and how well it uses it: the subject of the decomposition.
 
 \subsection{Worst-case and Shannon bits}
-\label{sec:shannon}
+\label{sec:shannon-bits}
 
 \begin{proposition}[Known: \citealp{issa2020operational,verdu2015alpha}]\label{prop:mi}
 For every prior and channel, $I(\theta;O)\le R(P)$.
@@ -80,3 +80,38 @@ If an agent with experience $O$ attains $s\ge s_0$ with $s_0<1$, then $I(\theta;
 \end{proposition}
 
 So $\kl(s\|s_0)\le I(\theta;O)\le R(P)$, and the two ends can be far apart. A channel that reveals one of $M$ worlds completely with probability $\beta$ and otherwise nothing has $R=\log(1+\beta(M-1))$ but $I\le\beta\log M$: for the $M=512{,}497{,}728$ Battleship boards with lengths $\{2,3,4,5\}$ and $\beta=0.01$, $R=22.3$ worst-case bits and $I\le0.29$ Shannon bits. A board seen in advance in a small fraction of games (contamination) is such a channel: rare but decisive, large in $R$ and small in $I$ (Section~\ref{sec:knowledge}).
+
+\subsection{The measure of control is unique}
+
+Suppose the credit given to an agent, in bits, depends only on its success $s$ and the blind value $s_0$ of the task, $F(s,s_0)$; call this modelling assumption (A0). It excludes, for instance, credit that depends on the structure of the channel or on the agent's computation. Two independent tasks played jointly, with independent worlds, independent experiments and the conjunctive goal ``succeed at both'', $S((\theta_1,\theta_2),(a_1,a_2))=S_1(\theta_1,a_1)S_2(\theta_2,a_2)$, have blind value $s_{0,1}s_{0,2}$, Bayes value $s^*_1s^*_2$ and revelation factor $\Lk(P_1)\Lk(P_2)$ (Lean \lean{revelation\_tensor}); an agent that plays the two tasks independently has success $s_1s_2$.
+
+\begin{theorem}[Uniqueness of control]\label{thm:unique}
+Under (A0), let $F:(0,1]^2\to\R$ satisfy
+\begin{itemize}
+\item[(A1)] \emph{additivity over independent tasks played jointly}: $F(s_1s_2,t_1t_2)=F(s_1,t_1)+F(s_2,t_2)$;
+\item[(A2)] \emph{monotonicity}: $F(s,t)\le F(s',t)$ whenever $s\le s'$;
+\item[(A3)] \emph{blind play is worth nothing}: $F(s,s)=0$;
+\item[(A4)] \emph{normalization}: $F(1,\tfrac12)=1$ (resolving one fair binary choice is one bit).
+\end{itemize}
+Then $F(s,s_0)=\log_2(s/s_0)$. Each axiom is necessary: $a\log s-\log s_0$ with $a>0$, $a\ne1$, satisfies all but (A3); $s/s_0-1$ all but (A1); $c\log(s/s_0)$ with $c>0$, $c\ne1$, all but (A4); and without (A2) Cauchy's equation has non-measurable solutions.
+\end{theorem}
+
+\begin{proof}
+Putting $t_1=1$, $s_2=1$ in (A1) gives $F(s,t)=F(s,1)+F(1,t)$, and with $s=t$ and (A3), $F(1,t)=-F(t,1)$; so $F(s,t)=\varphi(s)-\varphi(t)$ with $\varphi(s)=F(s,1)$. (A1) with $t_1=t_2=1$ gives $\varphi(s_1s_2)=\varphi(s_1)+\varphi(s_2)$; (A2) makes $\varphi$ nondecreasing, and (A4) gives $\varphi(\frac12)=-1$. Then $g(x)=\varphi(2^{-x})$ is additive and nonincreasing on $[0,\infty)$ with $g(1)=-1$, so $g(m/n)=-m/n$ for integers, and for $x\ge0$, $m=\lfloor nx\rfloor$ gives $-(m+1)/n\le g(x)\le-m/n$, so $|g(x)+x|\le1/n$ for every $n$: $g(x)=-x$, i.e.\ $\varphi(s)=\log_2s$.
+\end{proof}
+
+\emph{Why the conjunctive composition.} Disjunctive joint play (``succeed at least once'') multiplies failure probabilities, and the same argument gives the unique measure $\log((1-s_0)/(1-s))$. No revealable-information bound controls it: identifying one fair bit ($R=1$) gives $s=1$, $s_0=\frac12$ and infinite failure credit. Among the two natural compositions only the conjunctive one yields a measure that the experience theorem bounds; this is the operational content of (A1). The argument is the classical characterization of logarithmic ratio measures by the monotone solution of Cauchy's equation \citep{aczel1966lectures,aczel1975measures}, and it parallels Good's justification of the weight of evidence \citep{good1985weight}. We did not find it stated for success ratios; it is elementary, and it justifies the measure rather than being a main result. The uniqueness is carried by the operational axiom (A1); for \emph{information} measures, additivity-type axioms do not single out a quantity, as the next subsection recalls.
+
+\subsection{Why \texorpdfstring{$R$}{R}}
+
+The natural axioms for an information measure of a channel (invariance, additivity over independent experiments, monotonicity under garbling, normalization) admit a continuum of solutions that rank experiments differently, including every R\'enyi capacity $C_\alpha$, $\alpha\in(0,\infty]$ \citep{gallager1965simple,nakiboglu2019renyi}, and the log-number of distinct rows (\supp{2}). What singles out $R=C_\infty$ is exactness. Let $G(P)$ be the supremum of $\Gs(S,P)$ over all finite action sets, goals and priors with $s_0>0$, and $G_b(P)$ the same over at most $b$ actions; $\Lk_b(P)=\max_{\Theta'\subseteq\Theta,|\Theta'|\le b}\sum_o\max_{\theta\in\Theta'}P(o\mid\theta)$, $PQ$ is the world-to-action channel and $\TV$ is total variation.
+
+\begin{theorem}[Operational characterization of $R$]\label{thm:charR}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item \emph{(Known.)} $G(P)=C_\infty(P)=R(P)$, attained by identification under the uniform prior \citep{braun2009oneTry,alvim2012gain}; for every full-support prior the supremum over goals alone is still $R(P)$ \citep{alvim2014additive}, which for a fixed prior is the maximal gain leakage of \citet[Theorem~5]{issa2020operational}. $C_\infty$ is therefore the least $F$ with $\Gs\le F(P)$ for every system.
+\item \emph{$b$ actions.} Every policy has $s\le s_0\Lk(PQ)$; hence $G_b(P)=\log\Lk_b(P)\le\log b$ and $G_2(P)=\log\big(1+\max_{\theta,\theta'}\TV(P_\theta,P_{\theta'})\big)$.
+\end{enumerate}
+\end{theorem}
+
+Part~(ii) is new as stated, as far as we know; the column-maximum bound $s\le s_0\Lk(PQ)$ may be folklore. Allowing $b$ \emph{guesses} does not change maximal leakage \citep[Theorem~4]{issa2020operational}, whereas restricting the agent to $b$ \emph{actions} lowers the goal-uniform supremum to $\log\Lk_b$. The supplement (\supp{2}) proves three sharper facts. \emph{No finite order is valid even up to constants}: for every $\alpha<\infty$ and constants $c_1,c_2\ge0$ some experiment and goal have $\Gs>c_1C_\alpha(P)+c_2$ (an $M$-ary erasure channel with vanishing reveal probability). \emph{One family, two levels}: every policy with success $s>0$ has $\Gamma\le I_\alpha(\pi,P)+\frac{1}{\alpha-1}\log\frac1s$ for $\alpha>1$ \citep[Cor.~1]{esposito2021generalization} (with a short proof for gains in $[0,1]$), so over $n$ independent uses $R$ governs control when no reliability is demanded and Shannon's capacity $C_1$ governs the rate of control at any fixed reliability \citep[Sec.~VI-A]{issa2020operational}. \emph{Rankings differ}: a lying spotter ($\mathrm{BSC}_{0.1}$) is the better instrument for one decisive Battleship shot ($R=0.848$ against $0.678$ bits for a splash seen with probability $0.6$, $\mathrm{BEC}_{0.6}$), and the fog is better for a long campaign that must locate the fleet reliably ($C_1=0.600$ against $0.531$ bits per shot). One fogged shot attains $\Gs=0.678>C_1$: Shannon capacity does not bound one-shot control. Section~\ref{sec:rates} removes the codebook from the two-level picture.
