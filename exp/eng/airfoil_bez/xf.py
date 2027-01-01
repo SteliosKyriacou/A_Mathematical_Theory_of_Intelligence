@@ -28,7 +28,7 @@ import bez
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 XFOIL = os.environ.get("MTI_XFOIL", os.path.join(os.path.dirname(HERE), "airfoil", "bin", "xfoil"))
-TIMEOUT = 300
+TIMEOUT = float(os.environ.get("MTI_XFOIL_TIMEOUT", "300"))   # wall-clock s per XFOIL run; raise on an overloaded host
 PASSES = [(160, 100, 0.25), (160, 300, 0.125), (240, 300, 0.125)]   # (panels, ITER, step)
 TMP = os.environ.get("TMPDIR")
 

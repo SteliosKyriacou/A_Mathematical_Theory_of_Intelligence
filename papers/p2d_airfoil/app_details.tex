@@ -29,6 +29,29 @@ campaign: CPU per experiment / per graded submission (mean) & 0.8 s / 2.3 s\\
 
 The canonical evaluation at true angle $a$ loads 241 cosine-spaced points ($x_k=(1-\cos\pi k/120)/2$ per surface, Selig order, 8 decimals), repanels (\texttt{PPAR N 160}), sets \texttt{VISC} $Re$, \texttt{MACH} $M$ and \texttt{VPAR N} $N_{\mathrm{crit}}$, and marches \texttt{ALFA 0} and then every multiple of $0.25^\circ$ between 0 and $a$ before \texttt{ALFA} $a$, carrying the boundary layer. Passes 2 and 3 restart in a fresh process. The path from 0 makes the result independent of the order in which designs are evaluated, which is what allows a shared cache across players and the offline posterior analysis.
 
+\subsection{Grade stability under discretisation}
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{@{}p{0.62\linewidth}r@{}}
+\toprule
+check (139 near-threshold submissions, true world, 200 and 240 panels) & result\\
+\midrule
+near the drag cap (within 1\%) / a lift-window edge (0.01) / the moment cap (0.002) / the lift-margin level (0.01) & 32 / 84 / 21 / 20\\
+$|\Delta C_d|/C_d$ against 160 panels: median, 90th percentile, maximum & 0.19\%, 0.62\%, 1.9\%\\
+$|\Delta C_l|$ against 160 panels: median, 90th percentile, maximum & 0.0012, 0.0054, 0.014\\
+grades changed at 200 / 240 panels & 8 / 7\\
+submissions changed at either / both & 11 / 4\\
+\quad logged success $\to$ failure / failure $\to$ success & 7 / 4\\
+\quad of which from non-convergence at the other panel count & 3\\
+largest change of a cell's $k/20$ (opus-5-6 medium A, 200 panels) & 2\\
+tier totals (160 / 200 / 240 panels), hard; medium & 34 / 32 / 33; 94 / 94 / 94\\
+\bottomrule
+\end{tabular}
+\caption{Re-grading of all submissions near a threshold with the canonical protocol at 200 and 240 panels (passes 1--2 at that panel count). Source: \file{exp/eng/airfoil\_bez/r1\_regrade.py} $\to$ \file{exp/p2x/out/analysis/airfoil/r1\_regrade.json}; summary in \file{numbers\_r1.json} (\texttt{regrade\_*}).}
+\label{tab:regrade}
+\end{table}
+
 \subsection{Reference ladders on the prior}
 
 \begin{table}[h]

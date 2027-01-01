@@ -39,7 +39,7 @@ SHORT = {m: m.replace("claude-", "") for m in MODELS}
 COL = {m: c for m, c in zip(MODELS, ["#9e9ac8", "#6a51a3", "#2171b5", "#cb181d", "#fd8d3c"])}
 CHECKS = ["converged", "cl_ok", "cd_ok", "cm_ok", "off_converged", "stall_margin_ok", "t_ok", "xt_ok", "rle_ok"]
 CHECK_LABEL = {"converged": "design pt.\nconverged", "cl_ok": "Cl in\nwindow", "cd_ok": "Cd ≤ ρ·Cd_ref",
-               "cm_ok": "|Cm| ≤ cap", "off_converged": "off-design\nconverged", "stall_margin_ok": "stall\nmargin",
+               "cm_ok": "|Cm| ≤ cap", "off_converged": "off-design\nconverged", "stall_margin_ok": "lift margin\nat +3°",
                "t_ok": "t_max", "xt_ok": "x_tmax", "rle_ok": "r_le"}
 RE_TEX = {3e5: "$3{\\times}10^5$", 1e6: "$10^6$", 3e6: "$3{\\times}10^6$"}
 TIERS = {"hard": ("a", "bh", 1), "medium": ("b", "bm", 2)}
@@ -131,10 +131,15 @@ def stats():
         for cond in "AB":
             gs = [g for g in G if g["tier"] == tier and g["cond"] == cond]
             fails = [g for g in gs if not g["success"]]
+            inwin = [g for g in fails if g["checks"]["cl_ok"]]
+            low = [g for g in fails if not g["checks"]["cl_ok"] and
+                   subs[(g["task"], g["model"], g["cond"])]["detail"]["design_point"]["cl"] < T[g["task"]]["spec"]["cl_target"]]
             N[tier]["pool_" + cond] = dict(
                 k=sum(g["success"] for g in gs), n=len(gs),
                 fail_checks={k: sum(1 for g in fails if g["checks"] and not g["checks"][k]) for k in CHECKS},
-                n_fail=len(fails),
+                n_fail=len(fails), n_cl_low=len(low), n_inwin=len(inwin),
+                inwin_checks={k: sum(1 for g in inwin if not g["checks"][k]) for k in CHECKS},
+                lm_below=sum(1 for g in low if not g["checks"]["stall_margin_ok"]),
                 acq=float(np.mean([g["s_post_lib"] for g in gs])), conv=float(np.mean([g["s_post"] for g in gs])),
                 I_bits=float(np.mean([g["I_bits"] for g in gs])))
         gs = [g for g in G if g["tier"] == tier]
@@ -220,35 +225,47 @@ def fmt_g(x):
 
 
 def write_tables(N):
+    r1p = os.path.join(PAPER, "numbers_r1.json")
+    N1 = json.load(open(r1p)) if os.path.exists(r1p) else None
     rows = []
     for tier in ("hard", "medium"):
         t = N[tier]
-        rows.append("\\midrule\n\\multicolumn{11}{l}{\\textbf{%s}, $K=%d$: $s_0=%.3f$, set reference %.2f, ceiling %.3f%s}\\\\"
-                    % ("Hard tier" if tier == "hard" else "Medium tier", t["K"], t["s0"], t["ref_set"], t["ceiling"],
-                       " (binds)" if tier == "hard" else " (does not bind)"))
+        refp = N1[f"{tier}_ref_post_mean"] if N1 else float("nan")
+        rows.append("\\midrule\n\\multicolumn{11}{l}{\\textbf{%s}, $K=%d$: $s_0=%.3f$; library ceiling %.3f%s; "
+                    "decision-greedy reference: realised %.2f, posterior-expected %.3f}\\\\"
+                    % ("Hard tier" if tier == "hard" else "Medium tier", t["K"], t["s0"], t["ceiling"],
+                       " (below 1)" if tier == "hard" else "", t["ref_set"], refp))
         for cond in "AB":
             for m in MODELS:
                 c = t["cells"][SHORT[m] + "_" + cond]
                 lo, hi = c["ci"]
                 g = fmt_g(c["Gamma"])
+                c1 = N1["cells"][f"{tier}_{SHORT[m]}_{cond}"]
+                plo, phi = c1["ci"]
                 rows.append(f"{SHORT[m]} & {cond} & {c['k']}/20 & {c['s']:.2f} [{lo:.2f}, {hi:.2f}] & {g} & "
-                            f"{c['s_over_ceiling']:.2f} & {c['eps_set']:.2f} & {c['I_bits']:.2f} & {c['acq']:.2f} & "
-                            f"{c['conv']:.2f} & {c['usd_task']:.3f}\\\\")
-    tab = ("\\begin{tabular}{@{}llrcrrrrrrr@{}}\n\\toprule\nmodel & cond. & $k/n$ & $s$ [95\\% CI] & $\\Gamma$ (bits) & "
-           "$s/\\bar c$ & $s_{\\mathrm{ref}}{-}s$ & $\\bar I$ (bits) & acq. & conv. & USD/task\\\\\n"
+                            f"\\textbf{{{c1['s_post']:.2f}}} [{max(0, plo):.2f}, {min(1, phi):.2f}] & {c1['ratio']:.2f} & "
+                            f"{c1['vs_ref_diff']:+.2f} & {c['I_bits']:.2f} & {c['acq']:.2f} & {c['usd_task']:.3f}\\\\")
+    tab = ("\\begin{tabular}{@{}llrcrcrrrrr@{}}\n\\toprule\n & & \\multicolumn{3}{c}{realised} & "
+           "\\multicolumn{3}{c}{posterior-expected (headline)} & & & \\\\\n\\cmidrule(lr){3-5}\\cmidrule(lr){6-8}\n"
+           "model & cond. & $k/n$ & $s$ [95\\% CI] & $\\Gamma$ (bits) & $\\bar s_{\\mathrm{post}}$ [95\\% CI] & "
+           "$\\bar s_{\\mathrm{post}}/\\bar c$ & vs.\\ ref. & $\\bar I$ (bits) & acq.\\ (lib.) & USD/task\\\\\n"
            + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
     open(os.path.join(PAPER, "tab_results.tex"), "w").write(tab)
-    # failure-mode table
+    # failure-mode table (round 1: conditional on the lift window, so that one root cause is not counted twice)
     rows = []
     for tier in ("hard", "medium"):
         for cond in "AB":
             p = N[tier]["pool_" + cond]
-            nf = p["n_fail"]
-            rows.append(f"{tier} & {cond} & {p['k']}/{p['n']} & {nf} & " +
-                        " & ".join(f"{100 * p['fail_checks'][k] / nf:.0f}" for k in CHECKS) + "\\\\")
-    hdr = " & ".join(["conv.", "$C_l$", "$C_d$", "$C_m$", "off conv.", "stall", "$t$", "$x_t$", "$r_{le}$"])
-    tab = ("\\begin{tabular}{@{}llrr" + "r" * len(CHECKS) + "@{}}\n\\toprule\ntier & cond. & succ. & fails & " + hdr
-           + "\\\\\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
+            nf, ni = p["n_fail"], p["n_inwin"]
+            fc, ic = p["fail_checks"], p["inwin_checks"]
+            rows.append(f"{tier} & {cond} & {p['k']}/{p['n']} & {nf} & {fc['cl_ok']} ({p['n_cl_low']}) & "
+                        f"{fc['stall_margin_ok']} ({p['lm_below']}) & {ni} & {ic['cd_ok']} & {ic['cm_ok']} & "
+                        f"{ic['stall_margin_ok']} & {ic['t_ok']}\\\\")
+    tab = ("\\begin{tabular}{@{}llrrrrrrrrr@{}}\n\\toprule\n"
+           " & & & & \\multicolumn{2}{c}{all failures} & \\multicolumn{5}{c}{failures with $C_l$ in the window}\\\\\n"
+           "\\cmidrule(lr){5-6}\\cmidrule(l){7-11}\n"
+           "tier & cond. & succ. & fails & $C_l$ out (below) & margin (below) & $n$ & $C_d$ & $C_m$ & margin & $t$\\\\\n"
+           "\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
     open(os.path.join(PAPER, "tab_failmodes.tex"), "w").write(tab)
 
 
@@ -256,6 +273,8 @@ def write_tables(N):
 def figs():
     R, G, T, SR, subs, exps, pm = load()
     N = json.load(open(os.path.join(PAPER, "numbers.json")))
+    r1p = os.path.join(PAPER, "numbers_r1.json")
+    N1 = json.load(open(r1p)) if os.path.exists(r1p) else None
     os.makedirs(FIGS, exist_ok=True)
     # (1) success per model x condition with references and ceiling
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.0), sharey=True)
@@ -270,15 +289,22 @@ def figs():
             ax.bar(xx, s, 0.34, color=[COL[m] for m in MODELS], alpha=0.45 if cond == "A" else 1.0,
                    edgecolor="k", lw=0.4, hatch="///" if cond == "A" else None, label=f"condition {cond}")
             ax.errorbar(xx, s, yerr=[s - ci[:, 0], ci[:, 1] - s], fmt="none", ecolor="k", lw=0.6, capsize=1.5)
+            if N1:
+                sp = np.array([N1["cells"][f"{tier}_{SHORT[m]}_{cond}"]["s_post"] for m in MODELS])
+                ax.scatter(xx, sp, marker="D", s=11, color="w", edgecolor="k", lw=0.7, zorder=5,
+                           label="posterior-expected $\\bar s_{\\mathrm{post}}$" if cond == "A" else None)
         ax.axhline(t["s0"], color="0.4", ls=":", lw=0.9, label=f"blind $s_0$ = {t['s0']:.3f}")
-        ax.axhline(t["ref_set"], color="g", ls="--", lw=0.9, label=f"Bayes reference (set) = {t['ref_set']:.2f}")
+        ax.axhline(t["ref_set"], color="g", ls="--", lw=0.9, label=f"Bayes reference, realised = {t['ref_set']:.2f}")
+        if N1:
+            ax.axhline(N1[f"{tier}_ref_post_mean"], color="g", ls=(0, (1, 1)), lw=1.1,
+                       label=f"Bayes reference, posterior-expected = {N1[tier + '_ref_post_mean']:.3f}")
         ax.axhline(t["gpbo_set"], color="tab:brown", ls="-.", lw=0.8, label=f"GP-BO reference (set) = {t['gpbo_set']:.2f}")
         ax.axhline(t["ceiling"], color="k", lw=1.2,
-                   label=("information ceiling = %.3f (binds)" % t["ceiling"]) if tier == "hard"
-                   else "information ceiling = 1 (does not bind)")
+                   label=("library information ceiling = %.3f" % t["ceiling"]) if tier == "hard"
+                   else "library information ceiling = 1")
         ax.set_xticks(x)
         ax.set_xticklabels([SHORT[m] for m in MODELS], rotation=20)
-        ax.set_ylim(0, 1.45)
+        ax.set_ylim(0, 1.6)
         ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
         ax.set_title(f"({'a' if tier == 'hard' else 'b'}) {tier} tier, K = {t['K']} "
                      f"($R_{{\\max}}$ = {t['Rmax']:.2f} bits)")
@@ -376,8 +402,8 @@ def figs():
     for tier, K in (("hard", 1), ("medium", 2)):
         ax.axvline(min(K * math.log2(5), math.log2(108)), color="0.5", ls=":", lw=0.7)
     ax.set_xlabel("mean information acquired $\\bar I$ (bits)")
-    ax.set_ylabel("Bayes-on-own-data success")
-    ax.set_title("(b) acquisition (dotted: $K\\log_2 5$)")
+    ax.set_ylabel("library Bayes converter on own data")
+    ax.set_title("(b) information vs library-relative acquisition\n(dotted: $K\\log_2 5$)")
     ax = axs[2]
     for tier, mk in (("hard", "o"), ("medium", "^")):
         for cond in "AB":
@@ -388,9 +414,9 @@ def figs():
     ax.plot([0, 1], [0, 1], "k:", lw=0.7)
     ax.set_xlim(0, 0.9)
     ax.set_ylim(0, 0.9)
-    ax.set_xlabel("acquisition: Bayes-on-own-data success")
-    ax.set_ylabel("conversion: own design, posterior success")
-    ax.set_title("(c) conversion (circle hard, triangle medium;\nopen A, filled B)")
+    ax.set_xlabel("library Bayes converter on own data")
+    ax.set_ylabel("own design, posterior-expected success")
+    ax.set_title("(c) own design vs library converter\n(circle hard, triangle medium; open A, filled B)")
     fig.tight_layout()
     fig.savefig(os.path.join(FIGS, "fig_p2d_experiments.pdf"), bbox_inches="tight")
     plt.close(fig)
@@ -442,7 +468,7 @@ def worldmap(tasks=("bh10", "bm02")):
         sh = lambda d: {k: float(d[k]) for k in bez.SHAPE_KEYS}  # noqa: E731
         items = []
         blind = task["blind_design"]
-        items.append(("blind $s_0$ design", grade_all(sh(blind), float(blind["alpha"]), spec)))
+        items.append(("blind design (library)", grade_all(sh(blind), float(blind["alpha"]), spec)))
         items.append((f"Bayes reference after K={K}", grade_all(sh(bd), float(bd["alpha"]), spec)))
         # best model design: a successful condition-B design of the strongest model, else any
         order = ["claude-opus-5-6", "claude-sonnet-5-6", "claude-opus-5-5", "claude-haiku-5-5", "claude-haiku-4-5"]
@@ -452,7 +478,7 @@ def worldmap(tasks=("bh10", "bm02")):
             items.append((f"{SHORT[best[0]]} {best[1]} (success)", grade_all(sh(s), float(s["alpha"]), spec)))
         tf = CF.typical_failure(t, subs)
         if tf:
-            items.append((f"typical failure ({SHORT[tf[0]]} {tf[1]})", grade_all(sh(tf[2]), float(tf[2]["alpha"]), spec)))
+            items.append((f"typical failure: {SHORT[tf[0]]} {tf[1]}", grade_all(sh(tf[2]), float(tf[2]["alpha"]), spec)))
         fig, axs = plt.subplots(1, len(items), figsize=(1.85 * len(items), 2.5), sharey=True)
         for ax, (name, ok) in zip(axs, items):
             Z = ok.reshape(W.NF, len(W.DELTAS)).astype(float)
@@ -464,10 +490,10 @@ def worldmap(tasks=("bh10", "bm02")):
             ax.set_xlabel("offset δ (deg)", fontsize=6)
             ax.set_title(f"{name}\nsucceeds in {int(ok.sum())}/108 worlds", fontsize=6)
         axs[0].set_yticks(range(W.NF))
-        axs[0].set_yticklabels([f"Re {r:.0e}, N {n:g}, M {m:g}" for r, n, m in W.FLOWS], fontsize=4.5)
-        fig.suptitle(f"Task {t} ({task['tier']}): success over the 108 hidden worlds (dark = meets the spec; red box = "
-                     f"true world); cl*={spec['cl_target']}±{spec['cl_tol']}, ρ={spec['rho']}, "
-                     f"|Cm|≤{spec['cm_max']}, t≥{spec['t_min']}", fontsize=6.5, y=1.03)
+        axs[0].set_yticklabels([f"Re {r:.0e}, Ncrit {n:g}, M {m:g}" for r, n, m in W.FLOWS], fontsize=4.5)
+        fig.suptitle(f"Task {t} ({task['tier']} tier): success over the 108 hidden worlds (dark = meets the whole "
+                     f"specification; red box = true world); target Cl = {spec['cl_target']} ± {spec['cl_tol']}, "
+                     f"ρ = {spec['rho']}, |Cm| ≤ {spec['cm_max']}, t ≥ {spec['t_min']}", fontsize=6.5, y=1.03)
         fig.tight_layout()
         out = os.path.join(FIGS, f"fig_p2d_worldmap_{t}.pdf")
         fig.savefig(out, bbox_inches="tight")

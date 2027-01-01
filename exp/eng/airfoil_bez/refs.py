@@ -94,9 +94,9 @@ def blind(S):
     return float(m[si, ai]), int(si), int(ai)
 
 
-# ------------------------------------------------------------------ Bayesian agents over the 60-world posterior
+# ------------------------------------------------------------------ Bayesian agents over the 108-world posterior
 class Bayes:
-    """Exact posterior over the 60 worlds (uniform prior, deterministic quantised outputs).
+    """Exact posterior over the 108 worlds (uniform prior, deterministic quantised outputs).
     mode: 'decision' (one-step decision-greedy), 'info' (max entropy of the next symbol = info gain),
     'random' (random experiments).  Candidate experiments: every library shape x alpha step 0.5 x 4 quantities."""
 

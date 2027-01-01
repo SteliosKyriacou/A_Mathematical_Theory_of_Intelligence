@@ -34,8 +34,8 @@ import simlayer as SL  # noqa: E402
 import world as W  # noqa: E402
 import xf  # noqa: E402
 
-plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8, "legend.fontsize": 7,
-                     "figure.dpi": 150, "pdf.fonttype": 42})
+plt.rcParams.update({"font.size": 9, "axes.titlesize": 9, "axes.labelsize": 9, "legend.fontsize": 7.5,
+                     "xtick.labelsize": 8, "ytick.labelsize": 8, "figure.dpi": 150, "pdf.fonttype": 42})
 COLORS = ["C0", "C3", "C2", "C1", "C4"]
 
 
@@ -104,16 +104,18 @@ def fig_design(p, alpha, world, out, spec=None, label="design", compare=None, ti
     for name, pp, aa in items:
         r = analyse(pp, aa + dl, re, nc, m)
         res.append(r)
-    fig = plt.figure(figsize=(7.2, 7.6))
-    gs = fig.add_gridspec(4, 2, height_ratios=[1.0, 1.25, 1.25, 1.25], hspace=0.7, wspace=0.3)
+    fig = plt.figure(figsize=(7.2, 9.6))
+    gs = fig.add_gridspec(4, 2, height_ratios=[1.0, 1.25, 1.25, 1.25], hspace=1.05, wspace=0.3)
     ax = fig.add_subplot(gs[0, :])
     for k, (name, pp, aa) in enumerate(items):
         draw_geometry(ax, pp, COLORS[k], label=name, polygons=(k == 0))
     h_, l_ = ax.get_legend_handles_labels()
-    fig.legend(h_, l_, loc="upper center", bbox_to_anchor=(0.5, 0.945), ncol=len(items), fontsize=7, frameon=False)
+    fig.legend(h_, l_, loc="upper center", bbox_to_anchor=(0.5, 0.955), ncol=2, fontsize=7.5, frameon=False)
     q = bez.props(p)
-    ax.set_title(f"(a) geometry & Bezier control polygons ({label}: t/c={q['t_max']:.3f} at x={q['x_tmax']:.2f}, "
-                 f"r_le={q['r_le']:.4f}, max camber {q['camber_max']:.3f} at x={q['x_camber_max']:.2f})")
+    ax.set_title(f"(a) geometry and Bézier control polygons of the first design (t/c = {q['t_max']:.3f} at "
+                 f"x/c = {q['x_tmax']:.2f}, r_le = {q['r_le']:.4f}, max. camber {q['camber_max']:.3f} at "
+                 f"x/c = {q['x_camber_max']:.2f})", fontsize=8)
+    cf_all = []
     axcp = fig.add_subplot(gs[1, 0])
     axcf = fig.add_subplot(gs[1, 1])
     axd = fig.add_subplot(gs[2, 0])
@@ -132,32 +134,46 @@ def fig_design(p, alpha, world, out, spec=None, label="design", compare=None, ti
         bup, blo = split_surfaces(bx)
         for sl, ls, sname, xt in ((bup, "-", "upper", r["xtr_top"]), (blo, "--", "lower", r["xtr_bot"])):
             axcf.plot(bx[sl], bl[sl, 6], color=c, ls=ls, lw=0.9)
-            axd.plot(bx[sl], bl[sl, 4], color=c, ls=ls, lw=0.9, label=f"δ* {sname}" if k == 0 else None)
-            axd.plot(bx[sl], bl[sl, 5], color=c, ls=ls, lw=0.5, alpha=0.7, label=f"θ {sname}" if k == 0 else None)
+            if sname == "upper":     # delta*, theta: upper surface only, linear axis (readability)
+                axd.plot(bx[sl], bl[sl, 4], color=c, ls="-", lw=1.0)
+                axd.plot(bx[sl], bl[sl, 5], color=c, ls=":", lw=1.0)
             axh.plot(bx[sl], np.clip(bl[sl, 7], 0, 8), color=c, ls=ls, lw=0.9)
-            for a_ in (axcf, axh):
-                a_.axvline(xt, color=c, ls=ls, lw=0.5, alpha=0.8)
-            axcf.plot([xt], [0], marker="v" if sname == "upper" else "^", color=c, ms=4)
+            # transition: filled down-triangle (upper) / open up-triangle (lower) on the Cf = 0 line and on H
+            mk = dict(marker="v", mfc=c, mec=c) if sname == "upper" else dict(marker="^", mfc="white", mec=c)
+            if xt < 0.999:
+                axcf.plot([xt], [0], ls="", ms=5, zorder=5, **mk)
+                axh.plot([xt], [0.6], ls="", ms=5, zorder=5, **mk)
+        cf_all.append(bl[(bx > 0.05) & (bx < 0.999), 6])
     axcp.invert_yaxis()
     axcp.set_xlabel("x/c")
-    axcp.set_ylabel("Cp")
-    axcp.set_title(f"(b) Cp at α+δ\nRe={re:.3g}, Ncrit={nc:g}, M={m:g}, δ={dl:+g}°")
-    axcp.legend(ncol=2, fontsize=6, loc="lower right", title="colours as in (a)", title_fontsize=5)
+    axcp.set_ylabel("$C_p$")
+    axcp.set_title(f"(b) $C_p$ at the true incidence $\\alpha+\\delta$\n"
+                   f"Re = {re:.3g}, $N_{{crit}}$ = {nc:g}, M = {m:g}, δ = {dl:+g}°", fontsize=8)
+    axcp.legend(ncol=2, fontsize=6.5, loc="lower right", title="colours as in (a)", title_fontsize=6)
     axcf.set_xlabel("x/c")
-    axcf.set_ylabel("Cf")
-    axcf.set_title("(c) skin friction Cf\n(markers/vertical lines: transition x_tr)")
-    axcf.set_ylim(-0.002, max(0.012, axcf.get_ylim()[1]))
+    axcf.set_ylabel("$C_f$")
+    axcf.set_title("(c) skin friction $C_f$ (leading-edge peak clipped)\n"
+                   "transition: ▼ upper, △ lower; $C_f<0$: separated", fontsize=8)
+    axcf.axhline(0, color="k", lw=0.6)
+    if cf_all:
+        cc = np.concatenate(cf_all)
+        cc = cc[np.isfinite(cc)]
+        hi = float(np.percentile(cc, 99)) * 1.15 if len(cc) else 0.01
+        lo = min(-0.0008, float(cc.min()) * 1.2) if len(cc) else -0.001
+        axcf.set_ylim(lo, max(hi, 0.004))
     axd.set_xlabel("x/c")
-    axd.set_ylabel("δ*/c, θ/c")
-    axd.set_yscale("log")
-    axd.set_title("(d) δ* (thick) and θ (thin)")
-    axd.legend(fontsize=5, ncol=2, loc="lower right")
+    axd.set_ylabel("$\\delta^*/c$, $\\theta/c$")
+    axd.set_title("(d) upper surface: $\\delta^*$ (solid), $\\theta$ (dotted)", fontsize=8)
     axh.set_xlabel("x/c")
-    axh.set_ylabel("H = δ*/θ")
-    axh.set_title("(e) shape factor")
+    axh.set_ylabel("$H = \\delta^*/\\theta$")
+    axh.set_title("(e) shape factor (solid upper, dashed lower;\nmarkers: transition)", fontsize=8)
+    axh.set_ylim(0, 8.2)
     if polars:
         axl = fig.add_subplot(gs[3, 0])
         axp = fig.add_subplot(gs[3, 1])
+        for a_ in (axl, axp):     # extra room for the secondary (true-incidence) axis of (f)
+            b_ = a_.get_position()
+            a_.set_position([b_.x0, b_.y0 - 0.025, b_.width, b_.height])
         for k, ((name, pp, aa), r) in enumerate(zip(items, res)):
             c = COLORS[k]
             g, arr = polar(pp, re, nc, m)
@@ -171,25 +187,36 @@ def fig_design(p, alpha, world, out, spec=None, label="design", compare=None, ti
                     if (re, nc, m) in W.FLOWS else None
                 if ro and ro["converged"]:
                     axl.plot([aa + spec["off_dalpha"]], [ro["cl"]], "x", color=c, ms=5)
+        cds = [r["cd"] for r in res if r.get("converged")]
         if spec is not None:
             t, tol = spec["cl_target"], spec["cl_tol"]
             for a_ in (axl, axp):
                 a_.axhspan(t - tol, t + tol, color="0.85", zorder=0)
-            axl.axhline(t + spec["dcl_off"], color="0.5", ls=":", lw=0.7)
+            axl.axhline(t + spec["dcl_off"], color="0.5", ls=":", lw=0.8)
+            axl.text(0.98, t + spec["dcl_off"] + 0.03, "lift-margin level $C_l^*+0.20$", fontsize=6.5,
+                     color="0.35", ha="right", transform=axl.get_yaxis_transform())
             if (re, nc, m) in W.FLOWS:
                 cr = SL.cd_ref(W.FLOWS.index((re, nc, m)), t)
-                axp.axvline(spec["rho"] * cr, color="0.4", ls=":", lw=0.8)
-                axp.plot([cr], [t], "k*", ms=5, label="reference @ cl_target")
-        axl.set_xlabel("α (deg, body axis; true incidence α+δ)")
-        axl.set_ylabel("Cl")
-        axl.set_title("(f) lift curve (o design point, x off-design point)")
-        axp.set_xlabel("Cd")
-        axp.set_ylabel("Cl")
-        axp.set_title("(g) drag polar (band: Cl window; dotted: Cd cap)")
-        axp.set_xlim(0, min(0.04, np.nanmax([axp.get_xlim()[1], 0.02])))
-        axp.legend(fontsize=6)
+                cap = spec["rho"] * cr
+                axp.axvline(cap, color="0.3", ls=":", lw=1.0, label="drag cap $\\rho\\,C_{d,\\mathrm{ref}}$")
+                axp.plot([cr], [t], "k*", ms=6, label="NACA 2412 fit at $C_l^*$")
+                cds.append(cap)
+            axp.set_ylim(t - 0.45, t + 0.45)
+            axl.set_ylim(min(axl.get_ylim()[0], t - 0.6), max(axl.get_ylim()[1], t + 0.5))
+        if cds:
+            axp.set_xlim(0.75 * min(cds), 1.45 * max(cds))
+        axl.set_xlabel("body-axis angle α (deg)")
+        sec = axl.secondary_xaxis("top", functions=(lambda x, d=dl: x + d, lambda x, d=dl: x - d))
+        sec.set_xlabel("true incidence α + δ (deg)", fontsize=7.5)
+        sec.tick_params(labelsize=7)
+        axl.set_ylabel("$C_l$")
+        axl.set_title("(f) lift curve (○ design point, × off-design point α+3°)", fontsize=8, pad=26)
+        axp.set_xlabel("$C_d$")
+        axp.set_ylabel("$C_l$")
+        axp.set_title("(g) drag polar, zoomed to the design range\n(grey band: lift window)", fontsize=8)
+        axp.legend(fontsize=6.5, loc="lower right")
     if title:
-        fig.suptitle(title, fontsize=9, y=0.97)
+        fig.suptitle(title, fontsize=9, y=0.985)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)
@@ -205,6 +232,8 @@ def fig_slices(spec, wi, base, out, n_c=13, keys=("c2", "b3"), da=0.25):
     cref = SL.cd_ref(fi, spec["cl_target"])
     alphas = np.round(np.arange(-2, 10 + 1e-9, da), 3)
     fig, axs = plt.subplots(1, len(keys), figsize=(3.6 * len(keys), 3.0))
+    fig.subplots_adjust(wspace=0.38)
+    reasons, nc_cells = [], []
     for ax, key in zip(np.atleast_1d(axs), keys):
         lo, hi = bez.BOUNDS[key]
         vals = np.linspace(lo, hi, n_c)
@@ -228,19 +257,32 @@ def fig_slices(spec, wi, base, out, n_c=13, keys=("c2", "b3"), da=0.25):
                     code = 1
                     if abs(cl - spec["cl_target"]) <= spec["cl_tol"]:
                         code = 2
-                        if cd <= spec["rho"] * cref and abs(cm) <= spec["cm_max"] and np.isfinite(clo) and \
-                                clo >= spec["cl_target"] + spec["dcl_off"] and geo:
+                        fails = [n for n, ok in (("drag cap", cd <= spec["rho"] * cref),
+                                                 ("moment cap", abs(cm) <= spec["cm_max"]),
+                                                 ("lift margin", np.isfinite(clo) and
+                                                  clo >= spec["cl_target"] + spec["dcl_off"]),
+                                                 ("geometry", geo)) if not ok]
+                        if not fails:
                             code = 3
+                        else:
+                            reasons.append({"key": key, "value": float(v), "alpha": float(a), "fails": fails,
+                                            "cl": float(cl), "cd": float(cd), "cm": float(cm),
+                                            "cd_cap": float(spec["rho"] * cref)})
+                elif abs(a + dl) <= 9.0:
+                    nc_cells.append({"key": key, "value": float(v), "alpha": float(a)})
                 Z[i, j] = code
         cmap = matplotlib.colors.ListedColormap(["#dddddd", "#f4f4f4", "#9ecae1", "#08519c"])
         ax.pcolormesh(alphas, vals, Z, cmap=cmap, vmin=-0.5, vmax=3.5, shading="nearest")
         ax.plot([base.get("alpha", np.nan)], [base[key]], "r*", ms=7)
-        ax.set_xlabel("α (deg)")
-        ax.set_ylabel(key)
-    np.atleast_1d(axs)[0].set_title(f"success region (dark), Cl window only (light), world: Re={re:.2g} "
-                                    f"N={nc:g} M={m:g} δ={dl:+g}", fontsize=7)
+        ax.set_xlabel("body-axis angle α (deg)")
+        ax.set_ylabel({"c2": "camber control point $c_2$", "b3": "thickness control point $b_3$",
+                       "r_le": "leading-edge radius $r_{le}$"}.get(key, key))
+    np.atleast_1d(axs)[0].set_title(f"success region (dark), lift in window but another criterion fails (light blue); "
+                                    f"true world Re={re:.2g}, Ncrit={nc:g}, M={m:g}, δ={dl:+g}°", fontsize=7, loc="left")
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)
+    json.dump({"light_blue_cells": reasons, "not_converged_cells_true_incidence_le_9deg": nc_cells},
+              open(os.path.splitext(out)[0] + "_cells.json", "w"), indent=0)
 
 
 def _design_from(d):

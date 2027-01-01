@@ -105,3 +105,42 @@ Masters et al. 2017 (AIAAJ 55(5) 1575–1589); Samareh 2001 (AIAAJ 39(5) 877–8
 2008-3830); Drela 1998 (Frontiers of CFD 1998, 363–381); Jones, Schonlau & Welch 1998 (JGO 13, 455–492); Farin 2002
 (CAGD 5th ed.). Holm 1979, McNemar 1947, Wilson 1927 are standard. Entries copied from `papers/p2_engineering/refs.bib`
 were verified for that paper.
+
+## Round-1 revision (reviews/p2d/round1/R1.md)
+
+`numbers_r1.json` = `papers/p2d_airfoil/numbers_r1.json`, written by `papers/p2d_airfoil/scripts/p2d_r1.py` (no XFOIL;
+reads G, the revealed set, `exp/eng/airfoil_bez/out/references_tasks.json` (RT) and, when present,
+`exp/p2x/out/analysis/airfoil/r1_prior.json` (PRIOR; `exp/eng/airfoil_bez/r1_prior.py --bound-only`) and
+`exp/p2x/out/analysis/airfoil/r1_regrade.json` (RG; `exp/eng/airfoil_bez/r1_regrade.py`)).
+
+| number | value | source (key in numbers_r1.json unless stated) |
+|---|---|---|
+| posterior-expected success per cell, t-CI, ratio to ceiling, diff vs reference, sign-flip p | Table 2 | `cells.<tier>_<model>_<cond>.{s_post,ci,ratio,vs_ref_diff,vs_ref_p}` |
+| headline: opus-5-6 hard B 0.39 [0.28, 0.50], 0.71 of 0.546; vs ref −0.046, p = 0.29 | | `cells.hard_opus-5-6_B` |
+| opus-5-6 medium B 0.86 [0.81, 0.91]; vs ref −0.03, p = 0.36 | | `cells.medium_opus-5-6_B` |
+| reference posterior-expected 0.435 (0.80 of ceiling) / 0.891 | | `hard_ref_post_mean`, `hard_ref_post_ratio`, `medium_ref_post_mean` |
+| SE ratio posterior/realised: median variance ratio 0.19 → 0.44 | | `var_ratio_median` (sqrt) |
+| A–B sign-flip (Holm): opus-5-6 hard +0.16 (0.023), medium +0.29 (<0.001); opus-5-5 hard +0.14 (0.030); haiku-5-5 hard +0.06 (0.047) | | `a_vs_b_spost` |
+| model contrasts on s_post: 29 of 40 significant, 27 involve Haiku, 2 opus-5-6 > opus-5-5 (hard A +0.10, p_Holm 0.02; medium B +0.19, <0.001) | | `contrasts_spost_sig`, `n_contrasts_spost_sig`, `contrasts_spost_sig_nonhaiku` |
+| McNemar: 11 significant contrasts (all Haiku) | | numbers.json `contrasts_sig` |
+| S1/S2: McNemar 12 / 10 contrasts (all Haiku; no A–B); s_post: S1 adds sonnet-5-6 medium B > opus-5-6 B (+0.10), > opus-5-5 B (+0.22), > own A (+0.26); a3bB1 0.87 vs a3bB2 0.57 | | `sens_contrasts`; session means computed in session with `p2d_paper.load()` |
+| pooled acq./conv. hard 0.34/0.38 and 0.13/0.19; medium 0.69/0.71 and 0.39/0.51 | | `pool_<tier>_<cond>` |
+| 55/400 games s_post > s_post_lib (16 hard, 39 medium; 37 successes; max 0.33) | | `n_beat_lib_bayes*`, `max_beat_lib_bayes` |
+| ceiling comparison: 16 successes needed; P(flag) 0.017 at the ceiling, 0.13 at 1.2× | | `ceiling_k_needed`, `ceiling_power_at_ceiling`, `ceiling_power_at_1p2` |
+| submitted designs beat library blind value: ≥ 14/200 hard, ≥ 7/200 medium (lower bounds; 50 games exact), by ≤ 5 worlds; 8/20 hard tasks; set s0 0.109 → ≥ 0.118; ceiling 0.546 → ≥ 0.588 | | `prior.*`, `prior_hard_max_excess_worlds` (PRIOR) |
+| reference information on the set: hard realised 1.99, Shannon 1.95, min-entropy 2.32 (5 outcomes); medium 4.24 / 3.76 / 4.26 (19.2 outcome sequences) | | `<tier>_ref_I_{realised,shannon,minentropy}`, `<tier>_ref_n_outcomes_mean` |
+| player information pooled: hard 1.64 (A), 1.84 (B); medium 2.55, 2.53 | | `pool_<tier>_<cond>.I` |
+| medium: 175/197 two-experiment games measured the same shape twice; 178 measured Cl twice | | `medium_two_exp_same_shape`, `medium_two_exp_both_cl` |
+| accepted specs: hard Cl* ≥ 0.73 64 % (prior accepted) vs 31 % stated, 19/20 eval; ρ ≥ 0.90 96 % vs 56 % stated, 20/20 eval; medium ρ ≥ 0.98 65 % of eval | | `spec_hard`, `spec_medium` (stated-prior shares computed analytically from `world.draw_spec_raw`) |
+| ladder K = 0: 44/300 = 0.147 vs 0.106; Poisson-binomial P = 0.017 (one-sided), 0.034 (two-sided); medium 0.173 vs 0.180; K = 1 realised 0.420 vs posterior 0.409 | | `ladder0_<tier>` |
+| lift-margin failures 40 (hard 28, medium 12), 32 below window, 8 in window | | `liftmargin_<tier>` |
+| failure attribution (Table 3) | | numbers.json `<tier>.pool_<cond>.{fail_checks,n_cl_low,n_inwin,inwin_checks,lm_below}` |
+| success by session position: B first five 0.39 / 0.36 (post), last five 0.37 / 0.34 | | `position_B` |
+| NC observed 3 times (a4aA1 bh02, a4aB1 bh05, a4aB2 bh13; all failed) | | `nc_observed` |
+| off-design lift of submissions 0.82 / 1.03 / 1.13 (p10/50/90) | referee log (computed in session) |
+| pass 3 in campaign: 7 experiments, 7 design points, 12 off-design points | referee log `xfoil_pass`, `detail.*.pass` |
+| slices: failing criteria in light-blue cells; NC cells | `exp/p2x/figs/fig_p2d_slices_bh10_cells.json` |
+| Re-verified references (31 Dec 2026): Huyse et al. 2002 AIAAJ 40(9) 1764–1772, 10.2514/2.1881; Li, Huyse & Padula 2002 SMO 24(1) 38–50, 10.1007/s00158-002-0212-4; Sharpe & Hansman 2025 arXiv 2503.16323; Bonnet et al. NeurIPS 2022 D&B, 10.52202/068431-1705; Drela MSES 3.05 user guide 2007; Chen et al. 2024 arXiv 2407.21320; Pandey et al. 2025 arXiv 2501.06327; Yue et al. 2025 arXiv 2505.04997; Selig et al. 1995 SoarTech | | web |
+| grade stability: 139 near-threshold submissions (cd 32, cl 84, cm 21, off 20); |ΔCd| 0.19 % / 0.62 % / 1.9 %; |ΔCl| 0.0012 / 0.0054 / 0.014 (median/p90/max) | | `regrade.n_near`, `regrade_dcd`, `regrade_dcl` (RG) |
+| grades changed 8 (200 panels) / 7 (240); 11 either, 4 both; 7 success→fail, 4 fail→success; 3 via non-convergence | | `regrade.n_flip_200`, `regrade.n_flip_240`, `regrade_n_flip_either`, `regrade_n_flip_both`, `regrade_n_s2f`, `regrade_n_f2s`, `regrade_flip_details` |
+| max cell change 2 (opus-5-6 medium A at 200); tier totals hard 34/32/33, medium 94/94/94 | | `regrade_max_cell_change`, `regrade_cell_changes`, `regrade_total_<tier>` |

@@ -450,6 +450,20 @@
     "rle_ok": 0
    },
    "n_fail": 88,
+   "n_cl_low": 26,
+   "n_inwin": 15,
+   "inwin_checks": {
+    "converged": 0,
+    "cl_ok": 0,
+    "cd_ok": 14,
+    "cm_ok": 2,
+    "off_converged": 0,
+    "stall_margin_ok": 2,
+    "t_ok": 0,
+    "xt_ok": 0,
+    "rle_ok": 0
+   },
+   "lm_below": 11,
    "acq": 0.3410800939632264,
    "conv": 0.12989278107692498,
    "I_bits": 1.6419295623874055
@@ -469,6 +483,20 @@
     "rle_ok": 0
    },
    "n_fail": 78,
+   "n_cl_low": 33,
+   "n_inwin": 16,
+   "inwin_checks": {
+    "converged": 0,
+    "cl_ok": 0,
+    "cd_ok": 14,
+    "cm_ok": 3,
+    "off_converged": 0,
+    "stall_margin_ok": 2,
+    "t_ok": 0,
+    "xt_ok": 0,
+    "rle_ok": 0
+   },
+   "lm_below": 13,
    "acq": 0.37786550697125854,
    "conv": 0.19463469365373928,
    "I_bits": 1.8387701483750762
@@ -933,6 +961,20 @@
     "rle_ok": 0
    },
    "n_fail": 60,
+   "n_cl_low": 9,
+   "n_inwin": 31,
+   "inwin_checks": {
+    "converged": 0,
+    "cl_ok": 0,
+    "cd_ok": 27,
+    "cm_ok": 8,
+    "off_converged": 0,
+    "stall_margin_ok": 0,
+    "t_ok": 1,
+    "xt_ok": 0,
+    "rle_ok": 0
+   },
+   "lm_below": 2,
    "acq": 0.6873573071199877,
    "conv": 0.3867931430829332,
    "I_bits": 2.546631138073848
@@ -952,6 +994,20 @@
     "rle_ok": 0
    },
    "n_fail": 46,
+   "n_cl_low": 15,
+   "n_inwin": 20,
+   "inwin_checks": {
+    "converged": 0,
+    "cl_ok": 0,
+    "cd_ok": 17,
+    "cm_ok": 4,
+    "off_converged": 0,
+    "stall_margin_ok": 4,
+    "t_ok": 0,
+    "xt_ok": 0,
+    "rle_ok": 0
+   },
+   "lm_below": 6,
    "acq": 0.7065281773596109,
    "conv": 0.5101637097839195,
    "I_bits": 2.526061499065758

@@ -41,6 +41,13 @@ OUTD = os.path.join(HERE, "figs", "cfd")
 MODELS = ["claude-haiku-4-5", "claude-haiku-5-5", "claude-sonnet-5-6", "claude-opus-5-6", "claude-opus-5-5"]
 STRENGTH = ["claude-opus-5-5", "claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5", "claude-haiku-4-5"]
 COL = {m: c for m, c in zip(MODELS, ["#9e9ac8", "#6a51a3", "#2171b5", "#cb181d", "#fd8d3c"])}
+CHECK_NAME = {"converged": "not converged", "cl_ok": "lift window", "cd_ok": "drag cap", "cm_ok": "moment cap",
+              "off_converged": "off-design not converged", "stall_margin_ok": "lift margin at +3°",
+              "t_ok": "min. thickness", "xt_ok": "thickness location", "rle_ok": "LE radius"}
+
+
+def plain(checks):
+    return ", ".join(CHECK_NAME.get(k, k) for k in checks)
 
 
 def load():
@@ -112,20 +119,25 @@ def designs():
                 continue
             comp = {}
             if tf and not (tf[0] == m and tf[1] == "B"):
-                comp[f"typical failure ({tf[0].replace('claude-', '')} {tf[1]}; fails {','.join(tf[3])})"] = \
+                comp[f"typical failure: {tf[0].replace('claude-', '')} {tf[1]} (fails {plain(tf[3])})"] = \
                     (shape(tf[2]), float(tf[2]["alpha"]))
-            comp[f"Bayes reference, K={K} ({'ok' if bok else 'fail'})"] = (shape(bd), float(bd["alpha"]))
-            comp[f"blind s0 design ({'ok' if task['blind_success_true_world'] else 'fail'})"] = \
+            comp[f"Bayes reference after K={K} ({'succeeds' if bok else 'fails'})"] = (shape(bd), float(bd["alpha"]))
+            comp[f"blind design ({'succeeds' if task['blind_success_true_world'] else 'fails'})"] = \
                 (shape(blind), float(blind["alpha"]))
             failed = [k for k, v in (s.get("checks") or {}).items() if not v]
-            lab = f"{m.replace('claude-', '')} B ({'success' if s['success'] else 'fail: ' + ','.join(failed)})"
+            lab = f"{m.replace('claude-', '')} B ({'succeeds' if s['success'] else 'fails ' + plain(failed)})"
             out = os.path.join(OUTD, f"fig_cfd_{t}_{m.replace('claude-', '')}.pdf")
+            only = os.environ.get("CFD_ONLY")
+            if only and f"{t}_{m.replace('claude-', '')}" not in only.split(","):
+                continue
             viz.fig_design(shape(s), float(s["alpha"]), wd, out, spec=task["spec"], label=lab, compare=comp,
-                           title=f"P2d task {t} ({task['tier']}, K={K}): true world Re={wd['re']:.3g}, "
-                                 f"Ncrit={wd['ncrit']:g}, M={wd['mach']:g}, δ={wd['delta']:+g}°; "
-                                 f"cl_target={task['spec']['cl_target']}±{task['spec']['cl_tol']}")
+                           title=f"Task {t} ({task['tier']} tier, K = {K}), true world: Re = {wd['re']:.3g}, "
+                                 f"Ncrit = {wd['ncrit']:g}, M = {wd['mach']:g}, δ = {wd['delta']:+g}°; "
+                                 f"target Cl = {task['spec']['cl_target']} ± {task['spec']['cl_tol']}")
             made.append(out)
             print(out, flush=True)
+    if os.environ.get("CFD_ONLY"):
+        return
     json.dump({"tasks": tasks, "figures": [os.path.relpath(x, HERE) for x in made]},
               open(os.path.join(OUTD, "index.json"), "w"), indent=1)
 
@@ -159,9 +171,9 @@ def gallery():
         h = [Line2D([], [], color=COL[m], lw=1, label=m.replace("claude-", "")) for m in MODELS] + \
             [Line2D([], [], color="k", lw=1, ls="--", label="condition A"),
              Line2D([], [], color="k", lw=1, label="condition B"),
-             Line2D([], [], color="0.6", lw=0.6, ls=":", label="blind s0 design")]
+             Line2D([], [], color="0.6", lw=0.6, ls=":", label="blind design")]
         fig.legend(handles=h, loc="lower center", ncol=8, fontsize=6, frameon=False, bbox_to_anchor=(0.5, -0.01))
-        fig.suptitle(f"P2d {tier} tier: every successful design (graded in the task's true world)", fontsize=8)
+        fig.suptitle(f"{tier.capitalize()} tier: every successful design (graded in the task's true world)", fontsize=8)
         fig.tight_layout(rect=(0, 0.02, 1, 0.98))
         out = os.path.join(HERE, "figs", f"fig_p2d_gallery_{tier}.pdf")
         fig.savefig(out, bbox_inches="tight")

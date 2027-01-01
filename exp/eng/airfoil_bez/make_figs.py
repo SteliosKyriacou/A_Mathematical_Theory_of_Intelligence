@@ -56,12 +56,14 @@ def worlds():
         a = SL.ref_arr(fi)
         c = {3e5: "C0", 1e6: "C1", 3e6: "C2"}[re]
         ls = "-" if nc == 9 else "--"
-        lw = 1.2 if m == 0 else 0.6
-        lab = f"Re={re:.0e} N={nc:g} M={m:g}"
-        axs[0].plot(W.GRID, a[0], color=c, ls=ls, lw=lw, label=lab)
-        axs[1].plot(a[1], a[0], color=c, ls=ls, lw=lw)
-        axs[2].plot(W.GRID, a[3], color=c, ls=ls, lw=lw)
-        axs[3].plot(W.GRID, a[4], color=c, ls=ls, lw=lw)
+        # Mach 0.25: hollow circle markers (line styles alone were hard to tell apart at print size)
+        mk = dict(marker="o", ms=2.2, mfc="white", markevery=6) if m > 0 else {}
+        lw = 0.9
+        lab = f"Re={re:.0e}, Ncrit={nc:g}, M={m:g}"
+        axs[0].plot(W.GRID, a[0], color=c, ls=ls, lw=lw, label=lab, **mk)
+        axs[1].plot(a[1], a[0], color=c, ls=ls, lw=lw, **mk)
+        axs[2].plot(W.GRID, a[3], color=c, ls=ls, lw=lw, **mk)
+        axs[3].plot(W.GRID, a[4], color=c, ls=ls, lw=lw, **mk)
     axs[0].set_xlabel("α+δ (deg)")
     axs[0].set_ylabel("Cl")
     axs[1].set_xlabel("Cd")
@@ -75,7 +77,8 @@ def worlds():
         ax.tick_params(labelsize=6)
     h, lab = axs[0].get_legend_handles_labels()
     fig.legend(h, lab, fontsize=5, ncol=6, loc="lower center", bbox_to_anchor=(0.5, -0.16))
-    fig.suptitle("Reference airfoil (Bezier fit of NACA 2412) in the 12 hidden flows (δ shifts the α axis)", fontsize=8)
+    fig.suptitle("Reference airfoil (Bézier fit of NACA 2412) in the 12 hidden flows (δ shifts the α axis); "
+                 "solid Ncrit = 9, dashed Ncrit = 4, circles M = 0.25", fontsize=7.5)
     fig.tight_layout()
     fig.savefig(os.path.join(W.FIGS, "fig_world_effects.pdf"), bbox_inches="tight")
     plt.close(fig)

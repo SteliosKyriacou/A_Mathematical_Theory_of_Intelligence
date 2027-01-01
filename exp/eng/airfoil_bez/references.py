@@ -173,6 +173,11 @@ def write_md(s):
     open(os.path.join(W.OUT, "references.md"), "w").write("\n".join(L) + "\n")
 
 
+AGENT_LABEL = {"blind": "blind design (K = 0), realised", "bayes_random": "Bayes, random experiments",
+               "bayes_info": "Bayes, info-greedy", "bayes_decision": "Bayes, decision-greedy",
+               "gpbo_const": "GP-BO, constant mean", "gpbo_tat": "GP-BO, thin-airfoil mean"}
+
+
 def plot(s):
     import matplotlib
     matplotlib.use("Agg")
@@ -183,8 +188,9 @@ def plot(s):
         for ag, v in t["agents"].items():
             m = np.array(v["mean"])
             c = np.array(v["ci95"])
-            ax.errorbar(K, m, yerr=[m - c[:, 0], c[:, 1] - m], marker="o", ms=3, capsize=2, lw=1, label=ag)
-        ax.plot(K, t["ceiling_mean"], "k--", lw=1, label="ceiling min(1, 2^R s0)")
+            ax.errorbar(K, m, yerr=[m - c[:, 0], c[:, 1] - m], marker="o", ms=3, capsize=2, lw=1,
+                        label=AGENT_LABEL.get(ag, ag))
+        ax.plot(K, t["ceiling_mean"], "k--", lw=1, label="library ceiling min(1, 2^R s0)")
         ax.axvline(t["K_tier"], color="0.7", ls=":")
         ax.set_title(f"{tier} tier (s0 = {t['s0_mean']:.3f})", fontsize=8)
         ax.set_xlabel("experiments K")
