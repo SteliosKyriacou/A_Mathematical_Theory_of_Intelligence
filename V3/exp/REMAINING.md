@@ -9,8 +9,10 @@ Status: build + pilots done; **no evaluation set generated, no evaluation sessio
 2. **Posterior-engine re-validation** against brute force on random instances (PLAN §2.6.5): BS
    (`exp/p3/battleship/validate_exact.py`), LG (table vs enumeration of the generator), HY (enumeration is exact;
    feasibility grading vs `decomp_exact`).
-3. **HY feasibility mask for all 163,800 worlds** (`fam/hy.py feasible_mask` caches per world; full precompute ≈ 9 CPU-h
-   at nice 19) so HY item generation (dec items: |C ∩ feasible| in [4, 40]) and scoring are fast.
+3. **HY feasibility mask for all 163,800 worlds**: running detached as the transient unit `mti-v3-hy-feasible`
+   (`analysis/precompute_hy_feasible.py`, nice 19, resumable; ≈ 9+ CPU-h) → `cache/hy/feasible.npy`.  Until it is done,
+   HY scoring of items with large consistent sets (acq/interp/full) is slow (~40 min per item), so the **HY pilot
+   sessions are logged but not yet scored**: rerun `./score_pilots.sh hy` afterwards (and `analysis/pilot_summary.py`).
 4. **Sample-size rule** (PREREG §4): σ_d from pilots is not estimable with 2 items per cell; use the reference agents
    on ≥ 40 pilot items per family (cheap, no API) + the pilot sessions, then apply the rule and log it.
 5. **Set generation**: `fresh.py round-for --minutes 45` → `fresh.py commit --stage core --round R` → commit+push
