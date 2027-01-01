@@ -37,6 +37,16 @@ HY pilot scores complete (42 rows).  `mti-v3-prelaunch` was stopped after HY s*_
 `mti-v3-prelaunch-ext` (`prelaunch_ext.sh`).  Operational status of the campaign: `out/STATUS.md`
 (`status_line.py --append`).
 
+**2027-01-01 19:05 UTC — Core is running.**  Items 4–6 done: `v3core` committed for drand quicknet round 35339034
+(commitment 4acfdd5e…, registry commit 761924d, check-pushed before the round), sets generated 16:37 UTC (hashes in
+`COMMITMENTS.md`); `sandbox/test_escape.sh` A 26/26 and B 28/28 PASS, `referee/test_nofeedback.py` 17/17 PASS;
+`mti-v3-driver@core` started 16:47:10 UTC (unit file copied to `~/.config/systemd/user/`).  Running units:
+`mti-v3-driver@core`; `mti-v3-sstar-core` (`sstar_v3core.sh`: s*_K on the v3core BS acq items + exhaustive K = 2 on a
+10 % subsample -> `data/bs/v3core.sstar.jsonl`, private until reveal); `mti-v3-prelaunch-ext` (CT/HF sample-size
+cells); timer `mti-v3-status.timer` appends an operational line to `out/STATUS.md` every 2 h (commit it).
+Monitoring: `python status_line.py` (no scores).  When Core ends: `fresh.py freeze-logs --tag v3core`, commit
+`logs/v3core/` + `sessions.jsonl` BEFORE any analysis.
+
 ## Launch checklist (in order)
 1. `journalctl --user -u mti-v3-prelaunch` shows the core-family sample-size results; read
    `analysis/out/sample_size_rule.md`; if a family triggers (σ~_d > 0.35), multiply its probe n by 1.5 in
