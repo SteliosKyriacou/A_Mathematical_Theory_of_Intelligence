@@ -1,6 +1,6 @@
 # P2d round 2: response to the referee (R2.md)
 
-We thank the referee for a careful second report and for checking the numbers against the deposited files. Every point is addressed below. Revised builds: `papers/p2d_airfoil/main.pdf` (**37 pp.**, was 53) and `main_submission.pdf` (**30 pp.**, was 45); the main text now ends on p. 24 (was 28), followed by the statements, references and 8 appendix pages.
+We thank the referee for a careful second report and for checking the numbers against the deposited files. Every point is addressed below. Revised builds: `papers/p2d_airfoil/main.pdf` (**37 pp.**, was 53) and `main_submission.pdf` (**31 pp.**, was 45); the main text now ends on p. 24 (was 28), followed by the statements, references and 8 appendix pages.
 
 ## R2-1 (must fix): the 0.588 bound and the bh10 example were not reproducible
 
@@ -54,7 +54,7 @@ We also state how loose the bound is (§4, "The library caveat, stated once"): o
 - **Appendix CFD figures**: replaced by three full-width overlay figures (R2-5.1).
 - **Typical-failure rule**: the text now states the implemented rule: among the task's failures (both conditions) with the most frequent set of violated criteria, the submission of the strongest model, its B design if that model failed in both conditions; hence bm01's typical failure is `opus-5-6` A, which the text and the Fig. 14 caption now say. The `cfd_figs.py` docstring is corrected to match the code.
 
-## R2-5: length (53 → 37 pp.; TMLR build 45 → 30 pp.)
+## R2-5: length (53 → 37 pp.; TMLR build 45 → 31 pp.)
 
 1. **Appendix B**: 13 one-page per-model figures replaced by 3 overlay figures (one per task; all five models' B designs in model colours, reference black, blind grey, typical failure brown when it is not a B design; panels b, c, e, f, g). New command `exp/p2x/cfd_figs.py overlay`. Per-model figures stay in `exp/p2x/figs/cfd/`.
 2. **Fig. 14 deleted.**
