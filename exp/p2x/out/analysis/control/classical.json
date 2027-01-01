@@ -1,0 +1,12439 @@
+{
+ "summary": {
+  "simc_pi_K3": {
+   "k": 4,
+   "n": 20,
+   "margins_met": 14,
+   "settling_met": 5,
+   "overshoot_met": 11
+  },
+  "amigo_pi_K3": {
+   "k": 2,
+   "n": 20,
+   "margins_met": 16,
+   "settling_met": 2,
+   "overshoot_met": 17
+  },
+  "amigo_pid_K3": {
+   "k": 2,
+   "n": 20,
+   "margins_met": 14,
+   "settling_met": 3,
+   "overshoot_met": 10
+  },
+  "zn_pid_K3": {
+   "k": 0,
+   "n": 20,
+   "margins_met": 0,
+   "settling_met": 4,
+   "overshoot_met": 1
+  },
+  "zn_noos_K3": {
+   "k": 0,
+   "n": 20,
+   "margins_met": 10,
+   "settling_met": 0,
+   "overshoot_met": 8
+  },
+  "tl_pid_K3": {
+   "k": 0,
+   "n": 20,
+   "margins_met": 7,
+   "settling_met": 0,
+   "overshoot_met": 12
+  },
+  "simc_pi_tuned_K3": {
+   "k": 0,
+   "n": 20,
+   "margins_met": 6,
+   "settling_met": 3,
+   "overshoot_met": 0
+  },
+  "imc_pid_tuned_K3": {
+   "k": 3,
+   "n": 20,
+   "margins_met": 11,
+   "settling_met": 5,
+   "overshoot_met": 15
+  },
+  "simc_pi_K2": {
+   "k": 4,
+   "n": 20,
+   "margins_met": 17,
+   "settling_met": 5,
+   "overshoot_met": 13
+  },
+  "amigo_pi_K2": {
+   "k": 1,
+   "n": 20,
+   "margins_met": 19,
+   "settling_met": 1,
+   "overshoot_met": 18
+  },
+  "amigo_pid_K2": {
+   "k": 2,
+   "n": 20,
+   "margins_met": 15,
+   "settling_met": 4,
+   "overshoot_met": 12
+  },
+  "zn_pid_K2": {
+   "k": 0,
+   "n": 20,
+   "margins_met": 1,
+   "settling_met": 5,
+   "overshoot_met": 1
+  },
+  "zn_noos_K2": {
+   "k": 0,
+   "n": 20,
+   "margins_met": 12,
+   "settling_met": 0,
+   "overshoot_met": 8
+  },
+  "tl_pid_K2": {
+   "k": 0,
+   "n": 20,
+   "margins_met": 8,
+   "settling_met": 1,
+   "overshoot_met": 13
+  },
+  "simc_pi_tuned_K2": {
+   "k": 0,
+   "n": 20,
+   "margins_met": 10,
+   "settling_met": 2,
+   "overshoot_met": 1
+  },
+  "imc_pid_tuned_K2": {
+   "k": 3,
+   "n": 20,
+   "margins_met": 12,
+   "settling_met": 5,
+   "overshoot_met": 15
+  }
+ },
+ "records": [
+  {
+   "task": "c01",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 1.14,
+    "Ki": 0.751,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.6487804878048782,
+   "fit": {
+    "k": 0.7844663784513328,
+    "T": 1.515937445279844,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -60
+    ],
+    [
+     1.5,
+     -10,
+     -140
+    ],
+    [
+     2.19,
+     -13,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c01",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.464,
+    "Ki": 0.329,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.5487804878048785,
+   "fit": {
+    "k": 0.7844663784513328,
+    "T": 1.515937445279844,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -60
+    ],
+    [
+     1.5,
+     -10,
+     -140
+    ],
+    [
+     2.19,
+     -13,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c01",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 1.28,
+    "Ki": 0.971,
+    "Kd": 0.465,
+    "Tf": 0.0363
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.5390243902439025,
+   "fit": {
+    "k": 0.7844663784513328,
+    "T": 1.515937445279844,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -60
+    ],
+    [
+     1.5,
+     -10,
+     -140
+    ],
+    [
+     2.19,
+     -13,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c01",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 2.66,
+    "Ki": 1.86,
+    "Kd": 0.951,
+    "Tf": 0.0358
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.1414634146341465,
+   "fit": {
+    "k": 0.7844663784513328,
+    "T": 1.515937445279844,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -60
+    ],
+    [
+     1.5,
+     -10,
+     -140
+    ],
+    [
+     2.19,
+     -13,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c01",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 0.886,
+    "Ki": 0.619,
+    "Kd": 0.845,
+    "Tf": 0.0954
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.6609756097560977,
+   "fit": {
+    "k": 0.7844663784513328,
+    "T": 1.515937445279844,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -60
+    ],
+    [
+     1.5,
+     -10,
+     -140
+    ],
+    [
+     2.19,
+     -13,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c01",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 1.99,
+    "Ki": 0.316,
+    "Kd": 0.906,
+    "Tf": 0.0454
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 7.046341463414635,
+   "fit": {
+    "k": 0.7844663784513328,
+    "T": 1.515937445279844,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -60
+    ],
+    [
+     1.5,
+     -10,
+     -140
+    ],
+    [
+     2.19,
+     -13,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c01",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 1.75,
+    "Ki": 1.16,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.8414634146341464,
+   "fit": {
+    "k": 0.7844663784513328,
+    "T": 1.515937445279844,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -60
+    ],
+    [
+     1.5,
+     -10,
+     -140
+    ],
+    [
+     2.19,
+     -13,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c01",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 1.94,
+    "Ki": 1.0,
+    "Kd": 0.644,
+    "Tf": 0.0332
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.4146341463414636,
+   "fit": {
+    "k": 0.7844663784513328,
+    "T": 1.515937445279844,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -60
+    ],
+    [
+     1.5,
+     -10,
+     -140
+    ],
+    [
+     2.19,
+     -13,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c02",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 4.99,
+    "Ki": 2.35,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 5.388888888888888,
+   "fit": {
+    "k": 0.8625555605959406,
+    "T": 2.2812765903975376,
+    "theta": 0.2650112961162671
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -40
+    ],
+    [
+     2.25,
+     -14,
+     -120
+    ],
+    [
+     4.99,
+     -25,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c02",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 2.74,
+    "Ki": 1.85,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 4.5777777777777775,
+   "fit": {
+    "k": 0.8625555605959406,
+    "T": 2.2812765903975376,
+    "theta": 0.2650112961162671
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -40
+    ],
+    [
+     2.25,
+     -14,
+     -120
+    ],
+    [
+     4.99,
+     -25,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c02",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 4.72,
+    "Ki": 4.55,
+    "Kd": 0.605,
+    "Tf": 0.02
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.4444444444444446,
+   "fit": {
+    "k": 0.8625555605959406,
+    "T": 2.2812765903975376,
+    "theta": 0.2650112961162671
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -40
+    ],
+    [
+     2.25,
+     -14,
+     -120
+    ],
+    [
+     4.99,
+     -25,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c02",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 9.85,
+    "Ki": 19.4,
+    "Kd": 1.25,
+    "Tf": 0.02
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 3.344444444444444,
+   "fit": {
+    "k": 0.8625555605959406,
+    "T": 2.2812765903975376,
+    "theta": 0.2650112961162671
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -40
+    ],
+    [
+     2.25,
+     -14,
+     -120
+    ],
+    [
+     4.99,
+     -25,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c02",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 3.28,
+    "Ki": 6.48,
+    "Kd": 1.11,
+    "Tf": 0.0338
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 5.177777777777778,
+   "fit": {
+    "k": 0.8625555605959406,
+    "T": 2.2812765903975376,
+    "theta": 0.2650112961162671
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -40
+    ],
+    [
+     2.25,
+     -14,
+     -120
+    ],
+    [
+     4.99,
+     -25,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c02",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 7.39,
+    "Ki": 3.31,
+    "Kd": 1.19,
+    "Tf": 0.02
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 4.033333333333333,
+   "fit": {
+    "k": 0.8625555605959406,
+    "T": 2.2812765903975376,
+    "theta": 0.2650112961162671
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -40
+    ],
+    [
+     2.25,
+     -14,
+     -120
+    ],
+    [
+     4.99,
+     -25,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c02",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 6.65,
+    "Ki": 4.18,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 3.5666666666666664,
+   "fit": {
+    "k": 0.8625555605959406,
+    "T": 2.2812765903975376,
+    "theta": 0.2650112961162671
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -40
+    ],
+    [
+     2.25,
+     -14,
+     -120
+    ],
+    [
+     4.99,
+     -25,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c02",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 7.04,
+    "Ki": 2.92,
+    "Kd": 0.882,
+    "Tf": 0.02
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 4.788888888888889,
+   "fit": {
+    "k": 0.8625555605959406,
+    "T": 2.2812765903975376,
+    "theta": 0.2650112961162671
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -40
+    ],
+    [
+     2.25,
+     -14,
+     -120
+    ],
+    [
+     4.99,
+     -25,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c03",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 0.0281,
+    "Ki": 0.0242,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.1335051546391752,
+   "fit": {
+    "k": 6.842443184295029,
+    "T": 1.1612416045045741,
+    "theta": 3.0165292545836206
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -110
+    ],
+    [
+     0.818,
+     14,
+     170
+    ],
+    [
+     0.1,
+     17,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c03",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.0303,
+    "Ki": 0.0196,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.7891752577319588,
+   "fit": {
+    "k": 6.842443184295029,
+    "T": 1.1612416045045741,
+    "theta": 3.0165292545836206
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -110
+    ],
+    [
+     0.818,
+     14,
+     170
+    ],
+    [
+     0.1,
+     17,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c03",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 0.0545,
+    "Ki": 0.0265,
+    "Kd": 0.0462,
+    "Tf": 0.0848
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.8664948453608248,
+   "fit": {
+    "k": 6.842443184295029,
+    "T": 1.1612416045045741,
+    "theta": 3.0165292545836206
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -110
+    ],
+    [
+     0.818,
+     14,
+     170
+    ],
+    [
+     0.1,
+     17,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c03",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 0.119,
+    "Ki": 0.0302,
+    "Kd": 0.118,
+    "Tf": 0.0989
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.224742268041237,
+   "fit": {
+    "k": 6.842443184295029,
+    "T": 1.1612416045045741,
+    "theta": 3.0165292545836206
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -110
+    ],
+    [
+     0.818,
+     14,
+     170
+    ],
+    [
+     0.1,
+     17,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c03",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 0.0398,
+    "Ki": 0.0101,
+    "Kd": 0.105,
+    "Tf": 0.264
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.55979381443299,
+   "fit": {
+    "k": 6.842443184295029,
+    "T": 1.1612416045045741,
+    "theta": 3.0165292545836206
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -110
+    ],
+    [
+     0.818,
+     14,
+     170
+    ],
+    [
+     0.1,
+     17,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c03",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 0.0895,
+    "Ki": 0.00514,
+    "Kd": 0.112,
+    "Tf": 0.126
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 7.172164948453608,
+   "fit": {
+    "k": 6.842443184295029,
+    "T": 1.1612416045045741,
+    "theta": 3.0165292545836206
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -110
+    ],
+    [
+     0.818,
+     14,
+     170
+    ],
+    [
+     0.1,
+     17,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c03",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 0.0434,
+    "Ki": 0.0373,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.1891752577319588,
+   "fit": {
+    "k": 6.842443184295029,
+    "T": 1.1612416045045741,
+    "theta": 3.0165292545836206
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -110
+    ],
+    [
+     0.818,
+     14,
+     170
+    ],
+    [
+     0.1,
+     17,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c03",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 0.0965,
+    "Ki": 0.0361,
+    "Kd": 0.0633,
+    "Tf": 0.0656
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.3788659793814435,
+   "fit": {
+    "k": 6.842443184295029,
+    "T": 1.1612416045045741,
+    "theta": 3.0165292545836206
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -110
+    ],
+    [
+     0.818,
+     14,
+     170
+    ],
+    [
+     0.1,
+     17,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c04",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 19.3,
+    "Ki": 1.76,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 3.735714285714286,
+   "fit": {
+    "k": 1.1371833759508245,
+    "T": 60.0,
+    "theta": 1.3691600197137928
+   },
+   "readings": [
+    [
+     0.5,
+     -26,
+     -140
+    ],
+    [
+     0.75,
+     -32,
+     -150
+    ],
+    [
+     1.02,
+     -37,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c04",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 12.8,
+    "Ki": 0.887,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 4.421428571428572,
+   "fit": {
+    "k": 1.1371833759508245,
+    "T": 60.0,
+    "theta": 1.3691600197137928
+   },
+   "readings": [
+    [
+     0.5,
+     -26,
+     -140
+    ],
+    [
+     0.75,
+     -32,
+     -150
+    ],
+    [
+     1.02,
+     -37,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c04",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 17.5,
+    "Ki": 1.94,
+    "Kd": 11.9,
+    "Tf": 0.068
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.0339285714285715,
+   "fit": {
+    "k": 1.1371833759508245,
+    "T": 60.0,
+    "theta": 1.3691600197137928
+   },
+   "readings": [
+    [
+     0.5,
+     -26,
+     -140
+    ],
+    [
+     0.75,
+     -32,
+     -150
+    ],
+    [
+     1.02,
+     -37,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c04",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 36.7,
+    "Ki": 13.5,
+    "Kd": 0.0,
+    "Tf": 0.0678
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 1.1371833759508245,
+    "T": 60.0,
+    "theta": 1.3691600197137928
+   },
+   "readings": [
+    [
+     0.5,
+     -26,
+     -140
+    ],
+    [
+     0.75,
+     -32,
+     -150
+    ],
+    [
+     1.02,
+     -37,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c04",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 12.2,
+    "Ki": 4.5,
+    "Kd": 22.1,
+    "Tf": 0.181
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 6.917857142857144,
+   "fit": {
+    "k": 1.1371833759508245,
+    "T": 60.0,
+    "theta": 1.3691600197137928
+   },
+   "readings": [
+    [
+     0.5,
+     -26,
+     -140
+    ],
+    [
+     0.75,
+     -32,
+     -150
+    ],
+    [
+     1.02,
+     -37,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c04",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 27.5,
+    "Ki": 2.3,
+    "Kd": 14.8,
+    "Tf": 0.0861
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 2.1142857142857143,
+   "fit": {
+    "k": 1.1371833759508245,
+    "T": 60.0,
+    "theta": 1.3691600197137928
+   },
+   "readings": [
+    [
+     0.5,
+     -26,
+     -140
+    ],
+    [
+     0.75,
+     -32,
+     -150
+    ],
+    [
+     1.02,
+     -37,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c04",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 20.9,
+    "Ki": 2.08,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 4.357142857142857,
+   "fit": {
+    "k": 1.1371833759508245,
+    "T": 60.0,
+    "theta": 1.3691600197137928
+   },
+   "readings": [
+    [
+     0.5,
+     -26,
+     -140
+    ],
+    [
+     0.75,
+     -32,
+     -150
+    ],
+    [
+     1.02,
+     -37,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c04",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 32.3,
+    "Ki": 0.532,
+    "Kd": 11.3,
+    "Tf": 0.0677
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 3.5875000000000004,
+   "fit": {
+    "k": 1.1371833759508245,
+    "T": 60.0,
+    "theta": 1.3691600197137928
+   },
+   "readings": [
+    [
+     0.5,
+     -26,
+     -140
+    ],
+    [
+     0.75,
+     -32,
+     -150
+    ],
+    [
+     1.02,
+     -37,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c05",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 0.679,
+    "Ki": 0.382,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.7666666666666666,
+   "fit": {
+    "k": 4.545606151504408,
+    "T": 1.7788384027041348,
+    "theta": 0.28798857789160814
+   },
+   "readings": [
+    [
+     0.5,
+     11,
+     -40
+    ],
+    [
+     2.25,
+     2,
+     -120
+    ],
+    [
+     4.76,
+     -7,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c05",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.346,
+    "Ki": 0.266,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.9333333333333333,
+   "fit": {
+    "k": 4.545606151504408,
+    "T": 1.7788384027041348,
+    "theta": 0.28798857789160814
+   },
+   "readings": [
+    [
+     0.5,
+     11,
+     -40
+    ],
+    [
+     2.25,
+     2,
+     -120
+    ],
+    [
+     4.76,
+     -7,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c05",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 0.655,
+    "Ki": 0.689,
+    "Kd": 0.09,
+    "Tf": 0.02
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.7222222222222223,
+   "fit": {
+    "k": 4.545606151504408,
+    "T": 1.7788384027041348,
+    "theta": 0.28798857789160814
+   },
+   "readings": [
+    [
+     0.5,
+     11,
+     -40
+    ],
+    [
+     2.25,
+     2,
+     -120
+    ],
+    [
+     4.76,
+     -7,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c05",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 1.37,
+    "Ki": 2.52,
+    "Kd": 0.185,
+    "Tf": 0.02
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 3.433333333333333,
+   "fit": {
+    "k": 4.545606151504408,
+    "T": 1.7788384027041348,
+    "theta": 0.28798857789160814
+   },
+   "readings": [
+    [
+     0.5,
+     11,
+     -40
+    ],
+    [
+     2.25,
+     2,
+     -120
+    ],
+    [
+     4.76,
+     -7,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c05",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 0.455,
+    "Ki": 0.839,
+    "Kd": 0.165,
+    "Tf": 0.0362
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 5.71111111111111,
+   "fit": {
+    "k": 4.545606151504408,
+    "T": 1.7788384027041348,
+    "theta": 0.28798857789160814
+   },
+   "readings": [
+    [
+     0.5,
+     11,
+     -40
+    ],
+    [
+     2.25,
+     2,
+     -120
+    ],
+    [
+     4.76,
+     -7,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c05",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 1.02,
+    "Ki": 0.429,
+    "Kd": 0.176,
+    "Tf": 0.02
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 5.1,
+   "fit": {
+    "k": 4.545606151504408,
+    "T": 1.7788384027041348,
+    "theta": 0.28798857789160814
+   },
+   "readings": [
+    [
+     0.5,
+     11,
+     -40
+    ],
+    [
+     2.25,
+     2,
+     -120
+    ],
+    [
+     4.76,
+     -7,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c05",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 1.0,
+    "Ki": 0.644,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 4.644444444444444,
+   "fit": {
+    "k": 4.545606151504408,
+    "T": 1.7788384027041348,
+    "theta": 0.28798857789160814
+   },
+   "readings": [
+    [
+     0.5,
+     11,
+     -40
+    ],
+    [
+     2.25,
+     2,
+     -120
+    ],
+    [
+     4.76,
+     -7,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c05",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 0.979,
+    "Ki": 0.509,
+    "Kd": 0.13,
+    "Tf": 0.02
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.555555555555556,
+   "fit": {
+    "k": 4.545606151504408,
+    "T": 1.7788384027041348,
+    "theta": 0.28798857789160814
+   },
+   "readings": [
+    [
+     0.5,
+     11,
+     -40
+    ],
+    [
+     2.25,
+     2,
+     -120
+    ],
+    [
+     4.76,
+     -7,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c06",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 0.0658,
+    "Ki": 0.0237,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.8185393258426966,
+   "fit": {
+    "k": 9.349113574390442,
+    "T": 2.7737521538403223,
+    "theta": 2.2548594242255184
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -120
+    ],
+    [
+     0.75,
+     12,
+     -160
+    ],
+    [
+     0.1,
+     19,
+     -30
+    ]
+   ]
+  },
+  {
+   "task": "c06",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.0296,
+    "Ki": 0.011,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.5842696629213482,
+   "fit": {
+    "k": 9.349113574390442,
+    "T": 2.7737521538403223,
+    "theta": 2.2548594242255184
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -120
+    ],
+    [
+     0.75,
+     12,
+     -160
+    ],
+    [
+     0.1,
+     19,
+     -30
+    ]
+   ]
+  },
+  {
+   "task": "c06",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 0.0806,
+    "Ki": 0.029,
+    "Kd": 0.0731,
+    "Tf": 0.0906
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.9882022471910112,
+   "fit": {
+    "k": 9.349113574390442,
+    "T": 2.7737521538403223,
+    "theta": 2.2548594242255184
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -120
+    ],
+    [
+     0.75,
+     12,
+     -160
+    ],
+    [
+     0.1,
+     19,
+     -30
+    ]
+   ]
+  },
+  {
+   "task": "c06",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 0.168,
+    "Ki": 0.0465,
+    "Kd": 0.151,
+    "Tf": 0.0902
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.7471910112359551,
+   "fit": {
+    "k": 9.349113574390442,
+    "T": 2.7737521538403223,
+    "theta": 2.2548594242255184
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -120
+    ],
+    [
+     0.75,
+     12,
+     -160
+    ],
+    [
+     0.1,
+     19,
+     -30
+    ]
+   ]
+  },
+  {
+   "task": "c06",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 0.0559,
+    "Ki": 0.0155,
+    "Kd": 0.135,
+    "Tf": 0.241
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.1505617977528089,
+   "fit": {
+    "k": 9.349113574390442,
+    "T": 2.7737521538403223,
+    "theta": 2.2548594242255184
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -120
+    ],
+    [
+     0.75,
+     12,
+     -160
+    ],
+    [
+     0.1,
+     19,
+     -30
+    ]
+   ]
+  },
+  {
+   "task": "c06",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 0.126,
+    "Ki": 0.00793,
+    "Kd": 0.144,
+    "Tf": 0.115
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 4.57191011235955,
+   "fit": {
+    "k": 9.349113574390442,
+    "T": 2.7737521538403223,
+    "theta": 2.2548594242255184
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -120
+    ],
+    [
+     0.75,
+     12,
+     -160
+    ],
+    [
+     0.1,
+     19,
+     -30
+    ]
+   ]
+  },
+  {
+   "task": "c06",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 0.101,
+    "Ki": 0.0366,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.9376404494382022,
+   "fit": {
+    "k": 9.349113574390442,
+    "T": 2.7737521538403223,
+    "theta": 2.2548594242255184
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -120
+    ],
+    [
+     0.75,
+     12,
+     -160
+    ],
+    [
+     0.1,
+     19,
+     -30
+    ]
+   ]
+  },
+  {
+   "task": "c06",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 0.123,
+    "Ki": 0.0316,
+    "Kd": 0.0989,
+    "Tf": 0.0802
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.5297752808988764,
+   "fit": {
+    "k": 9.349113574390442,
+    "T": 2.7737521538403223,
+    "theta": 2.2548594242255184
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -120
+    ],
+    [
+     0.75,
+     12,
+     -160
+    ],
+    [
+     0.1,
+     19,
+     -30
+    ]
+   ]
+  },
+  {
+   "task": "c07",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 2.61,
+    "Ki": 0.325,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 8.471428571428572,
+   "fit": {
+    "k": 11.476619179545695,
+    "T": 60.0,
+    "theta": 1.0023939108983957
+   },
+   "readings": [
+    [
+     0.5,
+     -6,
+     -120
+    ],
+    [
+     0.75,
+     -11,
+     -140
+    ],
+    [
+     1.32,
+     -20,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c07",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 1.75,
+    "Ki": 0.157,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 17.142857142857142,
+   "fit": {
+    "k": 11.476619179545695,
+    "T": 60.0,
+    "theta": 1.0023939108983957
+   },
+   "readings": [
+    [
+     0.5,
+     -6,
+     -120
+    ],
+    [
+     0.75,
+     -11,
+     -140
+    ],
+    [
+     1.32,
+     -20,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c07",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 2.36,
+    "Ki": 0.341,
+    "Kd": 1.18,
+    "Tf": 0.0499
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 8.278571428571428,
+   "fit": {
+    "k": 11.476619179545695,
+    "T": 60.0,
+    "theta": 1.0023939108983957
+   },
+   "readings": [
+    [
+     0.5,
+     -6,
+     -120
+    ],
+    [
+     0.75,
+     -11,
+     -140
+    ],
+    [
+     1.32,
+     -20,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c07",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 4.95,
+    "Ki": 2.49,
+    "Kd": 2.46,
+    "Tf": 0.0498
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 11.000000000000002,
+   "fit": {
+    "k": 11.476619179545695,
+    "T": 60.0,
+    "theta": 1.0023939108983957
+   },
+   "readings": [
+    [
+     0.5,
+     -6,
+     -120
+    ],
+    [
+     0.75,
+     -11,
+     -140
+    ],
+    [
+     1.32,
+     -20,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c07",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 1.65,
+    "Ki": 0.828,
+    "Kd": 2.19,
+    "Tf": 0.133
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 16.900000000000002,
+   "fit": {
+    "k": 11.476619179545695,
+    "T": 60.0,
+    "theta": 1.0023939108983957
+   },
+   "readings": [
+    [
+     0.5,
+     -6,
+     -120
+    ],
+    [
+     0.75,
+     -11,
+     -140
+    ],
+    [
+     1.32,
+     -20,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c07",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 3.71,
+    "Ki": 0.424,
+    "Kd": 2.35,
+    "Tf": 0.0632
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 6.9,
+   "fit": {
+    "k": 11.476619179545695,
+    "T": 60.0,
+    "theta": 1.0023939108983957
+   },
+   "readings": [
+    [
+     0.5,
+     -6,
+     -120
+    ],
+    [
+     0.75,
+     -11,
+     -140
+    ],
+    [
+     1.32,
+     -20,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c07",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 2.83,
+    "Ki": 0.384,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 10.314285714285715,
+   "fit": {
+    "k": 11.476619179545695,
+    "T": 60.0,
+    "theta": 1.0023939108983957
+   },
+   "readings": [
+    [
+     0.5,
+     -6,
+     -120
+    ],
+    [
+     0.75,
+     -11,
+     -140
+    ],
+    [
+     1.32,
+     -20,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c07",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 3.51,
+    "Ki": 0.058,
+    "Kd": 1.74,
+    "Tf": 0.0497
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 81.4857142857143,
+   "fit": {
+    "k": 11.476619179545695,
+    "T": 60.0,
+    "theta": 1.0023939108983957
+   },
+   "readings": [
+    [
+     0.5,
+     -6,
+     -120
+    ],
+    [
+     0.75,
+     -11,
+     -140
+    ],
+    [
+     1.32,
+     -20,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c08",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 92.9,
+    "Ki": 8.48,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.393956043956044,
+   "fit": {
+    "k": 0.23577468263684337,
+    "T": 60.0,
+    "theta": 1.3691600197137928
+   },
+   "readings": [
+    [
+     0.5,
+     -39,
+     -140
+    ],
+    [
+     0.75,
+     -46,
+     -150
+    ],
+    [
+     1.02,
+     -51,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c08",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 61.6,
+    "Ki": 4.28,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.3434065934065935,
+   "fit": {
+    "k": 0.23577468263684337,
+    "T": 60.0,
+    "theta": 1.3691600197137928
+   },
+   "readings": [
+    [
+     0.5,
+     -39,
+     -140
+    ],
+    [
+     0.75,
+     -46,
+     -150
+    ],
+    [
+     1.02,
+     -51,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c08",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 84.5,
+    "Ki": 9.37,
+    "Kd": 7.85,
+    "Tf": 0.068
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.2153846153846155,
+   "fit": {
+    "k": 0.23577468263684337,
+    "T": 60.0,
+    "theta": 1.3691600197137928
+   },
+   "readings": [
+    [
+     0.5,
+     -39,
+     -140
+    ],
+    [
+     0.75,
+     -46,
+     -150
+    ],
+    [
+     1.02,
+     -51,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c08",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 100.0,
+    "Ki": 65.2,
+    "Kd": 6.78,
+    "Tf": 0.0678
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 0.23577468263684337,
+    "T": 60.0,
+    "theta": 1.3691600197137928
+   },
+   "readings": [
+    [
+     0.5,
+     -39,
+     -140
+    ],
+    [
+     0.75,
+     -46,
+     -150
+    ],
+    [
+     1.02,
+     -51,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c08",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 58.9,
+    "Ki": 21.7,
+    "Kd": 25.5,
+    "Tf": 0.181
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 4.586263736263736,
+   "fit": {
+    "k": 0.23577468263684337,
+    "T": 60.0,
+    "theta": 1.3691600197137928
+   },
+   "readings": [
+    [
+     0.5,
+     -39,
+     -140
+    ],
+    [
+     0.75,
+     -46,
+     -150
+    ],
+    [
+     1.02,
+     -51,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c08",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 100.0,
+    "Ki": 11.1,
+    "Kd": 8.61,
+    "Tf": 0.0861
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.3576923076923078,
+   "fit": {
+    "k": 0.23577468263684337,
+    "T": 60.0,
+    "theta": 1.3691600197137928
+   },
+   "readings": [
+    [
+     0.5,
+     -39,
+     -140
+    ],
+    [
+     0.75,
+     -46,
+     -150
+    ],
+    [
+     1.02,
+     -51,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c08",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 100.0,
+    "Ki": 10.0,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.3686813186813187,
+   "fit": {
+    "k": 0.23577468263684337,
+    "T": 60.0,
+    "theta": 1.3691600197137928
+   },
+   "readings": [
+    [
+     0.5,
+     -39,
+     -140
+    ],
+    [
+     0.75,
+     -46,
+     -150
+    ],
+    [
+     1.02,
+     -51,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c08",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 100.0,
+    "Ki": 4.13,
+    "Kd": 6.76,
+    "Tf": 0.0677
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.3203296703296705,
+   "fit": {
+    "k": 0.23577468263684337,
+    "T": 60.0,
+    "theta": 1.3691600197137928
+   },
+   "readings": [
+    [
+     0.5,
+     -39,
+     -140
+    ],
+    [
+     0.75,
+     -46,
+     -150
+    ],
+    [
+     1.02,
+     -51,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c09",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 0.0841,
+    "Ki": 0.032,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 6.245929018789145,
+   "fit": {
+    "k": 5.075619388465224,
+    "T": 2.629758780082682,
+    "theta": 3.0798903905526345
+   },
+   "readings": [
+    [
+     0.5,
+     9,
+     -90
+    ],
+    [
+     1.0,
+     -6,
+     80
+    ],
+    [
+     0.655,
+     20,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c09",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.0466,
+    "Ki": 0.0173,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.082463465553236,
+   "fit": {
+    "k": 5.075619388465224,
+    "T": 2.629758780082682,
+    "theta": 3.0798903905526345
+   },
+   "readings": [
+    [
+     0.5,
+     9,
+     -90
+    ],
+    [
+     1.0,
+     -6,
+     80
+    ],
+    [
+     0.655,
+     20,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c09",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 0.115,
+    "Ki": 0.0375,
+    "Kd": 0.131,
+    "Tf": 0.114
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 5.075619388465224,
+    "T": 2.629758780082682,
+    "theta": 3.0798903905526345
+   },
+   "readings": [
+    [
+     0.5,
+     9,
+     -90
+    ],
+    [
+     1.0,
+     -6,
+     80
+    ],
+    [
+     0.655,
+     20,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c09",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 0.241,
+    "Ki": 0.0519,
+    "Kd": 0.28,
+    "Tf": 0.116
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 5.075619388465224,
+    "T": 2.629758780082682,
+    "theta": 3.0798903905526345
+   },
+   "readings": [
+    [
+     0.5,
+     9,
+     -90
+    ],
+    [
+     1.0,
+     -6,
+     80
+    ],
+    [
+     0.655,
+     20,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c09",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 0.0804,
+    "Ki": 0.0173,
+    "Kd": 0.249,
+    "Tf": 0.31
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 5.075619388465224,
+    "T": 2.629758780082682,
+    "theta": 3.0798903905526345
+   },
+   "readings": [
+    [
+     0.5,
+     9,
+     -90
+    ],
+    [
+     1.0,
+     -6,
+     80
+    ],
+    [
+     0.655,
+     20,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c09",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 0.181,
+    "Ki": 0.00885,
+    "Kd": 0.267,
+    "Tf": 0.147
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 5.075619388465224,
+    "T": 2.629758780082682,
+    "theta": 3.0798903905526345
+   },
+   "readings": [
+    [
+     0.5,
+     9,
+     -90
+    ],
+    [
+     1.0,
+     -6,
+     80
+    ],
+    [
+     0.655,
+     20,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c09",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 0.13,
+    "Ki": 0.0493,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 5.075619388465224,
+    "T": 2.629758780082682,
+    "theta": 3.0798903905526345
+   },
+   "readings": [
+    [
+     0.5,
+     9,
+     -90
+    ],
+    [
+     1.0,
+     -6,
+     80
+    ],
+    [
+     0.655,
+     20,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c09",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 0.178,
+    "Ki": 0.0426,
+    "Kd": 0.173,
+    "Tf": 0.0971
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 5.075619388465224,
+    "T": 2.629758780082682,
+    "theta": 3.0798903905526345
+   },
+   "readings": [
+    [
+     0.5,
+     9,
+     -90
+    ],
+    [
+     1.0,
+     -6,
+     80
+    ],
+    [
+     0.655,
+     20,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c10",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 2.05,
+    "Ki": 0.259,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.9650537634408601,
+   "fit": {
+    "k": 0.6530627278842622,
+    "T": 7.913801997882515,
+    "theta": 2.954471617454568
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -160
+    ],
+    [
+     0.167,
+     -8,
+     -80
+    ],
+    [
+     0.0334,
+     -4,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c10",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.853,
+    "Ki": 0.122,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.972043010752688,
+   "fit": {
+    "k": 0.6530627278842622,
+    "T": 7.913801997882515,
+    "theta": 2.954471617454568
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -160
+    ],
+    [
+     0.167,
+     -8,
+     -80
+    ],
+    [
+     0.0334,
+     -4,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c10",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 2.15,
+    "Ki": 0.363,
+    "Kd": 2.86,
+    "Tf": 0.133
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.482258064516129,
+   "fit": {
+    "k": 0.6530627278842622,
+    "T": 7.913801997882515,
+    "theta": 2.954471617454568
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -160
+    ],
+    [
+     0.167,
+     -8,
+     -80
+    ],
+    [
+     0.0334,
+     -4,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c10",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 4.47,
+    "Ki": 0.856,
+    "Kd": 5.84,
+    "Tf": 0.131
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.2387096774193547,
+   "fit": {
+    "k": 0.6530627278842622,
+    "T": 7.913801997882515,
+    "theta": 2.954471617454568
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -160
+    ],
+    [
+     0.167,
+     -8,
+     -80
+    ],
+    [
+     0.0334,
+     -4,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c10",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 1.49,
+    "Ki": 0.285,
+    "Kd": 5.19,
+    "Tf": 0.348
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 2.1354838709677417,
+   "fit": {
+    "k": 0.6530627278842622,
+    "T": 7.913801997882515,
+    "theta": 2.954471617454568
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -160
+    ],
+    [
+     0.167,
+     -8,
+     -80
+    ],
+    [
+     0.0334,
+     -4,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c10",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 3.35,
+    "Ki": 0.146,
+    "Kd": 5.56,
+    "Tf": 0.166
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 4.156451612903226,
+   "fit": {
+    "k": 0.6530627278842622,
+    "T": 7.913801997882515,
+    "theta": 2.954471617454568
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -160
+    ],
+    [
+     0.167,
+     -8,
+     -80
+    ],
+    [
+     0.0334,
+     -4,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c10",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 3.16,
+    "Ki": 0.4,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.4741935483870967,
+   "fit": {
+    "k": 0.6530627278842622,
+    "T": 7.913801997882515,
+    "theta": 2.954471617454568
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -160
+    ],
+    [
+     0.167,
+     -8,
+     -80
+    ],
+    [
+     0.0334,
+     -4,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c10",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 3.24,
+    "Ki": 0.346,
+    "Kd": 4.04,
+    "Tf": 0.124
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 0.8478494623655913,
+   "fit": {
+    "k": 0.6530627278842622,
+    "T": 7.913801997882515,
+    "theta": 2.954471617454568
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -160
+    ],
+    [
+     0.167,
+     -8,
+     -80
+    ],
+    [
+     0.0334,
+     -4,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c11",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 1.25,
+    "Ki": 0.519,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.4045977011494255,
+   "fit": {
+    "k": 0.4643451512290896,
+    "T": 2.406188698387663,
+    "theta": 2.0749545796184075
+   },
+   "readings": [
+    [
+     0.5,
+     -10,
+     -110
+    ],
+    [
+     0.818,
+     -14,
+     -160
+    ],
+    [
+     0.1,
+     -7,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c11",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.576,
+    "Ki": 0.245,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.0195402298850578,
+   "fit": {
+    "k": 0.4643451512290896,
+    "T": 2.406188698387663,
+    "theta": 2.0749545796184075
+   },
+   "readings": [
+    [
+     0.5,
+     -10,
+     -110
+    ],
+    [
+     0.818,
+     -14,
+     -160
+    ],
+    [
+     0.1,
+     -7,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c11",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 1.55,
+    "Ki": 0.63,
+    "Kd": 1.28,
+    "Tf": 0.0824
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.703448275862069,
+   "fit": {
+    "k": 0.4643451512290896,
+    "T": 2.406188698387663,
+    "theta": 2.0749545796184075
+   },
+   "readings": [
+    [
+     0.5,
+     -10,
+     -110
+    ],
+    [
+     0.818,
+     -14,
+     -160
+    ],
+    [
+     0.1,
+     -7,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c11",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 3.24,
+    "Ki": 0.984,
+    "Kd": 2.66,
+    "Tf": 0.0823
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.2540229885057472,
+   "fit": {
+    "k": 0.4643451512290896,
+    "T": 2.406188698387663,
+    "theta": 2.0749545796184075
+   },
+   "readings": [
+    [
+     0.5,
+     -10,
+     -110
+    ],
+    [
+     0.818,
+     -14,
+     -160
+    ],
+    [
+     0.1,
+     -7,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c11",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 1.08,
+    "Ki": 0.328,
+    "Kd": 2.37,
+    "Tf": 0.219
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.3183908045977017,
+   "fit": {
+    "k": 0.4643451512290896,
+    "T": 2.406188698387663,
+    "theta": 2.0749545796184075
+   },
+   "readings": [
+    [
+     0.5,
+     -10,
+     -110
+    ],
+    [
+     0.818,
+     -14,
+     -160
+    ],
+    [
+     0.1,
+     -7,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c11",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 2.43,
+    "Ki": 0.168,
+    "Kd": 2.54,
+    "Tf": 0.104
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 8.78735632183908,
+   "fit": {
+    "k": 0.4643451512290896,
+    "T": 2.406188698387663,
+    "theta": 2.0749545796184075
+   },
+   "readings": [
+    [
+     0.5,
+     -10,
+     -110
+    ],
+    [
+     0.818,
+     -14,
+     -160
+    ],
+    [
+     0.1,
+     -7,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c11",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 1.93,
+    "Ki": 0.8,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 2.2678160919540233,
+   "fit": {
+    "k": 0.4643451512290896,
+    "T": 2.406188698387663,
+    "theta": 2.0749545796184075
+   },
+   "readings": [
+    [
+     0.5,
+     -10,
+     -110
+    ],
+    [
+     0.818,
+     -14,
+     -160
+    ],
+    [
+     0.1,
+     -7,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c11",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 2.38,
+    "Ki": 0.692,
+    "Kd": 1.73,
+    "Tf": 0.0725
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.1264367816091956,
+   "fit": {
+    "k": 0.4643451512290896,
+    "T": 2.406188698387663,
+    "theta": 2.0749545796184075
+   },
+   "readings": [
+    [
+     0.5,
+     -10,
+     -110
+    ],
+    [
+     0.818,
+     -14,
+     -160
+    ],
+    [
+     0.1,
+     -7,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c12",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 0.283,
+    "Ki": 0.504,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.0214285714285714,
+   "fit": {
+    "k": 2.091258423379872,
+    "T": 0.5604224078252662,
+    "theta": 0.4742862408909232
+   },
+   "readings": [
+    [
+     0.5,
+     6,
+     -30
+    ],
+    [
+     3.0,
+     1,
+     -140
+    ],
+    [
+     4.15,
+     -2,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c12",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.129,
+    "Ki": 0.236,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.1285714285714286,
+   "fit": {
+    "k": 2.091258423379872,
+    "T": 0.5604224078252662,
+    "theta": 0.4742862408909232
+   },
+   "readings": [
+    [
+     0.5,
+     6,
+     -30
+    ],
+    [
+     3.0,
+     1,
+     -140
+    ],
+    [
+     4.15,
+     -2,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c12",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 0.35,
+    "Ki": 0.613,
+    "Kd": 0.0662,
+    "Tf": 0.02
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.2750000000000001,
+   "fit": {
+    "k": 2.091258423379872,
+    "T": 0.5604224078252662,
+    "theta": 0.4742862408909232
+   },
+   "readings": [
+    [
+     0.5,
+     6,
+     -30
+    ],
+    [
+     3.0,
+     1,
+     -140
+    ],
+    [
+     4.15,
+     -2,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c12",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 0.729,
+    "Ki": 0.966,
+    "Kd": 0.137,
+    "Tf": 0.02
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.207142857142857,
+   "fit": {
+    "k": 2.091258423379872,
+    "T": 0.5604224078252662,
+    "theta": 0.4742862408909232
+   },
+   "readings": [
+    [
+     0.5,
+     6,
+     -30
+    ],
+    [
+     3.0,
+     1,
+     -140
+    ],
+    [
+     4.15,
+     -2,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c12",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 0.243,
+    "Ki": 0.322,
+    "Kd": 0.122,
+    "Tf": 0.0503
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.6107142857142858,
+   "fit": {
+    "k": 2.091258423379872,
+    "T": 0.5604224078252662,
+    "theta": 0.4742862408909232
+   },
+   "readings": [
+    [
+     0.5,
+     6,
+     -30
+    ],
+    [
+     3.0,
+     1,
+     -140
+    ],
+    [
+     4.15,
+     -2,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c12",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 0.546,
+    "Ki": 0.165,
+    "Kd": 0.131,
+    "Tf": 0.0239
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 6.182142857142857,
+   "fit": {
+    "k": 2.091258423379872,
+    "T": 0.5604224078252662,
+    "theta": 0.4742862408909232
+   },
+   "readings": [
+    [
+     0.5,
+     6,
+     -30
+    ],
+    [
+     3.0,
+     1,
+     -140
+    ],
+    [
+     4.15,
+     -2,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c12",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 0.436,
+    "Ki": 0.777,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.2142857142857144,
+   "fit": {
+    "k": 2.091258423379872,
+    "T": 0.5604224078252662,
+    "theta": 0.4742862408909232
+   },
+   "readings": [
+    [
+     0.5,
+     6,
+     -30
+    ],
+    [
+     3.0,
+     1,
+     -140
+    ],
+    [
+     4.15,
+     -2,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c12",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 0.536,
+    "Ki": 0.672,
+    "Kd": 0.0893,
+    "Tf": 0.02
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.7214285714285715,
+   "fit": {
+    "k": 2.091258423379872,
+    "T": 0.5604224078252662,
+    "theta": 0.4742862408909232
+   },
+   "readings": [
+    [
+     0.5,
+     6,
+     -30
+    ],
+    [
+     3.0,
+     1,
+     -140
+    ],
+    [
+     4.15,
+     -2,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c13",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 1.06,
+    "Ki": 0.31,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.7899999999999998,
+   "fit": {
+    "k": 1.903221022527422,
+    "T": 3.433006353989168,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     0,
+     -80
+    ],
+    [
+     1.12,
+     -6,
+     -130
+    ],
+    [
+     2.0,
+     -12,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c13",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.485,
+    "Ki": 0.173,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.476,
+   "fit": {
+    "k": 1.903221022527422,
+    "T": 3.433006353989168,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     0,
+     -80
+    ],
+    [
+     1.12,
+     -6,
+     -130
+    ],
+    [
+     2.0,
+     -12,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c13",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 1.06,
+    "Ki": 0.483,
+    "Kd": 0.419,
+    "Tf": 0.0395
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.546,
+   "fit": {
+    "k": 1.903221022527422,
+    "T": 3.433006353989168,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     0,
+     -80
+    ],
+    [
+     1.12,
+     -6,
+     -130
+    ],
+    [
+     2.0,
+     -12,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c13",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 2.21,
+    "Ki": 1.42,
+    "Kd": 0.859,
+    "Tf": 0.0389
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 0.706,
+   "fit": {
+    "k": 1.903221022527422,
+    "T": 3.433006353989168,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     0,
+     -80
+    ],
+    [
+     1.12,
+     -6,
+     -130
+    ],
+    [
+     2.0,
+     -12,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c13",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 0.736,
+    "Ki": 0.473,
+    "Kd": 0.763,
+    "Tf": 0.104
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.168,
+   "fit": {
+    "k": 1.903221022527422,
+    "T": 3.433006353989168,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     0,
+     -80
+    ],
+    [
+     1.12,
+     -6,
+     -130
+    ],
+    [
+     2.0,
+     -12,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c13",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 1.66,
+    "Ki": 0.242,
+    "Kd": 0.818,
+    "Tf": 0.0494
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.8899999999999997,
+   "fit": {
+    "k": 1.903221022527422,
+    "T": 3.433006353989168,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     0,
+     -80
+    ],
+    [
+     1.12,
+     -6,
+     -130
+    ],
+    [
+     2.0,
+     -12,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c13",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 1.64,
+    "Ki": 0.477,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 2.05,
+   "fit": {
+    "k": 1.903221022527422,
+    "T": 3.433006353989168,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     0,
+     -80
+    ],
+    [
+     1.12,
+     -6,
+     -130
+    ],
+    [
+     2.0,
+     -12,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c13",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 1.59,
+    "Ki": 0.413,
+    "Kd": 0.601,
+    "Tf": 0.0378
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.6280000000000001,
+   "fit": {
+    "k": 1.903221022527422,
+    "T": 3.433006353989168,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     0,
+     -80
+    ],
+    [
+     1.12,
+     -6,
+     -130
+    ],
+    [
+     2.0,
+     -12,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c14",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 3.54,
+    "Ki": 1.67,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 0.16386504055259773,
+    "T": 2.1247554848999406,
+    "theta": 1.8316491082771271
+   },
+   "readings": [
+    [
+     0.5,
+     -15,
+     -50
+    ],
+    [
+     1.8,
+     -32,
+     80
+    ],
+    [
+     0.189,
+     -16,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c14",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 1.63,
+    "Ki": 0.785,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 0.16386504055259773,
+    "T": 2.1247554848999406,
+    "theta": 1.8316491082771271
+   },
+   "readings": [
+    [
+     0.5,
+     -15,
+     -50
+    ],
+    [
+     1.8,
+     -32,
+     80
+    ],
+    [
+     0.189,
+     -16,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c14",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 4.41,
+    "Ki": 2.02,
+    "Kd": 3.21,
+    "Tf": 0.0728
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 0.16386504055259773,
+    "T": 2.1247554848999406,
+    "theta": 1.8316491082771271
+   },
+   "readings": [
+    [
+     0.5,
+     -15,
+     -50
+    ],
+    [
+     1.8,
+     -32,
+     80
+    ],
+    [
+     0.189,
+     -16,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c14",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 9.18,
+    "Ki": 3.16,
+    "Kd": 6.66,
+    "Tf": 0.0726
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 0.16386504055259773,
+    "T": 2.1247554848999406,
+    "theta": 1.8316491082771271
+   },
+   "readings": [
+    [
+     0.5,
+     -15,
+     -50
+    ],
+    [
+     1.8,
+     -32,
+     80
+    ],
+    [
+     0.189,
+     -16,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c14",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 3.06,
+    "Ki": 1.05,
+    "Kd": 5.92,
+    "Tf": 0.194
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 0.16386504055259773,
+    "T": 2.1247554848999406,
+    "theta": 1.8316491082771271
+   },
+   "readings": [
+    [
+     0.5,
+     -15,
+     -50
+    ],
+    [
+     1.8,
+     -32,
+     80
+    ],
+    [
+     0.189,
+     -16,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c14",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 6.88,
+    "Ki": 0.539,
+    "Kd": 6.35,
+    "Tf": 0.0922
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 0.16386504055259773,
+    "T": 2.1247554848999406,
+    "theta": 1.8316491082771271
+   },
+   "readings": [
+    [
+     0.5,
+     -15,
+     -50
+    ],
+    [
+     1.8,
+     -32,
+     80
+    ],
+    [
+     0.189,
+     -16,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c14",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 5.46,
+    "Ki": 2.57,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 0.16386504055259773,
+    "T": 2.1247554848999406,
+    "theta": 1.8316491082771271
+   },
+   "readings": [
+    [
+     0.5,
+     -15,
+     -50
+    ],
+    [
+     1.8,
+     -32,
+     80
+    ],
+    [
+     0.189,
+     -16,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c14",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 6.75,
+    "Ki": 2.22,
+    "Kd": 4.32,
+    "Tf": 0.064
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 0.16386504055259773,
+    "T": 2.1247554848999406,
+    "theta": 1.8316491082771271
+   },
+   "readings": [
+    [
+     0.5,
+     -15,
+     -50
+    ],
+    [
+     1.8,
+     -32,
+     80
+    ],
+    [
+     0.189,
+     -16,
+     -20
+    ]
+   ]
+  },
+  {
+   "task": "c15",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 0.128,
+    "Ki": 0.209,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.8342857142857143,
+   "fit": {
+    "k": 4.632826300029482,
+    "T": 0.6124938366309831,
+    "theta": 0.5154082940215824
+   },
+   "readings": [
+    [
+     0.5,
+     13,
+     -30
+    ],
+    [
+     3.0,
+     7,
+     -150
+    ],
+    [
+     3.84,
+     5,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c15",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.0585,
+    "Ki": 0.0979,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.9142857142857144,
+   "fit": {
+    "k": 4.632826300029482,
+    "T": 0.6124938366309831,
+    "theta": 0.5154082940215824
+   },
+   "readings": [
+    [
+     0.5,
+     13,
+     -30
+    ],
+    [
+     3.0,
+     7,
+     -150
+    ],
+    [
+     3.84,
+     5,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c15",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 0.159,
+    "Ki": 0.255,
+    "Kd": 0.0326,
+    "Tf": 0.0206
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.042857142857143,
+   "fit": {
+    "k": 4.632826300029482,
+    "T": 0.6124938366309831,
+    "theta": 0.5154082940215824
+   },
+   "readings": [
+    [
+     0.5,
+     13,
+     -30
+    ],
+    [
+     3.0,
+     7,
+     -150
+    ],
+    [
+     3.84,
+     5,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c15",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 0.33,
+    "Ki": 0.403,
+    "Kd": 0.0677,
+    "Tf": 0.0205
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.9257142857142858,
+   "fit": {
+    "k": 4.632826300029482,
+    "T": 0.6124938366309831,
+    "theta": 0.5154082940215824
+   },
+   "readings": [
+    [
+     0.5,
+     13,
+     -30
+    ],
+    [
+     3.0,
+     7,
+     -150
+    ],
+    [
+     3.84,
+     5,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c15",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 0.11,
+    "Ki": 0.134,
+    "Kd": 0.0602,
+    "Tf": 0.0547
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.42,
+   "fit": {
+    "k": 4.632826300029482,
+    "T": 0.6124938366309831,
+    "theta": 0.5154082940215824
+   },
+   "readings": [
+    [
+     0.5,
+     13,
+     -30
+    ],
+    [
+     3.0,
+     7,
+     -150
+    ],
+    [
+     3.84,
+     5,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c15",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 0.248,
+    "Ki": 0.0686,
+    "Kd": 0.0645,
+    "Tf": 0.026
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 5.411428571428572,
+   "fit": {
+    "k": 4.632826300029482,
+    "T": 0.6124938366309831,
+    "theta": 0.5154082940215824
+   },
+   "readings": [
+    [
+     0.5,
+     13,
+     -30
+    ],
+    [
+     3.0,
+     7,
+     -150
+    ],
+    [
+     3.84,
+     5,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c15",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 0.198,
+    "Ki": 0.323,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.374285714285714,
+   "fit": {
+    "k": 4.632826300029482,
+    "T": 0.6124938366309831,
+    "theta": 0.5154082940215824
+   },
+   "readings": [
+    [
+     0.5,
+     13,
+     -30
+    ],
+    [
+     3.0,
+     7,
+     -150
+    ],
+    [
+     3.84,
+     5,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c15",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 0.243,
+    "Ki": 0.279,
+    "Kd": 0.0441,
+    "Tf": 0.02
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.6942857142857143,
+   "fit": {
+    "k": 4.632826300029482,
+    "T": 0.6124938366309831,
+    "theta": 0.5154082940215824
+   },
+   "readings": [
+    [
+     0.5,
+     13,
+     -30
+    ],
+    [
+     3.0,
+     7,
+     -150
+    ],
+    [
+     3.84,
+     5,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c16",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 3.37,
+    "Ki": 0.341,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.7684210526315789,
+   "fit": {
+    "k": 2.864112144264546,
+    "T": 23.81521169775133,
+    "theta": 1.2340012869067205
+   },
+   "readings": [
+    [
+     0.5,
+     -12,
+     -120
+    ],
+    [
+     0.75,
+     -16,
+     -140
+    ],
+    [
+     1.3,
+     -21,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c16",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 2.1,
+    "Ki": 0.205,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.4619883040935672,
+   "fit": {
+    "k": 2.864112144264546,
+    "T": 23.81521169775133,
+    "theta": 1.2340012869067205
+   },
+   "readings": [
+    [
+     0.5,
+     -12,
+     -120
+    ],
+    [
+     0.75,
+     -16,
+     -140
+    ],
+    [
+     1.3,
+     -21,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c16",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 3.1,
+    "Ki": 0.465,
+    "Kd": 1.88,
+    "Tf": 0.0608
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.871345029239766,
+   "fit": {
+    "k": 2.864112144264546,
+    "T": 23.81521169775133,
+    "theta": 1.2340012869067205
+   },
+   "readings": [
+    [
+     0.5,
+     -12,
+     -120
+    ],
+    [
+     0.75,
+     -16,
+     -140
+    ],
+    [
+     1.3,
+     -21,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c16",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 6.48,
+    "Ki": 2.68,
+    "Kd": 3.92,
+    "Tf": 0.0605
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.515204678362573,
+   "fit": {
+    "k": 2.864112144264546,
+    "T": 23.81521169775133,
+    "theta": 1.2340012869067205
+   },
+   "readings": [
+    [
+     0.5,
+     -12,
+     -120
+    ],
+    [
+     0.75,
+     -16,
+     -140
+    ],
+    [
+     1.3,
+     -21,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c16",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 2.16,
+    "Ki": 0.894,
+    "Kd": 3.48,
+    "Tf": 0.161
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.9666666666666666,
+   "fit": {
+    "k": 2.864112144264546,
+    "T": 23.81521169775133,
+    "theta": 1.2340012869067205
+   },
+   "readings": [
+    [
+     0.5,
+     -12,
+     -120
+    ],
+    [
+     0.75,
+     -16,
+     -140
+    ],
+    [
+     1.3,
+     -21,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c16",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 4.86,
+    "Ki": 0.457,
+    "Kd": 3.73,
+    "Tf": 0.0768
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.7461988304093565,
+   "fit": {
+    "k": 2.864112144264546,
+    "T": 23.81521169775133,
+    "theta": 1.2340012869067205
+   },
+   "readings": [
+    [
+     0.5,
+     -12,
+     -120
+    ],
+    [
+     0.75,
+     -16,
+     -140
+    ],
+    [
+     1.3,
+     -21,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c16",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 3.95,
+    "Ki": 0.468,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.7023391812865496,
+   "fit": {
+    "k": 2.864112144264546,
+    "T": 23.81521169775133,
+    "theta": 1.2340012869067205
+   },
+   "readings": [
+    [
+     0.5,
+     -12,
+     -120
+    ],
+    [
+     0.75,
+     -16,
+     -140
+    ],
+    [
+     1.3,
+     -21,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c16",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 4.61,
+    "Ki": 0.189,
+    "Kd": 2.77,
+    "Tf": 0.0601
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.616959064327485,
+   "fit": {
+    "k": 2.864112144264546,
+    "T": 23.81521169775133,
+    "theta": 1.2340012869067205
+   },
+   "readings": [
+    [
+     0.5,
+     -12,
+     -120
+    ],
+    [
+     0.75,
+     -16,
+     -140
+    ],
+    [
+     1.3,
+     -21,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c17",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 50.4,
+    "Ki": 3.16,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.0287735849056603,
+   "fit": {
+    "k": 0.2993324759664616,
+    "T": 60.0,
+    "theta": 1.990458631837855
+   },
+   "readings": [
+    [
+     0.5,
+     -40,
+     -150
+    ],
+    [
+     0.167,
+     -28,
+     -100
+    ],
+    [
+     0.741,
+     -46,
+     -170
+    ]
+   ]
+  },
+  {
+   "task": "c17",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 32.6,
+    "Ki": 1.71,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.354245283018868,
+   "fit": {
+    "k": 0.2993324759664616,
+    "T": 60.0,
+    "theta": 1.990458631837855
+   },
+   "readings": [
+    [
+     0.5,
+     -40,
+     -150
+    ],
+    [
+     0.167,
+     -28,
+     -100
+    ],
+    [
+     0.741,
+     -46,
+     -170
+    ]
+   ]
+  },
+  {
+   "task": "c17",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 46.0,
+    "Ki": 3.78,
+    "Kd": 0.0,
+    "Tf": 0.0985
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.3683962264150944,
+   "fit": {
+    "k": 0.2993324759664616,
+    "T": 60.0,
+    "theta": 1.990458631837855
+   },
+   "readings": [
+    [
+     0.5,
+     -40,
+     -150
+    ],
+    [
+     0.167,
+     -28,
+     -100
+    ],
+    [
+     0.741,
+     -46,
+     -170
+    ]
+   ]
+  },
+  {
+   "task": "c17",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 96.2,
+    "Ki": 24.5,
+    "Kd": 0.0,
+    "Tf": 0.0982
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 8.54245283018868,
+   "fit": {
+    "k": 0.2993324759664616,
+    "T": 60.0,
+    "theta": 1.990458631837855
+   },
+   "readings": [
+    [
+     0.5,
+     -40,
+     -150
+    ],
+    [
+     0.167,
+     -28,
+     -100
+    ],
+    [
+     0.741,
+     -46,
+     -170
+    ]
+   ]
+  },
+  {
+   "task": "c17",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 32.1,
+    "Ki": 8.16,
+    "Kd": 43.9,
+    "Tf": 0.262
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 2.5183962264150943,
+   "fit": {
+    "k": 0.2993324759664616,
+    "T": 60.0,
+    "theta": 1.990458631837855
+   },
+   "readings": [
+    [
+     0.5,
+     -40,
+     -150
+    ],
+    [
+     0.167,
+     -28,
+     -100
+    ],
+    [
+     0.741,
+     -46,
+     -170
+    ]
+   ]
+  },
+  {
+   "task": "c17",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 72.1,
+    "Ki": 4.17,
+    "Kd": 15.9,
+    "Tf": 0.125
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.045754716981132,
+   "fit": {
+    "k": 0.2993324759664616,
+    "T": 60.0,
+    "theta": 1.990458631837855
+   },
+   "readings": [
+    [
+     0.5,
+     -40,
+     -150
+    ],
+    [
+     0.167,
+     -28,
+     -100
+    ],
+    [
+     0.741,
+     -46,
+     -170
+    ]
+   ]
+  },
+  {
+   "task": "c17",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 54.7,
+    "Ki": 3.73,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.2632075471698114,
+   "fit": {
+    "k": 0.2993324759664616,
+    "T": 60.0,
+    "theta": 1.990458631837855
+   },
+   "readings": [
+    [
+     0.5,
+     -40,
+     -150
+    ],
+    [
+     0.167,
+     -28,
+     -100
+    ],
+    [
+     0.741,
+     -46,
+     -170
+    ]
+   ]
+  },
+  {
+   "task": "c17",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 76.3,
+    "Ki": 1.25,
+    "Kd": 12.1,
+    "Tf": 0.0979
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 4.132075471698113,
+   "fit": {
+    "k": 0.2993324759664616,
+    "T": 60.0,
+    "theta": 1.990458631837855
+   },
+   "readings": [
+    [
+     0.5,
+     -40,
+     -150
+    ],
+    [
+     0.167,
+     -28,
+     -100
+    ],
+    [
+     0.741,
+     -46,
+     -170
+    ]
+   ]
+  },
+  {
+   "task": "c18",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 6.57,
+    "Ki": 2.09,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.8881944444444444,
+   "fit": {
+    "k": 0.1360998725091974,
+    "T": 3.141147831894322,
+    "theta": 1.757061004554038
+   },
+   "readings": [
+    [
+     0.5,
+     -23,
+     -110
+    ],
+    [
+     0.818,
+     -26,
+     -150
+    ],
+    [
+     1.06,
+     -28,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c18",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 2.68,
+    "Ki": 0.917,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.3486111111111112,
+   "fit": {
+    "k": 0.1360998725091974,
+    "T": 3.141147831894322,
+    "theta": 1.757061004554038
+   },
+   "readings": [
+    [
+     0.5,
+     -23,
+     -110
+    ],
+    [
+     0.818,
+     -26,
+     -150
+    ],
+    [
+     1.06,
+     -28,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c18",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 7.38,
+    "Ki": 2.71,
+    "Kd": 5.55,
+    "Tf": 0.0752
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.0520833333333333,
+   "fit": {
+    "k": 0.1360998725091974,
+    "T": 3.141147831894322,
+    "theta": 1.757061004554038
+   },
+   "readings": [
+    [
+     0.5,
+     -23,
+     -110
+    ],
+    [
+     0.818,
+     -26,
+     -150
+    ],
+    [
+     1.06,
+     -28,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c18",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 15.3,
+    "Ki": 5.17,
+    "Kd": 11.4,
+    "Tf": 0.0741
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 0.85,
+   "fit": {
+    "k": 0.1360998725091974,
+    "T": 3.141147831894322,
+    "theta": 1.757061004554038
+   },
+   "readings": [
+    [
+     0.5,
+     -23,
+     -110
+    ],
+    [
+     0.818,
+     -26,
+     -150
+    ],
+    [
+     1.06,
+     -28,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c18",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 5.11,
+    "Ki": 1.72,
+    "Kd": 10.1,
+    "Tf": 0.198
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.6381944444444443,
+   "fit": {
+    "k": 0.1360998725091974,
+    "T": 3.141147831894322,
+    "theta": 1.757061004554038
+   },
+   "readings": [
+    [
+     0.5,
+     -23,
+     -110
+    ],
+    [
+     0.818,
+     -26,
+     -150
+    ],
+    [
+     1.06,
+     -28,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c18",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 11.5,
+    "Ki": 0.882,
+    "Kd": 10.8,
+    "Tf": 0.0941
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 3.5888888888888886,
+   "fit": {
+    "k": 0.1360998725091974,
+    "T": 3.141147831894322,
+    "theta": 1.757061004554038
+   },
+   "readings": [
+    [
+     0.5,
+     -23,
+     -110
+    ],
+    [
+     0.818,
+     -26,
+     -150
+    ],
+    [
+     1.06,
+     -28,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c18",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 10.1,
+    "Ki": 3.22,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 0.9104166666666667,
+   "fit": {
+    "k": 0.1360998725091974,
+    "T": 3.141147831894322,
+    "theta": 1.757061004554038
+   },
+   "readings": [
+    [
+     0.5,
+     -23,
+     -110
+    ],
+    [
+     0.818,
+     -26,
+     -150
+    ],
+    [
+     1.06,
+     -28,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c18",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 11.2,
+    "Ki": 2.79,
+    "Kd": 7.69,
+    "Tf": 0.0687
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 0.44027777777777777,
+   "fit": {
+    "k": 0.1360998725091974,
+    "T": 3.141147831894322,
+    "theta": 1.757061004554038
+   },
+   "readings": [
+    [
+     0.5,
+     -23,
+     -110
+    ],
+    [
+     0.818,
+     -26,
+     -150
+    ],
+    [
+     1.06,
+     -28,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c19",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 11.1,
+    "Ki": 1.98,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.1384615384615384,
+   "fit": {
+    "k": 1.5724472324518355,
+    "T": 24.676805546028923,
+    "theta": 0.7039911379457399
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -100
+    ],
+    [
+     0.9,
+     -22,
+     -130
+    ],
+    [
+     1.81,
+     -32,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c19",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 7.3,
+    "Ki": 1.04,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.8897435897435897,
+   "fit": {
+    "k": 1.5724472324518355,
+    "T": 24.676805546028923,
+    "theta": 0.7039911379457399
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -100
+    ],
+    [
+     0.9,
+     -22,
+     -130
+    ],
+    [
+     1.81,
+     -32,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c19",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 10.2,
+    "Ki": 2.29,
+    "Kd": 3.55,
+    "Tf": 0.0349
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.694871794871795,
+   "fit": {
+    "k": 1.5724472324518355,
+    "T": 24.676805546028923,
+    "theta": 0.7039911379457399
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -100
+    ],
+    [
+     0.9,
+     -22,
+     -130
+    ],
+    [
+     1.81,
+     -32,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c19",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 21.3,
+    "Ki": 15.3,
+    "Kd": 6.21,
+    "Tf": 0.0348
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 2.8000000000000003,
+   "fit": {
+    "k": 1.5724472324518355,
+    "T": 24.676805546028923,
+    "theta": 0.7039911379457399
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -100
+    ],
+    [
+     0.9,
+     -22,
+     -130
+    ],
+    [
+     1.81,
+     -32,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c19",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 7.08,
+    "Ki": 5.09,
+    "Kd": 6.57,
+    "Tf": 0.0928
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 4.5538461538461545,
+   "fit": {
+    "k": 1.5724472324518355,
+    "T": 24.676805546028923,
+    "theta": 0.7039911379457399
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -100
+    ],
+    [
+     0.9,
+     -22,
+     -130
+    ],
+    [
+     1.81,
+     -32,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c19",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 15.9,
+    "Ki": 2.6,
+    "Kd": 7.04,
+    "Tf": 0.0442
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.0717948717948718,
+   "fit": {
+    "k": 1.5724472324518355,
+    "T": 24.676805546028923,
+    "theta": 0.7039911379457399
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -100
+    ],
+    [
+     0.9,
+     -22,
+     -130
+    ],
+    [
+     1.81,
+     -32,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c19",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 12.1,
+    "Ki": 2.34,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 2.0384615384615388,
+   "fit": {
+    "k": 1.5724472324518355,
+    "T": 24.676805546028923,
+    "theta": 0.7039911379457399
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -100
+    ],
+    [
+     0.9,
+     -22,
+     -130
+    ],
+    [
+     1.81,
+     -32,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c19",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 15.1,
+    "Ki": 0.602,
+    "Kd": 5.23,
+    "Tf": 0.0347
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 10.997435897435897,
+   "fit": {
+    "k": 1.5724472324518355,
+    "T": 24.676805546028923,
+    "theta": 0.7039911379457399
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -100
+    ],
+    [
+     0.9,
+     -22,
+     -130
+    ],
+    [
+     1.81,
+     -32,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c20",
+   "K": 3,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 0.25,
+    "Ki": 0.0322,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 4.728888888888889,
+   "fit": {
+    "k": 12.3244344475173,
+    "T": 7.774418834514887,
+    "theta": 1.2599210498948727
+   },
+   "readings": [
+    [
+     0.5,
+     10,
+     -110
+    ],
+    [
+     0.818,
+     6,
+     -140
+    ],
+    [
+     1.31,
+     1,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c20",
+   "K": 3,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.127,
+    "Ki": 0.0224,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 4.3533333333333335,
+   "fit": {
+    "k": 12.3244344475173,
+    "T": 7.774418834514887,
+    "theta": 1.2599210498948727
+   },
+   "readings": [
+    [
+     0.5,
+     10,
+     -110
+    ],
+    [
+     0.818,
+     6,
+     -140
+    ],
+    [
+     1.31,
+     1,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c20",
+   "K": 3,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 0.242,
+    "Ki": 0.0581,
+    "Kd": 0.145,
+    "Tf": 0.0601
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.1466666666666665,
+   "fit": {
+    "k": 12.3244344475173,
+    "T": 7.774418834514887,
+    "theta": 1.2599210498948727
+   },
+   "readings": [
+    [
+     0.5,
+     10,
+     -110
+    ],
+    [
+     0.818,
+     6,
+     -140
+    ],
+    [
+     1.31,
+     1,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c20",
+   "K": 3,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 0.503,
+    "Ki": 0.212,
+    "Kd": 0.299,
+    "Tf": 0.0593
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.6155555555555554,
+   "fit": {
+    "k": 12.3244344475173,
+    "T": 7.774418834514887,
+    "theta": 1.2599210498948727
+   },
+   "readings": [
+    [
+     0.5,
+     10,
+     -110
+    ],
+    [
+     0.818,
+     6,
+     -140
+    ],
+    [
+     1.31,
+     1,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c20",
+   "K": 3,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 0.168,
+    "Ki": 0.0707,
+    "Kd": 0.265,
+    "Tf": 0.158
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 5.522222222222222,
+   "fit": {
+    "k": 12.3244344475173,
+    "T": 7.774418834514887,
+    "theta": 1.2599210498948727
+   },
+   "readings": [
+    [
+     0.5,
+     10,
+     -110
+    ],
+    [
+     0.818,
+     6,
+     -140
+    ],
+    [
+     1.31,
+     1,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c20",
+   "K": 3,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 0.378,
+    "Ki": 0.0361,
+    "Kd": 0.284,
+    "Tf": 0.0753
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 5.5488888888888885,
+   "fit": {
+    "k": 12.3244344475173,
+    "T": 7.774418834514887,
+    "theta": 1.2599210498948727
+   },
+   "readings": [
+    [
+     0.5,
+     10,
+     -110
+    ],
+    [
+     0.818,
+     6,
+     -140
+    ],
+    [
+     1.31,
+     1,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c20",
+   "K": 3,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 0.37,
+    "Ki": 0.0542,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.26,
+   "fit": {
+    "k": 12.3244344475173,
+    "T": 7.774418834514887,
+    "theta": 1.2599210498948727
+   },
+   "readings": [
+    [
+     0.5,
+     10,
+     -110
+    ],
+    [
+     0.818,
+     6,
+     -140
+    ],
+    [
+     1.31,
+     1,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c20",
+   "K": 3,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 0.361,
+    "Ki": 0.0429,
+    "Kd": 0.21,
+    "Tf": 0.0583
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 4.024444444444445,
+   "fit": {
+    "k": 12.3244344475173,
+    "T": 7.774418834514887,
+    "theta": 1.2599210498948727
+   },
+   "readings": [
+    [
+     0.5,
+     10,
+     -110
+    ],
+    [
+     0.818,
+     6,
+     -140
+    ],
+    [
+     1.31,
+     1,
+     -180
+    ]
+   ]
+  },
+  {
+   "task": "c01",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 1.13,
+    "Ki": 0.747,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.6463414634146343,
+   "fit": {
+    "k": 0.7886231567193165,
+    "T": 1.515937445279844,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -60
+    ],
+    [
+     1.5,
+     -10,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c01",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.462,
+    "Ki": 0.327,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.5756097560975615,
+   "fit": {
+    "k": 0.7886231567193165,
+    "T": 1.515937445279844,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -60
+    ],
+    [
+     1.5,
+     -10,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c01",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 1.27,
+    "Ki": 0.966,
+    "Kd": 0.462,
+    "Tf": 0.0363
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.5512195121951222,
+   "fit": {
+    "k": 0.7886231567193165,
+    "T": 1.515937445279844,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -60
+    ],
+    [
+     1.5,
+     -10,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c01",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 2.64,
+    "Ki": 1.85,
+    "Kd": 0.946,
+    "Tf": 0.0358
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.1414634146341465,
+   "fit": {
+    "k": 0.7886231567193165,
+    "T": 1.515937445279844,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -60
+    ],
+    [
+     1.5,
+     -10,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c01",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 0.881,
+    "Ki": 0.615,
+    "Kd": 0.841,
+    "Tf": 0.0954
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.6707317073170733,
+   "fit": {
+    "k": 0.7886231567193165,
+    "T": 1.515937445279844,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -60
+    ],
+    [
+     1.5,
+     -10,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c01",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 1.98,
+    "Ki": 0.315,
+    "Kd": 0.901,
+    "Tf": 0.0454
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 7.053658536585367,
+   "fit": {
+    "k": 0.7886231567193165,
+    "T": 1.515937445279844,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -60
+    ],
+    [
+     1.5,
+     -10,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c01",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 1.75,
+    "Ki": 1.15,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.8317073170731708,
+   "fit": {
+    "k": 0.7886231567193165,
+    "T": 1.515937445279844,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -60
+    ],
+    [
+     1.5,
+     -10,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c01",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 1.93,
+    "Ki": 0.996,
+    "Kd": 0.641,
+    "Tf": 0.0332
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.4146341463414636,
+   "fit": {
+    "k": 0.7886231567193165,
+    "T": 1.515937445279844,
+    "theta": 0.8488220751154427
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -60
+    ],
+    [
+     1.5,
+     -10,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c02",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 3.01,
+    "Ki": 1.92,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 4.533333333333333,
+   "fit": {
+    "k": 0.7667919750127806,
+    "T": 1.5707814833595093,
+    "theta": 0.34009247090749306
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -40
+    ],
+    [
+     2.25,
+     -14,
+     -120
+    ]
+   ]
+  },
+  {
+   "task": "c02",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 1.42,
+    "Ki": 1.14,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 4.211111111111111,
+   "fit": {
+    "k": 0.7667919750127806,
+    "T": 1.5707814833595093,
+    "theta": 0.34009247090749306
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -40
+    ],
+    [
+     2.25,
+     -14,
+     -120
+    ]
+   ]
+  },
+  {
+   "task": "c02",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 2.97,
+    "Ki": 3.12,
+    "Kd": 0.474,
+    "Tf": 0.02
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.5444444444444443,
+   "fit": {
+    "k": 0.7667919750127806,
+    "T": 1.5707814833595093,
+    "theta": 0.34009247090749306
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -40
+    ],
+    [
+     2.25,
+     -14,
+     -120
+    ]
+   ]
+  },
+  {
+   "task": "c02",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 6.19,
+    "Ki": 9.83,
+    "Kd": 0.973,
+    "Tf": 0.02
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 3.3222222222222224,
+   "fit": {
+    "k": 0.7667919750127806,
+    "T": 1.5707814833595093,
+    "theta": 0.34009247090749306
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -40
+    ],
+    [
+     2.25,
+     -14,
+     -120
+    ]
+   ]
+  },
+  {
+   "task": "c02",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 2.06,
+    "Ki": 3.28,
+    "Kd": 0.865,
+    "Tf": 0.042
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 6.855555555555555,
+   "fit": {
+    "k": 0.7667919750127806,
+    "T": 1.5707814833595093,
+    "theta": 0.34009247090749306
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -40
+    ],
+    [
+     2.25,
+     -14,
+     -120
+    ]
+   ]
+  },
+  {
+   "task": "c02",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 4.64,
+    "Ki": 1.68,
+    "Kd": 0.927,
+    "Tf": 0.02
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 7.611111111111111,
+   "fit": {
+    "k": 0.7667919750127806,
+    "T": 1.5707814833595093,
+    "theta": 0.34009247090749306
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -40
+    ],
+    [
+     2.25,
+     -14,
+     -120
+    ]
+   ]
+  },
+  {
+   "task": "c02",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 4.64,
+    "Ki": 2.96,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.511111111111111,
+   "fit": {
+    "k": 0.7667919750127806,
+    "T": 1.5707814833595093,
+    "theta": 0.34009247090749306
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -40
+    ],
+    [
+     2.25,
+     -14,
+     -120
+    ]
+   ]
+  },
+  {
+   "task": "c02",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 4.45,
+    "Ki": 2.56,
+    "Kd": 0.683,
+    "Tf": 0.02
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.8,
+   "fit": {
+    "k": 0.7667919750127806,
+    "T": 1.5707814833595093,
+    "theta": 0.34009247090749306
+   },
+   "readings": [
+    [
+     0.5,
+     -4,
+     -40
+    ],
+    [
+     2.25,
+     -14,
+     -120
+    ]
+   ]
+  },
+  {
+   "task": "c03",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 0.018,
+    "Ki": 0.0254,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.1520618556701032,
+   "fit": {
+    "k": 5.8749776613891616,
+    "T": 0.706056885608146,
+    "theta": 3.346926212715649
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -110
+    ],
+    [
+     0.818,
+     14,
+     170
+    ]
+   ]
+  },
+  {
+   "task": "c03",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.0329,
+    "Ki": 0.024,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.0757731958762888,
+   "fit": {
+    "k": 5.8749776613891616,
+    "T": 0.706056885608146,
+    "theta": 3.346926212715649
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -110
+    ],
+    [
+     0.818,
+     14,
+     170
+    ]
+   ]
+  },
+  {
+   "task": "c03",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 0.0502,
+    "Ki": 0.0269,
+    "Kd": 0.0347,
+    "Tf": 0.0691
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.950515463917526,
+   "fit": {
+    "k": 5.8749776613891616,
+    "T": 0.706056885608146,
+    "theta": 3.346926212715649
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -110
+    ],
+    [
+     0.818,
+     14,
+     170
+    ]
+   ]
+  },
+  {
+   "task": "c03",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 0.117,
+    "Ki": 0.0293,
+    "Kd": 0.117,
+    "Tf": 0.0998
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.051546391752577,
+   "fit": {
+    "k": 5.8749776613891616,
+    "T": 0.706056885608146,
+    "theta": 3.346926212715649
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -110
+    ],
+    [
+     0.818,
+     14,
+     170
+    ]
+   ]
+  },
+  {
+   "task": "c03",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 0.0389,
+    "Ki": 0.00976,
+    "Kd": 0.104,
+    "Tf": 0.266
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.6829896907216497,
+   "fit": {
+    "k": 5.8749776613891616,
+    "T": 0.706056885608146,
+    "theta": 3.346926212715649
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -110
+    ],
+    [
+     0.818,
+     14,
+     170
+    ]
+   ]
+  },
+  {
+   "task": "c03",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 0.0876,
+    "Ki": 0.00499,
+    "Kd": 0.111,
+    "Tf": 0.127
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 7.351546391752578,
+   "fit": {
+    "k": 5.8749776613891616,
+    "T": 0.706056885608146,
+    "theta": 3.346926212715649
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -110
+    ],
+    [
+     0.818,
+     14,
+     170
+    ]
+   ]
+  },
+  {
+   "task": "c03",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 0.0277,
+    "Ki": 0.0392,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.291237113402062,
+   "fit": {
+    "k": 5.8749776613891616,
+    "T": 0.706056885608146,
+    "theta": 3.346926212715649
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -110
+    ],
+    [
+     0.818,
+     14,
+     170
+    ]
+   ]
+  },
+  {
+   "task": "c03",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 0.0902,
+    "Ki": 0.0379,
+    "Kd": 0.0448,
+    "Tf": 0.0497
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.2376288659793817,
+   "fit": {
+    "k": 5.8749776613891616,
+    "T": 0.706056885608146,
+    "theta": 3.346926212715649
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -110
+    ],
+    [
+     0.818,
+     14,
+     170
+    ]
+   ]
+  },
+  {
+   "task": "c04",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 14.8,
+    "Ki": 1.2,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 4.244642857142857,
+   "fit": {
+    "k": 1.3041905769098263,
+    "T": 60.0,
+    "theta": 1.5510311665577656
+   },
+   "readings": [
+    [
+     0.5,
+     -26,
+     -140
+    ],
+    [
+     0.75,
+     -32,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c04",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 9.77,
+    "Ki": 0.615,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.667857142857143,
+   "fit": {
+    "k": 1.3041905769098263,
+    "T": 60.0,
+    "theta": 1.5510311665577656
+   },
+   "readings": [
+    [
+     0.5,
+     -26,
+     -140
+    ],
+    [
+     0.75,
+     -32,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c04",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 13.5,
+    "Ki": 1.35,
+    "Kd": 10.4,
+    "Tf": 0.077
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.507142857142857,
+   "fit": {
+    "k": 1.3041905769098263,
+    "T": 60.0,
+    "theta": 1.5510311665577656
+   },
+   "readings": [
+    [
+     0.5,
+     -26,
+     -140
+    ],
+    [
+     0.75,
+     -32,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c04",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 28.2,
+    "Ki": 9.2,
+    "Kd": 0.0,
+    "Tf": 0.0768
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 22.039285714285715,
+   "fit": {
+    "k": 1.3041905769098263,
+    "T": 60.0,
+    "theta": 1.5510311665577656
+   },
+   "readings": [
+    [
+     0.5,
+     -26,
+     -140
+    ],
+    [
+     0.75,
+     -32,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c04",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 9.42,
+    "Ki": 3.07,
+    "Kd": 19.3,
+    "Tf": 0.205
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 8.035714285714286,
+   "fit": {
+    "k": 1.3041905769098263,
+    "T": 60.0,
+    "theta": 1.5510311665577656
+   },
+   "readings": [
+    [
+     0.5,
+     -26,
+     -140
+    ],
+    [
+     0.75,
+     -32,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c04",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 21.2,
+    "Ki": 1.57,
+    "Kd": 17.4,
+    "Tf": 0.0975
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.7607142857142857,
+   "fit": {
+    "k": 1.3041905769098263,
+    "T": 60.0,
+    "theta": 1.5510311665577656
+   },
+   "readings": [
+    [
+     0.5,
+     -26,
+     -140
+    ],
+    [
+     0.75,
+     -32,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c04",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 16.1,
+    "Ki": 1.41,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 4.0946428571428575,
+   "fit": {
+    "k": 1.3041905769098263,
+    "T": 60.0,
+    "theta": 1.5510311665577656
+   },
+   "readings": [
+    [
+     0.5,
+     -26,
+     -140
+    ],
+    [
+     0.75,
+     -32,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c04",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 22.4,
+    "Ki": 0.369,
+    "Kd": 13.6,
+    "Tf": 0.0766
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 6.644642857142857,
+   "fit": {
+    "k": 1.3041905769098263,
+    "T": 60.0,
+    "theta": 1.5510311665577656
+   },
+   "readings": [
+    [
+     0.5,
+     -26,
+     -140
+    ],
+    [
+     0.75,
+     -32,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c05",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 0.454,
+    "Ki": 0.327,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 4.233333333333333,
+   "fit": {
+    "k": 4.220731767759525,
+    "T": 1.3870593667835733,
+    "theta": 0.3619763323280048
+   },
+   "readings": [
+    [
+     0.5,
+     11,
+     -40
+    ],
+    [
+     2.25,
+     2,
+     -120
+    ]
+   ]
+  },
+  {
+   "task": "c05",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.204,
+    "Ki": 0.178,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 4.033333333333333,
+   "fit": {
+    "k": 4.220731767759525,
+    "T": 1.3870593667835733,
+    "theta": 0.3619763323280048
+   },
+   "readings": [
+    [
+     0.5,
+     11,
+     -40
+    ],
+    [
+     2.25,
+     2,
+     -120
+    ]
+   ]
+  },
+  {
+   "task": "c05",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 0.456,
+    "Ki": 0.503,
+    "Kd": 0.0765,
+    "Tf": 0.02
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.7,
+   "fit": {
+    "k": 4.220731767759525,
+    "T": 1.3870593667835733,
+    "theta": 0.3619763323280048
+   },
+   "readings": [
+    [
+     0.5,
+     11,
+     -40
+    ],
+    [
+     2.25,
+     2,
+     -120
+    ]
+   ]
+  },
+  {
+   "task": "c05",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 0.948,
+    "Ki": 1.44,
+    "Kd": 0.157,
+    "Tf": 0.02
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.2777777777777777,
+   "fit": {
+    "k": 4.220731767759525,
+    "T": 1.3870593667835733,
+    "theta": 0.3619763323280048
+   },
+   "readings": [
+    [
+     0.5,
+     11,
+     -40
+    ],
+    [
+     2.25,
+     2,
+     -120
+    ]
+   ]
+  },
+  {
+   "task": "c05",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 0.316,
+    "Ki": 0.478,
+    "Kd": 0.139,
+    "Tf": 0.044
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 5.011111111111111,
+   "fit": {
+    "k": 4.220731767759525,
+    "T": 1.3870593667835733,
+    "theta": 0.3619763323280048
+   },
+   "readings": [
+    [
+     0.5,
+     11,
+     -40
+    ],
+    [
+     2.25,
+     2,
+     -120
+    ]
+   ]
+  },
+  {
+   "task": "c05",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 0.711,
+    "Ki": 0.245,
+    "Kd": 0.149,
+    "Tf": 0.021
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 8.522222222222222,
+   "fit": {
+    "k": 4.220731767759525,
+    "T": 1.3870593667835733,
+    "theta": 0.3619763323280048
+   },
+   "readings": [
+    [
+     0.5,
+     11,
+     -40
+    ],
+    [
+     2.25,
+     2,
+     -120
+    ]
+   ]
+  },
+  {
+   "task": "c05",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 0.7,
+    "Ki": 0.505,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.4555555555555553,
+   "fit": {
+    "k": 4.220731767759525,
+    "T": 1.3870593667835733,
+    "theta": 0.3619763323280048
+   },
+   "readings": [
+    [
+     0.5,
+     11,
+     -40
+    ],
+    [
+     2.25,
+     2,
+     -120
+    ]
+   ]
+  },
+  {
+   "task": "c05",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 0.684,
+    "Ki": 0.436,
+    "Kd": 0.11,
+    "Tf": 0.02
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.133333333333333,
+   "fit": {
+    "k": 4.220731767759525,
+    "T": 1.3870593667835733,
+    "theta": 0.3619763323280048
+   },
+   "readings": [
+    [
+     0.5,
+     11,
+     -40
+    ],
+    [
+     2.25,
+     2,
+     -120
+    ]
+   ]
+  },
+  {
+   "task": "c06",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 0.0731,
+    "Ki": 0.0213,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.8359550561797753,
+   "fit": {
+    "k": 11.083370956239472,
+    "T": 3.433006353989168,
+    "theta": 2.1185382707259786
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -120
+    ],
+    [
+     0.75,
+     12,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c06",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.0302,
+    "Ki": 0.00935,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.114606741573034,
+   "fit": {
+    "k": 11.083370956239472,
+    "T": 3.433006353989168,
+    "theta": 2.1185382707259786
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -120
+    ],
+    [
+     0.75,
+     12,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c06",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 0.0838,
+    "Ki": 0.0271,
+    "Kd": 0.0749,
+    "Tf": 0.0894
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.9337078651685393,
+   "fit": {
+    "k": 11.083370956239472,
+    "T": 3.433006353989168,
+    "theta": 2.1185382707259786
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -120
+    ],
+    [
+     0.75,
+     12,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c06",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 0.174,
+    "Ki": 0.0494,
+    "Kd": 0.154,
+    "Tf": 0.0882
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.7719101123595505,
+   "fit": {
+    "k": 11.083370956239472,
+    "T": 3.433006353989168,
+    "theta": 2.1185382707259786
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -120
+    ],
+    [
+     0.75,
+     12,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c06",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 0.0581,
+    "Ki": 0.0165,
+    "Kd": 0.137,
+    "Tf": 0.235
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.0584269662921348,
+   "fit": {
+    "k": 11.083370956239472,
+    "T": 3.433006353989168,
+    "theta": 2.1185382707259786
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -120
+    ],
+    [
+     0.75,
+     12,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c06",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 0.131,
+    "Ki": 0.00842,
+    "Kd": 0.146,
+    "Tf": 0.112
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 4.353932584269662,
+   "fit": {
+    "k": 11.083370956239472,
+    "T": 3.433006353989168,
+    "theta": 2.1185382707259786
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -120
+    ],
+    [
+     0.75,
+     12,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c06",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 0.113,
+    "Ki": 0.0328,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.8528089887640449,
+   "fit": {
+    "k": 11.083370956239472,
+    "T": 3.433006353989168,
+    "theta": 2.1185382707259786
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -120
+    ],
+    [
+     0.75,
+     12,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c06",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 0.128,
+    "Ki": 0.0284,
+    "Kd": 0.103,
+    "Tf": 0.0809
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.800561797752809,
+   "fit": {
+    "k": 11.083370956239472,
+    "T": 3.433006353989168,
+    "theta": 2.1185382707259786
+   },
+   "readings": [
+    [
+     0.5,
+     15,
+     -120
+    ],
+    [
+     0.75,
+     12,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c07",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 1.79,
+    "Ki": 0.186,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 11.15,
+   "fit": {
+    "k": 6.916554969523078,
+    "T": 30.00396480694555,
+    "theta": 1.2086147590077192
+   },
+   "readings": [
+    [
+     0.5,
+     -6,
+     -120
+    ],
+    [
+     0.75,
+     -11,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c07",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 1.14,
+    "Ki": 0.105,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 21.514285714285716,
+   "fit": {
+    "k": 6.916554969523078,
+    "T": 30.00396480694555,
+    "theta": 1.2086147590077192
+   },
+   "readings": [
+    [
+     0.5,
+     -6,
+     -120
+    ],
+    [
+     0.75,
+     -11,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c07",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 1.64,
+    "Ki": 0.234,
+    "Kd": 0.982,
+    "Tf": 0.0597
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 6.6000000000000005,
+   "fit": {
+    "k": 6.916554969523078,
+    "T": 30.00396480694555,
+    "theta": 1.2086147590077192
+   },
+   "readings": [
+    [
+     0.5,
+     -6,
+     -120
+    ],
+    [
+     0.75,
+     -11,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c07",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 3.44,
+    "Ki": 1.45,
+    "Kd": 2.04,
+    "Tf": 0.0595
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 10.707142857142857,
+   "fit": {
+    "k": 6.916554969523078,
+    "T": 30.00396480694555,
+    "theta": 1.2086147590077192
+   },
+   "readings": [
+    [
+     0.5,
+     -6,
+     -120
+    ],
+    [
+     0.75,
+     -11,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c07",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 1.15,
+    "Ki": 0.482,
+    "Kd": 1.82,
+    "Tf": 0.159
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 15.885714285714286,
+   "fit": {
+    "k": 6.916554969523078,
+    "T": 30.00396480694555,
+    "theta": 1.2086147590077192
+   },
+   "readings": [
+    [
+     0.5,
+     -6,
+     -120
+    ],
+    [
+     0.75,
+     -11,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c07",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 2.58,
+    "Ki": 0.246,
+    "Kd": 1.95,
+    "Tf": 0.0755
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 10.807142857142859,
+   "fit": {
+    "k": 6.916554969523078,
+    "T": 30.00396480694555,
+    "theta": 1.2086147590077192
+   },
+   "readings": [
+    [
+     0.5,
+     -6,
+     -120
+    ],
+    [
+     0.75,
+     -11,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c07",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 2.1,
+    "Ki": 0.255,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 9.6,
+   "fit": {
+    "k": 6.916554969523078,
+    "T": 30.00396480694555,
+    "theta": 1.2086147590077192
+   },
+   "readings": [
+    [
+     0.5,
+     -6,
+     -120
+    ],
+    [
+     0.75,
+     -11,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c07",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 2.44,
+    "Ki": 0.0798,
+    "Kd": 1.45,
+    "Tf": 0.0592
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 48.42857142857143,
+   "fit": {
+    "k": 6.916554969523078,
+    "T": 30.00396480694555,
+    "theta": 1.2086147590077192
+   },
+   "readings": [
+    [
+     0.5,
+     -6,
+     -120
+    ],
+    [
+     0.75,
+     -11,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c08",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 70.2,
+    "Ki": 5.66,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.3076923076923077,
+   "fit": {
+    "k": 0.2756392490157151,
+    "T": 60.0,
+    "theta": 1.5510311665577656
+   },
+   "readings": [
+    [
+     0.5,
+     -39,
+     -140
+    ],
+    [
+     0.75,
+     -46,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c08",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 46.2,
+    "Ki": 2.91,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.186813186813187,
+   "fit": {
+    "k": 0.2756392490157151,
+    "T": 60.0,
+    "theta": 1.5510311665577656
+   },
+   "readings": [
+    [
+     0.5,
+     -39,
+     -140
+    ],
+    [
+     0.75,
+     -46,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c08",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 63.9,
+    "Ki": 6.4,
+    "Kd": 0.0,
+    "Tf": 0.077
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.3945054945054944,
+   "fit": {
+    "k": 0.2756392490157151,
+    "T": 60.0,
+    "theta": 1.5510311665577656
+   },
+   "readings": [
+    [
+     0.5,
+     -39,
+     -140
+    ],
+    [
+     0.75,
+     -46,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c08",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 100.0,
+    "Ki": 43.5,
+    "Kd": 7.67,
+    "Tf": 0.0768
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 0.2756392490157151,
+    "T": 60.0,
+    "theta": 1.5510311665577656
+   },
+   "readings": [
+    [
+     0.5,
+     -39,
+     -140
+    ],
+    [
+     0.75,
+     -46,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c08",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 44.6,
+    "Ki": 14.5,
+    "Kd": 31.8,
+    "Tf": 0.205
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 3.5225274725274724,
+   "fit": {
+    "k": 0.2756392490157151,
+    "T": 60.0,
+    "theta": 1.5510311665577656
+   },
+   "readings": [
+    [
+     0.5,
+     -39,
+     -140
+    ],
+    [
+     0.75,
+     -46,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c08",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 100.0,
+    "Ki": 7.42,
+    "Kd": 9.74,
+    "Tf": 0.0975
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.0873626373626373,
+   "fit": {
+    "k": 0.2756392490157151,
+    "T": 60.0,
+    "theta": 1.5510311665577656
+   },
+   "readings": [
+    [
+     0.5,
+     -39,
+     -140
+    ],
+    [
+     0.75,
+     -46,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c08",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 76.2,
+    "Ki": 6.67,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.2664835164835166,
+   "fit": {
+    "k": 0.2756392490157151,
+    "T": 60.0,
+    "theta": 1.5510311665577656
+   },
+   "readings": [
+    [
+     0.5,
+     -39,
+     -140
+    ],
+    [
+     0.75,
+     -46,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c08",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 100.0,
+    "Ki": 3.12,
+    "Kd": 7.65,
+    "Tf": 0.0766
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.3846153846153846,
+   "fit": {
+    "k": 0.2756392490157151,
+    "T": 60.0,
+    "theta": 1.5510311665577656
+   },
+   "readings": [
+    [
+     0.5,
+     -39,
+     -140
+    ],
+    [
+     0.75,
+     -46,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c09",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 0.167,
+    "Ki": 0.058,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 2.743278222402896,
+    "T": 2.874101788465707,
+    "theta": 3.144582404896252
+   },
+   "readings": [
+    [
+     0.5,
+     9,
+     -90
+    ],
+    [
+     1.0,
+     -6,
+     80
+    ]
+   ]
+  },
+  {
+   "task": "c09",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.0882,
+    "Ki": 0.0302,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 2.743278222402896,
+    "T": 2.874101788465707,
+    "theta": 3.144582404896252
+   },
+   "readings": [
+    [
+     0.5,
+     9,
+     -90
+    ],
+    [
+     1.0,
+     -6,
+     80
+    ]
+   ]
+  },
+  {
+   "task": "c09",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 0.223,
+    "Ki": 0.0684,
+    "Kd": 0.264,
+    "Tf": 0.118
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 2.743278222402896,
+    "T": 2.874101788465707,
+    "theta": 3.144582404896252
+   },
+   "readings": [
+    [
+     0.5,
+     9,
+     -90
+    ],
+    [
+     1.0,
+     -6,
+     80
+    ]
+   ]
+  },
+  {
+   "task": "c09",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 0.466,
+    "Ki": 0.0972,
+    "Kd": 0.559,
+    "Tf": 0.12
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 2.743278222402896,
+    "T": 2.874101788465707,
+    "theta": 3.144582404896252
+   },
+   "readings": [
+    [
+     0.5,
+     9,
+     -90
+    ],
+    [
+     1.0,
+     -6,
+     80
+    ]
+   ]
+  },
+  {
+   "task": "c09",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 0.155,
+    "Ki": 0.0324,
+    "Kd": 0.497,
+    "Tf": 0.32
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 2.743278222402896,
+    "T": 2.874101788465707,
+    "theta": 3.144582404896252
+   },
+   "readings": [
+    [
+     0.5,
+     9,
+     -90
+    ],
+    [
+     1.0,
+     -6,
+     80
+    ]
+   ]
+  },
+  {
+   "task": "c09",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 0.35,
+    "Ki": 0.0166,
+    "Kd": 0.532,
+    "Tf": 0.152
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 2.743278222402896,
+    "T": 2.874101788465707,
+    "theta": 3.144582404896252
+   },
+   "readings": [
+    [
+     0.5,
+     9,
+     -90
+    ],
+    [
+     1.0,
+     -6,
+     80
+    ]
+   ]
+  },
+  {
+   "task": "c09",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 0.257,
+    "Ki": 0.0894,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 2.743278222402896,
+    "T": 2.874101788465707,
+    "theta": 3.144582404896252
+   },
+   "readings": [
+    [
+     0.5,
+     9,
+     -90
+    ],
+    [
+     1.0,
+     -6,
+     80
+    ]
+   ]
+  },
+  {
+   "task": "c09",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 0.344,
+    "Ki": 0.0773,
+    "Kd": 0.349,
+    "Tf": 0.102
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 2.743278222402896,
+    "T": 2.874101788465707,
+    "theta": 3.144582404896252
+   },
+   "readings": [
+    [
+     0.5,
+     9,
+     -90
+    ],
+    [
+     1.0,
+     -6,
+     80
+    ]
+   ]
+  },
+  {
+   "task": "c10",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 2.04,
+    "Ki": 0.263,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.9892473118279569,
+   "fit": {
+    "k": 0.6442273152154842,
+    "T": 7.774418834514887,
+    "theta": 2.954471617454568
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -160
+    ],
+    [
+     0.167,
+     -8,
+     -80
+    ]
+   ]
+  },
+  {
+   "task": "c10",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.847,
+    "Ki": 0.123,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.9198924731182794,
+   "fit": {
+    "k": 0.6442273152154842,
+    "T": 7.774418834514887,
+    "theta": 2.954471617454568
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -160
+    ],
+    [
+     0.167,
+     -8,
+     -80
+    ]
+   ]
+  },
+  {
+   "task": "c10",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 2.15,
+    "Ki": 0.367,
+    "Kd": 2.85,
+    "Tf": 0.133
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.4763440860215054,
+   "fit": {
+    "k": 0.6442273152154842,
+    "T": 7.774418834514887,
+    "theta": 2.954471617454568
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -160
+    ],
+    [
+     0.167,
+     -8,
+     -80
+    ]
+   ]
+  },
+  {
+   "task": "c10",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 4.46,
+    "Ki": 0.856,
+    "Kd": 5.81,
+    "Tf": 0.13
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.2344086021505376,
+   "fit": {
+    "k": 0.6442273152154842,
+    "T": 7.774418834514887,
+    "theta": 2.954471617454568
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -160
+    ],
+    [
+     0.167,
+     -8,
+     -80
+    ]
+   ]
+  },
+  {
+   "task": "c10",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 1.49,
+    "Ki": 0.285,
+    "Kd": 5.17,
+    "Tf": 0.347
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 2.1338709677419354,
+   "fit": {
+    "k": 0.6442273152154842,
+    "T": 7.774418834514887,
+    "theta": 2.954471617454568
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -160
+    ],
+    [
+     0.167,
+     -8,
+     -80
+    ]
+   ]
+  },
+  {
+   "task": "c10",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 3.35,
+    "Ki": 0.146,
+    "Kd": 5.54,
+    "Tf": 0.165
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 4.156989247311827,
+   "fit": {
+    "k": 0.6442273152154842,
+    "T": 7.774418834514887,
+    "theta": 2.954471617454568
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -160
+    ],
+    [
+     0.167,
+     -8,
+     -80
+    ]
+   ]
+  },
+  {
+   "task": "c10",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 3.15,
+    "Ki": 0.405,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.489784946236559,
+   "fit": {
+    "k": 0.6442273152154842,
+    "T": 7.774418834514887,
+    "theta": 2.954471617454568
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -160
+    ],
+    [
+     0.167,
+     -8,
+     -80
+    ]
+   ]
+  },
+  {
+   "task": "c10",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 3.24,
+    "Ki": 0.35,
+    "Kd": 4.02,
+    "Tf": 0.124
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 0.8413978494623655,
+   "fit": {
+    "k": 0.6442273152154842,
+    "T": 7.774418834514887,
+    "theta": 2.954471617454568
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -160
+    ],
+    [
+     0.167,
+     -8,
+     -80
+    ]
+   ]
+  },
+  {
+   "task": "c11",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 1.45,
+    "Ki": 0.454,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.891954022988506,
+   "fit": {
+    "k": 0.5772064798860943,
+    "T": 3.197463696878475,
+    "theta": 1.9094035136838723
+   },
+   "readings": [
+    [
+     0.5,
+     -10,
+     -110
+    ],
+    [
+     0.818,
+     -14,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c11",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.596,
+    "Ki": 0.199,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 4.250574712643679,
+   "fit": {
+    "k": 0.5772064798860943,
+    "T": 3.197463696878475,
+    "theta": 1.9094035136838723
+   },
+   "readings": [
+    [
+     0.5,
+     -10,
+     -110
+    ],
+    [
+     0.818,
+     -14,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c11",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 1.65,
+    "Ki": 0.581,
+    "Kd": 1.34,
+    "Tf": 0.081
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.003448275862069,
+   "fit": {
+    "k": 0.5772064798860943,
+    "T": 3.197463696878475,
+    "theta": 1.9094035136838723
+   },
+   "readings": [
+    [
+     0.5,
+     -10,
+     -110
+    ],
+    [
+     0.818,
+     -14,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c11",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 3.43,
+    "Ki": 1.07,
+    "Kd": 2.74,
+    "Tf": 0.0798
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.281609195402299,
+   "fit": {
+    "k": 0.5772064798860943,
+    "T": 3.197463696878475,
+    "theta": 1.9094035136838723
+   },
+   "readings": [
+    [
+     0.5,
+     -10,
+     -110
+    ],
+    [
+     0.818,
+     -14,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c11",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 1.14,
+    "Ki": 0.358,
+    "Kd": 2.43,
+    "Tf": 0.213
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.0689655172413794,
+   "fit": {
+    "k": 0.5772064798860943,
+    "T": 3.197463696878475,
+    "theta": 1.9094035136838723
+   },
+   "readings": [
+    [
+     0.5,
+     -10,
+     -110
+    ],
+    [
+     0.818,
+     -14,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c11",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 2.57,
+    "Ki": 0.183,
+    "Kd": 2.61,
+    "Tf": 0.101
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 8.197701149425287,
+   "fit": {
+    "k": 0.5772064798860943,
+    "T": 3.197463696878475,
+    "theta": 1.9094035136838723
+   },
+   "readings": [
+    [
+     0.5,
+     -10,
+     -110
+    ],
+    [
+     0.818,
+     -14,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c11",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 2.24,
+    "Ki": 0.699,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.0091954022988507,
+   "fit": {
+    "k": 0.5772064798860943,
+    "T": 3.197463696878475,
+    "theta": 1.9094035136838723
+   },
+   "readings": [
+    [
+     0.5,
+     -10,
+     -110
+    ],
+    [
+     0.818,
+     -14,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c11",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 2.51,
+    "Ki": 0.605,
+    "Kd": 1.85,
+    "Tf": 0.0735
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.6839080459770117,
+   "fit": {
+    "k": 0.5772064798860943,
+    "T": 3.197463696878475,
+    "theta": 1.9094035136838723
+   },
+   "readings": [
+    [
+     0.5,
+     -10,
+     -110
+    ],
+    [
+     0.818,
+     -14,
+     -160
+    ]
+   ]
+  },
+  {
+   "task": "c12",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 0.257,
+    "Ki": 0.501,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.1714285714285715,
+   "fit": {
+    "k": 2.0592355534196143,
+    "T": 0.5127778540927468,
+    "theta": 0.4842484565570429
+   },
+   "readings": [
+    [
+     0.5,
+     6,
+     -30
+    ],
+    [
+     3.0,
+     1,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c12",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.124,
+    "Ki": 0.245,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.9392857142857143,
+   "fit": {
+    "k": 2.0592355534196143,
+    "T": 0.5127778540927468,
+    "theta": 0.4842484565570429
+   },
+   "readings": [
+    [
+     0.5,
+     6,
+     -30
+    ],
+    [
+     3.0,
+     1,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c12",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 0.329,
+    "Ki": 0.602,
+    "Kd": 0.062,
+    "Tf": 0.02
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.3142857142857145,
+   "fit": {
+    "k": 2.0592355534196143,
+    "T": 0.5127778540927468,
+    "theta": 0.4842484565570429
+   },
+   "readings": [
+    [
+     0.5,
+     6,
+     -30
+    ],
+    [
+     3.0,
+     1,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c12",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 0.685,
+    "Ki": 0.905,
+    "Kd": 0.13,
+    "Tf": 0.02
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.9857142857142857,
+   "fit": {
+    "k": 2.0592355534196143,
+    "T": 0.5127778540927468,
+    "theta": 0.4842484565570429
+   },
+   "readings": [
+    [
+     0.5,
+     6,
+     -30
+    ],
+    [
+     3.0,
+     1,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c12",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 0.228,
+    "Ki": 0.302,
+    "Kd": 0.115,
+    "Tf": 0.0505
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.7214285714285715,
+   "fit": {
+    "k": 2.0592355534196143,
+    "T": 0.5127778540927468,
+    "theta": 0.4842484565570429
+   },
+   "readings": [
+    [
+     0.5,
+     6,
+     -30
+    ],
+    [
+     3.0,
+     1,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c12",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 0.514,
+    "Ki": 0.154,
+    "Kd": 0.123,
+    "Tf": 0.024
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 6.5,
+   "fit": {
+    "k": 2.0592355534196143,
+    "T": 0.5127778540927468,
+    "theta": 0.4842484565570429
+   },
+   "readings": [
+    [
+     0.5,
+     6,
+     -30
+    ],
+    [
+     3.0,
+     1,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c12",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 0.396,
+    "Ki": 0.773,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.2964285714285715,
+   "fit": {
+    "k": 2.0592355534196143,
+    "T": 0.5127778540927468,
+    "theta": 0.4842484565570429
+   },
+   "readings": [
+    [
+     0.5,
+     6,
+     -30
+    ],
+    [
+     3.0,
+     1,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c12",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 0.505,
+    "Ki": 0.669,
+    "Kd": 0.083,
+    "Tf": 0.02
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.6928571428571428,
+   "fit": {
+    "k": 2.0592355534196143,
+    "T": 0.5127778540927468,
+    "theta": 0.4842484565570429
+   },
+   "readings": [
+    [
+     0.5,
+     6,
+     -30
+    ],
+    [
+     3.0,
+     1,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c13",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 0.974,
+    "Ki": 0.321,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.672,
+   "fit": {
+    "k": 1.7947871528402863,
+    "T": 3.0314742502209366,
+    "theta": 0.8666512842415154
+   },
+   "readings": [
+    [
+     0.5,
+     0,
+     -80
+    ],
+    [
+     1.12,
+     -6,
+     -130
+    ]
+   ]
+  },
+  {
+   "task": "c13",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.429,
+    "Ki": 0.168,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.2640000000000002,
+   "fit": {
+    "k": 1.7947871528402863,
+    "T": 3.0314742502209366,
+    "theta": 0.8666512842415154
+   },
+   "readings": [
+    [
+     0.5,
+     0,
+     -80
+    ],
+    [
+     1.12,
+     -6,
+     -130
+    ]
+   ]
+  },
+  {
+   "task": "c13",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 0.988,
+    "Ki": 0.481,
+    "Kd": 0.394,
+    "Tf": 0.0399
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.634,
+   "fit": {
+    "k": 1.7947871528402863,
+    "T": 3.0314742502209366,
+    "theta": 0.8666512842415154
+   },
+   "readings": [
+    [
+     0.5,
+     0,
+     -80
+    ],
+    [
+     1.12,
+     -6,
+     -130
+    ]
+   ]
+  },
+  {
+   "task": "c13",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 2.06,
+    "Ki": 1.31,
+    "Kd": 0.807,
+    "Tf": 0.0393
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 0.828,
+   "fit": {
+    "k": 1.7947871528402863,
+    "T": 3.0314742502209366,
+    "theta": 0.8666512842415154
+   },
+   "readings": [
+    [
+     0.5,
+     0,
+     -80
+    ],
+    [
+     1.12,
+     -6,
+     -130
+    ]
+   ]
+  },
+  {
+   "task": "c13",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 0.685,
+    "Ki": 0.436,
+    "Kd": 0.717,
+    "Tf": 0.105
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.262,
+   "fit": {
+    "k": 1.7947871528402863,
+    "T": 3.0314742502209366,
+    "theta": 0.8666512842415154
+   },
+   "readings": [
+    [
+     0.5,
+     0,
+     -80
+    ],
+    [
+     1.12,
+     -6,
+     -130
+    ]
+   ]
+  },
+  {
+   "task": "c13",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 1.54,
+    "Ki": 0.223,
+    "Kd": 0.768,
+    "Tf": 0.0498
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 4.108,
+   "fit": {
+    "k": 1.7947871528402863,
+    "T": 3.0314742502209366,
+    "theta": 0.8666512842415154
+   },
+   "readings": [
+    [
+     0.5,
+     0,
+     -80
+    ],
+    [
+     1.12,
+     -6,
+     -130
+    ]
+   ]
+  },
+  {
+   "task": "c13",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 1.5,
+    "Ki": 0.496,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.6420000000000001,
+   "fit": {
+    "k": 1.7947871528402863,
+    "T": 3.0314742502209366,
+    "theta": 0.8666512842415154
+   },
+   "readings": [
+    [
+     0.5,
+     0,
+     -80
+    ],
+    [
+     1.12,
+     -6,
+     -130
+    ]
+   ]
+  },
+  {
+   "task": "c13",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 1.49,
+    "Ki": 0.429,
+    "Kd": 0.563,
+    "Tf": 0.0379
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.322,
+   "fit": {
+    "k": 1.7947871528402863,
+    "T": 3.0314742502209366,
+    "theta": 0.8666512842415154
+   },
+   "readings": [
+    [
+     0.5,
+     0,
+     -80
+    ],
+    [
+     1.12,
+     -6,
+     -130
+    ]
+   ]
+  },
+  {
+   "task": "c14",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 0.615,
+    "Ki": 0.113,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 6.700849858356941,
+   "fit": {
+    "k": 0.3575103846078641,
+    "T": 5.4490778073872805,
+    "theta": 12.399165369916052
+   },
+   "readings": [
+    [
+     0.5,
+     -15,
+     -50
+    ],
+    [
+     1.8,
+     -32,
+     80
+    ]
+   ]
+  },
+  {
+   "task": "c14",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.589,
+    "Ki": 0.0862,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 0.3575103846078641,
+    "T": 5.4490778073872805,
+    "theta": 12.399165369916052
+   },
+   "readings": [
+    [
+     0.5,
+     -15,
+     -50
+    ],
+    [
+     1.8,
+     -32,
+     80
+    ]
+   ]
+  },
+  {
+   "task": "c14",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 1.11,
+    "Ki": 0.125,
+    "Kd": 4.1,
+    "Tf": 0.368
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 0.3575103846078641,
+    "T": 5.4490778073872805,
+    "theta": 12.399165369916052
+   },
+   "readings": [
+    [
+     0.5,
+     -15,
+     -50
+    ],
+    [
+     1.8,
+     -32,
+     80
+    ]
+   ]
+  },
+  {
+   "task": "c14",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 2.41,
+    "Ki": 0.145,
+    "Kd": 10.0,
+    "Tf": 0.416
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 0.3575103846078641,
+    "T": 5.4490778073872805,
+    "theta": 12.399165369916052
+   },
+   "readings": [
+    [
+     0.5,
+     -15,
+     -50
+    ],
+    [
+     1.8,
+     -32,
+     80
+    ]
+   ]
+  },
+  {
+   "task": "c14",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 0.803,
+    "Ki": 0.0483,
+    "Kd": 8.9,
+    "Tf": 1.11
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 0.3575103846078641,
+    "T": 5.4490778073872805,
+    "theta": 12.399165369916052
+   },
+   "readings": [
+    [
+     0.5,
+     -15,
+     -50
+    ],
+    [
+     1.8,
+     -32,
+     80
+    ]
+   ]
+  },
+  {
+   "task": "c14",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 1.81,
+    "Ki": 0.0247,
+    "Kd": 9.54,
+    "Tf": 0.528
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 0.3575103846078641,
+    "T": 5.4490778073872805,
+    "theta": 12.399165369916052
+   },
+   "readings": [
+    [
+     0.5,
+     -15,
+     -50
+    ],
+    [
+     1.8,
+     -32,
+     80
+    ]
+   ]
+  },
+  {
+   "task": "c14",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 0.948,
+    "Ki": 0.174,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 4.509631728045326,
+   "fit": {
+    "k": 0.3575103846078641,
+    "T": 5.4490778073872805,
+    "theta": 12.399165369916052
+   },
+   "readings": [
+    [
+     0.5,
+     -15,
+     -50
+    ],
+    [
+     1.8,
+     -32,
+     80
+    ]
+   ]
+  },
+  {
+   "task": "c14",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 1.96,
+    "Ki": 0.168,
+    "Kd": 5.68,
+    "Tf": 0.29
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": null,
+   "fit": {
+    "k": 0.3575103846078641,
+    "T": 5.4490778073872805,
+    "theta": 12.399165369916052
+   },
+   "readings": [
+    [
+     0.5,
+     -15,
+     -50
+    ],
+    [
+     1.8,
+     -32,
+     80
+    ]
+   ]
+  },
+  {
+   "task": "c15",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 0.126,
+    "Ki": 0.209,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.8542857142857143,
+   "fit": {
+    "k": 4.642165666814458,
+    "T": 0.6017061863314629,
+    "theta": 0.5154082940215824
+   },
+   "readings": [
+    [
+     0.5,
+     13,
+     -30
+    ],
+    [
+     3.0,
+     7,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c15",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.0578,
+    "Ki": 0.0983,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.8885714285714286,
+   "fit": {
+    "k": 4.642165666814458,
+    "T": 0.6017061863314629,
+    "theta": 0.5154082940215824
+   },
+   "readings": [
+    [
+     0.5,
+     13,
+     -30
+    ],
+    [
+     3.0,
+     7,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c15",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 0.156,
+    "Ki": 0.254,
+    "Kd": 0.032,
+    "Tf": 0.0205
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.0571428571428572,
+   "fit": {
+    "k": 4.642165666814458,
+    "T": 0.6017061863314629,
+    "theta": 0.5154082940215824
+   },
+   "readings": [
+    [
+     0.5,
+     13,
+     -30
+    ],
+    [
+     3.0,
+     7,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c15",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 0.325,
+    "Ki": 0.398,
+    "Kd": 0.0666,
+    "Tf": 0.0205
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.9028571428571429,
+   "fit": {
+    "k": 4.642165666814458,
+    "T": 0.6017061863314629,
+    "theta": 0.5154082940215824
+   },
+   "readings": [
+    [
+     0.5,
+     13,
+     -30
+    ],
+    [
+     3.0,
+     7,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c15",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 0.108,
+    "Ki": 0.133,
+    "Kd": 0.0592,
+    "Tf": 0.0545
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.422857142857143,
+   "fit": {
+    "k": 4.642165666814458,
+    "T": 0.6017061863314629,
+    "theta": 0.5154082940215824
+   },
+   "readings": [
+    [
+     0.5,
+     13,
+     -30
+    ],
+    [
+     3.0,
+     7,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c15",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 0.244,
+    "Ki": 0.0678,
+    "Kd": 0.0634,
+    "Tf": 0.026
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 5.442857142857143,
+   "fit": {
+    "k": 4.642165666814458,
+    "T": 0.6017061863314629,
+    "theta": 0.5154082940215824
+   },
+   "readings": [
+    [
+     0.5,
+     13,
+     -30
+    ],
+    [
+     3.0,
+     7,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c15",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 0.194,
+    "Ki": 0.322,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.3828571428571428,
+   "fit": {
+    "k": 4.642165666814458,
+    "T": 0.6017061863314629,
+    "theta": 0.5154082940215824
+   },
+   "readings": [
+    [
+     0.5,
+     13,
+     -30
+    ],
+    [
+     3.0,
+     7,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c15",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 0.239,
+    "Ki": 0.279,
+    "Kd": 0.0432,
+    "Tf": 0.02
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.6857142857142857,
+   "fit": {
+    "k": 4.642165666814458,
+    "T": 0.6017061863314629,
+    "theta": 0.5154082940215824
+   },
+   "readings": [
+    [
+     0.5,
+     13,
+     -30
+    ],
+    [
+     3.0,
+     7,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c16",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 3.31,
+    "Ki": 0.335,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.7695906432748537,
+   "fit": {
+    "k": 2.8159141429194277,
+    "T": 22.983700509808564,
+    "theta": 1.2340012869067205
+   },
+   "readings": [
+    [
+     0.5,
+     -12,
+     -120
+    ],
+    [
+     0.75,
+     -16,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c16",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 2.05,
+    "Ki": 0.203,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.48245614035087714,
+   "fit": {
+    "k": 2.8159141429194277,
+    "T": 22.983700509808564,
+    "theta": 1.2340012869067205
+   },
+   "readings": [
+    [
+     0.5,
+     -12,
+     -120
+    ],
+    [
+     0.75,
+     -16,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c16",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 3.05,
+    "Ki": 0.462,
+    "Kd": 1.85,
+    "Tf": 0.0607
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.8812865497076022,
+   "fit": {
+    "k": 2.8159141429194277,
+    "T": 22.983700509808564,
+    "theta": 1.2340012869067205
+   },
+   "readings": [
+    [
+     0.5,
+     -12,
+     -120
+    ],
+    [
+     0.75,
+     -16,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c16",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 6.37,
+    "Ki": 2.64,
+    "Kd": 3.85,
+    "Tf": 0.0604
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.501169590643275,
+   "fit": {
+    "k": 2.8159141429194277,
+    "T": 22.983700509808564,
+    "theta": 1.2340012869067205
+   },
+   "readings": [
+    [
+     0.5,
+     -12,
+     -120
+    ],
+    [
+     0.75,
+     -16,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c16",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 2.12,
+    "Ki": 0.879,
+    "Kd": 3.42,
+    "Tf": 0.161
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.9871345029239762,
+   "fit": {
+    "k": 2.8159141429194277,
+    "T": 22.983700509808564,
+    "theta": 1.2340012869067205
+   },
+   "readings": [
+    [
+     0.5,
+     -12,
+     -120
+    ],
+    [
+     0.75,
+     -16,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c16",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 4.78,
+    "Ki": 0.449,
+    "Kd": 3.67,
+    "Tf": 0.0767
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.5526315789473684,
+   "fit": {
+    "k": 2.8159141429194277,
+    "T": 22.983700509808564,
+    "theta": 1.2340012869067205
+   },
+   "readings": [
+    [
+     0.5,
+     -12,
+     -120
+    ],
+    [
+     0.75,
+     -16,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c16",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 3.87,
+    "Ki": 0.46,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.7058479532163743,
+   "fit": {
+    "k": 2.8159141429194277,
+    "T": 22.983700509808564,
+    "theta": 1.2340012869067205
+   },
+   "readings": [
+    [
+     0.5,
+     -12,
+     -120
+    ],
+    [
+     0.75,
+     -16,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c16",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 4.53,
+    "Ki": 0.192,
+    "Kd": 2.72,
+    "Tf": 0.0601
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.5146198830409356,
+   "fit": {
+    "k": 2.8159141429194277,
+    "T": 22.983700509808564,
+    "theta": 1.2340012869067205
+   },
+   "readings": [
+    [
+     0.5,
+     -12,
+     -120
+    ],
+    [
+     0.75,
+     -16,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c17",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 39.9,
+    "Ki": 2.3,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.168867924528302,
+   "fit": {
+    "k": 0.24814610753855476,
+    "T": 42.807865358245685,
+    "theta": 2.16303742193529
+   },
+   "readings": [
+    [
+     0.5,
+     -40,
+     -150
+    ],
+    [
+     0.167,
+     -28,
+     -100
+    ]
+   ]
+  },
+  {
+   "task": "c17",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 24.9,
+    "Ki": 1.38,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.4702830188679246,
+   "fit": {
+    "k": 0.24814610753855476,
+    "T": 42.807865358245685,
+    "theta": 2.16303742193529
+   },
+   "readings": [
+    [
+     0.5,
+     -40,
+     -150
+    ],
+    [
+     0.167,
+     -28,
+     -100
+    ]
+   ]
+  },
+  {
+   "task": "c17",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 36.7,
+    "Ki": 3.11,
+    "Kd": 17.4,
+    "Tf": 0.107
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.9103773584905661,
+   "fit": {
+    "k": 0.24814610753855476,
+    "T": 42.807865358245685,
+    "theta": 2.16303742193529
+   },
+   "readings": [
+    [
+     0.5,
+     -40,
+     -150
+    ],
+    [
+     0.167,
+     -28,
+     -100
+    ]
+   ]
+  },
+  {
+   "task": "c17",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 76.7,
+    "Ki": 18.1,
+    "Kd": 0.0,
+    "Tf": 0.106
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 4.537264150943396,
+   "fit": {
+    "k": 0.24814610753855476,
+    "T": 42.807865358245685,
+    "theta": 2.16303742193529
+   },
+   "readings": [
+    [
+     0.5,
+     -40,
+     -150
+    ],
+    [
+     0.167,
+     -28,
+     -100
+    ]
+   ]
+  },
+  {
+   "task": "c17",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 25.6,
+    "Ki": 6.03,
+    "Kd": 49.3,
+    "Tf": 0.283
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 2.4316037735849054,
+   "fit": {
+    "k": 0.24814610753855476,
+    "T": 42.807865358245685,
+    "theta": 2.16303742193529
+   },
+   "readings": [
+    [
+     0.5,
+     -40,
+     -150
+    ],
+    [
+     0.167,
+     -28,
+     -100
+    ]
+   ]
+  },
+  {
+   "task": "c17",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 57.5,
+    "Ki": 3.08,
+    "Kd": 19.2,
+    "Tf": 0.135
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.9617924528301888,
+   "fit": {
+    "k": 0.24814610753855476,
+    "T": 42.807865358245685,
+    "theta": 2.16303742193529
+   },
+   "readings": [
+    [
+     0.5,
+     -40,
+     -150
+    ],
+    [
+     0.167,
+     -28,
+     -100
+    ]
+   ]
+  },
+  {
+   "task": "c17",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 46.7,
+    "Ki": 3.16,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.0632075471698113,
+   "fit": {
+    "k": 0.24814610753855476,
+    "T": 42.807865358245685,
+    "theta": 2.16303742193529
+   },
+   "readings": [
+    [
+     0.5,
+     -40,
+     -150
+    ],
+    [
+     0.167,
+     -28,
+     -100
+    ]
+   ]
+  },
+  {
+   "task": "c17",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 61.0,
+    "Ki": 1.39,
+    "Kd": 0.0,
+    "Tf": 0.105
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 3.2108490566037733,
+   "fit": {
+    "k": 0.24814610753855476,
+    "T": 42.807865358245685,
+    "theta": 2.16303742193529
+   },
+   "readings": [
+    [
+     0.5,
+     -40,
+     -150
+    ],
+    [
+     0.167,
+     -28,
+     -100
+    ]
+   ]
+  },
+  {
+   "task": "c18",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 6.62,
+    "Ki": 2.11,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": true,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 0.8833333333333333,
+   "fit": {
+    "k": 0.13496240524469144,
+    "T": 3.141147831894322,
+    "theta": 1.757061004554038
+   },
+   "readings": [
+    [
+     0.5,
+     -23,
+     -110
+    ],
+    [
+     0.818,
+     -26,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c18",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 2.7,
+    "Ki": 0.924,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 1.3354166666666667,
+   "fit": {
+    "k": 0.13496240524469144,
+    "T": 3.141147831894322,
+    "theta": 1.757061004554038
+   },
+   "readings": [
+    [
+     0.5,
+     -23,
+     -110
+    ],
+    [
+     0.818,
+     -26,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c18",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 7.44,
+    "Ki": 2.73,
+    "Kd": 5.6,
+    "Tf": 0.0752
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.0472222222222223,
+   "fit": {
+    "k": 0.13496240524469144,
+    "T": 3.141147831894322,
+    "theta": 1.757061004554038
+   },
+   "readings": [
+    [
+     0.5,
+     -23,
+     -110
+    ],
+    [
+     0.818,
+     -26,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c18",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 15.5,
+    "Ki": 5.22,
+    "Kd": 11.5,
+    "Tf": 0.0741
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": true,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 0.8576388888888888,
+   "fit": {
+    "k": 0.13496240524469144,
+    "T": 3.141147831894322,
+    "theta": 1.757061004554038
+   },
+   "readings": [
+    [
+     0.5,
+     -23,
+     -110
+    ],
+    [
+     0.818,
+     -26,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c18",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 5.15,
+    "Ki": 1.74,
+    "Kd": 10.2,
+    "Tf": 0.198
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.6312499999999999,
+   "fit": {
+    "k": 0.13496240524469144,
+    "T": 3.141147831894322,
+    "theta": 1.757061004554038
+   },
+   "readings": [
+    [
+     0.5,
+     -23,
+     -110
+    ],
+    [
+     0.818,
+     -26,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c18",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 11.6,
+    "Ki": 0.889,
+    "Kd": 10.9,
+    "Tf": 0.0941
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 3.572916666666667,
+   "fit": {
+    "k": 0.13496240524469144,
+    "T": 3.141147831894322,
+    "theta": 1.757061004554038
+   },
+   "readings": [
+    [
+     0.5,
+     -23,
+     -110
+    ],
+    [
+     0.818,
+     -26,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c18",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 10.2,
+    "Ki": 3.25,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.0854166666666667,
+   "fit": {
+    "k": 0.13496240524469144,
+    "T": 3.141147831894322,
+    "theta": 1.757061004554038
+   },
+   "readings": [
+    [
+     0.5,
+     -23,
+     -110
+    ],
+    [
+     0.818,
+     -26,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c18",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 11.3,
+    "Ki": 2.81,
+    "Kd": 7.76,
+    "Tf": 0.0687
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": true,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 0.44027777777777777,
+   "fit": {
+    "k": 0.13496240524469144,
+    "T": 3.141147831894322,
+    "theta": 1.757061004554038
+   },
+   "readings": [
+    [
+     0.5,
+     -23,
+     -110
+    ],
+    [
+     0.818,
+     -26,
+     -150
+    ]
+   ]
+  },
+  {
+   "task": "c19",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 7.21,
+    "Ki": 0.998,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.994871794871795,
+   "fit": {
+    "k": 0.6183708868653448,
+    "T": 8.055684083245973,
+    "theta": 0.9034410574555428
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -100
+    ],
+    [
+     0.9,
+     -22,
+     -130
+    ]
+   ]
+  },
+  {
+   "task": "c19",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 3.98,
+    "Ki": 0.774,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.4282051282051285,
+   "fit": {
+    "k": 0.6183708868653448,
+    "T": 8.055684083245973,
+    "theta": 0.9034410574555428
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -100
+    ],
+    [
+     0.9,
+     -22,
+     -130
+    ]
+   ]
+  },
+  {
+   "task": "c19",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 6.81,
+    "Ki": 1.89,
+    "Kd": 2.98,
+    "Tf": 0.0437
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.5487179487179485,
+   "fit": {
+    "k": 0.6183708868653448,
+    "T": 8.055684083245973,
+    "theta": 0.9034410574555428
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -100
+    ],
+    [
+     0.9,
+     -22,
+     -130
+    ]
+   ]
+  },
+  {
+   "task": "c19",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 14.2,
+    "Ki": 8.21,
+    "Kd": 6.15,
+    "Tf": 0.0433
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": false
+   },
+   "settling_ratio": 2.776923076923077,
+   "fit": {
+    "k": 0.6183708868653448,
+    "T": 8.055684083245973,
+    "theta": 0.9034410574555428
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -100
+    ],
+    [
+     0.9,
+     -22,
+     -130
+    ]
+   ]
+  },
+  {
+   "task": "c19",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 4.74,
+    "Ki": 2.74,
+    "Kd": 5.47,
+    "Tf": 0.115
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 4.51025641025641,
+   "fit": {
+    "k": 0.6183708868653448,
+    "T": 8.055684083245973,
+    "theta": 0.9034410574555428
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -100
+    ],
+    [
+     0.9,
+     -22,
+     -130
+    ]
+   ]
+  },
+  {
+   "task": "c19",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 10.7,
+    "Ki": 1.4,
+    "Kd": 5.86,
+    "Tf": 0.055
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.2153846153846155,
+   "fit": {
+    "k": 0.6183708868653448,
+    "T": 8.055684083245973,
+    "theta": 0.9034410574555428
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -100
+    ],
+    [
+     0.9,
+     -22,
+     -130
+    ]
+   ]
+  },
+  {
+   "task": "c19",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 9.61,
+    "Ki": 1.77,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.27948717948718,
+   "fit": {
+    "k": 0.6183708868653448,
+    "T": 8.055684083245973,
+    "theta": 0.9034410574555428
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -100
+    ],
+    [
+     0.9,
+     -22,
+     -130
+    ]
+   ]
+  },
+  {
+   "task": "c19",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 10.2,
+    "Ki": 1.19,
+    "Kd": 4.34,
+    "Tf": 0.0428
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.1025641025641026,
+   "fit": {
+    "k": 0.6183708868653448,
+    "T": 8.055684083245973,
+    "theta": 0.9034410574555428
+   },
+   "readings": [
+    [
+     0.5,
+     -16,
+     -100
+    ],
+    [
+     0.9,
+     -22,
+     -130
+    ]
+   ]
+  },
+  {
+   "task": "c20",
+   "K": 2,
+   "rule": "simc_pi",
+   "design": {
+    "Kp": 0.235,
+    "Ki": 0.0354,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.626666666666667,
+   "fit": {
+    "k": 10.969274791656531,
+    "T": 6.625409373113376,
+    "theta": 1.2863852483876637
+   },
+   "readings": [
+    [
+     0.5,
+     10,
+     -110
+    ],
+    [
+     0.818,
+     6,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c20",
+   "K": 2,
+   "rule": "amigo_pi",
+   "design": {
+    "Kp": 0.114,
+    "Ki": 0.0224,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.6599999999999997,
+   "fit": {
+    "k": 10.969274791656531,
+    "T": 6.625409373113376,
+    "theta": 1.2863852483876637
+   },
+   "readings": [
+    [
+     0.5,
+     10,
+     -110
+    ],
+    [
+     0.818,
+     6,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c20",
+   "K": 2,
+   "rule": "amigo_pid",
+   "design": {
+    "Kp": 0.23,
+    "Ki": 0.0598,
+    "Kd": 0.14,
+    "Tf": 0.0608
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.2755555555555556,
+   "fit": {
+    "k": 10.969274791656531,
+    "T": 6.625409373113376,
+    "theta": 1.2863852483876637
+   },
+   "readings": [
+    [
+     0.5,
+     10,
+     -110
+    ],
+    [
+     0.818,
+     6,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c20",
+   "K": 2,
+   "rule": "zn_pid",
+   "design": {
+    "Kp": 0.478,
+    "Ki": 0.199,
+    "Kd": 0.287,
+    "Tf": 0.0599
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": false,
+    "phase_margin": false
+   },
+   "settling_ratio": 1.66,
+   "fit": {
+    "k": 10.969274791656531,
+    "T": 6.625409373113376,
+    "theta": 1.2863852483876637
+   },
+   "readings": [
+    [
+     0.5,
+     10,
+     -110
+    ],
+    [
+     0.818,
+     6,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c20",
+   "K": 2,
+   "rule": "zn_noos",
+   "design": {
+    "Kp": 0.159,
+    "Ki": 0.0664,
+    "Kd": 0.255,
+    "Tf": 0.16
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 5.671111111111111,
+   "fit": {
+    "k": 10.969274791656531,
+    "T": 6.625409373113376,
+    "theta": 1.2863852483876637
+   },
+   "readings": [
+    [
+     0.5,
+     10,
+     -110
+    ],
+    [
+     0.818,
+     6,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c20",
+   "K": 2,
+   "rule": "tl_pid",
+   "design": {
+    "Kp": 0.358,
+    "Ki": 0.034,
+    "Kd": 0.273,
+    "Tf": 0.0761
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 5.797777777777778,
+   "fit": {
+    "k": 10.969274791656531,
+    "T": 6.625409373113376,
+    "theta": 1.2863852483876637
+   },
+   "readings": [
+    [
+     0.5,
+     10,
+     -110
+    ],
+    [
+     0.818,
+     6,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c20",
+   "K": 2,
+   "rule": "simc_pi_tuned",
+   "design": {
+    "Kp": 0.362,
+    "Ki": 0.0546,
+    "Kd": 0.0,
+    "Tf": 1.0
+   },
+   "success": false,
+   "meets": {
+    "overshoot": false,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 2.2777777777777777,
+   "fit": {
+    "k": 10.969274791656531,
+    "T": 6.625409373113376,
+    "theta": 1.2863852483876637
+   },
+   "readings": [
+    [
+     0.5,
+     10,
+     -110
+    ],
+    [
+     0.818,
+     6,
+     -140
+    ]
+   ]
+  },
+  {
+   "task": "c20",
+   "K": 2,
+   "rule": "imc_pid_tuned",
+   "design": {
+    "Kp": 0.343,
+    "Ki": 0.0472,
+    "Kd": 0.201,
+    "Tf": 0.0586
+   },
+   "success": false,
+   "meets": {
+    "overshoot": true,
+    "settling": false,
+    "gain_margin": true,
+    "phase_margin": true
+   },
+   "settling_ratio": 3.051111111111111,
+   "fit": {
+    "k": 10.969274791656531,
+    "T": 6.625409373113376,
+    "theta": 1.2863852483876637
+   },
+   "readings": [
+    [
+     0.5,
+     10,
+     -110
+    ],
+    [
+     0.818,
+     6,
+     -140
+    ]
+   ]
+  }
+ ],
+ "margin_selfcheck": 0.0005829317758525576
+}

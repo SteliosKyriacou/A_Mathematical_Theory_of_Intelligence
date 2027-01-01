@@ -1,0 +1,481 @@
+{
+ "n_plants": 11891,
+ "rows": [
+  {
+   "query": {
+    "type": "freq",
+    "w": 0.01
+   },
+   "distinct": 115,
+   "entropy_bits": 6.281466744421249
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 0.0133
+   },
+   "distinct": 123,
+   "entropy_bits": 6.563456852569452
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 0.0178
+   },
+   "distinct": 161,
+   "entropy_bits": 6.834438216709115
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 0.0237
+   },
+   "distinct": 196,
+   "entropy_bits": 7.120690873298175
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 0.0316
+   },
+   "distinct": 238,
+   "entropy_bits": 7.403237879693351
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 0.0422
+   },
+   "distinct": 294,
+   "entropy_bits": 7.6622626106019025
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 0.0562
+   },
+   "distinct": 364,
+   "entropy_bits": 7.914808306141763
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 0.075
+   },
+   "distinct": 427,
+   "entropy_bits": 8.161350214521004
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 0.1
+   },
+   "distinct": 518,
+   "entropy_bits": 8.41139604231308
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 0.133
+   },
+   "distinct": 580,
+   "entropy_bits": 8.648251099891208
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 0.178
+   },
+   "distinct": 673,
+   "entropy_bits": 8.932101965676825
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 0.237
+   },
+   "distinct": 792,
+   "entropy_bits": 9.178766585575701
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 0.316
+   },
+   "distinct": 934,
+   "entropy_bits": 9.39494649836205
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 0.422
+   },
+   "distinct": 1079,
+   "entropy_bits": 9.602744915525406
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 0.562
+   },
+   "distinct": 1350,
+   "entropy_bits": 9.877001696153044
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 0.75
+   },
+   "distinct": 1669,
+   "entropy_bits": 10.177371347216637
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 1.0
+   },
+   "distinct": 2006,
+   "entropy_bits": 10.453028299002817
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 1.33
+   },
+   "distinct": 2300,
+   "entropy_bits": 10.703045712257877
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 1.78
+   },
+   "distinct": 2469,
+   "entropy_bits": 10.876476866985723
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 2.37
+   },
+   "distinct": 2594,
+   "entropy_bits": 10.977352931811637
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 3.16
+   },
+   "distinct": 2648,
+   "entropy_bits": 10.987947538932431
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 4.22
+   },
+   "distinct": 2600,
+   "entropy_bits": 10.838545226196771
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 5.62
+   },
+   "distinct": 2532,
+   "entropy_bits": 10.594330266620682
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 7.5
+   },
+   "distinct": 2405,
+   "entropy_bits": 10.255246123106861
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 10.0
+   },
+   "distinct": 2382,
+   "entropy_bits": 9.899380552091074
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 13.3
+   },
+   "distinct": 2236,
+   "entropy_bits": 9.480284488695764
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 17.8
+   },
+   "distinct": 2134,
+   "entropy_bits": 9.083791400192359
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 23.7
+   },
+   "distinct": 2050,
+   "entropy_bits": 8.707454145088832
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 31.6
+   },
+   "distinct": 1916,
+   "entropy_bits": 8.312586871052947
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 42.2
+   },
+   "distinct": 1797,
+   "entropy_bits": 7.9636514169759405
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 56.2
+   },
+   "distinct": 1649,
+   "entropy_bits": 7.6281378565834785
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 75.0
+   },
+   "distinct": 1549,
+   "entropy_bits": 7.32348737970918
+  },
+  {
+   "query": {
+    "type": "freq",
+    "w": 100.0
+   },
+   "distinct": 1406,
+   "entropy_bits": 7.027024508103543
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 0.1
+   },
+   "distinct": 32,
+   "entropy_bits": 0.2012773222238987
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 0.14
+   },
+   "distinct": 51,
+   "entropy_bits": 0.42362435087507666
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 0.19
+   },
+   "distinct": 54,
+   "entropy_bits": 0.6907687489233024
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 0.26
+   },
+   "distinct": 72,
+   "entropy_bits": 1.0610555656224336
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 0.36
+   },
+   "distinct": 90,
+   "entropy_bits": 1.499838205130645
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 0.49
+   },
+   "distinct": 109,
+   "entropy_bits": 2.000929445424722
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 0.67
+   },
+   "distinct": 132,
+   "entropy_bits": 2.5913820144802853
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 0.93
+   },
+   "distinct": 162,
+   "entropy_bits": 3.298811235289741
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 1.27
+   },
+   "distinct": 177,
+   "entropy_bits": 4.0078582397804885
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 1.75
+   },
+   "distinct": 206,
+   "entropy_bits": 4.70126651979295
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 2.4
+   },
+   "distinct": 226,
+   "entropy_bits": 5.274764433971173
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 3.3
+   },
+   "distinct": 230,
+   "entropy_bits": 5.644076178975868
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 4.54
+   },
+   "distinct": 226,
+   "entropy_bits": 5.892646776780731
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 6.24
+   },
+   "distinct": 214,
+   "entropy_bits": 6.077284406329726
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 8.58
+   },
+   "distinct": 205,
+   "entropy_bits": 6.216234474393996
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 11.79
+   },
+   "distinct": 205,
+   "entropy_bits": 6.321353340127917
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 16.2
+   },
+   "distinct": 202,
+   "entropy_bits": 6.4166005774572445
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 22.26
+   },
+   "distinct": 201,
+   "entropy_bits": 6.465420969283636
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 30.59
+   },
+   "distinct": 201,
+   "entropy_bits": 6.504457544059219
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 42.05
+   },
+   "distinct": 200,
+   "entropy_bits": 6.526629270641125
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 57.79
+   },
+   "distinct": 199,
+   "entropy_bits": 6.540263395426827
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 79.42
+   },
+   "distinct": 199,
+   "entropy_bits": 6.545136487570543
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 109.14
+   },
+   "distinct": 199,
+   "entropy_bits": 6.54733548990563
+  },
+  {
+   "query": {
+    "type": "step",
+    "t": 150.0
+   },
+   "distinct": 199,
+   "entropy_bits": 6.54858660668766
+  }
+ ],
+ "freq": {
+  "distinct_min": 115,
+  "distinct_max": 2648,
+  "H_min": 6.281466744421249,
+  "H_max": 10.987947538932431,
+  "argmin": {
+   "type": "freq",
+   "w": 0.01
+  },
+  "argmax": {
+   "type": "freq",
+   "w": 3.16
+  }
+ },
+ "step": {
+  "distinct_min": 32,
+  "distinct_max": 230,
+  "H_min": 0.2012773222238987,
+  "H_max": 6.54858660668766
+ }
+}

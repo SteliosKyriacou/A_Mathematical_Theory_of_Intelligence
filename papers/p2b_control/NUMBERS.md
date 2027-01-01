@@ -4,7 +4,7 @@ Sources (paths relative to the repository root):
 
 * **RF** = `exp/p2x/out/results_final.json` (campaign analysis, `exp/p2x/analyze_p2x.py`); human-readable copy `exp/p2x/RESULTS.md` § "P2b control".
 * **PN** = `exp/p2x/out/analysis/control/p2b_numbers.json` (this paper, `exp/p2x/p2b_figs.py`; keys given below).
-* **AC** = `exp/p2x/out/analysis/control/acq_conv.jsonl` (this paper, `exp/p2x/control_acq.py`; summarized in PN `acq`, `cells.*.acq_post|conv_post|acq_true`).
+* **AC** = `exp/p2x/out/analysis/control/acq_conv.jsonl` (first version, in-sample; superseded by CF below, kept for the bias comparison).
 * **LD** = `exp/p2x/out/ladders.json` (reference ladders, `exp/p2x/ladders.py`), per-task reference runs `exp/p2x/revealed/p2b/p2x_ref_runs.jsonl`.
 * **P2C** = `exp/eng/control/README.md`, `exp/eng/control/out/analysis.json`, `papers/p2_engineering/app_control.tex` (companion benchmark: prior, s0, classical engineers at K = 10).
 * **AU** = `exp/p2x/out/AUDIT.md`, `exp/p2x/out/INCIDENTS.md`; **SJ** = `exp/p2x/sessions.jsonl`; **TR** = `exp/p2x/transcripts/`.
@@ -92,31 +92,48 @@ Table rows `tab_cells_rows.tex`, `tab_pooled_rows.tex`, `tab_tasks_rows.tex` and
 | driver records vs referee log | 416 submitted-task records, 0 mismatches | one-off check (SJ vs RV referee_log) |
 | S2 effect on opus-5-5 B | K=3 19/20 → 10/10; K=2 13/20 → 0/0; remaining session c5aB1 solved c01–c10, reference (K = 3) solved 6 of them | RF `sensitivity.S2`; RV `p2x_ref_runs.jsonl` |
 | S2-excluded control players | c5aB2, c5bB1, c5bB2 | RF `sensitivity.S2_excluded` |
-| answer key | MATCH | RV VERIFY.log |
+| commitment / answer key | MATCH / MATCH | RV VERIFY.log |
 
-## Acquisition and conversion (Section 6, Figure 5)
+## Acquisition and conversion (Section 6, Figure 5) — cross-fitted (review round 1)
 
-| number | value | source |
-|---|---|---|
-| games with a split / all particles consistent | 400 / yes (consistent = 1.0 in every game) | AC; PN `acq_n_games`, `acq.*.consistent` |
-| reference re-runs reproduce recorded outcomes | 20/20 at K = 2 and 3 (8 and 13 successes) | `exp/p2x/out/analysis/control/ref_acq.jsonl` (RA; `exp/p2x/control_ref_acq.py`); PN `ref_acq.K2/K3.ref_success` |
-| p_ref (reference's posterior-expected success, fresh posterior) | 0.800 (K = 3), 0.505 (K = 2), 0.652 pooled | PN `ref_acq.K3.acq_post`, `ref_acq.K2.acq_post`; `split.*.p_ref` |
-| reference's own final-posterior value | 0.796, 0.518 | PN `ref_acq.K*.ref_post_success_own` |
-| re-converted reference realized | 18/20 (K = 3), 10/20 (K = 2), 28/40 | PN `ref_acq.K*.acq_true`, `ref_acq.pooled_refstar` |
-| models vs re-converted reference | opus-5-6 B 6/0 (p_holm 0.094), sonnet B 6/2, opus-5-5 B 7/3 | PN `ref_acq.vs_refstar/*` |
-| per-model p_Bayes, p_sub, s, acq/conv bits with CIs | Table 3 | PN `split.*` (`tab_split_rows.tex`) |
-| strong models acq bits | −0.18 to −0.34 | PN `split.{sonnet-5-6,opus-5-6,opus-5-5}/{A,B}.acq_bits` |
-| Haiku acq bits | −0.09 to +0.08 | PN `split.haiku-*/*.acq_bits` |
-| A conversion bits | opus-5-6 0.19, sonnet 0.49, opus-5-5 0.80, haiku-5-5 3.01, haiku-4-5 7.04 | PN `split.*/A.conv_bits` |
-| B strong conversion bits | −0.08 to −0.14 | PN `split.*/B.conv_bits` |
-| haiku-4-5 Bayes-on-own-data solves | 25/40 (A), 28/40 (B) | PN `acq.haiku-4-5/*.player_vs_bayes_own.bayes_only` |
-| per-tier p_Bayes | K = 3: A 0.83, B 0.85; K = 2: A 0.58, B 0.62 | PN `acq.tiera/*`, `acq.tierb/*` |
-| pooled A: Bayes-only 82 vs player-only 16, p = 7e-12; B 43 vs 14 | | PN `acq.all/A`, `acq.all/B` |
-| pooled p_Bayes A→B 0.70→0.74; p_sub 0.34→0.58; realized 0.35, 0.57 | | PN `acq.all/*` |
-| reference test placement | median +0.25 decades vs ω180 (IQR −0.27…+0.69); 49% within ±0.5 decade; first test 2.37 rad/s in 21/40 | PN `ref_acq.placement` |
-| model test placement medians | strong −0.11 to −0.43; Haiku −0.51 to −0.81 | PN `experiments.*.median_log10` |
-| acquisition/conversion per cell (Table 4 columns) | | PN `cells.<tier>/<model>/<cond>.acq_post, conv_post` |
+Source **CF** = `exp/p2x/out/analysis/control/crossfit.jsonl` (`exp/p2x/control_crossfit.py`: 80 player games, stratified 4 per tier cell, and the 40 recorded-reference games; 2 independent 64-particle posteriors per game, 3 for 7 reference games). PN `split`, `acq`, `ref_acq.K*_crossfit` are computed from CF by `p2b_figs.py` (`acq_source`). Macros in `rev_numbers.tex` (written by `p2b_revision.py`); **RJ** = `exp/p2x/out/analysis/control/p2b_revision.json`.
 
+| number (macro) | source |
+|---|---|
+| subsampled player games `\PlN` | RJ `players_crossfit_bias.n_games` |
+| in-sample (legacy 64) / cross-fitted / realized Bayes design, players `\PlLegacy`, `\PlPcf`, `\PlBayesReal` | RJ `players_crossfit_bias.{legacy_in_sample_64,p_cf,bayes_realized}` |
+| MC sd of p_sub between posteriors `\PlMCsd` | RJ `players_crossfit_bias.mc_sd_sub` |
+| reference in-sample / cross-fitted / actual design on fresh posteriors `\RefPin*`, `\RefPcf*`, `\RefAct*` | RJ `ref_crossfit.{K3,K2,pooled}.{p_in,p_cf,actual_design_fresh}` |
+| ref* realized (mean over posteriors, out of 20) `\RefStarKthree`, `\RefStarKtwo` | RJ `ref_crossfit.K*.refstar_realized_mean` |
+| matched p_ref of Table 3 `\SpPref` | PN `split.*.p_ref` (mean) |
+| per-model p_Bayes, p_sub, s, acq/conv bits with CIs (Table 3; macros `\Sp<model><cond>{a,c,alo,ahi,clo,chi,pb,ps}`) | PN `split.*` (`tab_split_rows.tex`) |
+| pooled Bayes-only vs player-only, McNemar (`\AllBayesOnly*`, `\AllPlayerOnly*`, `\AllMcN*`) | PN `acq.all/*` |
+| pooled p_Bayes, p_sub, realized (`\AllPb*`, `\AllPs*`, `\AllS*`) | PN `acq.all/*` |
+| reference test placement (recorded run) | median +0.25 decades; first test 2.37 rad/s in 21/40 — PN `ref_acq.placement` |
+| reference test placement over all seeds `\RefPlaceMed` | RJ `ref_seeds.placement_median_log10` |
+| model test placement medians | strong −0.11 to −0.43; Haiku −0.51 to −0.81 — PN `experiments.*.median_log10` |
+| withdrawn (first version): p_ref 0.652 "posterior-expected success", re-converted reference 28/40, in-sample per-cell acq/conv columns | legacy `acq_conv.jsonl`, `ref_acq.jsonl`; PN `ref_acq.K*_insample`, `ref_acq.pooled_refstar` |
+
+## Reference seed distribution, stronger references, cluster-aware tests (Sections 2.4, 3, 4; Tables refs, vsref) — review round 1
+
+| number (macro) | source |
+|---|---|
+| further seeds `\RefSeeds` (reps 1–2 run by the round-1 referee, 3–5 by `control_ref_seeds.py`) | `exp/p2x/out/analysis/control/ref_seeds.jsonl`; RJ `ref_seeds.reps` |
+| seed totals mean/min/max per K, pooled (`\RefSeedMean*`, `\RefSeedMin*`, `\RefSeedMax*`) | RJ `ref_seeds.K3/K2/pooled.seed_totals` |
+| per-plant mean over all seeds incl. recorded (`\RefMeanKthree`, `\RefMeanKtwo`, `\RefMeanPooled`) | RJ `ref_seeds.K*.mean_all_seeds_per_task`, `ref_seeds.pooled.mean` |
+| recorded run below all further seeds; P(≤21) `\RefPpbPooled` | RJ `ref_seeds.pooled.{recorded_rank_le,p_le_recorded_poibin}` |
+| plants with mixed outcomes `\RefMixed*` | RJ `ref_seeds.K*.tasks_mixed` |
+| calibration on p2b (predicted / realized / n / p) `\RefCalPred`, `\RefCalReal`, `\RefCalN`, `\RefCalP` | RJ `ref_seeds.calib_pooled` |
+| companion calibration K = 1–8: 126.6 predicted vs 109 realized (180 runs) | `exp/eng/control/out/ref_runs.jsonl` (greedy_post, calib, sum of post_success vs success) |
+| decision-aware reference seeds, totals, placement (`\KG*`) | `ref_kg.jsonl` (`control_ref_kg.py`); RJ `kg` |
+| classical model-fit rules per K (Table refs), best `\ClassBestKthree`, `\ClassBestKtwo` | `classical.json` (`control_classical.py`); RJ `classical`, `classical_best` |
+| fixed-sweep reference 12/20, 3/20 | `ref_sweep.jsonl` (round-1 referee run, copied) |
+| reachable outcomes of one test: 115–2648 distinct, 6.28–10.99 bits (freq); 32–230, 0.20–6.55 bits (step); 11,891 plants | `outcomes.json` (`control_outcomes.py`) |
+| model vs reference Δ, plant-cluster CI, Holm p (plant-clustered permutation), session CI (macros `\Vs{G,S,KG,R}<model><cond>{d,p,lo,hi,slo,shi,dKthree,dKtwo}`) | RJ `vs_greedy_multiseed`, `vs_refstar`, `vs_kg`, `vs_greedy_recorded` (`tab_vsref_rows.tex`) |
+| S2: opus-5-5 B remaining session vs recorded reference 4 won / 0 lost, p = 0.125 | exact binomial on RV (c5aB1 10/10; reference K=3 6/10) |
+| gain window: median α-ratio `\GWmed`, quartiles, share < 2, featured (`\GW*`) | RJ `gain_window`; `gain_window.json` |
+| fine-grid margin check: verdict changes `\MFchanges`, max |ΔPM| `\MFpm`, max |ΔGM| `\MFgm` | RJ `margins_fine`; `margins_fine.json` |
+| VERIFY.log: commitment MATCH and answer key MATCH for all five sets | `exp/p2x/revealed/VERIFY.log` (re-run with the fixed `verify_all.sh`) |
 
 ## One-off checks not stored in PN
 

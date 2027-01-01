@@ -1,0 +1,1842 @@
+[
+{
+"player": "c2aA4",
+"task": "c16",
+"ok_at_1": true,
+"a_lo": 0.6299605249474366,
+"a_hi": 1.189207115002721,
+"ratio": 1.8877486253633868,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c2aA4",
+"task": "c18",
+"ok_at_1": true,
+"a_lo": 0.5612310241546865,
+"a_hi": 1.0,
+"ratio": 1.7817974362806785,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c2aB1",
+"task": "c01",
+"ok_at_1": true,
+"a_lo": 0.7491535384383408,
+"a_hi": 1.059463094359295,
+"ratio": 1.4142135623730947,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c2aB1",
+"task": "c03",
+"ok_at_1": true,
+"a_lo": 0.8408964152537145,
+"a_hi": 1.0,
+"ratio": 1.189207115002721,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c2aB1",
+"task": "c04",
+"ok_at_1": true,
+"a_lo": 0.5297315471796475,
+"a_hi": 1.5874010519681994,
+"ratio": 2.9966141537533635,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c2aB1",
+"task": "c06",
+"ok_at_1": true,
+"a_lo": 0.6674199270850172,
+"a_hi": 1.2599210498948732,
+"ratio": 1.887748625363387,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c2aB1",
+"task": "c07",
+"ok_at_1": true,
+"a_lo": 0.8408964152537145,
+"a_hi": 1.3348398541700341,
+"ratio": 1.5874010519681994,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c2aB1",
+"task": "c09",
+"ok_at_1": true,
+"a_lo": 0.5612310241546865,
+"a_hi": 1.189207115002721,
+"ratio": 2.11892618871859,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c2aB2",
+"task": "c12",
+"ok_at_1": true,
+"a_lo": 0.7937005259840998,
+"a_hi": 1.1224620483093728,
+"ratio": 1.4142135623730947,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c2aB2",
+"task": "c13",
+"ok_at_1": true,
+"a_lo": 0.8908987181403392,
+"a_hi": 1.0,
+"ratio": 1.1224620483093732,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c2aB2",
+"task": "c14",
+"ok_at_1": true,
+"a_lo": 0.6674199270850172,
+"a_hi": 1.189207115002721,
+"ratio": 1.7817974362806785,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c2aB2",
+"task": "c15",
+"ok_at_1": true,
+"a_lo": 0.8408964152537145,
+"a_hi": 1.1224620483093728,
+"ratio": 1.3348398541700341,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c2aB2",
+"task": "c16",
+"ok_at_1": true,
+"a_lo": 0.5297315471796475,
+"a_hi": 1.0,
+"ratio": 1.8877486253633873,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c2aB2",
+"task": "c17",
+"ok_at_1": true,
+"a_lo": 0.9438743126816933,
+"a_hi": 1.0,
+"ratio": 1.0594630943592955,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c2aB2",
+"task": "c18",
+"ok_at_1": true,
+"a_lo": 0.8908987181403392,
+"a_hi": 1.3348398541700341,
+"ratio": 1.4983070768766815,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c2bA2",
+"task": "c06",
+"ok_at_1": true,
+"a_lo": 0.9438743126816933,
+"a_hi": 1.4142135623730947,
+"ratio": 1.4983070768766815,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c2bA3",
+"task": "c14",
+"ok_at_1": true,
+"a_lo": 1.0,
+"a_hi": 1.3348398541700341,
+"ratio": 1.3348398541700341,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c2bB1",
+"task": "c01",
+"ok_at_1": true,
+"a_lo": 0.7491535384383408,
+"a_hi": 1.059463094359295,
+"ratio": 1.4142135623730947,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c2bB1",
+"task": "c06",
+"ok_at_1": true,
+"a_lo": 0.6674199270850172,
+"a_hi": 1.2599210498948732,
+"ratio": 1.887748625363387,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c2bB2",
+"task": "c17",
+"ok_at_1": true,
+"a_lo": 0.8908987181403392,
+"a_hi": 1.059463094359295,
+"ratio": 1.189207115002721,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aA1",
+"task": "c01",
+"ok_at_1": true,
+"a_lo": 0.7491535384383408,
+"a_hi": 1.1224620483093728,
+"ratio": 1.4983070768766813,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aA1",
+"task": "c02",
+"ok_at_1": true,
+"a_lo": 0.5946035575013605,
+"a_hi": 1.3348398541700341,
+"ratio": 2.2449240966187456,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aA1",
+"task": "c04",
+"ok_at_1": true,
+"a_lo": 0.4719371563408467,
+"a_hi": 1.2599210498948732,
+"ratio": 2.669679708340069,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aA1",
+"task": "c05",
+"ok_at_1": true,
+"a_lo": 0.7491535384383408,
+"a_hi": 1.189207115002721,
+"ratio": 1.5874010519681994,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aA2",
+"task": "c06",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 1.2599210498948732,
+"ratio": 1.7817974362806788,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aA2",
+"task": "c08",
+"ok_at_1": true,
+"a_lo": 0.3149802624737183,
+"a_hi": 1.059463094359295,
+"ratio": 3.3635856610148576,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aA2",
+"task": "c09",
+"ok_at_1": true,
+"a_lo": 0.5,
+"a_hi": 1.3348398541700341,
+"ratio": 2.6696797083400683,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aA3",
+"task": "c13",
+"ok_at_1": true,
+"a_lo": 0.5946035575013605,
+"a_hi": 1.0,
+"ratio": 1.6817928305074292,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aA3",
+"task": "c14",
+"ok_at_1": true,
+"a_lo": 0.3149802624737183,
+"a_hi": 1.2599210498948732,
+"ratio": 4.0,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aA3",
+"task": "c15",
+"ok_at_1": true,
+"a_lo": 0.6299605249474366,
+"a_hi": 1.1224620483093728,
+"ratio": 1.7817974362806783,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aA4",
+"task": "c16",
+"ok_at_1": true,
+"a_lo": 0.44544935907016964,
+"a_hi": 1.1224620483093728,
+"ratio": 2.519842099789746,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aA4",
+"task": "c17",
+"ok_at_1": true,
+"a_lo": 0.5297315471796475,
+"a_hi": 1.6817928305074288,
+"ratio": 3.1748021039363987,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aA4",
+"task": "c19",
+"ok_at_1": true,
+"a_lo": 0.42044820762685725,
+"a_hi": 1.1224620483093728,
+"ratio": 2.6696797083400683,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aB1",
+"task": "c01",
+"ok_at_1": true,
+"a_lo": 0.8408964152537145,
+"a_hi": 1.1224620483093728,
+"ratio": 1.3348398541700341,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aB1",
+"task": "c02",
+"ok_at_1": true,
+"a_lo": 0.7491535384383408,
+"a_hi": 1.4983070768766815,
+"ratio": 2.0,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aB1",
+"task": "c03",
+"ok_at_1": true,
+"a_lo": 0.8408964152537145,
+"a_hi": 1.189207115002721,
+"ratio": 1.4142135623730951,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aB1",
+"task": "c04",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 1.9999999999999998,
+"ratio": 2.82842712474619,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aB1",
+"task": "c05",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 1.1224620483093728,
+"ratio": 1.5874010519681994,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aB1",
+"task": "c06",
+"ok_at_1": true,
+"a_lo": 0.6674199270850172,
+"a_hi": 1.1224620483093728,
+"ratio": 1.6817928305074288,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aB1",
+"task": "c07",
+"ok_at_1": true,
+"a_lo": 0.9438743126816933,
+"a_hi": 1.6817928305074288,
+"ratio": 1.7817974362806785,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aB1",
+"task": "c08",
+"ok_at_1": true,
+"a_lo": 0.7937005259840998,
+"a_hi": 4.0,
+"ratio": 5.039684199579492,
+"lo_censored": false,
+"hi_censored": true
+},
+{
+"player": "c3aB1",
+"task": "c09",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 1.7817974362806785,
+"ratio": 2.5198420997897464,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aB2",
+"task": "c11",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 1.0,
+"ratio": 1.4142135623730951,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aB2",
+"task": "c12",
+"ok_at_1": true,
+"a_lo": 0.8408964152537145,
+"a_hi": 1.3348398541700341,
+"ratio": 1.5874010519681994,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aB2",
+"task": "c13",
+"ok_at_1": true,
+"a_lo": 0.8908987181403392,
+"a_hi": 1.2599210498948732,
+"ratio": 1.4142135623730954,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aB2",
+"task": "c14",
+"ok_at_1": true,
+"a_lo": 0.6299605249474366,
+"a_hi": 1.6817928305074288,
+"ratio": 2.6696797083400683,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aB2",
+"task": "c15",
+"ok_at_1": true,
+"a_lo": 0.8408964152537145,
+"a_hi": 1.189207115002721,
+"ratio": 1.4142135623730951,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aB2",
+"task": "c17",
+"ok_at_1": true,
+"a_lo": 0.42044820762685725,
+"a_hi": 1.3348398541700341,
+"ratio": 3.1748021039363987,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aB2",
+"task": "c19",
+"ok_at_1": true,
+"a_lo": 0.44544935907016964,
+"a_hi": 1.4983070768766815,
+"ratio": 3.3635856610148585,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3aB2",
+"task": "c20",
+"ok_at_1": true,
+"a_lo": 1.0,
+"a_hi": 1.0,
+"ratio": 1.0,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bA1",
+"task": "c04",
+"ok_at_1": true,
+"a_lo": 0.5297315471796475,
+"a_hi": 1.4142135623730947,
+"ratio": 2.6696797083400687,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bA2",
+"task": "c06",
+"ok_at_1": true,
+"a_lo": 0.4719371563408467,
+"a_hi": 1.1224620483093728,
+"ratio": 2.378414230005442,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bA2",
+"task": "c08",
+"ok_at_1": true,
+"a_lo": 0.5297315471796475,
+"a_hi": 2.378414230005442,
+"ratio": 4.489848193237493,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bA3",
+"task": "c11",
+"ok_at_1": true,
+"a_lo": 0.9438743126816933,
+"a_hi": 1.2599210498948732,
+"ratio": 1.3348398541700346,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bA3",
+"task": "c15",
+"ok_at_1": true,
+"a_lo": 0.7491535384383408,
+"a_hi": 1.1224620483093728,
+"ratio": 1.4983070768766813,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bA4",
+"task": "c17",
+"ok_at_1": true,
+"a_lo": 0.6674199270850172,
+"a_hi": 1.4142135623730947,
+"ratio": 2.11892618871859,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bA4",
+"task": "c18",
+"ok_at_1": true,
+"a_lo": 0.9438743126816933,
+"a_hi": 1.1224620483093728,
+"ratio": 1.189207115002721,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bA4",
+"task": "c19",
+"ok_at_1": true,
+"a_lo": 0.8908987181403392,
+"a_hi": 1.8877486253633868,
+"ratio": 2.1189261887185906,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bB1",
+"task": "c01",
+"ok_at_1": true,
+"a_lo": 0.7491535384383408,
+"a_hi": 1.059463094359295,
+"ratio": 1.4142135623730947,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bB1",
+"task": "c02",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 1.5874010519681994,
+"ratio": 2.244924096618746,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bB1",
+"task": "c03",
+"ok_at_1": true,
+"a_lo": 0.8908987181403392,
+"a_hi": 1.0,
+"ratio": 1.1224620483093732,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bB1",
+"task": "c04",
+"ok_at_1": true,
+"a_lo": 1.0,
+"a_hi": 1.2599210498948732,
+"ratio": 1.2599210498948732,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bB1",
+"task": "c06",
+"ok_at_1": true,
+"a_lo": 0.44544935907016964,
+"a_hi": 1.0,
+"ratio": 2.244924096618746,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bB1",
+"task": "c07",
+"ok_at_1": true,
+"a_lo": 1.0,
+"a_hi": 1.8877486253633868,
+"ratio": 1.8877486253633868,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bB1",
+"task": "c08",
+"ok_at_1": true,
+"a_lo": 0.28061551207734325,
+"a_hi": 1.1224620483093728,
+"ratio": 3.999999999999999,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bB1",
+"task": "c09",
+"ok_at_1": true,
+"a_lo": 0.42044820762685725,
+"a_hi": 1.1224620483093728,
+"ratio": 2.6696797083400683,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bB2",
+"task": "c11",
+"ok_at_1": true,
+"a_lo": 0.8908987181403392,
+"a_hi": 1.189207115002721,
+"ratio": 1.3348398541700346,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bB2",
+"task": "c12",
+"ok_at_1": true,
+"a_lo": 0.7937005259840998,
+"a_hi": 1.059463094359295,
+"ratio": 1.3348398541700341,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bB2",
+"task": "c13",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 1.059463094359295,
+"ratio": 1.4983070768766813,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bB2",
+"task": "c14",
+"ok_at_1": true,
+"a_lo": 0.42044820762685725,
+"a_hi": 1.5874010519681994,
+"ratio": 3.775497250726774,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bB2",
+"task": "c15",
+"ok_at_1": true,
+"a_lo": 0.7491535384383408,
+"a_hi": 1.2599210498948732,
+"ratio": 1.681792830507429,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bB2",
+"task": "c17",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 3.363585661014858,
+"ratio": 4.756828460010884,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c3bB2",
+"task": "c19",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 1.3348398541700341,
+"ratio": 1.8877486253633868,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aA1",
+"task": "c02",
+"ok_at_1": true,
+"a_lo": 0.5946035575013605,
+"a_hi": 1.1224620483093728,
+"ratio": 1.8877486253633868,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aA1",
+"task": "c04",
+"ok_at_1": true,
+"a_lo": 0.5,
+"a_hi": 1.4983070768766815,
+"ratio": 2.996614153753363,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aA1",
+"task": "c05",
+"ok_at_1": true,
+"a_lo": 0.6299605249474366,
+"a_hi": 1.1224620483093728,
+"ratio": 1.7817974362806783,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aA2",
+"task": "c06",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 1.2599210498948732,
+"ratio": 1.7817974362806788,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aA2",
+"task": "c07",
+"ok_at_1": true,
+"a_lo": 0.7491535384383408,
+"a_hi": 1.2599210498948732,
+"ratio": 1.681792830507429,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aA2",
+"task": "c08",
+"ok_at_1": true,
+"a_lo": 0.4719371563408467,
+"a_hi": 1.7817974362806785,
+"ratio": 3.775497250726774,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aA2",
+"task": "c09",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 1.7817974362806785,
+"ratio": 2.5198420997897464,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aA3",
+"task": "c11",
+"ok_at_1": true,
+"a_lo": 1.0,
+"a_hi": 1.3348398541700341,
+"ratio": 1.3348398541700341,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aA3",
+"task": "c13",
+"ok_at_1": true,
+"a_lo": 0.7937005259840998,
+"a_hi": 1.2599210498948732,
+"ratio": 1.5874010519681994,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aA3",
+"task": "c14",
+"ok_at_1": true,
+"a_lo": 0.4719371563408467,
+"a_hi": 1.8877486253633868,
+"ratio": 4.0,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aA3",
+"task": "c15",
+"ok_at_1": true,
+"a_lo": 0.8408964152537145,
+"a_hi": 1.3348398541700341,
+"ratio": 1.5874010519681994,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aA4",
+"task": "c17",
+"ok_at_1": true,
+"a_lo": 0.5612310241546865,
+"a_hi": 1.5874010519681994,
+"ratio": 2.82842712474619,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aA4",
+"task": "c18",
+"ok_at_1": true,
+"a_lo": 0.7491535384383408,
+"a_hi": 1.189207115002721,
+"ratio": 1.5874010519681994,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aA4",
+"task": "c19",
+"ok_at_1": true,
+"a_lo": 0.5946035575013605,
+"a_hi": 1.5874010519681994,
+"ratio": 2.6696797083400687,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aB1",
+"task": "c01",
+"ok_at_1": true,
+"a_lo": 0.8408964152537145,
+"a_hi": 1.1224620483093728,
+"ratio": 1.3348398541700341,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aB1",
+"task": "c02",
+"ok_at_1": true,
+"a_lo": 0.5612310241546865,
+"a_hi": 1.189207115002721,
+"ratio": 2.11892618871859,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aB1",
+"task": "c03",
+"ok_at_1": true,
+"a_lo": 0.8408964152537145,
+"a_hi": 1.3348398541700341,
+"ratio": 1.5874010519681994,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aB1",
+"task": "c04",
+"ok_at_1": true,
+"a_lo": 0.5,
+"a_hi": 1.2599210498948732,
+"ratio": 2.5198420997897464,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aB1",
+"task": "c05",
+"ok_at_1": true,
+"a_lo": 0.8908987181403392,
+"a_hi": 1.189207115002721,
+"ratio": 1.3348398541700346,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aB1",
+"task": "c06",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 1.2599210498948732,
+"ratio": 1.7817974362806788,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aB1",
+"task": "c07",
+"ok_at_1": true,
+"a_lo": 0.9438743126816933,
+"a_hi": 1.5874010519681994,
+"ratio": 1.6817928305074292,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aB1",
+"task": "c08",
+"ok_at_1": true,
+"a_lo": 0.6674199270850172,
+"a_hi": 1.4983070768766815,
+"ratio": 2.244924096618746,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aB1",
+"task": "c09",
+"ok_at_1": true,
+"a_lo": 0.5297315471796475,
+"a_hi": 1.3348398541700341,
+"ratio": 2.5198420997897464,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aB2",
+"task": "c11",
+"ok_at_1": true,
+"a_lo": 0.9438743126816933,
+"a_hi": 1.2599210498948732,
+"ratio": 1.3348398541700346,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aB2",
+"task": "c12",
+"ok_at_1": true,
+"a_lo": 0.8408964152537145,
+"a_hi": 1.059463094359295,
+"ratio": 1.259921049894873,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aB2",
+"task": "c13",
+"ok_at_1": true,
+"a_lo": 0.8908987181403392,
+"a_hi": 1.189207115002721,
+"ratio": 1.3348398541700346,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aB2",
+"task": "c14",
+"ok_at_1": true,
+"a_lo": 0.7491535384383408,
+"a_hi": 1.4983070768766815,
+"ratio": 2.0,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aB2",
+"task": "c15",
+"ok_at_1": true,
+"a_lo": 0.8408964152537145,
+"a_hi": 1.2599210498948732,
+"ratio": 1.4983070768766815,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aB2",
+"task": "c16",
+"ok_at_1": true,
+"a_lo": 0.4719371563408467,
+"a_hi": 1.4142135623730947,
+"ratio": 2.9966141537533626,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aB2",
+"task": "c17",
+"ok_at_1": true,
+"a_lo": 0.4719371563408467,
+"a_hi": 1.5874010519681994,
+"ratio": 3.363585661014858,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aB2",
+"task": "c18",
+"ok_at_1": true,
+"a_lo": 0.6674199270850172,
+"a_hi": 1.189207115002721,
+"ratio": 1.7817974362806785,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aB2",
+"task": "c19",
+"ok_at_1": true,
+"a_lo": 0.5946035575013605,
+"a_hi": 1.9999999999999998,
+"ratio": 3.363585661014858,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4aB2",
+"task": "c20",
+"ok_at_1": true,
+"a_lo": 1.0,
+"a_hi": 1.059463094359295,
+"ratio": 1.059463094359295,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bA1",
+"task": "c04",
+"ok_at_1": true,
+"a_lo": 0.6674199270850172,
+"a_hi": 1.7817974362806785,
+"ratio": 2.6696797083400687,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bA2",
+"task": "c06",
+"ok_at_1": true,
+"a_lo": 0.6674199270850172,
+"a_hi": 1.2599210498948732,
+"ratio": 1.887748625363387,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bA2",
+"task": "c07",
+"ok_at_1": true,
+"a_lo": 0.6674199270850172,
+"a_hi": 1.1224620483093728,
+"ratio": 1.6817928305074288,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bA2",
+"task": "c08",
+"ok_at_1": true,
+"a_lo": 0.5,
+"a_hi": 2.5198420997897464,
+"ratio": 5.039684199579493,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bA2",
+"task": "c09",
+"ok_at_1": true,
+"a_lo": 0.5946035575013605,
+"a_hi": 1.1224620483093728,
+"ratio": 1.8877486253633868,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bA3",
+"task": "c12",
+"ok_at_1": true,
+"a_lo": 0.8408964152537145,
+"a_hi": 1.2599210498948732,
+"ratio": 1.4983070768766815,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bA3",
+"task": "c13",
+"ok_at_1": true,
+"a_lo": 0.6299605249474366,
+"a_hi": 1.189207115002721,
+"ratio": 1.8877486253633868,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bA3",
+"task": "c14",
+"ok_at_1": true,
+"a_lo": 0.29730177875068026,
+"a_hi": 1.059463094359295,
+"ratio": 3.5635948725613567,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bA3",
+"task": "c15",
+"ok_at_1": true,
+"a_lo": 0.7937005259840998,
+"a_hi": 1.3348398541700341,
+"ratio": 1.6817928305074288,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bA4",
+"task": "c17",
+"ok_at_1": true,
+"a_lo": 0.7937005259840998,
+"a_hi": 2.5198420997897464,
+"ratio": 3.1748021039363987,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bA4",
+"task": "c18",
+"ok_at_1": true,
+"a_lo": 0.8908987181403392,
+"a_hi": 1.5874010519681994,
+"ratio": 1.7817974362806788,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bB1",
+"task": "c01",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 1.1224620483093728,
+"ratio": 1.5874010519681994,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bB1",
+"task": "c02",
+"ok_at_1": true,
+"a_lo": 0.7491535384383408,
+"a_hi": 1.7817974362806785,
+"ratio": 2.378414230005442,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bB1",
+"task": "c03",
+"ok_at_1": true,
+"a_lo": 1.0,
+"a_hi": 1.2599210498948732,
+"ratio": 1.2599210498948732,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bB1",
+"task": "c04",
+"ok_at_1": true,
+"a_lo": 0.6299605249474366,
+"a_hi": 1.6817928305074288,
+"ratio": 2.6696797083400683,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bB1",
+"task": "c05",
+"ok_at_1": true,
+"a_lo": 0.9438743126816933,
+"a_hi": 1.4983070768766815,
+"ratio": 1.5874010519681998,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bB1",
+"task": "c06",
+"ok_at_1": true,
+"a_lo": 0.5612310241546865,
+"a_hi": 1.059463094359295,
+"ratio": 1.8877486253633866,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bB1",
+"task": "c07",
+"ok_at_1": true,
+"a_lo": 0.9438743126816933,
+"a_hi": 1.6817928305074288,
+"ratio": 1.7817974362806785,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bB1",
+"task": "c08",
+"ok_at_1": true,
+"a_lo": 1.0,
+"a_hi": 1.6817928305074288,
+"ratio": 1.6817928305074288,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bB1",
+"task": "c09",
+"ok_at_1": true,
+"a_lo": 0.5946035575013605,
+"a_hi": 1.4983070768766815,
+"ratio": 2.5198420997897464,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bB2",
+"task": "c11",
+"ok_at_1": true,
+"a_lo": 0.8908987181403392,
+"a_hi": 1.1224620483093728,
+"ratio": 1.2599210498948732,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bB2",
+"task": "c12",
+"ok_at_1": true,
+"a_lo": 0.8408964152537145,
+"a_hi": 1.1224620483093728,
+"ratio": 1.3348398541700341,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bB2",
+"task": "c14",
+"ok_at_1": true,
+"a_lo": 0.8408964152537145,
+"a_hi": 2.82842712474619,
+"ratio": 3.363585661014858,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bB2",
+"task": "c15",
+"ok_at_1": true,
+"a_lo": 0.7937005259840998,
+"a_hi": 1.3348398541700341,
+"ratio": 1.6817928305074288,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bB2",
+"task": "c17",
+"ok_at_1": true,
+"a_lo": 0.5297315471796475,
+"a_hi": 1.4142135623730947,
+"ratio": 2.6696797083400687,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c4bB2",
+"task": "c19",
+"ok_at_1": true,
+"a_lo": 0.6674199270850172,
+"a_hi": 1.5874010519681994,
+"ratio": 2.378414230005442,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aA1",
+"task": "c02",
+"ok_at_1": true,
+"a_lo": 0.7937005259840998,
+"a_hi": 1.3348398541700341,
+"ratio": 1.6817928305074288,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aA1",
+"task": "c03",
+"ok_at_1": true,
+"a_lo": 0.6299605249474366,
+"a_hi": 1.059463094359295,
+"ratio": 1.6817928305074288,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aA1",
+"task": "c04",
+"ok_at_1": true,
+"a_lo": 0.4719371563408467,
+"a_hi": 1.3348398541700341,
+"ratio": 2.82842712474619,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aA1",
+"task": "c05",
+"ok_at_1": true,
+"a_lo": 1.0,
+"a_hi": 1.0,
+"ratio": 1.0,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aA2",
+"task": "c06",
+"ok_at_1": true,
+"a_lo": 0.6674199270850172,
+"a_hi": 1.059463094359295,
+"ratio": 1.5874010519681991,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aA2",
+"task": "c09",
+"ok_at_1": true,
+"a_lo": 0.5,
+"a_hi": 1.059463094359295,
+"ratio": 2.11892618871859,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aA2",
+"task": "c10",
+"ok_at_1": true,
+"a_lo": 0.7937005259840998,
+"a_hi": 1.059463094359295,
+"ratio": 1.3348398541700341,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aA3",
+"task": "c12",
+"ok_at_1": true,
+"a_lo": 1.0,
+"a_hi": 1.3348398541700341,
+"ratio": 1.3348398541700341,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aA3",
+"task": "c13",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 1.1224620483093728,
+"ratio": 1.5874010519681994,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aA3",
+"task": "c14",
+"ok_at_1": true,
+"a_lo": 0.9438743126816933,
+"a_hi": 1.189207115002721,
+"ratio": 1.2599210498948734,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aA3",
+"task": "c15",
+"ok_at_1": true,
+"a_lo": 0.7937005259840998,
+"a_hi": 1.1224620483093728,
+"ratio": 1.4142135623730947,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aA4",
+"task": "c17",
+"ok_at_1": true,
+"a_lo": 0.44544935907016964,
+"a_hi": 1.5874010519681994,
+"ratio": 3.563594872561357,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aB1",
+"task": "c01",
+"ok_at_1": true,
+"a_lo": 0.7491535384383408,
+"a_hi": 1.059463094359295,
+"ratio": 1.4142135623730947,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aB1",
+"task": "c02",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 1.2599210498948732,
+"ratio": 1.7817974362806788,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aB1",
+"task": "c03",
+"ok_at_1": true,
+"a_lo": 0.6674199270850172,
+"a_hi": 1.1224620483093728,
+"ratio": 1.6817928305074288,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aB1",
+"task": "c04",
+"ok_at_1": true,
+"a_lo": 0.7491535384383408,
+"a_hi": 1.7817974362806785,
+"ratio": 2.378414230005442,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aB1",
+"task": "c05",
+"ok_at_1": true,
+"a_lo": 0.9438743126816933,
+"a_hi": 1.4983070768766815,
+"ratio": 1.5874010519681998,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aB1",
+"task": "c06",
+"ok_at_1": true,
+"a_lo": 0.7937005259840998,
+"a_hi": 1.2599210498948732,
+"ratio": 1.5874010519681994,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aB1",
+"task": "c07",
+"ok_at_1": true,
+"a_lo": 0.7491535384383408,
+"a_hi": 1.2599210498948732,
+"ratio": 1.681792830507429,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aB1",
+"task": "c08",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 2.5198420997897464,
+"ratio": 3.5635948725613575,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aB1",
+"task": "c09",
+"ok_at_1": true,
+"a_lo": 0.5612310241546865,
+"a_hi": 1.4142135623730947,
+"ratio": 2.5198420997897455,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aB1",
+"task": "c10",
+"ok_at_1": true,
+"a_lo": 0.8408964152537145,
+"a_hi": 1.2599210498948732,
+"ratio": 1.4983070768766815,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aB2",
+"task": "c11",
+"ok_at_1": true,
+"a_lo": 0.7937005259840998,
+"a_hi": 1.059463094359295,
+"ratio": 1.3348398541700341,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aB2",
+"task": "c12",
+"ok_at_1": true,
+"a_lo": 0.7937005259840998,
+"a_hi": 1.189207115002721,
+"ratio": 1.4983070768766813,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aB2",
+"task": "c13",
+"ok_at_1": true,
+"a_lo": 0.7491535384383408,
+"a_hi": 1.0,
+"ratio": 1.3348398541700344,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aB2",
+"task": "c14",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 1.6817928305074288,
+"ratio": 2.378414230005442,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aB2",
+"task": "c15",
+"ok_at_1": true,
+"a_lo": 0.8408964152537145,
+"a_hi": 1.3348398541700341,
+"ratio": 1.5874010519681994,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aB2",
+"task": "c17",
+"ok_at_1": true,
+"a_lo": 0.6674199270850172,
+"a_hi": 2.9966141537533635,
+"ratio": 4.489848193237493,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aB2",
+"task": "c18",
+"ok_at_1": true,
+"a_lo": 1.0,
+"a_hi": 1.0,
+"ratio": 1.0,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aB2",
+"task": "c19",
+"ok_at_1": true,
+"a_lo": 0.44544935907016964,
+"a_hi": 1.7817974362806785,
+"ratio": 4.0,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5aB2",
+"task": "c20",
+"ok_at_1": true,
+"a_lo": 1.0,
+"a_hi": 1.1224620483093728,
+"ratio": 1.1224620483093728,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bA1",
+"task": "c01",
+"ok_at_1": true,
+"a_lo": 0.7937005259840998,
+"a_hi": 1.059463094359295,
+"ratio": 1.3348398541700341,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bA1",
+"task": "c04",
+"ok_at_1": true,
+"a_lo": 0.6299605249474366,
+"a_hi": 1.0,
+"ratio": 1.5874010519681994,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bA2",
+"task": "c08",
+"ok_at_1": true,
+"a_lo": 0.6299605249474366,
+"a_hi": 1.3348398541700341,
+"ratio": 2.11892618871859,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bA2",
+"task": "c09",
+"ok_at_1": true,
+"a_lo": 0.6299605249474366,
+"a_hi": 1.2599210498948732,
+"ratio": 2.0,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bA3",
+"task": "c12",
+"ok_at_1": true,
+"a_lo": 0.7491535384383408,
+"a_hi": 1.1224620483093728,
+"ratio": 1.4983070768766813,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bA3",
+"task": "c15",
+"ok_at_1": true,
+"a_lo": 0.9438743126816933,
+"a_hi": 1.059463094359295,
+"ratio": 1.122462048309373,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bA4",
+"task": "c16",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 1.0,
+"ratio": 1.4142135623730951,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bA4",
+"task": "c18",
+"ok_at_1": true,
+"a_lo": 0.9438743126816933,
+"a_hi": 1.059463094359295,
+"ratio": 1.122462048309373,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bB1",
+"task": "c01",
+"ok_at_1": true,
+"a_lo": 0.7491535384383408,
+"a_hi": 1.059463094359295,
+"ratio": 1.4142135623730947,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bB1",
+"task": "c02",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 1.4142135623730947,
+"ratio": 1.9999999999999998,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bB1",
+"task": "c03",
+"ok_at_1": true,
+"a_lo": 0.8908987181403392,
+"a_hi": 1.2599210498948732,
+"ratio": 1.4142135623730954,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bB1",
+"task": "c06",
+"ok_at_1": true,
+"a_lo": 0.6674199270850172,
+"a_hi": 1.189207115002721,
+"ratio": 1.7817974362806785,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bB1",
+"task": "c08",
+"ok_at_1": true,
+"a_lo": 0.42044820762685725,
+"a_hi": 1.9999999999999998,
+"ratio": 4.756828460010884,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bB1",
+"task": "c09",
+"ok_at_1": true,
+"a_lo": 0.5612310241546865,
+"a_hi": 1.4142135623730947,
+"ratio": 2.5198420997897455,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bB2",
+"task": "c12",
+"ok_at_1": true,
+"a_lo": 0.7937005259840998,
+"a_hi": 1.1224620483093728,
+"ratio": 1.4142135623730947,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bB2",
+"task": "c13",
+"ok_at_1": true,
+"a_lo": 0.9438743126816933,
+"a_hi": 1.059463094359295,
+"ratio": 1.122462048309373,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bB2",
+"task": "c14",
+"ok_at_1": true,
+"a_lo": 0.6299605249474366,
+"a_hi": 1.4142135623730947,
+"ratio": 2.244924096618745,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bB2",
+"task": "c15",
+"ok_at_1": true,
+"a_lo": 0.7491535384383408,
+"a_hi": 1.059463094359295,
+"ratio": 1.4142135623730947,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bB2",
+"task": "c17",
+"ok_at_1": true,
+"a_lo": 0.6299605249474366,
+"a_hi": 1.5874010519681994,
+"ratio": 2.519842099789746,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bB2",
+"task": "c19",
+"ok_at_1": true,
+"a_lo": 0.7071067811865475,
+"a_hi": 1.8877486253633868,
+"ratio": 2.6696797083400687,
+"lo_censored": false,
+"hi_censored": false
+},
+{
+"player": "c5bB2",
+"task": "c20",
+"ok_at_1": true,
+"a_lo": 0.9438743126816933,
+"a_hi": 1.189207115002721,
+"ratio": 1.2599210498948734,
+"lo_censored": false,
+"hi_censored": false
+}
+]

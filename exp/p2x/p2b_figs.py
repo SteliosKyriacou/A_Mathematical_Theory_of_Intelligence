@@ -2,7 +2,11 @@
 
 Inputs: revealed set + referee log (revealed/p2b/), out/results_final.json (campaign analysis), the control
 simulator and plant model (exp/eng/control/{plant,sim}.py), optional out/analysis/control/acq_conv.jsonl
-(control_acq.py).  Outputs:
+(control_acq.py, in-sample; legacy) or, when complete, out/analysis/control/crossfit.jsonl (control_crossfit.py,
+cross-fitted, review round 1): the acquisition-conversion numbers, table rows and figure then use the cross-fitted
+Bayes value p_cf (design selected on one posterior, scored on two independent ones), the submitted design's value
+averaged over three independent posteriors, and intervals that resample the posteriors within each game (particle
+Monte Carlo error).  Outputs:
   out/analysis/control/p2b_numbers.json    derived numbers quoted in the paper (NUMBERS.md keys)
   papers/p2b_control/figs/*.pdf            figures
 usage: .venv/bin/python exp/p2x/p2b_figs.py
@@ -349,11 +353,34 @@ def phase_cross(theta):
 
 
 # ---------------------------------------------------------------- figures
+def ref_seed_means():
+    """per-budget mean success of the information-greedy reference over all its seeds on set p2b (recorded run +
+    control_ref_seeds.py), or None"""
+    fp = os.path.join(HERE, "out", "analysis", "control", "ref_seeds.jsonl")
+    if not os.path.exists(fp):
+        return None
+    rs = [json.loads(l) for l in open(fp)]
+    _, _, ref = load()
+    out = {}
+    for K in (2, 3):
+        v = defaultdict(list)
+        for t, y in ref[K].items():
+            v[t].append(float(y))
+        for r in rs:
+            if r["K"] == K:
+                v[r["task"]].append(float(r["success"]))
+        out[K] = float(np.mean([np.mean(x) for x in v.values()]))
+    return out
+
+
 def fig_success(N, R):
     fig, axs = plt.subplots(1, 2, figsize=(6.6, 2.35), sharey=True)
+    rsm = ref_seed_means()
     for ax, tier in zip(axs, "ab"):
         K = TIERK[tier]
         rr = R["references"][f"control/{tier}"]
+        if rsm:
+            ax.axhline(rsm[K], color="k", lw=1.2)
         for i, m in enumerate(MODELS):
             for j, c in enumerate("AB"):
                 e = N["cells"][f"{tier}/{SHORT[m]}/{c}"]
@@ -361,7 +388,7 @@ def fig_success(N, R):
                 x = i + (j - 0.5) * 0.3
                 ax.errorbar(x, e["s"], yerr=[[e["s"] - lo], [hi - e["s"]]], fmt="o" if c == "A" else "s", ms=4,
                             color=COL[m], mfc="white" if c == "A" else COL[m], lw=0.8, capsize=1.5)
-        ax.axhline(rr["ref_set"], color="0.3", lw=0.8)
+        ax.axhline(rr["ref_set"], color="0.3", lw=0.8, ls="-.")
         ax.axhline(rr["ref_prior"], color="0.3", lw=0.8, ls="--")
         ax.axhline(rr["s0"], color="0.6", lw=0.8, ls=":")
         ax.set_xticks(range(5)); ax.set_xticklabels([SHORT[m] for m in MODELS], fontsize=6)
@@ -370,7 +397,8 @@ def fig_success(N, R):
     axs[0].set_ylabel("success s (20 tasks, Wilson 95%)")
     h = [Line2D([], [], marker="o", ls="", color="k", mfc="white", ms=3.5, label="A: reasoning only"),
          Line2D([], [], marker="s", ls="", color="k", ms=3.5, label="B: code scratchpad"),
-         Line2D([], [], color="0.3", lw=0.8, label="info-greedy ref., this set"),
+         Line2D([], [], color="k", lw=1.2, label="info-greedy ref., this set, mean over seeds"),
+         Line2D([], [], color="0.3", lw=0.8, ls="-.", label="ref., recorded run"),
          Line2D([], [], color="0.3", lw=0.8, ls="--", label="ref., calibration plants"),
          Line2D([], [], color="0.6", lw=0.8, ls=":", label="blind s0")]
     axs[1].legend(handles=h, loc="upper left", fontsize=5.5, frameon=False)
@@ -465,7 +493,8 @@ def fig_experiments(N, games, T):
 
 
 def pick_designs(games, t):
-    """successful design of the strongest cell, a typical settling-only failure, and the worst other failure"""
+    """successful design of the strongest cell, the median settling-only failure, and, among the other failures, the
+    one with the most comfortable margins (largest min(GM/6 dB, PM/45 deg))"""
     order = {m: i for i, m in enumerate(["claude-opus-5-6", "claude-sonnet-5-6", "claude-opus-5-5",
                                          "claude-haiku-5-5", "claude-haiku-4-5"])}
     gs = [g for g in games if g["task"] == t]
@@ -617,7 +646,7 @@ def fig_acq(acq, games, N):
         for K, mk in ((3, "o"), (2, "^")):
             e = ra[f"K{K}"]
             ax.plot(e["acq_post"], e["conv_post"], mk, ms=6, color="k", mfc="0.75")
-        ax.text(0.03, 0.93, "grey: reference (own experiments, own design)", fontsize=5.5)
+        ax.text(0.03, 0.93, "grey: reference (own experiments; its actual design)", fontsize=5.5)
     ax.set_xlim(0, 1); ax.set_ylim(0, 1)
     ax.set_xlabel("acquisition: posterior success of the Bayes design\non the player's own observations")
     ax.set_ylabel("conversion: posterior success of\nthe player's submitted design")
@@ -643,7 +672,7 @@ def fig_acq(acq, games, N):
     if ra:
         pr = (ra["K3"]["acq_post"] + ra["K2"]["acq_post"]) / 2
         ax.axhline(pr, color="0.3", lw=0.8, ls="--")
-        ax.text(-0.6, pr + 0.015, "reference, posterior", fontsize=5, ha="left")
+        ax.text(-0.6, pr + 0.015, "reference, Bayes value of its own data", fontsize=5, ha="left")
     ax.set_ylim(0, 1.05)
     ax.set_ylabel("success (both tiers pooled)")
     ax.set_title("wide: acquisition; narrow: conversion; –: realized")
@@ -721,7 +750,7 @@ def tables(N, R, T, acq):
         gref = math.log2(rr["ref_set"] / s0)
         N.setdefault("gamma_ref", {})[tier] = gref
         N.setdefault("gamma_ref_prior", {})[tier] = math.log2(rr["ref_prior"] / s0)
-        rows.append("\\midrule\n\\multicolumn{11}{l}{\\emph{" + ("primary" if tier == "a" else "secondary")
+        rows.append("\\midrule\n\\multicolumn{9}{l}{\\emph{" + ("primary" if tier == "a" else "secondary")
                     + f" tier, $K={K}$: information-greedy reference {round(rr['ref_set']*20)}/20 $= {rr['ref_set']:.2f}$, "
                     + f"$\\Gamma_{{\\mathrm{{ref}}}}={gref:.2f}$ bits" + "}}\\\\")
         for c in "AB":
@@ -745,7 +774,7 @@ def tables(N, R, T, acq):
                     N["cells"][key]["acq_true"] = float(np.mean([x['acq_true'] for x in a]))
                 lo, hi = cc["ci95"]
                 rows.append(f"{c} & {SHORT[m]} & {e['k']}/20 & {e['s']:.2f} [{lo:.2f}, {hi:.2f}] & {Gs} & "
-                            f"{fmt(eps)} & {v['model_only']}/{v['ref_only']} & {ac} & {cv} & "
+                            f"{fmt(eps)} & {v['model_only']}/{v['ref_only']} & "
                             f"{cc['cost_per_task']:.3f} & {cc['wall_per_task_s']:.0f}\\\\")
     open(os.path.join(FIG, "..", "tab_cells_rows.tex"), "w").write("\n".join(rows) + "\n")
     # pooled over the two tiers: model x condition, vs reference (paired by plant and budget)
@@ -820,46 +849,100 @@ def ref_acq_numbers(games, N):
     return out
 
 
-def split_table(acq, games, N):
-    """acquisition / conversion / luck split in bits on the posterior scale (companion P2, Eq. split-est),
-    per model x condition pooled over both tiers; p_ref = reference's own posterior-expected success on its own
-    observations under the fresh posterior (ref_acq.jsonl, acq_post); task bootstrap (2000) for intervals."""
+def split_table(acq, games, N, refcf=None):
+    """acquisition / conversion split in bits on the posterior scale (companion P2, Eq. split-est), per model x
+    condition pooled over both tiers.  With the cross-fitted inputs (acq entries carry M and sub, refcf maps
+    (K, task) -> the reference's cross-fit record): p_ref = cross-fitted Bayes value of the reference's own
+    observations; p_Bayes = cross-fitted Bayes value of the player's observations; p_sub = value of the submitted
+    design.  Intervals: 2000 bootstrap replicates resampling tasks (paired with the reference) and, within each game,
+    the posteriors (ordered selection/scoring pairs for p_cf, posteriors for p_sub), so they include the particle
+    Monte Carlo error.  Legacy in-sample inputs (no refcf): task bootstrap only."""
     fp = os.path.join(HERE, "out", "analysis", "control", "ref_acq.jsonl")
-    if not acq or not os.path.exists(fp):
+    if not acq or (refcf is None and not os.path.exists(fp)):
         return None
-    rr = {(r["K"], r["task"]): r for r in (json.loads(l) for l in open(fp))}
+    if refcf is None:
+        rr = {(r["K"], r["task"]): dict(p_cf=r["acq_post"]) for r in (json.loads(l) for l in open(fp))}
+    else:
+        rr = refcf
     rng = np.random.default_rng(12345)
     out, rows = {}, []
+
+    def cf_draw(rec):
+        M = rec.get("M")
+        if M is None:
+            return rec.get("p_cf", rec.get("acq_post"))
+        R = len(M)
+        pairs = [M[a][b] for a in range(R) for b in range(R) if a != b]
+        return float(np.mean(np.array(pairs)[rng.integers(0, len(pairs), len(pairs))]))
+
+    def sub_draw(rec):
+        v = rec.get("sub")
+        if v is None:
+            return rec.get("conv_post")
+        return float(np.mean(np.array(v)[rng.integers(0, len(v), len(v))]))
+
     for c in "AB":
         for m in MODELS:
-            gs = [g for g in games if g["model"] == m and g["cond"] == c]
-            pb = np.array([acq[(g["player"], g["task"])]["acq_post"] for g in gs])
-            ps = np.array([acq[(g["player"], g["task"])]["conv_post"] for g in gs])
+            gs = [g for g in games if g["model"] == m and g["cond"] == c and (g["player"], g["task"]) in acq]
+            A = [acq[(g["player"], g["task"])] for g in gs]
+            Rr = [rr[(g["K"], g["task"])] for g in gs]
+            pb = np.array([a["acq_post"] for a in A])
+            ps = np.array([a["conv_post"] for a in A])
             sr = np.array([float(g["grade"]["success"]) for g in gs])
-            pr = np.array([rr[(g["K"], g["task"])]["acq_post"] for g in gs])
+            pr = np.array([r["p_cf"] for r in Rr])
             lg = lambda a, b: (math.log2(a / b) if a > 0 and b > 0 else (math.inf if b == 0 and a > 0 else None))
             est = dict(p_ref=pr.mean(), p_bayes=pb.mean(), p_sub=ps.mean(), s=sr.mean(),
                        acq_bits=lg(pr.mean(), pb.mean()), conv_bits=lg(pb.mean(), ps.mean()),
                        luck_bits=lg(ps.mean(), sr.mean()))
-            bs = {"acq_bits": [], "conv_bits": []}
+            bs = {"acq_bits": [], "conv_bits": [], "p_bayes": [], "p_sub": []}
+            n_inf = 0
             for _ in range(2000):
                 i = rng.integers(0, len(gs), len(gs))
-                a_ = lg(pr[i].mean(), pb[i].mean()); c_ = lg(pb[i].mean(), ps[i].mean())
+                pb_ = np.mean([cf_draw(A[k]) for k in i]); ps_ = np.mean([sub_draw(A[k]) for k in i])
+                pr_ = np.mean([cf_draw(Rr[k]) for k in i])
+                a_ = lg(pr_, pb_); c_ = lg(pb_, ps_)
+                bs["p_bayes"].append(pb_); bs["p_sub"].append(ps_)
                 if a_ is not None and np.isfinite(a_):
                     bs["acq_bits"].append(a_)
                 if c_ is not None and np.isfinite(c_):
                     bs["conv_bits"].append(c_)
+                else:
+                    n_inf += 1
             for k in bs:
-                est[k + "_ci"] = [float(np.percentile(bs[k], 2.5)), float(np.percentile(bs[k], 97.5))] if len(bs[k]) > 1000 else None
+                est[k + "_ci"] = [float(np.percentile(bs[k], 2.5)), float(np.percentile(bs[k], 97.5))] if len(bs[k]) > 1900 else None
+            est["conv_bits_n_infinite_replicates"] = n_inf
             out[f"{SHORT[m]}/{c}"] = est
             f2 = lambda x: "$\\infty$" if x == math.inf else ("--" if x is None else f"{x:+.2f}")
             ci = lambda v: "" if v is None else f" [{v[0]:+.2f}, {v[1]:+.2f}]"
+            cvs = (f"{f2(est['conv_bits'])}{ci(est.get('conv_bits_ci'))}" if est.get("conv_bits_ci") is not None
+                   else f"{f2(est['conv_bits'])} (undef.)")
             pv = N["acq"][f"{SHORT[m]}/{c}"]["player_vs_bayes_own"]
-            rows.append(f"{c} & {SHORT[m]} & {est['p_bayes']:.2f} & {est['p_sub']:.2f} & {est['s']:.2f} & "
-                        f"{f2(est['acq_bits'])}{ci(est.get('acq_bits_ci'))} & {f2(est['conv_bits'])}{ci(est.get('conv_bits_ci'))} & "
+            est["n"] = len(gs)
+            rows.append(f"{c} & {SHORT[m]} ({len(gs)}) & {est['p_bayes']:.2f} & {est['p_sub']:.2f} & {est['s']:.2f} & "
+                        f"{f2(est['acq_bits'])}{ci(est.get('acq_bits_ci'))} & {cvs} & "
                         f"{pv['player_only']}/{pv['bayes_only']} & {pv['p_holm']:.2g}\\\\")
     open(os.path.join(FIG, "..", "tab_split_rows.tex"), "w").write("\n".join(rows) + "\n")
     return out
+
+
+def load_crossfit():
+    """cross-fitted records (control_crossfit.py): players keyed (player, task) in the acq_conv format, the
+    recorded reference keyed (K, task); None if the 400 player games are not all present"""
+    fp = os.path.join(HERE, "out", "analysis", "control", "crossfit.jsonl")
+    if not os.path.exists(fp):
+        return None, None
+    acq, ref = {}, {}
+    for r in map(json.loads, open(fp)):
+        if r["source"] == "players":
+            acq[(r["player"], r["task"])] = dict(r, acq_post=r["p_cf"], conv_post=r["p_sub"],
+                                                 acq_true=bool(r["bayes_true"][0]),
+                                                 acq_true_mean=float(np.mean(r["bayes_true"])),
+                                                 consistent=float(np.mean(r["consistent"])))
+        elif r["source"] == "ref":
+            ref[(r["K"], r["task"])] = dict(r, acq_post=r["p_cf"], conv_post=r["p_sub"])
+    if not acq or len(ref) < 40:          # players: all 400 games or the stratified subsample (compute-limited)
+        return None, None
+    return acq, ref
 
 
 def main():
@@ -873,13 +956,26 @@ def main():
     if os.path.exists(ap):
         for line in open(ap):
             r = json.loads(line); acq[(r["player"], r["task"])] = r
+    cf_acq, cf_ref = load_crossfit()
+    N["acq_source"] = "in-sample (control_acq.py)"
+    if cf_acq is not None:
+        acq = cf_acq
+        N["acq_source"] = "cross-fitted (control_crossfit.py)"
     N["acq_n_games"] = len(acq)
     N["acq"] = acq_numbers(acq, games, ref)
     fig_success(N, R)
     fig_failmodes(N, games)
     fig_experiments(N, games, T)
     N["ref_acq"] = ref_acq_numbers(games, N)
-    N["split"] = split_table(acq, games, N)
+    if cf_ref is not None:
+        for K in (2, 3):
+            v = [r for (k, _), r in cf_ref.items() if k == K]
+            N["ref_acq"][f"K{K}_crossfit"] = dict(n=len(v), acq_post=float(np.mean([r["p_cf"] for r in v])),
+                                                  p_in=float(np.mean([r["p_in"] for r in v])),
+                                                  conv_post=float(np.mean([r["p_sub"] for r in v])))
+        N["ref_acq"]["K3_insample"], N["ref_acq"]["K2_insample"] = dict(N["ref_acq"]["K3"]), dict(N["ref_acq"]["K2"])
+        N["ref_acq"]["K3"].update(N["ref_acq"]["K3_crossfit"]); N["ref_acq"]["K2"].update(N["ref_acq"]["K2_crossfit"])
+    N["split"] = split_table(acq, games, N, refcf=cf_ref)
     fig_acq(acq, games, N)
     N["task_figs"] = {}
     for t, fn in (("c03", "fig_p2b_task_c03.pdf"), ("c06", "fig_p2b_task_c06.pdf"), ("c10", "fig_p2b_task_c10.pdf")):
