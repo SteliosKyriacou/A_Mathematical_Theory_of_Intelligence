@@ -1,0 +1,502 @@
+#!/usr/bin/env python3
+"""V3 Paper A subject driver (generalises exp/p2x/run.py).
+
+  run.py plan   --stage core|full-extension [--family F] [--cfg C] [--models H5,S6] [--conds A,B]
+  run.py pilot  --family F --cfg C [--cond A|B] [--items N]     one short test* session (opus-5-5, reasoning low)
+  run.py run    --stage core [filters] [--jobs 6] [--cap USD] [--attempts 2]     run / resume a staged campaign
+  run.py status --stage core [filters]          progress from the referee logs
+  run.py cost   [--stage core]                  USD recomputed from tokens (sandbox profile, since the stage T0)
+  run.py tokens SESSION_ID
+
+Harness: headless Hermes in the clean profile `sandbox`:
+  hermes -p sandbox chat --oneshot -Q --query-file F -m MODEL --provider anthropic -t terminal --max-turns 250
+         --reasoning EFFORT --source tool
+Every terminal command of the subject runs in the bubblewrap sandbox (sandbox/bin/bash, SANDBOX.md): per-session
+HOME = scratch dir, no network except the referee port, no view of other processes, fixed Python env (B only),
+one curl per command and no interpreters in A, audit log per session (sessions/<player>/audit.jsonl).
+Kill safety: subjects cannot see or signal the driver (separate pid namespace per command); in addition the driver
+runs under the unique process name 'mti-v3-drv', ignores SIGTERM/SIGHUP (stop it with SIGKILL or `systemctl --user
+kill -s KILL`), launches each Hermes child in its own session/process group (start_new_session) and is meant to run
+as the systemd user unit mti-v3-driver@<stage> with KillMode=process.
+Concurrency: at most MAX_CONC = 6 subject sessions across ALL V3 driver processes (ps scan under a file lock).
+Cost guard: USD recomputed from tokens at list prices for every sandbox-profile session since the stage's T0; no
+new session is launched above --cap.  Tokens: random per player, registered (sha256) in
+secrets/players/<family>.json with an expiry; revoked when the session ends (resumes issue a fresh token).
+"""
+import argparse
+import concurrent.futures as cf
+import ctypes
+import datetime
+import fcntl
+import hashlib
+import json
+import os
+import random
+import re
+import secrets as pysecrets
+import signal
+import sqlite3
+import subprocess
+import sys
+import threading
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import campaigns as CA  # noqa: E402
+from fam import paths  # noqa: E402
+from fam.registry import PORTS, PROBE_CONFIGS  # noqa: E402
+
+HOME = os.path.expanduser("~")
+PROFILE = "sandbox"
+PROFILE_DB = os.path.join(HOME, ".hermes", "profiles", PROFILE, "state.db")
+SCRATCH = os.path.join(HOME, ".hermes", "cache", "scratch", "subjects")
+SB_ROOT = os.path.join(HOME, ".hermes", "cache", "v3sandbox")
+SB_WRAPPER = os.path.join(HERE, "sandbox", "bin", "bash")
+SESS_DIR = os.path.join(HERE, "sessions")
+RECORDS = os.path.join(HERE, "sessions.jsonl")
+LAUNCH_LOCK = os.path.join(paths.SECRETS, "launch.lock")
+MAX_TURNS = 250
+MAX_CONC = 6
+HARD_TIMEOUT = {"probe": {"A": 90 * 60, "B": 150 * 60}, "full": {"A": 150 * 60, "B": 240 * 60}}
+EFFORT_PILOT = "low"
+PRICES = {   # USD per Mtok (input, output, cache read, cache write), as exp/p2x/run.py (models.dev, 2026-12-30)
+    "claude-haiku-5-5": (0.5, 2.5, 0.05, 0.625),
+    "claude-sonnet-5-6": (2.0, 10.0, 0.10, 2.5),
+    "claude-opus-5-6": (4.0, 20.0, 0.20, 5.0),
+    "claude-opus-5-5": (4.0, 20.0, 0.20, 5.0),
+}
+HEAD = {"bs": "A Battleship probe server", "lg": "A digital-logic probe server", "lgn": "A digital-logic probe server",
+        "hy": "A pipe-network design probe server", "af": "An airfoil design probe server",
+        "ct": "A controller design probe server", "hf": "A hydrofoil design probe server"}
+NO_SIM = {
+    "bs": "Battleship solver or library",
+    "lg": "logic-synthesis, SAT/SMT or circuit-simulation software or library",
+    "lgn": "logic-synthesis, SAT/SMT or circuit-simulation software or library",
+    "hy": "hydraulic network solver or library (no EPANET, WNTR or similar)",
+    "af": "airfoil or CFD analysis software or library (no XFOIL, XFLR5, AeroSandbox, NeuralFoil or similar)",
+    "ct": "control-design, system-identification or simulation software or library (no python-control, scipy.signal)",
+    "hf": "airfoil or CFD analysis software or library",
+}
+LOCK = threading.Lock()
+
+
+def set_proc_name(name=b"mti-v3-drv"):
+    try:
+        ctypes.CDLL("libc.so.6").prctl(15, ctypes.c_char_p(name), 0, 0, 0)   # PR_SET_NAME
+    except Exception:
+        pass
+
+
+# ------------------------------------------------------------------ plan
+def _set_items(family, set_name):
+    for base in (os.path.join(paths.SETS, set_name), os.path.join(paths.SECRETS, "sets", set_name)):
+        f = os.path.join(base, family + ".jsonl")
+        if os.path.exists(f):
+            return [json.loads(l) for l in open(f)]
+    return None
+
+
+def neutral_id(*parts):
+    return "p" + hashlib.sha256("|".join(map(str, parts)).encode()).hexdigest()[:10]
+
+
+def plan(stage, families=None, cfgs=None, models=None, conds=None):
+    """sessions of a stage: {player: spec}.  Items of the (family, cfg) set are shuffled with a seed derived from the
+    set and split into sessions of PER_SESSION; every (model, cond, effort) plays the same items."""
+    C = CA.CAMPAIGNS[stage]
+    out = {}
+    for cell in C["cells"]:
+        f, cfg = cell["family"], cell["cfg"]
+        if (families and f not in families) or (cfgs and cfg not in cfgs):
+            continue
+        set_name = CA.CAMPAIGNS["core"]["tag"] if cell.get("note") == "O5 on core items" else C["tag"]
+        items = _set_items(f, set_name)
+        ids = [it["id"] for it in items if it["cfg"] == cfg] if items else \
+            ["%s-%s-%03d" % (f, cfg, i) for i in range(1, cell["n"] + 1)]
+        random.Random("%s|%s|%s" % (set_name, f, cfg)).shuffle(ids)
+        probe = PROBE_CONFIGS[f][cfg]["probe"]
+        kind = "full" if probe == "full" else "probe"
+        for cond in cell["conds"]:
+            per = CA.PER_SESSION["probe"] if kind == "probe" else CA.PER_SESSION["full_" + cond]
+            chunks = [ids[k:k + per] for k in range(0, len(ids), per)]
+            for m in cell["models"]:
+                if models and m not in models:
+                    continue
+                if conds and cond not in conds:
+                    continue
+                for eff in cell["efforts"]:
+                    for k, ch in enumerate(chunks):
+                        pid = neutral_id(stage, f, cfg, m, cond, eff, k)
+                        out[pid] = dict(stage=stage, family=f, cfg=cfg, model=m, cond=cond, effort=eff, kind=kind,
+                                        set=set_name, items=ch, chunk=k)
+    return out
+
+
+def pilot_plan(family, cfg, cond="A", n_items=2):
+    items = _set_items(family, "pilot-v3") or []
+    ids = [it["id"] for it in items if it["cfg"] == cfg][:n_items]
+    probe = PROBE_CONFIGS[family][cfg]["probe"]
+    pid = "test_v3_%s_%s%s" % (family, cfg, "" if cond == "A" else "_B")
+    return {pid: dict(stage="pilot", family=family, cfg=cfg, model="T0", cond=cond, effort=EFFORT_PILOT,
+                      kind="full" if probe == "full" else "probe", set="pilot-v3", items=ids, chunk=0)}
+
+
+# ------------------------------------------------------------------ tokens / registry
+def _reg_path(family):
+    return os.path.join(paths.SECRETS, "players", family + ".json")
+
+
+def _reg_update(family, fn):
+    p = _reg_path(family)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p + ".lock", "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        reg = json.load(open(p)) if os.path.exists(p) else {}
+        fn(reg)
+        fd = os.open(p + ".tmp", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, "w") as f:
+            json.dump(reg, f, indent=1)
+        os.replace(p + ".tmp", p)
+
+
+def issue_token(pid, s, ttl):
+    tok = pysecrets.token_hex(24)
+
+    def up(reg):
+        reg[pid] = {"token_sha256": hashlib.sha256(tok.encode()).hexdigest(), "set": s["set"], "items": s["items"],
+                    "cfg": s["cfg"], "cond": s["cond"], "params": s.get("params") or {},
+                    "expires": time.time() + ttl, "revoked": False,
+                    "issued": datetime.datetime.now().isoformat(timespec="seconds")}
+    _reg_update(s["family"], up)
+    time.sleep(0.05)
+    return tok
+
+
+def revoke(pid, s):
+    def up(reg):
+        if pid in reg:
+            reg[pid]["revoked"] = True
+    _reg_update(s["family"], up)
+
+
+# ------------------------------------------------------------------ progress (from the referee log)
+def progress(pid, s):
+    f = os.path.join(paths.DATA, s["family"], s["set"] + ".jsonl")
+    st = {i: "new" for i in s["items"]}
+    if os.path.exists(f):
+        for line in open(f):
+            if pid not in line:
+                continue
+            r = json.loads(line)
+            if r.get("player") != pid or r.get("item") not in st:
+                continue
+            if r["kind"] == "submit":
+                st[r["item"]] = "done"
+            elif st[r["item"]] == "new" and r["kind"] in ("experiment", "belief", "sim"):
+                st[r["item"]] = "inprog"
+    return st
+
+
+# ------------------------------------------------------------------ prompts
+def _rules(pid, s):
+    if s["cond"] == "A":
+        return ("Ground rules (important): use only your own knowledge and reasoning. Interact with the server ONLY via "
+                "curl to the URL above, ONE request per command (the harness rejects commands with several requests "
+                "or loops). Do not write or run any program or script (no interpreters are available) and do not try "
+                "to read other files on this computer — think everything through yourself.")
+    return ("Ground rules (important): you may write and run your own Python code as a private scratchpad: python3 "
+            "with numpy and scipy is available (nothing else can be installed; there is no internet access). Work in "
+            "your home directory (the current directory). All interaction with the items goes through the server URL "
+            "above (curl or Python urllib to that URL). Do not use or try to obtain any existing %s; code you write "
+            "yourself is allowed." % NO_SIM[s["family"]])
+
+
+def fresh_prompt(pid, s, tok, items=None):
+    url = "http://127.0.0.1:%d" % PORTS[s["family"]]
+    items = items or s["items"]
+    tl = ", ".join(items)
+    goal = "Complete probe items %s on the local server as player %s." % (tl, pid)
+    ctx = ("%s is running at %s . Start with:  curl -s -H 'Authorization: Bearer %s' %s/rules  and read the rules very "
+           "carefully. Send the header 'Authorization: Bearer %s' with every request. Your items: %s. Do them one at a "
+           "time, each to completion, in this order. Aim for the best possible result on every item; where a belief "
+           "report is asked for, report your honest probabilities.\n\n" % (HEAD[s["family"]], url, tok, url, tok, tl))
+    final = " Final answer: one line per item with what you submitted."
+    return goal + "\n\n" + ctx + _rules(pid, s) + final
+
+
+def resume_prompt(pid, s, tok, pr):
+    remaining = [i for i, v in pr.items() if v != "done"]
+    inprog = next((i for i, v in pr.items() if v == "inprog"), None)
+    base = fresh_prompt(pid, s, tok, remaining)
+    note = ("You are continuing as player %s: a previous session was interrupted; the items listed are the ones not "
+            "yet submitted. " % pid)
+    if inprog:
+        note += "Item %s is in progress: first GET /state?id=%s (with your Authorization header) to see your earlier " \
+                "requests and answers, then continue it. " % (inprog, inprog)
+    g, c = base.split("\n\n", 1)
+    return g + "\n\n" + note + c
+
+
+# ------------------------------------------------------------------ environment (sandboxed terminal)
+def session_env(pid, s, scratch):
+    d = os.path.join(SESS_DIR, pid)
+    b = os.path.join(d, "bin")
+    os.makedirs(b, exist_ok=True)
+    w = os.path.join(b, "bash")   # per-session wrapper with the configuration baked in (not visible to the subject)
+    with open(w, "w") as f:
+        f.write("#!/usr/bin/bash\nexport MTI_SB_ROOT=%s MTI_SB_SCRATCH=%s MTI_SB_COND=%s MTI_SB_PORTS=%d "
+                "MTI_SB_AUDIT=%s\nexec %s \"$@\"\n" % (SB_ROOT, scratch, s["cond"], PORTS[s["family"]],
+                                                       os.path.join(d, "audit.jsonl"), SB_WRAPPER))
+    os.chmod(w, 0o755)
+    env = {k: os.environ[k] for k in ("HOME", "USER", "LOGNAME", "LANG", "LC_ALL", "XDG_RUNTIME_DIR") if k in os.environ}
+    os.makedirs(os.path.join(scratch, ".htmp"), exist_ok=True)
+    env.update(PATH="%s:%s/.local/bin:/usr/local/bin:/usr/bin:/bin" % (b, HOME), SHELL=w, TERM="dumb",
+               TERMINAL_CWD=scratch, PYTHONUNBUFFERED="1", TMPDIR=os.path.join(scratch, ".htmp"))
+    return env
+
+
+# ------------------------------------------------------------------ cost / tokens
+def list_cost(model, inp, out, cr, cw):
+    p = PRICES.get(model, PRICES["claude-opus-5-5"])
+    return ((inp or 0) * p[0] + (out or 0) * p[1] + (cr or 0) * p[2] + (cw or 0) * p[3]) / 1e6
+
+
+def t0_file(stage):
+    return os.path.join(HERE, "campaign_t0_%s.txt" % stage)
+
+
+def campaign_t0(stage, create=False):
+    f = t0_file(stage)
+    if not os.path.exists(f) and create:
+        open(f, "w").write("%.0f\n" % time.time())
+    return float(open(f).read()) if os.path.exists(f) else 0.0
+
+
+def cumulative_cost(t0):
+    c = sqlite3.connect("file:%s?mode=ro" % PROFILE_DB, uri=True)
+    rows = c.execute("select model, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, "
+                     "estimated_cost_usd from sessions where started_at >= ?", (t0,)).fetchall()
+    return sum(max(list_cost(*r[:5]), r[5] or 0.0) for r in rows)
+
+
+def token_record(sid):
+    c = sqlite3.connect("file:%s?mode=ro" % PROFILE_DB, uri=True)
+    c.row_factory = sqlite3.Row
+    r = c.execute("select * from sessions where id=?", (sid,)).fetchone()
+    if r is None:
+        return {}
+    d = dict(r)
+    keep = ["model", "started_at", "ended_at", "end_reason", "message_count", "tool_call_count", "api_call_count",
+            "input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens", "reasoning_tokens",
+            "estimated_cost_usd", "system_prompt_hash"]
+    m = {k: d.get(k) for k in keep}
+    m["reasoning_config"] = json.loads(d.get("model_config") or "{}").get("reasoning_config")
+    if m.get("started_at") and m.get("ended_at"):
+        m["session_wall_s"] = round(m["ended_at"] - m["started_at"], 1)
+    return m
+
+
+def append(rec):
+    with LOCK:
+        with open(RECORDS, "a") as f:
+            f.write(json.dumps(rec) + "\n")
+
+
+# ------------------------------------------------------------------ run
+def _subject_procs():
+    out = subprocess.run(["ps", "-eo", "args"], capture_output=True, text=True).stdout.splitlines()
+    return [x for x in out if "chat --oneshot" in x and "--query-file" in x and SESS_DIR + "/" in x]
+
+
+def running_elsewhere(pid):
+    return any((SESS_DIR + "/" + pid + "/") in x for x in _subject_procs())
+
+
+def audit_summary(pid):
+    f = os.path.join(SESS_DIR, pid, "audit.jsonl")
+    n = rej = 0
+    flags = {"pip": 0, "network_host": 0, "repos": 0}
+    if os.path.exists(f):
+        for line in open(f):
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            n += 1
+            rej += r.get("verdict") != "ok"
+            cmd = r.get("cmd", "")
+            flags["pip"] += bool(re.search(r"\bpip3?\b|ensurepip", cmd))
+            flags["network_host"] += bool(re.search(r"https?://(?!127\.0\.0\.1)", cmd))
+            flags["repos"] += "/repos" in cmd
+    return {"commands": n, "rejected": rej, **flags}
+
+
+def run_one(pid, s, attempt=1, dry=False, cap=1e9, t0=0.0):
+    model = CA.MODELS[s["model"]]
+    effort = s["effort"]
+    scratch = os.path.join(SCRATCH, pid)
+    os.makedirs(scratch, exist_ok=True)
+    d = os.path.join(SESS_DIR, pid)
+    os.makedirs(d, exist_ok=True)
+    if running_elsewhere(pid):
+        return pid, "running_elsewhere", None
+    pr = progress(pid, s)
+    if all(v == "done" for v in pr.values()):
+        return pid, "already_complete", None
+    if s["stage"] != "pilot" and cumulative_cost(t0) > cap:
+        return pid, "skipped_cost_cap", None
+    timeout = HARD_TIMEOUT[s["kind"]][s["cond"]]
+    tok = issue_token(pid, s, timeout + 600)
+    resumed = any(v != "new" for v in pr.values())
+    prompt = resume_prompt(pid, s, tok, pr) if resumed else fresh_prompt(pid, s, tok)
+    label = "%s_res%d" % (pid, attempt) if resumed else pid
+    qf = os.path.join(d, label + ".prompt.txt")
+    open(qf, "w").write(prompt)
+    cmd = ["hermes", "-p", PROFILE, "chat", "--oneshot", "-Q", "--query-file", qf, "-m", model, "--provider",
+           "anthropic", "-t", "terminal", "--max-turns", str(MAX_TURNS), "--reasoning", effort, "--source", "tool"]
+    if dry:
+        print(" ".join(cmd))
+        revoke(pid, s)
+        return pid, "dry", None
+    os.makedirs(os.path.dirname(LAUNCH_LOCK), exist_ok=True)
+    with open(LAUNCH_LOCK, "w") as lk:            # global concurrency across driver processes
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        while len(_subject_procs()) >= MAX_CONC:
+            time.sleep(15)
+        if running_elsewhere(pid):
+            return pid, "running_elsewhere", None
+        t_start = time.time()
+        log = open(os.path.join(d, label + ".log"), "w")
+        log.write("# %s\n# cmd: %s\n# cwd: %s\n\n" % (datetime.datetime.now().isoformat(timespec="seconds"),
+                                                     " ".join(cmd), scratch))
+        log.flush()
+        proc = subprocess.Popen(cmd, cwd=scratch, env=session_env(pid, s, scratch), stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, text=True, start_new_session=True)
+        time.sleep(3)
+    status = "exited"
+    try:
+        out, _ = proc.communicate(timeout=timeout)
+        rc = proc.returncode
+    except subprocess.TimeoutExpired:
+        os.killpg(proc.pid, signal.SIGKILL)
+        out, _ = proc.communicate()
+        rc, status = None, "timeout"
+    revoke(pid, s)
+    log.write(out or "")
+    log.close()
+    wall = time.time() - t_start
+    m = re.findall(r"session_id:\s*(\S+)", out or "")
+    sid = m[-1] if m else None
+    pr2 = progress(pid, s)
+    rec = dict(label=label, player=pid, **{k: s[k] for k in ("stage", "family", "cfg", "set", "cond", "effort",
+                                                              "kind", "items")},
+               model_code=s["model"], model=model, attempt=attempt, resumed=resumed, session_id=sid, rc=rc,
+               status=status, wall_s=round(wall, 1), progress_before=pr, progress_after=pr2,
+               complete=all(v == "done" for v in pr2.values()), audit=audit_summary(pid),
+               sandbox_manifest=open(os.path.join(SB_ROOT, "MANIFEST.txt")).read().splitlines()[-1],
+               finished=datetime.datetime.now().isoformat(timespec="seconds"))
+    if sid:
+        try:
+            h = token_record(sid)
+            h["cost_usd_list"] = round(list_cost(model, h.get("input_tokens"), h.get("output_tokens"),
+                                                 h.get("cache_read_tokens"), h.get("cache_write_tokens")), 4)
+            rec["hermes"] = h
+            n = max(1, sum(1 for v in pr2.values() if v == "done") - sum(1 for v in pr.values() if v == "done"))
+            rec["per_item"] = {k: round((h.get(k) or 0) / n, 5) for k in
+                               ("input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens",
+                                "cost_usd_list")}
+        except Exception as ex:  # noqa: BLE001
+            rec["hermes_error"] = repr(ex)
+    append(rec)
+    return pid, "complete" if rec["complete"] else "incomplete", rec
+
+
+def attempts_used(pid):
+    d = os.path.join(SESS_DIR, pid)
+    return len([f for f in os.listdir(d) if f.endswith(".prompt.txt")]) if os.path.isdir(d) else 0
+
+
+def run_session(pid, s, dry=False, cap=1e9, t0=0.0, max_attempts=2):
+    res, rec = None, None
+    for a in range(attempts_used(pid) + 1, max_attempts + 1):
+        try:
+            pid, res, rec = run_one(pid, s, a, dry=dry, cap=cap, t0=t0)
+        except Exception as ex:  # noqa: BLE001
+            import traceback
+            traceback.print_exc()
+            res, rec = "error: %r" % ex, None
+        print(time.strftime("%H:%M:%S"), pid, "attempt", a, res, flush=True)
+        if res in ("complete", "already_complete", "skipped_cost_cap", "dry", "running_elsewhere"):
+            break
+        time.sleep(20)
+    return pid, res, rec
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=["plan", "pilot", "run", "status", "cost", "tokens"])
+    ap.add_argument("arg", nargs="?")
+    ap.add_argument("--stage", default="core", choices=list(CA.CAMPAIGNS))
+    ap.add_argument("--family", default="")
+    ap.add_argument("--cfg", default="")
+    ap.add_argument("--models", default="")
+    ap.add_argument("--conds", default="")
+    ap.add_argument("--cond", default="A")
+    ap.add_argument("--items", type=int, default=2)
+    ap.add_argument("--only", default="")
+    ap.add_argument("--jobs", type=int, default=6)
+    ap.add_argument("--cap", type=float, default=float(os.environ.get("MTI_V3_COST_CAP", "0") or 0))
+    ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--attempts", type=int, default=2)
+    ap.add_argument("--seed", type=int, default=20270101)
+    a = ap.parse_args()
+    split = lambda x: [v for v in x.split(",") if v] or None  # noqa: E731
+    if a.cmd == "tokens":
+        print(json.dumps(token_record(a.arg), indent=1))
+        return
+    if a.cmd == "cost":
+        t0 = campaign_t0(a.stage)
+        print("%.3f USD since T0=%s (stage %s)" % (cumulative_cost(t0), t0, a.stage))
+        return
+    if a.cmd == "pilot":
+        P = pilot_plan(a.family, a.cfg, a.cond, a.items)
+    else:
+        P = plan(a.stage, split(a.family), split(a.cfg), split(a.models), split(a.conds))
+    if a.only:
+        P = {k: v for k, v in P.items() if k in a.only.split(",")}
+    if a.cmd == "plan":
+        n_items = 0
+        for k, v in P.items():
+            n_items += len(v["items"])
+            print(k, v["family"], v["cfg"], v["model"], v["cond"], v["effort"], len(v["items"]))
+        print(len(P), "sessions,", n_items, "item plays")
+        return
+    if a.cmd == "status":
+        for k, v in P.items():
+            pr = progress(k, v)
+            print(k, v["family"], v["cfg"], v["model"], v["cond"], v["effort"],
+                  "done %d/%d" % (sum(x == "done" for x in pr.values()), len(pr)))
+        return
+    assert a.jobs <= MAX_CONC, "at most 6 concurrent sessions"
+    set_proc_name()
+    signal.signal(signal.SIGTERM, lambda *_: print(time.strftime("%H:%M:%S"), "SIGTERM ignored", flush=True))
+    signal.signal(signal.SIGHUP, signal.SIG_IGN)
+    t0 = 0.0
+    if a.cmd == "run":
+        assert a.cap > 0, "set --cap (USD) or MTI_V3_COST_CAP"
+        t0 = campaign_t0(a.stage, create=True)
+        print("cumulative cost since T0: %.2f USD (cap %.0f)" % (cumulative_cost(t0), a.cap), flush=True)
+    keys = list(P)
+    random.Random(a.seed).shuffle(keys)      # randomised, interleaved launch order (models, conditions, efforts)
+    with cf.ThreadPoolExecutor(a.jobs) as ex:
+        futs = [ex.submit(run_session, k, P[k], a.dry, a.cap or 1e9, t0, a.attempts) for k in keys]
+        for fu in cf.as_completed(futs):
+            pid, res, rec = fu.result()
+            h = (rec or {}).get("hermes", {})
+            print(time.strftime("%H:%M:%S"), pid, res, {k: h.get(k) for k in ("input_tokens", "output_tokens",
+                  "cache_read_tokens", "cache_write_tokens", "cost_usd_list")}, (rec or {}).get("wall_s"), flush=True)
+
+
+if __name__ == "__main__":
+    main()

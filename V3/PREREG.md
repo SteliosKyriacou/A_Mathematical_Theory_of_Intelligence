@@ -1,0 +1,145 @@
+# V3 Paper A — pre-registration
+
+*A Mathematical Theory of Intelligence — Application.*  Branch `V3`, directory `V3/exp/`.  This document is committed
+and pushed **before any evaluation set is generated** (the commitment of every set binds the git blob of this file:
+`fresh.py commit` refuses to run when `V3/PREREG.md` is uncommitted or dirty).  Changes after that commit go to the
+deviations log (§11) with time and reason; the text above §11 is not edited.
+
+## 1. Design in one paragraph
+
+Four Claude configurations at reasoning *medium* — claude-haiku-5-5 (H5), claude-sonnet-5-6 (S6), claude-opus-5-6
+(O6), claude-opus-5-5 (O5) — play **component-isolating probes** (knowledge, acquisition, interpretation, decision;
+computation as the A/B, effort and simulator-call axes) and **full tasks** on six task families with known generators
+and exact (or stated-error) posterior engines: Battleship 8×8 (BS), digital logic (LG) and noisy logic (LGN),
+hydraulics (HY), Bézier airfoil (AF), control (CT); the P2e hydrofoil family (HF) is added in the Full extension.
+Staged: **Core** = H5, S6, O6 on BS, LG/LGN, HY, AF (set `v3core`), then the **Full extension** = O5 on every Core cell,
+CT and HF, larger n, denser ladders (set `v3ext`).  Cells, n and session composition are defined in
+`V3/exp/campaigns.py` (git blob bound by the commitment); probe configurations in `V3/exp/fam/registry.py`.
+
+## 2. Estimands (V3/theory/THEOREMS.md §12; V3/NOTATION.md)
+
+For an item with history h (what the decision is taken from) and the exact posterior p_h under the generator,
+v_h(a) = E[S(θ,a) | h].  Per item: A = max_a v_h(a); B = v_h(a_q), a_q optimal under the agent's reported belief q;
+C = v_h(a) for the agent's action; s0 (blind value), s_∅ (ignorant reference), s*_K (exact or bracketed).
+Components (ratio-of-sums plug-ins, which satisfy the identity exactly):
+Γ = log2(ΣC/Σs0); L_acq = log2(Σs*_K/ΣA); L_int = log2(ΣA/ΣB); L_dec = log2(ΣB/ΣC); conversion = L_int + L_dec;
+κ = log2(Σs_ρ/Σs_∅) (knowledge probe, s_ρ = C at K = 0); κ* = log2(Σs0/Σs_∅).
+Probe → estimand: knowledge → κ, s_ρ, prior log score; acquisition → A = s*(P_τ) (the referee applies the exact Bayes
+decision to the agent's transcript) and L_acq against s*_K; interpretation → L_int, E KL(p_h‖q_h) (log score on the
+published discretisation), B_format (value of the action optimal under the exact posterior's marginals; L_int is also
+reported relative to the report format); decision → L_dec = log2(ΣA/ΣC) with the posterior handed over; full tasks
+→ Γ and all components from the agent's own transcript (beliefs reported at the end).
+
+## 3. Items
+
+* All evaluation items are **fresh prior draws** by the published generators (`fam/*.py make_item`), seeded by
+  sha256(private salt | drand quicknet randomness of a round named in advance | tag) (`fresh.py`).  Where items are
+  selected (BS mid-game states in 'hunt' mode, BS/HY/AF/LG states with a posterior of a given size), the selection
+  depends on observables only, so θ | h remains p_h and posterior-expected scores stay unbiased (Thm 12.3; the
+  fixed-set pitfall does not apply).  Realised outcomes Y are recorded for every item (secondary).
+* Pilot items come from a **public** seed (set `pilot-v3`) and are never evaluation items.
+* Every (model, condition, effort) of a cell plays the **same** items (paired by item).  Items are assigned to sessions
+  of 10 (probes) / 5 (A) or 10 (B) (full tasks) by a seeded shuffle; session launch order is randomised across models,
+  conditions and efforts (interleaved; `run.py`, seed 20270101).
+
+## 4. Cells and sample sizes (Core; Full extension in campaigns.py)
+
+| component | families (cfg) | conditions | n items per cell |
+|---|---|---|---|
+| knowledge | BS, LG, HY, AF | A | 100 |
+| acquisition | BS (K = 2 exact questions, hunt states), LG (K = 9), HY (K = 3) | A, B | 100 |
+| acquisition ladder | BS q ∈ {0, 1, 2, 4, 8} (O6; S6 in the extension) | A | 60 per q |
+| interpretation | BS noisy ε = 0.075 and exact, LGN (16 noisy answers), HY (3 readings) | A, B | 100 |
+| decision | BS pair goal (exact enumerated posterior), LG synthesis (top posterior functions), HY (posterior worlds listed), AF (posterior worlds; k = 0 simulator calls) | A, B | 80 |
+| decision calibration | BS single shot with exact marginals | A | 40 |
+| computation: effort | BS interp (noisy), HY dec: low / medium / high, interleaved | A, B | 100 / 80 |
+| computation: simulator calls | AF dec k = 4 (k ∈ {0, 1, 4, 16} in the extension) | A | 60 |
+| full tasks | LGN (K = 24), HY (K = 4), AF (K = 1) | A, B | 40 |
+
+Full extension: O5 on every Core cell (same items); probe n raised to 120 (acquisition, interpretation) / 100
+(decision) for all four models (new items from `v3ext`); CT knowledge/decision/full, HF knowledge/acquisition/
+interpretation/decision (HF full tasks = the P2e K = 3 fields cells, reused per PLAN.md §2.5 if P2e runs first); LG
+noiseless full tasks (60).  Sizing (V3/scripts/power_v3.py): with paired item-level SD σ_d = 0.25 bits, n = 100–120
+detects ≈ 0.3 bits per family and ≈ 0.14–0.18 bits pooled over families (80% power, Holm).
+**Sample-size rule (fixed now):** n is not reduced.  If the pilot estimate of σ_d (pilot sessions and the reference
+agents on pilot items) exceeds 0.35 bits for a family, that family's probe n is multiplied by 1.5 before its set is
+committed, and the change is logged in §11.
+
+## 5. Hypotheses (primary; Holm within each family, α = 0.05)
+
+* **H1 (profiles).** Models differ more in conversion than in acquisition.  Statistic per model pair (m, m'):
+  Δ_conv = |conv(m) − conv(m')| pooled over the interpretation and decision probes, Δ_acq = |L_acq(m) − L_acq(m')|
+  pooled over the acquisition probes (both paired by item).  H1a (per pair, two-sided): conv(m) ≠ conv(m').  H1b
+  (one-sided): mean over pairs of Δ_conv − Δ_acq > 0 (item-level paired bootstrap, 10,000 draws).
+* **H2 (computation acts on conversion).** B − A reduces L_dec and L_int (one-sided, paired by item, per model and
+  component; Holm over models × {L_int, L_dec}); H2b: |ΔL_acq| < |Δconv| (one-sided, pooled).  Replication target:
+  the P2a–d A→B success gain.
+* **H3 (closure).** On full tasks, Γ_full = Γ*_K − L_acq − L_int − L_dec as predicted from the probes within
+  ±0.3 bits (TOST, pooled over families, per model; per-family results descriptive).  The prediction uses the probe
+  estimates of the same model and condition on the same family.
+* **H4 (humans vs agents, Battleship; contingent on the BS full-game referee extension, REMAINING.md).** On the same
+  transformed BattleshipQA boards, the human–agent Γ gap decomposes into acquisition and conversion; humans gave no
+  beliefs, so their L_int and L_dec are not separately identified (Thm 12.2) — stated, not estimated.
+* **H5 (ceiling and shape).** No cell exceeds its information ceiling (one-sided exact tests on realised outcomes;
+  an excess is an audit failure); the BS acquisition ladder is concave in q: the mean gain per question on q ∈ [0, 2]
+  exceeds that on [2, 8] (one-sided, paired by item).
+* **H6 (outside knowledge; contingent on the public-board arm, REMAINING.md).** Knowledge probe on public (named
+  BattleshipQA) vs fresh boards: certificate lower bound on outside bits (P1 certificate, statistical form) and an
+  equivalence bound (TOST, margin 0.2 bits) on the excess.
+
+Everything else (per-family model rankings, calibration, KL, Hilbert-bound checks, trusting/conservative signatures,
+effort curves, simulator-call curves, binding-resource labels) is **secondary and exploratory**.  Binding-resource
+labels (P4 C1a/C1b/C2 with margin ε = 0.2 bits) are issued only on probes, never on full tasks.
+
+## 6. Primary and secondary outcomes
+
+Primary: the component estimates of §2 per (model, condition, family, probe) with cluster-bootstrap BCa 95% CIs
+(clusters = sessions; 2,000 draws) and the H1–H6 tests.  For near-zero L_int the one-sided 95% BCa upper bound is
+reported instead of a two-sided interval.  Secondary: realised-outcome versions (Clopper–Pearson transformed for
+binary Γ), luck-adjusted realised outcomes Y − βM for noisy-answer families (β cross-fitted, Thm 12.4), E KL, log
+scores, B_format-relative L_int, tokens/cost/wall per item, refusal and truncation rates.
+
+## 7. Analysis plan
+
+Item scores: `analysis/score.py` (one family per process; exact posterior engines: BS bs_exact, LG prior table, HY
+enumeration with exact feasibility, AF library posterior; CT Monte Carlo with stated SE).  Estimators:
+`analysis/estimators.py` (validated on simulated agents with known losses: `analysis/test_estimators.py`).  Mixed
+models with a session random effect are reported alongside the cluster bootstrap (sensitivity).  s*_K: exact where
+computable (BS q ≤ 2 by exhaustive question search over the published question menu restricted to ≤ 6-tile
+segments; LG by the greedy ladder + V(Λ) upper bound; HY by exact Bayes over the 36,900 designs given the reference
+strategy) or bracketed [best of ≥ 3 references on the evaluation items, theorem ceiling]; L_acq is reported as an
+interval when s*_K is bracketed.  All numbers in the paper come from scripts via NUMBERS.json.
+
+## 8. Exclusions and missing data
+
+* Players whose id starts with `test` and reference agents (`ref_*`) are excluded from model estimates.
+* An item that is not submitted (timeout, refusal, harness failure) scores C = 0 and, where no belief was reported,
+  B is missing; the primary analysis keeps these items (intention to treat); a sensitivity analysis drops them.
+  Refusals (`native_stop_reason=refusal`) and truncations are counted per cell; cells with > 20% missing items are
+  flagged missing-not-at-random.
+* A session that fails for harness reasons before any item is submitted (sandbox or referee error, provider outage)
+  is re-run once with the same items (the driver's resume); failures after partial progress are resumed once.
+* Audit flags (tool-call audit: network outside the referee, package installation attempts, reading outside the
+  scratch directory, rejected condition-A commands) are reported; a sensitivity analysis drops flagged sessions.
+  The sandbox makes these attempts fail (SANDBOX.md); no item is excluded for an attempt alone.
+
+## 9. Stopping rules and budget
+
+Core then Full extension.  Each stage runs until all its sessions are complete or its cost cap is reached
+(Core cap: 1.5 × the Core estimate of PLAN.md §3; Full extension: 1.5 × its estimate).  Sessions launch in a
+randomised order, so a cap stop leaves a random subset of sessions missing; cells with < 80% of their items are
+reported as incomplete.  No interim analysis of evaluation data; no cell is stopped or extended on the basis of results.
+
+## 10. Protocol (mti-fresh-v3)
+
+`fresh.py`: commitment line (protocol, tag, stage, git object ids of the generator code, cell hash, PREREG blob,
+drand round, sha256 with a private salt) committed **and pushed before the round** (`check-pushed` records the remote
+check and the latest drand round); registry of every commitment (`REGISTRY.jsonl`, `COMMITMENTS.md`, abandoned ones
+included); sets generated after the round; raw referee logs and session records frozen and committed before analysis
+(`freeze-logs`); sets and salt revealed after the campaign and verified by regeneration (`verify`).
+
+## 11. Deviations log
+
+| time (UTC) | change | reason |
+|---|---|---|
+| 2027-01-01 00:50 | one harness smoke-test pilot session (test_v3_bs_knowledge, 2 pilot items, opus-5-5 low) ran before this document was committed | end-to-end test of the sandboxed harness; pilot items only; its data are used for cost and harness checks only |

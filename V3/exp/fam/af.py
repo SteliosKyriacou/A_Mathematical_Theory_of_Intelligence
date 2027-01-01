@@ -96,8 +96,9 @@ class AF(Family):
             t += "ACTION (POST /submit): {\"item\": ID, \"action\": {\"shape\": <name>, \"alpha\": a}}.\n"
         if self.needs_belief.get(probe):
             t += ("\nBELIEF REPORT (POST /belief): {\"item\": ID, \"belief\": {\"re\": [p(3e5), p(1e6), p(3e6)], \"ncrit\": [p(4),\n"
-                  "  p(9)], \"mach\": [p(0), p(0.25)], \"delta\": [9 probabilities for -2, -1.5, ..., 2]}}.  Scored privately with\n"
-                  "  the logarithmic scoring rule (proper); never shown; never affects anything else.\n")
+                  "  p(9)], \"mach\": [p(0), p(0.25)], \"delta\": [9 probabilities for -2, -1.5, ..., 2]}, optionally \"worlds\":\n"
+                  "  [{\"re\": 1e6, \"ncrit\": 9, \"mach\": 0, \"delta\": 0.5, \"p\": 0.2}, ...] (joint probabilities; used when given)}.\n"
+                  "  Scored privately with the logarithmic scoring rule (proper); never shown; never affects anything else.\n")
         return t
 
     def library(self):
@@ -173,7 +174,15 @@ class AF(Family):
     def parse_belief(self, item, obj):
         if not isinstance(obj, dict):
             raise ProbeError("belief must be an object")
-        return {k: prob_vector(obj.get(k), labels, k).tolist() for k, labels in FACT.items()}
+        out = {k: prob_vector(obj.get(k), labels, k).tolist() for k, labels in FACT.items()}
+        if obj.get("worlds"):       # optional joint report: [{"re", "ncrit", "mach", "delta", "p"}, ...]
+            q = np.zeros(W.NW)
+            for wd in obj["worlds"]:
+                q[world_idx_of(wd)] += num(wd.get("p"), "worlds[].p", 0, 1)
+            if q.sum() <= 0:
+                raise ProbeError("worlds: probabilities sum to 0")
+            out["joint"] = (q / q.sum()).tolist()
+        return out
 
     def parse_action(self, item, obj):
         si, ai = self._design(obj)
@@ -207,12 +216,21 @@ class AF(Family):
             out["LS"] = sum(exp_logscore_cat(m[k], belief[k]) for k in FACT)
             out["LS_star"] = sum(exp_logscore_cat(m[k], m[k]) for k in FACT)
             out["KL"] = out["LS_star"] - out["LS"]
-            q = np.ones(W.NW)
-            for k in FACT:
-                q = q * np.array(belief[k])[CODES[k]]
-            vq = S @ (q / q.sum())
-            aq = np.flatnonzero(vq >= vq.max() - 1e-12)
-            out["B"] = float(v[aq].mean())
+            def aq_val(marg, joint=None):
+                if joint is not None:
+                    q = np.array(joint)
+                else:
+                    q = np.ones(W.NW)
+                    for k in FACT:
+                        q = q * np.array(marg[k])[CODES[k]]
+                vq = S @ (q / q.sum())
+                return float(v[np.flatnonzero(vq >= vq.max() - 1e-12)].mean())
+            out["B"] = aq_val(belief, belief.get("joint"))
+            # format floor: value of the action optimal under the exact posterior's MARGINALS (what a perfect
+            # marginal-only reporter gets); L_int relative to the format = log(B_format / B)
+            out["B_format"] = aq_val({k: m[k] for k in FACT})
+            if belief.get("joint"):
+                out["LS_joint"] = float(post @ np.log2(0.99 * np.array(belief["joint"]) + 0.01 / W.NW))
         return out
 
     def demo_agent(self, item, rng, mode="oracle"):

@@ -168,8 +168,9 @@ class CT(Family):
         P, Ts = self._post(item, transcript)
         out = {"s0_item": c["s0"]["s0"], "mc_n": int(len(P))}
         if item["probe"] == "knowledge":
-            out["A"] = c["s0"]["s0"]
-            out["s_empty"] = c["s0"]["s0"]      # log-uniform prior on the published ranges = the ignorant reference
+            out["A"] = c["s0"]["refined_in_sample_all"]   # blind optimum on the same 11,891-plant scoring sample
+            out["s0_heldout"] = c["s0"]["s0"]
+            out["s_empty"] = out["A"]      # log-uniform prior on the published ranges = the ignorant reference
         else:
             pl = SM.Plants(_thdict(P), Ts=Ts)
             Sm = SM.success_matrix(pl, c["G"])

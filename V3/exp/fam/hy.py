@@ -327,6 +327,8 @@ class HY(Family):
             U, sp = self._aq(belief)
             out["B"] = knowledge_value(U, sp) if C is None else value_on(C, feas, U, sp)
             out["aq_design"] = design_json(U, sp)
+            U, sp = self._aq({k: v.tolist() for k, v in marg.items()})     # format floor (exact marginals)
+            out["B_format"] = knowledge_value(U, sp) if C is None else value_on(C, feas, U, sp)
         return out
 
     def _s_empty(self):
