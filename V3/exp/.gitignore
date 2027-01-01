@@ -1,0 +1,4 @@
+secrets/
+cache/
+data/*/v3*.jsonl
+__pycache__/

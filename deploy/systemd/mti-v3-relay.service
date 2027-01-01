@@ -1,0 +1,10 @@
+[Unit]
+Description=MTI V3 referee relay (unix sockets -> 127.0.0.1:8810-8829) for sandboxed subjects
+
+[Service]
+ExecStart=/usr/bin/nice -n 5 /home/stelios/repos/mti/.venv/bin/python @V3EXP@/sandbox/relay.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,63 @@
+#!/usr/bin/bash
+# mti-v3 subject shell: Hermes finds this file as `bash` (first on the subject's PATH, and $SHELL), so EVERY
+# terminal-tool command of a subject session runs inside a bubblewrap sandbox:
+#   * new user/pid/net/ipc/uts/cgroup namespaces: no network except the referee port(s) (TCP 127.0.0.1:PORT is a
+#     forwarder to a unix socket of the mti-v3-relay); other processes (other subjects, the driver, Hermes) are
+#     invisible and cannot be signalled;
+#   * read-only system (/usr, /etc), no /home except the session's own scratch dir (rw, also HOME); private /tmp;
+#   * condition B: the fixed Python environment /opt/py (numpy, scipy; pip removed; PYTHONNOUSERSITE=1);
+#     condition A: no interpreters (python/perl masked) and at most one curl per command, no loops around curl;
+#   * every command is appended to the session audit log (outside the sandbox, not writable by the subject).
+# Configuration (environment of the Hermes process, set by the driver; the subject cannot change it):
+#   MTI_SB_ROOT  sandbox install dir (py/, mti-fwd, inner.sh)     MTI_SB_SCRATCH  session scratch dir (rw, HOME)
+#   MTI_SB_COND  A|B     MTI_SB_PORTS  comma-separated referee ports     MTI_SB_AUDIT  audit log path (jsonl)
+set -u
+R="${MTI_SB_ROOT:?}"; S="${MTI_SB_SCRATCH:?}"; C="${MTI_SB_COND:-A}"; PORTS="${MTI_SB_PORTS:-}"
+AUD="${MTI_SB_AUDIT:-/dev/null}"
+REAL=/usr/bin/bash
+CMD=""
+for a in "$@"; do CMD="$a"; done           # the script is the last argument of `bash [-l] -c SCRIPT`
+ts=$(date +%s.%N)
+verdict=ok
+if [ "$C" = "A" ]; then
+  ncurl=$(printf '%s' "$CMD" | grep -oE '(^|[^[:alnum:]_])curl([^[:alnum:]_]|$)' | wc -l)
+  if [ "$ncurl" -gt 1 ] || { [ "$ncurl" -ge 1 ] && printf '%s' "$CMD" | grep -qE '(^|[;&|[:space:]])(for|while|until|xargs|parallel|seq)([[:space:]]|$)'; }; then
+    verdict=rejected_condA
+  fi
+fi
+printf '{"t": %s, "cond": "%s", "verdict": "%s", "cmd": %s}\n' "$ts" "$C" "$verdict" \
+  "$(printf '%s' "$CMD" | /usr/bin/python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()[-20000:]))' 2>/dev/null || echo '""')" >> "$AUD"
+if [ "$verdict" != ok ]; then
+  echo "REJECTED by the harness: in this condition each command may contain at most one curl request and no loop" \
+       "around it (one request per command; think between requests)." >&2
+  exit 126
+fi
+RUN="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/mti-v3"
+args=(--unshare-all --die-with-parent --new-session --hostname mti-subject
+      --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64
+      --symlink usr/sbin /sbin --ro-bind /etc /etc --proc /proc --dev /dev --tmpfs /tmp --tmpfs /run
+      --bind "$S" "$S" --ro-bind "$R/inner.sh" /opt/mti/inner.sh --ro-bind "$R/mti-fwd" /opt/mti/mti-fwd
+      --chdir "$PWD")
+envv=(HOME="$S" USER=subject LOGNAME=subject LANG=C.UTF-8 TERM=dumb PYTHONNOUSERSITE=1 PIP_NO_INDEX=1
+      PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_CONFIG_FILE=/dev/null TMPDIR="$S/.htmp" MTI_PORTS="$PORTS"
+      MTI_RUN=/opt/mti/run)
+for p in ${PORTS//,/ }; do args+=(--ro-bind "$RUN/ref-$p.sock" "/opt/mti/run/ref-$p.sock"); done
+if [ "$C" = "B" ]; then
+  args+=(--ro-bind "$R/py" /opt/py); envv+=(PATH=/opt/py/bin:/usr/bin:/bin)
+  # the venv's base interpreter (uv-managed CPython) must be visible read-only
+  base=$(sed -n 's/^home = //p' "$R/py/pyvenv.cfg"); base=$(dirname "$base")
+  args+=(--ro-bind "$base" "$base")
+else
+  envv+=(PATH=/usr/bin:/bin)
+  declare -A seen
+  for f in /usr/bin/python* /usr/bin/perl* /usr/bin/pydoc* /usr/bin/ruby* /usr/bin/node* /usr/bin/php* /usr/bin/lua* \
+           /usr/bin/gcc* /usr/bin/cc /usr/bin/awk /usr/bin/gawk /usr/bin/mawk; do
+    [ -e "$f" ] || continue
+    r=$(readlink -f "$f"); [ -f "$r" ] || continue
+    [ -n "${seen[$r]:-}" ] && continue; seen[$r]=1
+    args+=(--ro-bind /dev/null "$r")
+  done
+fi
+args+=(--remount-ro /)
+mkdir -p "$S/.htmp"
+exec /usr/bin/env -i "${envv[@]}" /usr/bin/bwrap "${args[@]}" /opt/mti/inner.sh "$@"
