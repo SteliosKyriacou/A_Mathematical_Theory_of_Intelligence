@@ -1,0 +1,60 @@
+\section{The Task Family}
+\label{sec:family}
+
+\subsection{Geometry: B\'ezier camber and thickness}
+\label{sec:geom}
+
+A design is a shape vector $(c_1,c_2,c_3,r_{le},b_2,b_3,b_4,t_e)$ and an angle of attack $\alpha$ (degrees, body axis). The \emph{camber line} is a degree-4 B\'ezier curve with control points $(0,0),(\tfrac14,c_1),(\tfrac12,c_2),(\tfrac34,c_3),(1,0)$; because the abscissae are equally spaced, $x(u)=u$ and
+\begin{equation}
+  z_c(x)=\sum_{i=1}^{3} c_i\,B^4_i(x),\qquad B^n_i(u)=\tbinom{n}{i}u^i(1-u)^{n-i}.
+\end{equation}
+The \emph{half-thickness} is a degree-5 B\'ezier curve in the parameter $s\in[0,1]$ with control points $(0,0),(0,b_1),(0.1,b_2),(0.3,b_3),(0.6,b_4),(1,t_e/2)$. The abscissae $0,0,0.1,0.3,0.6,1$ are exactly the Bernstein coefficients of $x=s^2$, so
+\begin{equation}
+  x=s^2,\qquad y_t(s)=\sum_{i=1}^{5} b_i\,B^5_i(s),\qquad b_1=\sqrt{2r_{le}}/5 .
+\end{equation}
+Near the nose $y_t\approx5b_1 s=5b_1\sqrt{x}$, i.e.\ $y_t^2=2r_{le}x$: the leading edge is a circle of radius exactly $r_{le}$, curvature is continuous through it, and $y_t\ge0$ everywhere by the convex-hull property. The trailing edge is sharp ($t_e=0$) or finite. Upper and lower surfaces are $z_c\pm y_t$ (vertical superposition). The ranges are $c_1,c_2\in[-0.02,0.10]$, $c_3\in[-0.04,0.08]$, $r_{le}\in[0.003,0.03]$, $b_2,b_3\in[0.005,0.12]$, $b_4\in[0.005,0.10]$, $t_e\in[0,0.005]$, $\alpha\in[-1.5^\circ,9.5^\circ]$; a shape is valid if its maximum thickness lies in $[0.06,0.22]$ with a single interior maximum and $|z_c|\le0.1$ (invalid submissions are rejected and not counted). XFOIL receives 241 cosine-spaced points and repanels to 160 panels. Figure~\ref{fig:geometry} shows the public reference section, two NACA fits and library samples with both control polygons.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\linewidth]{fig_geometry_gallery.pdf}
+\caption{The B\'ezier parametrisation. Each panel: upper and lower surface (solid), camber line (dashed) with its control polygon (circles, dotted), and the symmetric thickness distribution $\pm y_t(x)$ (thin grey) with its control polygon (grey squares) drawn about the chord line. Top left: the public reference section, a fit of the NACA~2412 (maximum error $3\times10^{-4}c$); NACA~4412 and 0012 fits; five quasi-random (Sobol) library shapes. Titles give maximum thickness and its location, maximum camber and leading-edge radius. Source: \file{exp/eng/airfoil\_bez/make\_figs.py gallery}.}
+\label{fig:geometry}
+\end{figure}
+
+\subsection{Hidden flow condition}
+
+The world is $\theta=(Re,N_{\mathrm{crit}},M,\delta)$ with $Re\in\{3\times10^5,10^6,3\times10^6\}$, $N_{\mathrm{crit}}\in\{4,9\}$, $M\in\{0,0.25\}$ and $\delta\in\{-2,-1.5,\dots,2\}^\circ$, uniformly distributed over the $3\cdot2\cdot2\cdot9=108$ combinations (6.75 bits). The design operates at the true incidence $\alpha+\delta$: $\delta$ models an unknown installation (rigging) angle, and the three flow parameters move the lift slope, drag bucket, moment and transition location. Figure~\ref{fig:worlds} shows how strongly: across the 12 flows the reference section's drag at a given lift varies by a factor of about two, and transition moves by up to half a chord; the offset shifts the whole lift curve by up to $\pm2^\circ$, i.e.\ by about $\pm0.22$ in $C_l$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_world_effects.pdf}
+\caption{What the hidden condition changes: XFOIL polars of the public reference section in the 12 flows (colour: $Re$; dashed: $N_{\mathrm{crit}}=4$; thin: $M=0.25$). From left: $C_l(\alpha+\delta)$, drag polar, $C_{m,c/4}$, upper-surface transition $x_{tr}/c$. The offset $\delta$ shifts every curve horizontally in the left, third and fourth panels. Source: \file{make\_figs.py worlds}.}
+\label{fig:worlds}
+\end{figure}
+
+\subsection{Experiments}
+
+An experiment is a valid design plus a quantity $q\in\{C_l,C_d,C_m,x_{tr,\mathrm{top}}\}$. The referee evaluates the design by the canonical XFOIL protocol (below) at the true incidence in the true flow and returns the bin index of the quantity---edges $C_l$: 0.45/0.65/0.85; $C_d$: 0.007/0.009/0.012; $C_m$: $-0.09/-0.06/-0.03$; $x_{tr}$: 0.15/0.35/0.55---or the symbol NC if XFOIL does not converge. The alphabet therefore has five symbols (2.32 bits). Figure~\ref{fig:symbols} shows how the four channels partition the 108 worlds for one design. Players may choose any design for their experiments, including the one they intend to submit. The hard tier allows $K=1$ experiment per task, the medium tier $K=2$. A stated-flow simulation endpoint exists in the referee but had budget 0 in this study: players could not run XFOIL in any flow.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_symbols.pdf}
+\caption{Experiment outcomes of the reference section at $\alpha=3^\circ$ in each of the 108 worlds (rows: the 12 flows; columns: offset $\delta$; colour: symbol, 4 = NC), for the four measurable quantities. A lift measurement mainly reveals $\delta$ (and $Re$ through the lift slope); drag mainly $Re$ and $N_{\mathrm{crit}}$. Source: \file{make\_figs.py alphabet}.}
+\label{fig:symbols}
+\end{figure}
+
+\subsection{Specification}
+\label{sec:spec}
+
+Each task publishes a specification drawn independently of the world: target lift $C_l^*\sim U[0.45,0.85]$ (step 0.01), moment cap $c_{m}^{\max}\sim U[0.05,0.10]$ (step 0.005), minimum thickness $t_{\min}\in\{0.10,\dots,0.13\}$, and a drag ratio $\rho$. A design succeeds if, in the true world,
+\begin{enumerate}[label=(\roman*)]
+\item XFOIL converges at $\alpha+\delta$, with $|C_l-C_l^*|\le\tau$, $C_d\le\rho\,C_{d,\mathrm{ref}}$ and $|C_m|\le c_m^{\max}$;
+\item XFOIL converges at $\alpha+\delta+3^\circ$ with $C_l\ge C_l^*+0.20$ (stall margin);
+\item $t_{\max}\ge t_{\min}$, $x_{t_{\max}}\in[0.20,0.50]$ and $r_{le}\ge0.006$.
+\end{enumerate}
+The hard tier uses $\tau=0.03$, $\rho\sim U[0.86,0.94]$; the medium tier $\tau=0.05$, $\rho\sim U[0.94,1.02]$. The drag reference $C_{d,\mathrm{ref}}$ is the drag of the \emph{public} reference section (the NACA~2412 fit) at $C_l=C_l^*$ in the true flow, interpolated on its canonical polar. It is not derived from the hidden optimum: specifications of the form ``$C_d\le1.03\,C_d^*$'' with $C_d^*$ the best achievable drag in the true world leak the world through the specification itself, a failure mode we met in an earlier family \citep{companionP4}. A specification is accepted only if, in \emph{every} one of the 108 worlds, some design of the reference library meets it; hence the specification carries no information about which world is true. Acceptance rates were 5.8\% (hard) and 51\% (medium).
+
+\subsection{Simulator and its robustness}
+\label{sec:xfoil}
+
+All numbers---experiment outcomes, grades, reference agents---come from one canonical point evaluation of MIT XFOIL~6.99 (the binary built for P2): viscous mode at the given $Re$, Kármán--Tsien compressibility at $M$, $e^N$ transition with the given $N_{\mathrm{crit}}$, free transition. To make the result a function of (shape, flow, angle) alone, independent of call history, the boundary layer is always marched from $\alpha=0$ to the requested angle in $0.25^\circ$ steps (pass 1, 100 iterations); if that fails, a fresh process repeats with $0.125^\circ$ steps and 300 iterations (pass 2), then with 240 panels (pass 3); otherwise the point is ``not converged'', an experiment returns NC and a design graded there fails. Over the library (325 shapes $\times$ 12 flows $\times$ 73 angles, 284{,}700 points) 89.4\% of points converge in pass 1, 6.5\% in pass 2, 2.6\% in pass 3 and 1.6\% not at all (1.1\% for true incidences up to $11.5^\circ$; 5.7\% at $Re=3\times10^5$, $N_{\mathrm{crit}}=9$, where laminar separation bubbles dominate, and at most 2.4\% elsewhere). Thirty random off-grid angles all converged (28 in pass 1); 60 of 60 random referee evaluations were bit-identical to the library sweep. Abnormal XFOIL exits raise an error rather than returning ``not converged''. Details are in Appendix~\ref{app:xfoil}.

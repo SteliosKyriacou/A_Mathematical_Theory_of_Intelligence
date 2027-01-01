@@ -1,0 +1,45 @@
+\section{Information Accounting, Tiers and Reference Agents}
+\label{sec:info}
+
+\paragraph{Blind value.} For a specification $\sigma$, the blind value is $s_0(\sigma)=\max_{d}\Pr_\theta[d\text{ succeeds in }\theta\mid\sigma]$, the success probability of the best design chosen without any experiment. We compute it over a library of 14{,}625 designs: 325 shapes (the reference section, 20 NACA 4-digit fits, 256 Sobol samples of the shape box and 48 local perturbations of the most useful shapes) times 45 angles from $-1.5^\circ$ to $9.5^\circ$ in $0.25^\circ$ steps, each evaluated by the canonical protocol in all 108 worlds (3{,}900 polars, 22.5 CPU-seconds each on average). Because agents may submit any continuous design, the library value is a lower bound on the true blind value. A $(1{+}6)$ evolution strategy over the eight shape numbers, started from the library's blind design on one hard prior specification (12 live polars per candidate, five generations, 12{,}240 CPU-seconds), raised $s_0$ from 0.093 to 0.102, i.e.\ by one world in 108 (about 10\% relative). We return to this caveat when testing the ceiling.
+
+\paragraph{Ceiling.} With a deterministic experiment channel of five symbols, $K$ experiments partition the 108 worlds into at most $5^K$ cells, so the expected success of any agent, conditional on the specification, is at most $\min(1,5^K s_0(\sigma))$ \citep{alvim2012gain,companionP1}; for a set of tasks we average the per-task bound,
+\begin{equation}
+  \bar c_K=\frac1n\sum_{j=1}^n\min\bigl(1,\,2^{\Rmax(K)}s_0(\sigma_j)\bigr),\qquad \Rmax(K)=\min(K\log_25,\log_2108).
+\end{equation}
+The bound binds when $\Rmax(K)<\log_2(1/s_0)$: the budget cannot reveal enough to make the best blind design certain.
+
+\paragraph{Tiers.} On 300 prior specifications per tier, $s_0=0.106$ (hard) and $0.180$ (medium), so $\log_2(1/s_0)=3.24$ and $2.47$ bits. At $K=1$ ($\Rmax=2.32$ bits) the ceiling binds in both tiers (0.530 hard, 0.886 medium); at $K=2$ ($\Rmax=4.64$ bits) it is 1 in both. The hard tier is served at $K=1$, where the ceiling binds; the medium tier at $K=2$, where it does not and agents are measured against reference agents.
+
+\paragraph{Reference agents.} The \emph{Bayes} agents hold the exact posterior over the 108 worlds and the library model: they ``know XFOIL''. After each observation they submit the library design with the highest posterior success. The \emph{decision-greedy} variant chooses each experiment to maximise the expected posterior success of the next decision (one-step look-ahead over all shapes, angles in $0.5^\circ$ steps and the four quantities); \emph{info-greedy} maximises the entropy of the next symbol; a third variant chooses experiments at random. The \emph{GP-BO} agents know no XFOIL: a Gaussian process (ARD RBF kernel, type-II maximum-likelihood hyperparameters) models the true-world lift, quantised readings enter as bin centres with variance width$^2/12$, the other constraints enter through prior-averaged probabilities, and query and submission maximise $\Pr(C_l\in\text{window})\cdot p_{\text{other}}$; the prior mean is constant or the thin-airfoil lift $2\pi(\alpha-\alpha_{L0})$ of the camber line.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_ladder.pdf}
+\caption{Reference ladders on 300 prior specifications per tier: success against the number of experiments $K$ (95\% Wilson intervals) and the ceiling $\min(1,2^{\Rmax}s_0)$ (dashed). Vertical dotted lines: the served budgets (hard $K=1$, medium $K=2$). The ceiling binds at $K=1$ in both tiers and is 1 from $K=2$. Source: \file{exp/eng/airfoil\_bez/references.py}, \file{out/references.json}.}
+\label{fig:ladder}
+\end{figure}
+
+\paragraph{Ladders.} Figure~\ref{fig:ladder} shows success against $K$. In the hard tier the decision-greedy agent reaches $0.420$ $[0.37,0.48]$ at $K=1$, 79\% of the ceiling; it is at its own information ceiling: the information its experiment actually reveals (exact, over the policy tree; 40 tasks) averages 1.95 bits, and $2^{1.95}s_0=0.41$. The info-greedy agent reveals more (2.27 bits, nearly $\Rmax$) but less of it about the decision, and succeeds less (0.223): maximal information is not maximal decision value. GP-BO with the thin-airfoil mean reaches 0.193. In the medium tier the decision-greedy agent reaches 0.910 $[0.87,0.94]$ at $K=2$; GP-BO 0.547.
+
+\paragraph{The evaluation set.} Table~\ref{tab:set} gives the same quantities on the 20+20 evaluation tasks (Section~\ref{sec:protocol}). Per-task blind values range from 0.093 to 0.148 (hard) and 0.130 to 0.222 (medium), so $5s_0<1$ on every hard task and the hard set ceiling is exactly $5\bar s_0=0.546$. On every medium task $25s_0\ge3.2$, so the medium ceiling at the served $K=2$ is $\bar c_2=1$: it does not bind. (The value 0.881 that appears in the medium tier's ladder file is the $K=1$ rung, $\bar c_1$, i.e.\ the ceiling of a one-experiment budget; it is not the ceiling of the medium tier.) The blind design succeeds on 2 hard and 3 medium tasks; the median task has 39.5 (hard) and 58.5 (medium) library designs that succeed in its true world, out of 14{,}625.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & hard ($K=1$) & medium ($K=2$)\\
+\midrule
+$\bar s_0$ (set; prior) & 0.109; 0.106 & 0.180; 0.180\\
+$\Rmax$ (bits); $\log_2(1/\bar s_0)$ & 2.32; 3.19 & 4.64; 2.48\\
+ceiling $\bar c_K$ (set; prior) & \textbf{0.546}; 0.530 (binds) & 1; 1 (does not bind)\\
+blind design, realised & 2/20 & 3/20\\
+Bayes decision-greedy (set; prior) & 9/20; 0.420 & 18/20; 0.910\\
+Bayes info-greedy / random experiments (set) & 2/20 / 5/20 & 11/20 / 6/20\\
+GP-BO thin-airfoil mean / constant mean (set) & 5/20 / 0/20 & 10/20 / 6/20\\
+$\Gamma$ of the decision-greedy reference on the set (bits) & 2.04 & 2.33\\
+\bottomrule
+\end{tabular}
+\caption{Blind values, ceilings and references on the evaluation set and the prior. $\Gamma=\log_2(s/\bar s_0)$; the hard ceiling in bits is $\log_2(0.546/0.109)=2.32=\Rmax$. Sources: \file{exp/p2x/revealed/p2d/set\_refs.json}, \file{exp/p2x/out/results\_final.json}, \file{exp/eng/airfoil\_bez/out/references.json}.}
+\label{tab:set}
+\end{table}

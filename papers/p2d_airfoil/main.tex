@@ -1,0 +1,134 @@
+% ---- Build variants -------------------------------------------------------
+% main.tex            -> main.pdf            : full, non-anonymous version (JMLR style; author list chosen by the
+%                                              human author: human + Claude agent roles)
+% main_submission.tex -> main_submission.pdf : ANONYMIZED TMLR submission (official tmlr.sty, anonymous submission
+%                                              mode); defines \submissionbuild before \input{main}
+% Build: ../../tectonic main.tex ; ../../tectonic main_submission.tex
+\newif\ifsubmission
+\submissionfalse
+\ifdefined\submissionbuild \submissiontrue \fi
+
+\ifsubmission
+\documentclass[10pt]{article}
+\usepackage{tmlr}
+\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\else
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\fi
+
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{makecell}
+\usepackage{url}
+\usepackage[htt]{hyphenat}
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 4pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.80, ItalicFont=DejaVuSansMono.ttf, ItalicFeatures={FakeSlant=0.2}, BoldFont=DejaVuSansMono-Bold.ttf]
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\Rmax}{R_{\max}}
+\newcommand{\model}[1]{\texttt{#1}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+\ifsubmission
+\newcommand{\repo}{the anonymized code and data archive supplied as supplementary material (a public repository will be linked on acceptance)}
+\newcommand{\repourl}{\textit{(anonymized supplementary archive)}}
+\else
+\newcommand{\repo}{the public repository \url{https://github.com/SteliosKyriacou/A_Mathematical_Theory_of_Intelligence}}
+\newcommand{\repourl}{\url{https://github.com/SteliosKyriacou/A_Mathematical_Theory_of_Intelligence}}
+\ShortHeadings{B\'ezier Airfoil Design under a Hidden Flow Condition}{Kyriacou and Claude}
+\firstpageno{1}
+\fi
+
+\newcommand{\aimark}{\textsuperscript{$\ast$}}
+\graphicspath{{figs/}}
+
+\begin{document}
+
+\title{One Experiment, One Airfoil:\\ B\'ezier Airfoil Design under a Hidden Flow Condition\\ as an Information-Limited Test of AI Agents}
+
+\ifsubmission
+\author{}
+\else
+\author{\name Stylianos Kyriacou \\
+       \addr \url{https://stylianoskyriacou.ai/}, Palo Alto, CA, USA
+       \AND
+       \begin{tabular}{@{}l@{\hspace{0.9em}}l@{\hspace{0.9em}}l@{}}
+       \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark\\
+       \addr orchestrating agent & \addr airfoil-family agent & \addr campaign and analysis agents\\[5pt]
+       \name Claude (Anthropic)\aimark & & \\
+       \addr manuscript agent & &
+       \end{tabular}}
+\fi
+
+\ifsubmission\else\editor{}\fi
+
+\maketitle
+
+\ifsubmission\else
+\begingroup\renewcommand{\thefootnote}{$\ast$}%
+\footnotetext{AI system (Claude, Anthropic; model \texttt{claude-opus-5-5}). Listed as an author at the direction of the human author to reflect its contribution; the human author takes responsibility for the work. Contributions are itemized in the Author Contributions section.}%
+\endgroup
+\fi
+
+\begin{abstract}%
+We test how well language-model agents turn a single, coarse experiment into a working engineering design. An agent designs a subsonic airfoil (a degree-4 B\'ezier camber line, a degree-5 B\'ezier thickness distribution and an angle of attack: nine continuous numbers) for a flow condition it cannot see: one of 108 equally likely combinations of Reynolds number, transition amplification factor $N_{\mathrm{crit}}$, Mach number and an installation-angle offset. Before designing, it may run $K$ XFOIL analyses of its own choice in the true condition; each returns one coefficient quantised to five symbols. The design is graded by XFOIL in the true condition against a public multi-point specification (lift window, drag below a fraction of a public NACA~2412 fit's drag, moment cap, stall margin, thickness and leading-edge constraints). Because an experiment reveals at most $\log_2 5=2.32$ bits, the expected success of \emph{any} agent is at most $\min(1,2^{\Rmax}s_0)$ with $\Rmax=\min(K\log_2 5,\log_2 108)$ and $s_0$ the best blind success. On a fresh commit--reveal set (20 hard tasks at $K=1$, 20 medium tasks at $K=2$) this ceiling binds in the hard tier (0.546 against $s_0=0.109$) and not in the medium tier (it is 1 at $K=2$). Five Claude models played every task twice, reasoning only (A) and with a private code scratchpad but no existing aerodynamic software (B): 400 graded designs in 60 blind sessions at a list price of US\$65. The best hard-tier cell, \model{claude-opus-5-6} with the scratchpad, solved 10 of 20 tasks, 0.92 of the ceiling ($P=0.74$ under the ceiling), against 9 of 20 for a decision-greedy Bayes reference that knows XFOIL; no cell exceeded the ceiling. In the medium tier the same cell solved 18 of 20, level with the reference. The two smallest-tier (Haiku) models rarely succeeded (at most 5 of 20 in any cell). Every submitted design converged; failures were lift-window misses and drag-cap violations. An exact 108-world posterior analysis of every game shows that the players' experiments were somewhat less informative than the reference's, and that the larger loss came at conversion---turning the observation into a passing design---where the reference evaluates candidates in XFOIL and the players could not; the scratchpad narrowed this gap without closing it. We release the family, referee, reference agents, revealed answer keys and CFD-style figures of every highlighted design.
+\end{abstract}
+
+\ifsubmission\else
+\begin{keywords}
+  agent evaluation, engineering design, airfoil design, B\'ezier parametrisation, XFOIL, Bayesian experimental design, value of information, large language models
+\end{keywords}
+\fi
+
+\input{sec_intro}
+\input{sec_related}
+\input{sec_family}
+\input{sec_info}
+\input{sec_protocol}
+\input{sec_results}
+\input{sec_cases}
+\input{sec_discussion}
+
+\input{sec_ethics}
+\input{sec_contrib}
+
+\ifsubmission\else
+\acks{The 60 Claude instances that designed the airfoils (one session each) were experimental subjects: they were blind to the study, its hypotheses, this paper and the repository, and they are not authors. We thank M.~Drela for releasing XFOIL, and the League of Entropy for the public drand randomness beacon. No external funding was received. \emph{Competing interests:} the human author is a co-founder of Saisho.ai, which develops AI models for drug-development decision support; no Saisho.ai product is evaluated in this paper, and the author declares no other competing interests. The evaluated models are products of Anthropic, whose model Claude also contributed to this work (Author Contributions); Anthropic had no role in the design, analysis or reporting.}
+\fi
+
+\input{sec_repro}
+
+\vskip 0.2in
+\ifsubmission
+\bibliographystyle{tmlr}
+{\small\bibliography{refs,companions_anon}}
+\else
+{\small\bibliography{refs,companions_full}}
+\fi
+
+\clearpage
+\appendix
+\input{app_details}
+\clearpage
+\input{app_cfd}
+
+\end{document}

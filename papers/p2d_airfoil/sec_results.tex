@@ -1,0 +1,80 @@
+\section{Results}
+\label{sec:results}
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\input{tab_results}
+\caption{Results per model and condition (20 tasks per row). $\Gamma=\log_2(s/\bar s_0)$ (bits; $-\infty$ for no success); $s/\bar c$: success relative to the set ceiling (hard 0.546, medium 1); $s_{\mathrm{ref}}-s$: shortfall against the decision-greedy Bayes reference on the same tasks (negative: above it); $\bar I$: mean information acquired per game, $\log_2(108/|C|)$; acq.: mean posterior success of the Bayes decision given the player's own observations; conv.: mean posterior success of the player's submitted design given the same observations; USD/task: list-price cost. Sources: \file{exp/p2x/out/results\_final.json}, \file{exp/p2x/out/analysis/airfoil/per\_game.json}; table by \file{scripts/p2d\_paper.py stats}.}
+\label{tab:results}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_p2d_success.pdf}
+\caption{Success per model (colours) and condition (hatched: A, reasoning only; solid: B, code scratchpad) with 95\% Wilson intervals, against the blind value $s_0$, the Bayes decision-greedy and GP-BO references on the same tasks, and the information ceiling. (a) Hard tier, $K=1$: the ceiling (0.546) binds; no cell exceeds it. (b) Medium tier, $K=2$: the ceiling is 1. Source: \file{scripts/p2d\_paper.py figs}.}
+\label{fig:success}
+\end{figure}
+
+Table~\ref{tab:results} and Figure~\ref{fig:success} give the outcome of the 400 graded designs.
+
+\subsection{Hard tier: the ceiling binds and is not exceeded}
+
+With one experiment per task, the two Haiku models solved 1 task in 80 attempts (\model{claude-haiku-5-5}, B). The three larger models solved 4 of 20 each in condition~A ($\Gamma=0.87$ bits) and 5--10 of 20 in condition~B. The best cell, \model{claude-opus-5-6} with the scratchpad, solved 10 of 20 ($s=0.50$, 95\% CI $[0.30,0.70]$; $\Gamma=2.19$ bits), which is 0.92 of the ceiling and one task above the decision-greedy Bayes reference (9/20, $\Gamma=2.04$ bits), a reference that evaluates every library design in XFOIL and knows the exact posterior. Under the ceiling, the probability of 10 or more successes is $P=0.74$; for every other cell it is at least 0.99. No cell exceeds the ceiling, which is what the theory requires in expectation and what the audit's consistency check expects: a significant excess would point to leakage of the world through a side channel.
+
+Two caveats qualify this test. First, it has little power at $n=20$: a cell would need 16 successes for $P<0.05$ (15 give $P=0.050$). Second, the ceiling uses the \emph{library} blind value; a continuous blind design can be somewhat better (Section~\ref{sec:info}: $+1$ world in 108 on one specification), which would raise the ceiling by the same relative amount (about 10\%, to roughly 0.6). Agents could therefore, in principle, exceed the stated ceiling without violating the theory; none did.
+
+\subsection{Medium tier: the model tiers separate}
+
+With two experiments the three larger models solved 11--14 of 20 in A and 14--18 of 20 in B; the best cell (\model{claude-opus-5-6}, B) reached 18/20 ($\Gamma=2.33$ bits), level with the Bayes reference (18/20) and above GP-BO (10/20). The two Haiku models solved 1--2 of 20 in A and 2--5 in B. All eleven model contrasts significant after Holm's correction in either tier are between a Haiku model and a larger model (e.g.\ medium, A: \model{claude-haiku-5-5} 1/20 against \model{claude-sonnet-5-6} 14/20, 0/13 discordant pairs, $p_{\mathrm{Holm}}=0.002$; hard, B: \model{claude-haiku-4-5} 0/20 against \model{claude-opus-5-6} 10/20, $p_{\mathrm{Holm}}=0.02$). No contrast among the three larger models is significant. Pooled over both tiers, the B successes are \model{claude-opus-5-6} 28/40, \model{claude-sonnet-5-6} 21/40, \model{claude-opus-5-5} 19/40, \model{claude-haiku-5-5} 6/40 and \model{claude-haiku-4-5} 2/40.
+
+\subsection{Reasoning only versus code scratchpad}
+
+The scratchpad never hurt significantly and helped most for \model{claude-opus-5-6}: hard 4/20 $\to$ 10/20 (0 tasks solved only in A, 6 only in B; exact McNemar $p=0.031$, $p_{\mathrm{Holm}}=0.16$) and medium 13/20 $\to$ 18/20 (0/5; $p=0.063$, $p_{\mathrm{Holm}}=0.31$). For the other models the differences were small and in both directions at the task level (e.g.\ \model{claude-sonnet-5-6} hard: 3 tasks solved only in A, 5 only in B). No A--B difference survives Holm's correction within this family; pooled across the five families of the campaign the scratchpad effect is large and significant for every model except \model{claude-haiku-4-5} (companion results file). Without an existing solver, B players had to write their own aerodynamic estimates; the transcripts of all B players except \model{claude-haiku-4-5}'s refer to panel methods or boundary-layer models beyond the rules' own mention of them (a keyword count, not a code review).
+
+\subsection{How designs fail}
+\label{sec:fail}
+
+\begin{table}[t]
+\centering\small
+\input{tab_failmodes}
+\caption{Percentage of failed submissions violating each criterion, pooled over models (a failure can violate several). No submitted design failed to converge at the design or off-design point, and none violated the thickness-location or leading-edge-radius constraint. Source: \file{exp/p2x/out/analysis/airfoil/per\_game.json}.}
+\label{tab:failmodes}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_p2d_failmodes.pdf}
+\caption{Failure modes per model and condition: share of the cell's failed submissions that violate each criterion (number of failures in parentheses). Lift-window misses dominate the hard tier, where the window is $\pm0.03$; drag-cap violations are the other main mode. Source: \file{scripts/p2d\_paper.py figs}.}
+\label{fig:failmodes}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_p2d_outcomes.pdf}
+\caption{Every submitted design at its design point in the true world: lift error $C_l-C_l^*$ against drag relative to the cap $\rho C_{d,\mathrm{ref}}$. Successes lie in the grey band below the dotted line (and also meet the moment, stall-margin and geometry constraints). All 400 designs converged. Source: referee log \file{exp/p2x/revealed/p2d/referee\_log.jsonl}; \file{scripts/p2d\_paper.py figs}.}
+\label{fig:outcomes}
+\end{figure}
+
+All 400 submitted designs converged in XFOIL at both the design point and the off-design point, and all met the thickness-location and leading-edge-radius constraints: the players produced aerodynamically sensible sections. Failures came from the two quantities that depend most on the hidden world (Table~\ref{tab:failmodes}, Figures~\ref{fig:failmodes} and~\ref{fig:outcomes}). In the hard tier, 79--83\% of failed designs missed the lift window ($\pm0.03$; median absolute lift error of all hard submissions 0.046) and 57--59\% exceeded the drag cap (52\% of hard designs met it); in the medium tier the drag cap was violated more often (52--70\% of failures) than the lift window (48--57\%). The stall margin was the third mode (up to 22\% of failures, more often in B than in A). \model{claude-haiku-4-5}'s failures violated two or more criteria in 63 of 77 cases; for the other four models 50--61\% of failures violated a single criterion (e.g.\ \model{claude-opus-5-6} B in the hard tier: 9 of its 10 failures missed the lift window).
+
+\subsection{Experiments, information and conversion}
+\label{sec:acq}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_p2d_experiments.pdf}
+\caption{(a) Quantity measured, all games per model: apart from \model{claude-haiku-4-5}, every experiment measured $C_l$. (b) Mean information acquired against the posterior success of the Bayes decision given the player's own observations (acquisition); dotted: $K\log_25$ for $K=1,2$. (c) Acquisition against the posterior success of the player's own design given the same observations (conversion); the diagonal is full conversion. Circles hard, triangles medium; open A, filled B. Source: \file{scripts/p2d\_paper.py figs}.}
+\label{fig:experiments}
+\end{figure}
+
+\paragraph{What players measured.} Of the 597 experiments, 577 measured the lift coefficient (Figure~\ref{fig:experiments}a); only \model{claude-haiku-4-5} ever measured drag (9 times) or moment (11 times). Players usually measured the shape they later submitted (hard: 84\% of A and 70\% of B games had an experiment on the submitted shape; medium: 96\% and 93\%), at an angle near the one they submitted (median difference $0.74^\circ$ hard, $0.55^\circ$ medium), and then adjusted the angle (and, in B, the camber) to hit the lift window. In the hard tier the successful strong-model designs on task bh10, whose true offset is $\delta=-2^\circ$, all came from experiments whose lift fell in the lowest bin (Section~\ref{sec:cases}). Measuring lift is the natural choice---the lift window is the tightest constraint and lift reveals the offset $\delta$---but it leaves the drag cap, the second failure mode, to prior knowledge.
+
+\paragraph{Information acquired.} The mean information per game (Table~\ref{tab:results}) was 1.4--2.4 bits in the hard tier and 2.2--2.8 bits in the medium tier; stronger models acquired more. In a single game the information can exceed $\log_25=2.32$ bits per experiment when an unlikely symbol is observed (the bound holds for its expectation, the entropy of the symbol), so a cell mean slightly above 2.32 at $K=1$ (\model{claude-opus-5-6} B: 2.42) is sampling, not a violation.
+
+\paragraph{Acquisition versus conversion.} Given each player's own observations, we compute two posterior success probabilities: that of the best library design (what a Bayes converter would achieve from the same data) and that of the player's submitted design. Pooled over models, the players' experiments left a Bayes converter with 0.34 (A) and 0.38 (B) in the hard tier and 0.69 and 0.71 in the medium tier, against 0.44 and 0.89 for the decision-greedy reference's own experiments: the players' experiments were somewhat less informative than the reference's, mostly in the medium tier. Their own designs reached posterior success 0.13 (A) and 0.19 (B) in the hard tier and 0.39 and 0.51 in the medium tier (Figure~\ref{fig:experiments}c): the larger loss is at conversion, and the scratchpad reduces it without closing it. The Bayes converter evaluates all 14{,}625 library designs in XFOIL in every consistent world; the players, barred from running XFOIL, had to predict lift, drag and moment with their own reasoning or code. The conversion gap is therefore, by design, largely the price of not having the simulator \citep{companionP4}; it is not a pure measure of reasoning about the posterior.
+
+\subsection{Robustness and cost}
+\label{sec:robust}
+
+Dropping the player who downloaded numpy (S1: \model{claude-sonnet-5-6} medium B, 15/20 $\to$ 10/10 on the remaining tasks) and, in addition, the one airfoil player who ran numpy through the system Python (S2: \model{claude-opus-5-5} medium B, 14/20 $\to$ 8/10) changes no conclusion. The campaign's P2d part cost US\$65.38 at list prices (\model{claude-haiku-4-5} \$1.45, \model{claude-haiku-5-5} \$3.54, \model{claude-sonnet-5-6} \$10.48, \model{claude-opus-5-6} \$26.61, \model{claude-opus-5-5} \$23.30); B sessions cost 2--11 times more per task than A sessions for the three larger models (Table~\ref{tab:results}). XFOIL cost was negligible: 0.8 CPU-seconds per experiment and 2.3 per graded submission (two points) on average.
