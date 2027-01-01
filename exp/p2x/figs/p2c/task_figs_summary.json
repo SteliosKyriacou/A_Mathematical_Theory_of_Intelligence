@@ -1,0 +1,113 @@
+{
+ "blind_upgrade_set": {
+  "B": {
+   "submitted": 196,
+   "blind_set": 44,
+   "blind_set_success": 23
+  },
+  "A": {
+   "submitted": 200,
+   "blind_set": 23,
+   "blind_set_success": 3
+  }
+ },
+ "blind_set_rescuable_by_speed_tasks": 10,
+ "fn01/h3aB1/consistent": 27,
+ "fn01/h3aB1/speeds_success": [
+  1.0,
+  1.01
+ ],
+ "fn01/h3aB1/q_tank_true": 12.561408954097734,
+ "fn01/h3aA1/consistent": 2444,
+ "fn01/h3aA1/speeds_success": [],
+ "fn01/h3aA1/q_tank_true": -8.34544062383704,
+ "fn01/designs": {
+  "B (code)": {
+   "design": "P4@300+P5@300, \u03c9=1.00",
+   "success": true,
+   "pmin": 25.866889070813478,
+   "pmax": 29.682547296762515,
+   "q_tank": 12.561408954097734
+  },
+  "A (reasoning)": {
+   "design": "P4@300+P9@300, \u03c9=0.99",
+   "success": false,
+   "pmin": 22.39892413454649,
+   "pmax": 32.5488305469067,
+   "q_tank": -8.34544062383704
+  },
+  "blind $s_0$ design": {
+   "design": "P2@350+P13@200, \u03c9=1.00",
+   "success": false,
+   "pmin": 25.055697660153655,
+   "pmax": 31.663635007877055,
+   "q_tank": 2.1112659233373003
+  }
+ },
+ "fn05/h5aB1/consistent": 28,
+ "fn05/h5aB1/speeds_success": [
+  1.05
+ ],
+ "fn05/h5aB1/q_tank_true": 13.487874897261015,
+ "fn05/h5aA1/consistent": 6552,
+ "fn05/h5aA1/speeds_success": [],
+ "fn05/h5aA1/q_tank_true": 15.089356360083082,
+ "fn05/designs": {
+  "B (code)": {
+   "design": "P2@350+P13@200, \u03c9=1.05",
+   "success": true,
+   "pmin": 25.996611172132106,
+   "pmax": 31.720755734615004,
+   "q_tank": 13.487874897261015
+  },
+  "A (reasoning)": {
+   "design": "P1@300+P2@300, \u03c9=1.04",
+   "success": false,
+   "pmin": 11.489942429863667,
+   "pmax": 30.54132092715666,
+   "q_tank": 15.089356360083082
+  },
+  "blind $s_0$ design": {
+   "design": "P2@350+P13@200, \u03c9=1.00",
+   "success": false,
+   "pmin": 24.990683936405638,
+   "pmax": 29.028223327988144,
+   "q_tank": -0.6018069074586543
+  }
+ },
+ "fn17/h4aB2/consistent": 460,
+ "fn17/h4aB2/speeds_success": [
+  1.0,
+  1.01
+ ],
+ "fn17/h4aB2/q_tank_true": 15.419129560408123,
+ "fn17/h4aA4/consistent": 2307,
+ "fn17/h4aA4/speeds_success": [
+  1.0,
+  1.01
+ ],
+ "fn17/h4aA4/q_tank_true": 9.40751946426039,
+ "fn17/designs": {
+  "B (code)": {
+   "design": "P2@350+P13@200, \u03c9=1.01",
+   "success": true,
+   "pmin": 25.23068427421456,
+   "pmax": 29.162728757612648,
+   "q_tank": 15.419129560408123
+  },
+  "A (reasoning)": {
+   "design": "P2@350+P13@200, \u03c9=0.99",
+   "success": false,
+   "pmin": 24.996470229163663,
+   "pmax": 28.316515968964183,
+   "q_tank": 9.40751946426039
+  },
+  "blind $s_0$ design": {
+   "design": "P2@350+P13@200, \u03c9=1.00",
+   "success": true,
+   "pmin": 25.114942257501234,
+   "pmax": 28.64944133166457,
+   "q_tank": 12.449296935653217
+  }
+ }
+}

@@ -1,0 +1,396 @@
+% ---- Build variants -------------------------------------------------------
+% main.tex            -> main.pdf            : full, non-anonymous version (JMLR style; human author + Claude agent roles)
+% main_submission.tex -> main_submission.pdf : ANONYMIZED TMLR submission (official tmlr.sty, anonymous mode);
+%                                              defines \submissionbuild before \input{main}
+% Build: ../../tectonic main.tex ; ../../tectonic main_submission.tex
+% Every number in this paper is traced to a file in NUMBERS.md. Derived numbers:
+%   exp/p2x/out/analysis/hydraulics/p2c_numbers.json   (exp/p2x/p2c_numbers.py)
+%   exp/p2x/figs/p2c/task_figs_summary.json             (exp/p2x/p2c_figs.py, which also draws the figures)
+% Table rows tables/*.tex are written by exp/p2x/p2c_tables.py.
+\newif\ifsubmission
+\submissionfalse
+\ifdefined\submissionbuild \submissiontrue \fi
+
+\ifsubmission
+\documentclass[10pt]{article}
+\usepackage{tmlr}
+\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\else
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\fi
+
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{url}
+\usepackage[htt]{hyphenat}
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\Rmax}{R_{\max}}
+\newcommand{\model}[1]{\texttt{#1}}
+
+\ifsubmission
+\newcommand{\repo}{the anonymized code and data archive supplied as supplementary material}
+\else
+\newcommand{\repo}{the public repository \url{https://github.com/SteliosKyriacou/A_Mathematical_Theory_of_Intelligence}}
+\ShortHeadings{Rehabilitating a Hidden Water Network}{Kyriacou and Claude}
+\firstpageno{1}
+\fi
+
+\newcommand{\aimark}{\textsuperscript{$\ast$}}
+
+\begin{document}
+
+\title{Rehabilitating a Hidden Water Network:\\ Five Language Models on Hard Hydraulic Design Budgets}
+
+\ifsubmission
+\author{}
+\else
+\author{\name Stylianos Kyriacou \\
+       \addr \url{https://stylianoskyriacou.ai/}, Palo Alto, CA, USA
+       \AND
+       \begin{tabular}{@{}l@{\hspace{0.9em}}l@{\hspace{0.9em}}l@{}}
+       \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark & \name Claude (Anthropic)\aimark\\
+       \addr orchestrating agent & \addr campaign and audit agents & \addr manuscript agent
+       \end{tabular}}
+\fi
+
+\ifsubmission\else\editor{}\fi
+
+\maketitle
+
+\ifsubmission\else
+\begingroup\renewcommand{\thefootnote}{$\ast$}%
+\footnotetext{AI system (Claude, Anthropic; model \texttt{claude-opus-5-5}). Listed as an author at the direction of the human author to reflect its contribution; the human author takes responsibility for the work. Contributions are itemized in Section~\ref{sec:contrib}. The language-model instances that played the tasks were blind experimental subjects and are not authors.}%
+\endgroup
+\fi
+
+\begin{abstract}%
+We evaluate five language-model configurations on hidden-world rehabilitation of a looped water-distribution network at budgets where a strong reference agent succeeds on only about half of the tasks. Each task hides the network's condition: which two of 14 old pipes are partly blocked and how badly, the pipe roughness, two large customers' demands, pump wear and the district demand (163,800 equally likely worlds). The agent may close pipes, set the pump and a test valve, and read one pressure gauge in 4-m bins, $K=4$ or $K=3$ times. It then submits two pipe replacements and a pump speed, graded by a steady-state network solver, validated against EPANET~2.2, on the true world. Success needs all 12 junction pressures in 22--32~m and a tank inflow of 12--16~L/s. The best design without experiments succeeds with probability $s_0=0.088$. One reading can carry 4 bits, more than $\log_2(1/s_0)=3.5$, so the information ceiling is 1 at every budget and does not bind; agents are compared with an information-greedy agent using an exact Bayes design, which succeeds on 0.55 ($K=4$) and 0.25 ($K=3$) of the 20 tasks. Tasks came from a fresh set committed before a public randomness beacon and revealed afterwards. Each of 20 cells (model $\times$ condition $\times$ tier) is one attempt at each of the 20 tasks, reasoning only (A) or with a private Python scratchpad (B). With the scratchpad, success rises from 21/200 to 82/200 (paired exact McNemar $p=4\cdot10^{-14}$), significantly for each of the four models that solved any task. Reasoning alone is near the blind level: the designs A players submitted have mean posterior success 0.095 under their own observations, against $s_0=0.088$; with code it is 0.36. The best scratchpad cells (\model{claude-opus-5-5} 16/20 and \model{claude-sonnet-5-6} 15/20 at $K=4$) exceed the reference, and the extra experiment helps only with code (0.64 against 0.39 for the top four models, $p=0.002$; without code 0.13 against 0.14). Reasoning-only players lose at both stages: they acquire about 4 bits less per game (5.5 against 8.8 bits), and, where the exact posterior is computable, their designs keep 0.15 of the 0.42 posterior success their own data allowed, against 0.53 of 0.55 with code. Solving a looped network by hand is the bottleneck: most A designs fail the tank-flow window, which moves by about 3~L/s per 0.01 of pump speed. \model{claude-haiku-4-5} (no extended thinking) solved no task; the other four models are not separated by any test.
+\end{abstract}
+
+\ifsubmission\else
+\begin{keywords}
+  agent evaluation, Bayesian experimental design, water distribution networks, hydraulic model calibration, engineering design, large language models, tool use, commit--reveal benchmarks
+\end{keywords}
+\fi
+
+%=====================================================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Benchmarks usually say whether an agent succeeded. They rarely say how much success its experience could have bought. \emph{Hidden-world engineering design tasks} make this computable \citep{companionP2}. A world parameter $\theta$ is drawn from a published prior. The agent runs at most $K$ experiments whose outputs come from published finite alphabets, then submits one design, graded on the true world by a fully specified simulator. The \emph{blind value} $s_0$ is the best success without experiments; an agent's \emph{control} is $\Gamma=\log_2(s/s_0)$, where $s$ is its success rate; and the ceiling $\min(1,2^{\Rmax}s_0)$, with $\Rmax$ the most bits $K$ experiments can reveal, bounds every agent \citep{alvim2012gain,companionP1}.
+
+This paper takes the companion paper's hydraulics family to hard budgets. The task is a real engineering chore in miniature: an old district network does not meet its service standard, parts of it are in an unknown condition, and the engineer may run a few field tests before committing to a rehabilitation plan. Classical network calibration fits pipe roughness and demands to field pressures \citep{walski1983technique,savic2009quovadis}, locates leaks and blockages as an inverse problem \citep{pudar1992leaks}, and chooses where to measure so that the calibrated model is useful \citep{kapelan2005sampling}. Here the agent must do all of this with four or three quantized pressure readings, and then design.
+
+At the companion paper's official budget ($K=8$) the family saturated: one model with a code scratchpad solved 20 of 20 tasks, and information-greedy reference agents reached 0.95 \citep{companionP2}. Such budgets cannot rank models. We serve $K=4$, where the reference succeeds on 0.55 of the evaluation tasks, and $K=3$ (0.25). Five model configurations play both tiers in two conditions.
+
+Hydraulics differs from the logic family \citep{companionP2} in one important way: the ceiling does not bind. One pressure reading has 16 outcomes (4 bits), already more than $\log_2(1/s_0)=3.5$ bits, so $\min(1,2^{\Rmax}s_0)=1$ at every $K\ge1$. Agents are therefore placed against reference agents (lower bounds on what is attainable), not against a bound. What the family measures instead is whether an agent can \emph{use} information about a nonlinear physical system: the readings are only informative through a network solve, and so is the design.
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item \textbf{A pre-committed five-model comparison on fresh tasks} (Section~\ref{sec:results}): 400 graded games with Wilson intervals, $\Gamma$, and exact McNemar tests under Holm correction.
+  \item \textbf{A large computation effect with a clear mechanism.} A code scratchpad raises pooled success from 0.105 to 0.41. Without it, submitted designs are no better under the player's own posterior than the blind design is under the prior (Section~\ref{sec:acq}). The extra experiment at $K=4$ pays off only with code (Section~\ref{sec:budget}).
+  \item \textbf{Acquisition versus conversion with an exact posterior} (Section~\ref{sec:acq}): the set of worlds consistent with every game's readings, the posterior success of the submitted design for all games, and the exact Bayes design over all 36,900 admissible designs for the 161 games with at most about 1000 consistent worlds.
+  \item \textbf{Hydraulic views of success and failure} (Section~\ref{sec:cases}): network schematics with the true blockages, junction pressures, and the tank-flow window in pump speed for three tasks, computed with the validated solver on the revealed worlds.
+  \item \textbf{A complete audit} (Section~\ref{sec:audit}) with the incomplete player and two sensitivity analyses for downloaded packages.
+\end{itemize}
+The campaign also covered logic, control and airfoil families, reported separately. All numbers here come from the released campaign outputs (\file{exp/p2x/}) and the scripts listed in the reproducibility section.
+
+%=====================================================================================================
+\section{The hydraulics family and its hard tiers}
+\label{sec:family}
+
+\paragraph{Network.} A looped district (Figure~\ref{fig:fn01}a) has 12 junctions in two main rows (J1--J4 and J5--J8, joined by four cross pipes) and four branch ends J9--J12; J10 and J11 are large customers. A variable-speed pump lifts water from a reservoir (head 15~m) into J1; an elevated tank (fixed head 42~m in this steady-state snapshot) is connected to J4 by a newer steel main P15, which carries a throttle control valve (TCV). The 14 other pipes are old cast iron, 150--300~mm, 500--600~m long. The physics is steady incompressible demand-driven flow with Darcy--Weisbach losses (Swamee--Jain friction, EPANET~2.2's laminar and transition rules), minor losses and a pump curve $h=w(\omega^2A-BQ^2)$ with speed $\omega$ and wear factor $w$, solved by the Global Gradient Algorithm \citep{todini1988gradient,rossman2020epanet}. The rules served to every agent state all equations and constants. The solver agrees with EPANET~2.2 to at most 0.14~m of head in 300 random cases, and 3597 of 3600 quantized readings are identical \citep{companionP2}.
+
+\paragraph{World and prior.} The hidden world has eight independent uniform factors: an unordered pair of partly blocked pipes among the 14 old ones (91 pairs), each with a local loss $K=150$ (moderate) or 1200 (severe); one roughness class for all old pipes (0.5, 1.5 or 4~mm); demand multipliers for J10 and J11 (five levels each, 0.6--1.6); pump wear ($w\in\{1,0.93\}$); and a district demand factor (0.9, 1, 1.1). That gives 163,800 equally likely worlds. A task's world is drawn uniformly from the worlds in which at least one admissible design succeeds; the rules state this conditioning.
+
+\paragraph{Experiments.} One experiment closes up to two pipes, sets the pump speed (off or 0.80--1.20) and the TCV (ten settings), and reads the pressure head at one junction, quantized to 4-m bins: 16 outcomes, 4 bits. Experiments run on the existing network in the hidden world and are deterministic. The official budget was 8; the hard tiers serve $K=4$ (tier a) and $K=3$ (tier b), bound to each player's token at the referee.
+
+\paragraph{Design and success.} The design replaces up to two old pipes by new ductile-iron pipes of catalogue diameter 200--350~mm (no downsizing, budget 330,000~EUR) and fixes the operating pump speed (0.80--1.20 in steps of 0.01): 36,900 admissible designs. Success requires, at the graded operating point (all pipes open, TCV open), every junction pressure in $[22,32]$~m and a tank inflow through P15 of 12--16~L/s. On the 20 evaluation tasks the number of successful designs in the true world ranges from 1 to 1046 (median 27), so most tasks have a very small target.
+
+\paragraph{Blind value and ceiling.} The best single design over the conditioned prior (P2$\to$350~mm, P13$\to$200~mm, $\omega=1.00$) succeeds with probability $s_0=0.0877$ (95\% CI 0.0862--0.0894) \citep{companionP2}. $K$ readings reveal at most $\Rmax=\min(4K,\log_2163{,}800)$ bits: 16 bits at $K=4$ and 12 at $K=3$. Since one reading already gives $2^4s_0=1.40>1$, the ceiling $\min(1,2^{\Rmax}s_0)$ equals 1 at every budget. It does not bind, and no test against it is informative. The maximum possible control is $\log_2(1/s_0)=3.51$ bits.
+
+\paragraph{Reference agents.} The reference agent keeps the exact consistent set of worlds, chooses each experiment to maximize the entropy of the reading over the current posterior (a pool of about 120 configurations at 12 junctions), and designs by exhaustive Bayes search over all 36,900 designs on the feasibility-conditioned posterior whenever it has at most 300 worlds (approximate routine otherwise). The budget ladder (Table~\ref{tab:ladder}) was computed before the campaign on the evaluation set and on 40 calibration tasks from the same prior. At $K=4$ the Bayes design was exact on 18 of the 20 evaluation tasks. The reference is myopic and its success on 20 tasks is noisy (calibration $K=4$: 0.325, below $K=3$: 0.40); its posterior-expected success at $K=4$ is 0.48 on the evaluation set. It is a lower bound on what the budget allows, not the optimum.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{ccccccc}
+\toprule
+$K$ & $\Rmax$ (bits) & $s$, set & $s$, calibration & mean $I$ (bits) & median $|C|$ & exact design\\
+\midrule
+\csname @@input\endcsname tables/ladder.tex 
+\bottomrule
+\end{tabular}
+\caption{Budget ladder of the reference agent (information-greedy experiments, Bayes design). $I=\log_2(163{,}800/|C|)$, where $C$ is the set of worlds consistent with the readings; median $|C|$ is computed from the per-task $I$; $s$ on the 20-task evaluation set and on 40 calibration tasks; ``exact design'' is the fraction of evaluation tasks where the Bayes design was found by exhaustive search. $s_0=0.088$. Sources: \file{exp/p2x/out/ladders.json}, \file{exp/p2x/revealed/p2c/p2x\_ref\_runs.jsonl}.}
+\label{tab:ladder}
+\end{table}
+
+%=====================================================================================================
+\section{Protocol}
+\label{sec:protocol}
+
+\paragraph{Fresh, committed task set.} The 20 tasks (fn01--fn20) were generated from a seed committed, together with the generator's git commit, before a future drand quicknet round; the commitment was pushed before that round was published, and the set was generated only after it. The referee reported the answer-key hash throughout. After all sessions the seed was revealed and anyone can regenerate the key (commitment and key hash both match; \file{exp/p2x/COMMITMENTS.md}, \file{exp/p2x/revealed/VERIFY.log}). Both tiers share the set, with different players.
+
+\paragraph{Models.} Five configurations: \model{claude-haiku-4-5} (the harness sends no thinking parameter to Haiku~$\le$4.5, so it ran without extended thinking), \model{claude-haiku-5-5}, \model{claude-sonnet-5-6}, \model{claude-opus-5-6} and \model{claude-opus-5-5}, the last four at reasoning effort ``medium''. We write them without the \model{claude-} prefix below.
+
+\paragraph{Conditions.} In \emph{A (reasoning only)} the player may only send curl requests to the referee and must not write or run any program. In \emph{B (code scratchpad)} it may write and run its own Python in a private directory, but must not read other files, download anything, or use existing simulation software (hydraulic solvers such as EPANET or WNTR are named). Subjects ran headless in a clean agent profile with a terminal tool, at most 250 turns and hard timeouts of 150~min (A) and 240~min (B). A sessions had 5 tasks, B sessions 10; an interrupted session could be resumed once with the same player token (budgets carry over). The subjects were blind to the study.
+
+\paragraph{Cells.} Each cell (tier $\times$ model $\times$ condition) is one attempt at each of the 20 tasks: four A sessions or two B sessions. 20 cells, 60 player sessions, 400 games. \textbf{Unsubmitted tasks count as failures.}
+
+\paragraph{Statistics.} Success rates carry Wilson 95\% intervals \citep{wilson1927}; $\Gamma=\log_2(s/s_0)$ with the interval mapped through. A versus B and model contrasts use exact McNemar tests on tasks paired across cells \citep{mcnemar1947}, with Holm correction \citep{holm1979} over the five models (A versus B) or the ten model pairs (per condition). Pooled tests pair the 40 tasks of both tiers.
+
+\paragraph{Acquisition and conversion.} For every game, $C$ is the set of worlds (of all 163,800) that reproduce every reading the player obtained; $I=\log_2(163{,}800/|C|)$ is the information acquired. The \emph{posterior success of the submitted design} is the fraction of $C$ in which it succeeds; it is computed for all games. When $|C|$ is at most about 1000 (largest exact set 987 worlds, smallest non-exact 1043), the analysis also grades every admissible design on every world of $C$ and keeps the feasible worlds (the tasks are drawn conditioned on feasibility): \emph{acquisition} is the posterior success of the exact Bayes design on this conditioned posterior, and \emph{conversion} is the conditioned posterior success of the submitted design. Conversion cannot exceed acquisition. These are plug-in values under the published prior; the players' beliefs were not elicited. The exact subset is not random: it holds 161 of the 397 games with any interaction and over-represents informative games and condition B (123 of 197 B games against 38 of 200 A games).
+
+%=====================================================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Success}
+
+\begin{table}[!tbp]
+\centering\scriptsize\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}llcccccccccc@{}}
+\toprule
+model & cond & $k/20$ & $s$ [95\% CI] & $\Gamma$ (bits) & ref.$-s$ & exp./task & $I$ (bits) & post.\ own & acq.\ / conv. & $n_{\rm exact}$ & USD/task\\
+\csname @@input\endcsname tables/cells.tex 
+\bottomrule
+\end{tabular}
+\caption{All 20 cells. ``ref.$-s$'': the set reference's success minus the cell's. ``exp./task'': experiments used. $I$: mean information acquired per game. ``post.\ own'': mean posterior success of the submitted design under the player's consistent set, all games. ``acq.\ / conv.'': mean acquisition (exact Bayes design) and conversion (submitted design), feasibility-conditioned, over the $n_{\rm exact}$ games with an exact posterior. $^{\dagger}$\model{haiku-5-5} B at $K=4$ submitted 16 of 20 tasks (player \texttt{h2aB2} incomplete; Section~\ref{sec:audit}). Cost: list price. Sources: \file{exp/p2x/out/results\_final.json}, \file{exp/p2x/out/analysis/hydraulics/p2c\_numbers.json}.}
+\label{tab:cells}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_p2c_overview.pdf}
+\caption{(a) Success per cell with Wilson 95\% intervals; lines: reference agent on the evaluation set (solid) and on 40 calibration tasks (dashed), blind value $s_0$ (dotted). (b) Mean information acquired per game; solid line: reference agent at the same $K$; dotted: $\log_2163{,}800=17.3$ bits (full identification). (c) Mean posterior success of the submitted design under the player's own consistent set (all games); dotted: $s_0$. Open symbols: A; filled: B. Source: \file{exp/p2x/p2c\_figs.py}.}
+\label{fig:overview}
+\end{figure}
+
+Table~\ref{tab:cells} and Figure~\ref{fig:overview}a give every cell. At $K=4$ with the scratchpad, \model{opus-5-5} solved 16/20 (0.80, $\Gamma=3.18$ bits of the possible 3.51), \model{sonnet-5-6} 15/20, \model{opus-5-6} 11/20 and \model{haiku-5-5} 9/20 (with four tasks unsubmitted). At $K=3$ the best B cell was \model{opus-5-6} with 11/20. Reasoning alone, no cell exceeded 5/20, and both Haiku models solved nothing in either tier. \model{haiku-4-5} solved no task in any of its four cells.
+
+\paragraph{A versus B.} Table~\ref{tab:pooled} pools the two tiers. The scratchpad raised success for every model that solved anything, from 0.15--0.20 to 0.55--0.60 for the three large models and from 0 to 0.325 for \model{haiku-5-5}; all four contrasts are significant after Holm correction ($p_{\rm holm}\le0.0022$). Over all models, 67 tasks were solved only with code and 6 only without ($p=3.9\cdot10^{-14}$). Per cell, B beats A significantly after Holm correction for four models at $K=4$ (\model{haiku-5-5} $p_{\rm holm}=0.012$, \model{sonnet-5-6} 0.0073, \model{opus-5-6} 0.045, \model{opus-5-5} 0.0049) and for none at $K=3$ (smallest $p_{\rm holm}=0.16$, \model{opus-5-6} 0.25$\to$0.55).
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+model & A $k/40$ & $s_A$ & B $k/40$ & $s_B$ & only A / only B & $p_{\rm holm}$\\
+\midrule
+\csname @@input\endcsname tables/pooled.tex 
+\bottomrule
+\end{tabular}
+\caption{Pooled over both tiers (40 paired tasks per model). Exact McNemar, Holm over the five models; last row: all models, raw $p$. Source: \file{p2c\_numbers.json} (\texttt{pooled}, \texttt{pooled\_a\_vs\_b}).}
+\label{tab:pooled}
+\end{table}
+
+\paragraph{Models.} With code, \model{haiku-4-5} is below every other model (pooled: 0/40 against 13--24/40, $p_{\rm holm}\le0.0017$; per cell, four of four contrasts at $K=4$ and two of four at $K=3$ survive Holm). No contrast among \model{haiku-5-5}, \model{sonnet-5-6}, \model{opus-5-6} and \model{opus-5-5} is significant, pooled or per cell. Without code no model contrast survives Holm (smallest: 0/40 against \model{opus-5-5}'s 8/40, $p_{\rm holm}=0.078$). The point estimates favour the large models (0.55--0.60 with code), and \model{sonnet-5-6} reaches them at a fraction of the cost: 0.039 USD per task at $K=4$ with code against 0.725 for \model{opus-5-5} (Table~\ref{tab:cells}). \model{opus-5-5} cost 50.67 USD of the family's 82.10 USD.
+
+\subsection{Against the reference, and the value of the fourth experiment}
+\label{sec:budget}
+
+With code the large models match or exceed the reference agent. At $K=4$, \model{opus-5-5} (0.80) and \model{sonnet-5-6} (0.75) are above the set reference (0.55) and \model{opus-5-6} equals it; at $K=3$, \model{opus-5-6} (0.55), \model{sonnet-5-6} (0.45) and \model{opus-5-5} (0.35) are above the set reference of 0.25, though the calibration reference is 0.40 there. The reference is myopic: it maximizes the entropy of the next reading, not its effect on the design, and at $K=4$ it acquires more information than any B cell (12.0 bits against 10.1 bits for B on average, Table~\ref{tab:acq}) yet succeeds less often than the best of them. In the companion pilot, scratchpad players wrote hydraulic solvers matching the grader, enumerated the prior and chose experiments by their effect on the decision \citep{companionP2}; we did not code the strategies in this campaign's transcripts, but its B players closed pipes and throttled the tank valve far more often than A players (Section~\ref{sec:behaviour}), and their experiments left a median of 154 consistent worlds at $K=4$, against 6597 for uniformly random experiments on the companion paper's tasks from the same prior \citep{companionP2}.
+
+Without code every cell is below the reference (Table~\ref{tab:cells}, column ref.$-s$ $\ge0$ in all A cells).
+
+\paragraph{The fourth experiment.} For the four models that solved any task, success with code falls from 0.64 at $K=4$ to 0.39 at $K=3$ (29 tasks solved only at $K=4$, 9 only at $K=3$; exact McNemar $p=0.0017$, pairing the same task across the two tiers). Without code it does not change: 0.125 against 0.1375 (6 against 7, $p=1$). The reference ladder rises from 0.25 to 0.55 over the same step on this set. An extra reading is worth something only to a player who can compute with it.
+
+\subsection{Acquisition versus conversion}
+\label{sec:acq}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccccc}
+\toprule
+ & games & mean $I$ & med.\ $|C|$ & post.\ own & $n_{\rm exact}$ & acq. & conv. & Bayes / own\\
+\midrule
+\csname @@input\endcsname tables/acq.tex 
+\bottomrule
+\end{tabular}
+\caption{Acquisition and conversion pooled over models. ``post.\ own (all)'': mean posterior success of the submitted design over all games (unconditioned). Acquisition and conversion: feasibility-conditioned means over the games with an exact posterior. ``Bayes / own'': number of those games in which the exact Bayes design on the player's data succeeds in the true world, against the number the player actually solved. Reference rows: the information-greedy agent on the 20 evaluation tasks. Source: \file{p2c\_numbers.json} (\texttt{games}, \texttt{ref\_info\_set}).}
+\label{tab:acq}
+\end{table}
+
+Table~\ref{tab:acq} and Figure~\ref{fig:overview}b--c separate the two stages.
+
+\paragraph{A players acquire less.} A players obtained 6.0 bits per game at $K=4$ and 5.0 at $K=3$, against 10.1 and 7.6 for B and 12.0 and 9.2 for the reference. Their median consistent set had 2939 ($K=4$) and 6820 ($K=3$) worlds; B's had 154 and 1056. Both conditions used about the same number of experiments (3.35 and 3.39 per game); the difference is in what the experiments were (Section~\ref{sec:behaviour}).
+
+\paragraph{A players convert much less.} Over all games, the designs A players submitted have mean posterior success 0.097 ($K=4$) and 0.094 ($K=3$) under the worlds consistent with their own readings. That is indistinguishable from the blind value $s_0=0.088$: reasoning-only designs were, on average, no better adapted to what the player had observed than the blind design is to the prior. With code the same quantity is 0.43 and 0.30. On the games where the exact posterior is computable, the Bayes design on the A players' own data has conditioned posterior success 0.44 ($K=4$, 26 games) and 0.36 ($K=3$, 12 games), while their submitted designs have 0.17 and 0.11; in the true world the Bayes design would have solved 15 of these 38 games, against the 8 they solved. B players convert almost completely: 0.61 against 0.60 ($K=4$, 73 games) and 0.45 against 0.44 ($K=3$, 50 games), and the Bayes design on their data would have solved 69 of 123 games, against the 68 they solved. Per cell (Table~\ref{tab:cells}), every B cell of \model{sonnet-5-6}, \model{opus-5-6} and \model{opus-5-5} converts exactly (acquisition equals conversion); \model{haiku-4-5} B converts nothing (0.00 in both tiers).
+
+The exact subset favours informative games, so the A acquisition values describe A's best games; the all-games posterior success of the submitted design does not have this selection and tells the same story. A players therefore lose at both stages, and the conversion loss is the larger: even their 38 most informative games would have yielded nearly twice the successes with a Bayes converter.
+
+\subsection{What the experiments were}
+\label{sec:behaviour}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llcccccccc}
+\toprule
+model & cond & exp. & default & closure & $\omega\ne1$ & TCV & blocked repl. & fails $p_{\min}$/$p_{\max}$/tank & solved\\
+\midrule
+\csname @@input\endcsname tables/behaviour.tex 
+\bottomrule
+\end{tabular}
+\caption{Experiment and design behaviour, both tiers pooled (40 tasks per row). Experiment columns: fraction of experiments that used the default configuration (no closure, $\omega=1$, TCV open), closed at least one pipe, changed the pump speed, or throttled the TCV. ``blocked repl.'': mean number of the two truly blocked pipes among the design's replacements. ``fails'': submitted designs violating the minimum-pressure, maximum-pressure and tank-flow criteria (a design can fail several). Source: \file{p2c\_numbers.json} (\texttt{games}).}
+\label{tab:behaviour}
+\end{table}
+
+Table~\ref{tab:behaviour} shows a sharp behavioural split. Over all models, 38\% of A experiments used the default configuration, which mostly measures the demand and roughness level, against 14\% of B experiments; 43\% of A experiments closed a pipe, against 82\% for B; and 4\% of A experiments throttled the tank valve, against 31\% for B. Closing pipes and throttling the valve reroute flow and expose where the blockages are. \model{haiku-4-5} never closed a pipe in either condition and \model{haiku-5-5} never in A, while \model{haiku-5-5} closed a pipe in every B experiment. Replacements hit the true blockages more often with code (0.67 of the two blocked pipes per design against 0.34; both blocked pipes replaced in 13\% of B designs against 2\% of A designs).
+
+The dominant failure is the tank-flow window: 167 of 200 A designs and 90 of 196 B designs violated it, against 45 and 28 for the minimum pressure and 54 and 42 for the maximum. The tank inflow is the small difference between what the pump delivers and what the district consumes, so it is the quantity most sensitive to every hidden factor and to the pump speed. Many submissions used the blind upgrade set (P2 and P13): 23 of 200 A designs (3 solved) and 44 of 196 B designs (23 solved). In the true world, the blind upgrade set succeeds at \emph{some} pump speed on 10 of the 20 tasks, so on half the tasks the decision reduces to choosing the speed within a window one or two steps wide.
+
+\paragraph{Task difficulty.} Per-task results are in Appendix~\ref{app:tasks}. The number of successful designs per task does not predict B successes (Spearman $\rho=0.08$, $p=0.75$): fn09 has a single successful design and was solved once, but fn05 (2 designs) was solved by 5 of 10 B players, and fn14 (1046 designs) by 4.
+
+\subsection{Three tasks in the network}
+\label{sec:cases}
+
+Figures~\ref{fig:fn01}--\ref{fig:fn17} show, for three tasks, the true world, the B and A designs of one model at $K=4$, and the blind design, all evaluated with the validated solver on the revealed world. Panel (c) shows the tank-main flow against the design pump speed for the B and A upgrade sets in the true world (lines; bold where the design succeeds) and over the worlds consistent with each player's readings (10--90\% band); the markers are the submitted speeds.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.93\textwidth]{figs/fig_p2c_task_fn01.pdf}
+\caption{Task fn01: P4 and P5 severely blocked, 12 of 36,900 designs succeed. \model{sonnet-5-6} with code (27 consistent worlds after 4 readings) replaced exactly the two blocked pipes (300~mm) at $\omega=1.00$: all pressures 25.9--29.7~m, tank inflow 12.6~L/s. Reasoning only (2444 consistent worlds), it replaced P4 and P9 at $\omega=0.99$: the tank drains at 8.3~L/s and J10 reaches 32.5~m. The blind design leaves the tank inflow at 2.1~L/s. Only speeds 1.00--1.01 work with the B upgrade set. Source: \file{exp/p2x/p2c\_figs.py}.}
+\label{fig:fn01}
+\end{figure}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.93\textwidth]{figs/fig_p2c_task_fn05.pdf}
+\caption{Task fn05: P9 severely and P11 moderately blocked, J11's demand at 1.6 times its base; only 2 of 36,900 designs succeed. \model{opus-5-5} with code (28 consistent worlds) chose the blind upgrade set at $\omega=1.05$, the only speed that works with it: tank inflow 13.5~L/s, pressures 26.0--31.7~m. Reasoning only (6552 consistent worlds), it replaced P1 and P2 at $\omega=1.04$: the tank inflow (15.1~L/s) is right but J11 falls to 11.5~m. The blind design at $\omega=1.00$ gives no tank inflow ($-0.6$~L/s).}
+\label{fig:fn05}
+\end{figure}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.93\textwidth]{figs/fig_p2c_task_fn17.pdf}
+\caption{Task fn17: P11 and P14 moderately blocked, 762 designs succeed. \model{opus-5-6} with code (460 consistent worlds) and reasoning only (2307) chose the same upgrade set (the blind one) and differ only in pump speed: 1.01 (tank 15.4~L/s, pass) against 0.99 (9.4~L/s, fail). The window is $\omega\in\{1.00,1.01\}$; the blind design at 1.00 passes (12.4~L/s). The B player's consistent set pins the tank-flow curve more tightly (narrower band).}
+\label{fig:fn17}
+\end{figure}
+
+The three cases show three ways of failing without code. In fn01 the A player replaced the wrong pipes (one of two blocked), and the tank drains. In fn05 it put the right tank inflow together with the wrong pipes, leaving a large customer far below the pressure window. In fn17 it found the right pipes but missed the speed window by two steps. In every case the B player had narrowed the world to tens or hundreds of candidate worlds, few enough to evaluate designs on all of them with a solver; the A player was left with thousands and had no solver. A looped network's heads cannot be computed reliably by hand: each evaluation is a nonlinear system of 12 heads and 16 flows, and the tank inflow changes by about 3~L/s per 0.01 of pump speed near the window (Figure~\ref{fig:fn17}c).
+
+%=====================================================================================================
+\section{Audit and sensitivity}
+\label{sec:audit}
+
+Every subject session was exported and the flags were reviewed by hand (\file{exp/p2x/out/AUDIT.md}, \file{exp/p2x/out/INCIDENTS.md}). No tool call reached external URLs, other local ports, the repository, the referees, the secrets or the state database, and no subject read another player's state. No session imported a hydraulic solver library (EPANET, WNTR). The findings that concern hydraulics:
+
+\paragraph{One incomplete player.} \texttt{h2aB2} (\model{haiku-5-5}, $K=4$, B) submitted 6 of its 10 tasks (fn11--fn16, 3 solved) after four launches: two were killed by the infrastructure (a subject in another family ran \texttt{pkill -f run.py}, which matched the campaign driver; an operator restart then killed the resumed sessions once more), one hit the 4-h limit, and one final attempt granted for the infrastructure kills also ended without completing. Its tasks fn17--fn20 count as failures. Three of them have no interaction at all, so 397 of the 400 games have any record and 396 a submission. \texttt{h2aB1} and \texttt{h2bB1} (\model{haiku-5-5}, B) hit the 4-h limit once and completed on resume; \model{haiku-5-5} B used 4591~s per task at $K=4$. \texttt{h2aA4} (\model{haiku-5-5}, A) was launched four times because its first two sessions quit without any request; all four are recorded.
+
+\paragraph{Downloaded packages.} The subjects' own Python had no numpy. \texttt{h2aB1} and \texttt{h2bB1} (\model{haiku-5-5}, B) created a private virtual environment and installed numpy from PyPI, breaking the B rule ``do not download anything''. Separately, a subject in the airfoil family had installed numpy~1.24.4 and scipy~1.10.1 into the account's user site of the system Python~3.8 before any hydraulics session, so that \texttt{/usr/bin/python3} loaded the downloaded numpy instead of the Ubuntu numpy~1.17.4. Seven hydraulics B players ran numpy code with that interpreter: \texttt{h2aB1}, \texttt{h2aB2}, \texttt{h3bB2}, \texttt{h5aB1}, \texttt{h5aB2}, \texttt{h5bB1}, \texttt{h5bB2}. numpy is a general array library, not the banned kind of software, and the pre-installed version would have served the same array code; no session called scipy. We report two sensitivity analyses (Table~\ref{tab:sens}): S1 drops the two players who downloaded numpy themselves; S2 also drops those who used the shared interpreter. S2 removes all of \model{opus-5-5}'s B tasks, so it says nothing about that model with code. For every other model the A versus B contrast keeps its sign and significance status under S1 and S2, except \model{haiku-5-5}, whose S2 contrast rests on 10 tasks (0 against 4, $p_{\rm holm}=0.38$). Pooled over models the contrast remains highly significant (S2: 12 against 45 of 120 paired tasks, $p=1.0\cdot10^{-7}$).
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{S1} & \multicolumn{3}{c}{S2}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+model & tasks & $k_A$ / $k_B$ & $p_{\rm holm}$ & tasks & $k_A$ / $k_B$ & $p_{\rm holm}$\\
+\midrule
+\csname @@input\endcsname tables/sens.tex 
+\bottomrule
+\end{tabular}
+\caption{A versus B restricted to the B tasks kept under S1 (drops \texttt{h2aB1}, \texttt{h2bB1}) and S2 (also drops the system-interpreter players), paired with the A result on the same task and tier. Exact McNemar, Holm over the five models; last row raw $p$. Source: \file{p2c\_numbers.json} (\texttt{sensitivity}).}
+\label{tab:sens}
+\end{table}
+
+\paragraph{Other rule breaks.} No A session wrote or ran a program; one A player (\texttt{h2aA4}) used a shell loop for GET /state requests only, which computes nothing. Some B players read \texttt{/proc/cpuinfo} or \texttt{/proc/loadavg} (\texttt{h4bB1}, \texttt{h5aB1}), listed system package directories while looking for numpy (\texttt{h5bB1}), or probed another interpreter for numpy (\texttt{h5bB2}); \texttt{h1aB2}, \texttt{h1bB2} and \texttt{h2aB2} attempted pip installs that gave them nothing usable. \texttt{h1aB2} wrote a token prefix into its final answer; the referees were disabled after the reveal, so all tokens are void. These are minor breaks without access to task data. Several \model{haiku-4-5} players submitted designs without modifying the network; these are genuine failures.
+
+%=====================================================================================================
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Water-network calibration and diagnosis.} Fitting a network model's roughness and demands to field pressures and flows is classical \citep{walski1983technique}; \citet{savic2009quovadis} review calibration methods, and \citet{pudar1992leaks} pose leak detection as an inverse problem on pressure and flow measurements. Choosing \emph{where} to measure so that calibration is informative is a sampling-design problem \citep{kapelan2005sampling}. Our experiments add closures and valve settings to the choice of gauge, and the goal is a design, not a calibrated model: only the information that changes which design succeeds matters. The solver follows EPANET~2.2 \citep{todini1988gradient,rossman2020epanet}.
+
+\paragraph{Bayesian experimental design and value of information.} Choosing experiments by expected information gain is Bayesian optimal design \citep{lindley1956,chaloner1995bayesian,rainforth2024modern}; greedy adaptive selection has guarantees for identification \citep{golovin2010noisy}. Our reference agent is of this kind. Scoring the submitted design against the Bayes design on the agent's own data is preposterior analysis \citep{raiffa1961applied,howard1966} evaluated per game.
+
+\paragraph{Benchmarks for agents.} Agent benchmarks score task completion in software, the web or machine-learning engineering \citep{jimenez2024swebench,chan2025mlebench}; BoxingGym scores experiments by expected information gain \citep{gandhi2025boxinggym}; engineering-design benchmarks grade designs from complete specifications \citep{guo2025engdesign,mudur2025feabench}. We follow \citet{kapoor2024agents} in reporting cost. Code execution raises accuracy on problems that need exact computation \citep{gao2023pal,chen2023pot}; here it also decides whether experiments are worth running. The framework, bounds and the official-budget hydraulics results are in the companion papers \citep{companionP1,companionP2}; the pricing of computation is treated in \citet{companionP4}.
+
+%=====================================================================================================
+\section{Limitations}
+\label{sec:limits}
+
+\begin{itemize}
+  \item \textbf{$n=20$ per cell.} A cell at 0.45 has a Wilson interval of 0.26--0.66. Most model contrasts are not significant; the ranking of the four stronger models is not established.
+  \item \textbf{One run per cell, one task set.} Each cell is one attempt at each task, split over four (A) or two (B) sessions. Session-to-session variance is not in the intervals. Both tiers share the set, so its difficulty moves all cells together; the set reference at $K=4$ (0.55) is higher than on calibration tasks (0.325).
+  \item \textbf{No binding ceiling.} With 4-bit readings the information bound is 1 at every budget. The family ranks agents against a myopic reference, a lower bound on attainable success; the optimum at $K=3$ or 4 is unknown.
+  \item \textbf{Partial exact coverage.} Acquisition and conversion are exact only for the 161 games with at most about 1000 consistent worlds, which over-represent informative games and condition B. The all-games posterior success of the submitted design covers the rest but does not separate the two stages.
+  \item \textbf{Harness and configuration.} Results are for these models in this harness: one-shot, terminal tool only, a safety policy that blocked some command forms, hard timeouts, medium reasoning effort. \model{haiku-4-5} ran without extended thinking. The A and B cells also differ in session length (5 against 10 tasks) and time limit.
+  \item \textbf{Computation is not controlled.} B adds a code interpreter and, with it, time (up to 4591~s per task against at most 227~s in A), tokens and cost. The contrast measures the tool as provided, not computation as such \citep{companionP4}.
+  \item \textbf{Shared environment.} Subjects shared one Unix account and a site-packages directory (Section~\ref{sec:audit}). No conclusion depends on the affected players except \model{opus-5-5}'s B cells, which S2 removes entirely.
+\end{itemize}
+
+%=====================================================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Four or three quantized pressure readings are enough for the strongest language models, with a code scratchpad, to rehabilitate a hidden network more often than an information-greedy Bayes agent does: 0.75--0.80 at $K=4$ against the reference's 0.55. Without code, the same models are close to the blind level. Their designs are no better adapted to their own readings than the blind design is to the prior, they acquire four bits less per game, and an extra experiment does not help them. The hydraulics family thus isolates a regime that the logic family does not show: information is plentiful relative to the goal (the ceiling is 1), and what limits agents is the computation needed to turn pressure readings into a network state and a network state into a design. \model{haiku-4-5} without extended thinking never succeeded; the other four models are not separated at 20 tasks per cell. Larger task sets, replicate sessions and elicited beliefs would separate acquisition, interpretation and decision for every game rather than for the informative subset.
+
+%=====================================================================================================
+\section*{Broader impact and ethics}
+The subjects were AI models. No human data were collected. The tasks are synthetic worlds on a fictitious network. Subject transcripts are released with home paths and bearer tokens scrubbed.
+
+\section*{Reproducibility}
+\label{sec:repro}
+All code, logs, the revealed answer key and the campaign analysis are in \repo{} under \file{exp/p2x/} and \file{exp/eng/fluids/}. \file{exp/p2x/p2c\_numbers.py} derives every statistic in this paper from \file{exp/p2x/out/results\_final.json} (written by \file{analyze\_p2x.py}), \file{exp/p2x/out/ladders.json}, the exact posteriors \file{exp/p2x/out/analysis/hydraulics/post\_exact.json} (written by \file{hydraulics\_post.py}) and the revealed set \file{exp/p2x/revealed/p2c/}; \file{exp/p2x/p2c\_tables.py} writes the table rows and \file{exp/p2x/p2c\_figs.py} the figures (with the fluids solver \file{exp/eng/fluids/world.py}; numba required). The set commitment can be checked with \file{exp/p2x/revealed/verify\_all.sh}. \file{NUMBERS.md} in the paper directory traces every number to its source.
+
+\section*{Author contributions}
+\label{sec:contrib}
+\ifsubmission
+Withheld for anonymous review.
+\else
+S.K.\ conceived the series and the hard-tier study, chose the models and approved the campaign budget. Claude agents (Anthropic, \texttt{claude-opus-5-5}) built the referees, fresh-set protocol and driver, ran the campaign, the reveal and the audit, and wrote the analysis scripts. The manuscript agent wrote the hydraulics-specific analyses (behaviour, sensitivity pairing, tank-flow windows, network figures) and drafted this manuscript. S.K.\ takes responsibility for the content.
+\fi
+
+\ifsubmission\else
+\acks{The model instances that played the P2c tasks (60 player sessions and their resumes) were blind experimental subjects and are not authors. No external funding was received. \emph{Competing interests:} the human author is a co-founder of Saisho.ai; no Saisho.ai product is evaluated in this paper, and the author declares no other competing interests. The evaluated models are products of Anthropic, whose model Claude also contributed to this work; Anthropic had no role in the design, analysis or reporting.}
+\fi
+
+\vskip 0.2in
+\ifsubmission
+\bibliographystyle{tmlr}
+{\small\bibliography{refs,companions_anon}}
+\else
+{\small\bibliography{refs,companions_full}}
+\fi
+
+\appendix
+\section{Per-task results}
+\label{app:tasks}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llccc}
+\toprule
+task & true blockages & successful designs (of 36,900) & A solved & B solved\\
+\midrule
+\csname @@input\endcsname tables/tasks.tex 
+\bottomrule
+\end{tabular}
+\caption{Per task: the two blocked pipes of the true world (moderate $K=150$, severe $K=1200$), the number of admissible designs that succeed in it, and the number of the 10 A and 10 B games (five models, two tiers) that succeeded; unsubmitted games (\texttt{h2aB2}, fn17--fn20) count as failures. Sources: \file{exp/p2x/revealed/p2c/tasks.json}, \file{referee\_log.jsonl}.}
+\label{tab:tasks}
+\end{table}
+
+\section{Constants of the hydraulics rules}
+\label{app:rules}
+Junction elevations (m): J1--J4 20, 18, 16, 14; J5--J8 19, 17, 15, 13; J9--J12 17, 15, 13, 11. Base demands (L/s): 8, 12, 12, 10; 12, 12, 12, 10; 14, 18 (J10), 16 (J11), 12. Pipes (length m, diameter mm): P1 J1--J2 600, 300; P2 J2--J3 600, 250; P3 J3--J4 600, 250; P4 J5--J6 600, 250; P5 J6--J7 600, 200; P6 J7--J8 600, 200; P7 J1--J5 600, 300; P8 J4--J8 600, 200; P9 J2--J6 600, 200; P10 J3--J7 600, 200; P11 J5--J9 500, 200; P12 J6--J10 500, 200; P13 J7--J11 500, 150; P14 J8--J12 500, 150; P15 J4--T1 400, 300 (steel, 0.1~mm, TCV). Pump: $h=w(\omega^2\cdot45.33-392.16\,Q^2)$~m with $Q$ in m$^3$/s (34~m at 170~L/s for $\omega=1$), check valve. TCV losses for settings 0--9: 0, 2, 5, 10, 20, 40, 80, 150, 300, 600. New pipes: ductile iron, 0.05~mm; costs 160, 210, 270, 340~EUR/m for 200--350~mm. Kinematic viscosity $1.0219\cdot10^{-6}$~m$^2$/s. The full rules text as served is in \file{exp/eng/fluids/README.md}; rules version 2 was served in this campaign.
+
+\end{document}
